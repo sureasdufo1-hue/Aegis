@@ -515,11 +515,11 @@ def get_network_interfaces_telemetry() -> list[dict[str, Any]]:
 def get_assets_telemetry() -> list[dict[str, Any]]:
     return [
         {
-            "asset_id": "AST-VIC-01",
+            "asset_id": "AST-VICTIM-01",
             "name": "soc-victim (WEB-01)",
             "ip": "10.77.30.20",
             "os": "Ubuntu 22.04 LTS (Kernel 5.15)",
-            "zone": "ZONE-VICTIM (DMZ)",
+            "zone": "ZONE-VICTIM",
             "role": "Target Web & App Server (JuiceShop 3000, SSH 22)",
             "risk_score": 88,
             "risk_level": "CRITICAL",
@@ -527,9 +527,15 @@ def get_assets_telemetry() -> list[dict[str, Any]]:
             "last_seen": "방금 전 (Active)",
             "status": "ONLINE",
             "mirror_status": "Mirrored to soc-sensor (nic-monitor)",
+            "mirroring": {
+                "role": "Source",
+                "target": "soc-sensor (nic-monitor)",
+                "vswitch": "soc-vsw-victim",
+                "mode": "Hyper-V Port Mirroring Source",
+            },
         },
         {
-            "asset_id": "AST-GW-01",
+            "asset_id": "AST-GATEWAY-01",
             "name": "soc-gateway",
             "ip": "10.77.10.1 / 10.77.20.1 / 10.77.30.1",
             "os": "Ubuntu 22.04 LTS (nftables L3 Router)",
@@ -541,11 +547,15 @@ def get_assets_telemetry() -> list[dict[str, Any]]:
             "last_seen": "방금 전 (Active)",
             "status": "ONLINE",
             "mirror_status": "N/A",
+            "mirroring": {
+                "role": "Router",
+                "mode": "L3 Forwarding (nftables)",
+            },
         },
         {
-            "asset_id": "AST-SEN-01",
+            "asset_id": "AST-SENSOR-01",
             "name": "soc-sensor",
-            "ip": "10.77.10.20 (Monitor: NO IP)",
+            "ip": "10.77.10.20",
             "os": "Ubuntu 22.04 LTS (AF_PACKET)",
             "zone": "ZONE-MGMT / MONITOR",
             "role": "Suricata 8.0.6, Snort 3.12, Wazuh Agent 4.14.7",
@@ -555,9 +565,15 @@ def get_assets_telemetry() -> list[dict[str, Any]]:
             "last_seen": "방금 전 (Active)",
             "status": "ONLINE",
             "mirror_status": "Destination Promiscuous Sniffer",
+            "mirroring": {
+                "role": "Destination",
+                "source": "soc-victim (nic-victim)",
+                "vswitch": "soc-vsw-victim",
+                "mode": "Hyper-V Port Mirroring Destination (Promiscuous)",
+            },
         },
         {
-            "asset_id": "AST-ATK-01",
+            "asset_id": "AST-ATTACKER-01",
             "name": "soc-attacker",
             "ip": "10.77.20.20",
             "os": "Kali Linux 2024.x Rolling",
@@ -569,6 +585,10 @@ def get_assets_telemetry() -> list[dict[str, Any]]:
             "last_seen": "방금 전 (Active)",
             "status": "MONITORED",
             "mirror_status": "Blocked from MGMT Network",
+            "mirroring": {
+                "role": "None",
+                "mode": "Attack Traffic Source",
+            },
         },
         {
             "asset_id": "AST-SIEM-01",
@@ -583,8 +603,147 @@ def get_assets_telemetry() -> list[dict[str, Any]]:
             "last_seen": "방금 전 (Active)",
             "status": "ONLINE",
             "mirror_status": "Target of Agent Events (Port 1514)",
+            "mirroring": {
+                "role": "None",
+                "mode": "SIEM Server (Wazuh 1514/TCP)",
+            },
         },
     ]
+
+
+def get_asset_detail_telemetry(identifier: str) -> dict[str, Any] | None:
+    assets = get_assets_telemetry()
+    ident = identifier.strip().lower()
+
+    # Map aliases
+    alias_map = {
+        "ast-vic-01": "ast-victim-01",
+        "ast-victim-01": "ast-victim-01",
+        "ast-sen-01": "ast-sensor-01",
+        "ast-sensor-01": "ast-sensor-01",
+        "ast-gw-01": "ast-gateway-01",
+        "ast-gateway-01": "ast-gateway-01",
+        "ast-atk-01": "ast-attacker-01",
+        "ast-attacker-01": "ast-attacker-01",
+        "ast-siem-01": "ast-siem-01",
+    }
+    ident_normalized = alias_map.get(ident, ident)
+
+    # Match asset by id, alias, name, or IP
+    matched_asset = None
+    for a in assets:
+        a_id = a["asset_id"].lower()
+        if (
+            a_id == ident
+            or a_id == ident_normalized
+            or a["name"].lower() == ident
+            or ident in a["ip"].lower()
+            or ident in a["name"].lower()
+        ):
+            matched_asset = dict(a)
+            break
+
+    # Support external node lookup
+    if not matched_asset:
+        matched_asset = {
+            "asset_id": f"EXT-{ident.replace('.', '-')}",
+            "name": f"외부 노드 ({identifier})",
+            "ip": identifier,
+            "os": "Unknown / External Host",
+            "zone": "EXTERNAL WAN",
+            "role": "External Network Endpoint / Threat Source",
+            "risk_score": 90 if any(k in identifier for k in ("198.51.100", "45.154", "185.220")) else 40,
+            "risk_level": "CRITICAL" if any(k in identifier for k in ("198.51.100", "45.154", "185.220")) else "MEDIUM",
+            "open_alerts": 0,
+            "last_seen": "최근 관측",
+            "status": "MONITORED",
+            "mirror_status": "Monitored via Gateway Router / EVE",
+            "mirroring": {
+                "role": "External",
+                "mode": "External WAN Node",
+            },
+        }
+
+    # Fetch live correlated alerts for this asset
+    alerts = load_normalized_alerts()
+    target_ip = matched_asset["ip"].split()[0].split('/')[0]
+
+    related_alerts = []
+    for a in alerts:
+        if identifier in (a.src_ip, a.dst_ip) or target_ip in (a.src_ip, a.dst_ip):
+            ts_str = a.timestamp.strftime("%Y-%m-%d %H:%M:%S") if hasattr(a.timestamp, "strftime") else str(a.timestamp)[:19]
+            related_alerts.append({
+                "id": a.id,
+                "timestamp": ts_str,
+                "engine": a.engine.value.upper(),
+                "severity": a.severity.value,
+                "signature": a.signature,
+                "src_ip": a.src_ip,
+                "dst_ip": a.dst_ip,
+                "src_port": a.src_port,
+                "dst_port": a.dst_port,
+                "protocol": a.protocol,
+                "category": a.category,
+                "mitre_technique": a.mitre_technique,
+            })
+            if len(related_alerts) >= 50:
+                break
+
+    matched_asset["open_alerts"] = len(related_alerts)
+    matched_asset["recent_alerts"] = related_alerts[:15]
+
+    # Hyper-V & Zone specific architecture details from AGENTS.md
+    if "10.77.30.20" in matched_asset["ip"]:
+        matched_asset["hyperv_vswitch"] = "soc-vsw-victim (Internal Isolated 10.77.30.0/24)"
+        matched_asset["port_mirror_role"] = "Source (Mirrored to soc-sensor nic-monitor)"
+        matched_asset["mirroring"] = {
+            "role": "Source",
+            "target": "soc-sensor (nic-monitor)",
+            "vswitch": "soc-vsw-victim",
+            "mode": "Hyper-V Port Mirroring Source",
+        }
+        matched_asset["open_services"] = ["TCP 3000 (OWASP JuiceShop Web)", "TCP 22 (OpenSSH)"]
+        matched_asset["wazuh_agent"] = "Installed (soc-victim Agent ID: 002, Active)"
+    elif "10.77.20.20" in matched_asset["ip"]:
+        matched_asset["hyperv_vswitch"] = "soc-vsw-attack (Internal Isolated 10.77.20.0/24)"
+        matched_asset["port_mirror_role"] = "None (Attack Traffic Source)"
+        matched_asset["mirroring"] = {
+            "role": "None",
+            "mode": "Attack Traffic Source",
+        }
+        matched_asset["open_services"] = ["Nmap 7.94", "Hydra Brute-force", "Curl/Wget CLI Tooling"]
+        matched_asset["wazuh_agent"] = "Not Installed (Untrusted Red-Team VM)"
+    elif "10.77.10.20" in matched_asset["ip"]:
+        matched_asset["hyperv_vswitch"] = "soc-vsw-mgmt & soc-vsw-victim (Promiscuous Monitor)"
+        matched_asset["port_mirror_role"] = "Destination Sniffer (eth1 promiscuous, NO L3 IP)"
+        matched_asset["mirroring"] = {
+            "role": "Destination",
+            "source": "soc-victim (nic-victim)",
+            "vswitch": "soc-vsw-victim",
+            "mode": "Hyper-V Port Mirroring Destination (Promiscuous)",
+        }
+        matched_asset["open_services"] = ["Suricata 8.0.6 (AF_PACKET)", "Snort 3.12.2", "Wazuh Agent 4.14.7"]
+        matched_asset["wazuh_agent"] = "Installed (soc-sensor Agent ID: 001, Active)"
+    elif "10.77.10.1" in matched_asset["ip"]:
+        matched_asset["hyperv_vswitch"] = "soc-vsw-mgmt, soc-vsw-attack, soc-vsw-victim (Tri-homed Router)"
+        matched_asset["port_mirror_role"] = "L3 Gateway Router / nftables Firewall"
+        matched_asset["mirroring"] = {
+            "role": "Router",
+            "mode": "L3 Forwarding (nftables)",
+        }
+        matched_asset["open_services"] = ["nftables v1.0.2", "Linux IP Forwarding", "Stateful Conntrack"]
+        matched_asset["wazuh_agent"] = "System Journal Log Shipping"
+    else:
+        matched_asset["hyperv_vswitch"] = "External / Virtual Network"
+        matched_asset["port_mirror_role"] = "Captured via Mirrored Egress/Ingress"
+        matched_asset["mirroring"] = {
+            "role": "Captured",
+            "mode": "Captured via Mirrored Egress/Ingress",
+        }
+        matched_asset["open_services"] = ["HTTP / TCP"]
+        matched_asset["wazuh_agent"] = "N/A"
+
+    return matched_asset
 
 
 def get_sensors_telemetry() -> list[dict[str, Any]]:

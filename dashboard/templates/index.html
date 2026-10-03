@@ -716,7 +716,7 @@
             </div>
 
             <!-- Alerts Badge -->
-            <div class="flex items-center gap-1 px-2 py-1 bg-red-950/40 border border-red-800/40 text-red-300 rounded-lg font-mono text-[11px]">
+            <div class="flex items-center gap-1 px-2 py-1 bg-red-950/40 border border-red-800/40 text-red-300 rounded-lg font-mono text-[11px] cursor-pointer hover:border-red-600 transition" onclick="switchView('monitor', 'events')" title="실시간 보안 이벤트 목록으로 이동">
                 <span>Alerts:</span>
                 <span id="header-alert-count" class="font-bold text-red-400">84</span>
             </div>
@@ -749,12 +749,12 @@
             </div>
 
             <!-- Notification Bell Icon (DSPM style) -->
-            <button class="w-7 h-7 rounded-lg bg-[#1a1e2b] hover:bg-[#20273a] border border-[#2c3347] text-slate-300 flex items-center justify-center text-xs transition" title="알림 센터">
+            <button onclick="openNotificationsModal()" class="w-7 h-7 rounded-lg bg-[#1a1e2b] hover:bg-[#20273a] border border-[#2c3347] text-slate-300 flex items-center justify-center text-xs transition cursor-pointer" title="실시간 알림 및 감사 기록">
                 <span>🔔</span>
             </button>
 
             <!-- Language / Globe Icon (DSPM style) -->
-            <button class="w-7 h-7 rounded-lg bg-[#1a1e2b] hover:bg-[#20273a] border border-[#2c3347] text-slate-300 flex items-center justify-center text-xs transition" title="다국어 설정">
+            <button onclick="switchView('monitor', 'threat_overview'); setTimeout(() => fetchMitreMatrix(), 60);" class="w-7 h-7 rounded-lg bg-[#1a1e2b] hover:bg-[#20273a] border border-[#2c3347] text-slate-300 flex items-center justify-center text-xs transition cursor-pointer" title="MITRE ATT&amp;CK 위협 매트릭스">
                 <span>🌐</span>
             </button>
 
@@ -802,9 +802,9 @@
         <div class="flex items-center gap-3">
             <div class="flex items-center gap-1 text-[11px]">
                 <span class="text-slate-400">데이터 소스:</span>
-                <span class="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px]">Suricata 8.0.6 (AF_PACKET)</span>
-                <span class="px-1.5 py-0.2 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 text-[10px]">Snort 3.12 (libDAQ)</span>
-                <span class="px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 text-[10px]">Wazuh 4.14.7 (SIEM)</span>
+                <span onclick="openEngineRules('suricata')" class="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] cursor-pointer hover:underline" title="Suricata 8.0.6 탐지 규칙 보기">Suricata 8.0.6 (AF_PACKET)</span>
+                <span onclick="openEngineRules('snort')" class="px-1.5 py-0.2 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 text-[10px] cursor-pointer hover:underline" title="Snort 3.12 탐지 규칙 보기">Snort 3.12 (libDAQ)</span>
+                <span onclick="openEngineRules('wazuh')" class="px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 text-[10px] cursor-pointer hover:underline" title="Wazuh SIEM 규칙 보기">Wazuh 4.14.7 (SIEM)</span>
             </div>
             <button onclick="showAppliedChangesModal()" class="px-2 py-0.5 text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded transition">
                 적용 내역 보기
@@ -861,7 +861,7 @@
                         <span class="flex items-center gap-1.5">
                             <span class="text-blue-400">🛡️</span> 엔진 및 센서 가동
                         </span>
-                        <span class="text-slate-400 text-[10px] cursor-pointer">▾</span>
+                        <span class="text-slate-400 text-[10px] cursor-pointer hover:text-sky-300 transition" onclick="switchView('overview', 'sensors')" title="보안 센서 상태 상세 보기">▾</span>
                     </div>
                     <div class="space-y-1.5 text-[10px] font-mono">
                         <!-- Suricata 8.0.6 -->
@@ -978,7 +978,7 @@
                 <!-- 1.0 Real SOC 4-Card Top Statistics Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <!-- Card 1: 총 분석 패킷 수 -->
-                    <div class="dspm-card p-4 flex flex-col justify-between">
+                    <div class="dspm-card p-4 flex flex-col justify-between cursor-pointer hover:border-blue-500/70 transition" onclick="switchView('monitor', 'traffic')" title="트래픽 모니터링 상세 보기">
                         <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
                             <span>총 분석 패킷 수</span>
                             <span class="text-blue-400 text-sm">📦</span>
@@ -994,7 +994,7 @@
                     </div>
 
                     <!-- Card 2: 탐지된 보안 이벤트 -->
-                    <div class="dspm-card p-4 flex flex-col justify-between">
+                    <div class="dspm-card p-4 flex flex-col justify-between cursor-pointer hover:border-emerald-500/70 transition" onclick="switchView('monitor', 'events')" title="실시간 보안 이벤트 목록 보기">
                         <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
                             <span>탐지된 보안 이벤트</span>
                             <span class="text-emerald-400 text-sm">⚡</span>
@@ -1010,7 +1010,7 @@
                     </div>
 
                     <!-- Card 3: 실시간 처리율 (EPS) -->
-                    <div class="dspm-card p-4 flex flex-col justify-between">
+                    <div class="dspm-card p-4 flex flex-col justify-between cursor-pointer hover:border-amber-500/70 transition" onclick="switchView('monitor', 'traffic')" title="실시간 처리율 상세 보기">
                         <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
                             <span>실시간 처리율 (EPS)</span>
                             <span class="text-amber-400 text-sm">📊</span>
@@ -1029,7 +1029,7 @@
                     </div>
 
                     <!-- Card 4: 3-Zone 격리 자산 현황 -->
-                    <div class="dspm-card p-4 flex flex-col justify-between">
+                    <div class="dspm-card p-4 flex flex-col justify-between cursor-pointer hover:border-purple-500/70 transition" onclick="switchView('assets', 'list')" title="자산 인벤토리 상세 보기">
                         <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
                             <span>3-Zone 격리 자산 현황</span>
                             <span class="text-purple-400 text-sm">🛡️</span>
@@ -1075,17 +1075,16 @@
                         <button class="dspm-pill active" onclick="setQuickTactic('T1190')">웹 취약점 (T1190)</button>
                         <button class="dspm-pill" onclick="setQuickTactic('T1059')">명령 실행 (T1059)</button>
                         <button class="dspm-pill active" onclick="setQuickTactic('T1071')">C2 통신 (T1071)</button>
-                        <button class="dspm-pill active" onclick="setQuickTactic('T1562')">방어 우회 (T1562)</button>
-                        <button class="dspm-pill">MITRE v19.2</button>
-                        <button class="dspm-pill">ISMS-P / SOC 2</button>
-                        <button class="dspm-pill">전체 전술 ▾</button>
+                        <button class="dspm-pill cursor-pointer" onclick="switchView('monitor', 'threat_overview'); setTimeout(() => fetchMitreMatrix(), 60);" title="MITRE ATT&amp;CK v19.2 매트릭스 보기">MITRE v19.2</button>
+                        <button class="dspm-pill cursor-pointer" onclick="switchView('reports', 'audit'); setTimeout(() => loadReportView('audit'), 60);" title="ISMS-P / SOC 2 감사 보고서 보기">ISMS-P / SOC 2</button>
+                        <button class="dspm-pill cursor-pointer" onclick="switchView('detection', 'rules')" title="전체 탐지 규칙 보기">전체 전술 ▾</button>
                     </div>
                 </div>
 
                 <!-- 1.1 최상단 실시간 SOC KPI 카드 그리드 (Prompt Section 4.1) -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 font-mono text-xs">
                     <!-- CRITICAL -->
-                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-red-500 flex flex-col justify-between">
+                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-red-500 flex flex-col justify-between cursor-pointer hover:border-slate-500 transition" onclick="switchView('monitor', 'events'); setTimeout(() => { const el = document.getElementById('filter-severity'); if (el) { el.value='CRITICAL'; applyGlobalFilters(); } }, 60);" title="심각 경보 목록 보기">
                         <div class="flex justify-between items-center text-[10px] text-slate-400">
                             <span class="font-bold tracking-wider">CRITICAL SEVERITY</span>
                             <span class="text-red-400 font-sans">긴급</span>
@@ -1095,7 +1094,7 @@
                     </div>
 
                     <!-- HIGH -->
-                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-orange-500 flex flex-col justify-between">
+                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-orange-500 flex flex-col justify-between cursor-pointer hover:border-slate-500 transition" onclick="switchView('monitor', 'events'); setTimeout(() => { const el = document.getElementById('filter-severity'); if (el) { el.value='HIGH'; applyGlobalFilters(); } }, 60);" title="높음 경보 목록 보기">
                         <div class="flex justify-between items-center text-[10px] text-slate-400">
                             <span class="font-bold tracking-wider">HIGH</span>
                             <span class="text-orange-400 font-sans">높음</span>
@@ -1105,7 +1104,7 @@
                     </div>
 
                     <!-- OPEN INCIDENTS -->
-                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-sky-500 flex flex-col justify-between">
+                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-sky-500 flex flex-col justify-between cursor-pointer hover:border-slate-500 transition" onclick="switchView('incidents', 'queue')" title="침해사고 큐 보기">
                         <div class="flex justify-between items-center text-[10px] text-slate-400">
                             <span class="font-bold tracking-wider">CORRELATED INCIDENTS</span>
                             <span class="text-sky-400 font-sans">침해 사고</span>
@@ -1115,7 +1114,7 @@
                     </div>
 
                     <!-- BLOCKED CONNECTIONS -->
-                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-purple-500 flex flex-col justify-between">
+                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-purple-500 flex flex-col justify-between cursor-pointer hover:border-slate-500 transition" onclick="switchView('policy', 'firewall')" title="차단 방화벽 정책 보기">
                         <div class="flex justify-between items-center text-[10px] text-slate-400">
                             <span class="font-bold tracking-wider">BLOCKED</span>
                             <span class="text-purple-400 font-sans">차단 연결</span>
@@ -1125,7 +1124,7 @@
                     </div>
 
                     <!-- HITL APPROVALS -->
-                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-amber-500 flex flex-col justify-between">
+                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-amber-500 flex flex-col justify-between cursor-pointer hover:border-slate-500 transition" onclick="switchView('incidents', 'approvals')" title="HITL 격리 승인 대기열 보기">
                         <div class="flex justify-between items-center text-[10px] text-slate-400">
                             <span class="font-bold tracking-wider">HITL APPROVALS</span>
                             <span class="text-amber-400 font-sans">승인 대기</span>
@@ -1135,7 +1134,7 @@
                     </div>
 
                     <!-- ACTIVE SENSORS -->
-                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-emerald-500 flex flex-col justify-between">
+                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-emerald-500 flex flex-col justify-between cursor-pointer hover:border-slate-500 transition" onclick="switchView('system', 'sensors')" title="센서 및 시스템 상태 보기">
                         <div class="flex justify-between items-center text-[10px] text-slate-400">
                             <span class="font-bold tracking-wider">SENSORS</span>
                             <span class="text-emerald-400 font-sans">센서 정상</span>
@@ -1145,7 +1144,7 @@
                     </div>
 
                     <!-- EPS (Events Per Second) -->
-                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-cyan-500 flex flex-col justify-between">
+                    <div class="dspm-sub-card p-2.5 border-l-2 border-l-cyan-500 flex flex-col justify-between cursor-pointer hover:border-slate-500 transition" onclick="switchView('monitor', 'traffic')" title="트래픽 및 EPS 분석 보기">
                         <div class="flex justify-between items-center text-[10px] text-slate-400">
                             <span class="font-bold tracking-wider">EPS</span>
                             <span class="text-cyan-400 font-sans">초당 이벤트</span>
@@ -1285,7 +1284,7 @@
                         <div class="flex items-center justify-between border-b border-[#232734] pb-2.5 mb-2">
                             <div class="flex items-center gap-1.5 text-xs font-bold text-white">
                                 <span>보안 위협 탐지 및 요격 성공률</span>
-                                <span class="text-slate-400 cursor-pointer" title="Suricata 8.0.6 실시간 탐지 및 Gateway nftables 능동 요격 종합 성공률">ⓘ</span>
+                                <span class="text-slate-400 cursor-pointer hover:text-sky-300 transition" onclick="showToast(this.title, 'info')" title="Suricata 8.0.6 실시간 탐지 및 Gateway nftables 능동 요격 종합 성공률">ⓘ</span>
                             </div>
                             <span class="dspm-badge-blue">OPTIMAL 99.9%</span>
                         </div>
@@ -1345,17 +1344,17 @@
                         <div class="flex items-center justify-between border-b border-[#232734] pb-2.5 mb-2">
                             <div class="flex items-center gap-1.5 text-xs font-bold text-white">
                                 <span>Top 5 위협 및 방어 대상 네트워크 자산</span>
-                                <span class="text-slate-400 cursor-pointer" title="실시간 공격 트래픽 집중 및 보안 관제 핵심 자산">❓</span>
+                                <span class="text-slate-400 cursor-pointer hover:text-sky-300 transition" onclick="showToast(this.title, 'info')" title="실시간 공격 트래픽 집중 및 보안 관제 핵심 자산">❓</span>
                             </div>
-                            <div class="text-[11px] text-slate-300 bg-[#1b202e] px-2.5 py-1 rounded-md border border-[#282f40] cursor-pointer">
-                                자산별 ▾
+                            <div onclick="switchView('assets', 'list')" class="text-[11px] text-slate-300 bg-[#1b202e] hover:bg-[#282f40] px-2.5 py-1 rounded-md border border-[#282f40] cursor-pointer transition" title="자산 인벤토리 전체 목록 보기">
+                                전체 자산 ➔
                             </div>
                         </div>
 
                         <!-- Top 5 Asset Rows List -->
                         <div class="space-y-2 text-xs font-mono">
                             <!-- Row 1: soc-attacker -->
-                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-slate-600 transition">
+                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-red-500/70 cursor-pointer transition" onclick="openAssetDetailModal('10.77.20.20')" title="soc-attacker (10.77.20.20) 상세 텔레메트리 보기">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <span class="text-red-400 text-sm">🎯</span>
                                     <div class="truncate">
@@ -1379,7 +1378,7 @@
                             </div>
 
                             <!-- Row 2: soc-victim -->
-                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-slate-600 transition">
+                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-blue-500/70 cursor-pointer transition" onclick="openAssetDetailModal('10.77.30.20')" title="soc-victim (10.77.30.20) 상세 텔레메트리 보기">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <span class="text-blue-400 text-sm">🛡️</span>
                                     <div class="truncate">
@@ -1403,7 +1402,7 @@
                             </div>
 
                             <!-- Row 3: External C2 -->
-                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-slate-600 transition">
+                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-purple-500/70 cursor-pointer transition" onclick="openAssetDetailModal('198.51.100.44')" title="External C2 (198.51.100.44) 상세 텔레메트리 보기">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <span class="text-purple-400 text-sm">🌐</span>
                                     <div class="truncate">
@@ -1427,7 +1426,7 @@
                             </div>
 
                             <!-- Row 4: soc-gateway -->
-                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-slate-600 transition">
+                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-amber-500/70 cursor-pointer transition" onclick="openAssetDetailModal('10.77.10.1')" title="soc-gateway (10.77.10.1) 상세 텔레메트리 보기">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <span class="text-amber-400 text-sm">🧱</span>
                                     <div class="truncate">
@@ -1451,7 +1450,7 @@
                             </div>
 
                             <!-- Row 5: soc-sensor -->
-                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-slate-600 transition">
+                            <div class="dspm-sub-card p-2.5 flex items-center justify-between gap-3 hover:border-emerald-500/70 cursor-pointer transition" onclick="openAssetDetailModal('10.77.10.20')" title="soc-sensor (10.77.10.20) 상세 텔레메트리 보기">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <span class="text-emerald-400 text-sm">📡</span>
                                     <div class="truncate">
@@ -1478,9 +1477,12 @@
 
                     <!-- Right 5 Cols (40%): 3대 코어 보안 엔진별 탐지 기여도 -->
                     <div class="lg:col-span-5 dspm-card p-4 flex flex-col justify-between">
-                        <div class="flex items-center justify-between border-b border-[#232734] pb-2.5 mb-2">
+                        <div class="flex items-center justify-between border-b border-[#232734] pb-2.5 mb-2 cursor-pointer hover:border-slate-500 transition" onclick="switchView('detection', 'rules')" title="탐지 규칙 관리로 이동">
                             <div>
-                                <div class="text-xs font-bold text-white">3대 코어 보안 엔진별 탐지 기여도</div>
+                                <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                    <span>3대 코어 보안 엔진별 탐지 기여도</span>
+                                    <span class="text-sky-400 text-[10px] font-sans hover:underline">규칙 관리 ➔</span>
+                                </div>
                                 <div class="text-[10px] text-slate-400 font-mono">Suricata · Snort · Wazuh 다계층 방어 파이프라인</div>
                             </div>
                             <span class="dspm-badge-purple">MULTI-ENGINE</span>
@@ -1489,7 +1491,7 @@
                         <!-- Engine Breakdown Progress Bars -->
                         <div class="space-y-3.5 my-2 text-xs font-mono">
                             <!-- Suricata -->
-                            <div class="space-y-1">
+                            <div class="space-y-1 p-1 rounded hover:bg-slate-800/40 cursor-pointer transition" onclick="openEngineRules('suricata')" title="Suricata 8.0.6 탐지 규칙 (24개) 보기">
                                 <div class="flex items-center justify-between text-[11px]">
                                     <span class="text-slate-300 font-semibold flex items-center gap-1.5 font-sans">
                                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Suricata 8.0.6 (Primary IDS)
@@ -1502,7 +1504,7 @@
                             </div>
 
                             <!-- Snort -->
-                            <div class="space-y-1">
+                            <div class="space-y-1 p-1 rounded hover:bg-slate-800/40 cursor-pointer transition" onclick="openEngineRules('snort')" title="Snort 3.12 검증 규칙 (10개) 보기">
                                 <div class="flex items-center justify-between text-[11px]">
                                     <span class="text-slate-300 font-semibold flex items-center gap-1.5 font-sans">
                                         <span class="w-2 h-2 rounded-full bg-indigo-400"></span> Snort 3.12.2 (Secondary DaC)
@@ -1515,7 +1517,7 @@
                             </div>
 
                             <!-- Wazuh -->
-                            <div class="space-y-1">
+                            <div class="space-y-1 p-1 rounded hover:bg-slate-800/40 cursor-pointer transition" onclick="openEngineRules('wazuh')" title="Wazuh SIEM 상관분석 규칙 (7개) 보기">
                                 <div class="flex items-center justify-between text-[11px]">
                                     <span class="text-slate-300 font-semibold flex items-center gap-1.5 font-sans">
                                         <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Wazuh 4.14.7 (SIEM &amp; EVE Correlation)
@@ -1978,10 +1980,10 @@
                     </div>
 
                     <!-- Threat Status (Donut) -->
-                    <div class="soc-panel rounded p-3 flex flex-col">
+                    <div class="soc-panel rounded p-3 flex flex-col cursor-pointer hover:border-sky-500/60 transition group" onclick="switchView('monitor', 'threat_overview')" title="위협 분석 및 MITRE ATT&CK 전술 보기">
                         <div class="text-xs font-bold text-slate-200 font-mono mb-2 flex items-center justify-between border-b border-slate-800 pb-1.5">
-                            <span>🎯 공격 유형별 분포 (Attack Categories)</span>
-                            <span class="text-[10px] text-slate-400">MITRE Align</span>
+                            <span class="group-hover:text-sky-300 transition">🎯 공격 유형별 분포 (Attack Categories)</span>
+                            <span class="text-[10px] text-sky-400 group-hover:underline">MITRE Align &gt;</span>
                         </div>
                         <div class="h-44">
                             <canvas id="categoryChart"></canvas>
@@ -1989,10 +1991,10 @@
                     </div>
 
                     <!-- Detection Source / Engines -->
-                    <div class="soc-panel rounded p-3 flex flex-col">
+                    <div class="soc-panel rounded p-3 flex flex-col cursor-pointer hover:border-sky-500/60 transition group" onclick="switchView('detection', 'rules')" title="탐지 규칙 관리 (Detection Rules) 보기">
                         <div class="text-xs font-bold text-slate-200 font-mono mb-2 flex items-center justify-between border-b border-slate-800 pb-1.5">
-                            <span>⚡ 탐지 엔진 현황 (Detection Engines)</span>
-                            <span class="text-[10px] text-slate-400">Dual IDS + SIEM</span>
+                            <span class="group-hover:text-sky-300 transition">⚡ 탐지 엔진 현황 (Detection Engines)</span>
+                            <span class="text-[10px] text-sky-400 group-hover:underline">규칙 관리 (41) &gt;</span>
                         </div>
                         <div class="h-44">
                             <canvas id="engineChart"></canvas>
@@ -3283,6 +3285,170 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 </section>
             </div>
 
+            <!-- VIEW: DETECTION RULES MANAGEMENT (Detection-as-Code Engine) -->
+            <div id="view-detection-rules" class="hidden space-y-3 font-mono">
+                <!-- Top Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="dspm-card p-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                            <span>등록된 탐지 규칙 (DaC)</span>
+                            <span class="text-sky-400 text-sm">📜</span>
+                        </div>
+                        <div class="mt-2 flex items-baseline gap-1.5">
+                            <span id="rules-kpi-total" class="text-3xl font-extrabold text-white tracking-tight">41</span>
+                            <span class="text-xs text-slate-400 font-sans">개 룰 (100% 검증)</span>
+                        </div>
+                        <div class="mt-2 text-[10px] text-slate-400 border-t border-[#232734] pt-1.5 flex justify-between">
+                            <span>Suricata 24 · Snort 10 · Wazuh 7</span>
+                            <span class="text-emerald-400 font-bold">DaC PASS</span>
+                        </div>
+                    </div>
+
+                    <div class="dspm-card p-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                            <span>실시간 EVE 누적 매칭</span>
+                            <span class="text-red-400 text-sm">🎯</span>
+                        </div>
+                        <div class="mt-2 flex items-baseline gap-1.5">
+                            <span id="rules-kpi-hits" class="text-3xl font-extrabold text-red-400 tracking-tight">-</span>
+                            <span class="text-xs text-slate-400 font-sans">건 매칭 관측</span>
+                        </div>
+                        <div class="mt-2 text-[10px] text-slate-400 border-t border-[#232734] pt-1.5 flex justify-between">
+                            <span>실측 EVE/Snort 로그 상관분석</span>
+                            <span class="text-sky-400 font-mono">Real Telemetry</span>
+                        </div>
+                    </div>
+
+                    <div class="dspm-card p-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                            <span>보안 엔진 버전 기준선</span>
+                            <span class="text-emerald-400 text-sm">⚙️</span>
+                        </div>
+                        <div class="mt-2 text-xs text-slate-200 space-y-1">
+                            <div class="flex justify-between"><span>Suricata:</span><b class="text-emerald-400">8.0.6 (AF_PACKET)</b></div>
+                            <div class="flex justify-between"><span>Snort:</span><b class="text-indigo-400">3.12.2.0 (libDAQ 3.0.27)</b></div>
+                        </div>
+                        <div class="mt-2 text-[10px] text-slate-400 border-t border-[#232734] pt-1.5 flex justify-between">
+                            <span>Wazuh SIEM: 4.14.7</span>
+                            <span class="text-purple-400 font-mono">Pinned Baseline</span>
+                        </div>
+                    </div>
+
+                    <div class="dspm-card p-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold">
+                            <span>MITRE ATT&amp;CK 커버리지</span>
+                            <span class="text-yellow-400 text-sm">🏷️</span>
+                        </div>
+                        <div class="mt-2 flex flex-wrap gap-1">
+                            <span class="px-1.5 py-0.5 rounded bg-yellow-950/60 text-yellow-300 border border-yellow-800 text-[10px] font-bold">T1046 (Scan)</span>
+                            <span class="px-1.5 py-0.5 rounded bg-yellow-950/60 text-yellow-300 border border-yellow-800 text-[10px] font-bold">T1190 (Web)</span>
+                            <span class="px-1.5 py-0.5 rounded bg-yellow-950/60 text-yellow-300 border border-yellow-800 text-[10px] font-bold">T1110 (Auth)</span>
+                            <span class="px-1.5 py-0.5 rounded bg-yellow-950/60 text-yellow-300 border border-yellow-800 text-[10px] font-bold">T1071 (C2)</span>
+                        </div>
+                        <div class="mt-2 text-[10px] text-slate-400 border-t border-[#232734] pt-1.5 flex justify-between">
+                            <span>공격 라이프사이클 전 단계</span>
+                            <span class="text-yellow-400 font-bold">v19.2 Mapped</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rules Engine Controls & Filter Bar -->
+                <div class="soc-panel rounded p-3 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                        <!-- Engine Filter Tabs -->
+                        <div class="inline-flex rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-xs font-sans">
+                            <button onclick="filterRulesByEngine('ALL')" id="tab-rule-engine-all" class="rule-engine-tab px-3 py-1 rounded-md bg-sky-600 text-white font-bold transition">
+                                전체 규칙 (41)
+                            </button>
+                            <button onclick="filterRulesByEngine('suricata')" id="tab-rule-engine-suricata" class="rule-engine-tab px-3 py-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                                Suricata 8.0.6 (24)
+                            </button>
+                            <button onclick="filterRulesByEngine('snort')" id="tab-rule-engine-snort" class="rule-engine-tab px-3 py-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                                Snort 3.12 (10)
+                            </button>
+                            <button onclick="filterRulesByEngine('wazuh')" id="tab-rule-engine-wazuh" class="rule-engine-tab px-3 py-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                                Wazuh SIEM (7)
+                            </button>
+                        </div>
+
+                        <!-- Count badge -->
+                        <span id="rules-filtered-count" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-sky-400 border border-slate-700 font-bold">
+                            41건 표시
+                        </span>
+                    </div>
+
+                    <!-- Search & Filter Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <!-- Stage Selector -->
+                            <select id="rule-stage-select" onchange="renderDetectionRules()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1 text-slate-200 text-xs">
+                                <option value="ALL">전체 전술단계 (All Stages)</option>
+                                <option value="Reconnaissance">Reconnaissance (정찰/스캔)</option>
+                                <option value="Initial Access">Initial Access (초기 침투/웹공격)</option>
+                                <option value="Credential Access">Credential Access (계정 탈취/무차별 대입)</option>
+                                <option value="Command and Control">Command and Control (C2/역방향 셸)</option>
+                                <option value="Impact">Impact / DoS (서비스 거부)</option>
+                            </select>
+
+                            <!-- Severity Selector -->
+                            <select id="rule-sev-select" onchange="renderDetectionRules()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1 text-slate-200 text-xs">
+                                <option value="ALL">위험도: 전체 (All)</option>
+                                <option value="CRITICAL">심각 (Critical)</option>
+                                <option value="HIGH">높음 (High)</option>
+                                <option value="MEDIUM">보통 (Medium)</option>
+                                <option value="LOW">낮음 (Low)</option>
+                                <option value="INFO">정보 (Info)</option>
+                            </select>
+                        </div>
+
+                        <!-- Search Box -->
+                        <div class="flex items-center gap-1.5 flex-1 max-w-md">
+                            <input type="text" id="rule-search-input" oninput="renderDetectionRules()" placeholder="SID, 시그니처명, MITRE TTP (T1046 등), 프로토콜, 파일 경로..." class="w-full px-3 py-1 bg-slate-900 border border-slate-700 rounded text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 text-xs">
+                            <button onclick="renderDetectionRules()" class="px-2.5 py-1 bg-sky-700 hover:bg-sky-600 text-white rounded font-medium transition cursor-pointer">
+                                검색
+                            </button>
+                            <button onclick="document.getElementById('rule-search-input').value=''; document.getElementById('rule-stage-select').value='ALL'; document.getElementById('rule-sev-select').value='ALL'; filterRulesByEngine('ALL');" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 transition" title="필터 초기화">
+                                ↺
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rules Table -->
+                <div class="soc-panel rounded overflow-hidden">
+                    <div class="soc-panel-header px-3 py-2 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-white">📜 실시간 탐지 규칙 목록 (Active Detection Rules Table)</span>
+                            <span class="text-[10px] text-slate-400 font-sans">규칙 행 클릭 시 원문 구문 및 상세 정보 표시</span>
+                        </div>
+                        <span class="text-[10px] text-emerald-400 font-mono">Engine: Online (Live Hits Sync)</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left font-mono soc-table text-xs">
+                            <thead>
+                                <tr>
+                                    <th>엔진</th>
+                                    <th>SID</th>
+                                    <th>위험도</th>
+                                    <th>탐지 시그니처 (규칙명)</th>
+                                    <th>방향 / 프로토콜</th>
+                                    <th>MITRE ATT&amp;CK</th>
+                                    <th>실시간 실측</th>
+                                    <th>소스 파일:라인</th>
+                                    <th>상세</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detection-rules-tbody" class="divide-y divide-slate-800/60 text-slate-300">
+                                <tr>
+                                    <td colspan="9" class="text-center py-6 text-slate-500">탐지 규칙을 로딩 중입니다...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- VIEW 8: POLICY MONITORING (Prompt Section 14 & Reference Image 5) -->
             <div id="view-policy" class="hidden space-y-3">
                 <div class="soc-panel rounded overflow-hidden">
@@ -4282,6 +4448,229 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
         </div>
     </div>
 
+    <!-- RULE INSPECTOR MODAL -->
+    <div id="ruleInspectorModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 font-mono">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl relative max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">📜</span>
+                        <h3 id="rule-modal-title" class="text-base font-bold text-white">Rule Details</h3>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-0.5">Detection-as-Code (DaC) Rule Specification</div>
+                </div>
+                <button onclick="closeRuleDetailModal()" class="text-slate-400 hover:text-white p-1 rounded-lg text-lg cursor-pointer">✕</button>
+            </div>
+
+            <div class="overflow-y-auto space-y-4 flex-1 pr-1 text-xs">
+                <!-- Metadata Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">엔진 &amp; 버전</div>
+                        <div id="rule-modal-engine" class="text-sky-300 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">SID &amp; Revision</div>
+                        <div class="text-white font-bold text-xs mt-0.5">SID <span id="rule-modal-sid">-</span> (rev:<span id="rule-modal-rev">-</span>)</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">동작 (Action)</div>
+                        <div id="rule-modal-action" class="text-emerald-400 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">프로토콜</div>
+                        <div id="rule-modal-proto" class="text-amber-400 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">출발지 (Source)</div>
+                        <div id="rule-modal-src" class="text-slate-300 font-mono text-xs mt-0.5">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">목적지 (Destination)</div>
+                        <div id="rule-modal-dst" class="text-slate-300 font-mono text-xs mt-0.5">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">MITRE ATT&amp;CK 기법</div>
+                        <div id="rule-modal-mitre" class="text-yellow-400 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">파일 소스 위치</div>
+                        <div id="rule-modal-file" class="text-sky-400 font-mono text-xs mt-0.5">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">실제 관측 Hit 통계</div>
+                        <div id="rule-modal-hits" class="text-red-400 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                </div>
+
+                <!-- Raw Rule Syntax Block -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>규칙 원본 정의 (Raw Rule Syntax)</span>
+                        <span class="text-emerald-400 font-bold">✓ DaC Syntax Verified</span>
+                    </div>
+                    <div class="bg-black/80 border border-slate-800 rounded-lg p-3 overflow-x-auto text-[11px] text-emerald-400 font-mono leading-relaxed select-text">
+                        <pre id="rule-modal-raw" class="whitespace-pre-wrap break-all"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
+                <button id="rule-modal-filter-btn" onclick="pivotCurrentRuleToEvents()" class="px-3.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                    <span>📡 이 규칙 관련 EVE 보안 이벤트 조회</span>
+                </button>
+                <button onclick="closeRuleDetailModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition cursor-pointer">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASSET DETAIL MODAL -->
+    <div id="assetDetailModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 font-mono">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full p-6 space-y-4 shadow-2xl relative max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🖥️</span>
+                        <h3 id="asset-modal-title" class="text-base font-bold text-white">Asset Telemetry</h3>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-0.5">Hyper-V Virtual Network &amp; Host Telemetry</div>
+                </div>
+                <button onclick="closeAssetDetailModal()" class="text-slate-400 hover:text-white p-1 rounded-lg text-lg cursor-pointer">✕</button>
+            </div>
+
+            <div class="overflow-y-auto space-y-4 flex-1 pr-1 text-xs">
+                <!-- Top Asset Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">자산 ID</div>
+                        <div id="asset-modal-id" class="text-sky-300 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">격리 Zone</div>
+                        <div id="asset-modal-zone" class="text-purple-300 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">운영체제 (OS)</div>
+                        <div id="asset-modal-os" class="text-slate-300 text-xs mt-0.5 truncate">-</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-950/60 border border-slate-800">
+                        <div class="text-[10px] text-slate-500 uppercase font-bold">위험도 (Risk Score)</div>
+                        <div id="asset-modal-risk" class="text-red-400 font-bold text-xs mt-0.5">-</div>
+                    </div>
+                </div>
+
+                <!-- Network & Hyper-V Binding -->
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                    <div class="text-[11px] font-bold text-white flex items-center justify-between">
+                        <span>🔌 가상 네트워크 및 Hyper-V vSwitch 아키텍처</span>
+                        <span class="text-emerald-400 font-bold text-[10px]">AGENTS.md Contract Baseline</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                        <div><span class="text-slate-500">역할 (Role):</span> <span id="asset-modal-role" class="text-slate-200 font-semibold">-</span></div>
+                        <div><span class="text-slate-500">vSwitch:</span> <span id="asset-modal-switch" class="text-sky-300 font-mono">-</span></div>
+                        <div><span class="text-slate-500">Port Mirroring:</span> <span id="asset-modal-mirror" class="text-emerald-300 font-mono">-</span></div>
+                        <div><span class="text-slate-500">Wazuh Agent:</span> <span id="asset-modal-wazuh" class="text-indigo-300 font-mono">-</span></div>
+                    </div>
+                    <div class="pt-1.5 border-t border-slate-800/80 flex items-center gap-2">
+                        <span class="text-slate-500 text-[10px]">활성 서비스:</span>
+                        <div id="asset-modal-services" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- Correlated Security Alerts -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-bold text-white">⚠️ 이 자산 관련 실시간 탐지 경보 (Correlated Alerts)</span>
+                        <span id="asset-modal-alerts-count" class="text-red-400 font-bold text-[10px]">-</span>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-800 rounded-lg">
+                        <table class="w-full text-left font-mono soc-table text-[11px]">
+                            <thead>
+                                <tr>
+                                    <th>발생 시각</th>
+                                    <th>위험도</th>
+                                    <th>시그니처명</th>
+                                    <th>통신 방향</th>
+                                    <th>센서</th>
+                                </tr>
+                            </thead>
+                            <tbody id="asset-modal-alerts-tbody" class="divide-y divide-slate-800/60 text-slate-300">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-slate-500">조회 중...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button id="asset-modal-pivot-events" onclick="pivotCurrentAssetToEvents()" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <span>📡 관련 이벤트 전체 보기</span>
+                    </button>
+                    <button id="asset-modal-pivot-traffic" onclick="pivotCurrentAssetToTraffic()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-semibold text-xs transition cursor-pointer">
+                        <span>📈 트래픽 분석 보기</span>
+                    </button>
+                </div>
+                <button onclick="closeAssetDetailModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition cursor-pointer">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS & AUDIT MODAL -->
+    <div id="notificationsModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 font-mono">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-3xl w-full p-6 space-y-4 shadow-2xl relative max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🔔</span>
+                    <div>
+                        <h3 class="text-base font-bold text-white">운영 알림 및 감사 기록 (Audit &amp; Notifications)</h3>
+                        <div class="text-xs text-slate-400">실시간 보안 감사 로그 및 시스템 알림 피드</div>
+                    </div>
+                </div>
+                <button onclick="closeNotificationsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg text-lg cursor-pointer">✕</button>
+            </div>
+
+            <div class="overflow-y-auto space-y-3 flex-1 pr-1 text-xs">
+                <div class="border border-slate-800 rounded-lg overflow-hidden">
+                    <table class="w-full text-left font-mono soc-table text-xs">
+                        <thead>
+                            <tr>
+                                <th>시각</th>
+                                <th>유형</th>
+                                <th>행위 (Action)</th>
+                                <th>담당자</th>
+                                <th>결과</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notifications-modal-tbody" class="divide-y divide-slate-800/60 text-slate-300">
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-slate-500">알림을 불러오는 중입니다...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-3 flex justify-end">
+                <button onclick="closeNotificationsModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition cursor-pointer">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-16 right-6 z-50 space-y-2 pointer-events-none"></div>
 
@@ -4341,7 +4730,10 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 { id: 'interfaces', name: '인터페이스 (Interfaces)', icon: '🔌' }
             ],
             'detection': [
-                { id: 'rules', name: '탐지 규칙 (IDS Rules)', icon: '📜' }
+                { id: 'rules', name: '전체 탐지 규칙 (All: 41)', icon: '📜' },
+                { id: 'suricata', name: 'Suricata 8.0.6 (24)', icon: '🛡️' },
+                { id: 'snort', name: 'Snort 3.12 (10)', icon: '⚡' },
+                { id: 'wazuh', name: 'Wazuh SIEM (7)', icon: '👁️' }
             ],
             'ai': [
                 { id: 'analysis', name: 'AI 침해사고 분석', icon: '🤖' },
@@ -4480,7 +4872,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 'view-dashboard', 'view-traffic-analysis', 'view-threat-overview',
                 'view-interfaces', 'view-attack-map', 'view-incidents',
                 'view-ai-analysis', 'view-policy', 'view-assets',
-                'view-system', 'view-events', 'view-reports'
+                'view-system', 'view-events', 'view-reports', 'view-detection-rules'
             ];
             viewPanels.forEach(id => {
                 const el = document.getElementById(id);
@@ -4550,9 +4942,14 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 if (el) el.classList.remove('hidden');
                 setTimeout(() => { fetchInterfaces(); }, 50);
             } else if (topMenu === 'detection') {
-                const el = document.getElementById('view-policy');
+                const el = document.getElementById('view-detection-rules');
                 if (el) el.classList.remove('hidden');
-                setTimeout(() => { fetchPolicies(); }, 50);
+                const engine = (subMenu && ['suricata', 'snort', 'wazuh'].includes(subMenu)) ? subMenu : 'ALL';
+                setTimeout(() => {
+                    fetchDetectionRules(engine).then(() => {
+                        if (engine !== 'ALL') filterRulesByEngine(engine);
+                    });
+                }, 50);
             } else if (topMenu === 'ai') {
                 const el = document.getElementById('view-ai-analysis');
                 if (el) el.classList.remove('hidden');
@@ -4827,6 +5224,272 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
             }
         }
 
+        // Detection-as-Code (DaC) Rules State & Fetching
+        let allDetectionRules = [];
+        let currentEngineFilter = 'ALL';
+
+        async function fetchDetectionRules(engine = null) {
+            try {
+                const targetEngine = (engine && engine !== 'ALL') ? engine : currentEngineFilter;
+                const url = (targetEngine && targetEngine !== 'ALL') ? `/api/rules/${targetEngine.toLowerCase()}` : '/api/rules';
+                const res = await fetch(url);
+                if (!res.ok) return;
+                const data = await res.json();
+                allDetectionRules = data.rules || [];
+
+                const totalEl = document.getElementById('rules-kpi-total');
+                if (totalEl) totalEl.textContent = data.total_rules || allDetectionRules.length;
+
+                const hitsEl = document.getElementById('rules-kpi-hits');
+                if (hitsEl) {
+                    const totalHits = allDetectionRules.reduce((sum, r) => sum + (r.hits || 0), 0);
+                    hitsEl.textContent = totalHits.toLocaleString() + '건';
+                }
+
+                renderDetectionRules();
+            } catch (err) {
+                console.error('Error fetching detection rules:', err);
+            }
+        }
+
+        function filterRulesByEngine(engine) {
+            currentEngineFilter = engine;
+            document.querySelectorAll('.rule-engine-tab').forEach(btn => {
+                btn.className = 'rule-engine-tab px-3 py-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`tab-rule-engine-${engine.toLowerCase()}`);
+            if (activeBtn) {
+                activeBtn.className = 'rule-engine-tab px-3 py-1 rounded-md bg-sky-600 text-white font-bold transition cursor-pointer';
+            }
+            renderDetectionRules();
+        }
+
+        function renderDetectionRules() {
+            const tbody = document.getElementById('detection-rules-tbody');
+            if (!tbody) return;
+
+            const searchVal = (document.getElementById('rule-search-input')?.value || '').toLowerCase().trim();
+            const stageVal = document.getElementById('rule-stage-select')?.value || 'ALL';
+            const sevVal = document.getElementById('rule-sev-select')?.value || 'ALL';
+
+            let filtered = allDetectionRules;
+            if (currentEngineFilter && currentEngineFilter !== 'ALL') {
+                filtered = filtered.filter(r => r.engine.toLowerCase() === currentEngineFilter.toLowerCase());
+            }
+            if (stageVal !== 'ALL') {
+                filtered = filtered.filter(r => (r.stage || '').toLowerCase() === stageVal.toLowerCase());
+            }
+            if (sevVal !== 'ALL') {
+                filtered = filtered.filter(r => (r.severity || '').toLowerCase() === sevVal.toLowerCase());
+            }
+            if (searchVal) {
+                filtered = filtered.filter(r =>
+                    String(r.sid).includes(searchVal) ||
+                    (r.msg || '').toLowerCase().includes(searchVal) ||
+                    (r.ko_title || '').toLowerCase().includes(searchVal) ||
+                    (r.mitre_id || '').toLowerCase().includes(searchVal) ||
+                    (r.file || '').toLowerCase().includes(searchVal) ||
+                    (r.protocol || '').toLowerCase().includes(searchVal)
+                );
+            }
+
+            const countBadge = document.getElementById('rules-filtered-count');
+            if (countBadge) countBadge.textContent = `${filtered.length}건 표시`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center py-6 text-slate-500">조건에 부합하는 탐지 규칙이 없습니다.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => {
+                const engineBadge = r.engine === 'Suricata'
+                    ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-700/60">Suricata 8.0.6</span>'
+                    : (r.engine === 'Snort'
+                        ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-950/70 text-indigo-300 border border-indigo-700/60">Snort 3.12</span>'
+                        : '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-950/70 text-purple-300 border border-purple-700/60">Wazuh SIEM</span>');
+
+                const sevClass = r.severity === 'CRITICAL' ? 'text-red-400 bg-red-950/60 border-red-800/60'
+                    : (r.severity === 'HIGH' ? 'text-orange-400 bg-orange-950/60 border-orange-800/60'
+                    : (r.severity === 'MEDIUM' ? 'text-yellow-400 bg-yellow-950/60 border-yellow-800/60'
+                    : 'text-sky-300 bg-sky-950/60 border-sky-800/60'));
+
+                const hitsBadge = r.hits > 0
+                    ? `<span class="px-1.5 py-0.5 rounded bg-red-950/80 text-red-400 border border-red-800 font-bold">${r.hits}건 실측</span>`
+                    : '<span class="text-slate-500 text-[10px]">0건 (대기)</span>';
+
+                return `
+                    <tr class="hover:bg-slate-800/60 transition cursor-pointer" onclick="openRuleDetailModal('${r.id}')">
+                        <td>${engineBadge}</td>
+                        <td class="font-bold text-sky-400">SID ${r.sid}</td>
+                        <td><span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${sevClass}">${r.severity}</span></td>
+                        <td>
+                            <div class="font-semibold text-slate-200">${r.msg}</div>
+                            <div class="text-[11px] text-slate-400 font-sans">${r.ko_title !== r.msg ? r.ko_title : r.classtype}</div>
+                        </td>
+                        <td class="text-slate-300 text-[11px]"><span class="font-bold text-amber-400">${r.protocol}</span> <span class="text-slate-400">${r.source} ➔ ${r.destination}</span></td>
+                        <td>${r.mitre_id ? `<span class="px-1.5 py-0.5 rounded bg-yellow-950/60 text-yellow-300 border border-yellow-800 text-[10px] font-bold">${r.mitre_id}</span>` : '<span class="text-slate-600">-</span>'}</td>
+                        <td class="text-center">${hitsBadge}</td>
+                        <td class="text-slate-400 text-[10px] font-mono">${r.file}:${r.line || ''}</td>
+                        <td>
+                            <button onclick="event.stopPropagation(); openRuleDetailModal('${r.id}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] transition cursor-pointer">
+                                보기 🔍
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openRuleDetailModal(ruleId) {
+            const rule = allDetectionRules.find(r => r.id === ruleId || String(r.sid) === String(ruleId));
+            if (!rule) return;
+            window.currentModalRule = rule;
+
+            document.getElementById('rule-modal-title').textContent = `[${rule.engine}] SID ${rule.sid} - ${rule.msg}`;
+            document.getElementById('rule-modal-engine').textContent = `${rule.engine} (${rule.engine_version})`;
+            document.getElementById('rule-modal-sid').textContent = rule.sid;
+            document.getElementById('rule-modal-rev').textContent = rule.rev;
+            document.getElementById('rule-modal-action').textContent = rule.action;
+            document.getElementById('rule-modal-proto').textContent = rule.protocol;
+            document.getElementById('rule-modal-src').textContent = rule.source;
+            document.getElementById('rule-modal-dst').textContent = rule.destination;
+            document.getElementById('rule-modal-mitre').textContent = rule.mitre_id ? `${rule.mitre_id} (${rule.mitre_technique || ''})` : 'N/A';
+            document.getElementById('rule-modal-stage').textContent = rule.stage || 'N/A';
+            document.getElementById('rule-modal-file').textContent = `${rule.file} (Line ${rule.line})`;
+            document.getElementById('rule-modal-hits').textContent = `${rule.hits || 0}건 (마지막: ${rule.last_hit || '미관측'})`;
+            document.getElementById('rule-modal-raw').textContent = rule.raw;
+
+            document.getElementById('ruleInspectorModal').classList.remove('hidden');
+        }
+
+        function pivotCurrentRuleToEvents() {
+            if (!window.currentModalRule) return;
+            const rule = window.currentModalRule;
+            closeRuleDetailModal();
+            switchView('monitor', 'events');
+            setTimeout(() => {
+                const searchBox = document.getElementById('events-search-input') || document.getElementById('global-search-input');
+                if (searchBox) {
+                    searchBox.value = rule.sid;
+                    if (typeof filterEvents === 'function') filterEvents();
+                    if (typeof applyGlobalFilters === 'function') applyGlobalFilters();
+                }
+            }, 100);
+        }
+
+        function closeRuleDetailModal() {
+            document.getElementById('ruleInspectorModal').classList.add('hidden');
+        }
+
+        async function openAssetDetailModal(identifier) {
+            try {
+                const res = await fetch(`/api/assets/${encodeURIComponent(identifier)}`);
+                if (!res.ok) return;
+                const a = await res.json();
+                window.currentModalAsset = a;
+
+                document.getElementById('asset-modal-title').textContent = `${a.name} (${a.ip})`;
+                document.getElementById('asset-modal-id').textContent = a.asset_id;
+                document.getElementById('asset-modal-zone').textContent = a.zone;
+                document.getElementById('asset-modal-os').textContent = a.os;
+                document.getElementById('asset-modal-role').textContent = a.role;
+                document.getElementById('asset-modal-switch').textContent = a.hyperv_vswitch || 'Hyper-V Switch';
+                document.getElementById('asset-modal-mirror').textContent = a.mirror_status || a.port_mirror_role || 'Active';
+                document.getElementById('asset-modal-wazuh').textContent = a.wazuh_agent || 'N/A';
+                document.getElementById('asset-modal-risk').textContent = `${a.risk_score} / 100 (${a.risk_level})`;
+                document.getElementById('asset-modal-alerts-count').textContent = `${a.open_alerts || 0}건 실측 매칭`;
+
+                const servicesEl = document.getElementById('asset-modal-services');
+                if (servicesEl) {
+                    servicesEl.innerHTML = (a.open_services || []).map(s => `<span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 text-[10px] font-mono border border-slate-700">${s}</span>`).join(' ') || '<span class="text-slate-500">-</span>';
+                }
+
+                const tbody = document.getElementById('asset-modal-alerts-tbody');
+                if (tbody) {
+                    const recent = a.recent_alerts || [];
+                    if (recent.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-slate-500">현재 이 자산과 관련된 실시간 경보가 없습니다.</td></tr>';
+                    } else {
+                        tbody.innerHTML = recent.map(al => `
+                            <tr>
+                                <td class="text-slate-400 text-[10px]">${al.timestamp}</td>
+                                <td><span class="text-[10px] px-1.5 py-0.2 rounded font-bold ${al.severity === 'CRITICAL' ? 'text-red-400 bg-red-950/60' : (al.severity === 'HIGH' ? 'text-orange-400 bg-orange-950/60' : 'text-yellow-400 bg-yellow-950/60')}">${al.severity}</span></td>
+                                <td class="text-slate-200 font-semibold truncate max-w-xs" title="${al.signature}">${al.signature}</td>
+                                <td class="text-sky-300 font-mono text-[10px]">${al.src_ip} ➔ ${al.dst_ip}</td>
+                                <td><span class="text-slate-400 text-[10px]">${al.engine}</span></td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+
+                document.getElementById('assetDetailModal').classList.remove('hidden');
+            } catch (err) {
+                console.error('Error fetching asset details:', err);
+            }
+        }
+
+        function pivotCurrentAssetToEvents() {
+            if (!window.currentModalAsset) return;
+            const a = window.currentModalAsset;
+            closeAssetDetailModal();
+            switchView('monitor', 'events');
+            setTimeout(() => {
+                const searchBox = document.getElementById('events-search-input') || document.getElementById('global-search-input');
+                if (searchBox) {
+                    searchBox.value = a.ip.split(' ')[0].split('/')[0];
+                    if (typeof filterEvents === 'function') filterEvents();
+                    if (typeof applyGlobalFilters === 'function') applyGlobalFilters();
+                }
+            }, 100);
+        }
+
+        function pivotCurrentAssetToTraffic() {
+            closeAssetDetailModal();
+            switchView('monitor', 'traffic');
+        }
+
+        function closeAssetDetailModal() {
+            document.getElementById('assetDetailModal').classList.add('hidden');
+        }
+
+        function openEngineRules(engine) {
+            switchView('detection', 'rules');
+            setTimeout(() => {
+                filterRulesByEngine(engine);
+            }, 60);
+        }
+
+        async function openNotificationsModal() {
+            try {
+                const res = await fetch('/api/audit/logs?limit=30');
+                if (!res.ok) return;
+                const logs = await res.json();
+                const tbody = document.getElementById('notifications-modal-tbody');
+                if (!tbody) return;
+                tbody.innerHTML = logs.map(l => {
+                    const resColor = l.result === 'SUCCESS' ? 'text-emerald-400' : 'text-amber-400';
+                    const ts = l.timestamp ? l.timestamp.replace('T', ' ').slice(0, 19) : '-';
+                    return `
+                        <tr>
+                            <td class="text-slate-400 font-mono text-[10px]">${ts}</td>
+                            <td><span class="px-1.5 py-0.2 rounded bg-slate-800 text-sky-300 text-[10px]">${l.type}</span></td>
+                            <td class="text-slate-200 font-semibold">${l.action}</td>
+                            <td class="text-slate-400 text-[10px]">${l.actor}</td>
+                            <td class="${resColor} font-bold text-[10px]">● ${l.result}</td>
+                        </tr>
+                    `;
+                }).join('');
+                document.getElementById('notificationsModal').classList.remove('hidden');
+            } catch (e) {
+                console.error('Error fetching notifications:', e);
+            }
+        }
+
+        function closeNotificationsModal() {
+            const el = document.getElementById('notificationsModal');
+            if (el) el.classList.add('hidden');
+        }
+
         async function fetchPolicies() {
             try {
                 const res = await fetch('/api/policies');
@@ -4859,7 +5522,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 const assets = await res.json();
                 const tbody = document.getElementById('assets-tbody');
                 tbody.innerHTML = assets.map(a => `
-                    <tr>
+                    <tr class="hover:bg-slate-800/60 transition cursor-pointer" onclick="openAssetDetailModal('${a.ip.split(' ')[0]}')">
                         <td class="font-bold text-sky-400">${a.asset_id}</td>
                         <td class="font-semibold text-slate-200">${a.name} <span class="text-slate-500 text-[10px]">(${a.role})</span></td>
                         <td class="text-sky-300 font-bold">${a.ip}</td>
@@ -4882,10 +5545,12 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 if (!res.ok) return;
                 const sensors = await res.json();
                 const tbody = document.getElementById('sensors-tbody');
-                tbody.innerHTML = sensors.map(s => `
-                    <tr>
+                tbody.innerHTML = sensors.map(s => {
+                    const engineTarget = s.id.includes('SURI') ? 'suricata' : (s.id.includes('SNRT') ? 'snort' : (s.id.includes('WAZH') ? 'wazuh' : 'ALL'));
+                    return `
+                    <tr class="hover:bg-slate-800/60 transition cursor-pointer" onclick="openEngineRules('${engineTarget}')" title="${s.name} 탐지 규칙 관리 보기">
                         <td class="font-bold text-sky-400">${s.id}</td>
-                        <td class="font-semibold text-slate-200">${s.name}</td>
+                        <td class="font-semibold text-slate-200">${s.name} <span class="text-[10px] text-sky-400 ml-1">➔ 규칙 보기</span></td>
                         <td class="text-slate-400">${s.role}</td>
                         <td class="text-slate-300">${s.version}</td>
                         <td class="text-slate-400">${s.capture_mode}</td>
@@ -4893,7 +5558,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                         <td class="font-bold text-sky-400">${s.eps}</td>
                         <td><span class="text-emerald-400 font-bold">● ${s.status} (${s.health})</span></td>
                     </tr>
-                `).join('');
+                `}).join('');
             } catch (err) {
                 console.error('Error fetching sensors:', err);
             }

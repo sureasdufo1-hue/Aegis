@@ -62,6 +62,7 @@ from analyzer.parsers.eve_parser import stream_eve_log
 from analyzer.parsers.snort_parser import stream_snort_log
 from dashboard.audit import get_audit_logs, record_audit_log
 from dashboard.telemetry import (
+    get_asset_detail_telemetry,
     get_assets_telemetry,
     get_dashboard_summary_telemetry,
     get_network_interfaces_telemetry,
@@ -71,6 +72,7 @@ from dashboard.telemetry import (
     get_traffic_analysis_data,
     load_normalized_alerts,
 )
+from dashboard.rules_manager import get_all_detection_rules
 from dashboard.elk_client import (
     get_elk_cluster_health,
     get_elk_events,
@@ -1055,6 +1057,15 @@ def get_assets_endpoint():
     return get_assets_telemetry()
 
 
+@app.get("/api/assets/{identifier}")
+@app.get("/api/assets/detail/{identifier}")
+def get_asset_detail_endpoint(identifier: str):
+    asset = get_asset_detail_telemetry(identifier)
+    if not asset:
+        raise HTTPException(status_code=404, detail=f"Asset '{identifier}' not found")
+    return asset
+
+
 @app.get("/api/sensors")
 def get_sensors_endpoint():
     return get_sensors_telemetry()
@@ -1063,6 +1074,57 @@ def get_sensors_endpoint():
 @app.get("/api/policies")
 def get_policies_endpoint():
     return get_security_policies_telemetry()
+
+
+@app.get("/api/rules")
+def get_detection_rules_endpoint(engine: str | None = None, search: str | None = None, stage: str | None = None, severity: str | None = None):
+    data = get_all_detection_rules()
+    rules = data["rules"]
+    if engine and engine.lower() != "all":
+        rules = [r for r in rules if r["engine"].lower() == engine.lower()]
+    if stage and stage.lower() != "all":
+        rules = [r for r in rules if r.get("stage", "").lower() == stage.lower()]
+    if severity and severity.lower() != "all":
+        rules = [r for r in rules if r.get("severity", "").lower() == severity.lower()]
+    if search:
+        s = search.lower().strip()
+        rules = [
+            r for r in rules
+            if s in str(r.get("sid", "")).lower()
+            or s in r.get("msg", "").lower()
+            or s in r.get("ko_title", "").lower()
+            or s in r.get("mitre_id", "").lower()
+            or s in r.get("mitre_technique", "").lower()
+            or s in r.get("classtype", "").lower()
+            or s in r.get("file", "").lower()
+            or s in r.get("protocol", "").lower()
+        ]
+    return {
+        "total_rules": len(rules) if (engine and engine.lower() != "all") else data["total_rules"],
+        "repo_total_rules": data["total_rules"],
+        "suricata_count": data["suricata_count"],
+        "snort_count": data["snort_count"],
+        "wazuh_count": data["wazuh_count"],
+        "severity_summary": data["severity_summary"],
+        "stage_summary": data["stage_summary"],
+        "filtered_count": len(rules),
+        "rules": rules,
+    }
+
+
+@app.get("/api/rules/detail/{rule_id}")
+def get_rule_detail_endpoint(rule_id: str):
+    data = get_all_detection_rules()
+    r_id_clean = rule_id.strip().lower()
+    for r in data["rules"]:
+        if r["id"].lower() == r_id_clean or str(r["sid"]).lower() == r_id_clean:
+            return r
+    raise HTTPException(status_code=404, detail=f"Detection rule '{rule_id}' not found")
+
+
+@app.get("/api/rules/{engine}")
+def get_rules_by_engine_endpoint(engine: str):
+    return get_detection_rules_endpoint(engine=engine)
 
 
 @app.get("/api/ai/analysis/{event_id}")
