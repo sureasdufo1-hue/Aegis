@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 import json
 import os
+import time
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
@@ -207,7 +208,28 @@ def get_all_alerts() -> list[NormalizedAlert]:
     return alerts
 
 
+def _get_logs_signature() -> tuple:
+    s_mtime = SURICATA_LOG.stat().st_mtime if SURICATA_LOG.exists() else 0.0
+    s_size = SURICATA_LOG.stat().st_size if SURICATA_LOG.exists() else 0
+    sn_mtime = SNORT_LOG.stat().st_mtime if SNORT_LOG.exists() else 0.0
+    sn_size = SNORT_LOG.stat().st_size if SNORT_LOG.exists() else 0
+    return (str(SURICATA_LOG), s_mtime, s_size, str(SNORT_LOG), sn_mtime, sn_size)
+
+
+_cached_signature: tuple | None = None
+_cached_incidents: list[Incident] | None = None
+_cached_incidents_time: float = 0.0
+_cached_incidents_serialized: list[dict] | None = None
+_cached_incidents_serialized_time: float = 0.0
+
+
 def get_current_incidents() -> list[Incident]:
+    global _cached_signature, _cached_incidents, _cached_incidents_time, _cached_incidents_serialized
+    now = time.time()
+    sig = _get_logs_signature()
+    if _cached_incidents is not None and sig == _cached_signature and (now - _cached_incidents_time) < 15.0:
+        return _cached_incidents
+
     alerts = get_all_alerts()
     engine = CorrelationEngine(window_minutes=60)
     incidents_by_id: dict[str, Incident] = {}
@@ -215,7 +237,11 @@ def get_current_incidents() -> list[Incident]:
         inc = engine.process_alert(a)
         if inc:
             incidents_by_id[inc.incident_id] = inc
-    return list(incidents_by_id.values())
+    _cached_incidents = list(incidents_by_id.values())
+    _cached_incidents_time = now
+    _cached_signature = sig
+    _cached_incidents_serialized = None
+    return _cached_incidents
 
 
 @app.get("/api/stats")
@@ -260,8 +286,22 @@ def get_alerts(limit: int = 50, severity: str | None = None):
 
 @app.get("/api/incidents")
 def get_incidents():
+    global _cached_incidents_serialized, _cached_incidents_serialized_time
+    now = time.time()
     incidents = get_current_incidents()
-    return [i.model_dump() for i in incidents]
+    if _cached_incidents_serialized is not None and (now - _cached_incidents_serialized_time) < 15.0:
+        return _cached_incidents_serialized
+
+    results = []
+    for inc in incidents:
+        d = inc.model_dump()
+        for a in d.get("alerts", []):
+            a.pop("raw_data", None)
+            a.pop("payload_printable", None)
+        results.append(d)
+    _cached_incidents_serialized = results
+    _cached_incidents_serialized_time = now
+    return _cached_incidents_serialized
 
 
 # -------------------------------------------------------------
