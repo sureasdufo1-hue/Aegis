@@ -5,6 +5,10 @@
 .env.local
 .env.*.local
 .env.elk
+# Operator-specific settings and credentials stay outside source delivery.
+.env.*
+!.env.example
+*.private.*
 infrastructure/elk/data/
 infrastructure/elk/certs/
 *.key
@@ -33,6 +37,45 @@ pcaps/archive/
 *.pcap
 *.pcapng
 !pcaps/sample_attacks/*.pcap
+# Bounded Lab ICMP evidence: 6 packets / 708 bytes each, EV-NET-006.
+!evidence/EV-NET-006/sensor-asis-icmp.pcap
+!evidence/EV-NET-006/victim-asis-icmp.pcap
+# Verified canonical Lab ICMP evidence: 6 packets / 756 bytes each, EV-MIRROR-001.
+!evidence/EV-MIRROR-001/sensor-canonical-icmp.pcap
+!evidence/EV-MIRROR-001/victim-canonical-icmp.pcap
+# Measured benign validation originals only: 4 x 756 bytes, EV-PCAP-002.
+!evidence/EV-PCAP-002/positive-sensor.pcap
+!evidence/EV-PCAP-002/positive-victim.pcap
+!evidence/EV-PCAP-002/negative-sensor.pcap
+!evidence/EV-PCAP-002/negative-victim.pcap
+# Fresh Wazuh trace canary originals only: 4 x 756 bytes, EV-WAZUH-002.
+!evidence/EV-WAZUH-002/positive-sensor.pcap
+!evidence/EV-WAZUH-002/positive-victim.pcap
+!evidence/EV-WAZUH-002/negative-sensor.pcap
+!evidence/EV-WAZUH-002/negative-victim.pcap
+# Measured bounded recon originals only: 10 files / 5172 bytes, EV-PCAP-003.
+!evidence/EV-PCAP-003/syn-negative-sensor.pcap
+!evidence/EV-PCAP-003/syn-negative-victim.pcap
+!evidence/EV-PCAP-003/syn-positive-sensor.pcap
+!evidence/EV-PCAP-003/syn-positive-victim.pcap
+!evidence/EV-PCAP-003/diagnostic-sensor.pcap
+!evidence/EV-PCAP-003/diagnostic-victim.pcap
+!evidence/EV-PCAP-003/syn-retest-sensor.pcap
+!evidence/EV-PCAP-003/syn-retest-victim.pcap
+!evidence/EV-PCAP-003/diagnostic-retest-sensor.pcap
+!evidence/EV-PCAP-003/diagnostic-retest-victim.pcap
+# Fresh post-reboot Lab originals only: 6 files / 2990 bytes, EV-PCAP-004.
+!evidence/EV-PCAP-004/syn-negative-sensor.pcap
+!evidence/EV-PCAP-004/syn-negative-victim.pcap
+!evidence/EV-PCAP-004/syn-positive-sensor.pcap
+!evidence/EV-PCAP-004/syn-positive-victim.pcap
+!evidence/EV-PCAP-004/diagnostic-sensor.pcap
+!evidence/EV-PCAP-004/diagnostic-victim.pcap
+# Two measured harmless HEAD flows only: 4 originals / 3576 bytes, EV-E2E-005.
+!evidence/EV-E2E-005/normal-sensor.pcap
+!evidence/EV-E2E-005/normal-victim-ingress.pcap
+!evidence/EV-E2E-005/sql-sensor.pcap
+!evidence/EV-E2E-005/sql-victim-ingress.pcap
 
 # ==============================================================================
 # Virtual Machines & Virtual Disks
@@ -89,3 +132,14 @@ Thumbs.db
 .pytest_tmp/
 .coverage
 htmlcov/
+
+# Bounded SYNTHETIC offline web validation only: 170+88 records / 24739 bytes.
+!evidence/EV-SNORT-008/synthetic17.pcap
+!evidence/EV-SNORT-008/synthetic-boundary8.pcap
+
+# Local browser sessions, render products, scratch work and ad-hoc export bundles.
+# Preserve the files on disk; review/share approved evidence under evidence/.
+/.playwright-cli/
+/output/
+/scratch/
+/*.zip

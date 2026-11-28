@@ -1,0 +1,127 @@
+# These sealed evidence payloads have byte-level SHA-256 manifests.
+# Preserve their exact bytes across checkout with core.autocrlf=true.
+evidence/EV-HOST-016/** -text
+evidence/EV-HOST-017/** -text
+evidence/EV-HOST-018/** -text
+evidence/EV-HOST-019/** -text
+evidence/EV-HOST-020/** -text
+evidence/EV-NET-012/** -text
+evidence/EV-WAZUH-004/** -text
+evidence/EV-WAZUH-005/** -text
+evidence/EV-REPO-007/** -text
+evidence/EV-REPO-008/** -text
+evidence/EV-REPO-009/** -text
+evidence/EV-REPO-010/** -text
+evidence/EV-REPO-011/** -text
+evidence/EV-REPO-012/** -text
+evidence/EV-REPO-013/** -text
+evidence/EV-REPO-014/** -text
+evidence/EV-REPO-015/** -text
+evidence/EV-PCAP-004/** -text
+evidence/EV-SURI-004/** -text
+evidence/EV-SURI-005/** -text
+evidence/EV-SURI-006/** -text
+evidence/EV-SURI-007/** -text
+evidence/EV-SURI-008/** -text
+evidence/EV-SURI-009/** -text
+evidence/EV-SNORT-004/** -text
+evidence/EV-SNORT-005/** -text
+evidence/EV-SNORT-006/** -text
+evidence/EV-SIEM-003/** -text
+evidence/EV-E2E-004/** -text
+evidence/EV-E2E-005/** -text
+evidence/runtime-gates.json -text
+docs/05-testing/MASTER_GATE_REVIEW_2026-11-25.json -text
+docs/09-troubleshooting/VERSION-DRIFT-005-observations.json -text
+docs/09-troubleshooting/VERSION-DRIFT-005-model-manifest-observation.json -text
+
+evidence/EV-REPO-016/** -text
+
+evidence/EV-REPO-017/** -text
+
+evidence/EV-REPO-018/** -text
+
+evidence/EV-SNORT-007/** -text
+
+evidence/EV-SNORT-008/** -text
+
+evidence/EV-SNORT-009/** -text
+
+# Preserve the exact bytes of the latest sealed observations on Windows.
+evidence/EV-HOST-026/** -text
+evidence/EV-HOST-027/** -text
+evidence/EV-HOST-028/** -text
+evidence/EV-HOST-029/** -text
+evidence/EV-HOST-030/** -text
+evidence/EV-HOST-031/** -text
+evidence/EV-REPO-028/** -text
+
+# This canonical rule file must retain the validated candidate's LF bytes.
+suricata/rules/9020-auth-bruteforce.rules text eol=lf
+
+# Exact bytes of the explicitly reviewed two-document knowledge publication.
+docs/ai/reviewed-knowledge-2026-11-26.json -text
+docs/06-detection/knowledge/WEB_MARKER_PACKET_CONTEXT_V1.md -text
+docs/06-detection/knowledge/DIAGNOSTIC_CLASSIFICATION_BOUNDARY_V1.md -text
+
+# Approved runtime decision and lock are exact-byte activation sources.
+docs/02-architecture/ADR-019-MODEL-RUNTIME-ACTIVATION.md -text
+docs/ai/approved-model-runtime-lock.json -text
+evidence/EV-AI-001/** -text
+evidence/EV-AI-002/** -text
+evidence/EV-AI-003/** -text
+evidence/EV-AI-004/** -text
+evidence/EV-INTEL-001/** -text
+evidence/EV-SIEM-005/** -text
+evidence/EV-E2E-007/** -text
+evidence/EV-E2E-008/** -text
+evidence/EV-INTEL-002/** -text
+# Exact-byte playbooks referenced by immutable improvement candidates.
+playbooks/01_port_scan_investigation.md -text
+playbooks/03_web_attack_investigation.md -text
+evidence/EV-INTEL-003/** -text
+evidence/EV-INTEL-004/** -text
+
+evidence/EV-UI-007/** -text
+evidence/EV-UI-008/** -text
+evidence/EV-UI-009/** -text
+evidence/EV-INTEL-005/** -text
+evidence/EV-INTEL-006/** -text
+evidence/EV-INTEL-007/** -text
+data/intelligence/cisa-kev/** -text
+evidence/EV-INTEL-008/** -text
+evidence/EV-INTEL-009/** -text
+data/intelligence/heartbleed-reference/** -text
+evidence/EV-INTEL-010/** -text
+evidence/EV-INTEL-011/** -text
+evidence/EV-INTEL-012/** -text
+
+# Every public evidence member is sealed by its original bytes. Keep new evidence
+# directories covered without changing historical payloads or manifests.
+/evidence/** -text
+
+# Source manifests also record exact reviewed bytes (including intentional CRLF
+# or mixed endings). Disable Git's implicit conversion in the public operating
+# source namespaces; this does not normalize or rewrite the working files.
+/analyzer/** -text
+/dashboard/** -text
+/scripts/** -text
+/tests/** -text
+/docs/** -text
+/config/** -text
+/infrastructure/** -text
+/wazuh/** -text
+/suricata/** -text
+/snort/** -text
+/playbooks/** -text
+/data/intelligence/** -text
+/pcaps/metadata/** -text
+/.gitattributes -text
+/.gitignore -text
+/AGENTS.md -text
+/README.md -text
+/requirements*.txt -text
+/pyproject.toml -text
+/Dockerfile -text
+/docker-compose.yml -text
+/.env.example -text
