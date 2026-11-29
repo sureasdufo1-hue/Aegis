@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "jwt": {
+    "issuer": "OPERATOR_SELECTED_ISSUER",
+    "audience": "OPERATOR_SELECTED_GATEWAY_AUDIENCE",
+    "key_file": "C:/OPERATOR_PRIVATE/gateway-hs256.key",
+    "key_sha256": "REPLACE_WITH_SHA256_OF_EXISTING_RANDOM_KEY_FILE",
+    "allowed_roles": ["OPERATOR_SELECTED_EXACT_ROLE"],
+    "max_token_lifetime_seconds": 3600
+  },
+  "audit_log": "C:/OPERATOR_PRIVATE/gateway-audit.private.jsonl",
+  "tls": {
+    "certificate_file": "C:/OPERATOR_PRIVATE/gateway.crt",
+    "private_key_file": "C:/OPERATOR_PRIVATE/gateway-tls.key"
+  },
+  "rag": null,
+  "allowed_chat_roles": [],
+  "owned_model": null
+}

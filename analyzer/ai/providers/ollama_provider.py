@@ -58,6 +58,46 @@ def _strict_json(raw):
     return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid_constant)
 
 
+def prepare_incident_request(model, incident_id, system_prompt, user_prompt, evidence_context, rag_context):
+    """Build the existing incident payload without provider, identity or transport I/O."""
+    _need(type(incident_id) is str and 0 < len(incident_id) <= 128, "BOUNDED_INCIDENT_ID_REQUIRED")
+    prompts = (system_prompt, user_prompt, evidence_context, rag_context)
+    _need(all(type(value) is str for value in prompts) and
+          sum(len(value) for value in prompts) <= MAX_PROMPT_CHARS, "BOUNDED_EXPLICIT_PROMPTS_REQUIRED")
+    schema = AIIncidentAnalysis.model_json_schema()
+    for field in ("model_info", "generated_at"):
+        schema["properties"].pop(field, None)
+    schema["properties"]["recommended_actions"]["maxItems"] = 0
+    compact_limits = {"observed_facts": 2, "hypotheses": 1, "unknowns": 2,
+                      "recommended_investigations": 1, "knowledge_refs": 1}
+    for name, maximum in compact_limits.items():
+        schema["properties"][name]["maxItems"] = maximum
+    for branch in schema["properties"]["summary"].get("anyOf", []):
+        if branch.get("type") == "string":
+            branch["maxLength"] = 240
+    policy = None
+    if incident_id in reviewed_output.CASE_IDS:
+        context = _strict_json(evidence_context)
+        _need(isinstance(context, dict) and context.get("kind") == "HISTORICAL_REVIEWED_CASE_DATA",
+              "REVIEWED_CASE_CONTEXT_REQUIRED")
+        policy = context.get("reviewed_output_contract")
+        reviewed_output.validate_contract(policy, incident_id)
+        reviewed_output.constrain_schema(schema, policy)
+    guide = reviewed_output.SCHEMA_GUIDE if policy is not None else SCHEMA_GUIDE
+    payload = {"model": model, "system": system_prompt + "\n\n" + guide,
+        "prompt": user_prompt + "\n\n[SECURITY EVIDENCE]\n" + evidence_context +
+                  "\n\n[PLAYBOOK KNOWLEDGE]\n" + rag_context,
+        "format": schema, "stream": False, "think": False, "keep_alive": 0,
+        "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024}}
+    return payload, policy, compact_limits
+
+
+def preflight_incident_input(provider_input, *, model, input_sha256=None):
+    """Inspect the same full request before a caller claims or clears a draft."""
+    payload, _policy, _limits = prepare_incident_request(model, **provider_input)
+    return inspect_payload_input(payload, input_sha256=input_sha256)
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *_args, **_kwargs):
         raise ValueError("OLLAMA_REDIRECT_REJECTED")
@@ -155,35 +195,8 @@ class OllamaProvider(BaseLLMProvider):
         start = time.perf_counter()
         dispatched, response_received, postchecked, completed_response = False, False, False, False
         try:
-            _need(type(incident_id) is str and 0 < len(incident_id) <= 128, "BOUNDED_INCIDENT_ID_REQUIRED")
-            prompts = (system_prompt, user_prompt, evidence_context, rag_context)
-            _need(all(type(value) is str for value in prompts) and
-                  sum(len(value) for value in prompts) <= MAX_PROMPT_CHARS, "BOUNDED_EXPLICIT_PROMPTS_REQUIRED")
-            schema = AIIncidentAnalysis.model_json_schema()
-            for field in ("model_info", "generated_at"):
-                schema["properties"].pop(field, None)
-            schema["properties"]["recommended_actions"]["maxItems"] = 0
-            compact_limits = {"observed_facts": 2, "hypotheses": 1, "unknowns": 2,
-                              "recommended_investigations": 1, "knowledge_refs": 1}
-            for name, maximum in compact_limits.items():
-                schema["properties"][name]["maxItems"] = maximum
-            for branch in schema["properties"]["summary"].get("anyOf", []):
-                if branch.get("type") == "string":
-                    branch["maxLength"] = 240
-            policy = None
-            if incident_id in reviewed_output.CASE_IDS:
-                context = _strict_json(evidence_context)
-                _need(isinstance(context, dict) and context.get("kind") == "HISTORICAL_REVIEWED_CASE_DATA",
-                      "REVIEWED_CASE_CONTEXT_REQUIRED")
-                policy = context.get("reviewed_output_contract")
-                reviewed_output.validate_contract(policy, incident_id)
-                reviewed_output.constrain_schema(schema, policy)
-            guide = reviewed_output.SCHEMA_GUIDE if policy is not None else SCHEMA_GUIDE
-            payload = {"model": self.model, "system": system_prompt + "\n\n" + guide,
-                "prompt": user_prompt + "\n\n[SECURITY EVIDENCE]\n" + evidence_context +
-                          "\n\n[PLAYBOOK KNOWLEDGE]\n" + rag_context,
-                "format": schema, "stream": False, "think": False, "keep_alive": 0,
-                "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024}}
+            payload, policy, compact_limits = prepare_incident_request(
+                self.model, incident_id, system_prompt, user_prompt, evidence_context, rag_context)
             inspect_payload_input(payload)
             identity_started = time.perf_counter()
             identity = self.verified_identity_metadata()

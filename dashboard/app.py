@@ -237,7 +237,11 @@ SURICATA_LOG = Path(os.getenv("SURICATA_EVE_PATH", "logs/suricata/eve.json"))
 SNORT_LOG = Path(os.getenv("SNORT_ALERT_PATH", "logs/snort/alert_json.txt"))
 
 from analyzer.ai.providers.mock_provider import MockLLMProvider
-from analyzer.ai.providers.ollama_provider import ModelAnalysisUnavailable, OllamaProvider
+from analyzer.ai.providers.ollama_provider import (
+    ModelAnalysisUnavailable,
+    OllamaProvider,
+    preflight_incident_input,
+)
 
 # Core AI Components
 approval_repo = ApprovalRepository()
@@ -2203,17 +2207,40 @@ def analyze_console_case(case_id: str, request: Request):
                 "status": "BLOCKED", "error": "AI_CASE_ANALYSIS_IN_PROGRESS",
                 "approval_requests": [],
             }, headers=CONSOLE_HEADERS)
-        case_ai_inflight.add(case_id)
-        case_ai_drafts.pop(case_id, None)
-        case_ai_bindings.pop(case_id, None)
+    claimed = False
+    absent = object()
+    previous_draft = previous_binding = absent
+    inspection_log = _INSPECTION_AUDIT
     try:
-        provider, identity = _case_ai_provider()
-        card, prepared = _case_ai_source(case_id)
+        if inspection_log is None:
+            if _INSPECTION_AUDIT_REQUIRED:
+                raise AIAnalysisUnavailable("AI_INSPECTION_AUDIT_UNAVAILABLE")
+        else:
+            inspection_log.history(subject_type="case", subject_id=case_id, work_id=None)
+        _, prepared = _case_ai_source(case_id)
         input_hash = _case_ai_input_hash(prepared)
+        expected_provider = orchestrator.provider
+        if expected_provider is None or getattr(expected_provider, "runtime_identity", None) is None:
+            raise AIAnalysisUnavailable("AI_MODEL_NOT_ACTIVATED")
+        preflight_incident_input(prepared["provider_input"], model=expected_provider.model_name,
+                                 input_sha256=input_hash)
+        provider, identity = _case_ai_provider()
+        if provider is not expected_provider:
+            raise AIAnalysisUnavailable("AI_INPUT_OR_PROVIDER_CHANGED")
         proof_hash = identity["proof_sha256"]
         driver = AIOrchestrator(provider=provider, retriever=build_reviewed_retriever(case_id=case_id))
-        analysis, _ = driver.analyze_reviewed_case(card)
-        _, current = _case_ai_source(case_id)
+        driver._require_provider(synthetic=False)
+        with case_ai_lock:
+            case_ai_inflight.add(case_id)
+            previous_draft = case_ai_drafts.pop(case_id, absent)
+            previous_binding = case_ai_bindings.pop(case_id, absent)
+            claimed = True
+        # The admitted server-side preparation is reused; no caller-supplied prompt or second preparation.
+        analysis, _ = driver._complete_analysis(provider=provider, prepared=prepared)
+        try:
+            _, current = _case_ai_source(case_id)
+        except SecurityInspectionRejected:
+            raise AIAnalysisUnavailable("AI_INPUT_OR_PROVIDER_CHANGED") from None
         current_identity = provider.verified_identity_metadata()
         if (orchestrator.provider is not provider or _case_ai_input_hash(current) != input_hash
                 or current_identity["proof_sha256"] != proof_hash
@@ -2230,14 +2257,38 @@ def analyze_console_case(case_id: str, request: Request):
         }
         draft["draft_sha256"] = canonical_draft_sha256(draft)
         with case_ai_lock:
-            if (orchestrator.provider is not provider
-                    or _case_ai_input_hash(_case_ai_source(case_id)[1]) != input_hash):
+            try:
+                final_input_hash = _case_ai_input_hash(_case_ai_source(case_id)[1])
+            except SecurityInspectionRejected:
+                raise AIAnalysisUnavailable("AI_INPUT_OR_PROVIDER_CHANGED") from None
+            if orchestrator.provider is not provider or final_input_hash != input_hash:
                 raise AIAnalysisUnavailable("AI_INPUT_OR_PROVIDER_CHANGED")
             case_ai_drafts[case_id] = draft
             case_ai_bindings[case_id] = (id(provider), input_hash, proof_hash)
             presented = _case_ai_presentation(draft)
         return JSONResponse(content={"status": "draft", "ai_draft": presented,
                                      "approval_requests": []}, headers=CONSOLE_HEADERS)
+    except SecurityInspectionRejected as error:
+        annotation = security_inspection_annotation(error.audit)
+        if annotation["phase"] == "INPUT" and annotation["generate_request_dispatched"] is False and claimed:
+            # A direct provider guard may refuse before dispatch even after preflight admission.
+            with case_ai_lock:
+                if previous_draft is not absent:
+                    case_ai_drafts[case_id] = previous_draft
+                if previous_binding is not absent:
+                    case_ai_bindings[case_id] = previous_binding
+        if inspection_log is None:
+            error.inspection_history = inspection_history_envelope(
+                "UNAVAILABLE" if _INSPECTION_AUDIT_REQUIRED else "NOT_CONFIGURED")
+        else:
+            try:
+                inspection_log.append(subject_type="case", subject_id=case_id, work_id=None,
+                                      inspection=annotation)
+                error.inspection_history = inspection_log.history(
+                    subject_type="case", subject_id=case_id, work_id=None)
+            except (OSError, ValueError, TypeError):
+                error.inspection_history = inspection_history_envelope("UNAVAILABLE")
+        return _security_inspection_rejection(error)
     except ModelAnalysisUnavailable as exc:
         return JSONResponse(status_code=503, content={
             "status": "BLOCKED", "error": "AI_CASE_ANALYSIS_UNAVAILABLE",
@@ -2259,8 +2310,9 @@ def analyze_console_case(case_id: str, request: Request):
             "approval_requests": [],
         }, headers=CONSOLE_HEADERS)
     finally:
-        with case_ai_lock:
-            case_ai_inflight.discard(case_id)
+        if claimed:
+            with case_ai_lock:
+                case_ai_inflight.discard(case_id)
         _CASE_MODEL_LOCK.release()
 
 

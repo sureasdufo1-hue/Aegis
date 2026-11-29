@@ -99,7 +99,7 @@ def _cross_api_identity(value: os.stat_result) -> tuple:
 class KnowledgeStore:
     def __init__(self, playbooks_dir: Path | None = None, docs_dir: Path | None = None, *,
                  admissions: Sequence[KnowledgeAdmission] = (), access_scope: str | None = None,
-                 clock: Callable[[], datetime] | None = None):
+                 clock: Callable[[], datetime] | None = None, load_initial: bool = True):
         self.playbooks_dir = Path(playbooks_dir) if playbooks_dir is not None else Path("playbooks")
         self.docs_dir = Path(docs_dir) if docs_dir is not None else Path("docs/06-detection")
         if (not isinstance(admissions, (tuple, list)) or len(admissions) > MAX_ADMISSIONS or
@@ -109,12 +109,16 @@ class KnowledgeStore:
             raise ValueError("EXPLICIT_UNIQUE_KNOWLEDGE_ADMISSIONS_REQUIRED")
         if access_scope is not None and (type(access_scope) is not str or not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", access_scope)):
             raise ValueError("KNOWLEDGE_ACCESS_SCOPE_INVALID")
+        if type(load_initial) is not bool:
+            raise ValueError("KNOWLEDGE_INITIAL_LOAD_FLAG_INVALID")
         self._admissions = tuple(admissions)
         self.access_scope = access_scope
         self._clock = clock or (lambda: datetime.now(UTC))
         self._chunks: tuple[KnowledgeChunk, ...] = ()
         self.rejections: dict[str, str] = {}
-        self._load_and_index()
+        self._load_initial, self._index_load_attempted = load_initial, False
+        if load_initial:
+            self._load_and_index()
 
     def _eligible(self, item: KnowledgeAdmission, now: datetime) -> bool:
         return (item.review_status == "APPROVED" and bool(item.reviewed_by and item.review_reference) and
@@ -150,6 +154,7 @@ class KnowledgeStore:
         return raw
 
     def _load_and_index(self) -> None:
+        self._index_load_attempted = True
         self._chunks, self.rejections = (), {}
         now = self._clock()
         if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:

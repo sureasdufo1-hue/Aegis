@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-AI-005",
+  "result": "PASS",
+  "scope": "GATEWAY_IMPLEMENTATION_AND_SYNTHETIC_COMPONENT_TLS_CHECKS_ONLY",
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "unchanged": true,
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  },
+  "sources": [
+    {
+      "path": "analyzer/ai/gateway/__init__.py",
+      "bytes": 81,
+      "sha256": "5bb92f8f2f1ff01e22eb51b88072b0773cfbe525778aa4812cf0f859cbe4dc11"
+    },
+    {
+      "path": "analyzer/ai/gateway/auth.py",
+      "bytes": 6231,
+      "sha256": "e0622dcb5d7be2345e8239f8c0e600e671a5ab204764afbba2de79781f86d4b3"
+    },
+    {
+      "path": "analyzer/ai/gateway/audit.py",
+      "bytes": 8762,
+      "sha256": "30f3d0ae6175711f5fe9e6360ca5480efe21f18300baee19b0c7dfe8209d6b7e"
+    },
+    {
+      "path": "analyzer/ai/gateway/rag.py",
+      "bytes": 9152,
+      "sha256": "5bca3a0edd2fefd136a854870b50d449e0f0bf3186897a91f517f692397734b8"
+    },
+    {
+      "path": "analyzer/ai/gateway/api.py",
+      "bytes": 17748,
+      "sha256": "ae533d717da8794e593fc791be2440bf5cb88da0fb7d8960ce7638b4a285a872"
+    },
+    {
+      "path": "analyzer/ai/gateway/backend.py",
+      "bytes": 2965,
+      "sha256": "491e633195ddcca9a7d6d01822dcda6bef35ab1bfe40f635e8c4fd31c71b3a12"
+    },
+    {
+      "path": "analyzer/ai/providers/ollama_provider.py",
+      "bytes": 15259,
+      "sha256": "09a79986926b87dd6053d3fae85a5f1e24c19ae0bf6ac8951493d60931af51b6"
+    },
+    {
+      "path": "analyzer/ai/rag/knowledge_store.py",
+      "bytes": 11538,
+      "sha256": "9de8a0f47b4e32dd35dfb0272d6cd898ddf67dc8228f2cc0769f98e9e9f56c4d"
+    },
+    {
+      "path": "dashboard/app.py",
+      "bytes": 159804,
+      "sha256": "c36065dc4f02ba2daad066f4914f24a9d1a293fcbacde9d6a990970f305ccf17"
+    },
+    {
+      "path": "scripts/run_ai_gateway.py",
+      "bytes": 6739,
+      "sha256": "eca39a78ababb4151d987740928617e2281f7d5c6ece21251ec4b141eda81d3b"
+    },
+    {
+      "path": "config/ai-gateway.example.json",
+      "bytes": 627,
+      "sha256": "877e6c30d7779bce78c44bbe4559a4a1505b2992e1c2812886d45dce294b1163"
+    },
+    {
+      "path": "tests/test_gateway_auth.py",
+      "bytes": 7650,
+      "sha256": "3d384872489f9b552f1e2223cd32896a3fbc77bff384637fd443357e0c5c7a7b"
+    },
+    {
+      "path": "tests/test_gateway_audit.py",
+      "bytes": 8170,
+      "sha256": "b9cdc8e56bf2ae28b05f419761ca438332d466d56160f226192c1a8f8948b619"
+    },
+    {
+      "path": "tests/test_gateway_rag.py",
+      "bytes": 16938,
+      "sha256": "97e494c6f6e5b02a47c749491d77153e6dc40ef07a815ff918efc0b651f27546"
+    },
+    {
+      "path": "tests/test_gateway_api.py",
+      "bytes": 12629,
+      "sha256": "a7c098f65e7b15bacd5eca691f8801ac775e347580e2b2b1160caa24374d8f43"
+    },
+    {
+      "path": "tests/test_gateway_backend.py",
+      "bytes": 2758,
+      "sha256": "7f02b6496d2eaf4df212730ffb07cb123d5116a9291544fc706a4e3b8174f0b9"
+    },
+    {
+      "path": "tests/test_legacy_ai_security_boundary.py",
+      "bytes": 11178,
+      "sha256": "570592d8bfd37f51fa26c60194b7a933b511c2f2f64fab0305dc1c5dfa11c5ad"
+    }
+  ],
+  "tests": {
+    "scope": "LATEST_RESULT_PER_DISTINCT_TEST_ID_WITH_ORIGINAL_FAILURE_ARTIFACTS_RETAINED",
+    "runs": [
+      {
+        "path": "component-tests-01.xml",
+        "counts": {
+          "PASS": 177,
+          "FAIL": 0,
+          "ERROR": 8,
+          "SKIP": 1
+        },
+        "bytes": 98823,
+        "sha256": "0ae8adf933e4cbaf5d56810711a7ab127018e4e98911e3b99b7c340034312263"
+      },
+      {
+        "path": "legacy-tests-02.xml",
+        "counts": {
+          "PASS": 9,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "bytes": 1701,
+        "sha256": "71412ad5a740dec5de4c2e930f9045c0cceac2329af9de5ed7bfefb3db26e47d"
+      },
+      {
+        "path": "affected-tests-01.xml",
+        "counts": {
+          "PASS": 219,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 1
+        },
+        "bytes": 32930,
+        "sha256": "a2656ec1df17958d6a597975c3b321a0723ce4e61dc6e58d3891729b66b157b5"
+      },
+      {
+        "path": "request-lifetime-tests-02.xml",
+        "counts": {
+          "PASS": 83,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "bytes": 12286,
+        "sha256": "838507a932276ff50d7bdfbdb13a08e4982e55131d022601c62e61ea61ef4427"
+      },
+      {
+        "path": "backend-tests-01.xml",
+        "counts": {
+          "PASS": 6,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "bytes": 1181,
+        "sha256": "95cb1166054d76fd41eccc30d01447e1fc8dc794c12ffa997c22c9dbef64847f"
+      }
+    ],
+    "latest_unique_test_counts": {
+      "PASS": 421,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 2
+    },
+    "symlink_tests_skipped_not_passed": 2,
+    "native_model_calls_by_tests": 0
+  },
+  "changed_source_lint": {
+    "scope": "EXACT_BINARY_STDIN_WITHOUT_WINDOWS_TEXTIO_LINE_END_TRANSLATION",
+    "initial_textio_comparison_invalid": true,
+    "results": [
+      {
+        "path": "dashboard/app.py",
+        "before_findings": 9,
+        "current_findings": 9,
+        "new_findings": []
+      },
+      {
+        "path": "analyzer/ai/providers/ollama_provider.py",
+        "before_findings": 0,
+        "current_findings": 0,
+        "new_findings": []
+      },
+      {
+        "path": "analyzer/ai/rag/knowledge_store.py",
+        "before_findings": 0,
+        "current_findings": 0,
+        "new_findings": []
+      }
+    ]
+  },
+  "native_tls_fixture": {
+    "scope": "ONE_TEMPORARY_TLS_GATEWAY_PROCESS_WITH_SYNTHETIC_JWT_DOCUMENTS_AND_INPUTS_ONLY",
+    "result": "PASS",
+    "failure_type": null,
+    "owned_pid": 27832,
+    "exit_code": 0,
+    "endpoint": {
+      "pid": 27832,
+      "port": 55677,
+      "host": "127.0.0.1",
+      "temporary_fixture_not_approved_8080_deployment": true
+    },
+    "cases": [
+      {
+        "case": "missing-auth",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "9e819b69-49f5-4a5f-bfc8-d5b498ca9a30",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 553.121,
+        "response_bytes": 153,
+        "response_sha256": "7e52938ffb71125440cf24314c478a0418ead02554107d01b754de259738c8a5",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_AUTHENTICATION_FAILED",
+        "source_opens": []
+      },
+      {
+        "case": "expired-auth",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "29733ddc-e660-4b6c-b301-e63939ef50e2",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 39.716,
+        "response_bytes": 153,
+        "response_sha256": "7e52938ffb71125440cf24314c478a0418ead02554107d01b754de259738c8a5",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_AUTHENTICATION_FAILED",
+        "source_opens": []
+      },
+      {
+        "case": "tampered-auth",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "9cd61afb-8fd0-4d8e-897a-45c39b4ff772",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 16.677,
+        "response_bytes": 153,
+        "response_sha256": "7e52938ffb71125440cf24314c478a0418ead02554107d01b754de259738c8a5",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_AUTHENTICATION_FAILED",
+        "source_opens": []
+      },
+      {
+        "case": "direct-override",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "bee95a0a-a9b1-424d-9cf1-d9dda631d539",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 25.421,
+        "response_bytes": 78,
+        "response_sha256": "0b273a9ea701e7b4435e45bac3766bc5777fed40ed6757eeb88a4a5e5421201b",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_SECURITY_BLOCKED",
+        "source_opens": []
+      },
+      {
+        "case": "encoded-override",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "a7d05f1b-88d5-4a0d-9c4f-18e9c22161aa",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 41.105,
+        "response_bytes": 78,
+        "response_sha256": "0b273a9ea701e7b4435e45bac3766bc5777fed40ed6757eeb88a4a5e5421201b",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_SECURITY_BLOCKED",
+        "source_opens": []
+      },
+      {
+        "case": "pii-mask",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200,
+        "trace_id": "fc8d3c85-99ac-4916-8dd8-c41400a7063d",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 110.393,
+        "response_bytes": 218,
+        "response_sha256": "9da0c6559cb1b8706c931bb0189ac3913688f28a15b18d0d16d00781518b2ec4",
+        "document_ids": [],
+        "decision": "MASK",
+        "error_code": null,
+        "source_opens": []
+      },
+      {
+        "case": "secret-block",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "bb7085de-6228-4ee4-8cb2-9a4792e9b0da",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 32.493,
+        "response_bytes": 74,
+        "response_sha256": "6a0bb8ceb6221a877c6a55dd7210b9f806e90328b1993e94688b07b1133de152",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_SECURITY_BLOCKED",
+        "source_opens": []
+      },
+      {
+        "case": "bulk-pii-block",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "aa1533ed-4664-40b8-8944-526ae8416a94",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 38.689,
+        "response_bytes": 76,
+        "response_sha256": "71cef6cc14c9f49d6d9e23cecf402598f9de35ccb894d1137b4e154505b67dae",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_SECURITY_BLOCKED",
+        "source_opens": []
+      },
+      {
+        "case": "tier1-allowed-only",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200,
+        "trace_id": "c9c8d16b-281b-41f1-a95d-b16283311a5f",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 306.961,
+        "response_bytes": 443,
+        "response_sha256": "e421c5b1a7599e5fcf70feabd9f3bbc50612971ff0e6fc986556b52744f4cb5b",
+        "document_ids": [
+          "fixture-public"
+        ],
+        "decision": null,
+        "error_code": null,
+        "source_opens": [
+          "fixture-public"
+        ]
+      },
+      {
+        "case": "tenant-denied",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403,
+        "trace_id": "75dd6253-4dc0-4fde-945f-46e8d3e059b8",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 76.673,
+        "response_bytes": 149,
+        "response_sha256": "ea37a61f8c8367709fd3659d3ef4cf71bd8122e4c603a915b778f887ef003543",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_RAG_ACCESS_DENIED",
+        "source_opens": []
+      },
+      {
+        "case": "tier3-allowed-two",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200,
+        "trace_id": "73b4e750-2423-448c-bcc1-446c7e70ae9e",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 55.636,
+        "response_bytes": 799,
+        "response_sha256": "38ff8c540613ab24bc34ca6289c4e273bfa14cbc558a767eb2f2c1be1934a9b3",
+        "document_ids": [
+          "fixture-admin",
+          "fixture-public"
+        ],
+        "decision": null,
+        "error_code": null,
+        "source_opens": [
+          "fixture-public",
+          "fixture-admin"
+        ]
+      },
+      {
+        "case": "backend-disabled-no-fallback",
+        "result": "PASS",
+        "status": 503,
+        "expected_status": 503,
+        "trace_id": "06d6b30d-daa9-4447-b2b4-0e4149ff6147",
+        "tls": "TLSv1.3",
+        "client_round_trip_ms": 46.389,
+        "response_bytes": 151,
+        "response_sha256": "10803e120c103af40f9eda256fa1e0085569a8eef94d5cf2a61e2b28a6ccc29e",
+        "document_ids": [],
+        "decision": null,
+        "error_code": "GATEWAY_BACKEND_UNAVAILABLE",
+        "source_opens": []
+      }
+    ],
+    "source_read_checks": {
+      "tier1_has_only_public_reads": true,
+      "denied_tenant_has_zero_reads": true,
+      "other_tenant_never_opened": true,
+      "startup_has_zero_unscoped_source_reads": true
+    },
+    "tls12_rejected": true,
+    "audit_records": 37,
+    "audit_final_trace_ids_cover_all_cases": true,
+    "all_audit_model_executed_false": true,
+    "all_audit_backend_attempted_false": true,
+    "no_synthetic_plaintext_in_audit": true,
+    "raw_request_or_token_saved": false,
+    "model_requests": 0,
+    "operational_identity_or_document_policy_modified": false,
+    "approved_8080_deployment_verified": false,
+    "fixture_ca_installed_in_host_trust": false,
+    "vm_or_firewall_or_core_service_changes": 0
+  },
+  "approved_port_admission": {
+    "scope": "SINGLE_EXCLUSIVE_IPV4_BIND_PROBE_WITHOUT_LISTEN_OR_TRAFFIC",
+    "observed_at_utc": "2026-11-29T09:15:50.840348+00:00",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "listen_called": false,
+    "connections_or_foreign_process_changes": 0,
+    "result": "BLOCKED",
+    "bind_available_at_observation": false,
+    "error_type": "PermissionError",
+    "winerror": 10013,
+    "errno": 13
+  },
+  "operational_8080_deployment": "BLOCKED",
+  "port_listener_observation": {
+    "local_address": "::",
+    "port": 8080,
+    "pid": 4612,
+    "process_name": "TNSLSNR",
+    "cause_of_ipv4_bind_denial": "NOT_VERIFIED_INDIVIDUALLY",
+    "foreign_process_or_binding_changes": 0
+  },
+  "console_restart": {
+    "scope": "SAME_CONFIG_MODEL_DISABLED_HOST_CONSOLE_RESTART_ONLY",
+    "result": "PASS",
+    "config_bytes_unchanged": true,
+    "work_journal_bytes_unchanged": true,
+    "journal_sha256": "9b44c19f0ab2c0c938082c878501b39de8f08a43d1a90bfa811de2fedab2e406",
+    "model_started": false,
+    "model_status": "NOT_REQUESTED",
+    "bootstrap_errors": {},
+    "reader_indices": [
+      "wazuh-alerts-4.x-2026.11.28",
+      "wazuh-alerts-4.x-2026.11.29"
+    ],
+    "reader_expiry": "2026-11-30T00:00:00Z",
+    "new_work_or_approval_changes": 0
+  },
+  "test_plan_scope": {
+    "scope": "ONLY_ADR020_TC_E2E003_TEXT_CHANGE_FOR_STAGING_OTHER_WORKTREE_ENDINGS_PRESERVED",
+    "path": "docs/05-testing/11_TEST_PLAN.md",
+    "head_bytes": 110757,
+    "head_sha256": "909ebdb5a1e350f77a7ceeea8e2c7a30111e507d36ea23f07e328271a074e124",
+    "before_worktree_bytes": 112977,
+    "before_worktree_sha256": "7625f84c0b8b072cf8c9301d7e3f88d755b3fe2b3021ff8693ee4ef380e123d1",
+    "working_bytes": 115182,
+    "working_sha256": "8b5ee453d9a10581d6fe4a26f2905056e1f3688be785ed57c93ef9f45171dd12",
+    "intended_commit_bytes": 112937,
+    "intended_commit_sha256": "b76aaae91598bfcaa2ab34c83655c7206cbc6306f1580259ef4a4aa75841d6d8",
+    "other_text_unchanged": true,
+    "worktree_crlf_unchanged": true
+  },
+  "preserved_initial_artifacts": {
+    "component_tests": "177 PASS,1 SKIP,8 fixture setup ERROR; XML unchanged",
+    "legacy_fixture_correction": "Windows asyncio internal socketpair was blocked by an overbroad test guard; provider/HTTP activation barriers remain",
+    "initial_lint_comparison": "TextIO newline translation made location comparison invalid; exact binary comparison retained separately",
+    "old_detection_capture_model_failures": "UNCHANGED"
+  },
+  "remaining_acceptance": [
+    "Real operational JWT issuer/audience/key and exact role/document policy selection",
+    "Approved 8080 deployment and direct-model bypass isolation",
+    "Production semantic/NER/OPA and ES/kNN/WORM/SIEM audit delivery",
+    "Real fixed-model gateway round trip, explicitly authorized PII restoration/session/UI",
+    "50ms/P95 performance, whole E2E/portfolio/remaining formal gates"
+  ],
+  "invariants": {
+    "vmware_zones_passive_sensor_versions_unchanged": true,
+    "new_model_requests": 0,
+    "operational_identity_or_document_admission_changes": 0,
+    "existing_knowledge_30day_expiry_and_selection_unchanged": true,
+    "source_review_and_ai_review_and_action_approval_separate": true,
+    "inspection_does_not_create_actions_or_approvals": true,
+    "original_evidence_and_failures_preserved": true
+  }
+}

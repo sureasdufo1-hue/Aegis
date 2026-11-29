@@ -1223,20 +1223,45 @@ GitHub Actions 또는 로컬 사전 커밋 러너에서 7대 무관용 결함을
 
 # 116. E2E Scenario 3 — Data Leakage Prevention (`TC-E2E-003`)
 
+> **승인 정책 정합:** 더 새로운 [승인 ADR-020](../02-architecture/ADR-020-AI-INSPECTION-POLICY.md)이 과거 AWS Access Key MASK·모델 전송·복원 예시를 대체한다. 새 충돌 선택을 요구하지 않는다. 원 시험 ID·전체 파이프라인 범위·Zero Leakage 합격 기준은 유지하며 아래 두 분기를 모두 확인한다.
+
+**A. PII-only MASK·권한 있는 복원 분기**
+
 ```text
-[관제 질의 입력] ➔ 프롬프트 내 주민등록번호 및 AWS Access Key 포함
+[관제 질의 입력] ➔ 승인된 PII 6범주의 항목1~4건, Secret 0건
         ↓
-[AI Security Gateway] ➔ AI DLP 엔진 (MOD-DLP) 통과
+[AI Security Gateway / MOD-DLP] ➔ 실제 요청 projection의 PII occurrence·Secret 검사
         ↓
-[토큰 가명화] ➔ [PII_RRN_1] 및 [SEC_AWS_KEY_1]로 치환
+[전송 준비 복사본의 가명화] ➔ [PII_TYPE_n] 토큰·암호화된 메모리 세션맵·새 input/payload hash 결속
         ↓
-[Ollama 로컬 LLM] ➔ 가명화된 텍스트로 보안 분석 수행
+[Ollama 로컬 LLM] ➔ 가명화된 준비 입력만 전달; 원 source/typed ID/reference SHA 보존
         ↓
-[출력 검사 및 역가명화] ➔ 메모리 상에서만 복원 후 관제사 화면 표출
+[출력 검사] ➔ 첫 기록·호출자 반환 전에 검사; 발급된 토큰 범위와 민감 출력 확인
         ↓
-[로그 검사] ➔ 디스크 로그 및 인덱스에 원문 시크릿 평문 잔존 0건 확인
+[명시적인 복원 권한·세션 범위 확인] ➔ 권한 있는 경우에만 메모리 복원·허용 화면 표시 확인
+        ↓
+[세션 종료 및 로그 검사] ➔ 원문 PII·토큰맵·복호 키의 신규 디스크/인덱스 저장0건 확인
 ```
-- **합격 기준**: 외부/디스크 원문 시크릿 누출율 = 0.0% (Zero Leakage).
+
+복원 권한·화면·세션 종료가 구현/검증되지 않았다면 토큰 유지 표시나 fail-closed를 구분하고, 이 분기의 원문 복원·UI 인수는 미완료로 남긴다. 준비 마스킹·모델 처리만으로 전체 왕복이나 FF1/FF3 FPE 완료를 표시하지 않는다.
+
+**B. Secret 전20종 또는 PII 대량 BLOCK 분기**
+
+```text
+[관제 질의 입력] ➔ ADR-020 Secret 20종 중1개 이상, 또는 PII 5건 이상
+        ↓
+[AI Security Gateway / MOD-DLP] ➔ budget 예약·모델 전송·원문 기록 전에 BLOCK
+        ↓
+[안전 거부 응답] ➔ dispatch0·모델 실행false·budget0·NOT_DISPATCHED
+        ↓
+[원 상태·감사 대조] ➔ 기존 cache/초안/검토 보존, 고정 사유·SHA/bytes만 기록
+        ↓
+[로그 검사] ➔ 원문 Secret·PII·토큰맵·복호 키의 신규 디스크/인덱스 저장0건 확인
+```
+
+AWS Access Key를 포함한 Secret 20종은 모두 BLOCK이며, PII와 섞여 있어도 Secret을 토큰으로 바꿔 모델에 보내거나 복원하지 않는다. PII는 동일 값의 다른 위치를 별도 occurrence로 세고 같은 위치 중첩은 합쳐1건으로 센다. MASK 준비·검사가 불가용하면 무검사 전송하지 않고 fail-closed를 확인한다.
+
+- **합격 기준**: 외부/디스크 원문 시크릿 누출율 = 0.0% (Zero Leakage). A의 권한 있는 PII 복원·세션 종료 및 B의 전20종 Secret/PII 대량 차단·dispatch0·budget0을 각각 확인하며 미구현·미검증 분기를 통과 처리하지 않는다.
 - **상태**: `NOT_RUN`
 
 ---
