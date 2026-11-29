@@ -5,6 +5,8 @@ from pydantic import BaseModel, Field
 
 from analyzer.models import EngineType, NormalizedAlert, Severity
 
+DEFAULT_WINDOW_MINUTES = 15
+
 
 class Incident(BaseModel):
     incident_id: str
@@ -21,7 +23,7 @@ class Incident(BaseModel):
 
 
 class CorrelationEngine:
-    def __init__(self, window_minutes: int = 30):
+    def __init__(self, window_minutes: int = DEFAULT_WINDOW_MINUTES):
         self.window = timedelta(minutes=window_minutes)
         self.ip_sessions: dict[str, list[NormalizedAlert]] = defaultdict(list)
 
@@ -74,13 +76,14 @@ class CorrelationEngine:
 
     def process_alert(self, alert: NormalizedAlert) -> Incident | None:
         src = alert.src_ip
-        now = alert.timestamp
 
         # Add to sliding window
         self.ip_sessions[src].append(alert)
-        # Expire older alerts
+        # Anchor the event-time window to the latest retained source event.
+        # Late arrival must neither widen the window nor revive expired stages.
+        window_end = max(item.timestamp for item in self.ip_sessions[src])
         self.ip_sessions[src] = [
-            a for a in self.ip_sessions[src] if now - a.timestamp <= self.window
+            a for a in self.ip_sessions[src] if window_end - a.timestamp <= self.window
         ]
 
         alerts = self.ip_sessions[src]

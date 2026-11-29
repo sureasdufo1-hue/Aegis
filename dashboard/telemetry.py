@@ -72,7 +72,7 @@ def build_incidents(alerts: list[NormalizedAlert]) -> list[Incident]:
     engines: dict[DataProvenance, CorrelationEngine] = {}
     incidents: dict[tuple[DataProvenance, str], Incident] = {}
     for alert in sorted(alerts, key=lambda item: item.timestamp):
-        engine = engines.setdefault(alert.data_provenance, CorrelationEngine(window_minutes=60))
+        engine = engines.setdefault(alert.data_provenance, CorrelationEngine())
         incident = engine.process_alert(alert)
         if incident:
             incidents[(alert.data_provenance, incident.incident_id)] = incident

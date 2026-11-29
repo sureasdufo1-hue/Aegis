@@ -1,0 +1,175 @@
+{
+  "evidence_id": "EV-REPO-033",
+  "result": "PASS",
+  "scope": "Local synthetic correlation window/provenance checks plus owned standard console restart preservation only",
+  "requirement_reference": "TC-CORR-003 / approved 900-second window; not full UnifiedIncident/automatic live-console integration",
+  "event_time_window": {
+    "seconds": 900,
+    "end": "latest retained timestamp per source session",
+    "899": "included",
+    "900": "included",
+    "901": "excluded",
+    "expired_late_event": "does not restore prior stage"
+  },
+  "entrypoints": [
+    "analyzer CLI",
+    "existing incident HTTP API",
+    "dashboard telemetry"
+  ],
+  "cli_origin_sessions": [
+    "SYNTHETIC",
+    "UNKNOWN",
+    "RUNTIME declared only"
+  ],
+  "verdict_policy": "UNRESOLVED / SUSPICIOUS_ATTEMPT, no compromise inference",
+  "neutral_observations_excluded": [
+    9020001,
+    9020010,
+    100103
+  ],
+  "test_runs": [
+    {
+      "artifact": "pytest-correlation-01.xml",
+      "sha256": "41b82c4b365b8c545007294d55d92db64ca62233b427a77962e3f82e9a5e3ca5",
+      "tests": 132,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 131
+    },
+    {
+      "artifact": "pytest-correlation-target-02.xml",
+      "sha256": "9c0f8593c39153015388feb06c8643d6cd56451f89a041bdeabb9bf8d86a1a54",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "artifact": "pytest-entrypoint-origin-03.xml",
+      "sha256": "a8811edf9dc4707158e4c4f02fdc3d2853e53597f651e7326b5b55afaa5aabcf",
+      "tests": 15,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 14
+    },
+    {
+      "artifact": "pytest-archive-fixture-04.xml",
+      "sha256": "a0cac15a8aaa702602a8c9405ed0b6e9d71efff5e29b2bd548b0f692d949f0eb",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    {
+      "artifact": "pytest-correlation-final-05.xml",
+      "sha256": "20874817c6bc7879685bc31516b9ed08ad53fb89e0543b092dd6454621f37cb2",
+      "tests": 138,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 138
+    },
+    {
+      "artifact": "pytest-staged-cli-06.xml",
+      "sha256": "63b3f70c1371e2d51a2a2812fc931aaf74fc703ba0661129753400c26d9d2f13",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 15
+    }
+  ],
+  "test_interpretation": "Final 138 passed / 0 failure / 0 skip. Exact staged CLI also passed 15 overlapping tests. Historical failures remain in their original XML. Counts across runs must not be summed. These are synthetic local checks, not actual traffic/compromise evidence.",
+  "historical_failure_resolution": [
+    "Old consumer assertion deliberately retained 30-minute drift; corrected to approved 15-minute expectation",
+    "Deferred archive fixture stub omitted required provenance field; corrected fixture without changing production contracts"
+  ],
+  "standard_console": {
+    "scope": "Owned standard-console restart and preserved registered asset/report/journal only; no live correlation or whole E2E acceptance",
+    "observed_at_utc": "2026-11-29T02:10:10.144521+00:00",
+    "result": "PASS",
+    "http_results": [
+      {
+        "kind": "bootstrap",
+        "http": 200
+      },
+      {
+        "kind": "asset-report",
+        "http": 200,
+        "report_bytes": 82539,
+        "report_sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15",
+        "report_exact": true
+      },
+      {
+        "kind": "work",
+        "http": 200,
+        "response_type": "dict",
+        "fields": [
+          "authority",
+          "counts",
+          "followup_summary",
+          "priority_policy_version",
+          "scope",
+          "store_status",
+          "works",
+          "writable"
+        ],
+        "returned_rows": null
+      }
+    ],
+    "bootstrap_exact": true,
+    "work_journal_exact": true,
+    "work_records": 22,
+    "work_journal_sha256": "b57942e5ec3310dd0c0cba444130342ea5df6029a91dda8dbeec9730c8f57f85",
+    "model_status": "NOT_REQUESTED",
+    "model_started": false,
+    "reader_expires_at": "2026-11-30T00:00:00Z",
+    "reader_indices": [
+      "wazuh-alerts-4.x-2026.11.28",
+      "wazuh-alerts-4.x-2026.11.29"
+    ],
+    "vm_network_ids_model_versions_changed": false
+  },
+  "lint": [
+    {
+      "path": "analyzer/main.py",
+      "before": 3,
+      "after": 3,
+      "new_findings": []
+    },
+    {
+      "path": "dashboard/app.py",
+      "before": 9,
+      "after": 9,
+      "new_findings": []
+    },
+    {
+      "path": "dashboard/telemetry.py",
+      "before": 0,
+      "after": 0,
+      "new_findings": []
+    },
+    {
+      "path": "analyzer/detection/correlation_engine.py",
+      "before": 0,
+      "after": 0,
+      "new_findings": []
+    }
+  ],
+  "gate_ledger_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "gate_status": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "not_accepted": [
+    "TC-CORR-004 multi-source UnifiedIncident/risk score/whole component",
+    "TC-E2E-001 same-run automatic correlation-to-AI under 15 seconds",
+    "Current live reader source admission",
+    "SIEM ingestion, network visibility, IDS or packet replay retest",
+    "Whole source tree/clean checkout/OS/new-volume deployment or global release"
+  ]
+}

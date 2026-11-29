@@ -467,7 +467,7 @@ def get_current_incidents(include_synthetic: bool = False) -> list[Incident]:
     engines: dict[DataProvenance, CorrelationEngine] = {}
     incidents_by_id: dict[str, Incident] = {}
     for a in reversed(alerts):
-        engine = engines.setdefault(a.data_provenance, CorrelationEngine(window_minutes=60))
+        engine = engines.setdefault(a.data_provenance, CorrelationEngine())
         inc = engine.process_alert(a)
         if inc:
             if a.data_provenance == DataProvenance.SYNTHETIC:

@@ -25,7 +25,7 @@ console = Console()
 def run_batch_analysis(eve_path: Path | None, snort_path: Path | None):
     console.print("\n[bold cyan]🛡️  SOC Lab Log Analyzer - Batch Processing Mode[/bold cyan]\n")
     
-    correlation_engine = CorrelationEngine(window_minutes=60)
+    correlation_engines = {}
     alerts: list[NormalizedAlert] = []
 
     # 1. Ingest Suricata
@@ -60,13 +60,20 @@ def run_batch_analysis(eve_path: Path | None, snort_path: Path | None):
         print_alert_rich(alert)
         
         # Correlate
-        incident = correlation_engine.process_alert(alert)
+        # Keep declared runtime/unknown records and synthetic inputs in
+        # separate sessions, matching the existing HTTP/telemetry boundaries.
+        engine = correlation_engines.setdefault(alert.data_provenance, CorrelationEngine())
+        incident = engine.process_alert(alert)
         if incident:
             incidents.append(incident)
 
     if incidents:
         console.print("\n[bold red]🔥 High Priority Correlated Incidents:[/bold red]\n")
         for inc in incidents:
+            console.print(
+                f"Correlation candidate: provenance={inc.alerts[0].data_provenance.value} "
+                "runtime_verified=False", markup=False,
+            )
             print_incident_rich(inc)
     else:
         console.print("\n[bold green]✅ No Multi-stage Critical Incidents Detected.[/bold green]\n")
