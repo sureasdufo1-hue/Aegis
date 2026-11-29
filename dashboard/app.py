@@ -515,7 +515,8 @@ def get_stats(include_synthetic: bool = False):
     top_dst_ports = Counter(str(a.dst_port) for a in alerts if a.dst_port).most_common(5)
 
     incidents = get_current_incidents(include_synthetic=include_synthetic)
-    pending_approvals = sum(1 for r in approval_repo.list_all() if r.status == ApprovalStatus.PENDING)
+    pending_approvals = sum(1 for r in approval_repo.list_all()
+                            if r.authorization is None and r.status == ApprovalStatus.PENDING)
 
     return {
         "include_synthetic": include_synthetic,
@@ -843,7 +844,7 @@ def interpret_event(req: InterpretRequest):
 @app.get("/api/ai/health")
 def get_ai_health():
     try:
-        records = approval_repo.list_all()
+        records = [r for r in approval_repo.list_all() if r.authorization is None]
     except ApprovalRepositoryError:
         records = None
     provider = orchestrator.provider
@@ -875,6 +876,7 @@ def get_ai_health():
             "registration_status": "REGISTERED_CURRENT" if len(knowledge_documents) == 2 else "UNAVAILABLE",
         },
         "approval_store_status": "UNAVAILABLE" if records is None else "AVAILABLE",
+        "approval_stats_scope": "LOCAL_SELF_REPORTED_LEGACY_TICKETS_ONLY",
         "approval_stats": None if records is None else {
             "total": len(records),
             "pending": sum(1 for r in records if r.status == ApprovalStatus.PENDING),
@@ -1102,14 +1104,14 @@ def get_incident_report_printable_html(
 @app.get("/api/action-proposals")
 def get_action_proposals(incident_id: str | None = None):
     records = approval_repo.list_all(incident_id=incident_id)
-    return [r.model_dump(mode="json") for r in records]
+    return [r.model_dump(mode="json") for r in records if r.authorization is None]
 
 
 @app.get("/api/action-proposals/{approval_id}")
 def get_single_action_proposal(approval_id: str):
     rec = approval_repo.get(approval_id)
-    if not rec:
-        return JSONResponse(status_code=404, content={"error": f"Approval record '{approval_id}' not found."})
+    if not rec or rec.authorization is not None:
+        return JSONResponse(status_code=404, content={"error": "APPROVAL_NOT_FOUND"})
     return rec.model_dump(mode="json")
 
 

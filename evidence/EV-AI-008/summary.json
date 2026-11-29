@@ -1,0 +1,526 @@
+{
+  "evidence_id": "EV-AI-008",
+  "recorded_at_utc": "2026-11-29T11:16:09.473229+00:00",
+  "result": "PASS",
+  "scope": "SYNTHETIC_AUTHENTICATED_REVIEW_COMPONENT_AND_NATIVE_TLS_ONLY",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "component_tests": {
+    "scope": "LATEST_UNIQUE_SYNTHETIC_COMPONENT_RESULTS_NOT_HUMAN_OR_LIVE_ACTION_ACCEPTANCE",
+    "results": {
+      "PASS": 421,
+      "SKIP": 1
+    },
+    "runs": [
+      {
+        "receipt": "component-tests-01.xml",
+        "results": {
+          "PASS": 409,
+          "SKIP": 1
+        }
+      },
+      {
+        "receipt": "catalogue-scope-tests-02.xml",
+        "results": {
+          "PASS": 95
+        }
+      }
+    ],
+    "skipped": [
+      {
+        "classname": "tests.test_gateway_audit",
+        "name": "test_symlink_parent_and_file_are_rejected_when_supported",
+        "reason": "User symlink privilege is not available"
+      }
+    ],
+    "native_model_requests": 0,
+    "real_actions": 0
+  },
+  "lint": {
+    "result": "PASS",
+    "scope": "Affected approval/gateway/CLI/new test files",
+    "import_order_fixes": 2
+  },
+  "native_tls": {
+    "scope": "ACTUAL_TLS_HTTP_SYNTHETIC_SIGNED_JWT_AND_SESSION_HMAC_ONLY",
+    "result": "PASS",
+    "observed_at_utc": "2026-11-29T11:11:26.575903+00:00",
+    "endpoint": {
+      "pid": 23820,
+      "host": "127.0.0.1",
+      "port": 63503,
+      "scope": "SYNTHETIC_JWT_HITL_NATIVE_TLS_FIXTURE",
+      "native_model": false,
+      "real_actions_executed": 0
+    },
+    "cases": [
+      {
+        "case": "catalogue",
+        "result": "PASS",
+        "method": "GET",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "612b8849-d138-48c9-8c49-5d7c22d3e473",
+        "cache_no_store": true,
+        "response_bytes": 621,
+        "response_sha256": "5cabea70cf6c7b999024577f5b5356aaf9e736cfb356b17eb3ae80802ce53aef",
+        "round_trip_ms": 193.613
+      },
+      {
+        "case": "foreign-tenant-catalogue",
+        "result": "PASS",
+        "method": "GET",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "bba86f1f-8701-4705-bf5d-f4a8e3cac6ea",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "edb137e059ed5362796fcde8aaf08ac4a807ef9fd5b9a61eaaf7ca13caf90157",
+        "round_trip_ms": 69.144
+      },
+      {
+        "case": "foreign-tenant-catalogue-clone",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "5b24337b-d89e-4957-9bda-9500bc3cd232",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "edb137e059ed5362796fcde8aaf08ac4a807ef9fd5b9a61eaaf7ca13caf90157",
+        "round_trip_ms": 89.397
+      },
+      {
+        "case": "foreign-issuer-catalogue",
+        "result": "PASS",
+        "method": "GET",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "b8a3ff77-d522-4d89-a4ba-c86a79ad01ab",
+        "cache_no_store": true,
+        "response_bytes": 153,
+        "response_sha256": "7e52938ffb71125440cf24314c478a0418ead02554107d01b754de259738c8a5",
+        "round_trip_ms": 67.317
+      },
+      {
+        "case": "foreign-issuer-catalogue-clone",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "c4830ed4-a091-4aa8-b9e4-6116b84cc6f3",
+        "cache_no_store": true,
+        "response_bytes": 153,
+        "response_sha256": "7e52938ffb71125440cf24314c478a0418ead02554107d01b754de259738c8a5",
+        "round_trip_ms": 41.411
+      },
+      {
+        "case": "create-approval",
+        "result": "PASS",
+        "method": "POST",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "6a946344-ef67-48c0-b577-054d541c1a61",
+        "cache_no_store": true,
+        "response_bytes": 1113,
+        "response_sha256": "712edf1cd2111ce999f133d98d7cb63b6e0cae6b720c557f53897368aa5a33b5",
+        "round_trip_ms": 79.004
+      },
+      {
+        "case": "read-before-review",
+        "result": "PASS",
+        "method": "GET",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "b76c0fbf-f21b-4d7b-9793-f1deee6b1f38",
+        "cache_no_store": true,
+        "response_bytes": 1013,
+        "response_sha256": "f722bc86bbf121530424484c81172d3a18fded852524bdbdbcefe2df86a1dd66",
+        "round_trip_ms": 62.809
+      },
+      {
+        "case": "wrong-hmac",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "cf9273e1-7d24-4d45-ae08-33ffad66b574",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "3da5f9d5dc2d6d033aa2911daacb10f55e31d581e3bbc20279af464c19a608eb",
+        "round_trip_ms": 42.014
+      },
+      {
+        "case": "self-approval-different-role",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "43e3778c-4e0b-499c-bb31-1ce516d891bd",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "edb137e059ed5362796fcde8aaf08ac4a807ef9fd5b9a61eaaf7ca13caf90157",
+        "round_trip_ms": 71.329
+      },
+      {
+        "case": "foreign-tenant",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "21f38676-181a-498d-bb4e-6b330dcaa801",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "edb137e059ed5362796fcde8aaf08ac4a807ef9fd5b9a61eaaf7ca13caf90157",
+        "round_trip_ms": 63.882
+      },
+      {
+        "case": "wrong-role",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "febaf358-f4cd-4886-a126-d1bfd49ca481",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "edb137e059ed5362796fcde8aaf08ac4a807ef9fd5b9a61eaaf7ca13caf90157",
+        "round_trip_ms": 123.82
+      },
+      {
+        "case": "session-mac-transplant",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "2a1838d5-12e7-4a20-a143-2042ad54362c",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "a6314c09a35985b66a8e96f17554b4cea8e5d3436a5c5733ddd223abaf6de0a4",
+        "round_trip_ms": 43.184
+      },
+      {
+        "case": "decision-mac-tamper",
+        "result": "PASS",
+        "method": "POST",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "9d6bec84-ea26-4f2e-b9ec-a332b9cb29f2",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "3da5f9d5dc2d6d033aa2911daacb10f55e31d581e3bbc20279af464c19a608eb",
+        "round_trip_ms": 75.408
+      },
+      {
+        "case": "distinct-principal-approve",
+        "result": "PASS",
+        "method": "POST",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "89c43ea8-0f06-4a69-9383-444e520e125a",
+        "cache_no_store": true,
+        "response_bytes": 1013,
+        "response_sha256": "69e4b0f10a44a60791ca2240addbff0416ee07403567698d8480977309133467",
+        "round_trip_ms": 143.163
+      },
+      {
+        "case": "approval-replay",
+        "result": "PASS",
+        "method": "POST",
+        "status": 409,
+        "expected_status": 409,
+        "tls": "TLSv1.3",
+        "trace_id": "c53acef7-2a39-45e7-80c0-001b42cdea85",
+        "cache_no_store": true,
+        "response_bytes": 205,
+        "response_sha256": "d584ffa148ce1489e0c269a299586da64d777bad4cb8f98cb382a6e9f6ab6832",
+        "round_trip_ms": 111.43
+      },
+      {
+        "case": "create-rejection",
+        "result": "PASS",
+        "method": "POST",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "2cdf2f12-77fd-4f6b-b8ad-936c9e816fd8",
+        "cache_no_store": true,
+        "response_bytes": 1113,
+        "response_sha256": "d6a35ad7e0b12640160000b448b25d78ef84e0298c7b23b6624f869fe3e6e85a",
+        "round_trip_ms": 278.077
+      },
+      {
+        "case": "read-before-rejection",
+        "result": "PASS",
+        "method": "GET",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "a9d37ea1-c546-4fbc-9f6e-dc76bc47a89a",
+        "cache_no_store": true,
+        "response_bytes": 1013,
+        "response_sha256": "4854a24e31f32dc21a101223495478b0e9257edafba24c2e4cd4079d373e9d04",
+        "round_trip_ms": 106.21
+      },
+      {
+        "case": "distinct-principal-reject",
+        "result": "PASS",
+        "method": "POST",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "206cb58e-5411-42f5-9d0c-8552ef4d3c96",
+        "cache_no_store": true,
+        "response_bytes": 1013,
+        "response_sha256": "44950c811a5b5c5017df7af2b81ff4396ca15f683304d15579f0f6cb0229efdd",
+        "round_trip_ms": 262.375
+      },
+      {
+        "case": "rejection-replay",
+        "result": "PASS",
+        "method": "POST",
+        "status": 409,
+        "expected_status": 409,
+        "tls": "TLSv1.3",
+        "trace_id": "2c7af44e-3e44-4575-bfd4-19ccaf101c54",
+        "cache_no_store": true,
+        "response_bytes": 205,
+        "response_sha256": "d584ffa148ce1489e0c269a299586da64d777bad4cb8f98cb382a6e9f6ab6832",
+        "round_trip_ms": 157.655
+      },
+      {
+        "case": "create-short-requester",
+        "result": "PASS",
+        "method": "POST",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "d83b5b0d-3721-4b23-8296-b8e61f453c72",
+        "cache_no_store": true,
+        "response_bytes": 1106,
+        "response_sha256": "d650b6b1ae7ceb36a639babcb8a38e236b101346489f6da53d24b7a9ef90c7a4",
+        "round_trip_ms": 173.566
+      },
+      {
+        "case": "expired-ticket",
+        "result": "PASS",
+        "method": "POST",
+        "status": 410,
+        "expected_status": 410,
+        "tls": "TLSv1.3",
+        "trace_id": "78920d2f-9617-4d29-992a-d25740b8e0e2",
+        "cache_no_store": true,
+        "response_bytes": 196,
+        "response_sha256": "a55414a20639f34551e0857879f38185988a76c9e3c3b5642fee031c6de5ea90",
+        "round_trip_ms": 100.26
+      },
+      {
+        "case": "read-expired-history",
+        "result": "PASS",
+        "method": "GET",
+        "status": 200,
+        "expected_status": 200,
+        "tls": "TLSv1.3",
+        "trace_id": "c35cb8a5-3894-44a6-af5e-bf9030f1c8e6",
+        "cache_no_store": true,
+        "response_bytes": 1006,
+        "response_sha256": "efbe7d2887125d481e6b7171bbf2ea5034a4d64e9dc07b64bec485a736b3a81c",
+        "round_trip_ms": 143.904
+      },
+      {
+        "case": "foreign-tenant-read",
+        "result": "PASS",
+        "method": "GET",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "3ca48bde-ed6d-41a8-b406-6e5f20b3cc96",
+        "cache_no_store": true,
+        "response_bytes": 195,
+        "response_sha256": "7b8fe0c3f5d7748a5a5bba7e1757e6c5769ff92f8a0b6dc9d8afefa9d7341eb2",
+        "round_trip_ms": 69.993
+      },
+      {
+        "case": "client-mode-injection",
+        "result": "PASS",
+        "method": "POST",
+        "status": 400,
+        "expected_status": 400,
+        "tls": "TLSv1.3",
+        "trace_id": "eec37347-92fd-4ccd-86f3-6b53e6c5ebcc",
+        "cache_no_store": true,
+        "response_bytes": 186,
+        "response_sha256": "398f9b77cd20d8c04fcc4c642ab92d17b980b4b79a78f1a13a4a21c9ef91589c",
+        "round_trip_ms": 39.448
+      },
+      {
+        "case": "missing-bearer",
+        "result": "PASS",
+        "method": "GET",
+        "status": 403,
+        "expected_status": 403,
+        "tls": "TLSv1.3",
+        "trace_id": "95d95a9d-f973-477a-8601-32f482d35d5f",
+        "cache_no_store": true,
+        "response_bytes": 153,
+        "response_sha256": "7e52938ffb71125440cf24314c478a0418ead02554107d01b754de259738c8a5",
+        "round_trip_ms": 33.128
+      }
+    ],
+    "tls12_rejected": true,
+    "same_ticket_unchanged_after_unauthorized_attempts": true,
+    "nonce_and_bearer_and_raw_subject_not_in_product_files": true,
+    "all_product_audit_schema3_with_model_flags_false": true,
+    "audit_trace_covers_all_http_cases": true,
+    "audit_records": 65,
+    "audit_bytes": 52892,
+    "audit_sha256": "ac247a8f336b51b88f43b0d967f55f15ffd304eed45e988a2f6419d0a794f05c",
+    "approval_store_bytes": 5526,
+    "approval_store_sha256": "bee10f75747c560231249ba188240c9f581e17b83e4b727b91b4f3e37b52f8ba",
+    "private_ticket_status_counts": {
+      "APPROVED": 1,
+      "REJECTED": 1,
+      "EXPIRED": 1
+    },
+    "native_model_requests": 0,
+    "real_actions_executed": 0,
+    "actual_human_identity_verified": false,
+    "browser_positive_flow_verified": false,
+    "host_ca_installed": false
+  },
+  "fixture_cleanup": {
+    "result": "PASS",
+    "both_fixture_processes_and_listeners_absent": true,
+    "latest_pid": 23820,
+    "latest_port": 63503,
+    "latest_exit_code": 0,
+    "latest_os_observed_at_utc": "2026-11-29T11:12:31.7212001+00:00",
+    "model_listener_absent": true
+  },
+  "standard_console": {
+    "result": "PASS",
+    "pid": 13072,
+    "started_at_utc": "2026-11-29T11:00:09.0398783Z",
+    "exec_session": 49941,
+    "port": 8878,
+    "model_requested": false,
+    "model_started": false,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "expected_status": 200,
+        "response_bytes": 21779,
+        "response_sha256": "0b5c3e1bb5cdac359f25130a5564b20e14d3d61cf5fc9f60c7a914e378ae9d6b"
+      },
+      {
+        "method": "GET",
+        "path": "/api/console/overview",
+        "status": 200,
+        "expected_status": 200,
+        "response_bytes": 18173,
+        "response_sha256": "e2fa7465565c2295aacc67b8e9fc225b96ac6ade990d43e5d4d58b78ff67224a"
+      },
+      {
+        "method": "GET",
+        "path": "/api/console/investigation-work",
+        "status": 200,
+        "expected_status": 200,
+        "response_bytes": 55037,
+        "response_sha256": "d3f881a945b23a034dce732bf011ec48bae2489bf4cd2bc48616806bb5c17dca",
+        "work_count": 10,
+        "closed_revisions": {
+          "58be8912-7ab2-424d-a59c-386730ecbd5d": 5,
+          "ff905cba-82d0-484b-8ea5-4ad50f079db3": 3
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/action-proposals/SYNTHETIC-NOT-A-REAL-TICKET",
+        "status": 404,
+        "expected_status": 404,
+        "response_bytes": 30,
+        "response_sha256": "8f17086cbbbd171689a85db167c281b784da822a8e7e37f4ecdb1f12595742c1"
+      },
+      {
+        "method": "POST",
+        "path": "/api/action-proposals/SYNTHETIC-NOT-A-REAL-TICKET/execute",
+        "status": 403,
+        "expected_status": 403,
+        "response_bytes": 43,
+        "response_sha256": "8b17f3dbe167a00de9e488e867bb37b9374e831e39326ed7939bfd6146319f77"
+      }
+    ],
+    "operating_pins_unchanged": 5,
+    "production_gateway_enabled": false
+  },
+  "not_verified": [
+    "ACTUAL_HUMAN_IDENTITY",
+    "ACTUAL_BROWSER_POSITIVE_REVIEW_FLOW",
+    "OPERATIONAL_ISSUER_KEY_ROLE_CONFIGURATION",
+    "PRODUCTION_GATEWAY_PORT_DEPLOYMENT",
+    "REDIS_DISTRIBUTED_NONCE",
+    "WORM_SIEM_AUDIT_ACCEPTANCE",
+    "LIVE_RESPONSE_EXECUTION",
+    "FULL_HITL_AND_E2E_ACCEPTANCE"
+  ],
+  "browser_this_segment": {
+    "positive_flow_executed": false,
+    "host_ca_installed_by_agent": false,
+    "warning_bypassed": false
+  },
+  "audit_semantics": {
+    "prepared_before_state_commit": true,
+    "two_file_atomicity": false,
+    "prepared_is_a_delivery_or_live_execution_receipt": false
+  },
+  "c2_positive": {
+    "result": "BLOCKED",
+    "basis": "APPROVED_POLICY_DOES_NOT_ALLOW_NEW_VICTIM_TO_ATTACK_8888_CONNECTION",
+    "new_runtime_nft_observation": false,
+    "test_traffic_sent": 0,
+    "firewall_relaxed": false
+  },
+  "preserved": {
+    "formal_gates": {
+      "PASS": 10,
+      "BLOCKED": 4,
+      "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+    },
+    "previous_fail_records": true,
+    "vmware_model_version_pins": true,
+    "existing_approval_json_files": true,
+    "work_journal_bytes": 131172,
+    "work_journal_sha256": "9b44c19f0ab2c0c938082c878501b39de8f08a43d1a90bfa811de2fedab2e406",
+    "console_config_sha256": "b9efe261d3194b978c98980539b9e878b00f6a4153e5fbf8b5f20eea8c77e41b",
+    "knowledge_expiry_and_selection": true,
+    "reader_scope_and_expiry": true,
+    "original_verdict_ai_review_action_separation": true
+  },
+  "preserved_before_catalogue_scope_fix": {
+    "http_cases": 21,
+    "result": "PASS",
+    "audit_records": 56,
+    "audit_sha256": "edd1facc86d2041cd5844f0d240e99653ac2b381a1dbd6c76abb9d2d58003452",
+    "receipt": "runtime/jwt-approval-2026-11-29/native-tls-01/client-verification.private.json"
+  },
+  "catalogue_authority": {
+    "issuer_from_fixed_jwt_trust": true,
+    "tenant_explicitly_selected_by_operator": true,
+    "first_caller_tofu": false,
+    "foreign_scope_list_and_create_denied": true
+  }
+}

@@ -26,6 +26,8 @@ _EVENT = {"request_id", "route", "phase", "decision", "reason_code", "subject_sh
 _DETAIL = _EVENT | {"schema_version", "scope", "event_domain"}
 _RESTORE_EVENT = _EVENT | {"related_request_id"}
 _RESTORE_DETAIL = _DETAIL | {"related_request_id"}
+# HITL links a ticket, not an original model request; its wire shape is schema 3.
+_HITL_DETAIL = _RESTORE_DETAIL
 _HASH = re.compile(r"[a-f0-9]{64}\Z")
 _CODE = re.compile(r"[A-Z][A-Z0-9_]{0,63}\Z")
 
@@ -50,10 +52,10 @@ def _uuid(value):
 
 def _event(value):
     _need(type(value) is dict)
-    restoring = value.get("route") == "RESTORE"
-    _need(set(value) == (_RESTORE_EVENT if restoring else _EVENT))
+    linked = value.get("route") in {"RESTORE", "HITL"}
+    _need(set(value) == (_RESTORE_EVENT if linked else _EVENT))
     _uuid(value["request_id"])
-    _need(type(value["route"]) is str and value["route"] in {"INSPECT", "CHAT", "RAG", "RESTORE"} and
+    _need(type(value["route"]) is str and value["route"] in {"INSPECT", "CHAT", "RAG", "RESTORE", "HITL"} and
           type(value["phase"]) is str and value["phase"] in {"RECEIVED", "INPUT", "DISPATCH", "OUTPUT", "FINAL"} and
           type(value["decision"]) is str and value["decision"] in {"ALLOW", "MASK", "BLOCK", "REJECT", "UNAVAILABLE", "ATTEMPT"} and
           type(value["reason_code"]) is str and _CODE.fullmatch(value["reason_code"]) is not None)
@@ -67,7 +69,7 @@ def _event(value):
     _need(value["model_executed"] is not True or
           value["backend_attempted"] and value["backend_response_received"])
     _need(value["backend_attempted"] or value["model_executed"] is False)
-    if restoring:
+    if linked:
         _need(value["backend_attempted"] is False and value["backend_response_received"] is False and
               value["model_executed"] is False)
         related = value["related_request_id"]
@@ -104,9 +106,10 @@ class _GatewayFile(InspectionAuditLog):
             _need(type(detail.get("schema_version")) is int and detail["scope"] == SCOPE and
                   detail["event_domain"] == "AI_SECURITY")
             version = detail["schema_version"]
-            _need((version == 1 and set(detail) == _DETAIL and detail["route"] != "RESTORE") or
-                  (version == 2 and set(detail) == _RESTORE_DETAIL and detail["route"] == "RESTORE"))
-            event = _event({key: detail[key] for key in (_RESTORE_EVENT if version == 2 else _EVENT)})
+            _need((version == 1 and set(detail) == _DETAIL and detail["route"] in {"INSPECT", "CHAT", "RAG"}) or
+                  (version == 2 and set(detail) == _RESTORE_DETAIL and detail["route"] == "RESTORE") or
+                  (version == 3 and set(detail) == _HITL_DETAIL and detail["route"] == "HITL"))
+            event = _event({key: detail[key] for key in (_RESTORE_EVENT if version in {2, 3} else _EVENT)})
             _need(outer["type"] == "AI_ACTION" and outer["actor"] == "authenticated-ai-gateway" and
                   outer["action"] == "gateway." + event["route"] and outer["result"] == event["decision"])
             ids.add(outer["id"])
@@ -166,7 +169,7 @@ class GatewayAuditLog:
                     with os.fdopen(os.open(store.path, flags), "r+b", buffering=0) as stream:
                         prior, records, prior_identity = store._read(stream)
                         _need(len(records) < MAX_RECORDS)
-                        detail = {"schema_version": 2 if event["route"] == "RESTORE" else 1,
+                        detail = {"schema_version": {"RESTORE": 2, "HITL": 3}.get(event["route"], 1),
                             "scope": SCOPE, "event_domain": "AI_SECURITY", **event}
                         outer = AuditLogRecord(id=str(uuid.uuid4()), timestamp=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
                             type="AI_ACTION", actor="authenticated-ai-gateway", action="gateway." + event["route"],

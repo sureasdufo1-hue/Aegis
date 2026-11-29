@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from enum import StrEnum
 
-from pydantic import BaseModel, Field, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
 
 
 class ActionType(StrEnum):
@@ -62,6 +62,37 @@ class ApprovalStatus(StrEnum):
     FAILED = "FAILED"
 
 
+class ApprovalAuthorization(BaseModel):
+    """Local verified-principal binding; neither raw JWT nor raw nonce storage."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    schema_version: int = Field(default=1, strict=True, ge=1, le=1)
+    scope: str = Field(default="JWT_PRINCIPAL_NONCE_APPROVAL_ONLY", pattern="^JWT_PRINCIPAL_NONCE_APPROVAL_ONLY$")
+    issuer_sha256: str = Field(strict=True, pattern="^[a-f0-9]{64}$")
+    tenant_sha256: str = Field(strict=True, pattern="^[a-f0-9]{64}$")
+    requester_subject_sha256: str = Field(strict=True, pattern="^[a-f0-9]{64}$")
+    requester_principal_sha256: str = Field(strict=True, pattern="^[a-f0-9]{64}$")
+    requester_expires_at: int = Field(strict=True, ge=0, le=253402300799)
+    proposal_sha256: str = Field(strict=True, pattern="^[a-f0-9]{64}$")
+    policy_sha256: str = Field(strict=True, pattern="^[a-f0-9]{64}$")
+    nonce_sha256: str = Field(strict=True, pattern="^[a-f0-9]{64}$")
+    nonce_consumed_at: datetime | None = None
+    reviewer_principal_sha256: str | None = Field(default=None, strict=True, pattern="^[a-f0-9]{64}$")
+
+    @field_validator("nonce_consumed_at")
+    @classmethod
+    def aware_consumption(cls, value):
+        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+            raise ValueError("APPROVAL_AUTHORIZATION_INVALID")
+        return value
+
+    @model_validator(mode="after")
+    def coherent_consumption(self):
+        if (self.nonce_consumed_at is None) != (self.reviewer_principal_sha256 is None):
+            raise ValueError("APPROVAL_AUTHORIZATION_INVALID")
+        return self
+
+
 class ActionApprovalRecord(BaseModel):
     """
     Human-in-the-Loop (HITL) Action Approval Object.
@@ -73,6 +104,7 @@ class ActionApprovalRecord(BaseModel):
     policy_validation: PolicyValidationResult
     status: ApprovalStatus = ApprovalStatus.PENDING
     execution_mode: ExecutionMode = ExecutionMode.DRY_RUN
+    authorization: ApprovalAuthorization | None = None
     
     # Audit trail
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

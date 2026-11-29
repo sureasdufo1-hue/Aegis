@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import ssl
 import sys
 from contextlib import ExitStack
@@ -18,12 +19,15 @@ sys.path.insert(0, str(ROOT))
 
 
 def load_gateway(path):
+    from analyzer.ai.approvals.authenticated import AuthenticatedApprovalService
+    from analyzer.ai.approvals.repository import ApprovalRepository
     from analyzer.ai.gateway.api import create_gateway
     from analyzer.ai.gateway.audit import GatewayAuditLog
     from analyzer.ai.gateway.auth import JwtTrust
     from analyzer.ai.gateway.rag import GatewayDocumentPolicy, GatewayRagService
     from analyzer.ai.gateway.restoration import RestorationStore
     from analyzer.ai.rag.knowledge_store import KnowledgeAdmission, KnowledgeStore
+    from analyzer.ai.schemas.actions import ExecutionMode, ProposedAction
     from dashboard.bootstrap import _local_path, _read_file
 
     def need(value):
@@ -42,7 +46,7 @@ def load_gateway(path):
 
     data = json.loads(_read_file(path, 65536).decode("utf-8-sig"), object_pairs_hook=unique)
     required = {"schema_version", "jwt", "audit_log", "tls", "rag", "allowed_chat_roles", "owned_model"}
-    need(type(data) is dict and required <= set(data) <= required | {"restoration"})
+    need(type(data) is dict and required <= set(data) <= required | {"restoration", "hitl"})
     need(type(data["schema_version"]) is int and data["schema_version"] == 1)
     jwt = data["jwt"]
     fields(jwt, {"issuer", "audience", "key_file", "key_sha256", "allowed_roles", "max_token_lifetime_seconds"})
@@ -92,11 +96,33 @@ def load_gateway(path):
         need(roles <= trust.allowed_roles)
         restoration = RestorationStore(ttl_seconds=cfg["ttl_seconds"],
             max_sessions=cfg["max_sessions"], allowed_roles=roles)
+    hitl = None
+    if data.get("hitl") is not None:
+        cfg = data["hitl"]
+        fields(cfg, {"approval_store", "proposals", "allow_request_roles", "allow_review_roles", "execution_mode", "tenant_id"})
+        need(type(cfg["proposals"]) is list and 0 < len(cfg["proposals"]) <= 16)
+        roles = {}
+        for name in ("allow_request_roles", "allow_review_roles"):
+            values = cfg[name]
+            need(type(values) is list and 0 < len(values) <= 16 and len(set(values)) == len(values))
+            roles[name] = frozenset(values)
+            need(roles[name] <= trust.allowed_roles)
+        proposals = {}
+        for row in cfg["proposals"]:
+            fields(row, {"proposal_id", "incident_id", "action_type", "target", "direction", "duration_minutes",
+                         "rule_syntax_preview", "rationale"})
+            action = ProposedAction.model_validate_json(json.dumps(row), strict=True)
+            need(action.proposal_id not in proposals and
+                 re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}", action.proposal_id) is not None)
+            proposals[action.proposal_id] = action
+        hitl = AuthenticatedApprovalService(ApprovalRepository(_local_path(cfg["approval_store"])),
+            proposals=proposals, **roles, execution_mode=ExecutionMode(cfg["execution_mode"]),
+            issuer=trust.issuer, tenant_id=cfg["tenant_id"])
     # Audit creation is the last configuration operation, after all validation.
     audit = GatewayAuditLog(_local_path(data["audit_log"]))
     return {"factory": create_gateway, "trust": trust, "audit": audit, "rag": rag,
             "allowed_chat_roles": chat_roles, "certificate": certificate, "private_key": private_key,
-            "owned_model": model, "restoration": restoration}
+            "owned_model": model, "restoration": restoration, "hitl": hitl}
 
 
 def main(argv=None):
@@ -121,7 +147,7 @@ def main(argv=None):
                 stack.callback(selected["restoration"].close)
             application = selected["factory"](trust=selected["trust"], audit=audit, rag=selected["rag"],
                 backend=backend, allowed_chat_roles=selected["allowed_chat_roles"],
-                restoration=selected["restoration"])
+                restoration=selected["restoration"], hitl=selected["hitl"])
             import uvicorn
             cfg = uvicorn.Config(application, host="127.0.0.1", port=8080, lifespan="off", workers=1,
                 access_log=False, log_level="warning", proxy_headers=False, server_header=False,

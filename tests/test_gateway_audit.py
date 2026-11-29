@@ -294,3 +294,149 @@ def test_restore_append_fsync_error_is_not_success_and_does_not_truncate_prior_r
     assert str(caught.value) == "GATEWAY_AUDIT_UNAVAILABLE" and caught.value.__context__ is None
     assert path.read_bytes().startswith(prefix)
     assert b"SYNTHETIC_PRIVATE_CANARY" not in path.read_bytes()
+
+
+def hitl_event(**changes):
+    return event(request_id="ddda9c71-33fe-4dce-8c3b-c69ec08d5593", route="HITL", phase="FINAL",
+        decision="ALLOW", reason_code="GATEWAY_HITL_REVIEW_COMMIT_PREPARED") | {
+            "related_request_id": "da771cbe-2a3f-4f8e-9957-747482ef8d8a"} | changes
+
+
+def test_hitl_v3_keeps_exact_v1_v2_prefix_and_reopens_all_three_schemas(tmp_path):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    originals = [event(route="CHAT"), restore_event()]
+    for original in originals:
+        sink.append(original)
+    prefix = path.read_bytes()
+    prefix_sha = hashlib.sha256(prefix).hexdigest()
+    sink.append(hitl_event(phase="RECEIVED", decision="ATTEMPT", reason_code="GATEWAY_REQUEST_RECEIVED",
+        related_request_id=None))
+    sink.append(hitl_event(phase="OUTPUT", reason_code="GATEWAY_HITL_CATALOG_ALLOWED", related_request_id=None))
+    sink.append(hitl_event())
+    raw = path.read_bytes()
+    assert raw[:len(prefix)] == prefix and hashlib.sha256(raw[:len(prefix)]).hexdigest() == prefix_sha
+    sink.close()
+    GatewayAuditLog(path).close()
+    assert path.read_bytes() == raw
+    rows = read(path)
+    details = [json.loads(row["detail"]) for row in rows]
+    assert [detail["schema_version"] for detail in details] == [1, 2, 3, 3, 3]
+    assert [len(detail) for detail in details] == [15, 16, 16, 16, 16]
+    for index, original in enumerate(originals):
+        assert details[index] == {"schema_version": index + 1, "scope": gateway_audit.SCOPE,
+            "event_domain": "AI_SECURITY", **original}
+    assert all(set(row) == gateway_audit._OUTER for row in rows)
+    assert details[-1] == {"schema_version": 3, "scope": gateway_audit.SCOPE,
+        "event_domain": "AI_SECURITY", **hitl_event()}
+    assert rows[-1]["action"] == "gateway.HITL" and rows[-1]["result"] == "ALLOW"
+    assert details[-1]["request_id"] != details[-1]["related_request_id"]
+    assert all(details[-1][key] is False for key in (
+        "backend_attempted", "backend_response_received", "model_executed"))
+    # This receipt precedes the ticket-store commit; ALLOW is not execution or user receipt proof.
+    assert details[-1]["reason_code"] == "GATEWAY_HITL_REVIEW_COMMIT_PREPARED"
+
+
+@pytest.mark.parametrize("phase,decision,reason", [
+    ("RECEIVED", "ATTEMPT", "GATEWAY_REQUEST_RECEIVED"),
+    ("FINAL", "REJECT", "GATEWAY_AUTHENTICATION_FAILED"),
+    ("FINAL", "REJECT", "GATEWAY_HITL_RESOURCE_INVALID"),
+    ("FINAL", "UNAVAILABLE", "GATEWAY_HITL_UNAVAILABLE"),
+    ("OUTPUT", "ALLOW", "GATEWAY_HITL_CATALOG_ALLOWED"),
+])
+def test_hitl_auth_resource_or_catalog_events_do_not_invent_ticket_identity(tmp_path, phase, decision, reason):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    sink.append(hitl_event(phase=phase, decision=decision, reason_code=reason, related_request_id=None))
+    detail = json.loads(read(path)[0]["detail"])
+    assert detail["schema_version"] == 3 and detail["related_request_id"] is None
+    assert all(detail[key] is False for key in ("backend_attempted", "backend_response_received", "model_executed"))
+
+
+@pytest.mark.parametrize("changes", [
+    {"related_request_id": None}, {"related_request_id": "not-uuid"},
+    {"related_request_id": "DA771CBE-2A3F-4F8E-9957-747482EF8D8A"},
+    {"related_request_id": "da771cbe-2a3f-1f8e-9957-747482ef8d8a"}, {"related_request_id": True},
+    {"backend_attempted": True}, {"backend_attempted": True, "backend_response_received": True},
+    {"backend_attempted": True, "backend_response_received": True, "model_executed": True},
+    {"model_executed": None}, {"backend_attempted": 0}, {"backend_response_received": 0}, {"model_executed": 0},
+    {"nonce": "SYNTHETIC_PRIVATE_CANARY"}, {"jwt": "SYNTHETIC_PRIVATE_CANARY"},
+    {"raw_token": "SYNTHETIC_PRIVATE_CANARY"}, {"query": "SYNTHETIC_PRIVATE_CANARY"},
+    {"pii": "SYNTHETIC_PRIVATE_CANARY"}, {"key": "SYNTHETIC_PRIVATE_CANARY"},
+    {"reason_code": "raw@example.invalid"},
+])
+def test_hitl_ticket_flags_or_raw_fields_fail_closed_before_append(tmp_path, changes):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    sink.append(event())
+    sink.append(restore_event())
+    prefix = path.read_bytes()
+    with pytest.raises(GatewayAuditError) as caught:
+        sink.append(hitl_event(**changes))
+    assert str(caught.value) == "GATEWAY_AUDIT_UNAVAILABLE" and caught.value.__context__ is None
+    assert path.read_bytes() == prefix and b"SYNTHETIC_PRIVATE_CANARY" not in prefix
+
+
+def test_hitl_missing_link_key_is_not_an_older_schema_event(tmp_path):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    value = hitl_event(phase="FINAL", decision="REJECT", related_request_id=None)
+    del value["related_request_id"]
+    with pytest.raises(GatewayAuditError):
+        sink.append(value)
+    assert path.read_bytes() == b""
+
+
+@pytest.mark.parametrize("corruption", [
+    "hitl-as-v1", "hitl-as-v2", "restore-as-v3", "legacy-as-v3", "missing-link",
+    "null-final-allow-link", "extra-nonce", "extra-jwt", "claims-model", "unknown-version", "bool-version",
+])
+def test_three_schema_parser_rejects_cross_version_or_corrupt_hitl_without_rewriting(tmp_path, corruption):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    for value in (event(), restore_event(), hitl_event()):
+        sink.append(value)
+    rows = read(path)
+    detail = json.loads(rows[2]["detail"])
+    if corruption in {"hitl-as-v1", "hitl-as-v2"}:
+        detail["schema_version"] = 1 if corruption == "hitl-as-v1" else 2
+    elif corruption in {"restore-as-v3", "legacy-as-v3"}:
+        detail["route"] = "RESTORE" if corruption == "restore-as-v3" else "CHAT"
+        rows[2]["action"] = "gateway." + detail["route"]
+        if corruption == "legacy-as-v3":
+            del detail["related_request_id"]
+    elif corruption == "missing-link":
+        del detail["related_request_id"]
+    elif corruption == "null-final-allow-link":
+        detail["related_request_id"] = None
+    elif corruption in {"extra-nonce", "extra-jwt"}:
+        detail[corruption.removeprefix("extra-")] = "SYNTHETIC_PRIVATE_CANARY"
+    elif corruption == "claims-model":
+        detail.update(backend_attempted=True, backend_response_received=True, model_executed=True)
+    else:
+        detail["schema_version"] = 4 if corruption == "unknown-version" else True
+    rows[2]["detail"] = gateway_audit._encode(detail).decode("ascii")
+    invalid = b"".join(gateway_audit._encode(row) + b"\n" for row in rows)
+    path.write_bytes(invalid)
+    for call in (lambda: GatewayAuditLog(path), lambda: sink.append(hitl_event())):
+        with pytest.raises(GatewayAuditError, match="^GATEWAY_AUDIT_UNAVAILABLE$"):
+            call()
+        assert path.read_bytes() == invalid
+
+
+def test_hitl_fsync_failure_does_not_report_prepared_commit_or_rewrite_prefix(tmp_path, monkeypatch):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    sink.append(event())
+    sink.append(restore_event())
+    prefix = path.read_bytes()
+
+    def failed_fsync(_fd):
+        raise OSError("SYNTHETIC_PRIVATE_CANARY")
+
+    monkeypatch.setattr(gateway_audit.os, "fsync", failed_fsync)
+    with pytest.raises(GatewayAuditError) as caught:
+        sink.append(hitl_event())
+    assert str(caught.value) == "GATEWAY_AUDIT_UNAVAILABLE" and caught.value.__context__ is None
+    assert path.read_bytes().startswith(prefix)
+    assert b"SYNTHETIC_PRIVATE_CANARY" not in path.read_bytes()

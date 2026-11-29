@@ -167,8 +167,13 @@ class ApprovalRepository:
 
     @staticmethod
     def _immutable(record):
-        return ApprovalRepository._encode({key: record.model_dump(mode="json")[key] for key in
-            ("approval_id", "incident_id", "proposed_action", "policy_validation", "execution_mode", "created_at", "expires_at")})
+        data = record.model_dump(mode="json")
+        immutable = {key: data[key] for key in
+            ("approval_id", "incident_id", "proposed_action", "policy_validation", "execution_mode", "created_at", "expires_at")}
+        if record.authorization is not None:
+            immutable["authorization"] = {key: value for key, value in data["authorization"].items()
+                if key not in {"nonce_consumed_at", "reviewer_principal_sha256"}}
+        return ApprovalRepository._encode(immutable)
 
     def _now(self):
         value = self._clock()
@@ -291,6 +296,8 @@ class ApprovalRepository:
         def review(records, originals, now):
             record = records.get(approval_id)
             if record is None:return (False, "APPROVAL_NOT_FOUND"), False
+            if record.authorization is not None:
+                return (False, "APPROVAL_AUTHENTICATED_REVIEW_REQUIRED"), False
             if self._expire(record, now):
                 originals[approval_id] = record.model_dump(mode="json")
                 return (False, "APPROVAL_EXPIRED"), True
@@ -317,6 +324,8 @@ class ApprovalRepository:
             return False, "APPROVAL_EXECUTION_AUTHORITY_OR_MODE_DENIED"
         record = self.get(approval_id)
         if record is None:return False, "APPROVAL_NOT_FOUND"
+        if record.authorization is not None:
+            return False, "APPROVAL_AUTHENTICATED_EXECUTION_REQUIRED"
         if record.execution_mode != executor.mode:
             return False, "APPROVAL_EXECUTION_AUTHORITY_OR_MODE_DENIED"
         expected = record.model_dump(mode="json")

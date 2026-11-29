@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import hmac
 import json
 import re
 import threading
@@ -25,6 +26,10 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from analyzer.ai.approvals.authenticated import (
+    ApprovalAuthorizationError,
+    AuthenticatedApprovalService,
+)
 from analyzer.ai.dispatch_security import (
     SecurityInspectionRejected,
     inspect_model_output,
@@ -34,6 +39,7 @@ from analyzer.ai.gateway.auth import GatewayAuthenticationError, JwtTrust, verif
 from analyzer.ai.gateway.backend import GatewayCompletion
 from analyzer.ai.gateway.restoration import GatewayRestorationError, RestorationStore
 from analyzer.ai.providers.activation import MODEL
+from analyzer.ai.schemas.actions import ApprovalStatus
 from analyzer.ai.sensitive_inspection import TokenVault, inspect_sensitive_text
 
 MAX_BODY = 1048576
@@ -76,6 +82,18 @@ class RagRequest(_Body):
 class RestoreRequest(_Body):
     input_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
     output_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class HitlCreateRequest(_Body):
+    proposal_id: StrictStr = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+
+
+class HitlReviewRequest(_Body):
+    nonce: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+    proposal_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+    policy_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+    decision: Literal["APPROVE", "REJECT"]
+    signature: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
 
 
 def _encode(value):
@@ -172,12 +190,13 @@ def _prepare_prompt(value):
         return prepared, "MASK", tokens
 
 
-def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoration=None,
+def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoration=None, hitl=None,
                    allowed_chat_roles=frozenset(), clock=None,
                    allowed_hosts=("127.0.0.1", "localhost")):
     """Trusted local assembly. HTTP cannot choose keys, ACLs, models or sinks."""
     if (trust is not None and type(trust) is not JwtTrust or
             restoration is not None and type(restoration) is not RestorationStore or
+            hitl is not None and type(hitl) is not AuthenticatedApprovalService or
             type(allowed_chat_roles) is not frozenset or
             trust is not None and not allowed_chat_roles <= trust.allowed_roles or
             type(allowed_hosts) not in (tuple, list) or not allowed_hosts or
@@ -201,7 +220,7 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
                  "backend_attempted": getattr(state, "backend_attempted", False),
                  "backend_response_received": getattr(state, "backend_received", False),
                  "model_executed": getattr(state, "model_executed", False)}
-        if state.route_name == "RESTORE":
+        if state.route_name in {"RESTORE", "HITL"}:
             event["related_request_id"] = getattr(state, "related_request_id", None)
         try:
             if audit is None:
@@ -211,6 +230,9 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
             raise GatewayRejected("GATEWAY_AUDIT_UNAVAILABLE", 503) from None
 
     def response(request, body, status=200):
+        if request.state.route_name == "HITL" and getattr(request.state, "principal", None) is not None:
+            body = {**body, "token_expires_at": datetime.fromtimestamp(
+                request.state.principal.expires_at, UTC).isoformat().replace("+00:00", "Z")}
         return JSONResponse(body, status_code=status, headers={
             "X-Trace-Id": request.state.request_id, "Cache-Control": "no-store",
             "Pragma": "no-cache", "Expires": "0", "X-Content-Type-Options": "nosniff"})
@@ -243,6 +265,13 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
             if request.state.route_name == "RESTORE" else "GATEWAY_RESTORATION_UNAVAILABLE",
             403 if request.state.route_name == "RESTORE" else 503))
 
+
+    @application.exception_handler(ApprovalAuthorizationError)
+    async def approval_denied(request, error):
+        status = {"AUTHENTICATED_APPROVAL_UNAVAILABLE": 503, "AUTHENTICATED_APPROVAL_EXPIRED": 410,
+                  "AUTHENTICATED_APPROVAL_ALREADY_REVIEWED": 409}.get(error.reason_code, 403)
+        return await rejected(request, GatewayRejected(error.reason_code, status))
+
     @application.middleware("http")
     async def safe_failure_boundary(request, call_next):
         try:
@@ -256,13 +285,18 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
 
     async def authenticate(request: Request):
         request.state.request_id = str(uuid.uuid4())
-        if "request_id" in request.path_params:
+        if request.url.path.startswith("/v1/hitl/"):
+            request.state.route_name = "HITL"
+            request.state.related_request_id = _resource_uuid(request.path_params.get("ticket_id"))
+        elif "request_id" in request.path_params:
             request.state.route_name = "RESTORE"
             request.state.related_request_id = _resource_uuid(request.path_params["request_id"])
         else:
             request.state.route_name = {"/v1/prompt/inspect": "INSPECT", "/v1/chat/completions": "CHAT",
                                         "/v1/rag/search": "RAG"}[request.url.path]
         record(request, "RECEIVED", "ATTEMPT", "GATEWAY_REQUEST_RECEIVED")
+        if request.state.route_name == "HITL" and request.url.scheme != "https":
+            raise GatewayRejected("GATEWAY_HITL_TLS_REQUIRED")
         if restoration is not None:
             restoration.cleanup_expired()
         try:
@@ -433,6 +467,101 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
         record(request, "FINAL", "ALLOW", "GATEWAY_RESTORATION_CLOSED")
         verify_bearer(request.headers["authorization"], trust, now=now())
         return response(request, {"request_id": request_id, "closed": True})
+
+    def hitl_service(request, ticket_id=None):
+        if request.url.query:
+            raise GatewayRejected("GATEWAY_HITL_QUERY_DENIED", 400)
+        if ticket_id is not None and _resource_uuid(ticket_id) is None:
+            raise GatewayRejected("GATEWAY_RESOURCE_INVALID", 400)
+        if hitl is None or not hitl.available:
+            raise GatewayRejected("AUTHENTICATED_APPROVAL_UNAVAILABLE", 503)
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        return hitl
+
+    def ticket_projection(selected):
+        authorization = selected.authorization
+        if authorization is None:
+            raise GatewayRejected("AUTHENTICATED_APPROVAL_DENIED")
+        proposal = selected.proposed_action
+        action = {key: proposal.model_dump(mode="json")[key] for key in (
+            "proposal_id", "action_type", "target", "direction", "duration_minutes", "rule_syntax_preview", "rationale")}
+        action.update(proposal_sha256=authorization.proposal_sha256, execution_mode=selected.execution_mode.value)
+        return {"scope": "JWT_BOUND_LOCAL_APPROVAL_ONLY", "ticket_id": selected.approval_id,
+            "proposal_sha256": authorization.proposal_sha256, "policy_sha256": authorization.policy_sha256,
+            "status": selected.status.value, "execution_mode": selected.execution_mode.value,
+            "created_at": selected.created_at.astimezone(UTC).isoformat().replace("+00:00", "Z"),
+            "expires_at": selected.expires_at.astimezone(UTC).isoformat().replace("+00:00", "Z"),
+            "nonce_consumed": authorization.nonce_consumed_at is not None, "action": action,
+            "real_actions_executed": 0, "automatic_actions_enabled": False,
+            "human_identity_proof": False, "model_executed": False}
+
+    def hitl_audit(request):
+        def append(event):
+            identity = _resource_uuid(event["ticket_id"])
+            if identity is None:
+                raise GatewayRejected("GATEWAY_HITL_AUDIT_BINDING_INVALID", 503)
+            request.state.related_request_id = identity
+            request.state.content_sha256 = event["proposal_sha256"]
+            request.state.content_bytes = None
+            operation = {"PENDING": "CREATE", "APPROVED": "APPROVE", "REJECTED": "REJECT"}.get(event["decision"])
+            if operation is None:
+                raise GatewayRejected("GATEWAY_HITL_AUDIT_BINDING_INVALID", 503)
+            record(request, "FINAL", "ALLOW", "GATEWAY_HITL_" + operation + "_COMMIT_PREPARED")
+            # fsync/readback does not extend the JWT's authorization lifetime.
+            verify_bearer(request.headers["authorization"], trust, now=now())
+            return True
+        return append
+
+    @router.get("/hitl/proposals")
+    async def hitl_proposals(request: Request):
+        service = hitl_service(request)
+        rows = service.list_proposals(request.state.principal)
+        public = [{key: row[key] for key in ("proposal_id", "proposal_sha256", "action_type", "target",
+            "direction", "duration_minutes", "rule_syntax_preview", "rationale", "execution_mode")} for row in rows]
+        # There is no ticket for catalogue reads; never fabricate a related UUID.
+        record(request, "OUTPUT", "ALLOW", "GATEWAY_HITL_CATALOG_ALLOWED")
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        return response(request, {"scope": "JWT_BOUND_LOCAL_APPROVAL_ONLY", "proposals": public,
+            "real_actions_executed": 0, "automatic_actions_enabled": False, "human_identity_proof": False})
+
+    @router.post("/hitl/requests")
+    async def hitl_create(request: Request):
+        service = hitl_service(request)
+        body = await _read_body(request, HitlCreateRequest)
+        record(request, "INPUT", "ATTEMPT", "GATEWAY_HITL_BODY_PARSED")
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        created = service.create(request.state.principal, body.proposal_id, audit=hitl_audit(request))
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        return response(request, {**ticket_projection(created["record"]), "nonce": created["nonce"],
+                                  "nonce_issued_once": True})
+
+    @router.get("/hitl/requests/{ticket_id}")
+    async def hitl_get(request: Request, ticket_id: str):
+        service = hitl_service(request, ticket_id)
+        selected = service.get(request.state.principal, ticket_id)
+        record(request, "FINAL", "ALLOW", "GATEWAY_HITL_TICKET_READ")
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        return response(request, ticket_projection(selected))
+
+    @router.post("/hitl/requests/{ticket_id}/review")
+    async def hitl_review(request: Request, ticket_id: str):
+        service = hitl_service(request, ticket_id)
+        body = await _read_body(request, HitlReviewRequest)
+        record(request, "INPUT", "ATTEMPT", "GATEWAY_HITL_BODY_PARSED")
+        payload = {"decision": body.decision, "nonce": body.nonce, "policy_sha256": body.policy_sha256,
+                   "proposal_sha256": body.proposal_sha256, "ticket_id": ticket_id}
+        # This session MAC binds exact ASCII action bytes. It is not a human's
+        # asymmetric digital signature or protection after bearer-token theft.
+        token = request.headers["authorization"][7:]
+        signature = hmac.new(token.encode("utf-8"), _encode(payload), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(signature, body.signature):
+            raise GatewayRejected("GATEWAY_HITL_SIGNATURE_DENIED")
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        selected = service.review(request.state.principal, ticket_id, nonce=body.nonce,
+            decision=ApprovalStatus.APPROVED if body.decision == "APPROVE" else ApprovalStatus.REJECTED,
+            proposal_sha256=body.proposal_sha256, policy_sha256=body.policy_sha256, audit=hitl_audit(request))
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        return response(request, ticket_projection(selected))
 
     application.include_router(router)
 

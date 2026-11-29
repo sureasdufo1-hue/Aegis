@@ -44,6 +44,8 @@ class ActionExecutor:
                         record._lifetime_binding != (record.created_at, record.expires_at) or
                         not approval_lifetime_valid(record.created_at, record.expires_at, now=now)):
                     return False, "APPROVAL_LIFETIME_INVALID"
+                if record.authorization is not None:
+                    return False, "AUTHENTICATED_APPROVAL_EXECUTION_NOT_ENABLED"
                 if self.mode not in {ExecutionMode.DRY_RUN, ExecutionMode.TICKET_ONLY} or record.execution_mode != self.mode:
                     return False, "APPROVAL_EXECUTION_MODE_DENIED"
                 if record.status != ApprovalStatus.APPROVED or record.executed_at is not None or record.execution_output is not None:
