@@ -1,0 +1,127 @@
+{
+  "recorded_at_utc": "2026-11-29T10:31:51.137263+00:00",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "formal_gates": {
+    "PASS": 10,
+    "BLOCKED": 4,
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  },
+  "vmware_model_version_changes": 0,
+  "previous_fail_records_preserved": true,
+  "evidence_id": "EV-AI-007",
+  "result": "PASS",
+  "scope": "LOCAL_APPROVAL_COMPONENT_SYNTHETIC_REGRESSION_AND_STANDARD_HOST_APPLICATION_ONLY",
+  "baseline_fault": {
+    "scope": "SYNTHETIC_LOCAL_BASELINE_FAULT_REPRODUCTION_ONLY",
+    "observed_at_utc": "2026-11-29T10:06:56.687889+00:00",
+    "baseline_result": "FAIL",
+    "default_ttl_seconds": 3600.0,
+    "expired_approved_request_reported_success": true,
+    "supplied_executor_calls": 0,
+    "reported_zero_trust_verified": true,
+    "native_commands_executed": 0,
+    "operational_tickets_touched": 0,
+    "http_write_boundary_bypassed": false,
+    "source_sha256": "d5ba043b6b1448e7e6aa9342c9d99e50682c87b7fec2f33b52f204d0fa327837"
+  },
+  "component_tests": {
+    "scope": "LATEST_UNIQUE_APPROVAL_COMPONENT_TESTS",
+    "latest_unique": {
+      "PASS": 121
+    },
+    "runs": [
+      {
+        "receipt": "approval-final-tests-03.xml",
+        "results": {
+          "PASS": 118
+        }
+      },
+      {
+        "receipt": "approval-postcondition-tests-04.xml",
+        "results": {
+          "PASS": 65
+        }
+      },
+      {
+        "receipt": "dual-history-tests-05.xml",
+        "results": {
+          "PASS": 41
+        }
+      }
+    ],
+    "preserved_earlier_failure_receipt": "startup-boundary-tests-02.xml",
+    "earlier_failure_results": {
+      "FAIL": 26,
+      "PASS": 13
+    },
+    "preserved_baseline_fault": "before-dual-fault.private.json"
+  },
+  "lint": "PASS_AFFECTED_APPROVAL_COMPONENTS_AND_TESTS",
+  "native_console": {
+    "result": "PASS",
+    "host": "127.0.0.1",
+    "port": 8878,
+    "pid": 28400,
+    "started_at_utc": "2026-11-29T10:30:06.3792920Z",
+    "exec_session": 29879,
+    "requests": [
+      {
+        "method": "GET",
+        "route": "/api/console/overview",
+        "http_status": 200,
+        "response_bytes": 18173,
+        "response_sha256": "35996674fc50977545027ee6a7496ad5033e861c00033f4cdef71174f6ea7cd9"
+      },
+      {
+        "method": "GET",
+        "route": "/api/console/investigation-work",
+        "http_status": 200,
+        "response_bytes": 55037,
+        "response_sha256": "d3f881a945b23a034dce732bf011ec48bae2489bf4cd2bc48616806bb5c17dca",
+        "registered_work_count": 10
+      },
+      {
+        "method": "GET",
+        "route": "/static/investigation-work.js",
+        "http_status": 200,
+        "response_bytes": 60696,
+        "response_sha256": "f2f99d64d2173bf35eaf4892f8e3ba31ac244c9b5db944cbcfd3a8ad2342ce26",
+        "exact_source_bytes": true
+      },
+      {
+        "method": "POST",
+        "route": "/api/action-proposals/SYNTHETIC-NEVER-READ/execute",
+        "http_status": 403,
+        "response_bytes": 43,
+        "response_sha256": "8b17f3dbe167a00de9e488e867bb37b9374e831e39326ed7939bfd6146319f77"
+      }
+    ],
+    "model_requested": false,
+    "model_started": false,
+    "model_listener_11434_present": false,
+    "operating_pins_unchanged": 5,
+    "old_approval_json_files_changed": 0,
+    "work_journal_changed": false
+  },
+  "previous_start_attempt": {
+    "result": "FAIL",
+    "reason": "OWNER_EXEC_HANDLE_ENDED_BUT_CHILD_REMAINED_STOP_CHECK_FAILED_AND_PREMATURE_START_HIT_WINERROR_10048",
+    "preserved_receipt": "runtime/hitl-lifecycle-2026-11-29/console-stop.private.json",
+    "subsequent_stop_verified_ownership": true
+  },
+  "warnings": [
+    "Starlette TestClient deprecation retained; no package upgrade"
+  ],
+  "not_verified": [
+    "AUTHENTICATED_HUMAN_APPROVAL",
+    "JWT_APPROVAL_CAPABILITY",
+    "REDIS_DISTRIBUTED_NONCE",
+    "WORM_SIEM_AUDIT",
+    "LIVE_FIREWALL_EXECUTION",
+    "EXTERNAL_TICKET_DELIVERY",
+    "FULL_TC_HITL_ACCEPTANCE",
+    "PROJECT_RELEASE"
+  ],
+  "real_actions_executed": 0,
+  "native_model_requests": 0
+}

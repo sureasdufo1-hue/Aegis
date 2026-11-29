@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 
 class ActionType(StrEnum):
@@ -67,7 +67,7 @@ class ActionApprovalRecord(BaseModel):
     Human-in-the-Loop (HITL) Action Approval Object.
     Separates AI recommendations from deterministic policy verification and human authorization.
     """
-    approval_id: str = Field(description="Unique approval record ID, e.g. APR-xxx")
+    approval_id: str = Field(description="New ticket UUIDv4; legacy identifiers remain readable")
     incident_id: str
     proposed_action: ProposedAction
     policy_validation: PolicyValidationResult
@@ -84,3 +84,11 @@ class ActionApprovalRecord(BaseModel):
     # Execution telemetry
     execution_output: str | None = None
     executed_at: datetime | None = None
+    _lifetime_binding: tuple = PrivateAttr(default=())
+    _explicit_lifetime: bool = PrivateAttr(default=False)
+
+    def model_post_init(self, _context) -> None:
+        # An in-process mutation/copy is not permission to renew a ticket.
+        # This is not a cryptographic seal on previously stored JSON history.
+        self._lifetime_binding = (self.created_at, self.expires_at)
+        self._explicit_lifetime = {"created_at", "expires_at"} <= self.model_fields_set

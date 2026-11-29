@@ -107,7 +107,7 @@ from dashboard.cti_engine import cti_engine
 
 
 from analyzer.ai.actions.executor import ActionExecutor
-from analyzer.ai.approvals.repository import ApprovalRepository
+from analyzer.ai.approvals.repository import ApprovalRepository, ApprovalRepositoryError
 from analyzer.ai.localization import (
     ACTION_TYPE_MAP,
     APPROVAL_STATUS_MAP,
@@ -121,7 +121,7 @@ from analyzer.ai.localization import (
     SIGNATURE_MAP,
     SecurityEventInterpreter,
 )
-from analyzer.ai.approvals.dual_control import DualApprovalStatus, DualControlManager, UserRole
+from analyzer.ai.approvals.dual_control import DualApprovalStatus, DualControlManager, DualControlUnavailable, UserRole
 from analyzer.ai.orchestrator import AIAnalysisUnavailable, AIOrchestrator
 from analyzer.ai.providers.activation import RuntimeActivationUnavailable, activate_locked_provider
 from analyzer.ai.rag.retriever import KnowledgeRetriever
@@ -200,6 +200,13 @@ app = FastAPI(
 
 # Same-origin console only; retired writes never reach handlers or body parsing.
 app.add_middleware(SafeWriteBoundary)
+
+
+@app.exception_handler(ApprovalRepositoryError)
+@app.exception_handler(DualControlUnavailable)
+async def approval_store_unavailable(_request: Request, _error):
+    return JSONResponse(status_code=503, content={"detail": "LOCAL_APPROVAL_STORE_UNAVAILABLE"},
+                        headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @app.exception_handler(RequestValidationError)
@@ -835,7 +842,10 @@ def interpret_event(req: InterpretRequest):
 
 @app.get("/api/ai/health")
 def get_ai_health():
-    records = approval_repo.list_all()
+    try:
+        records = approval_repo.list_all()
+    except ApprovalRepositoryError:
+        records = None
     provider = orchestrator.provider
     is_mock = isinstance(provider, MockLLMProvider)
     knowledge_chunks = orchestrator.retriever.store.chunks
@@ -864,7 +874,8 @@ def get_ai_health():
             "scope": "RETAINED_CASE_REFERENCE_ONLY",
             "registration_status": "REGISTERED_CURRENT" if len(knowledge_documents) == 2 else "UNAVAILABLE",
         },
-        "approval_stats": {
+        "approval_store_status": "UNAVAILABLE" if records is None else "AVAILABLE",
+        "approval_stats": None if records is None else {
             "total": len(records),
             "pending": sum(1 for r in records if r.status == ApprovalStatus.PENDING),
             "approved": sum(1 for r in records if r.status == ApprovalStatus.APPROVED),
@@ -1119,8 +1130,10 @@ def approve_action_proposal(approval_id: str, req: ReviewActionRequest | None = 
 
     exec_output = None
     if auto_execute:
-        _, exec_output = action_executor.execute_approved_action(rec_or_err)
-        approval_repo._save()
+        executed, exec_output = approval_repo.execute_approved(approval_id, action_executor)
+        if not executed:
+            return JSONResponse(status_code=400, content={"error": exec_output})
+        rec_or_err = approval_repo.get(approval_id)
 
     return {
         "status": "success",
@@ -1157,10 +1170,10 @@ def execute_action_proposal(approval_id: str):
     if not rec:
         return JSONResponse(status_code=404, content={"error": f"Approval record '{approval_id}' not found."})
 
-    ok, output = action_executor.execute_approved_action(rec)
+    ok, output = approval_repo.execute_approved(approval_id, action_executor)
     if not ok:
         return JSONResponse(status_code=400, content={"error": output})
-    approval_repo._save()
+    rec = approval_repo.get(approval_id)
 
     return {
         "status": "success",
@@ -1270,7 +1283,9 @@ def second_approve_dual_action(req: DualSecondApproveRequest):
 
     exec_output = None
     if req.auto_execute:
-        _, exec_output = dual_control_manager.execute_approved(req.request_id, action_executor)
+        executed, exec_output = dual_control_manager.execute_approved(req.request_id, action_executor)
+        if not executed:
+            return JSONResponse(status_code=400, content={"error": exec_output})
 
     return {
         "status": "success",

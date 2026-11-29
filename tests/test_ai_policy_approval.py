@@ -69,8 +69,8 @@ def test_policy_validator_allows_attacker_blocking():
     assert result.verdict == PolicyVerdict.ALLOWED
 
 
-def test_approval_state_machine_and_executor_dry_run():
-    repo = ApprovalRepository()
+def test_approval_state_machine_and_executor_dry_run(tmp_path):
+    repo = ApprovalRepository(tmp_path / "synthetic-approvals.json")
     executor = ActionExecutor(mode=ExecutionMode.DRY_RUN)
 
     proposal = ProposedAction(
@@ -103,8 +103,8 @@ def test_approval_state_machine_and_executor_dry_run():
     assert ok_retry is False
 
     # 3. Execute approved action in dry-run mode
-    exec_ok, output = executor.execute_approved_action(updated)
+    exec_ok, output = repo.execute_approved(updated.approval_id, executor)
     assert exec_ok is True
-    assert updated.status == ApprovalStatus.EXECUTED
+    assert repo.get(updated.approval_id).status == ApprovalStatus.EXECUTED
     assert "DRY-RUN EXECUTION SIMULATION" in output
     assert "nft add rule" in output

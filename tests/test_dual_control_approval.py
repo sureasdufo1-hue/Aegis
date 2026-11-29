@@ -1,9 +1,9 @@
-import pytest
-from datetime import UTC, datetime, timedelta
-from pathlib import Path
+from datetime import UTC, datetime
 
+import pytest
+
+from analyzer.ai.actions.executor import ActionExecutor
 from analyzer.ai.approvals.dual_control import (
-    ApprovalSignature,
     DualApprovalStatus,
     DualControlManager,
     UserRole,
@@ -15,13 +15,12 @@ from analyzer.ai.schemas.actions import (
     PolicyVerdict,
     ProposedAction,
 )
-from analyzer.ai.actions.executor import ActionExecutor
 
 
 @pytest.fixture
 def manager(tmp_path):
     store_file = tmp_path / "dual_approvals.json"
-    return DualControlManager(storage_path=store_file, ttl_minutes=30)
+    return DualControlManager(storage_path=store_file, ttl_minutes=15)
 
 
 @pytest.fixture
@@ -66,7 +65,8 @@ def test_dual_control_lifecycle_happy_path(manager, sample_proposal):
     executor = ActionExecutor(mode=ExecutionMode.DRY_RUN)
     ok_exec, out = manager.execute_approved(rec.request_id, executor)
     assert ok_exec is True
-    assert "DUAL-CONTROL ACTION EXECUTED" in out
+    assert "LOCAL DUAL-CONTROL SIMULATION ONLY" in out
+    assert "SIMULATED_ONLY" in out and "Zero-trust verified" not in out
     assert "First Approver: analyst_l2" in out
     assert "Second Approver: lead_l3" in out
     assert manager.get(rec.request_id).status == DualApprovalStatus.EXECUTED
@@ -114,65 +114,30 @@ def test_dual_control_rejection(manager, sample_proposal):
 
 def test_dual_control_expiration(tmp_path, sample_proposal):
     store_file = tmp_path / "dual_exp.json"
-    manager = DualControlManager(storage_path=store_file, ttl_minutes=0)
+    moment = [datetime.now(UTC)]
+    manager = DualControlManager(storage_path=store_file, clock=lambda: moment[0])
     action, pol_res = sample_proposal
 
     rec = manager.create_request(incident_id=action.incident_id, proposed_action=action, policy_result=pol_res)
-    # Manually backdate created_at and expires_at
-    rec.expires_at = datetime.now(UTC) - timedelta(seconds=10)
-    manager._records[rec.request_id] = rec
+    moment[0] = rec.expires_at
 
     fetched = manager.get(rec.request_id)
     assert fetched.status == DualApprovalStatus.EXPIRED
 
 
-def test_dual_control_fastapi_endpoints():
+def test_legacy_dual_control_http_writes_remain_disabled():
     from fastapi.testclient import TestClient
+
     from dashboard.app import app
 
-    client = TestClient(app)
-
-    # 1. Propose action
-    prop_payload = {
-        "incident_id": "INC-API-TEST-001",
-        "action_type": "BLOCK_IP",
-        "target": "10.77.20.99",
-        "rule_syntax_preview": "nft add element inet filter soc_blocked { 10.77.20.99 }",
-        "rationale": "API integration verification",
-        "ttl_minutes": 45,
-    }
-    resp = client.post("/api/v1/approval/dual/propose", json=prop_payload)
-    assert resp.status_code == 200
-    data = resp.json()
-    req_id = data["request_id"]
-    assert data["record"]["status"] == "PENDING_FIRST"
-
-    # 2. First approval
-    resp1 = client.post(
-        "/api/v1/approval/dual/first-approve",
-        json={"request_id": req_id, "approver_id": "analyst_api_1", "role": "L2_ANALYST", "comment": "L2 signoff"}
-    )
-    assert resp1.status_code == 200
-    assert resp1.json()["record"]["status"] == "PENDING_SECOND"
-
-    # 3. Anti-self-approval enforcement via API
-    resp_self = client.post(
-        "/api/v1/approval/dual/second-approve",
-        json={"request_id": req_id, "approver_id": "analyst_api_1", "role": "SOC_MANAGER"}
-    )
-    assert resp_self.status_code == 400
-    assert "distinct first and second approvers" in resp_self.json()["error"]
-
-    # 4. Valid second approval with execution
-    resp2 = client.post(
-        "/api/v1/approval/dual/second-approve",
-        json={"request_id": req_id, "approver_id": "manager_api_2", "role": "SOC_MANAGER", "comment": "Manager approved", "auto_execute": True}
-    )
-    assert resp2.status_code == 200
-    assert resp2.json()["record"]["status"] == "EXECUTED"
-    assert "DUAL-CONTROL ACTION EXECUTED" in resp2.json()["execution_output"]
-
-    # 5. Check status endpoint
-    resp_stat = client.get(f"/api/v1/approval/dual/status/{req_id}")
-    assert resp_stat.status_code == 200
-    assert resp_stat.json()["status"] == "EXECUTED"
+    with TestClient(app) as client:
+        for route in ("propose", "first-approve", "second-approve"):
+            response = client.post("/api/v1/approval/dual/" + route, json={
+                "request_id": "SYNTHETIC-UNTRUSTED",
+                "approver_id": "synthetic-caller",
+                "role": "SOC_MANAGER",
+                "auto_execute": True,
+            })
+            assert response.status_code == 403
+            assert response.json() == {"detail": "LEGACY_WRITE_ENDPOINT_DISABLED"}
+            assert response.headers["cache-control"] == "no-store"
