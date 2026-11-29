@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-NET-013",
+  "scope": "SINGLE_CONTROLLED_TX_PAIRED_CAPTURE_AND_SELECTED_EVE_ONLY",
+  "result": "PASS",
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "unchanged": true
+  },
+  "run_id": "run03",
+  "probe": {
+    "source": "10.77.20.20",
+    "destination": "10.77.30.20",
+    "destination_port": 80,
+    "source_ports": [
+      45160,
+      45161,
+      45162
+    ],
+    "requests": 3,
+    "normal_head": 2,
+    "harmless_sql_string_marker_head": 1,
+    "application_retries": 0,
+    "elapsed_seconds": 0.013006398003199138,
+    "http_statuses": [
+      200,
+      200,
+      200
+    ],
+    "response_body_bytes": [
+      0,
+      0,
+      0
+    ],
+    "credentials_submitted": 0,
+    "shell_or_sql_execution_requested": false
+  },
+  "captures": {
+    "sensor": {
+      "bytes": 3531,
+      "sha256": "f4b3e73144d7e5c3502839e433e48d88e1965e045dd48326a73e2d1c9ec183c5",
+      "record_count": 30,
+      "whole_container_eof_checked": true,
+      "all_ipv4_tcp_checksums": "PASS",
+      "request_sha_by_tuple_exact": true,
+      "requests": [
+        {
+          "record": 4,
+          "source_port": 45160,
+          "bytes": 143,
+          "sha256": "aba3df0951a2bc305200a033ca658ea686ff9c17851945f4f31af93c2c66849b",
+          "source_capture_time": "2026-11-29T08:19:57.437845+00:00"
+        },
+        {
+          "record": 14,
+          "source_port": 45161,
+          "bytes": 143,
+          "sha256": "aba3df0951a2bc305200a033ca658ea686ff9c17851945f4f31af93c2c66849b",
+          "source_capture_time": "2026-11-29T08:19:57.442212+00:00"
+        },
+        {
+          "record": 24,
+          "source_port": 45162,
+          "bytes": 158,
+          "sha256": "f71de5b08f2d6ffb34c4479a8e6363878ac2ab698ab3ddd19a356e7edbd3c3f0",
+          "source_capture_time": "2026-11-29T08:19:57.447482+00:00"
+        }
+      ]
+    },
+    "victim": {
+      "bytes": 3531,
+      "sha256": "35aa903eb2d4316760a684ca8d90c4a13211c298a5c511de9a9894df49a42c8f",
+      "record_count": 30,
+      "whole_container_eof_checked": true,
+      "all_ipv4_tcp_checksums": "PASS",
+      "request_sha_by_tuple_exact": true,
+      "requests": [
+        {
+          "record": 4,
+          "source_port": 45160,
+          "bytes": 143,
+          "sha256": "aba3df0951a2bc305200a033ca658ea686ff9c17851945f4f31af93c2c66849b",
+          "source_capture_time": "2026-11-29T08:19:57.890515+00:00"
+        },
+        {
+          "record": 14,
+          "source_port": 45161,
+          "bytes": 143,
+          "sha256": "aba3df0951a2bc305200a033ca658ea686ff9c17851945f4f31af93c2c66849b",
+          "source_capture_time": "2026-11-29T08:19:57.894653+00:00"
+        },
+        {
+          "record": 24,
+          "source_port": 45162,
+          "bytes": 158,
+          "sha256": "f71de5b08f2d6ffb34c4479a8e6363878ac2ab698ab3ddd19a356e7edbd3c3f0",
+          "source_capture_time": "2026-11-29T08:19:57.900117+00:00"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "whole_container_eof_and_all_ipv4_tcp_checksums": "PASS",
+    "raw_ipv4_multiset_exact": true,
+    "directional_flow_tcp_sequence_ack_flags_payload_order_exact": true,
+    "global_record_sequence_exact": false,
+    "global_record_sequence_is_gate": false,
+    "raw_pcap_reordered_or_checksums_modified": false,
+    "source_time_offset_is_not_transport_latency": true
+  },
+  "snapshot": {
+    "purpose": "LIVE_READINESS_ONLY_NOT_FINAL_PASS_EVIDENCE",
+    "rounds": 1,
+    "elapsed_seconds": 0.336556100010057,
+    "limits": {
+      "rounds": 3,
+      "seconds": 10
+    }
+  },
+  "feature_control": {
+    "interface": "ens33",
+    "initial_tx_checksum": "on",
+    "off_tx_checksum": "off",
+    "final_tx_checksum": "on",
+    "full_feature_count": 65,
+    "full_feature_text_before_sha256": "1842bb1f9ec47edd7d82c34dd0f7268d2ef68dca6bf77abeebbde6e81517bfa2",
+    "full_feature_text_final_sha256": "1842bb1f9ec47edd7d82c34dd0f7268d2ef68dca6bf77abeebbde6e81517bfa2",
+    "all_features_exact_restored": true,
+    "off_delta": {
+      "tcp-segmentation-offload": {
+        "actual": "off",
+        "before": "on"
+      },
+      "tx-checksum-ip-generic": {
+        "actual": "off",
+        "before": "on"
+      },
+      "tx-checksumming": {
+        "actual": "off",
+        "before": "on"
+      },
+      "tx-tcp-segmentation": {
+        "actual": "off [requested on]",
+        "before": "on"
+      }
+    },
+    "nic_boot_identity_exact": true,
+    "restore_owned_by_capture_unit_exec_stop_post": true,
+    "other_feature_mutation_commands": 0,
+    "dependency_effects_are_not_independently_isolated": true
+  },
+  "runtime_versions": {
+    "sensor": {
+      "tcpdump": "4.99.4",
+      "libpcap": "1.10.4",
+      "tpacket": "TPACKET_V3",
+      "immediate_mode_advertised": true
+    },
+    "victim": {
+      "tcpdump": "4.99.4",
+      "libpcap": "1.10.4",
+      "tpacket": "TPACKET_V3",
+      "immediate_mode_advertised": true
+    }
+  },
+  "systemd": {
+    "version": "255.4-1ubuntu8.18",
+    "noop_executable": "/usr/bin/true",
+    "tested_phases": [
+      "ExecStartPre",
+      "ExecStart",
+      "ExecStopPost"
+    ],
+    "native_exit_code": 0,
+    "owned_noop_unit_after": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "MainPID": "0"
+    },
+    "test_does_not_cover_all_failure_modes": true
+  },
+  "selected_eve_packet_matches": [
+    {
+      "sid": 9000005,
+      "rev": 1,
+      "source_port": 45162,
+      "source_timestamp": "2026-11-29T08:19:57.446197+0000",
+      "packet_bytes": 74,
+      "packet_sha256": "1632aa20addb27f1aadcab56bb4bfaea203d9dd78bb5cc1847340f5159a66f55",
+      "eve_line_sha256": "2f9f16aad71388cdf4a5108b97e6268e8575f452259bfecd42cf18e95e5bf92f",
+      "sensor_records": [
+        21
+      ],
+      "victim_records": [
+        21
+      ]
+    },
+    {
+      "sid": 9010001,
+      "rev": 3,
+      "source_port": 45162,
+      "source_timestamp": "2026-11-29T08:19:57.449095+0000",
+      "packet_bytes": 66,
+      "packet_sha256": "55a3198fc2533114a2db72b3946448af7ab52a2a7860896a926c0fb80c7c8f5b",
+      "eve_line_sha256": "602e1d671e451058276cea2327b43cc4db02a81139816a551e09e2d2fc366944",
+      "sensor_records": [
+        28
+      ],
+      "victim_records": [
+        28
+      ]
+    }
+  ],
+  "reader_scope": {
+    "status": "CONNECTED",
+    "total_rows": 10,
+    "matching_this_run_observations": 2,
+    "sid_rev_and_source_timestamp_exact_to_eve": true,
+    "old_process_candidate_count_observed": 1,
+    "candidate_or_recon_quality_result": "NOT_VERIFIED",
+    "single_port_three_syn_is_not_recon_or_auth_failure_proof": true,
+    "source_review": "NOT_VERIFIED",
+    "counts_as_accepted_alert": false,
+    "incident_verdict": "UNRESOLVED"
+  },
+  "runtime_protection": {
+    "source_cohort_guards_socket_unchanged": true,
+    "online_generation": 23,
+    "primary_pid": 1605,
+    "loaded_rules": 52609,
+    "capture_units_after": "NOT_FOUND_MAINPID_ZERO",
+    "all_ssh_closed": true,
+    "cleanup_errors": [],
+    "model_calls": 0,
+    "snort_calls": 0,
+    "new_work_writes": 0,
+    "head_requests_total": 3,
+    "application_retries": 0,
+    "rules_firewall_vm_address_ids_config_changes": 0,
+    "formal_gates_unchanged": true
+  },
+  "runtime_source_pins": [
+    {
+      "name": "classification.config",
+      "bytes": 3327,
+      "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    {
+      "name": "reference.config",
+      "bytes": 1701,
+      "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    },
+    {
+      "name": "9000-recon-validation.rules",
+      "bytes": 741,
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    {
+      "name": "9010-web-validation.rules",
+      "bytes": 2998,
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "name": "9020-auth-validation.rules",
+      "bytes": 1161,
+      "sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469"
+    },
+    {
+      "name": "9030-malware-c2.rules",
+      "bytes": 2649,
+      "sha256": "360865ff8edaa07d7d50c5f357b99fa31e5d930aac19d00e8cd79a87b9bd4e5a"
+    },
+    {
+      "name": "9039-lab-validation.rules",
+      "bytes": 698,
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "name": "suricata.yaml",
+      "bytes": 11502,
+      "sha256": "314382b6602788d4bfe67629a0f4c4890e329bc41b390daca64057c1ab6913c7"
+    },
+    {
+      "name": "suricata",
+      "bytes": 11935312,
+      "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    {
+      "name": "suricata.rules",
+      "bytes": 45352269,
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    }
+  ],
+  "prior_failures": [
+    {
+      "run_id": "run01",
+      "public_evidence": "EV-INTEL-036",
+      "result": "FAIL",
+      "reason": "VICTIM_PCAP_HEADER_ONLY",
+      "victim_bytes": 24,
+      "victim_records": 0,
+      "victim_sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea",
+      "input_buffer_only_cause": "NOT_VERIFIED",
+      "unchanged": true
+    },
+    {
+      "run_id": "run02",
+      "result": "FAIL",
+      "reason": "VICTIM_TCP_CHECKSUM_DIFFERS",
+      "victim_bytes": 3531,
+      "victim_records": 30,
+      "victim_invalid_tcp_checksum_records": 15,
+      "victim_sha256": "6cdddef77e74853fe0baf267b86bfcd367743363e38f7d16a4cc65caf94a0a9c",
+      "empty_record_symptom_not_reproduced_after_joint_changes": true,
+      "individual_immediate_mode_and_wait_causal_effects_not_isolated": true,
+      "unchanged": true
+    }
+  ],
+  "causality": {
+    "tx_and_automatic_tso_dependency_joint_observation": true,
+    "tx_only_cause_established": false,
+    "general_packet_loss_or_service_health_claimed": false
+  },
+  "exclusions": [
+    "ATTACK_SUCCESS",
+    "RECON_SUCCESS",
+    "NEW_ATTACK_TECHNIQUE_VERDICT",
+    "CORRELATION_QUALITY_PASS",
+    "SQL_EXECUTION_OR_COMPROMISE",
+    "WHOLE_E2E_PASS",
+    "FORMAL_GATE_UPLIFT"
+  ],
+  "public_raw_packet_or_http_or_credentials_exported": false,
+  "primary_sources": [
+    {
+      "title": "tcpdump upstream manual",
+      "url": "https://raw.githubusercontent.com/the-tcpdump-group/tcpdump/master/tcpdump.1.in"
+    },
+    {
+      "title": "libpcap immediate mode manual",
+      "url": "https://raw.githubusercontent.com/the-tcpdump-group/libpcap/master/pcap_set_immediate_mode.3pcap.in"
+    },
+    {
+      "title": "systemd255 service manual",
+      "url": "https://www.freedesktop.org/software/systemd/man/255/systemd.service.html"
+    },
+    {
+      "title": "systemd v255 transient execution properties",
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v255/src/shared/bus-unit-util.c"
+    },
+    {
+      "title": "Linux v6.8 checksum and TSO dependencies",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/net/core/dev.c"
+    }
+  ]
+}

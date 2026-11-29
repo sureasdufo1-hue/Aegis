@@ -1,0 +1,77 @@
+{
+  "evidence_id": "EV-ANALYSIS-007",
+  "scope": "MANUAL_BOUNDED_INVESTIGATION_CLOSURE_NOT_SOURCE_OR_OPERATIONAL_APPROVAL",
+  "result": "PASS",
+  "works": {
+    "web": {
+      "work_id": "ff905cba-82d0-484b-8ea5-4ad50f079db3",
+      "status": "CLOSED",
+      "revision": 3,
+      "report_bytes": 15104,
+      "report_sha256": "7b271514b9b3d5ebe6b4680d14db89b2ff4d0aeacdaa574cf9c5f34b2d390f6b",
+      "download_equals_api": true,
+      "analyst_verdict": "UNRESOLVED",
+      "source_origin": "NOT_VERIFIED",
+      "native_incident_verdict": "UNRESOLVED",
+      "case_verdict_changed": false,
+      "actions_created": 0,
+      "approval_requests": []
+    },
+    "syn": {
+      "work_id": "58be8912-7ab2-424d-a59c-386730ecbd5d",
+      "status": "CLOSED",
+      "revision": 5,
+      "report_bytes": 16585,
+      "report_sha256": "95d8320197fb99969ff5eee10b9222d7feb7326df8bc4b773f0a04beb65ab2db",
+      "download_equals_api": true,
+      "analyst_verdict": "FALSE_POSITIVE",
+      "source_origin": "NOT_VERIFIED",
+      "native_incident_verdict": "UNRESOLVED",
+      "case_verdict_changed": false,
+      "actions_created": 0,
+      "approval_requests": []
+    }
+  },
+  "journal": {
+    "records": 32,
+    "works": 10,
+    "prior_28_records_identical": true,
+    "new_sequence": [
+      29,
+      30,
+      31,
+      32
+    ],
+    "full_chain_valid": true
+  },
+  "other_protected_files": {
+    "count": 10,
+    "all_unchanged": true
+  },
+  "report_dependency_notice": {
+    "selected_syn_snapshot_revision": 3,
+    "current_syn_work_revision": 5,
+    "initial_comparison_same": false,
+    "initial_difference_scope": "ONE_EXPECTED_DEPENDENT_WORK_REVISION_CURRENT_TO_REVISION_CHANGED_NOTICE_ONLY",
+    "final_download_equals_api": true,
+    "initial_download_preserved": true,
+    "original_receipt_preserved": true
+  },
+  "verdict_targets": {
+    "authorized_lab_activity": "BENIGN",
+    "bounded_syn_count": "VALID_OBSERVATION_NOT_SCAN_PROOF",
+    "wazuh_scan_label_and_correlation_recon_stage": "FALSE_POSITIVE",
+    "sql_execution_or_host_compromise": "UNRESOLVED"
+  },
+  "original_paired_result": "FAIL",
+  "original_ev_intel_036_modified": false,
+  "model_calls": 0,
+  "new_traffic_for_this_closure": 0,
+  "operational_actions": 0,
+  "source_approvals": 0,
+  "formal_gate_changes": 0,
+  "formal_gate_status": {
+    "pass": 10,
+    "blocked": 4
+  }
+}
