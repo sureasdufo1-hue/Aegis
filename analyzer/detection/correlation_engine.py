@@ -1,9 +1,9 @@
 from collections import defaultdict
 from datetime import datetime, timedelta
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
-from analyzer.models import EngineType, NormalizedAlert, Severity
+from analyzer.models import DataProvenance, EngineType, NormalizedAlert, Severity
 
 DEFAULT_WINDOW_MINUTES = 15
 
@@ -22,25 +22,48 @@ class Incident(BaseModel):
     activity_status: str = Field(default="SUSPICIOUS_ATTEMPT", description="ATTEMPT vs CONFIRMED_COMPROMISE")
 
 
+class MetadataCorrelationAlert(BaseModel):
+    """Explicit metadata inputs, without NormalizedAlert's inferred defaults.
+
+    Time/src/dst/SID drive the window, grouping, target and stage classifier.
+    Signature and severity are optional classifier/escalation inputs; missing
+    values do not become a signature, MEDIUM severity, protocol, revision or GID.
+    Native rule identity/display fields remain on the separate received row.
+    """
+    model_config = ConfigDict(extra="forbid", strict=True)
+    id: str
+    timestamp: datetime
+    engine: EngineType
+    data_provenance: DataProvenance
+    signature: str | None
+    sid: int
+    gid: int | None
+    severity: Severity | None
+    src_ip: str
+    dst_ip: str
+    mitre_technique: str | None
+
+
 class CorrelationEngine:
     def __init__(self, window_minutes: int = DEFAULT_WINDOW_MINUTES):
         self.window = timedelta(minutes=window_minutes)
-        self.ip_sessions: dict[str, list[NormalizedAlert]] = defaultdict(list)
+        self.ip_sessions: dict[str, list[NormalizedAlert | MetadataCorrelationAlert]] = defaultdict(list)
 
-    def classify_stage(self, alert: NormalizedAlert) -> str:
+    def classify_stage(self, alert: NormalizedAlert | MetadataCorrelationAlert) -> str:
         """
         Classifies an alert into Cyber Kill Chain stages using SID/technique metadata first,
         falling back to signature keyword analysis. Non-malicious diagnostic telemetry (Ping)
         is classified as Diagnostic and never escalates to an attack incident.
         """
         sid = alert.sid
-        sig = alert.signature.upper()
+        sig = (alert.signature or "").upper()
         mitre = (alert.mitre_technique or "").upper()
 
         # These owned rules observe packet/request volume, including legacy
         # revisions with authentication wording or ATT&CK metadata. Retain the
         # observation without treating it as authentication or exploitation.
-        if ((alert.engine == EngineType.SURICATA and alert.gid == 1 and sid in (9020001, 9020010))
+        if ((alert.engine == EngineType.SURICATA and sid in (9020001, 9020010) and
+                (alert.gid == 1 or isinstance(alert, MetadataCorrelationAlert) and alert.gid is None))
                 or (alert.engine == EngineType.WAZUH and sid == 100103)):
             return "Generic Security Activity"
 
@@ -75,6 +98,24 @@ class CorrelationEngine:
         return "Generic Security Activity"
 
     def process_alert(self, alert: NormalizedAlert) -> Incident | None:
+        candidate = self._process_candidate(alert)
+        return Incident(**candidate) if candidate is not None else None
+
+    def process_metadata(self, alert: MetadataCorrelationAlert) -> dict | None:
+        """Use the existing window/rules, returning metadata rather than Incident.
+
+        The caller owns bounded reader/provenance/target sessions. This method
+        grants neither source acceptance nor a production incident/action.
+        """
+        if type(alert) is not MetadataCorrelationAlert:
+            raise ValueError("EXPLICIT_METADATA_CORRELATION_INPUT_REQUIRED")
+        candidate = self._process_candidate(alert)
+        if candidate is not None:
+            candidate["alerts"] = [row for row in candidate["alerts"] if self.classify_stage(row)
+                not in {"Diagnostic / Telemetry", "Generic Security Activity"}]
+        return candidate
+
+    def _process_candidate(self, alert: NormalizedAlert | MetadataCorrelationAlert) -> dict | None:
         src = alert.src_ip
 
         # Add to sliding window
@@ -110,6 +151,11 @@ class CorrelationEngine:
             highest = Severity.CRITICAL if Severity.CRITICAL in severities else (
                 Severity.HIGH if Severity.HIGH in severities else Severity.MEDIUM
             )
+            if isinstance(alert, MetadataCorrelationAlert):
+                ranks = {Severity.INFO: 0, Severity.LOW: 1, Severity.MEDIUM: 2,
+                         Severity.HIGH: 3, Severity.CRITICAL: 4}
+                provided = [value for value in severities if value is not None]
+                highest = max(provided, key=ranks.__getitem__) if provided else None
             
             targets = list({a.dst_ip for a, _ in actionable})
             
@@ -119,7 +165,7 @@ class CorrelationEngine:
                 playbook = "playbooks/04_malware_c2_investigation.md"
             elif "2. Initial Access / Exploitation" in actionable_stages:
                 # Distinguish web attack vs SSH brute force if possible
-                if any("SSH" in a.signature.upper() or "BRUTE" in a.signature.upper()
+                if any("SSH" in (a.signature or "").upper() or "BRUTE" in (a.signature or "").upper()
                        for a, stage in actionable if stage == "2. Initial Access / Exploitation"):
                     playbook = "playbooks/05_ssh_brute_force_investigation.md"
                 else:
@@ -135,7 +181,7 @@ class CorrelationEngine:
                 f"from {src} across {len(targets)} target host(s); compromise not established."
             )
 
-            return Incident(
+            return dict(
                 incident_id=f"INC-{src}-{int(last_actionable_time.timestamp())}",
                 src_ip=src,
                 target_ips=targets,

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-035",
+  "scope": "CURRENT_READER_CORRELATION_DELIVERY_ONLY",
+  "result": "PASS",
+  "accepted_scope": [
+    "SYNTHETIC_SOFTWARE_IMPACT",
+    "ACTUAL_EMPTY_READER_API",
+    "ACTUAL_EMPTY_UI_EXPIRY_AND_EXPLICIT_REFRESH",
+    "EXISTING_DATA_PRESERVATION"
+  ],
+  "not_accepted": [
+    "ACTUAL_NONEMPTY_CORRELATION",
+    "ACTUAL_MEMBER_WORK_REGISTRATION",
+    "COMPROMISE_OR_ATTACK_VERDICT",
+    "AI_MODEL_QUALITY",
+    "FULL_ANALYSIS_TUNING_E2E_RELEASE"
+  ],
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "unchanged": true
+  },
+  "contract": {
+    "scope": "CURRENT_READER_CORRELATION_CANDIDATES_ONLY",
+    "window_seconds": 900,
+    "source_time_basis": "SOURCE_EVENT_TIMESTAMP_ONLY",
+    "same_reader_response": true,
+    "provenance_partitions": [
+      "UNKNOWN",
+      "SYNTHETIC"
+    ],
+    "source_review": "NOT_VERIFIED",
+    "counts_as_accepted_alert": false,
+    "incident_verdict": "UNRESOLVED",
+    "activity_status": "SUSPICIOUS_ATTEMPT",
+    "model_calls": 0,
+    "actions_created": 0,
+    "approval_requests": [],
+    "new_http_endpoint": false,
+    "automatic_source_query": false,
+    "automatic_work_registration": false
+  },
+  "software_checks": [
+    {
+      "artifact": "impact-01.xml",
+      "tests": 132,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 121,
+      "scope": "SYNTHETIC_SOFTWARE_IMPACT_ONLY"
+    },
+    {
+      "artifact": "shell-fix-02.xml",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 22,
+      "scope": "SYNTHETIC_SOFTWARE_IMPACT_ONLY"
+    },
+    {
+      "artifact": "impact-02.xml",
+      "tests": 134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 134,
+      "scope": "SYNTHETIC_SOFTWARE_IMPACT_ONLY"
+    }
+  ],
+  "static_checks": {
+    "ruff_changed_python_files": 4,
+    "ruff_result": "PASS",
+    "javascript_syntax_exit_code": 0,
+    "scope": "SELECTED_FILES_ONLY",
+    "basis": "ROOT_EXECUTION_OUTPUT"
+  },
+  "actual_api": {
+    "before_observed_at_utc": "2026-11-29T07:12:45.635822+00:00",
+    "after_observed_at_utc": "2026-11-29T07:14:28.720124+00:00",
+    "received_status": "CONNECTED",
+    "received_rows": 0,
+    "correlation_status": "CONNECTED",
+    "candidate_count": 0,
+    "excluded_count": 0,
+    "observed_at_utc": "2026-11-29T07:14:28.886807Z",
+    "expires_at_utc": "2026-11-29T07:15:28.829000Z",
+    "new_positive_case_executed": false,
+    "safe_or_no_attack_verdict": false,
+    "selected_api_comparisons": [
+      {
+        "endpoint": "/api/console/overview",
+        "before_bytes": 16896,
+        "after_bytes": 18173,
+        "before_sha256": "aad52f6e09ddd1531e2c5ceaa5e7a9e5fd7724cb5edc8999ee637b0351ee8682",
+        "after_sha256": "b28ca1d5db98c10e719994d055472af1c9c0476faa27b5b8c3db4d86fbaefa2c",
+        "bytes_unchanged": false
+      },
+      {
+        "endpoint": "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005",
+        "before_bytes": 48216,
+        "after_bytes": 48216,
+        "before_sha256": "14998ec1320bafb9b72e04ec6566a52de251619be0f4f8a5449f779bf21b7a8c",
+        "after_sha256": "14998ec1320bafb9b72e04ec6566a52de251619be0f4f8a5449f779bf21b7a8c",
+        "bytes_unchanged": true
+      },
+      {
+        "endpoint": "/api/console/investigation-work/2e236805-04ad-450c-94fb-2759323cb68b/ai-briefing",
+        "before_bytes": 10766,
+        "after_bytes": 10766,
+        "before_sha256": "265a937ee8ffe9f8e9b05692e8d44773318827e9a413995604cd7d42e46b38a3",
+        "after_sha256": "265a937ee8ffe9f8e9b05692e8d44773318827e9a413995604cd7d42e46b38a3",
+        "bytes_unchanged": true
+      }
+    ]
+  },
+  "browser": {
+    "scope": "ACTUAL_EMPTY_SCOPE_ONLY",
+    "connected_text": "ui-connected.txt",
+    "expired_text": "ui-expired.txt",
+    "empty_limitations_displayed": true,
+    "expiration_displayed": true,
+    "explicit_refresh_observed": true,
+    "screenshot": {
+      "artifact": "evidence/EV-INTEL-035/screenshot.jpg",
+      "bytes": 71338,
+      "sha256": "f73800b534b4f53a8d29140d7dbd5abe0bba69863ef3ffedb465798bc60adcd7"
+    },
+    "incorrect_clip_or_viewport_images_published": false
+  },
+  "preservation": {
+    "protected_files_count": 11,
+    "protected_files_metadata_and_hashes_exact": true,
+    "protected_set_sha256": "ecc9367c26527c1e24e1f738f9980d50640a699521ea82aca0869b393c67bd4e",
+    "existing_work_revision_written": false,
+    "existing_ai_draft_changed": false,
+    "prior_failures_retained": true
+  },
+  "console_transition": {
+    "previous_owned_pid": 21228,
+    "first_new_bind_attempt": "FAIL_WINERROR_10048_CHILD_STILL_RUNNING",
+    "termination": "EXACT_OWNED_PID_AFTER_CIM_CREATION_AND_COMMAND_IDENTITY_CHECK",
+    "current_pid": 19708,
+    "session_id": 49288,
+    "listener": "127.0.0.1:8878",
+    "same_configuration": true,
+    "model_status": "NOT_REQUESTED",
+    "model_listener_11434_count": 0,
+    "basis": "ROOT_EXECUTION_AND_API_BROWSER_READBACK",
+    "rollback_executed": false
+  },
+  "limitations": [
+    "합성 영향 검사는 실제 양성 탐지 증거가 아닙니다.",
+    "실제 빈 조회는 안전·공격 부재·센서 건강·전체 SIEM 무경보를 증명하지 않습니다."
+  ]
+}

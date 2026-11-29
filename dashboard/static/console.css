@@ -629,6 +629,20 @@ h3 { font-size: 16px; font-weight: 650; }
 .ed-metric-note { display: block; color: var(--muted); font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
 .ed-chart-grid { display: grid; grid-template-columns: 1.12fr 1.22fr .88fr; align-items: stretch; gap: 16px; margin-bottom: 18px; }
 .received-observations { margin-bottom: 22px; min-width: 0; }
+.current-correlation { min-width: 0; margin-bottom: 22px; }
+.current-correlation h2 { margin: 0; font-size: 19px; }
+.correlation-candidate-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.correlation-candidate h3 { margin: 0; font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+.correlation-candidate.is-selected { border-color: var(--accent, #648CC1); }
+.correlation-provenance { font-weight: 600; }
+.correlation-members { margin-top: 16px; }
+.correlation-member { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--soft-line); }
+.correlation-member > div { min-width: 0; overflow-wrap: anywhere; }
+.correlation-member .ed-button { flex: 0 0 auto; }
+.correlation-observation { padding: 16px; }
+.correlation-observation h4 { margin: 0 0 14px; color: var(--text); }
+.current-correlation .ed-button { min-height: 44px; }
+@media (max-width: 760px) { .correlation-candidate-list { grid-template-columns: 1fr; } .correlation-member { align-items: start; flex-direction: column; } }
 .observation-intelligence-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--soft-line); min-width: 0; }
 .observation-intelligence-section h4 { margin: 0 0 10px; font-size: 15px; }
 .observation-context-card { padding: 14px; margin: 11px 0; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--canvas); overflow-wrap: anywhere; }

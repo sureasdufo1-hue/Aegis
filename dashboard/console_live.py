@@ -30,6 +30,7 @@ from analyzer.evidence import decode_json_object
 from analyzer.ingestion import _checked_path
 from analyzer.parsers.coordinates import parse_source_timestamp
 from analyzer.raw_archive import _same_named_fd
+from dashboard.current_correlation import build_current_correlation
 from dashboard.received_observations import project_received, received_snapshot
 from dashboard.wazuh_reader_profile import (
     QueryWindow,
@@ -347,6 +348,14 @@ class LiveConsoleAdapter:
         self._query_history = _empty_query_history()
         self._history_profile = self._history_profile_identity()
         self._history_transport = self._transport
+        self._correlation_rows: bytes | None = None
+        self._correlation_scope_sha256 = self._new_correlation_scope()
+
+    def _new_correlation_scope(self) -> str:
+        # Opaque process-local configuration commitment, not authentication or
+        # source attestation. Reconfiguration must not join another reader.
+        return hashlib.sha256(_encode({"profile": self._history_profile,
+            "process_configuration_nonce": os.urandom(32).hex()})).hexdigest()
 
     def _history_profile_identity(self) -> tuple:
         checked = _profile(self.profile)
@@ -359,6 +368,8 @@ class LiveConsoleAdapter:
             self._query_history = _empty_query_history()
             self._history_profile = self._history_profile_identity()
             self._history_transport = self._transport
+            self._correlation_rows = None
+            self._correlation_scope_sha256 = self._new_correlation_scope()
 
     def _ensure_history_scope(self) -> None:
         try:
@@ -366,6 +377,7 @@ class LiveConsoleAdapter:
         except Exception:
             self._receipt = None
             self._query_history = _empty_query_history()
+            self._correlation_rows = None
             raise
         if self._history_profile != identity or self._history_transport is not self._transport:
             self.reset_query_history()
@@ -462,11 +474,15 @@ class LiveConsoleAdapter:
                            "alerts": admitted, "received_rows": [project_received(row) for row in rows],
                            "alert_metric": 0 if not rows else None,
                            "admission_attested_by_adapter": False, "runtime_verified": False}
+                # Existing public rows/commitments remain byte-for-byte the
+                # same. Extra classifier fields stay in process memory only.
+                self._correlation_rows = _encode({"rows": rows})
                 self._receipt = LiveConsoleReceipt(_encode(payload))
                 self._query_history.update(last_attempt_status="SUCCEEDED", last_successful_query_at=_iso(observed))
                 return self._receipt
             except Exception:
                 # No raw exception/server/body content and no last-good alerts.
+                self._correlation_rows = None
                 self._receipt = LiveConsoleReceipt(_encode({"status": "QUERY_FAILED", "observed_at": None,
                     "query": None, "alerts": [], "alert_metric": None,
                     "error_code": "CURRENT_READER_QUERY_REJECTED", "runtime_verified": False}))
@@ -503,6 +519,18 @@ class LiveConsoleAdapter:
                 if not 0 <= age <= self._fresh_seconds or not 0 <= window_age <= self._fresh_seconds:
                     status = "STALE"
             connected = status == "QUERY_CONNECTED"
+            if not connected:
+                self._correlation_rows = None
+            received = received_snapshot(status=status, rows=state.get("received_rows", []),
+                query=state["query"], observed_at=state["observed_at"], expires_at=expires_at)
+            correlation_rows = None
+            if connected and self._correlation_rows is not None:
+                try:
+                    correlation_rows = decode_json_object(self._correlation_rows)["rows"]
+                except (ValueError, TypeError, KeyError):
+                    pass  # Only the optional projection becomes unavailable.
+            correlation = build_current_correlation(correlation_rows, received=received,
+                reader_scope_sha256=self._correlation_scope_sha256, now=observed_now)
             label = {"QUERY_CONNECTED": "현재 읽기 조회 연결", "STALE": "현재 조회 자료 유효시간 경과",
                      "QUERY_FAILED": "현재 읽기 조회 실패", "NOT_VERIFIED": "현재 읽기 조회 미확인"}[status]
             return {"meta": {"scope": "CURRENT_READ_ONLY_QUERY_AND_ADMITTED_ROWS_ONLY",
@@ -515,8 +543,8 @@ class LiveConsoleAdapter:
                                 "expires_at": expires_at,
                                 "metrics_scope": "COMPLETE_REVIEWED_QUERY_WINDOW_WITH_NO_WITHHELD_ROWS_ONLY",
                                 "error_code": state.get("error_code")},
-                    "received": received_snapshot(status=status, rows=state.get("received_rows", []),
-                        query=state["query"], observed_at=state["observed_at"], expires_at=expires_at),
+                    "received": received,
+                    "current_correlation": correlation,
                     "reader_query_history": dict(self._query_history),
                     "limitations": ["조회 연결은 패킷 가시성·센서 건강·전체 SIEM/E2E PASS가 아닙니다.",
                                     "출처 미인수·합성·명시 UNKNOWN 이벤트는 현재 경보에서 제외합니다.",

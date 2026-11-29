@@ -37,6 +37,7 @@
         snapshotController: null, caseController: null, snapshotEpoch: 0, caseEpoch: 0,
         expiryTimer: null, expiryDeadline: null, locallyExpired: false, snapshotRequestAt: null,
         receivedTimer: null, receivedDeadline: null, readerOperationsTimer: null, readerOperationsExpired: false,
+        currentCorrelation: {candidate: null, observation: null},
         ai: null, aiController: null, aiEpoch: 0, aiMutations: new Set(),
         briefing: null, briefingController: null, briefingEpoch: 0, briefingMutations: new Set(),
         improvements: null, improvementController: null, improvementEpoch: 0, improvementMutations: new Set(),
@@ -367,9 +368,12 @@
         if (state.snapshot) {
             state.snapshot.receivedView = {...unavailableReceived("STALE"), observed_at: data?.observed_at || null};
             state.snapshot.received = null;
+            state.snapshot.currentCorrelationView = unavailableCurrentCorrelation("STALE");
+            state.snapshot.current_correlation = null;
         }
         state.receivedDeadline = null; state.receivedTimer = null;
-        invalidateReceivedRegistration(); renderReceived();
+        state.currentCorrelation = {candidate: null, observation: null};
+        invalidateReceivedRegistration(); renderReceived(); renderCurrentCorrelation();
         if (state.view === "work") renderInvestigationWork();
     }
     function scheduleReceivedExpiry(data, epoch) {
@@ -408,7 +412,7 @@
     function renderReceived() {
         const host = byId("view-overview"); if (!host) return;
         let panel = byId("received-observations");
-        if (!panel) { panel = node("section", {id: "received-observations", className: "received-observations", "aria-labelledby": "received-title"}); host.insertBefore(panel, byId("personal-workbench")); }
+        if (!panel) { panel = node("section", {id: "received-observations", className: "received-observations", "aria-labelledby": "received-title"}); host.insertBefore(panel, byId("current-correlation-root") || byId("personal-workbench")); }
         panel.hidden = state.scope !== "current";
         panel.replaceChildren(); if (panel.hidden) return;
         const data = receivedInfo();
@@ -443,6 +447,131 @@
         panel.append(node("section", {className: "ed-panel"}, node("div", {className: "ed-panel-header"}, node("h3", {text: "수신 기록 목록"})),
             collectionLogTable(["Manager 수신 시각", "수신 메타데이터", "자료 구분", "조사 업무"], rows)));
         data.limitations.forEach(text => panel.append(node("p", {className: "ed-caption", text})));
+    }
+    const CORRELATION_STAGES = Object.freeze({"1. Reconnaissance": "정찰 관련 관측", "2. Initial Access / Exploitation": "웹·초기 접근 관련 관측",
+        "3. Command & Control / Execution": "C2·실행 관련 지표", "4. Exfiltration": "유출 관련 지표"});
+    const CORRELATION_EXCLUSIONS = Object.freeze({SOURCE_TIMESTAMP_MISSING: "원천 발생 시각 미제공", SOURCE_TIMESTAMP_INVALID: "원천 시각 형식 확인 불가",
+        SOURCE_TIMESTAMP_IN_FUTURE: "원천 시각이 조회 관측 시각 이후", SOURCE_ADDRESS_MISSING: "소스·목적 주소 미제공",
+        SOURCE_SID_MISSING: "원천 SID 미제공", SOURCE_INPUT_INVALID: "상관 입력 조건 확인 불가"});
+    function unavailableCurrentCorrelation(status = "NOT_VERIFIED") {
+        return {schema_version: 1, scope: "CURRENT_READER_CORRELATION_CANDIDATES_ONLY", status, observed_at: null, expires_at: null,
+            reader_scope_sha256: null, window_seconds: 900, source_time_basis: "SOURCE_EVENT_TIMESTAMP_ONLY", candidates: [], excluded: [],
+            model_calls: 0, actions_created: 0, approval_requests: [], runtime_verified: false, limitations: []};
+    }
+    function validateCurrentCorrelation(data, received) {
+        const keys = ["schema_version", "scope", "status", "observed_at", "expires_at", "reader_scope_sha256", "window_seconds", "source_time_basis",
+            "candidates", "excluded", "model_calls", "actions_created", "approval_requests", "runtime_verified", "limitations"];
+        requireValue(isObject(data) && Object.keys(data).length === keys.length && keys.every(key => Object.hasOwn(data, key)) &&
+            data.schema_version === 1 && data.scope === "CURRENT_READER_CORRELATION_CANDIDATES_ONLY" &&
+            ["CONNECTED", "UNAVAILABLE", "STALE", "NOT_VERIFIED"].includes(data.status) && data.window_seconds === 900 &&
+            data.source_time_basis === "SOURCE_EVENT_TIMESTAMP_ONLY" && (data.observed_at === null || isTime(data.observed_at)) &&
+            (data.reader_scope_sha256 === null || HASH.test(data.reader_scope_sha256)) && Array.isArray(data.candidates) && data.candidates.length <= 100 &&
+            Array.isArray(data.excluded) && data.excluded.length <= 100 && Array.isArray(data.limitations) && data.limitations.length <= 16 && data.limitations.every(value => isText(value, 4000)) &&
+            data.model_calls === 0 && data.actions_created === 0 && Array.isArray(data.approval_requests) && data.approval_requests.length === 0 && data.runtime_verified === false);
+        if (data.status !== "CONNECTED") {
+            requireValue(data.expires_at === null && data.candidates.length === 0 && data.excluded.length === 0); return data;
+        }
+        requireValue(received?.status === "CONNECTED" && HASH.test(data.reader_scope_sha256) && data.observed_at === received.observed_at && data.expires_at === received.expires_at);
+        const rows = new Map(received.rows.map(row => [row.id, row])), candidateIds = new Set();
+        const candidateKeys = ["candidate_id", "data_provenance", "src_ip", "dst_ip", "source_time_start", "source_time_end", "stages", "highest_severity",
+            "member_observation_ids", "source_review", "counts_as_accepted_alert", "incident_verdict", "activity_status"];
+        data.candidates.forEach(candidate => {
+            requireValue(isObject(candidate) && Object.keys(candidate).length === candidateKeys.length && candidateKeys.every(key => Object.hasOwn(candidate, key)) &&
+                /^corr-[a-f0-9]{64}$/.test(candidate.candidate_id) && !candidateIds.has(candidate.candidate_id) && ["UNKNOWN", "SYNTHETIC"].includes(candidate.data_provenance) &&
+                [candidate.src_ip, candidate.dst_ip].every(value => isText(value, 64) && /^[0-9a-fA-F:.]{2,64}$/.test(value)) &&
+                isTime(candidate.source_time_start) && isTime(candidate.source_time_end) && Date.parse(candidate.source_time_end) >= Date.parse(candidate.source_time_start) &&
+                Date.parse(candidate.source_time_end) - Date.parse(candidate.source_time_start) <= 900000 &&
+                Array.isArray(candidate.stages) && candidate.stages.length >= 1 && candidate.stages.length <= 4 && new Set(candidate.stages).size === candidate.stages.length &&
+                candidate.stages.every(stage => Object.hasOwn(CORRELATION_STAGES, stage)) && [null, "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"].includes(candidate.highest_severity) &&
+                Array.isArray(candidate.member_observation_ids) && candidate.member_observation_ids.length >= 1 && candidate.member_observation_ids.length <= 100 &&
+                new Set(candidate.member_observation_ids).size === candidate.member_observation_ids.length &&
+                candidate.source_review === "NOT_VERIFIED" && candidate.counts_as_accepted_alert === false && candidate.incident_verdict === "UNRESOLVED" && candidate.activity_status === "SUSPICIOUS_ATTEMPT");
+            candidate.member_observation_ids.forEach(id => {
+                const row = rows.get(id);
+                requireValue(OBSERVATION_ID.test(id) && row && row.src_ip === candidate.src_ip && row.dst_ip === candidate.dst_ip && isTime(row.timestamp) &&
+                    candidate.data_provenance === (row.synthetic_marker_present === true ? "SYNTHETIC" : "UNKNOWN") &&
+                    Date.parse(row.timestamp) >= Date.parse(candidate.source_time_start) && Date.parse(row.timestamp) <= Date.parse(candidate.source_time_end));
+            });
+            const times = candidate.member_observation_ids.map(id => Date.parse(rows.get(id).timestamp));
+            requireValue(Math.min(...times) === Date.parse(candidate.source_time_start) && Math.max(...times) === Date.parse(candidate.source_time_end));
+            candidateIds.add(candidate.candidate_id);
+        });
+        const excludedIds = new Set();
+        data.excluded.forEach(item => {
+            requireValue(isObject(item) && Object.keys(item).length === 2 && OBSERVATION_ID.test(item.observation_id) && rows.has(item.observation_id) &&
+                !excludedIds.has(item.observation_id) && Object.hasOwn(CORRELATION_EXCLUSIONS, item.reason_code));
+            excludedIds.add(item.observation_id);
+        });
+        return data;
+    }
+    function currentCorrelationInfo() {
+        const received = receivedInfo(), data = state.snapshot?.currentCorrelationView || unavailableCurrentCorrelation();
+        if (state.loading || state.error || received.status !== "CONNECTED") return unavailableCurrentCorrelation(received.status === "STALE" ? "STALE" : "UNAVAILABLE");
+        if (data.status === "CONNECTED" && (data.observed_at !== received.observed_at || data.expires_at !== received.expires_at)) return unavailableCurrentCorrelation("UNAVAILABLE");
+        return data;
+    }
+    function selectCurrentCorrelation(candidateId, observationId = null) {
+        if (state.scope !== "current" || state.view !== "overview") return;
+        const data = currentCorrelationInfo(), candidate = data.candidates.find(row => row.candidate_id === candidateId);
+        if (data.status !== "CONNECTED" || !candidate || observationId !== null && !candidate.member_observation_ids.includes(observationId)) return;
+        state.currentCorrelation = {candidate: candidateId, observation: observationId}; renderCurrentCorrelation();
+    }
+    function renderCurrentCorrelation() {
+        const panel = byId("current-correlation-root"); if (!panel) return;
+        panel.hidden = state.scope !== "current"; panel.replaceChildren(); if (panel.hidden) return;
+        const data = currentCorrelationInfo(), labels = {CONNECTED: "같은 조회의 상관 후보", STALE: "수신 자료 만료", UNAVAILABLE: "수신 상관 미확인", NOT_VERIFIED: "상관 연결 미확인"};
+        panel.setAttribute("aria-busy", String(state.loading));
+        panel.append(node("div", {className: "ed-heading"}, node("div", {}, node("h2", {id: "current-correlation-title", text: "함께 살펴볼 관측"}),
+            node("p", {className: "ed-subtitle", text: "원천 시각 15분(900초) 안의 관련 지표를 함께 확인합니다. 상관 후보이며 침해 판정·자동 접수·조치 승인이 아닙니다."})),
+            node("span", {className: "quiet-badge", text: labels[data.status]})));
+        if (state.loading || data.status !== "CONNECTED") {
+            state.currentCorrelation = {candidate: null, observation: null};
+            panel.append(emptyState(state.loading ? "같은 수신 자료를 확인하고 있습니다." : labels[data.status],
+                "현재 조회를 명시적으로 새로고침하면 같은 수신 범위에서 다시 계산합니다. 이전 후보를 현재로 표시하지 않습니다.", false, true)); return;
+        }
+        panel.append(node("p", {className: "ed-scope-line", text: "원천 NOT_VERIFIED · 침해 UNRESOLVED · UNKNOWN/합성 출처별 분리 · Manager 조회 시각과 원천 발생 시각은 별도"}));
+        if (!data.candidates.length) panel.append(emptyState("이 조회 범위에서 상관 후보가 없습니다.",
+            "필요한 단계 조합이나 최상위 우선순위 조건을 충족한 관측이 없습니다. 전체 무경보·안전·공격 부재의 판정은 아닙니다.", false, true));
+        const list = node("div", {className: "correlation-candidate-list"});
+        data.candidates.forEach(candidate => {
+            const selected = state.currentCorrelation.candidate === candidate.candidate_id;
+            list.append(node("article", {className: `ed-panel correlation-candidate${selected ? " is-selected" : ""}`},
+                node("div", {className: "ed-panel-body"}, node("h3", {text: `${candidate.src_ip} → ${candidate.dst_ip}`}),
+                    node("p", {className: "correlation-provenance", text: `${candidate.data_provenance === "SYNTHETIC" ? "합성 표식 출처 · SYNTHETIC" : "출처 미확인 · UNKNOWN"} · 원천 미검토 · 침해 미판정`}),
+                    node("p", {text: candidate.stages.map(stage => CORRELATION_STAGES[stage]).join(" · ")}),
+                    node("p", {className: "ed-row-meta", text: `${formattedTime(candidate.source_time_start)} — ${formattedTime(candidate.source_time_end)} KST · 원천 시각 · ${candidate.member_observation_ids.length}개 구성원`}),
+                    node("p", {className: "ed-row-meta", text: `엔진 파생 우선순위 ${candidate.highest_severity ?? "미제공"} · 원천 판정·침해 심각도의 확정이 아님`}),
+                    node("button", {type: "button", className: "ed-button", "data-current-correlation-candidate": candidate.candidate_id,
+                        "aria-expanded": String(selected), "aria-controls": "current-correlation-members", text: "구성원 관측 보기"}))));
+        });
+        panel.append(list);
+        const selected = data.candidates.find(row => row.candidate_id === state.currentCorrelation.candidate);
+        if (selected) {
+            const rows = new Map(receivedInfo().rows.map(row => [row.id, row]));
+            const members = node("section", {id: "current-correlation-members", className: "ed-panel correlation-members", "aria-label": "선택 후보의 구성원 관측"},
+                node("div", {className: "ed-panel-header"}, node("h3", {text: "구성원 관측 · 원천 시각순"})));
+            [...selected.member_observation_ids].map(id => rows.get(id)).sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp)).forEach(row => {
+                members.append(node("div", {className: "correlation-member"}, node("div", {}, node("strong", {text: row.signature_withheld ? "원 메시지 비공개" : row.signature || "탐지명 미제공"}),
+                    node("small", {className: "ed-row-meta", text: `${formattedTime(row.timestamp)} KST · 원천 시각 · SID ${row.sid ?? "미제공"} / rev ${row.rev ?? "미제공"} · Agent ${row.agent_id}`})),
+                    node("button", {type: "button", className: "ed-button", "data-current-correlation-candidate": selected.candidate_id,
+                        "data-current-correlation-observation": row.id, "aria-pressed": String(state.currentCorrelation.observation === row.id), text: "관측 근거 열기"})));
+            });
+            const row = rows.get(state.currentCorrelation.observation);
+            if (row && selected.member_observation_ids.includes(row.id)) {
+                members.append(node("div", {className: "correlation-observation"}, node("h4", {text: "선택한 미검토 관측"}),
+                    node("dl", {className: "case-facts"}, fact("원천 발생 시각", `${formattedTime(row.timestamp)} KST`), fact("Manager 기록 시각", `${formattedTime(row.manager_timestamp)} KST`),
+                        fact("통신 주소", `${row.src_ip}:${row.src_port ?? "미제공"} → ${row.dst_ip}:${row.dst_port ?? "미제공"}`), fact("원천 규칙", `${row.rule_id} · SID ${row.sid ?? "미제공"} / rev ${row.rev ?? "미제공"}`),
+                        fact("원천 Agent", `${row.agent_name} · ${row.agent_id}`)),
+                    node("p", {className: "ed-caption", text: `${row.synthetic_marker_present ? "합성 표식 있음" : "합성 표식 미관찰 · 실측 미확인"} · ${row.unknown_marker_present ? "미확인 표식 있음" : "원천 미검토"} · 침해 UNRESOLVED`}),
+                    node("button", {type: "button", className: "ed-button", "data-work-register-observation": row.id, text: "이 관측의 미확인 조사 접수"})));
+            }
+            panel.append(members);
+        }
+        if (data.excluded.length) {
+            const counts = new Map(); data.excluded.forEach(row => counts.set(row.reason_code, (counts.get(row.reason_code) || 0) + 1));
+            panel.append(node("p", {className: "ed-caption", text: `상관에서 제외된 관측 ${data.excluded.length}건 · ${[...counts].map(([code, count]) => `${CORRELATION_EXCLUSIONS[code]} ${count}건`).join(" · ")} · 기존 수신 목록은 유지됩니다.`}));
+        }
+        data.limitations.forEach(value => panel.append(node("p", {className: "ed-caption", text: value})));
     }
     function scheduleSnapshotExpiry(data, epoch) {
         clearTimeout(state.expiryTimer);
@@ -491,10 +620,13 @@
         let receivedView;
         try { receivedView = validateReceived(data.received); }
         catch { receivedView = unavailableReceived("UNSUPPORTED_RESPONSE"); }
+        let currentCorrelationView = unavailableCurrentCorrelation();
+        try { if (data.current_correlation !== undefined && data.current_correlation !== null) currentCorrelationView = validateCurrentCorrelation(data.current_correlation, receivedView); }
+        catch { currentCorrelationView = unavailableCurrentCorrelation("UNAVAILABLE"); }
         let readerOperationsView = null;
         try { if (data.reader_operations !== undefined && data.reader_operations !== null) readerOperationsView = validateReaderOperations(data.reader_operations); }
         catch { readerOperationsView = null; }
-        return {...data, received: null, currentView, receivedView, reader_operations: null, readerOperationsView};
+        return {...data, received: null, currentView, receivedView, reader_operations: null, readerOperationsView, current_correlation: null, currentCorrelationView};
     }
     function validateReaderOperations(data) {
         const nullableTime = value => value === null || isTime(value), day = value => isText(value, 10) && /^\d{4}-\d{2}-\d{2}$/.test(value);
@@ -5476,6 +5608,7 @@
         renderScope(); renderMetrics(); renderCurrentQuery(); renderSources(); renderAlerts(); renderTrend(); renderCaseLists(); renderCaseDetail();
         renderReaderOperations();
         renderReceived();
+        renderCurrentCorrelation();
         if (state.view === "overview") renderPersonalWorkspace();
         if (state.view === "intelligence") renderRelations();
         if (state.view === "assets") renderIntegratedAssets();
@@ -5525,6 +5658,7 @@
         if (!["current", "historical"].includes(scope)) return;
         if (state.scope !== scope) {
             state.scope = scope;
+            state.currentCorrelation = {candidate: null, observation: null};
             resetRelations(true);
             resetCaseAI();
             state.caseController?.abort(); ++state.caseEpoch;
@@ -5540,6 +5674,7 @@
         resetCaseAI();
         clearTimeout(state.expiryTimer);
         clearTimeout(state.receivedTimer); state.receivedTimer = null; state.receivedDeadline = null;
+        state.currentCorrelation = {candidate: null, observation: null};
         clearTimeout(state.readerOperationsTimer); state.readerOperationsTimer = null; state.readerOperationsExpired = false;
         invalidateReceivedRegistration();
         state.expiryTimer = null; state.expiryDeadline = null; state.locallyExpired = false;
@@ -5624,6 +5759,8 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     document.addEventListener("click", event => {
+        const correlation = event.target.closest("[data-current-correlation-candidate]");
+        if (correlation) { selectCurrentCorrelation(correlation.dataset.currentCorrelationCandidate, correlation.dataset.currentCorrelationObservation || null); return; }
         const impactGuide = event.target.closest("[data-asset-impact-guide]");
         if (impactGuide) {
             prepareAssetImpactWorkGuide(impactGuide.dataset.assetImpactGuide, impactGuide.dataset.guideAsset,

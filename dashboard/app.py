@@ -41,6 +41,7 @@ from dashboard.console_data import (
     get_console_snapshot,
 )
 from dashboard.console_live import ConsoleLiveError, EventCommitment, LiveConsoleAdapter
+from dashboard.current_correlation import empty_current_correlation
 from dashboard.received_observations import observation_context, received_snapshot
 from dashboard.observation_briefing import ObservationBriefingController, append_observation_knowledge_markdown
 from dashboard.observation_intelligence import build_observation_intelligence
@@ -1493,6 +1494,7 @@ def _console_query_failure() -> dict[str, Any]:
                            "metrics": {"alerts": None, "eps": None, "active_sensors": None, "blocked": None}},
             "current": {"alerts": [], "query": None, "expires_at": None},
             "received": received_snapshot(status="QUERY_FAILED"),
+            "current_correlation": empty_current_correlation("UNAVAILABLE"),
             "limitations": ["현재 조회를 확인하지 못했습니다. 과거 자료를 현재 값으로 대체하지 않습니다."]}
 
 
@@ -1545,6 +1547,7 @@ def _console_with_current_query(data: dict[str, Any]) -> dict[str, Any]:
     with _CONSOLE_LIVE_LOCK:
         adapter, expires = _CONSOLE_LIVE_ADAPTER, _CONSOLE_REVIEW_EXPIRES
         data["received"] = received_snapshot(status="NOT_VERIFIED")
+        data["current_correlation"] = empty_current_correlation("NOT_VERIFIED")
         if adapter is None:
             data["reader_operations"] = build_reader_operations(
                 now=_console_query_now(), live_snapshot=None,
@@ -1567,6 +1570,10 @@ def _console_with_current_query(data: dict[str, Any]) -> dict[str, Any]:
             live = adapter.snapshot(now=_console_query_now())
         except Exception:
             live = _console_query_failure()
+        # The bounded backend read can cross the review deadline. Recheck
+        # after it returns; clamping the timestamp alone would leave expired
+        # rows/candidates labelled CONNECTED in the API response.
+        expired = expired or expires is None or _console_query_now() >= expires
         if expired:
             live["meta"]["live_connected"] = False
             live["collection"].update(status="STALE", label="읽기 연동 검토기간 만료")
@@ -1574,18 +1581,23 @@ def _console_with_current_query(data: dict[str, Any]) -> dict[str, Any]:
             live["current"].update(alerts=[], expires_at=None)
             live["received"] = received_snapshot(status="STALE",
                 observed_at=live.get("received", {}).get("observed_at"))
+            live["current_correlation"] = empty_current_correlation("STALE",
+                observed_at=live.get("current_correlation", {}).get("observed_at"))
         elif live["current"].get("expires_at") is not None:
             # Reader review/index membership expiry also bounds browser freshness.
             reader_expiry = datetime.fromisoformat(live["current"]["expires_at"].replace("Z", "+00:00"))
             live["current"]["expires_at"] = min(reader_expiry, expires).isoformat().replace("+00:00", "Z")
             if live.get("received", {}).get("status") == "CONNECTED":
                 live["received"]["expires_at"] = live["current"]["expires_at"]
+            if live.get("current_correlation", {}).get("status") == "CONNECTED":
+                live["current_correlation"]["expires_at"] = live["current"]["expires_at"]
             _console_link_current_investigations(live, adapter, data)
         data["meta"]["live_connected"] = live["meta"]["live_connected"]
         data["meta"]["current_scope"] = live["meta"]["scope"]
         data["collection"] = live["collection"]
         data["current"] = live["current"]
         data["received"] = live["received"]
+        data["current_correlation"] = live["current_correlation"]
         data["current"]["review_expires_at"] = expires.isoformat().replace("+00:00", "Z") if expires else None
         data["current"]["refresh_mode"] = "ON_REQUEST_BOUNDED_METADATA_QUERY"
         data["reader_operations"] = build_reader_operations(
