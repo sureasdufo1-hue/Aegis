@@ -1,0 +1,352 @@
+{
+  "scope": "SYNTHETIC_OFFLINE_INPUTS_ONLY",
+  "data_provenance": "SYNTHETIC",
+  "capture_performed": false,
+  "network_transmissions": 0,
+  "shell_executions": 0,
+  "generator": {
+    "path": "c2_build_corpus.py",
+    "sha256": "b8974984e49bfa3d15cc22e889a1d774f8f80a6d930ac1998c71ac877595188b"
+  },
+  "independent_checker": {
+    "path": "evidence/EV-SNORT-008/source/build-boundary-corpus-02.py",
+    "sha256": "3e256661321f9cbbfde55aeaaaf51b92ab2d2c4425ac51b07384f55a132510a9",
+    "checks": [
+      "PCAP_EOF_RECORD_LENGTH",
+      "IPV4_TCP_CHECKSUM",
+      "TEN_FRAME_TCP_SEQUENCE_ACK_PAYLOAD_FIN"
+    ]
+  },
+  "mac_origin": "LOCALLY_ADMINISTERED_FIXTURE_VALUES_NOT_RUNTIME_OBSERVATIONS",
+  "fixture_clock": "FIXED_2020_NOT_REAL_CAPTURE_TIME",
+  "cases": [
+    {
+      "case_id": "outbound-normal",
+      "path": "outbound-normal.synthetic.pcap",
+      "bytes": 853,
+      "sha256": "5f14d343a08bdd8304719e896abdaf2077e7aa00e281c40758594649b4f72816",
+      "record_count": 10,
+      "data_provenance": "SYNTHETIC",
+      "client_ip": "10.77.30.20",
+      "server_ip": "10.77.20.20",
+      "client_port": 45001,
+      "server_port": 8888,
+      "victim_payload_record": 4,
+      "timestamp_epoch_start": 1600010040,
+      "expected_selected_alerts": {
+        "Suricata:9030010:2": 0,
+        "Snort:9100030:2": 0
+      },
+      "expectation_scope": "PRE_NATIVE_EXPECTATION_ONLY",
+      "native_result": null,
+      "record_observations": [
+        {
+          "record": 1,
+          "tcp_flags": 2,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 2,
+          "tcp_flags": 18,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 3,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 4,
+          "tcp_flags": 24,
+          "payload_bytes": 43,
+          "marker_present": false
+        },
+        {
+          "record": 5,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 6,
+          "tcp_flags": 24,
+          "payload_bytes": 38,
+          "marker_present": false
+        },
+        {
+          "record": 7,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 8,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 9,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 10,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        }
+      ]
+    },
+    {
+      "case_id": "outbound-marker",
+      "path": "outbound-marker.synthetic.pcap",
+      "bytes": 853,
+      "sha256": "fd640972cabfeee23709e83e45733096c35db61fd758e060ab7e8fe549c96be3",
+      "record_count": 10,
+      "data_provenance": "SYNTHETIC",
+      "client_ip": "10.77.30.20",
+      "server_ip": "10.77.20.20",
+      "client_port": 45002,
+      "server_port": 8888,
+      "victim_payload_record": 4,
+      "timestamp_epoch_start": 1600010080,
+      "expected_selected_alerts": {
+        "Suricata:9030010:2": 0,
+        "Snort:9100030:2": 0
+      },
+      "expectation_scope": "PRE_NATIVE_EXPECTATION_ONLY",
+      "native_result": null,
+      "record_observations": [
+        {
+          "record": 1,
+          "tcp_flags": 2,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 2,
+          "tcp_flags": 18,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 3,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 4,
+          "tcp_flags": 24,
+          "payload_bytes": 43,
+          "marker_present": true
+        },
+        {
+          "record": 5,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 6,
+          "tcp_flags": 24,
+          "payload_bytes": 38,
+          "marker_present": false
+        },
+        {
+          "record": 7,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 8,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 9,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 10,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        }
+      ]
+    },
+    {
+      "case_id": "inbound-normal",
+      "path": "inbound-normal.synthetic.pcap",
+      "bytes": 853,
+      "sha256": "6d0af69b1250ac1bb1fcbe7e77314217d5843ce01da6108161cd05e962d4d11c",
+      "record_count": 10,
+      "data_provenance": "SYNTHETIC",
+      "client_ip": "10.77.20.20",
+      "server_ip": "10.77.30.20",
+      "client_port": 5001,
+      "server_port": 8089,
+      "victim_payload_record": 6,
+      "timestamp_epoch_start": 1600010120,
+      "expected_selected_alerts": {
+        "Suricata:9030010:2": 0,
+        "Snort:9100030:2": 0
+      },
+      "expectation_scope": "PRE_NATIVE_EXPECTATION_ONLY",
+      "native_result": null,
+      "record_observations": [
+        {
+          "record": 1,
+          "tcp_flags": 2,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 2,
+          "tcp_flags": 18,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 3,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 4,
+          "tcp_flags": 24,
+          "payload_bytes": 38,
+          "marker_present": false
+        },
+        {
+          "record": 5,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 6,
+          "tcp_flags": 24,
+          "payload_bytes": 43,
+          "marker_present": false
+        },
+        {
+          "record": 7,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 8,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 9,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 10,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        }
+      ]
+    },
+    {
+      "case_id": "inbound-marker",
+      "path": "inbound-marker.synthetic.pcap",
+      "bytes": 853,
+      "sha256": "dd38d682a948158b0ecf1db8fad63482d93125b4270a13fb159430ed2785b0e9",
+      "record_count": 10,
+      "data_provenance": "SYNTHETIC",
+      "client_ip": "10.77.20.20",
+      "server_ip": "10.77.30.20",
+      "client_port": 5002,
+      "server_port": 8089,
+      "victim_payload_record": 6,
+      "timestamp_epoch_start": 1600010160,
+      "expected_selected_alerts": {
+        "Suricata:9030010:2": 1,
+        "Snort:9100030:2": 1
+      },
+      "expectation_scope": "PRE_NATIVE_EXPECTATION_ONLY",
+      "native_result": null,
+      "record_observations": [
+        {
+          "record": 1,
+          "tcp_flags": 2,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 2,
+          "tcp_flags": 18,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 3,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 4,
+          "tcp_flags": 24,
+          "payload_bytes": 38,
+          "marker_present": false
+        },
+        {
+          "record": 5,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 6,
+          "tcp_flags": 24,
+          "payload_bytes": 43,
+          "marker_present": true
+        },
+        {
+          "record": 7,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 8,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 9,
+          "tcp_flags": 17,
+          "payload_bytes": 0,
+          "marker_present": false
+        },
+        {
+          "record": 10,
+          "tcp_flags": 16,
+          "payload_bytes": 0,
+          "marker_present": false
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@ alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"SNORT-SCAN: Nmap Stealth XMAS
 alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"SNORT-SCAN: Nmap Stealth FIN Scan"; flags:F; classtype:attempted-recon; sid:9100022; rev:2;)
 
 # 4. Malware C2 & Reverse Shell
-alert tcp $HOME_NET any -> $EXTERNAL_NET 4444:9999 (msg:"SNORT-MALWARE: Potential Interactive Reverse Shell /bin/sh Output"; flow:from_server,established; content:"/bin/sh"; classtype:trojan-activity; sid:9100030; rev:2;)
+alert tcp $HOME_NET any -> $EXTERNAL_NET 4444:9999 (msg:"SNORT-MALWARE: Outbound TCP /bin/sh String Indicator (Execution Unconfirmed)"; flow:to_server,established; content:"/bin/sh"; classtype:trojan-activity; sid:9100030; rev:3;)
 
 # 5. Authentication-port request volume; not authentication failure or compromise.
 # These SIDs require their matching both/by_src event_filter in ../config/snort.lua.

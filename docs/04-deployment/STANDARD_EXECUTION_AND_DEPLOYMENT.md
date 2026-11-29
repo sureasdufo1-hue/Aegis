@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+후행 [C2 방향 교정](C2_DIRECTION_EXECUTION_2026-11-29.md)은 같은4개 합성 PCAP의 실제 두 엔진 비교로9030010/9100030을 r3·내부 initiator의 outbound 문자열 조건으로 수정했다. Snort 기본 rules 한 파일은 복구 사본·후보/기본 `-T`·무rule-override readback을 거쳐3837B/SHA1002abc…로 반영했다. config/defaults·다른 rule 행·서비스/VM/망·모델은 유지한다. 해당 Suricata C2 custom 파일의 live 배포와 C2 Wazuh 전송은 아직 미인수이며, 합성 입력을 실제 관제 집계로 올리지 않는다. 정식10 PASS/4 BLOCKED와 이전 FAIL은 유지한다.
+
 후행 [웹 사건 범위 종결](../07-investigation/WEB_CASE_BOUNDED_CLOSURE_2026-11-29.md)은 같은 표준 화면에서 기존 웹 업무의 별도 SQL/침해 UNRESOLVED 의견과 CLOSED/revision10을 기록했다. 원 활동 BENIGN·기존 UNKNOWN 답·미적용 후보·원 보고서는 보존했다. 사건 질문의 정확한 서버 범위 표식을 UI가 거절하던 오류도 수정해 종료 후 답을 읽기 전용으로 열 수 있다. 이는 해당 조사 업무의 종료이며 현재 안전·전체 gate 완료가 아니다. 새 모델·트래픽·VM/서비스 재시작은 없다.
 
 2026-11-29 후행 [관측 V2·조회 이력 전달](OBSERVATION_V2_READER_HISTORY_EXECUTION_2026-11-29.md)은 새 비인증 AI 요청의 근거별 질문 계약과 실제 전송 참조 범위, process 메모리의 마지막 조회 시도·성공·실패를 연결한다. 실패·만료 시 현재 자료는 비우고 과거 성공을 현재 연결로 승격하지 않는다. 같은 표준 설정의 실제 조회·화면 표시와 기존 채택·보고서 보존을 확인했다. 변경별 실제 CPU 요청 A~G7건은 모두 실패로 보존했으며 새 초안·채택은 없다. 마지막 native 처리90.36초로15초 목표도 FAIL이다. 추가 CPU 반복은 중단하고 [가속 비교 후보](../02-architecture/ADR-CANDIDATE-021-BOUNDED-VULKAN-TRIAL.md)는 미승인으로 유지한다. 기본 모델 off·정식10 PASS/4 BLOCKED·원천/AI/운영 승인 분리는 그대로다.

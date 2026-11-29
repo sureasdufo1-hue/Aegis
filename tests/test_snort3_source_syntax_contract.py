@@ -19,7 +19,7 @@ APPROVED_REVISIONS = {
     9100001: 2, 9100002: 3,
     9100010: 5, 9100011: 3, 9100012: 3, 9100013: 3,
     9100014: 1, 9100015: 1,
-    9100020: 2, 9100021: 2, 9100022: 2, 9100030: 2,
+    9100020: 2, 9100021: 2, 9100022: 2, 9100030: 3,
     9100040: 1, 9100041: 1,
 }
 WEB_SIDS = (9100010, 9100011, 9100012, 9100013, 9100014, 9100015)
@@ -32,8 +32,10 @@ UNCHANGED_ROW_SHA = {
     9100020: '58d261e4e5d300b559666d323b58e91596a2b1b21aafb8af2458cdeda12ac961',
     9100021: '8ef42feeed8dac1a50f2342fc2c0eee4674110c068b8a6443f9c04e8b9b1bbd7',
     9100022: '23a7f1d6e367ba63ca4df04b201e09b3a5ab365f3a945de687b93d0caab5046d',
-    9100030: 'b945b775ea3726429ee5fb59c38af99900e2ea04991c7fd7c4006e91a4ab1814',
 }
+# Historical C2 r2 is intentionally changed by the separate outbound-direction
+# correction. Keep its preimage as history, never label the r3 target unchanged.
+C2_R2_ROW_SHA = 'b945b775ea3726429ee5fb59c38af99900e2ea04991c7fd7c4006e91a4ab1814'
 SQL_BOUNDARY_PCRE = rb'pcre:"/\bunion\b(?:\s|\/\*.*?\*\/|\+)+(?:all\s+)?\bselect\b/i";'
 JNDI_PCRE = rb'pcre:"/\$\{jndi:(ldap|rmi|dns):\/\//i";'
 
@@ -107,10 +109,20 @@ class SnortSourceContractTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 rows(invalid)
 
-    def test_other_six_initial_preimage_rows_remain_byte_identical(self):
+    def test_other_five_initial_preimage_rows_remain_byte_identical(self):
         source = rows()
         for sid, expected_sha in UNCHANGED_ROW_SHA.items():
             self.assertEqual(hashlib.sha256(source[sid]).hexdigest(), expected_sha, sid)
+
+    def test_c2_r3_binds_internal_initiator_outbound_string_without_execution_claim(self):
+        line = rows()[9100030]
+        self.assertTrue(line.startswith(b'alert tcp $HOME_NET any -> $EXTERNAL_NET 4444:9999 ('))
+        self.assertEqual(line.count(b'flow:to_server,established;'), 1)
+        self.assertNotIn(b'from_server', line)
+        self.assertEqual(line.count(b'content:"/bin/sh";'), 1)
+        self.assertIn(b'msg:"SNORT-MALWARE: Outbound TCP /bin/sh String Indicator (Execution Unconfirmed)";', line)
+        self.assertIn(b'classtype:trojan-activity;', line)
+        self.assertNotEqual(hashlib.sha256(line).hexdigest(), C2_R2_ROW_SHA)
 
     def test_web_full_header_fixed_network_and_port_scope(self):
         source = rows()

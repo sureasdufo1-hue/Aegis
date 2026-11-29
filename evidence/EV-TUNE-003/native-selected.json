@@ -1,0 +1,1241 @@
+{
+  "scope": "ACTUAL_NATIVE_EXECUTION_METADATA_FOR_SYNTHETIC_INPUTS",
+  "reports": [
+    {
+      "receipt": "c2-native-before-03",
+      "scope": "OFFLINE_NATIVE_EXECUTION_ONLY",
+      "started_at_utc": "2026-11-29T06:31:35.708322+00:00",
+      "finished_at_utc": "2026-11-29T06:31:37.570666+00:00",
+      "commands": [
+        {
+          "id": "suricata-version",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "-V"
+          ],
+          "pid": 14842,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:35.826336+00:00",
+          "finished_at_utc": "2026-11-29T06:31:35.843712+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.01738111299346201,
+          "stdout_bytes": 39,
+          "stdout_sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "version_lines": [
+            "This is Suricata version 8.0.6 RELEASE"
+          ]
+        },
+        {
+          "id": "snort-version",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "-V"
+          ],
+          "pid": 14843,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:35.844315+00:00",
+          "finished_at_utc": "2026-11-29T06:31:35.878819+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.03451649099588394,
+          "stdout_bytes": 591,
+          "stdout_sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "version_lines": [
+            "  o\"  )~   Version 3.12.2.0",
+            "           Using DAQ version 3.0.27",
+            "           Using libpcap version 1.10.4 (with TPACKET_V3)",
+            "           Using LuaJIT version 2.1.1703358377",
+            "           Using LZMA version 5.4.5",
+            "           Using PCRE2 version 10.42 2022-12-11",
+            "           Using ZLIB version 1.3"
+          ]
+        },
+        {
+          "id": "suricata-config",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.rules",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-config/offline.pid",
+            "-T",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-config"
+          ],
+          "pid": 14844,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:35.879765+00:00",
+          "finished_at_utc": "2026-11-29T06:31:36.090523+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.21076595700287726,
+          "stdout_bytes": 212,
+          "stdout_sha256": "4b41fda3709d010d20811d9fcce1e6855320b75b239d594f1a2bf51e40c919c3",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-inbound-marker.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-inbound-marker.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/inbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-inbound-marker.synthetic"
+          ],
+          "pid": 14845,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:36.090837+00:00",
+          "finished_at_utc": "2026-11-29T06:31:36.331957+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.24112424600753002,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-inbound-normal.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-inbound-normal.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/inbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-inbound-normal.synthetic"
+          ],
+          "pid": 14851,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:36.333026+00:00",
+          "finished_at_utc": "2026-11-29T06:31:36.554148+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.22111880900047254,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-outbound-marker.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-outbound-marker.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/outbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-outbound-marker.synthetic"
+          ],
+          "pid": 14857,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:36.556033+00:00",
+          "finished_at_utc": "2026-11-29T06:31:36.753302+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.1972533759981161,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-outbound-normal.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-03/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-outbound-normal.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/outbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/suricata-outbound-normal.synthetic"
+          ],
+          "pid": 14863,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:36.754157+00:00",
+          "finished_at_utc": "2026-11-29T06:31:36.944990+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.19083799299551174,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "snort-config",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-03/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-T",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/snort-config"
+          ],
+          "pid": 14869,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:36.946304+00:00",
+          "finished_at_utc": "2026-11-29T06:31:37.009106+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.06279360500047915,
+          "stdout_bytes": 2150,
+          "stdout_sha256": "47551f8db99b1e86dcd535430dc0f74402c67610beac4946c1d49eadd0f05bad",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rule_counts": {
+            "total rules loaded": 661,
+            "text rules": 14,
+            "builtin rules": 647
+          }
+        },
+        {
+          "id": "snort-inbound-marker.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-03/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/inbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/snort-inbound-marker.synthetic"
+          ],
+          "pid": 14870,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:37.009427+00:00",
+          "finished_at_utc": "2026-11-29T06:31:37.119776+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.11046032600279432,
+          "stdout_bytes": 28798,
+          "stdout_sha256": "9f7f95f617aeb88615a0e0849d229f3a5883d346f01d4889aae99d1b27567881",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "snort-inbound-normal.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-03/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/inbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/snort-inbound-normal.synthetic"
+          ],
+          "pid": 14872,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:37.120452+00:00",
+          "finished_at_utc": "2026-11-29T06:31:37.264952+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.14450999799009878,
+          "stdout_bytes": 28416,
+          "stdout_sha256": "3996a7c2a7cb6a025ac897541b2dacbae23874b6d64d85f78511199961168ef2",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "snort-outbound-marker.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-03/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/outbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/snort-outbound-marker.synthetic"
+          ],
+          "pid": 14874,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:37.265652+00:00",
+          "finished_at_utc": "2026-11-29T06:31:37.365736+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.10006830700149294,
+          "stdout_bytes": 28563,
+          "stdout_sha256": "605f1084354332029503c1853bf38d784bb49b8bfd9597697a490efd8cb5f553",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "snort-outbound-normal.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-03/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-03/inputs/outbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-03/logs/snort-outbound-normal.synthetic"
+          ],
+          "pid": 14876,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:31:37.366029+00:00",
+          "finished_at_utc": "2026-11-29T06:31:37.448124+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.08211495999421459,
+          "stdout_bytes": 28418,
+          "stdout_sha256": "09bb2fa672ca3edd590e4ae8308aa67204172100053fb0b8af1c4382b8814b11",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        }
+      ],
+      "cases": [
+        {
+          "engine": "suricata",
+          "input": "inbound-marker.synthetic.pcap",
+          "input_sha256": "dd38d682a948158b0ecf1db8fad63482d93125b4270a13fb159430ed2785b0e9",
+          "counts_by_gid_sid_rev": {
+            "1:9030010:2": 1
+          },
+          "native_alert_positions": [
+            {
+              "timestamp": "2020-09-13T15:16:00.080000+0000",
+              "pcap_cnt": 9,
+              "src_ip": "10.77.30.20",
+              "src_port": 8089,
+              "dest_ip": "10.77.20.20",
+              "dest_port": 5002
+            }
+          ],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:31:36.324410+0000"
+            }
+          ]
+        },
+        {
+          "engine": "suricata",
+          "input": "inbound-normal.synthetic.pcap",
+          "input_sha256": "6d0af69b1250ac1bb1fcbe7e77314217d5843ce01da6108161cd05e962d4d11c",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:31:36.543229+0000"
+            }
+          ]
+        },
+        {
+          "engine": "suricata",
+          "input": "outbound-marker.synthetic.pcap",
+          "input_sha256": "fd640972cabfeee23709e83e45733096c35db61fd758e060ab7e8fe549c96be3",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:31:36.742513+0000"
+            }
+          ]
+        },
+        {
+          "engine": "suricata",
+          "input": "outbound-normal.synthetic.pcap",
+          "input_sha256": "5f14d343a08bdd8304719e896abdaf2077e7aa00e281c40758594649b4f72816",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:31:36.938820+0000"
+            }
+          ]
+        },
+        {
+          "engine": "snort",
+          "input": "inbound-marker.synthetic.pcap",
+          "input_sha256": "dd38d682a948158b0ecf1db8fad63482d93125b4270a13fb159430ed2785b0e9",
+          "counts_by_gid_sid_rev": {
+            "1:9100030:2": 1
+          },
+          "native_alert_positions": [
+            {
+              "timestamp": "09/13-15:16:00.050000",
+              "pkt_num": 6,
+              "pkt_gen": "raw",
+              "src_port": 8089,
+              "src_addr": "10.77.30.20",
+              "dst_addr": "10.77.20.20",
+              "dst_port": 5002,
+              "rule": "1:9100030:2",
+              "sid": 9100030,
+              "rev": 2
+            }
+          ],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "inbound-normal.synthetic.pcap",
+          "input_sha256": "6d0af69b1250ac1bb1fcbe7e77314217d5843ce01da6108161cd05e962d4d11c",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "outbound-marker.synthetic.pcap",
+          "input_sha256": "fd640972cabfeee23709e83e45733096c35db61fd758e060ab7e8fe549c96be3",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "outbound-normal.synthetic.pcap",
+          "input_sha256": "5f14d343a08bdd8304719e896abdaf2077e7aa00e281c40758594649b4f72816",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        }
+      ],
+      "production_service_unchanged": true
+    },
+    {
+      "receipt": "c2-native-after-01",
+      "scope": "OFFLINE_NATIVE_EXECUTION_ONLY",
+      "started_at_utc": "2026-11-29T06:33:22.403298+00:00",
+      "finished_at_utc": "2026-11-29T06:33:24.283505+00:00",
+      "commands": [
+        {
+          "id": "suricata-version",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "-V"
+          ],
+          "pid": 14893,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:22.480631+00:00",
+          "finished_at_utc": "2026-11-29T06:33:22.494174+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.013546385991503485,
+          "stdout_bytes": 39,
+          "stdout_sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "version_lines": [
+            "This is Suricata version 8.0.6 RELEASE"
+          ]
+        },
+        {
+          "id": "snort-version",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "-V"
+          ],
+          "pid": 14894,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:22.494732+00:00",
+          "finished_at_utc": "2026-11-29T06:33:22.522144+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.0274226909969002,
+          "stdout_bytes": 591,
+          "stdout_sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "version_lines": [
+            "  o\"  )~   Version 3.12.2.0",
+            "           Using DAQ version 3.0.27",
+            "           Using libpcap version 1.10.4 (with TPACKET_V3)",
+            "           Using LuaJIT version 2.1.1703358377",
+            "           Using LZMA version 5.4.5",
+            "           Using PCRE2 version 10.42 2022-12-11",
+            "           Using ZLIB version 1.3"
+          ]
+        },
+        {
+          "id": "suricata-config",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.rules",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-config/offline.pid",
+            "-T",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-config"
+          ],
+          "pid": 14895,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:22.522792+00:00",
+          "finished_at_utc": "2026-11-29T06:33:22.643725+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.12094289599917829,
+          "stdout_bytes": 212,
+          "stdout_sha256": "4b41fda3709d010d20811d9fcce1e6855320b75b239d594f1a2bf51e40c919c3",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-inbound-marker.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-inbound-marker.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/inbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-inbound-marker.synthetic"
+          ],
+          "pid": 14896,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:22.644163+00:00",
+          "finished_at_utc": "2026-11-29T06:33:22.809222+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.16510682700027246,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-inbound-normal.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-inbound-normal.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/inbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-inbound-normal.synthetic"
+          ],
+          "pid": 14902,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:22.810123+00:00",
+          "finished_at_utc": "2026-11-29T06:33:23.109915+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.29982622399984393,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-outbound-marker.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-outbound-marker.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/outbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-outbound-marker.synthetic"
+          ],
+          "pid": 14908,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:23.111712+00:00",
+          "finished_at_utc": "2026-11-29T06:33:23.346803+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.2350976890011225,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "suricata-outbound-normal.synthetic",
+          "engine": "suricata",
+          "argv": [
+            "/usr/bin/suricata",
+            "--init-errors-fatal",
+            "-c",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.yaml",
+            "-S",
+            "/tmp/soc-c2-direction-20261129-04/inputs/suricata.rules",
+            "--runmode",
+            "single",
+            "--pidfile",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-outbound-normal.synthetic/offline.pid",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/outbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/suricata-outbound-normal.synthetic"
+          ],
+          "pid": 14914,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:23.349080+00:00",
+          "finished_at_utc": "2026-11-29T06:33:23.532741+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.18366215500282124,
+          "stdout_bytes": 298,
+          "stdout_sha256": "6dd071c9dbe4c79c925b54b3e82d57f6b52a65ac9e371cce25b10bcec3db762a",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "snort-config",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-04/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-T",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/snort-config"
+          ],
+          "pid": 14920,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:23.533857+00:00",
+          "finished_at_utc": "2026-11-29T06:33:23.640521+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.10670062400458846,
+          "stdout_bytes": 2150,
+          "stdout_sha256": "4cc4a0af1688f8d02eb09b7de5b25ce7b56f55d3a198c45751bbe55b5579d26e",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rule_counts": {
+            "total rules loaded": 661,
+            "text rules": 14,
+            "builtin rules": 647
+          }
+        },
+        {
+          "id": "snort-inbound-marker.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-04/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/inbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/snort-inbound-marker.synthetic"
+          ],
+          "pid": 14921,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:23.641717+00:00",
+          "finished_at_utc": "2026-11-29T06:33:23.770179+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.1284546289971331,
+          "stdout_bytes": 28561,
+          "stdout_sha256": "dee8f9371db57855e57ae4e124bb39b0206619b53b8450a84c84b905db245ddf",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "snort-inbound-normal.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-04/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/inbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/snort-inbound-normal.synthetic"
+          ],
+          "pid": 14923,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:23.771016+00:00",
+          "finished_at_utc": "2026-11-29T06:33:23.890637+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.11963122298766393,
+          "stdout_bytes": 28416,
+          "stdout_sha256": "10792b2dc58d9b3c98757ae83bd651ff3f7546d8a39ca491d32dd92728e34fbc",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "snort-outbound-marker.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-04/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/outbound-marker.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/snort-outbound-marker.synthetic"
+          ],
+          "pid": 14925,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:23.891346+00:00",
+          "finished_at_utc": "2026-11-29T06:33:24.036958+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.1456440660113003,
+          "stdout_bytes": 28800,
+          "stdout_sha256": "2f546b567bce2cfb226e3a5f5c491a8fc97c6df9995e1ddcef07a00e2d2123c0",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "snort-outbound-normal.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-04/inputs/snort.rules]]",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/outbound-normal.synthetic.pcap",
+            "-l",
+            "/tmp/soc-c2-direction-20261129-04/logs/snort-outbound-normal.synthetic"
+          ],
+          "pid": 14927,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:33:24.038309+00:00",
+          "finished_at_utc": "2026-11-29T06:33:24.189662+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.15137032300117426,
+          "stdout_bytes": 28418,
+          "stdout_sha256": "5eea7de530e1ef04ec89bcfba71ef13a9858fb10b37951d41e1951f8e3d0d349",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        }
+      ],
+      "cases": [
+        {
+          "engine": "suricata",
+          "input": "inbound-marker.synthetic.pcap",
+          "input_sha256": "dd38d682a948158b0ecf1db8fad63482d93125b4270a13fb159430ed2785b0e9",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:33:22.797466+0000"
+            }
+          ]
+        },
+        {
+          "engine": "suricata",
+          "input": "inbound-normal.synthetic.pcap",
+          "input_sha256": "6d0af69b1250ac1bb1fcbe7e77314217d5843ce01da6108161cd05e962d4d11c",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:33:23.099086+0000"
+            }
+          ]
+        },
+        {
+          "engine": "suricata",
+          "input": "outbound-marker.synthetic.pcap",
+          "input_sha256": "fd640972cabfeee23709e83e45733096c35db61fd758e060ab7e8fe549c96be3",
+          "counts_by_gid_sid_rev": {
+            "1:9030010:3": 1
+          },
+          "native_alert_positions": [
+            {
+              "timestamp": "2020-09-13T15:14:40.070000+0000",
+              "pcap_cnt": 8,
+              "src_ip": "10.77.30.20",
+              "src_port": 45002,
+              "dest_ip": "10.77.20.20",
+              "dest_port": 8888
+            }
+          ],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:33:23.334240+0000"
+            }
+          ]
+        },
+        {
+          "engine": "suricata",
+          "input": "outbound-normal.synthetic.pcap",
+          "input_sha256": "5f14d343a08bdd8304719e896abdaf2077e7aa00e281c40758594649b4f72816",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": [
+            {
+              "packets": 10,
+              "timestamp": "2026-11-29T06:33:23.523415+0000"
+            }
+          ]
+        },
+        {
+          "engine": "snort",
+          "input": "inbound-marker.synthetic.pcap",
+          "input_sha256": "dd38d682a948158b0ecf1db8fad63482d93125b4270a13fb159430ed2785b0e9",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "inbound-normal.synthetic.pcap",
+          "input_sha256": "6d0af69b1250ac1bb1fcbe7e77314217d5843ce01da6108161cd05e962d4d11c",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "outbound-marker.synthetic.pcap",
+          "input_sha256": "fd640972cabfeee23709e83e45733096c35db61fd758e060ab7e8fe549c96be3",
+          "counts_by_gid_sid_rev": {
+            "1:9100030:3": 1
+          },
+          "native_alert_positions": [
+            {
+              "timestamp": "09/13-15:14:40.030000",
+              "pkt_num": 4,
+              "pkt_gen": "raw",
+              "src_port": 45002,
+              "src_addr": "10.77.30.20",
+              "dst_addr": "10.77.20.20",
+              "dst_port": 8888,
+              "rule": "1:9100030:3",
+              "sid": 9100030,
+              "rev": 3
+            }
+          ],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "outbound-normal.synthetic.pcap",
+          "input_sha256": "5f14d343a08bdd8304719e896abdaf2077e7aa00e281c40758594649b4f72816",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        }
+      ],
+      "production_service_unchanged": true
+    },
+    {
+      "receipt": "c2-snort-canonical-01",
+      "scope": "ONE_CANONICAL_SNORT_RULE_FILE_REPAIR_ONLY",
+      "started_at_utc": "2026-11-29T06:37:26.170115+00:00",
+      "finished_at_utc": "2026-11-29T06:37:27.139202+00:00",
+      "commands": [
+        {
+          "id": "candidate-config",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "-A",
+            "alert_json",
+            "--lua",
+            "ips.include = [[/tmp/soc-c2-direction-20261129-04/inputs/snort.rules]]",
+            "-T",
+            "-l",
+            "/var/lib/soc-lab-ops/c2-snort-20261129-01/logs/candidate-config"
+          ],
+          "pid": 15154,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:37:26.281166+00:00",
+          "finished_at_utc": "2026-11-29T06:37:26.357880+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.07676134099892806,
+          "stdout_bytes": 2150,
+          "stdout_sha256": "bac90a220fac0d3a5bb3d1272612c0574d2b81907400768d413c1f6da7f39d49",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rule_counts": {
+            "total rules loaded": 661,
+            "text rules": 14,
+            "builtin rules": 647
+          }
+        },
+        {
+          "id": "canonical-config",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "-A",
+            "alert_json",
+            "-T",
+            "-l",
+            "/var/lib/soc-lab-ops/c2-snort-20261129-01/logs/canonical-config"
+          ],
+          "pid": 15155,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:37:26.422154+00:00",
+          "finished_at_utc": "2026-11-29T06:37:26.501867+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.0797155659965938,
+          "stdout_bytes": 2132,
+          "stdout_sha256": "2f1d6c7e12ff1e7cc7145b40b5be0c4e393b89f8a6f0cc4f15d4b6ed1bca6583",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rule_counts": {
+            "total rules loaded": 661,
+            "text rules": 14,
+            "builtin rules": 647
+          }
+        },
+        {
+          "id": "canonical-inbound-marker.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/inbound-marker.synthetic.pcap",
+            "-l",
+            "/var/lib/soc-lab-ops/c2-snort-20261129-01/logs/canonical-inbound-marker.synthetic"
+          ],
+          "pid": 15156,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:37:26.502328+00:00",
+          "finished_at_utc": "2026-11-29T06:37:26.621853+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.11954542499734089,
+          "stdout_bytes": 28543,
+          "stdout_sha256": "3e94279d5761dd0154a8ad65e8204035b3caf0b6f37d1393272a03453564f2c8",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "canonical-inbound-normal.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/inbound-normal.synthetic.pcap",
+            "-l",
+            "/var/lib/soc-lab-ops/c2-snort-20261129-01/logs/canonical-inbound-normal.synthetic"
+          ],
+          "pid": 15158,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:37:26.622919+00:00",
+          "finished_at_utc": "2026-11-29T06:37:26.761642+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.1387488089967519,
+          "stdout_bytes": 28398,
+          "stdout_sha256": "8cd9efbf251d0ded6fd06bef5352948d833dc94740bca5a668a25f062e00aa79",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "canonical-outbound-marker.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/outbound-marker.synthetic.pcap",
+            "-l",
+            "/var/lib/soc-lab-ops/c2-snort-20261129-01/logs/canonical-outbound-marker.synthetic"
+          ],
+          "pid": 15160,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:37:26.762974+00:00",
+          "finished_at_utc": "2026-11-29T06:37:26.916476+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.1535025030025281,
+          "stdout_bytes": 28782,
+          "stdout_sha256": "526b9bb32977098ddb7c322fca65e2640fe9b4c0dd9b1f7b2049d06114821735",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        },
+        {
+          "id": "canonical-outbound-normal.synthetic",
+          "engine": "snort",
+          "argv": [
+            "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+            "--daq",
+            "pcap",
+            "--daq-dir",
+            "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+            "-c",
+            "/usr/local/etc/snort/snort.lua",
+            "-A",
+            "alert_json",
+            "-r",
+            "/tmp/soc-c2-direction-20261129-04/inputs/outbound-normal.synthetic.pcap",
+            "-l",
+            "/var/lib/soc-lab-ops/c2-snort-20261129-01/logs/canonical-outbound-normal.synthetic"
+          ],
+          "pid": 15162,
+          "execution_uid": 0,
+          "started_at_utc": "2026-11-29T06:37:26.917122+00:00",
+          "finished_at_utc": "2026-11-29T06:37:27.037879+00:00",
+          "exit_code": 0,
+          "wall_seconds": 0.12076137999247294,
+          "stdout_bytes": 28400,
+          "stdout_sha256": "2c0109d6c86610c0c8b419f657673ae88bfc310c553c654ee2b8c1c7d8a42124",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "received": 10,
+          "analyzed": 10
+        }
+      ],
+      "cases": [
+        {
+          "engine": "snort",
+          "input": "inbound-marker.synthetic.pcap",
+          "input_sha256": "dd38d682a948158b0ecf1db8fad63482d93125b4270a13fb159430ed2785b0e9",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "inbound-normal.synthetic.pcap",
+          "input_sha256": "6d0af69b1250ac1bb1fcbe7e77314217d5843ce01da6108161cd05e962d4d11c",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "outbound-marker.synthetic.pcap",
+          "input_sha256": "fd640972cabfeee23709e83e45733096c35db61fd758e060ab7e8fe549c96be3",
+          "counts_by_gid_sid_rev": {
+            "1:9100030:3": 1
+          },
+          "native_alert_positions": [
+            {
+              "timestamp": "09/13-15:14:40.030000",
+              "pkt_num": 4,
+              "pkt_gen": "raw",
+              "src_port": 45002,
+              "src_addr": "10.77.30.20",
+              "dst_addr": "10.77.20.20",
+              "dst_port": 8888,
+              "rule": "1:9100030:3",
+              "sid": 9100030,
+              "rev": 3
+            }
+          ],
+          "alert_file_present": true,
+          "decoder_packets": []
+        },
+        {
+          "engine": "snort",
+          "input": "outbound-normal.synthetic.pcap",
+          "input_sha256": "5f14d343a08bdd8304719e896abdaf2077e7aa00e281c40758594649b4f72816",
+          "counts_by_gid_sid_rev": {},
+          "native_alert_positions": [],
+          "alert_file_present": true,
+          "decoder_packets": []
+        }
+      ],
+      "production_service_unchanged": true
+    }
+  ]
+}

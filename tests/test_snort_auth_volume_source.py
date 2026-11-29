@@ -1,4 +1,5 @@
 """Source regression for neutral auth-volume counterparts; not native evidence."""
+import hashlib
 from pathlib import Path
 
 import pytest
@@ -7,11 +8,20 @@ from test_snort3_source_syntax_contract import event_filter_row, rows
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_existing_twelve_rule_bytes_remain_an_exact_prefix():
+def test_auth_snapshot_preserves_twelve_rows_and_current_auth_rows_are_unchanged():
     before = (ROOT / "evidence/EV-SNORT-009/source/9100-local.rules").read_bytes()
+    auth_snapshot = (ROOT / "evidence/EV-SNORT-011/source/9100-local.rules").read_bytes()
     current = (ROOT / "snort/rules/9100-local.rules").read_bytes()
-    assert current.startswith(before)
-    assert set(rows(current)) - set(rows(before)) == {9100040, 9100041}
+    assert hashlib.sha256(auth_snapshot).hexdigest() == "5de51d0b79f1c8ff9cada2bff4cd3a91d01ce8c663c496473c482d7622ce683b"
+    assert auth_snapshot.startswith(before)
+    historical, active = rows(auth_snapshot), rows(current)
+    assert set(historical) - set(rows(before)) == {9100040, 9100041}
+    assert set(active) == set(historical)
+    # The later C2 direction correction changes only 9100030; retain the auth
+    # delivery's original prefix proof without asserting a frozen current file.
+    for sid in set(historical) - {9100030}:
+        assert active[sid] == historical[sid]
+    assert active[9100030] != historical[9100030]
 
 
 @pytest.mark.parametrize("sid,count,seconds", [(9100040, 5, 30), (9100041, 10, 60)])

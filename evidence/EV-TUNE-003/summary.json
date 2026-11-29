@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "scope": "C2_OUTBOUND_LITERAL_RULE_CORRECTION_ONLY",
+  "result": "PASS",
+  "input_provenance": "SYNTHETIC",
+  "native_execution": "ACTUAL_PINNED_BINARIES",
+  "before_behavior_result": "FAIL",
+  "after_behavior_result": "PASS",
+  "canonical_snort_result": "PASS",
+  "matrix": [
+    {
+      "case_id": "outbound-normal",
+      "data_provenance": "SYNTHETIC",
+      "records": 10,
+      "bytes": 853,
+      "sha256": "5f14d343a08bdd8304719e896abdaf2077e7aa00e281c40758594649b4f72816",
+      "before_r2": {
+        "suricata": 0,
+        "snort": 0
+      },
+      "after_r3": {
+        "suricata": 0,
+        "snort": 0
+      },
+      "canonical_snort_r3": {
+        "snort": 0
+      },
+      "desired_outbound_indicator_count": 0
+    },
+    {
+      "case_id": "outbound-marker",
+      "data_provenance": "SYNTHETIC",
+      "records": 10,
+      "bytes": 853,
+      "sha256": "fd640972cabfeee23709e83e45733096c35db61fd758e060ab7e8fe549c96be3",
+      "before_r2": {
+        "suricata": 0,
+        "snort": 0
+      },
+      "after_r3": {
+        "suricata": 1,
+        "snort": 1
+      },
+      "canonical_snort_r3": {
+        "snort": 1
+      },
+      "desired_outbound_indicator_count": 1
+    },
+    {
+      "case_id": "inbound-normal",
+      "data_provenance": "SYNTHETIC",
+      "records": 10,
+      "bytes": 853,
+      "sha256": "6d0af69b1250ac1bb1fcbe7e77314217d5843ce01da6108161cd05e962d4d11c",
+      "before_r2": {
+        "suricata": 0,
+        "snort": 0
+      },
+      "after_r3": {
+        "suricata": 0,
+        "snort": 0
+      },
+      "canonical_snort_r3": {
+        "snort": 0
+      },
+      "desired_outbound_indicator_count": 0
+    },
+    {
+      "case_id": "inbound-marker",
+      "data_provenance": "SYNTHETIC",
+      "records": 10,
+      "bytes": 853,
+      "sha256": "dd38d682a948158b0ecf1db8fad63482d93125b4270a13fb159430ed2785b0e9",
+      "before_r2": {
+        "suricata": 1,
+        "snort": 1
+      },
+      "after_r3": {
+        "suricata": 0,
+        "snort": 0
+      },
+      "canonical_snort_r3": {
+        "snort": 0
+      },
+      "desired_outbound_indicator_count": 0
+    }
+  ],
+  "versions": {
+    "suricata": "8.0.6",
+    "snort": "3.12.2.0",
+    "libdaq": "3.0.27"
+  },
+  "rule_revisions": {
+    "suricata_sid9030010": 3,
+    "snort_sid9100030": 3
+  },
+  "changed_rule_rows": 2,
+  "other_suricata_active_rows_exact": 6,
+  "other_snort_active_rows_exact": 13,
+  "canonical_rule_file_before": {
+    "bytes": 3828,
+    "exists": true,
+    "gid": 0,
+    "mode": 420,
+    "path": "/usr/local/etc/snort/rules/9100-local.rules",
+    "sha256": "5de51d0b79f1c8ff9cada2bff4cd3a91d01ce8c663c496473c482d7622ce683b",
+    "uid": 0
+  },
+  "canonical_rule_file_after": {
+    "bytes": 3837,
+    "exists": true,
+    "gid": 0,
+    "mode": 420,
+    "path": "/usr/local/etc/snort/rules/9100-local.rules",
+    "sha256": "1002abc7449571775d5c9281dec79c8741720c142c0cdbd70953a5cc74e7d076",
+    "uid": 0
+  },
+  "backup": {
+    "bytes_exact": true,
+    "path": "/var/lib/soc-lab-ops/c2-snort-20261129-01/backup/9100-local.before.rules",
+    "source_metadata": {
+      "bytes": 3828,
+      "gid": 0,
+      "mode": 420,
+      "path": "/usr/local/etc/snort/rules/9100-local.rules",
+      "sha256": "5de51d0b79f1c8ff9cada2bff4cd3a91d01ce8c663c496473c482d7622ce683b",
+      "uid": 0
+    }
+  },
+  "suricata_custom_c2_live_deployed": false,
+  "services_restarted": 0,
+  "new_lab_data_plane_traffic": 0,
+  "malware_or_shell_executions": 0,
+  "vm_network_or_pinned_version_changes": 0,
+  "new_model_requests": 0,
+  "early_preparation_failures_preserved": [
+    "c2-native-before-01: Snort exec permission rejection, PCAP0",
+    "c2-native-before-02: Suricata classification path permission rejection, PCAP0"
+  ],
+  "offline_execution_context": "EXISTING_ROOT_CONTEXT_NO_PERMISSION_CHANGES",
+  "guard": {
+    "before": "PASS",
+    "after": "PASS",
+    "checks": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "state_sha256": "3dd3e24b5b7c59f24d30c761f564c31d56d13d9d57738425a0ce2247f333491d",
+    "production": {
+      "boot_id": "c5747480-9d6a-4ff5-a7e0-293865a7b9e6",
+      "controller_sha256": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+      "guard_state_sha256": "3dd3e24b5b7c59f24d30c761f564c31d56d13d9d57738425a0ce2247f333491d",
+      "pid": 1605,
+      "start_monotonic": "207517165",
+      "start_ticks": 20751
+    },
+    "ssh_close_errors": []
+  },
+  "software_checks": {
+    "passed": 44,
+    "subtests_passed": 9,
+    "subtests_not_added_to_test_count": true,
+    "auth_source_compatibility_passed": 4,
+    "counts_not_summed": true
+  },
+  "unrelated_preservation": {
+    "scope": "UNRELATED_WORK_AI_REPORT_AND_FORMAL_LEDGER_PRESERVATION_ONLY",
+    "protected_files_exact": 11,
+    "journal_records": 24,
+    "journal_sha256": "d70c26b5ea8596f8fe08a5a0401e9e2cb18dc4c1907fce48002697f072b112b0",
+    "web_closed_report_sha256": "d7fe221a562e4ae23c0ed3d0cc9c992feec860d321e94594b8ca18b33ae68e2b",
+    "web_report_unchanged": true,
+    "formal_gate_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  },
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "changed": false
+  },
+  "rollback_executed": false,
+  "not_accepted": [
+    "LIVE_SURICATA_C2_DEPLOYMENT",
+    "REAL_C2_OR_SHELL_EXECUTION",
+    "WAZUH_AGENT_INDEXER_C2_PIPELINE",
+    "FULL_RULE_CATALOGUE_OR_ENGINE_EQUIVALENCE",
+    "ACTUAL_MITRE_TECHNIQUE_EXECUTION",
+    "FULL_TUNE_E2E_RELEASE"
+  ]
+}

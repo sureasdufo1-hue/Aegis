@@ -13,6 +13,8 @@ CURRENT_C2 = "SOC-MALWARE: Potential Interactive Reverse Shell Session (/bin/sh 
 LEGACY_C2 = "SOC-MALWARE: Interactive Reverse Shell Session Established (/bin/sh prompt detected)"
 LEGACY_WAZUH = "SOC-CRITICAL: Active Malware C2 Communication / Reverse Shell Established [" + LEGACY_C2 + "]"
 LEGACY_SNORT = "SNORT-MALWARE: Reverse Shell Session Activity (/bin/sh)"
+OUTBOUND_SURI_C2 = "SOC-MALWARE: Outbound TCP /bin/sh String Indicator (Execution Unconfirmed)"
+OUTBOUND_SNORT_C2 = "SNORT-MALWARE: Outbound TCP /bin/sh String Indicator (Execution Unconfirmed)"
 C2_PREFIX = "SOC-INDICATOR: C2-related network indicator observed; execution and compromise not established ["
 VOLUME_PREFIX = "SOC-ANOMALY: Network SYN or HTTP login-request volume threshold matched; authentication outcome not established ["
 
@@ -26,9 +28,9 @@ def current_wazuh_description():
     return text.replace("$(alert.signature)", CURRENT_C2)
 
 
-@pytest.mark.parametrize("signature", [CURRENT_C2, LEGACY_C2, LEGACY_WAZUH,
+@pytest.mark.parametrize("signature", [CURRENT_C2, LEGACY_C2, LEGACY_WAZUH, OUTBOUND_SURI_C2, OUTBOUND_SNORT_C2,
     "SOC-MALWARE: TLS SNI Malicious C2 Domain Indicator (evil-c2.lab)",
-    "SYNTHETIC unclassified network indicator"], ids=["current-9030", "legacy-9030", "legacy-100104", "lab-domain", "neutral"])
+    "SYNTHETIC unclassified network indicator"], ids=["current-9030", "legacy-9030", "legacy-100104", "outbound-suri-r3", "outbound-snort-r3", "lab-domain", "neutral"])
 @pytest.mark.parametrize("severity", ["CRITICAL", "critical"])
 def test_critical_source_priority_is_not_a_compromise_or_containment_decision(signature, severity):
     interpreter = SecurityEventInterpreter()
@@ -53,7 +55,7 @@ def test_current_wazuh_description_keeps_critical_label_without_asserting_contai
     assert "별도 승인" in value["recommended_checks"][0]
 
 
-@pytest.mark.parametrize("signature", [CURRENT_C2, LEGACY_C2, LEGACY_WAZUH, LEGACY_SNORT,
+@pytest.mark.parametrize("signature", [CURRENT_C2, LEGACY_C2, LEGACY_WAZUH, LEGACY_SNORT, OUTBOUND_SURI_C2, OUTBOUND_SNORT_C2,
     "SNORT-MALWARE: Potential Interactive Reverse Shell /bin/sh Output",
     "SOC-MALWARE: TLS SNI Malicious C2 Domain Indicator (evil-c2.lab)",
     "CUSTOM-TROJAN: SYNTHETIC network indicator"])
