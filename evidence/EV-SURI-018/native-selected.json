@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-SURI-018",
+  "result": "PASS",
+  "acceptance_scope": "C2_SOURCE_YAML_DEPLOYMENT_AND_SAME_PRIMARY_RELOAD_ONLY",
+  "provenance": "MEASURED_GUEST_RUNTIME_DEPLOYMENT_NOT_TARGET_TRAFFIC",
+  "config_test": {
+    "candidate_sha256": "360865ff8edaa07d7d50c5f357b99fa31e5d930aac19d00e8cd79a87b9bd4e5a",
+    "canonical_yaml_bytes": 11502,
+    "canonical_yaml_sha256": "314382b6602788d4bfe67629a0f4c4890e329bc41b390daca64057c1ab6913c7",
+    "finished_at_utc": "2026-11-29T07:05:27.328462+00:00",
+    "native_exit_code": 0,
+    "old_yaml_sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad",
+    "primary_service_controls": 0,
+    "rule_files": 6,
+    "rules_failed": 0,
+    "rules_loaded": 52609,
+    "rules_skipped": 0,
+    "run_directory": "/var/lib/soc-lab-ops/c2-live-20261129-01",
+    "signals": 0,
+    "started_at_utc": "2026-11-29T07:04:21.591716+00:00",
+    "guard_before": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "guard_after": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "temporary_unit_after": "MainPID=0\nLoadState=not-found\nActiveState=inactive\n",
+    "warning_classes": [
+      "DUPLICATE_HTTP_URI_BUFFER",
+      "SID_9000005_SYN_DIRECTION_LIMIT"
+    ]
+  },
+  "deployment": {
+    "started_at_utc": "2026-11-29T07:08:27.934092+00:00",
+    "completed_at_utc": "2026-11-29T07:09:40.588171+00:00",
+    "primary_pid": 1605,
+    "same_primary_identity": true,
+    "c2_created": true,
+    "yaml_replaced": true,
+    "old_yaml": {
+      "bytes": 11458,
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    "new_yaml": {
+      "bytes": 11502,
+      "sha256": "314382b6602788d4bfe67629a0f4c4890e329bc41b390daca64057c1ab6913c7"
+    },
+    "c2": {
+      "path": "/etc/suricata/rules/9030-malware-c2.rules",
+      "bytes": 2649,
+      "sha256": "360865ff8edaa07d7d50c5f357b99fa31e5d930aac19d00e8cd79a87b9bd4e5a"
+    },
+    "yaml_added_entries": [
+      "/etc/suricata/rules/9030-malware-c2.rules"
+    ],
+    "yaml_other_bytes_unchanged": true,
+    "non_yaml_source_entries_unchanged": 8,
+    "single_signal_sent": true,
+    "signal_sent_at_utc": "2026-11-29T07:08:29.494373+00:00",
+    "service_stop_start_calls": 0,
+    "cli_calls": 0,
+    "state_writes": 0,
+    "nft_changes": 0,
+    "vm_changes": 0,
+    "control_retries": 0,
+    "automatic_restore_attempted": false
+  },
+  "engine": {
+    "version": "8.0.6 RELEASE",
+    "capture_mode": "AF_PACKET_DEV",
+    "running_mode": "workers",
+    "ifaces": [
+      "ens38"
+    ],
+    "before": {
+      "stats": [
+        {
+          "id": 0,
+          "rules_failed": 0,
+          "rules_loaded": 52602,
+          "rules_skipped": 0
+        }
+      ],
+      "last_reload": [
+        {
+          "id": 0,
+          "last_reload": "2026-11-29T01:09:19.187997+0000"
+        }
+      ]
+    },
+    "after": {
+      "stats": [
+        {
+          "id": 0,
+          "rules_failed": 0,
+          "rules_loaded": 52609,
+          "rules_skipped": 0
+        }
+      ],
+      "last_reload": [
+        {
+          "id": 0,
+          "last_reload": "2026-11-29T07:09:38.115946+0000"
+        }
+      ],
+      "failed_rules": []
+    },
+    "rule_files": 6,
+    "reload_log_started_at_utc": "2026-11-29T07:08:29Z",
+    "reload_log_completed_at_utc": "2026-11-29T07:09:39Z",
+    "warning_classes": [
+      "DUPLICATE_HTTP_URI_BUFFER",
+      "SID_9000005_SYN_DIRECTION_LIMIT",
+      "HYPERSCAN_CACHE_OVERWRITE"
+    ]
+  },
+  "guards": {
+    "guard_before": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "guard_before_signal": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "guard_after": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    }
+  },
+  "independent_post_guard": {
+    "result": "PASS",
+    "checks": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "state_sha256": "3dd3e24b5b7c59f24d30c761f564c31d56d13d9d57738425a0ce2247f333491d",
+    "completed_at_utc": "2026-11-29T07:09:53.351393+00:00"
+  },
+  "resources": {
+    "resources_before": {
+      "disk_available_bytes": 3131088896,
+      "full_memory_pressure": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "1139311"
+      },
+      "mem_available_kib": 2085368,
+      "observed_at_utc": "2026-11-29T07:08:28.366208+00:00",
+      "primary_rss_kib": 682956,
+      "swap_total_kib": 0
+    },
+    "resources_before_signal": {
+      "disk_available_bytes": 3131080704,
+      "full_memory_pressure": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "1139311"
+      },
+      "mem_available_kib": 2024376,
+      "observed_at_utc": "2026-11-29T07:08:29.480597+00:00",
+      "primary_rss_kib": 682956,
+      "swap_total_kib": 0
+    },
+    "resources_after": {
+      "disk_available_bytes": 3104874496,
+      "full_memory_pressure": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "1139311"
+      },
+      "mem_available_kib": 2022168,
+      "observed_at_utc": "2026-11-29T07:09:40.569073+00:00",
+      "primary_rss_kib": 675384,
+      "swap_total_kib": 0
+    }
+  },
+  "backup": {
+    "guest_directory": "/var/lib/soc-lab-ops/c2-live-20261129-01/backup/",
+    "guest_directory_chain_fsynced": true,
+    "host_yaml_copies_digest_verified": true,
+    "rollback_executed": false,
+    "automatic_restore": false
+  },
+  "preserved_failure": {
+    "artifact": "runtime/c2-live-deployment-2026-11-29/c2-live-apply-02.json",
+    "result": "BLOCKED",
+    "reason_code": "COPIED_SOURCE_PATH_ORDER_MISMATCH",
+    "error_type": "FileNotFoundError",
+    "c2_created": false,
+    "yaml_replaced": false,
+    "signal_sent": false,
+    "state_writes": 0
+  },
+  "transport": [
+    {
+      "label": "c2-live-before-01",
+      "role": "sensor",
+      "started_at": "2026-11-29T07:02:12.500867+00:00",
+      "completed_at": "2026-11-29T07:02:13.078094+00:00",
+      "ssh_exit_code": 0,
+      "ssh_exit_observed": true,
+      "channel_closed": true,
+      "automatic_retry": false,
+      "command_sha256": "2d2c27fadab43aa822397a6b4f6ea5251cc966d883e1cb40411f540465b04b52",
+      "stdout_bytes": 87541,
+      "stdout_sha256": "e2e5af05c0c9633e7951979dd60038ee9b36681803604a4a54862df966521e9b",
+      "stderr_bytes": 43,
+      "stderr_sha256": "e6dc548613fe5704ffe34cc503eaa7e93b8e2923d3e43694d522047b6342dbad"
+    },
+    {
+      "label": "c2-live-socket-before-01",
+      "role": "sensor",
+      "started_at": "2026-11-29T07:02:26.029615+00:00",
+      "completed_at": "2026-11-29T07:02:26.157875+00:00",
+      "ssh_exit_code": 0,
+      "ssh_exit_observed": true,
+      "channel_closed": true,
+      "automatic_retry": false,
+      "command_sha256": "c4df9c64b4b1697c2f82c2c4b4d34cb56a799bd9aae13c5a26ee6480e7ee6206",
+      "stdout_bytes": 3447,
+      "stdout_sha256": "3ff8658299261ac88ee99d23d627ef7068f8348482fe913910d36256d209be18",
+      "stderr_bytes": 43,
+      "stderr_sha256": "651517bc34649fada96cf68c855e9619b80232be2a208d03e3e71e087dd0ff8e"
+    },
+    {
+      "label": "c2-live-config-01",
+      "role": "sensor",
+      "started_at": "2026-11-29T07:04:21.025991+00:00",
+      "completed_at": "2026-11-29T07:05:27.369005+00:00",
+      "ssh_exit_code": 0,
+      "ssh_exit_observed": true,
+      "channel_closed": true,
+      "automatic_retry": false,
+      "command_sha256": "83a6954b5ba90fcef9f93cd79efee0f530c61bd9715131c7caa59de9487f2318",
+      "stdout_bytes": 38248,
+      "stdout_sha256": "784a93da67e91834c5fb079935c9ebd02476cafb66c2b63083eaf1a0d1b0181f",
+      "stderr_bytes": 43,
+      "stderr_sha256": "5c35bcac5d54cb4e5cdeabe36c0b671736433e5f45431ffb63da0bab805e85d0"
+    },
+    {
+      "label": "c2-live-apply-02",
+      "role": "sensor",
+      "started_at": "2026-11-29T07:08:00.624658+00:00",
+      "completed_at": "2026-11-29T07:08:01.523851+00:00",
+      "ssh_exit_code": 0,
+      "ssh_exit_observed": true,
+      "channel_closed": true,
+      "automatic_retry": false,
+      "command_sha256": "bacf1b5c4e26c68a78a46250925f1a111f51ab106b44e0053e784c592ed452b4",
+      "stdout_bytes": 67032,
+      "stdout_sha256": "d7b5c17aa99bfe7794ba0d7afec82a397228f6d402fa9e85292f6c2e1c1e6308",
+      "stderr_bytes": 43,
+      "stderr_sha256": "ee42391dac7b78593d866a4cad6adc7d6779760ded4b93999982d3c85fbd480a"
+    },
+    {
+      "label": "c2-live-apply-03",
+      "role": "sensor",
+      "started_at": "2026-11-29T07:08:27.830765+00:00",
+      "completed_at": "2026-11-29T07:09:40.701595+00:00",
+      "ssh_exit_code": 0,
+      "ssh_exit_observed": true,
+      "channel_closed": true,
+      "automatic_retry": false,
+      "command_sha256": "9543294c1c027b046fc66776cd9fe08c4d7ea516191a64bda562ab2ddc60863b",
+      "stdout_bytes": 472866,
+      "stdout_sha256": "2c61a95d22ed60d5da9159fcd57bc0cf4245c2fad5cf7e09bc7686a0be6e8c2c",
+      "stderr_bytes": 43,
+      "stderr_sha256": "6597b33ae8f7f0678554e7072f05160b0ebcf9ab8339c283e225a10f51080b99"
+    },
+    {
+      "label": "c2-live-post-guard-01",
+      "role": "sensor",
+      "started_at": "2026-11-29T07:09:52.920437+00:00",
+      "completed_at": "2026-11-29T07:09:53.351393+00:00",
+      "ssh_exit_code": 0,
+      "ssh_exit_observed": true,
+      "channel_closed": true,
+      "automatic_retry": false,
+      "command_sha256": "ab6ee8e66a0eb86b62bf132a17b007796d4cad6d12ebfe5f7c5879439364a324",
+      "stdout_bytes": 1795,
+      "stdout_sha256": "c0ee5051153a6586facd75117ad6603c4252bb0ce0fdc8a8c95daff6aafbbc46",
+      "stderr_bytes": 43,
+      "stderr_sha256": "55e6f3035540d06865a52da0187549d6e0dbb80e3a6734db4e39dd4e694c8dfa"
+    }
+  ],
+  "close_errors": [],
+  "not_accepted": [
+    "TARGET_SID_LIVE_POSITIVE",
+    "C2_EVE_WAZUH_SAME_EVENT_TRACE",
+    "C2_EXECUTION_OR_COMPROMISE",
+    "ALL_CATALOGUE_OR_E2E_RELEASE",
+    "ROLLBACK_EXECUTION",
+    "PEAK_RESOURCE_OR_LATENCY_SLA"
+  ],
+  "target_sid_live_detection_verified": false,
+  "c2_wazuh_pipeline_verified": false,
+  "formal_gate": {
+    "pass": 10,
+    "blocked": 4,
+    "unchanged_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  }
+}
