@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+후행 [웹 사건 범위 종결](../07-investigation/WEB_CASE_BOUNDED_CLOSURE_2026-11-29.md)은 같은 표준 화면에서 기존 웹 업무의 별도 SQL/침해 UNRESOLVED 의견과 CLOSED/revision10을 기록했다. 원 활동 BENIGN·기존 UNKNOWN 답·미적용 후보·원 보고서는 보존했다. 사건 질문의 정확한 서버 범위 표식을 UI가 거절하던 오류도 수정해 종료 후 답을 읽기 전용으로 열 수 있다. 이는 해당 조사 업무의 종료이며 현재 안전·전체 gate 완료가 아니다. 새 모델·트래픽·VM/서비스 재시작은 없다.
+
 2026-11-29 후행 [관측 V2·조회 이력 전달](OBSERVATION_V2_READER_HISTORY_EXECUTION_2026-11-29.md)은 새 비인증 AI 요청의 근거별 질문 계약과 실제 전송 참조 범위, process 메모리의 마지막 조회 시도·성공·실패를 연결한다. 실패·만료 시 현재 자료는 비우고 과거 성공을 현재 연결로 승격하지 않는다. 같은 표준 설정의 실제 조회·화면 표시와 기존 채택·보고서 보존을 확인했다. 변경별 실제 CPU 요청 A~G7건은 모두 실패로 보존했으며 새 초안·채택은 없다. 마지막 native 처리90.36초로15초 목표도 FAIL이다. 추가 CPU 반복은 중단하고 [가속 비교 후보](../02-architecture/ADR-CANDIDATE-021-BOUNDED-VULKAN-TRIAL.md)는 미승인으로 유지한다. 기본 모델 off·정식10 PASS/4 BLOCKED·원천/AI/운영 승인 분리는 그대로다.
 
 2026-11-29 후행 [관측 요약·처리 시간 전달](OBSERVATION_GROUNDING_PERFORMANCE_EXECUTION_2026-11-29.md)은 새 비인증 관측의 원천 문장 선택·모델 작성 질문을 구분하고, 향후 생성의 단계별 수치만 보존한다. 실제 새 생성1회는 질문 검증으로 거부됐으며 새 초안·채택은 없다. 모델 처리120.65초·15초 목표 FAIL과 기존 기록을 유지한다. [Snort 대응 규칙 실행](AUTH_SNORT_COUNTERPART_EXECUTION_2026-11-29.md)의 네 보존 PCAP 경계 결과는 두 조사 카드·보고서에 별도 참고로 연결했다. 같은 규칙 개정의 offline 참고이며 같은 패킷/사건 연결·기존 AI 분석에 포함된 자료로 주장하지 않는다. 표준8878은 모델 없는 동일 설정으로 재기동했고 정식10 PASS/4 BLOCKED는 그대로다.

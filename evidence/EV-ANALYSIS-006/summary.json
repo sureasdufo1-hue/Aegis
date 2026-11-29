@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "scope": "ACTUAL_BOUNDED_WEB_WORK_CLOSURE_AND_CASE_SCOPE_UI_FIX_ONLY",
+  "result": "PASS",
+  "acceptance_scope": "Two explicit local journal writes, preserved evidence/answers/base report, exact downloaded report, post-fix closed question read-only display",
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "work": {
+    "scope": "ACTUAL_BOUNDED_WEB_WORK_CLOSURE_ONLY",
+    "observed_at_utc": "2026-11-29T06:12:48.546035+00:00",
+    "work_id": "cf22b265-d06c-4a0c-b1e1-6308073f2005",
+    "old_revision": 8,
+    "new_revision": 10,
+    "status": "CLOSED",
+    "analyst_verdict": "UNRESOLVED",
+    "source_verdict": "BENIGN",
+    "question_statuses": [
+      "EVIDENCE_RECORDED",
+      "UNKNOWN"
+    ],
+    "original_context_exact": true,
+    "original_checklist_exact": true,
+    "protected_other_files_exact": 10,
+    "journal": {
+      "before": {
+        "bytes": 74715,
+        "sha256": "b57942e5ec3310dd0c0cba444130342ea5df6029a91dda8dbeec9730c8f57f85"
+      },
+      "after": {
+        "bytes": 88565,
+        "sha256": "d70c26b5ea8596f8fe08a5a0401e9e2cb18dc4c1907fce48002697f072b112b0"
+      },
+      "original_record_bytes_exact": 22,
+      "new_records": 2,
+      "total_records": 24
+    },
+    "report": {
+      "bytes": 34681,
+      "sha256": "d7fe221a562e4ae23c0ed3d0cc9c992feec860d321e94594b8ca18b33ae68e2b"
+    },
+    "base_report_sha256": "6c70cb3939cacf1e02cebe4c650771a915ee3da7e720c9db962215d3ac56acf5",
+    "base_report_bytes_exact": true,
+    "browser_download_exact": true,
+    "local_authority_only": true,
+    "actions_created": 0,
+    "new_model_requests": 0,
+    "runtime_versions_or_vm_network_changes": 0,
+    "formal_gate_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  },
+  "post_fix_browser": {
+    "scope": "ACTUAL_POST_FIX_BROWSER_DOM_READ_ONLY",
+    "recorded_at_utc": "2026-11-29T06:16:09.121768+00:00",
+    "work_id": "cf22b265-d06c-4a0c-b1e1-6308073f2005",
+    "work_revision": 10,
+    "status": "CLOSED",
+    "question_statuses": [
+      "EVIDENCE_RECORDED",
+      "UNKNOWN"
+    ],
+    "answer_prefixes_observed": [
+      "EV-INTEL-014의 보존 PCAP/EVE 직접 대조 결과",
+      "EV-INTEL-015의 보존 서버·DB 자료 추가 조사에서도"
+    ],
+    "question_fields_effectively_enabled": [
+      false,
+      false
+    ],
+    "question_save_enabled": false,
+    "closed_work_notice_observed": true,
+    "source_origin": "HISTORICAL_MEASURED",
+    "new_writes_during_post_fix_read": 0,
+    "new_model_requests": 0
+  },
+  "software_checks": [
+    {
+      "artifact": "pytest-checklist-scope-01.xml",
+      "tests": 29,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 26,
+      "seconds": 3.429,
+      "scope": "SYNTHETIC_SOFTWARE_CHECKS_NOT_REAL_TRAFFIC"
+    },
+    {
+      "artifact": "pytest-checklist-scope-02.xml",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 29,
+      "seconds": 3.361,
+      "scope": "SYNTHETIC_SOFTWARE_CHECKS_NOT_REAL_TRAFFIC"
+    },
+    {
+      "artifact": "pytest-observation-impact-03.xml",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 20,
+      "seconds": 0.258,
+      "scope": "SYNTHETIC_SOFTWARE_CHECKS_NOT_REAL_TRAFFIC"
+    }
+  ],
+  "original_ui_error_preserved": true,
+  "root_cause": "UI rejected the server case-specific basis_scope before valid binding checks; not caused by CLOSED",
+  "change": "Allow exact REVIEWED_RETAINED_CASE_AI_QUESTIONS only for case subjects; preserve all existing binding and write checks",
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  },
+  "not_accepted": [
+    "SQL_EXECUTION_OR_ABSENCE",
+    "SERVICE_COMPROMISE_OR_CURRENT_SAFETY",
+    "AUTHENTICATED_HUMAN_APPROVAL",
+    "NEW_AI_QUALITY_OR_LATENCY",
+    "PLAYBOOK_OR_RULE_DEPLOYMENT",
+    "FULL_ANALYSIS_E2E_RELEASE"
+  ]
+}

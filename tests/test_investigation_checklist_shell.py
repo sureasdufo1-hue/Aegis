@@ -37,6 +37,7 @@ def detail(revision=1, status="IN_PROGRESS"):
 def questions(status="AVAILABLE", closed=False):
     return {"scope": "LOCAL_INVESTIGATION_WORK_ONLY", "work_id": WORK_ID, "work_revision": 1,
             "source_context_sha256": "a" * 64, "source_binding_status": "CURRENT", "authority": deepcopy(AUTHORITY),
+            "basis_scope": "REVIEWED_RETAINED_CASE_AI_QUESTIONS",
             "checklist": {"status": status, "basis_sha256": "c" * 64,
                           "binding": {"case_id": "web-sql-20261126-01", "source_sha256": "d" * 64,
                                       "draft_sha256": "e" * 64, "input_sha256": "f" * 64,
@@ -75,6 +76,7 @@ vm.runInContext(fs.readFileSync(process.argv[1],'utf8').split('    document.addE
  if(input.questions){w.questions=input.questions;w.questionResponses=a.newWorkQuestionResponses(input.questions);}
  const edit=()=>{for(const change of input.changes||[])a.updateWorkQuestion(change.id||input.questionId,change.field,change.value,change.checked);};
  if(input.action==='load')await a.loadWorkQuestions();
+ if(input.action==='load-then-save'){await a.loadWorkQuestions();edit();await a.saveWorkQuestions();}
  if(input.action==='late-load') {const pending=a.loadWorkQuestions();w.selected='33333333-3333-4333-8333-333333333333';++w.detailEpoch;w.editForm.reason='KEEP OTHER WORK';resolveDeferred();await pending;}
  if(input.action==='edit'){edit();}
  if(input.action==='save'||input.action==='conflict'){edit();await a.saveWorkQuestions();if(input.action==='conflict')await a.saveWorkQuestions();}
@@ -124,6 +126,54 @@ def test_explicit_get_binds_same_work_preserves_form_and_native_aliases():
     assert result["work"]["questions"] == questions()
     assert result["work"]["editForm"]["reason"] == "KEEP REASON"
     assert "E1, K1" in text(result["root"])
+
+
+@pytest.mark.parametrize("basis_scope", [None, "CURRENT_SOURCE_HEALTH", "RETAINED_OBSERVATION_AI_REVIEW_ONLY"],
+                         ids=["null", "unrecognized", "observation-scope-on-case"])
+def test_case_question_get_rejects_wrong_explicit_basis_scope(basis_scope):
+    value = questions()
+    value["basis_scope"] = basis_scope
+    result = run("load", responses=[{"status": 200, "body": value}])
+    assert result["work"]["questions"] is None and result["work"]["questionsError"]
+    assert len(result["requests"]) == 1 and result["requests"][0]["method"] == "GET"
+
+
+@pytest.mark.parametrize("mutation", ["missing-binding", "source-unavailable", "unverified-origin"])
+def test_case_scope_tag_cannot_promote_invalid_available_basis(mutation):
+    value, work = questions(), detail()
+    if mutation == "missing-binding":
+        value["checklist"]["binding"] = None
+    elif mutation == "source-unavailable":
+        value["source_binding_status"] = work["work"]["source_binding_status"] = "UNAVAILABLE"
+    else:
+        work["work"]["context"]["origin"] = "unverified"
+        work["work"]["context"]["source_origin"] = "NOT_VERIFIED"
+    result = run("load", detail=work, responses=[{"status": 200, "body": value}])
+    assert result["work"]["questions"] is None and result["work"]["questionsError"]
+    assert len(result["requests"]) == 1 and result["requests"][0]["method"] == "GET"
+
+
+@pytest.mark.parametrize("basis_scope", ["REVIEWED_RETAINED_CASE_AI_QUESTIONS", None, "CURRENT_SOURCE_HEALTH"],
+                         ids=["case-scope-on-observation", "null", "unrecognized"])
+def test_observation_question_get_cannot_borrow_case_scope(basis_scope):
+    value, work = questions(), detail()
+    for item in [work["work"], *work["history"]]:
+        item["context"].update(subject_type="observation", subject_id="obs-" + "3" * 64,
+                               origin="unverified", source_origin="NOT_VERIFIED")
+        # The observation renderer also reads its native container before the GET completes.
+        item["context"]["native_facts"] = {
+            "source_review": "NOT_VERIFIED", "counts_as_accepted_alert": False,
+            "observed_at_utc": "2026-11-28T01:00:00Z", "incident_verdict": "UNRESOLVED",
+            "observation": {"manager_alert_id": "synthetic-observation", "source_review": "NOT_VERIFIED",
+                            "counts_as_accepted_alert": False},
+        }
+    value.update(basis_scope=basis_scope, source_binding_status="UNAVAILABLE")
+    work["work"]["source_binding_status"] = "UNAVAILABLE"
+    value["checklist"]["binding"].update(case_id=work["work"]["context"]["subject_id"], source_sha256="a" * 64)
+    value["checklist"]["items"][0]["evidence_refs"] = ["O1", "A1"]
+    result = run("load", detail=work, responses=[{"status": 200, "body": value}])
+    assert result["work"]["questions"] is None and result["work"]["questionsError"]
+    assert len(result["requests"]) == 1 and result["requests"][0]["method"] == "GET"
 
 
 @pytest.mark.parametrize("change", ["revision", "case", "refs", "authority"])
@@ -206,8 +256,27 @@ def test_closed_work_and_stale_basis_are_readonly_without_authority_promotion():
 
 
 def test_closed_work_question_read_is_still_allowed():
-    result = run("load", detail=detail(status="CLOSED"), responses=[{"status": 200, "body": questions(closed=True)}])
-    assert result["work"]["questions"] is not None and len(result["requests"]) == 1
+    value = questions(closed=True)
+    recorded = value["checklist"]["items"][0]
+    recorded.update(status="EVIDENCE_RECORDED", answer="비교한 요청의 관측 범위만 기록합니다.",
+                    answer_evidence_refs=["E1"])
+    unknown = {**deepcopy(recorded), "question_id": "4" * 64, "question": "실행을 확정할 추가 근거가 있나요?",
+               "status": "UNKNOWN", "answer": "서버 실행의 근거는 제공 범위에서 미확인입니다.", "answer_evidence_refs": []}
+    value["checklist"]["items"].append(unknown)
+    result = run("load-then-save", detail=detail(status="CLOSED"), changes=changes(),
+                 responses=[{"status": 200, "body": value}])
+    assert result["work"]["questions"] == value and result["work"]["questionsError"] is None
+    assert len(result["requests"]) == 1 and result["requests"][0]["method"] == "GET"
+    assert result["work"]["questionResponses"][QUESTION_ID]["answer"] == recorded["answer"]
+    assert result["work"]["questionResponses"][unknown["question_id"]]["answer"] == unknown["answer"]
+    fieldsets = [item for item in nodes(result["root"]) if item.get("className") == "iw-question-fields"]
+    assert len(fieldsets) == 2 and all(item["disabled"] for item in fieldsets)
+    assert next(item for item in nodes(result["root"]) if item.get("attributes", {}).get("id") == "iw-questions-save")["disabled"] is True
+    answers = {item.get("attributes", {}).get("id"): item.get("value") for item in nodes(result["root"])
+               if item.get("tag") == "textarea"}
+    assert answers[f"iw-question-{QUESTION_ID}-answer"] == recorded["answer"]
+    assert answers[f"iw-question-{unknown['question_id']}-answer"] == unknown["answer"]
+    assert "명시적으로 재개" in text(result["root"]) and result["work"]["questionsDirty"] is False
 
 
 def test_temporarily_unavailable_source_keeps_previous_answers_readonly():

@@ -5147,7 +5147,8 @@
         const checklist = data.checklist;
         const observationBasis = row.context.subject_type === "observation" && row.context.origin === "unverified" &&
             row.context.source_origin === "NOT_VERIFIED" && data.basis_scope === "RETAINED_OBSERVATION_AI_REVIEW_ONLY";
-        requireValue(data.basis_scope === undefined || observationBasis);
+        const caseBasis = row.context.subject_type === "case" && data.basis_scope === "REVIEWED_RETAINED_CASE_AI_QUESTIONS";
+        requireValue(data.basis_scope === undefined || observationBasis || caseBasis);
         requireValue(isObject(checklist) && ["AVAILABLE", "UNAVAILABLE", "STALE", "NOT_SUPPORTED"].includes(checklist.status) &&
             typeof checklist.writable === "boolean" && (checklist.basis_sha256 === null || HASH.test(checklist.basis_sha256)) &&
             Array.isArray(checklist.items) && checklist.items.length <= 8);
