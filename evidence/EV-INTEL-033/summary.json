@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-033",
+  "scope": "OBSERVATION_SOURCE_FACT_SELECTION_NATIVE_TIMING_AND_FINITE_SNORT_REFERENCE_DELIVERY",
+  "recorded_at_utc": "2026-11-29T04:34:50.686151+00:00",
+  "result": "FAIL",
+  "acceptance_limit": "ACTUAL_NEW_AI_DRAFT_QUALITY_AND_15_SECOND_TARGET_FAILED; COMPONENT_RESULTS_SEPARATE",
+  "provenance": {
+    "software_regressions": "SYNTHETIC_FIXTURES_AND_RETAINED_METADATA_NOT_NEW_INCIDENT_EVIDENCE",
+    "native": "ACTUAL_FIXED_LOCAL_MODEL_PROCESSING_RETAINED_UNREVIEWED_NETWORK_OBSERVATION",
+    "snort": "ACTUAL_PINNED_ENGINE_PROCESSING_RETAINED_CAPTURE_PREFIXES_EV_SNORT_011"
+  },
+  "components": {
+    "staged_regression": {
+      "result": "PASS",
+      "pytest_passed": 132,
+      "subtests_passed": 9,
+      "junit_tests_including_subtests": 141,
+      "failures": 0,
+      "errors": 0,
+      "not_whole_project_suite": true
+    },
+    "snort_offline_boundaries": {
+      "result": "PASS",
+      "reference": "EV-SNORT-011",
+      "binding": "SAME_RULE_REVISION_OFFLINE_REFERENCE",
+      "ssh_selected_alerts": [
+        0,
+        1
+      ],
+      "http_selected_alerts": [
+        0,
+        1
+      ],
+      "http_total_alerts": [
+        1,
+        2
+      ],
+      "same_packet_or_incident_binding": "NOT_VERIFIED"
+    },
+    "console_and_preservation": {
+      "result": "PASS",
+      "loopback": "127.0.0.1:8878",
+      "new_pid": 27252,
+      "previous_pid": 19708,
+      "model_status": "NOT_REQUESTED",
+      "model_started": false,
+      "protected_files_exact": 11,
+      "protected_files_total": 11,
+      "old_cache_exact": 9,
+      "old_cache_total": 9,
+      "old_auth_review_status": "ACCEPTED",
+      "asset_report_origin": "all",
+      "asset_report_bytes": 82539,
+      "asset_report_sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15",
+      "browser": {
+        "tab": "existing IAB tab6",
+        "ssh_comparison_visible": true,
+        "http_comparison_visible": true,
+        "selected_counts": [
+          0,
+          1
+        ],
+        "http_total_counts": [
+          1,
+          2
+        ],
+        "failed_state_text_visible": true,
+        "no_generate_or_review_click": true
+      }
+    },
+    "new_native_generation": {
+      "result": "FAIL",
+      "work_id": "cca10089-ae1e-4bf5-952e-7e2be0123455",
+      "input_sha256": "19542182591bcabe618c1fac9e919e79b5f2b58ab15a1d6df5516d8402ef6df0",
+      "started_at_utc": "2026-11-29T04:19:24.531350+00:00",
+      "finished_at_utc": "2026-11-29T04:21:44.652396+00:00",
+      "execution_details": {
+        "generate_request_dispatched": true,
+        "generate_response_received": true,
+        "model_executed": true,
+        "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+        "fallback_used": false,
+        "post_request_identity_rechecked": true,
+        "reason_code": "OBSERVATION_AUTH_QUESTION_INVALID"
+      },
+      "legacy_body_bytes": 10004,
+      "new_body_bytes": 10060,
+      "body_delta_bytes": 56,
+      "input_compression_demonstrated": false,
+      "response_content_sha256": "9f318dfb58bf3129db870c391e86c31a82e2179b805849e6455fadad27a952e5",
+      "raw_response_saved": false,
+      "exact_question_failure_subcondition": "NOT_VERIFIED",
+      "question_mark_schema_already_present_at_execution": true,
+      "new_cache_state": "FAILED",
+      "new_draft_written": false,
+      "new_review_written": false,
+      "generate_requests": 1,
+      "additional_downloads": 0,
+      "automatic_retries": 0,
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 120652444300,
+          "load_duration": 4316369000,
+          "prompt_eval_count": 1837,
+          "prompt_eval_duration": 66239778999,
+          "eval_count": 273,
+          "eval_duration": 50076539000
+        },
+        "derived": {
+          "total_ms": 120652.4443,
+          "load_ms": 4316.369,
+          "prompt_eval_ms": 66239.778999,
+          "eval_ms": 50076.539,
+          "prompt_tokens_per_second": 27.732580448792447,
+          "eval_tokens_per_second": 5.451654715993851
+        },
+        "client": {
+          "client_request_ms": 120786.05409999727,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "sla_15_seconds": "FAIL",
+      "later_generation_after_failure": 0,
+      "model_cleanup": {
+        "server_pid": 27560,
+        "exit_code": 1,
+        "cache_preserved": true
+      },
+      "listeners_after": []
+    }
+  },
+  "preserved_failures": {
+    "first_bundle": {
+      "pytest_passed": 447,
+      "failures": 16,
+      "subtests_passed": 9,
+      "preserved": true
+    },
+    "staged_05": {
+      "pytest_passed": 108,
+      "failures": 1,
+      "setup_errors": 21,
+      "preserved": true
+    },
+    "scope": "Separate executions are not summed. Native and earlier FAIL records remain intact."
+  },
+  "gates": {
+    "ledger_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "pass": 10,
+    "blocked": 4,
+    "changed": false,
+    "project_completion": "IMPLEMENTATION IN PROGRESS"
+  },
+  "changes_excluded": {
+    "vmware_topology": 0,
+    "network_firewall": 0,
+    "fixed_versions": 0,
+    "gpu_host_configuration": 0,
+    "operational_approvals": 0,
+    "automatic_actions": 0
+  },
+  "private_artifact_digests": [
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/pytest-bundle-01.xml",
+      "bytes": 88706,
+      "sha256": "d07e75d33ea05f3f8116310b6d9a1d03d2ebbe25d7b9b74d77b0ad97e8623896",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/pytest-staged-05.xml",
+      "bytes": 54759,
+      "sha256": "aefe0cd29c2e8e84cbc5692a901b158d12215c59111ef869fa0c7123ce507390",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/pytest-staged-07.xml",
+      "bytes": 22911,
+      "sha256": "cc9a6fec6718f9b6052fd59c49c52327d6c63f02ff0d4251741624b2a8594140",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/narrow02-feedback.xml",
+      "bytes": 7707,
+      "sha256": "65a6c02213fd67ec7d981dcc3b548564f6afb558c3ac2e8ec684dbd43166cb65",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/narrow06-reviewpath.xml",
+      "bytes": 570,
+      "sha256": "1de149f30083844dc6c138557ebff1a8d86367d082d5814d88420d1db67ca33e",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/native-once/result.private.json",
+      "bytes": 2127,
+      "sha256": "c8a55e43e2a4418e5fd972e8054dd036091f07fda936b8a2ddb02ff6c277394f",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/native-once/model-session-20261129-041925-51bf7706/native-response-001.private.json",
+      "bytes": 2548,
+      "sha256": "84a5a65bcc22368f621233117dde78d7fa17496091669495481e6d912f826248",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/native-once/model-session-20261129-041925-51bf7706/native-session-receipt-01.private.json",
+      "bytes": 1952,
+      "sha256": "0faff290218d8e7cc451421d0afd4c2259cdcdd985071ee2910143e295b9d783",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/preservation-final-audit.private.json",
+      "bytes": 13620,
+      "sha256": "08da2ad90ce462bed01d1e1543bbb8a740abd73c20019f4ef00b61abb53d48d6",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/console-deployed-readback.private.json",
+      "bytes": 8227,
+      "sha256": "aef87a042b64b3e51d104dcdc88365b4a1d28ff41d7a147aa7988d9771ee4ee1",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    },
+    {
+      "path": "runtime/ai-briefing-grounding-performance-2026-11-29/performance-readonly-analysis-01.private.json",
+      "bytes": 4355,
+      "sha256": "0f3938dd300833176982be4f1e90fca4e6d67809f627e35e2b4be21e4d28e6af",
+      "publication": "DIGEST_ONLY_PRIVATE_ARTIFACT_NOT_INCLUDED"
+    }
+  ]
+}

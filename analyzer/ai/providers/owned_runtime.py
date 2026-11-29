@@ -18,6 +18,8 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
+from analyzer.ai.providers.native_metrics import native_performance
+
 ROOT = Path(__file__).resolve().parents[3]
 _SESSION_LOCK = threading.Lock()
 _POWERSHELL = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
@@ -99,7 +101,9 @@ def _make_traced_transport(transport, *, directory, budget, receipt):
         receipt["generate_requests"] = ordinal
         request_record.update(ordinal=ordinal, inspection=input_check, stage="BEFORE_TRANSPORT")
         _save(directory, f"native-request-{ordinal:03d}.private.json", request_record)
+        request_started = time.perf_counter()
         result = transport(path, payload=payload, timeout=timeout)
+        client_request_ms = (time.perf_counter() - request_started) * 1000.0
         try:
             output_check = inspect_model_output(result.get("response") if type(result) is dict else None,
                 completed=type(result) is dict and result.get("done") is True,
@@ -108,7 +112,9 @@ def _make_traced_transport(transport, *, directory, budget, receipt):
             save_rejection(error, "output")
             raise
         response_record = _digest_record(result, scope="GENERATE_RESPONSE_DIGEST_ONLY", ordinal=ordinal)
-        response_record.update(inspection=output_check, stage="AFTER_TRANSPORT_BEFORE_CALLER_VALIDATION")
+        response_record.update(inspection=output_check, stage="AFTER_TRANSPORT_BEFORE_CALLER_VALIDATION",
+            numeric_performance=native_performance(result, client_request_ms=client_request_ms),
+            client_request_measurement="UNDERLYING_TRANSPORT_CALL_ONLY")
         _save(directory, f"native-response-{ordinal:03d}.private.json", response_record)
         return result
 

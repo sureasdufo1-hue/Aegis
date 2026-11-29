@@ -27,6 +27,7 @@ from analyzer.ai.masked_preparation import (
     validate_masked_projection,
     validate_masking_metadata,
 )
+from analyzer.ai.providers.native_metrics import native_performance
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
 
 VERSION = "asset-investigation-briefing-ko-v9"
@@ -617,7 +618,9 @@ def generate_asset_briefing(provider, prepared):
         inspect_prepared_input(prepared)
         _need(type(provider) is OllamaProvider, "AI_ASSET_BRIEFING_LOCKED_PROVIDER_REQUIRED")
         stage = "INITIAL_IDENTITY"
+        identity_started = time.perf_counter()
         identity = provider.verified_identity_metadata()
+        identity_before_ms = (time.perf_counter() - identity_started) * 1000
         _need(identity.get("model_identity_verified") is True and
               type(identity.get("proof_sha256")) is str and _HASH.fullmatch(identity["proof_sha256"]),
               "AI_ASSET_BRIEFING_LOCKED_PROVIDER_REQUIRED")
@@ -625,7 +628,9 @@ def generate_asset_briefing(provider, prepared):
         inspect_payload_input(payload, input_sha256=prepared["input_sha256"])
         stage = "REQUEST_DISPATCH"
         dispatched = True
+        request_started = time.perf_counter()
         native = provider._request_json("/api/generate", payload=payload, timeout=provider.timeout)
+        request_ms = (time.perf_counter() - request_started) * 1000
         received = True
         stage = "RESPONSE_STRUCTURE"
         _need(type(native) is dict and native.get("model") == provider.model_name and
@@ -634,7 +639,9 @@ def generate_asset_briefing(provider, prepared):
               "AI_ASSET_BRIEFING_NATIVE_RESPONSE_INCOMPLETE")
         completed = True
         stage = "POST_REQUEST_IDENTITY"
+        identity_started = time.perf_counter()
         after = provider.verified_identity_metadata()
+        identity_after_ms = (time.perf_counter() - identity_started) * 1000
         _need(after.get("model_identity_verified") is True and
               after.get("proof_sha256") == identity["proof_sha256"], "AI_ASSET_BRIEFING_RUNTIME_EPOCH_CHANGED")
         postchecked = True
@@ -673,6 +680,8 @@ def generate_asset_briefing(provider, prepared):
                 "generation_stage": "COMPLETE",
                 "raw_output_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
                 "tokens_used": counters["eval_count"], "prompt_tokens": counters["prompt_eval_count"],
+                "performance": native_performance(native, client_request_ms=request_ms,
+                    identity_before_ms=identity_before_ms, identity_after_ms=identity_after_ms),
                 "latency_ms": (time.perf_counter() - start) * 1000,
                 "eval_duration_ms": None if counters["eval_duration"] is None else counters["eval_duration"] / 1e6,
                 "fallback_used": False}}

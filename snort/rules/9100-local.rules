@@ -24,3 +24,8 @@ alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"SNORT-SCAN: Nmap Stealth FIN 
 
 # 4. Malware C2 & Reverse Shell
 alert tcp $HOME_NET any -> $EXTERNAL_NET 4444:9999 (msg:"SNORT-MALWARE: Potential Interactive Reverse Shell /bin/sh Output"; flow:from_server,established; content:"/bin/sh"; classtype:trojan-activity; sid:9100030; rev:2;)
+
+# 5. Authentication-port request volume; not authentication failure or compromise.
+# These SIDs require their matching both/by_src event_filter in ../config/snort.lua.
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SNORT-ANOMALY: SSH-port TCP SYN packet volume threshold matched (5 packets in 30 seconds)"; flow:to_server; flags:S; classtype:misc-activity; sid:9100040; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000] (msg:"SNORT-ANOMALY: HTTP POST request volume to login URI threshold matched (10 requests in 60 seconds)"; ip_proto:6; flow:established,to_server; http_method; content:"POST"; http_uri; content:"/login"; classtype:misc-activity; sid:9100041; rev:1;)

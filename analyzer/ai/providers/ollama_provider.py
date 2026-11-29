@@ -18,6 +18,7 @@ from analyzer.ai.dispatch_security import (
     inspect_payload_input,
 )
 from analyzer.ai.providers.base import BaseLLMProvider, ProviderResponse
+from analyzer.ai.providers.native_metrics import native_performance
 from analyzer.ai.schemas.analysis import AIIncidentAnalysis
 
 logger = logging.getLogger("soc.ai.providers.ollama")
@@ -184,12 +185,18 @@ class OllamaProvider(BaseLLMProvider):
                 "format": schema, "stream": False, "think": False, "keep_alive": 0,
                 "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024}}
             inspect_payload_input(payload)
+            identity_started = time.perf_counter()
             identity = self.verified_identity_metadata()
+            identity_before_ms = (time.perf_counter() - identity_started) * 1000
             # Mark dispatch conservatively before HTTP; errors never claim execution=0.
             dispatched = True
+            request_started = time.perf_counter()
             result = self._request_json("/api/generate", payload=payload, timeout=self.timeout)
+            request_ms = (time.perf_counter() - request_started) * 1000
             response_received = True
+            identity_started = time.perf_counter()
             after = self.verified_identity_metadata()
+            identity_after_ms = (time.perf_counter() - identity_started) * 1000
             postchecked = True
             _need(identity.get("proof_sha256") == after.get("proof_sha256"), "RUNTIME_EPOCH_CHANGED_DURING_GENERATION")
             _need(type(result) is dict and result.get("done") is True and result.get("model") == self.model and
@@ -221,6 +228,8 @@ class OllamaProvider(BaseLLMProvider):
                 "model_identity_verified": True, "model_execution_basis": "LOCKED_LOCAL_GENERATE_RESPONSE",
                 "runtime_identity": after,
                 "tokens_used": counters["eval_count"], "prompt_tokens": counters["prompt_eval_count"],
+                "performance": native_performance(result, client_request_ms=request_ms,
+                    identity_before_ms=identity_before_ms, identity_after_ms=identity_after_ms),
                 "eval_duration_ms": None if counters["eval_duration"] is None else counters["eval_duration"] / 1e6,
                 "prompt_eval_duration_ms": None if counters["prompt_eval_duration"] is None else counters["prompt_eval_duration"] / 1e6,
                 "latency_ms": latency, "fallback_used": False}

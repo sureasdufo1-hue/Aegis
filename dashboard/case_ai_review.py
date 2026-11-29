@@ -243,7 +243,7 @@ class CaseAIReviewStore:
                 row["entry_sha256"] = _digest(row)
                 raw = _encode({"schema_version": 1, "records": [*rows, row]}) + b"\n"
                 _need(len(raw) <= MAX_BYTES, "AI_REVIEW_BYTE_LIMIT")
-                temp = self.path.with_name(f".{self.path.name}.{uuid.uuid4().hex}.tmp")
+                temp = self.path.with_name(f".ai-review-{uuid.uuid4().hex}.tmp")
                 flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
                 with os.fdopen(os.open(temp, flags, 0o600), "wb") as stream:
                     opened = os.fstat(stream.fileno())

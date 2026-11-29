@@ -327,7 +327,7 @@ def test_bulk_pii_refusal_preserves_existing_accepted_cache_and_never_opens_prov
         return observation_fixture.synthetic_result(prepared)
 
     monkeypatch.setattr(observation_service, "prepare_observation_briefing",
-                        lambda value: observation.prepare_observation_briefing(value, reviewed_knowledge=[]))
+                        lambda value, **options: observation.prepare_observation_briefing(value, reviewed_knowledge=[], **options))
     monkeypatch.setattr(observation_service.ObservationBriefingService, "_generate_prepared", generate)
     controller = observation_service.ObservationBriefingController(
         work_loader=lambda _id: selected, intelligence_loader=lambda _id: intelligence,

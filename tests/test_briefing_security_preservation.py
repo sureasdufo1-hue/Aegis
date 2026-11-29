@@ -58,7 +58,7 @@ def test_case_preflight_block_preserves_accepted_draft_review_and_provider_count
 def observation_controller(tmp_path, monkeypatch):
     selected = work(); intelligence = build(selected)
     monkeypatch.setattr(observation_module, "prepare_observation_briefing",
-                        lambda value: observation_model.prepare_observation_briefing(value, reviewed_knowledge=[]))
+                        lambda value, **options: observation_model.prepare_observation_briefing(value, reviewed_knowledge=[], **options))
     set_inspector(monkeypatch, lambda _prepared: {})
     calls = []
     def generate(_service, _provider, prepared):

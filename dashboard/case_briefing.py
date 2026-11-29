@@ -18,6 +18,7 @@ from analyzer.ai.investigation_briefing import (
     prepare_briefing,
 )
 from analyzer.ai.masked_preparation import validate_masking_metadata
+from analyzer.ai.providers.native_metrics import validate_native_performance
 from analyzer.investigation import _md
 from dashboard.case_ai_review import CaseAIReviewStore, canonical_draft_sha256
 
@@ -309,7 +310,11 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
                             draft.get("context_summary", {}).get("summary_method") == "SOURCE_DERIVED_SELECTION")
     selected_context_question = (selected_observation and
         draft["context_summary"].get("context_question_method") == "SOURCE_ROLE_SELECTION")
+    compact_observation = (selected_observation and
+        draft["context_summary"].get("grounding_policy") == "OBS_SOURCE_GROUNDING_V1")
     observation_method = (
+        "작성 방식: 관측 요약은 원천 필드에서 정리한 문장의 선택 ID를 앱이 표시 문장으로 해석합니다. "
+        "두 조사 질문은 모델이 작성하며 원천 사실·신원·침해 판정과 별도입니다." if compact_observation else
         "작성 방식: 인증 관측 요약과 연결 확인 질문은 원천 제공 필드·주소 역할로 정리한 선택지 중 모델이 선택하며, "
         "추가 조사 질문은 모델이 작성합니다. 원천 승인·침해 판정과 별도입니다." if selected_context_question else
         "작성 방식: 인증 관측 요약은 원천 제공 필드로 정리한 선택지 중 모델이 선택하며, "
@@ -338,6 +343,23 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
             "근거 식별자·원천 해시·판정·AI 검토·조치 승인은 별도로 유지됩니다."])
     lines.extend(["", "### 미확인", ""])
     lines.extend("- " + _md(value) for value in result["unknowns"])
+    if info.get("performance") is not None:
+        try:
+            performance = validate_native_performance(info["performance"])
+        except ValueError:
+            lines.extend(["", "### 이번 모델 요청 시간", "", "세부 시간의 형식을 확인하지 못했습니다."])
+        else:
+            client, derived = performance["client"], performance["derived"]
+            def seconds(value):
+                return "미제공" if value is None else f"{value / 1000:.3f}초"
+
+            lines.extend(["", "### 이번 모델 요청 시간", "",
+                "요청·응답 구간: " + seconds(client["client_request_ms"]),
+                "모델 로드: " + seconds(derived["load_ms"]),
+                "입력 처리: " + seconds(derived["prompt_eval_ms"]),
+                "출력 생성: " + seconds(derived["eval_ms"]),
+                "신원 확인(전/후): " + seconds(client["identity_before_ms"]) + " / " + seconds(client["identity_after_ms"]),
+                "요청·응답 구간과 모델이 보고한 시간은 측정 범위가 달라 합산하지 않습니다. 누락은 0이 아니며 SLA·전체 처리 성능의 PASS가 아닙니다."])
     lines.extend(["", "### 사용한 근거와 검토 참고 지식", ""])
     for row in draft["references"]:
         lines.append("- " + _md(row["id"] + " · " + row["label"]) +

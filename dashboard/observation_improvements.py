@@ -13,6 +13,7 @@ import threading
 import uuid
 
 from analyzer.ai.observation_briefing import (
+    OBS_SOURCE_GROUNDING_V1,
     prepare_observation_briefing,
     validate_observation_briefing,
 )
@@ -221,8 +222,21 @@ class ObservationImprovementService:
                      "model_identity_verified": True}.items()))
         _sha(proof["proof_sha256"])
         references = draft["references"]
+        summary = draft.get("context_summary", {})
+        _require(type(summary) is dict)
+        context_policy, model_policy = summary.get("grounding_policy"), info.get("grounding_policy")
+        options = {}
+        if context_policy is not None or model_policy is not None:
+            # The already canonical-verified, provider-bound draft chooses its
+            # preparation contract; this never grants a new current review.
+            _require(context_policy == model_policy == OBS_SOURCE_GROUNDING_V1 and
+                     intelligence["observation"].get("source_scope") != "MANAGER_SSH_AUTH_METADATA_ONLY" and
+                     info.get("wire_format") == "COMPACT_SOURCE_IDS" and info.get("summary_mode") == "SOURCE_FACT_ID_SELECTION" and
+                     info.get("questions_mode") == "GENERATED_READ_ONLY_QUESTIONS" and
+                     info.get("output_adapter") == "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE")
+            options["grounding_policy"] = OBS_SOURCE_GROUNDING_V1
         prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=[
-            ref for ref in references if ref.get("kind") == "REVIEWED_KNOWLEDGE"])
+            ref for ref in references if ref.get("kind") == "REVIEWED_KNOWLEDGE"], **options)
         _require(prepared["references"] == references and prepared["input_sha256"] == draft["input_sha256"])
         validate_observation_briefing(draft["briefing"], prepared)
         review = _review_binding(draft["review"], case_id=oid, draft_sha256=draft["draft_sha256"],

@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from analyzer.ai.observation_briefing import (
+    OBS_SOURCE_GROUNDING_V1,
     generate_observation_briefing,
     preflight_observation_briefing_input,
     prepare_observation_briefing,
@@ -176,17 +177,47 @@ class ObservationBriefingService(CaseBriefingService):
         super().__init__(source_loader=intelligence_loader, allowed_case_ids={observation_id},
                          review_store=store, provider_session=provider_session)
         self.cache = _DraftCache(review_directory, work_id, store) if store is not None else None
+        self._preparation_policy = threading.local()
+        self._cache_generation_owner = None
+
+    def _cached_grounding_policy(self):
+        draft = self.cache.load() if self.cache is not None else None
+        if draft is None:
+            return None
+        _need(draft.get("kind") == "AI_OBSERVATION_INVESTIGATION_BRIEFING" and draft.get("work_id") == self.work_id and
+              draft.get("case_id") in self.case_ids and draft.get("source_origin") == "NOT_VERIFIED" and
+              draft.get("draft_sha256") == canonical_draft_sha256(draft, allowed_case_ids=self.case_ids),
+              "OBSERVATION_CACHED_DRAFT_CHANGED")
+        context_policy = draft.get("context_summary", {}).get("grounding_policy")
+        model_policy = draft.get("model_info", {}).get("grounding_policy")
+        if context_policy is None and model_policy is None:
+            return None
+        _need(context_policy == model_policy == OBS_SOURCE_GROUNDING_V1 and
+              draft["model_info"].get("wire_format") == "COMPACT_SOURCE_IDS" and
+              draft["model_info"].get("summary_mode") == "SOURCE_FACT_ID_SELECTION" and
+              draft["model_info"].get("questions_mode") == "GENERATED_READ_ONLY_QUESTIONS" and
+              draft["model_info"].get("output_adapter") == "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE",
+              "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
+        return OBS_SOURCE_GROUNDING_V1
+
+    def _new_generation_policy(self):
+        observation = self._intelligence_loader()["observation"]
+        return None if observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY" else OBS_SOURCE_GROUNDING_V1
 
     def _prepare(self, case_id):
         _need(case_id in self.case_ids)
         intelligence = self._intelligence_loader()
         knowledge = (self._knowledge_selector(self.work_id, deepcopy(intelligence["observation"]))
                      if self._knowledge_selector is not None else None)
+        policy = (self._preparation_policy.value if hasattr(self._preparation_policy, "value") else self._cached_grounding_policy())
+        if intelligence["observation"].get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY":
+            policy = None
+        options = {"grounding_policy": policy} if policy is not None else {}
         if type(knowledge) is dict and knowledge.get("status") == "AVAILABLE" and knowledge.get("references"):
             _need(type(knowledge["references"]) is list, "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
-            prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=knowledge["references"])
+            prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=knowledge["references"], **options)
         else:
-            prepared = prepare_observation_briefing(intelligence)
+            prepared = prepare_observation_briefing(intelligence, **options)
         _need(prepared["case_id"] == case_id and prepared["work_id"] == self.work_id)
         return prepared
 
@@ -202,6 +233,9 @@ class ObservationBriefingService(CaseBriefingService):
             summary["summary_method"] = "SOURCE_DERIVED_SELECTION"
         if prepared["context"].get("auth_grounding", {}).get("context_question_method") == "SOURCE_ROLE_SELECTION":
             summary["context_question_method"] = "SOURCE_ROLE_SELECTION"
+        if prepared["context"].get("observation_grounding", {}).get("policy") == OBS_SOURCE_GROUNDING_V1:
+            summary.update(summary_method="SOURCE_DERIVED_SELECTION", grounding_policy=OBS_SOURCE_GROUNDING_V1,
+                           questions_method="MODEL_GENERATED_READ_ONLY_QUESTIONS")
         return {"kind": "AI_OBSERVATION_INVESTIGATION_BRIEFING", "source_origin": "NOT_VERIFIED",
                 "work_id": self.work_id, "source_context_sha256": prepared["source_context_sha256"],
                 "intelligence_context_sha256": prepared["intelligence_context_sha256"],
@@ -238,20 +272,31 @@ class ObservationBriefingService(CaseBriefingService):
 
     def generate(self, case_id):
         _need(self._provider_session is not None and self.cache is not None, "OBSERVATION_BRIEFING_NOT_CONFIGURED")
-        prepared = self._preflight_generation(case_id)
         with self._lock:
-            if self._inflight:
+            if self._inflight or self._cache_generation_owner is not None:
                 raise CaseBriefingBusy("CASE_BRIEFING_GENERATION_BUSY")
-            attempt = self.cache.begin()
-            self._claim_generation(case_id)
+            self._preparation_policy.value = self._new_generation_policy()
         try:
-            result = self._generate_admitted(case_id, prepared)
-            self.cache.finish(attempt, self._drafts[case_id])
-            return result
-        except BaseException:
-            self._drafts.pop(case_id, None)
-            self.cache.fail(attempt)
-            raise
+            prepared = self._preflight_generation(case_id)
+            with self._lock:
+                if self._inflight or self._cache_generation_owner is not None:
+                    raise CaseBriefingBusy("CASE_BRIEFING_GENERATION_BUSY")
+                attempt = self.cache.begin()
+                self._claim_generation(case_id)
+                self._cache_generation_owner = threading.get_ident()
+            try:
+                result = self._generate_admitted(case_id, prepared)
+                self.cache.finish(attempt, self._drafts[case_id])
+                return result
+            except BaseException:
+                self._drafts.pop(case_id, None)
+                self.cache.fail(attempt)
+                raise
+        finally:
+            with self._lock:
+                del self._preparation_policy.value
+                if self._cache_generation_owner == threading.get_ident():
+                    self._cache_generation_owner = None
 
 
 class ObservationBriefingController:
@@ -361,7 +406,7 @@ class ObservationBriefingController:
             "publication_id": PUBLICATION_ID, "publication_status": publication["status"],
             "document_id": DOCUMENT_ID, "document_sha256": publication["document_sha256"],
             "review": publication["review"], "validity": publication["validity"],
-            "writable": service.cache is not None and work["status"] != "CLOSED" and not service._inflight and
+            "writable": service.cache is not None and work["status"] != "CLOSED" and not service._inflight and service._cache_generation_owner is None and
                         observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY" and observation.get("rule_id") == "5760",
             "authenticated_approval": False, "model_calls": 0, "actions_created": 0, "approval_requests": []}
 
@@ -382,7 +427,7 @@ class ObservationBriefingController:
     def select_knowledge(self, work_id, *, expected_revision, expected_selection_sha256, publication_id):
         service, work = self._service(work_id)
         with service._lock:
-            if service._inflight or work["status"] == "CLOSED" or work["revision"] != expected_revision:
+            if service._inflight or service._cache_generation_owner is not None or work["status"] == "CLOSED" or work["revision"] != expected_revision:
                 raise CaseBriefingChanged("OBSERVATION_KNOWLEDGE_SELECTION_CHANGED")
             _need(service.cache is not None and publication_id in {None, PUBLICATION_ID}, "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
             before, digest = self._selection_state(service, work)

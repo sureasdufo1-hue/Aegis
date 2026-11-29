@@ -45,6 +45,9 @@ from dashboard.received_observations import observation_context, received_snapsh
 from dashboard.observation_briefing import ObservationBriefingController, append_observation_knowledge_markdown
 from dashboard.observation_intelligence import build_observation_intelligence
 from dashboard.observation_report import append_observation_intelligence
+from dashboard.observation_snort_comparison import (
+    append_observation_snort_markdown, load_observation_snort_comparison,
+)
 from dashboard.retained_cases import ReviewedRetainedCases, RetainedCaseError, RetainedCaseNotFound
 from dashboard.case_intelligence import append_intelligence_markdown, build_case_intelligence
 from dashboard.case_relations import (
@@ -2906,7 +2909,13 @@ def _observation_briefing_response(work_id, envelope):
 def observation_work_intelligence(work_id: str, request: Request):
     _local_collection_read_guard(request)
     try:
-        return JSONResponse(_observation_intelligence(work_id), headers=CONSOLE_HEADERS)
+        intelligence = _observation_intelligence(work_id)
+        # Presentation only: the internal AI/intelligence source projection and
+        # its context hash never receive this later offline reference.
+        comparison = load_observation_snort_comparison(_observation_work(work_id))
+        if comparison is not None:
+            intelligence = {**intelligence, "offline_snort_comparison": comparison}
+        return JSONResponse(intelligence, headers=CONSOLE_HEADERS)
     except (HTTPException, WorkUnavailable, OSError, ValueError, TypeError, KeyError, RuntimeError):
         raise HTTPException(503, "OBSERVATION_INTELLIGENCE_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
 
@@ -3017,7 +3026,9 @@ _WORK_CONSOLE.observation_report = _observation_work_report
 def _observation_work_security_report(work_id, markdown):
     report = append_security_inspection_markdown(markdown,
         {"security_inspection": _OBSERVATION_BRIEFINGS.security_inspection(work_id)})
-    return append_observation_knowledge_markdown(report, _OBSERVATION_BRIEFINGS.recorded_knowledge(work_id))
+    report = append_observation_knowledge_markdown(report, _OBSERVATION_BRIEFINGS.recorded_knowledge(work_id))
+    return append_observation_snort_markdown(report,
+        load_observation_snort_comparison(_observation_work(work_id)))
 
 
 _WORK_CONSOLE.observation_report_final = _observation_work_security_report

@@ -1070,6 +1070,39 @@
         } catch { panel.append(node("p", {text: "마스킹 입력의 결속 정보를 확인하지 못했습니다. 이 주석으로 안전 여부를 판단하지 마세요."})); }
         return panel;
     }
+    function nativePerformancePanel(info) {
+        if (info.performance === undefined) return null;
+        const panel = node("details", {className: "ai-draft-metadata"}, node("summary", {text: "단일 모델 요청의 실행 구간"}));
+        try {
+            const value = info.performance, nativeKeys = ["total_duration", "load_duration", "prompt_eval_count", "prompt_eval_duration", "eval_count", "eval_duration"],
+                clientKeys = ["client_request_ms", "identity_before_ms", "identity_after_ms"];
+            const exact = (row, keys) => isObject(row) && Object.keys(row).length === keys.length && keys.every(key => Object.hasOwn(row, key));
+            requireValue(exact(value, ["schema_version", "scope", "status", "native", "derived", "client", "units", "measurement_boundaries", "limitations"]) &&
+                value.schema_version === 1 && value.scope === "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY" && exact(value.native, nativeKeys) &&
+                exact(value.client, clientKeys) && nativeKeys.every(key => value.native[key] === null || Number.isSafeInteger(value.native[key]) && value.native[key] >= 0) &&
+                clientKeys.every(key => value.client[key] === null || typeof value.client[key] === "number" && Number.isFinite(value.client[key]) && value.client[key] >= 0 && value.client[key] <= 86400000));
+            const native = value.native, duration = key => native[key] === null ? null : native[key] / 1000000,
+                rate = (count, duration) => native[count] === null || native[duration] === null || native[duration] <= 0 ? null : native[count] * 1000000000 / native[duration];
+            const expected = {total_ms: duration("total_duration"), load_ms: duration("load_duration"), prompt_eval_ms: duration("prompt_eval_duration"), eval_ms: duration("eval_duration"),
+                prompt_tokens_per_second: rate("prompt_eval_count", "prompt_eval_duration"), eval_tokens_per_second: rate("eval_count", "eval_duration")};
+            requireValue(exact(value.derived, Object.keys(expected)) && Object.entries(expected).every(([key, expected]) => expected === null ? value.derived[key] === null :
+                typeof value.derived[key] === "number" && Number.isFinite(value.derived[key]) && Math.abs(value.derived[key] - expected) <= Math.max(1, expected) * 1e-12));
+            const status = nativeKeys.every(key => native[key] !== null) ? "AVAILABLE" : [...Object.values(native), ...Object.values(value.client)].some(item => item !== null) ? "PARTIAL" : "UNAVAILABLE";
+            const units = {native_duration: "nanoseconds", native_count: "tokens", derived_duration: "milliseconds", client_duration: "milliseconds", rate: "tokens_per_second"};
+            requireValue(value.status === status && exact(value.units, Object.keys(units)) && Object.entries(units).every(([key, expected]) => value.units[key] === expected) &&
+                exact(value.measurement_boundaries, ["native", ...clientKeys]) && value.measurement_boundaries.native === "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK" &&
+                value.measurement_boundaries.client_request_ms === "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS" &&
+                value.measurement_boundaries.identity_before_ms === "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY" &&
+                value.measurement_boundaries.identity_after_ms === "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY" &&
+                JSON.stringify(value.limitations) === JSON.stringify(["SINGLE_GENERATION_NOT_END_TO_END_SLA", "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE", "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"]));
+            const ms = value => value === null ? "미제공" : `${value.toFixed(2)} ms`, tps = value => value === null ? "미제공" : `${value.toFixed(2)} token/s`;
+            panel.append(node("dl", {className: "packet-facts"}, fact("요청·응답 구간", ms(value.client.client_request_ms)), fact("모델 전체 · 원천 보고", ms(expected.total_ms)),
+                fact("모델 적재", ms(expected.load_ms)), fact("모델 입력 처리", ms(expected.prompt_eval_ms)), fact("모델 생성", ms(expected.eval_ms)),
+                fact("생성 속도 · 원천 보고", tps(expected.eval_tokens_per_second)), fact("앞선 신원 확인", ms(value.client.identity_before_ms)), fact("뒤따른 신원 확인", ms(value.client.identity_after_ms))),
+                node("p", {className: "iw-caption", text: "단일 실행의 측정 구간입니다. 요청·응답 구간에는 호출 wrapper 비용이 포함될 수 있으며 순수 추론 시간·전체 응답시간·SLA·모델 품질의 통과 판정이 아닙니다."}));
+        } catch { panel.append(node("p", {text: "실행 구간의 결속 정보를 확인하지 못했습니다. 누락 값을 0이나 성능 통과로 처리하지 않습니다."})); }
+        return panel;
+    }
     async function fetchBriefingJSON(caseId, method, controller, review = null) {
         const timeout = setTimeout(() => controller.abort("timeout"), method === "POST" && review === null ? 330000 : 15000);
         try {
@@ -1825,6 +1858,7 @@
         }
         const {draft, review, references, writable} = view.data, briefing = draft.briefing;
         const masking = inputMaskingPanel(draft.model_info); if (masking) target.append(masking);
+        const performance = nativePerformancePanel(draft.model_info); if (performance) target.append(performance);
         const reviewLabels = {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · 로컬 검토", REJECTED: "기각 · 로컬 검토"};
         const body = node("article", {className: "ai-draft-body"},
             node("div", {className: "ai-draft-summary-heading"}, node("h4", {text: "모델이 작성한 조사 요약"}),
@@ -3441,6 +3475,7 @@
         if (!view?.data?.draft) { target.append(node("p", {className: "packet-note", text: view?.data?.generationAvailable ? "아직 저장된 자산 브리핑이 없습니다." : "검증된 실측 근거와 승인 모델 연결이 확인되면 명시적으로 생성할 수 있습니다."})); return; }
         const {draft, review, references, writable} = view.data;
         const masking = inputMaskingPanel(draft.model_info); if (masking) target.append(masking);
+        const performance = nativePerformancePanel(draft.model_info); if (performance) target.append(performance);
         const labels = {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · LOCAL_SELF_REPORTED", REJECTED: "기각 · LOCAL_SELF_REPORTED"};
         target.append(node("div", {className: "asset-record-heading"}, node("h4", {text: sourceSelection ? "근거에서 선택한 관측 요약 · 원문" : "모델이 작성한 조사 요약 · 원문"}), node("span", {className: "asset-origin-badge is-unverified", text: labels[draft.review_status]})),
             node("p", {className: "briefing-summary", text: draft.briefing.summary}), assetBriefingReferenceChips(draft.briefing.summary_refs, references),
@@ -4501,6 +4536,7 @@
             return knowledge === null ? result : {...result, knowledgeSelection: knowledge};
         }
         const draft = data.briefing_draft, briefing = draft.briefing, references = new Map();
+        const compactGrounding = draft?.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V1";
         requireValue(isObject(draft) && draft.kind === "AI_OBSERVATION_INVESTIGATION_BRIEFING" && draft.case_id === row.context.subject_id &&
             draft.work_id === row.work_id && draft.source_context_sha256 === row.context.source_context_sha256 && draft.intelligence_context_sha256 === intelligence.context_sha256 &&
             draft.source_origin === "NOT_VERIFIED" && draft.status === "DRAFT_NOT_REVIEWED" && draft.model_executed === true && isTime(draft.generated_at_utc) &&
@@ -4541,9 +4577,15 @@
             new Set(values).size === values.length && values.every(value => references.has(value)));
         refs(briefing.summary_refs);
         if (draft.context_summary !== undefined) requireValue(isObject(draft.context_summary));
+        if (draft.context_summary?.grounding_policy !== undefined || draft.model_info.grounding_policy !== undefined) requireValue(
+            compactGrounding && intelligence.observation.source_scope !== "MANAGER_SSH_AUTH_METADATA_ONLY" &&
+            draft.context_summary.questions_method === "MODEL_GENERATED_READ_ONLY_QUESTIONS" &&
+            draft.model_info.grounding_policy === "OBS_SOURCE_GROUNDING_V1" && draft.model_info.wire_format === "COMPACT_SOURCE_IDS" &&
+            draft.model_info.summary_mode === "SOURCE_FACT_ID_SELECTION" && draft.model_info.questions_mode === "GENERATED_READ_ONLY_QUESTIONS" &&
+            draft.model_info.output_adapter === "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE");
         if (draft.context_summary?.summary_method !== undefined) requireValue(
             draft.context_summary.summary_method === "SOURCE_DERIVED_SELECTION" &&
-            intelligence.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY" &&
+            (compactGrounding || intelligence.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") &&
             briefing.summary_refs.length === 1 && briefing.summary_refs[0] === "O1");
         requireValue(Array.isArray(briefing.questions) && briefing.questions.length === 2 && Array.isArray(briefing.unknowns) &&
             briefing.unknowns.length >= 1 && briefing.unknowns.length <= 2 && briefing.unknowns.every(value => isText(value, 1000) && value.trim().length > 0));
@@ -4768,8 +4810,46 @@
         const sourceNames = {OBSERVATION: "보존 관측", ASSET_BINDING: "등록 자산 후보", VULNERABILITY: "취약점 결과", KEV: "KEV 참고", RELATED_CASES: "보존 관련 사례"};
         data.source_status.forEach(item => sources.append(node("p", {className: "iw-caption", text: `${sourceNames[item.source]}${item.asset_id ? ` · ${item.asset_id}` : ""} · ${{AVAILABLE: "자료 제공", SOURCE_NOT_PROVIDED: "자료 미제공", UNAVAILABLE: "조회 불가"}[item.status]} · ${item.reason}`})));
         data.references.forEach(ref => sources.append(node("p", {className: "artifact-hash", text: `${ref.id} · ${ref.label} · ${ref.hash_scope} · SHA-256 ${ref.sha256}`})));
-        target.append(sources, node("section", {id: "work-observation-briefing", className: "observation-intelligence-section", "aria-label": "미검토 관측 AI 조사 브리핑"}));
+        target.append(sources);
+        renderObservationSnortComparison(target, row, data.offline_snort_comparison);
+        target.append(node("section", {id: "work-observation-briefing", className: "observation-intelligence-section", "aria-label": "미검토 관측 AI 조사 브리핑"}));
         renderWorkObservationBriefing(byId("work-observation-briefing"), row, view);
+    }
+    function renderObservationSnortComparison(target, row, comparison) {
+        if (comparison == null) return;
+        const section = node("section", {className: "observation-intelligence-section"}, node("h4", {text: "Snort 오프라인 규칙 비교 참고"}));
+        try {
+            const data = comparison;
+            requireValue(isObject(data) && data.schema_version === 1 && data.scope === "RETAINED_OBSERVATION_SNORT_OFFLINE_REFERENCE_ONLY" &&
+                ["AVAILABLE", "UNAVAILABLE"].includes(data.status) && data.work_id === row.work_id && data.observation_id === row.context.subject_id &&
+                (data.source_context_sha256 === row.context.source_context_sha256 || data.status === "UNAVAILABLE" && data.source_context_sha256 === null) &&
+                data.binding_scope === "SAME_RULE_REVISION_OFFLINE_REFERENCE" && data.source_review === "NOT_VERIFIED" && data.counts_as_accepted_alert === false &&
+                data.incident_verdict === "UNRESOLVED" && data.model_coverage === "NOT_INCLUDED_IN_EXISTING_AI_INPUT_OR_OUTPUT" &&
+                isObject(data.engine) && data.engine.name === "Snort" && data.engine.version === "3.12.2.0" && data.engine.daq_version === "3.0.27" && data.engine.role === "SECONDARY_OFFLINE_VALIDATION" &&
+                data.actions_created === 0 && data.model_calls === 0 && data.case_verdict_changed === false && Array.isArray(data.approval_requests) && !data.approval_requests.length &&
+                isObject(data.rules) && data.rules.suricata_rev === 3 && data.rules.snort_rev === 1 &&
+                (data.rules.suricata_sid === 9020001 && data.rules.snort_sid === 9100040 || data.rules.suricata_sid === 9020010 && data.rules.snort_sid === 9100041) &&
+                String(row.context.native_facts.observation.sid) === String(data.rules.suricata_sid) && String(row.context.native_facts.observation.rev) === "3" &&
+                isObject(data.evidence) && data.evidence.id === "EV-SNORT-011" && data.evidence.summary_path === "evidence/EV-SNORT-011/summary.json" &&
+                Array.isArray(data.cases) && data.cases.length === (data.status === "AVAILABLE" ? 2 : 0));
+            section.append(node("p", {className: "iw-caption", text: "동일 규칙 개정의 보조 오프라인 참고입니다. 이 업무 경보와 같은 패킷·사건이라는 연결은 확인하지 않았습니다. 기존 AI 입력·출력·검토에는 포함되지 않았습니다."}));
+            if (data.status === "UNAVAILABLE") section.append(node("p", {text: "현재 고정 근거 또는 업무 연결을 확인하지 못했습니다. 결과를 0건이나 탐지 성공으로 바꾸지 않습니다."}));
+            else {
+                requireValue(HASH.test(data.evidence.summary_sha256));
+                const rows = data.cases.map((item, index) => {
+                    requireValue(isObject(item) && item.id === (data.rules.suricata_sid === 9020001 ? ["ssh4", "ssh5"] : ["post9", "post10"])[index] &&
+                        item.threshold_position === (index ? "AT_THRESHOLD" : "BELOW_THRESHOLD") && item.pcap_origin === "RETAINED_RUNTIME_PCAP_PREFIX" &&
+                        item.processing === "OFFLINE_REPLAY" && HASH.test(item.pcap_sha256) && isCount(item.pcap_bytes) && isCount(item.pcap_record_count) &&
+                        item.expected_alert_count === index && item.observed_alert_count === index && item.other_alert_count === 0 && item.native_exit_code === 0 &&
+                        item.other_alert_scope === "OUTSIDE_9100040_AND_9100041" && isCount(item.other_compared_rule_alert_count) &&
+                        isCount(item.total_alert_count) && item.total_alert_count === item.observed_alert_count + item.other_compared_rule_alert_count + item.other_alert_count);
+                    return node("p", {text: `${index ? "임계값 도달" : "임계값 미만"} · PCAP record ${item.pcap_record_count} · 선택 SID 기대/실제 ${item.expected_alert_count}/${item.observed_alert_count} · 전체 경보 ${item.total_alert_count} · 다른 비교 SID 경보 ${item.other_compared_rule_alert_count}`});
+                });
+                section.append(node("p", {text: `Suricata ${data.rules.suricata_sid} rev3 ↔ Snort ${data.rules.snort_sid} rev1`}), ...rows);
+            }
+            section.append(node("p", {className: "iw-caption", text: "SYN 패킷량·로그인 URI POST 요청량의 임계값 비교입니다. PCAP record는 인증 시도/실패 횟수가 아니며 실제 인증 실패·브루트포스·침해·조치 승인으로 확대하지 않습니다."}));
+        } catch { section.append(node("p", {text: "오프라인 비교의 연결 범위를 확인하지 못했습니다. 이 주석만 미확인으로 남기며 기존 조사와 AI 기록은 유지합니다."})); }
+        target.append(section);
     }
     function renderWorkObservationBriefing(target, row, view) {
         if (!target) return;
@@ -4796,11 +4876,15 @@
         }
         const {draft, review, references} = ai.data, briefing = draft.briefing;
         const masking = inputMaskingPanel(draft.model_info); if (masking) target.append(masking);
+        const performance = nativePerformancePanel(draft.model_info); if (performance) target.append(performance);
         const sourceSelectedSummary = draft.context_summary?.summary_method === "SOURCE_DERIVED_SELECTION";
-        target.append(node("div", {className: "ai-draft-summary-heading"}, node("h5", {text: sourceSelectedSummary ? "원천에서 정리한 관측 요약 · 모델 선택" : "모델이 작성한 조사 요약"}),
+        const compactGrounding = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V1";
+        target.append(node("div", {className: "ai-draft-summary-heading"}, node("h5", {text: compactGrounding ? "원천 필드로 정리한 관측 요약 · 선택 ID 해석" : sourceSelectedSummary ? "원천에서 정리한 관측 요약 · 모델 선택" : "모델이 작성한 조사 요약"}),
             node("span", {className: "quiet-badge", text: {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · 로컬 검토", REJECTED: "기각 · 로컬 검토"}[draft.review_status]})),
             node("p", {className: "briefing-summary", text: briefing.summary}), briefingReferenceChips(briefing.summary_refs, references),
-            node("p", {className: "iw-caption", text: "O1은 원천 미검토 관측입니다. 인용은 사실성·자산 동일성·침해 성공의 증명이 아닙니다."}), node("h5", {text: "다음 조사 질문"}));
+            node("p", {className: "iw-caption", text: "O1은 원천 미검토 관측입니다. 인용은 사실성·자산 동일성·침해 성공의 증명이 아닙니다."}));
+        if (compactGrounding) target.append(node("p", {className: "iw-caption", text: "요약·미확인 문장은 제공한 원천 선택 ID를 앱에서 해석했습니다. 아래 두 질문과 이유는 모델이 작성한 원문이며, 앱이 고정 질문으로 대체하지 않았습니다."}));
+        target.append(node("h5", {text: compactGrounding ? "모델이 작성한 두 조사 질문" : "다음 조사 질문"}));
         const questions = node("ol", {className: "briefing-questions"});
         const sourceSelectedContextQuestion = draft.context_summary?.context_question_method === "SOURCE_ROLE_SELECTION";
         briefing.questions.forEach((item, index) => questions.append(node("li", {className: "briefing-question"},

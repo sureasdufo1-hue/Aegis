@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-SNORT-011",
+  "scope": "SNORT_AUTH_VOLUME_OFFLINE_COMPARISON_ONLY",
+  "result": "PASS",
+  "comparison_binding": "SAME_RULE_REVISION_OFFLINE_REFERENCE",
+  "provenance": "ACTUAL_PINNED_ENGINE_PROCESSING_RETAINED_RUNTIME_CAPTURE_PREFIXES_NOT_NEW_TRAFFIC",
+  "started_at_utc": "2026-11-29T03:59:37.654349+00:00",
+  "finished_at_utc": "2026-11-29T03:59:38.792035+00:00",
+  "engine": {
+    "name": "Snort",
+    "version": "3.12.2.0",
+    "libdaq": "3.0.27",
+    "executable_sha256": "1af07c0fb5afb2c614190f61076bf726c75e6e7c4da63d3112017d4674b72811",
+    "rules_loaded": 661,
+    "custom_rules": 14,
+    "builtin_rules": 647,
+    "mode": "OFFLINE_PCAP",
+    "checksum_settings": "UNCHANGED_CANONICAL_BASELINE_NO_K_OVERRIDE",
+    "detect_raw_tcp": false
+  },
+  "original_capture": {
+    "source_evidence_id": "EV-SURI-017",
+    "origin": "HISTORICAL_MEASURED",
+    "bytes": 22217,
+    "record_count": 164,
+    "sha256": "6ffa69254bdd2ea0ecde053f78dbbf7c0b73bb436bf9ef2cdda446c609e52bad",
+    "first_timestamp_utc": "2026-11-29T01:10:15.152846+00:00",
+    "source_modified": false
+  },
+  "source": {
+    "config": {
+      "repository_path": "snort/config/snort.lua",
+      "runtime_path": "/usr/local/etc/snort/snort.lua",
+      "bytes": 4156,
+      "sha256": "d7f848757950e9a2fa350c4c34d6e72fdf3bbc099aaeeff02a32f34ae8b18136"
+    },
+    "rules": {
+      "repository_path": "snort/rules/9100-local.rules",
+      "runtime_path": "/usr/local/etc/snort/rules/9100-local.rules",
+      "bytes": 3828,
+      "sha256": "5de51d0b79f1c8ff9cada2bff4cd3a91d01ce8c663c496473c482d7622ce683b"
+    },
+    "existing_twelve_rule_bytes_preserved": true,
+    "defaults_unchanged_sha256": "080c0ee5d9fdbe55ad0beec9cd406dc719aa87af193bbf768b229be6bd482eba",
+    "deployment_completed": [
+      {
+        "bytes": 3828,
+        "identity": [
+          64512,
+          301017,
+          33188,
+          0,
+          0,
+          1,
+          3828,
+          1795924778261987366,
+          1795924778263987360
+        ],
+        "path": "/usr/local/etc/snort/rules/9100-local.rules",
+        "sha256": "5de51d0b79f1c8ff9cada2bff4cd3a91d01ce8c663c496473c482d7622ce683b"
+      },
+      {
+        "bytes": 4156,
+        "identity": [
+          64512,
+          301018,
+          33188,
+          0,
+          0,
+          1,
+          4156,
+          1795924778264987357,
+          1795924778266987352
+        ],
+        "path": "/usr/local/etc/snort/snort.lua",
+        "sha256": "d7f848757950e9a2fa350c4c34d6e72fdf3bbc099aaeeff02a32f34ae8b18136"
+      }
+    ],
+    "guest_recovery_directory": "/var/lib/soc-lab-ops/snort-auth-20261129-03/backup"
+  },
+  "cases": [
+    {
+      "id": "ssh4",
+      "boundary": "BELOW",
+      "suricata_sid": 9020001,
+      "suricata_rev": 3,
+      "snort_gid": 1,
+      "snort_sid": 9100040,
+      "snort_rev": 1,
+      "pcap": {
+        "origin": "RETAINED_RUNTIME_PCAP_PREFIX",
+        "sha256": "38c909f96b047b525dfb052aae45a8aeab4e6b3559f8e6d08ab18e4393459f59",
+        "bytes": 3212,
+        "record_count": 36,
+        "original_capture_sha256": "6ffa69254bdd2ea0ecde053f78dbbf7c0b73bb436bf9ef2cdda446c609e52bad",
+        "prefix_first_record": 1,
+        "prefix_last_record": 36
+      },
+      "expected_selected_alerts": 0,
+      "actual_selected_alerts": 0,
+      "selected_counts_by_sid": {
+        "9100040": 0,
+        "9100041": 0
+      },
+      "other_alerts": 0,
+      "other_alerts_scope": "OUTSIDE_9100040_AND_9100041",
+      "total_alerts": 0,
+      "native_exit_code": 0,
+      "executed_at_utc": "2026-11-29T03:59:38.341931+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.444333+00:00",
+      "alert_file_present": true,
+      "native_alert_bytes": 0,
+      "native_alert_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "PASS"
+    },
+    {
+      "id": "ssh5",
+      "boundary": "AT",
+      "suricata_sid": 9020001,
+      "suricata_rev": 3,
+      "snort_gid": 1,
+      "snort_sid": 9100040,
+      "snort_rev": 1,
+      "pcap": {
+        "origin": "RETAINED_RUNTIME_PCAP_PREFIX",
+        "sha256": "7208178848c7fab91d373e8bb6726247521245e4d5ad719870c5ec9699c1c7d9",
+        "bytes": 3927,
+        "record_count": 44,
+        "original_capture_sha256": "6ffa69254bdd2ea0ecde053f78dbbf7c0b73bb436bf9ef2cdda446c609e52bad",
+        "prefix_first_record": 1,
+        "prefix_last_record": 44
+      },
+      "expected_selected_alerts": 1,
+      "actual_selected_alerts": 1,
+      "selected_counts_by_sid": {
+        "9100040": 1,
+        "9100041": 0
+      },
+      "other_alerts": 0,
+      "other_alerts_scope": "OUTSIDE_9100040_AND_9100041",
+      "total_alerts": 1,
+      "native_exit_code": 0,
+      "executed_at_utc": "2026-11-29T03:59:38.445395+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.546158+00:00",
+      "alert_file_present": true,
+      "native_alert_bytes": 764,
+      "native_alert_sha256": "a1832c544f5f4b0fba06e08d861a040603da8feb0fbf3b8d27c179cb5bc2b945",
+      "result": "PASS"
+    },
+    {
+      "id": "post9",
+      "boundary": "BELOW",
+      "suricata_sid": 9020010,
+      "suricata_rev": 3,
+      "snort_gid": 1,
+      "snort_sid": 9100041,
+      "snort_rev": 1,
+      "pcap": {
+        "origin": "RETAINED_RUNTIME_PCAP_PREFIX",
+        "sha256": "eb9f3d75736a9574a4776bdeb33ddf9cf37b7a204b6f22f0f2aa2483df42082b",
+        "bytes": 20388,
+        "record_count": 152,
+        "original_capture_sha256": "6ffa69254bdd2ea0ecde053f78dbbf7c0b73bb436bf9ef2cdda446c609e52bad",
+        "prefix_first_record": 1,
+        "prefix_last_record": 152
+      },
+      "expected_selected_alerts": 0,
+      "actual_selected_alerts": 0,
+      "selected_counts_by_sid": {
+        "9100040": 1,
+        "9100041": 0
+      },
+      "other_alerts": 0,
+      "other_alerts_scope": "OUTSIDE_9100040_AND_9100041",
+      "total_alerts": 1,
+      "native_exit_code": 0,
+      "executed_at_utc": "2026-11-29T03:59:38.546630+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.660032+00:00",
+      "alert_file_present": true,
+      "native_alert_bytes": 764,
+      "native_alert_sha256": "a1832c544f5f4b0fba06e08d861a040603da8feb0fbf3b8d27c179cb5bc2b945",
+      "result": "PASS"
+    },
+    {
+      "id": "post10",
+      "boundary": "AT",
+      "suricata_sid": 9020010,
+      "suricata_rev": 3,
+      "snort_gid": 1,
+      "snort_sid": 9100041,
+      "snort_rev": 1,
+      "pcap": {
+        "origin": "RETAINED_RUNTIME_PCAP_PREFIX",
+        "sha256": "6ffa69254bdd2ea0ecde053f78dbbf7c0b73bb436bf9ef2cdda446c609e52bad",
+        "bytes": 22217,
+        "record_count": 164,
+        "original_capture_sha256": "6ffa69254bdd2ea0ecde053f78dbbf7c0b73bb436bf9ef2cdda446c609e52bad",
+        "prefix_first_record": 1,
+        "prefix_last_record": 164
+      },
+      "expected_selected_alerts": 1,
+      "actual_selected_alerts": 1,
+      "selected_counts_by_sid": {
+        "9100040": 1,
+        "9100041": 1
+      },
+      "other_alerts": 0,
+      "other_alerts_scope": "OUTSIDE_9100040_AND_9100041",
+      "total_alerts": 2,
+      "native_exit_code": 0,
+      "executed_at_utc": "2026-11-29T03:59:38.660874+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.758734+00:00",
+      "alert_file_present": true,
+      "native_alert_bytes": 1536,
+      "native_alert_sha256": "27dd5131c77c871eab74cb589720d7d4c9aa6558eff1642ff58a89ac85ebe834",
+      "result": "PASS"
+    }
+  ],
+  "native_commands": [
+    {
+      "id": "version",
+      "command": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "-V"
+      ],
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "started_at_utc": "2026-11-29T03:59:37.691689+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.199297+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 591,
+      "stderr_bytes": 0,
+      "packet_counters": {},
+      "total_rules_loaded": null
+    },
+    {
+      "id": "candidate-T",
+      "command": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "-c",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/candidate/snort.lua",
+        "--lua",
+        "ips.include='/var/lib/soc-lab-ops/snort-auth-20261129-03/candidate/rules/9100-local.rules'",
+        "-T",
+        "-l",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/logs/candidate-T"
+      ],
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "started_at_utc": "2026-11-29T03:59:38.199571+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.262071+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "7ae8f99f2b62fcac4a25b04d73e52b49ed11df7167052f7d3504d4f5afb10d86",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2297,
+      "stderr_bytes": 0,
+      "packet_counters": {},
+      "total_rules_loaded": 661
+    },
+    {
+      "id": "canonical-T",
+      "command": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "-c",
+        "/usr/local/etc/snort/snort.lua",
+        "-T",
+        "-l",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/logs/canonical-T"
+      ],
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "started_at_utc": "2026-11-29T03:59:38.269088+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.341760+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "fb8c76a3d8db05f229e2d549df623f8f5d910c056b3fefbe4aaec015ef28fd78",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2132,
+      "stderr_bytes": 0,
+      "packet_counters": {},
+      "total_rules_loaded": 661
+    },
+    {
+      "id": "ssh4",
+      "command": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "-c",
+        "/usr/local/etc/snort/snort.lua",
+        "-r",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/inputs/snort-auth-ssh4.pcap",
+        "-l",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/logs/ssh4"
+      ],
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "started_at_utc": "2026-11-29T03:59:38.341931+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.444333+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "d00f72810def39e31a6673a67a91fea14eb4795ec15f04fdcd2d354c0f03fcfd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 28522,
+      "stderr_bytes": 0,
+      "packet_counters": {
+        "received": 36,
+        "analyzed": 36
+      },
+      "total_rules_loaded": 661
+    },
+    {
+      "id": "ssh5",
+      "command": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "-c",
+        "/usr/local/etc/snort/snort.lua",
+        "-r",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/inputs/snort-auth-ssh5.pcap",
+        "-l",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/logs/ssh5"
+      ],
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "started_at_utc": "2026-11-29T03:59:38.445395+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.546158+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "f673fd67afc4ae821a01a732ef725d1cd9c01a35fc21a1d2f93fbe5e07df37f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 28610,
+      "stderr_bytes": 0,
+      "packet_counters": {
+        "received": 44,
+        "analyzed": 44
+      },
+      "total_rules_loaded": 661
+    },
+    {
+      "id": "post9",
+      "command": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "-c",
+        "/usr/local/etc/snort/snort.lua",
+        "-r",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/inputs/snort-auth-post9.pcap",
+        "-l",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/logs/post9"
+      ],
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "started_at_utc": "2026-11-29T03:59:38.546630+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.660032+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "83bc591fb65ed35d272e975fd69fd78e17406440bfd9138cb22ac9815cd610fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 29212,
+      "stderr_bytes": 0,
+      "packet_counters": {
+        "received": 152,
+        "analyzed": 152
+      },
+      "total_rules_loaded": 661
+    },
+    {
+      "id": "post10",
+      "command": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "-c",
+        "/usr/local/etc/snort/snort.lua",
+        "-r",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/inputs/snort-auth-post10.pcap",
+        "-l",
+        "/var/lib/soc-lab-ops/snort-auth-20261129-03/logs/post10"
+      ],
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "LD_LIBRARY_PATH": "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "started_at_utc": "2026-11-29T03:59:38.660874+00:00",
+      "finished_at_utc": "2026-11-29T03:59:38.758734+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "b0fd72a27793aac23e78cd959434f0cd8ab02d4e74a92e636844085258f5ffa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 29224,
+      "stderr_bytes": 0,
+      "packet_counters": {
+        "received": 164,
+        "analyzed": 164
+      },
+      "total_rules_loaded": 661
+    }
+  ],
+  "failures_preserved": [
+    {
+      "attempt": 1,
+      "result": "BLOCKED",
+      "error_code": "SNORT_EXECUTABLE_CHANGED",
+      "deployment_attempted": [],
+      "deployment_completed": [],
+      "native_command_count": 0,
+      "private_receipt_sha256": "af054d46ddbcf13d4ed26e3588f7190c892543116a55f8acd977322da8d64633"
+    },
+    {
+      "attempt": 2,
+      "result": "BLOCKED",
+      "error_code": "NATIVE_COMMAND_FAILED_version",
+      "deployment_attempted": [],
+      "deployment_completed": [],
+      "native_command_count": 1,
+      "private_receipt_sha256": "711be82b88715d6191922f787c4685cb6e701fcfd486b0c610eeae90dfea450f"
+    }
+  ],
+  "protection": {
+    "before_guard": "PASS",
+    "after_guard": "PASS",
+    "six_checks_before_after": true,
+    "state_sha256": "3dd3e24b5b7c59f24d30c761f564c31d56d13d9d57738425a0ce2247f333491d",
+    "state_unchanged": true,
+    "mode": "ONLINE",
+    "generation": 23,
+    "phase": "finalized",
+    "armed": false,
+    "suricata_process_before": {
+      "boot_id": "c5747480-9d6a-4ff5-a7e0-293865a7b9e6",
+      "controller_sha256": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+      "guard_state_sha256": "3dd3e24b5b7c59f24d30c761f564c31d56d13d9d57738425a0ce2247f333491d",
+      "pid": 1605,
+      "start_monotonic": "207517165",
+      "start_ticks": 20751
+    },
+    "suricata_process_after": {
+      "boot_id": "c5747480-9d6a-4ff5-a7e0-293865a7b9e6",
+      "controller_sha256": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+      "guard_state_sha256": "3dd3e24b5b7c59f24d30c761f564c31d56d13d9d57738425a0ce2247f333491d",
+      "pid": 1605,
+      "start_monotonic": "207517165",
+      "start_ticks": 20751
+    }
+  },
+  "new_traffic": 0,
+  "suricata_changes": 0,
+  "vm_or_firewall_changes": 0,
+  "version_changes": 0,
+  "model_calls": 0,
+  "actions_created": 0,
+  "approval_requests": [],
+  "limitations": [
+    "The four files are exact prefixes of one retained Sensor capture; they are not four independent live runs.",
+    "POST prefixes contain the five SSH flows too; target HTTP0 does not mean total alerts0.",
+    "other_alerts excludes both new counterpart SIDs; cumulative counts are shown separately.",
+    "SSH SYN packet and HTTP request volume are not authentication failure, brute force, credential compromise or host identity proof.",
+    "HTTP Snort alert is stream_tcp; native pkt_num is not asserted to be a PCAP ordinal or the same Suricata alert packet.",
+    "Finite 4/5 and9/10 boundaries do not establish all timing boundaries, retransmission behavior, encrypted HTTP visibility or engine equivalence.",
+    "Source remains NOT_VERIFIED, accepted alert false and incident UNRESOLVED; this comparison issues no AI review, operational approval or global gate change."
+  ],
+  "private_native_receipt": {
+    "relative_path": "runtime/auth-live-reload-2026-11-29/snort-auth-native-03.json",
+    "sha256": "c6925128d52d3c3108f42044d39a5997dbd75310445343eb5aacb7a8e85d6a1e"
+  },
+  "global_gates_changed": false
+}
