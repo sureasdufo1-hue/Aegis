@@ -199,7 +199,8 @@ class OllamaProvider(BaseLLMProvider):
             completed_response = True
             response_text = result["response"]
             inspect_model_output(response_text, completed=True,
-                                 identity_verified=after.get("model_identity_verified") is True)
+                                 identity_verified=after.get("model_identity_verified") is True,
+                                 allowed_tokens=())
             parsed = _strict_json(response_text)
             _need(type(parsed) is dict and parsed.get("incident_id") == incident_id and
                   not {"model_info", "generated_at"}.intersection(parsed), "INCIDENT_OR_EXECUTION_METADATA_REJECTED")

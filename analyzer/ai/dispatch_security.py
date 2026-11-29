@@ -1,8 +1,8 @@
 """Bounded dispatch inspection, not a complete authenticated AI gateway.
 
 Inspection never rewrites an already fingerprinted source or payload. The
-approved PII MASK policy needs explicit prepared-context tokenization; until a
-caller supplies that preparation, a MASK result fails closed without dispatch.
+approved PII MASK policy uses explicit prepared-context tokenization. A caller
+without that preparation fails closed on a MASK result without dispatch.
 Pattern/registry checks do not establish semantic/NER coverage or SIEM audit.
 """
 from __future__ import annotations
@@ -45,6 +45,8 @@ _OUTPUT_HAZARD = re.compile(
     r"\bformat\s+[a-z]:", re.IGNORECASE)
 _ENCODED = re.compile(r"(?<![A-Za-z0-9+/])(?:[A-Za-z0-9+/]{16,4096}={0,2})(?![A-Za-z0-9+/=])")
 _HEX = re.compile(r"(?<![A-Za-z0-9])(?:[a-fA-F0-9]{2}){8,2048}(?![A-Za-z0-9])")
+_PII_TOKEN = re.compile(r"\[PII_[^\]\r\n]{1,80}\]")
+_ISSUED_TOKEN = re.compile(r"\[PII_[A-Z]+_[1-9][0-9]{0,3}\]\Z")
 
 
 class SecurityInspectionRejected(ValueError):
@@ -201,6 +203,27 @@ def inspect_payload_input(payload, *, input_sha256=None):
     return _inspect(text, phase="INPUT", input_sha256=input_sha256)
 
 
-def inspect_model_output(text, *, input_sha256=None, completed=True, identity_verified=True):
-    return _inspect(text, phase="OUTPUT", input_sha256=input_sha256,
-                    completed=completed, identity_verified=identity_verified)
+def inspect_model_output(text, *, input_sha256=None, completed=True, identity_verified=True,
+                         allowed_tokens=None):
+    audit = _inspect(text, phase="OUTPUT", input_sha256=input_sha256,
+                     completed=completed, identity_verified=identity_verified)
+    # The digest-only transport has no prepared-context authority. Concrete
+    # generators supply the exact issued set before returning/persisting text.
+    if allowed_tokens is not None:
+        if (type(allowed_tokens) not in (tuple, list) or len(allowed_tokens) > 64 or
+                any(type(token) is not str or not _ISSUED_TOKEN.fullmatch(token) for token in allowed_tokens) or
+                len(set(allowed_tokens)) != len(allowed_tokens)):
+            _deny(audit, "DLP_TOKEN_SCOPE_INVALID")
+        try:
+            variants = _variants(text)
+            present = {token for value in variants for token in _PII_TOKEN.findall(value)}
+        except Exception:  # noqa: BLE001 - Decoding failure cannot bypass token scope.
+            _deny(audit, "INSPECTION_UNAVAILABLE")
+        if not present <= set(allowed_tokens):
+            _deny(audit, "DLP_TOKEN_SCOPE_INVALID")
+        for value in variants:
+            for token in allowed_tokens:
+                value = value.replace(token, "")
+            if "[PII_" in value:
+                _deny(audit, "DLP_TOKEN_SCOPE_INVALID")
+    return audit

@@ -42,7 +42,7 @@ from dashboard.console_data import (
 )
 from dashboard.console_live import ConsoleLiveError, EventCommitment, LiveConsoleAdapter
 from dashboard.received_observations import observation_context, received_snapshot
-from dashboard.observation_briefing import ObservationBriefingController
+from dashboard.observation_briefing import ObservationBriefingController, append_observation_knowledge_markdown
 from dashboard.observation_intelligence import build_observation_intelligence
 from dashboard.observation_report import append_observation_intelligence
 from dashboard.retained_cases import ReviewedRetainedCases, RetainedCaseError, RetainedCaseNotFound
@@ -2920,6 +2920,34 @@ def observation_work_briefing(work_id: str, request: Request):
         raise HTTPException(503, "OBSERVATION_BRIEFING_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
 
 
+class ObservationKnowledgeSelectionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    expected_revision: StrictInt = Field(ge=1)
+    expected_selection_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+    publication_id: Literal["auth-observation-boundary-v1"] | None
+
+
+@app.get("/api/console/investigation-work/{work_id}/ai-briefing/knowledge")
+def observation_work_knowledge(work_id: str, request: Request):
+    _local_collection_read_guard(request)
+    try:
+        return JSONResponse(_OBSERVATION_BRIEFINGS.knowledge(work_id), headers=CONSOLE_HEADERS)
+    except (HTTPException, WorkUnavailable, OSError, ValueError, TypeError, KeyError, RuntimeError):
+        raise HTTPException(503, "OBSERVATION_KNOWLEDGE_SELECTION_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+
+@app.post("/api/console/investigation-work/{work_id}/ai-briefing/knowledge")
+def select_observation_work_knowledge(work_id: str, body: ObservationKnowledgeSelectionRequest, request: Request):
+    _require_local_case_review(request)
+    try:
+        result = _OBSERVATION_BRIEFINGS.select_knowledge(work_id, **body.model_dump())
+        return JSONResponse(result, headers=CONSOLE_HEADERS)
+    except (CaseBriefingBusy, CaseBriefingChanged):
+        raise HTTPException(409, "OBSERVATION_KNOWLEDGE_SELECTION_CHANGED", headers=CONSOLE_HEADERS) from None
+    except (HTTPException, WorkUnavailable, OSError, ValueError, TypeError, KeyError, RuntimeError):
+        raise HTTPException(503, "OBSERVATION_KNOWLEDGE_SELECTION_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+
 @app.post("/api/console/investigation-work/{work_id}/ai-briefing")
 def generate_observation_work_briefing(work_id: str, body: CaseBriefingGenerateRequest, request: Request):
     _require_local_case_review(request)
@@ -2987,8 +3015,9 @@ def _observation_work_report(work_id, markdown):
 
 _WORK_CONSOLE.observation_report = _observation_work_report
 def _observation_work_security_report(work_id, markdown):
-    return append_security_inspection_markdown(markdown,
+    report = append_security_inspection_markdown(markdown,
         {"security_inspection": _OBSERVATION_BRIEFINGS.security_inspection(work_id)})
+    return append_observation_knowledge_markdown(report, _OBSERVATION_BRIEFINGS.recorded_knowledge(work_id))
 
 
 _WORK_CONSOLE.observation_report_final = _observation_work_security_report

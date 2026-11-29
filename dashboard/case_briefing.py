@@ -17,6 +17,7 @@ from analyzer.ai.investigation_briefing import (
     preflight_briefing_input,
     prepare_briefing,
 )
+from analyzer.ai.masked_preparation import validate_masking_metadata
 from analyzer.investigation import _md
 from dashboard.case_ai_review import CaseAIReviewStore, canonical_draft_sha256
 
@@ -51,6 +52,15 @@ SECURITY_REASONS = {
     "DLP_SECRET_BLOCKED": "승인된 정책에 따라 비밀 정보의 모델 전송을 차단했습니다.",
     "DLP_BULK_PII_BLOCKED": "승인된 정책에 따라 대량 개인정보의 모델 전송을 차단했습니다.",
     "DLP_MASK_PREPARATION_REQUIRED": "개인정보 마스킹 입력 준비가 완료되지 않아 전송하지 않았습니다.",
+    "DLP_TOKEN_SCOPE_INVALID": "이번 입력에서 발급하지 않은 개인정보 토큰이 출력되어 수용하지 않았습니다.",
+    "DLP_MASK_BOUNDS_EXCEEDED": "마스킹할 자료가 허용된 크기나 깊이를 벗어났습니다.",
+    "DLP_MASK_INPUT_INVALID": "마스킹 준비 자료의 형식을 확인하지 못했습니다.",
+    "DLP_MASK_TOKEN_COLLISION": "원 자료에 예약된 개인정보 토큰이 있어 새 입력을 준비하지 않았습니다.",
+    "DLP_MASK_PAYLOAD_INVALID": "마스킹할 실제 모델 입력을 구성하지 못했습니다.",
+    "DLP_MASK_METADATA_INVALID": "마스킹 정책과 토큰의 결속 정보를 확인하지 못했습니다.",
+    "DLP_MASK_PROTECTED_FIELD": "근거 식별값의 개인정보를 원 신원을 바꾸면서 전송할 수 없습니다.",
+    "DLP_MASK_REBUILD_INVALID": "마스킹된 입력과 선택지를 일관되게 준비하지 못했습니다.",
+    "DLP_MASK_PREPARATION_UNAVAILABLE": "개인정보 마스킹 준비를 완료하지 못해 전송하지 않았습니다.",
 }
 
 
@@ -203,14 +213,24 @@ class CaseBriefingService:
 
     def _preflight_generation(self, case_id):
         """Inspect the exact prepared input before any generation state changes."""
-        prepared = self._prepare(case_id)
         try:
+            prepared = self._prepare(case_id)
             self._inspect_generation_input(prepared)
         except SecurityInspectionRejected as error:
             with self._lock:
                 self._security_inspections[case_id] = security_inspection_annotation(error.audit)
             raise
         return prepared
+
+    def _require_current_input(self, case_id, expected_sha256):
+        try:
+            current = self._prepare(case_id)
+        except SecurityInspectionRejected:
+            # A new source refusal after dispatch is a context change, not
+            # evidence that the completed model attempt was never dispatched.
+            raise CaseBriefingChanged("CASE_BRIEFING_CONTEXT_CHANGED") from None
+        if current["input_sha256"] != expected_sha256:
+            raise CaseBriefingChanged("CASE_BRIEFING_CONTEXT_CHANGED")
 
     def _claim_generation(self, case_id):
         with self._lock:
@@ -226,9 +246,7 @@ class CaseBriefingService:
         try:
             with self._provider_session() as provider:
                 result = self._generate_prepared(provider, prepared)
-                current = self._prepare(case_id)
-                if current["input_sha256"] != prepared["input_sha256"]:
-                    raise CaseBriefingChanged("CASE_BRIEFING_CONTEXT_CHANGED")
+                self._require_current_input(case_id, prepared["input_sha256"])
                 identity = result["model_info"]["runtime_identity"]
                 _need(type(identity) is dict and re.fullmatch(
                     r"[a-f0-9]{64}", identity.get("proof_sha256", "")))
@@ -246,8 +264,7 @@ class CaseBriefingService:
                 draft["draft_sha256"] = canonical_draft_sha256(
                     draft, allowed_case_ids=self.case_ids)
             with self._lock:
-                if self._prepare(case_id)["input_sha256"] != prepared["input_sha256"]:
-                    raise CaseBriefingChanged("CASE_BRIEFING_CONTEXT_CHANGED")
+                self._require_current_input(case_id, prepared["input_sha256"])
                 self._drafts[case_id] = draft
                 self._security_inspections.pop(case_id, None)
                 self._inflight.discard(case_id)
@@ -310,6 +327,15 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
     for row in result["questions"]:
         lines.extend(["- " + _md(row["question"]), "  - 이유: " + _md(row["reason"]),
                       "  - 근거: " + _md(", ".join(row["evidence_refs"]))])
+    if info.get("input_masking") is not None:
+        masking = validate_masking_metadata({"ai_input_masking": info["input_masking"]})
+        masking_scope = (f"전송 준비의 개인정보 {masking['request_pii_count']}개 위치를 토큰으로 가렸습니다. "
+                         if masking["request_pii_count"] else
+                         "모델 전송에 포함되지 않는 참고 표시의 개인정보를 가렸습니다. ")
+        lines.extend(["", "### 모델 입력의 개인정보 보호", "",
+            masking_scope + f"준비 복사본의 토큰 {masking['token_count']}개를 사용하며 원문 자동 복원은 제공하지 않습니다.",
+            "정책: " + _md(masking["policy_version"]),
+            "근거 식별자·원천 해시·판정·AI 검토·조치 승인은 별도로 유지됩니다."])
     lines.extend(["", "### 미확인", ""])
     lines.extend("- " + _md(value) for value in result["unknowns"])
     lines.extend(["", "### 사용한 근거와 검토 참고 지식", ""])

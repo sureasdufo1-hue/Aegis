@@ -20,6 +20,12 @@ from analyzer.ai.dispatch_security import (
     inspect_payload_input,
     inspect_prepared_input,
 )
+from analyzer.ai.masked_preparation import (
+    issued_mask_tokens,
+    mask_briefing_input,
+    validate_masked_projection,
+    validate_masking_metadata,
+)
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
 from analyzer.ai.rag.retriever import KnowledgeRetriever
 from analyzer.ai.rag.reviewed_registry import ACCESS_SCOPE, build_reviewed_retriever
@@ -390,13 +396,16 @@ def prepare_briefing(detail: dict, related_view: dict,
                 "access_scope": ACCESS_SCOPE})
         context = {"selected_case": selected, "related_cases": related, "reviewed_knowledge": knowledge}
         _need(len(_json(context)) <= 18000)
+        context, references = mask_briefing_input(context, references,
+            payload_builder=lambda ctx, refs: _generation_payload(
+                {"context": ctx, "references": refs}, "PREPARATION_ONLY"))
         prepared = {"case_id": case_id, "version": VERSION, "context": context,
             "references": references, "input_sha256": _fingerprint(context, references),
             "knowledge_status": "REVIEWED_REFERENCES_AVAILABLE" if knowledge else "NO_APPLICABLE_REVIEWED_KNOWLEDGE",
             "model_executed": False}
         _need(len(_json(prepared)) <= 65536)
         return prepared
-    except BriefingUnavailable:
+    except (BriefingUnavailable, SecurityInspectionRejected):
         raise
     except (KeyError, TypeError, ValueError, OSError, UnicodeError):
         raise BriefingUnavailable("AI_BRIEFING_INPUT_INVALID") from None
@@ -407,6 +416,9 @@ def _validate_prepared(prepared: dict) -> None:
           prepared.get("model_executed") is False and type(prepared.get("context")) is dict and
           type(prepared.get("references")) is list and 1 <= len(prepared["references"]) <= 6)
     refs = prepared["references"]
+    validate_masked_projection(prepared["context"], refs,
+        payload_builder=lambda ctx, rows: _generation_payload(
+            {"context": ctx, "references": rows}, "PREPARATION_ONLY"))
     _need(all(type(row) is dict and type(row.get("id")) is str and _ALIAS.fullmatch(row["id"])
               and type(row.get("kind")) is str and row["kind"] in _KINDS and type(row.get("sha256")) is str and
               _HASH.fullmatch(row["sha256"]) for row in refs))
@@ -530,7 +542,8 @@ def generate_briefing(provider: OllamaProvider, prepared: dict) -> dict:
         completed = True
         raw_output = native["response"]
         inspect_model_output(raw_output, input_sha256=prepared["input_sha256"],
-                             completed=True, identity_verified=True)
+                             completed=True, identity_verified=True,
+                             allowed_tokens=issued_mask_tokens(prepared["context"]))
         output = _normalize_native(_strict_json(raw_output), prepared)
         counters = {}
         for name in ("eval_count", "prompt_eval_count", "eval_duration", "prompt_eval_duration"):
@@ -541,6 +554,8 @@ def generate_briefing(provider: OllamaProvider, prepared: dict) -> dict:
             "provider": provider.provider_name, "model_name": provider.model_name,
             "model_executed": True, "is_mock": False, "model_identity_verified": True,
             "runtime_identity": after, "input_sha256": prepared["input_sha256"],
+            **({"input_masking": validate_masking_metadata(prepared["context"])}
+               if "ai_input_masking" in prepared["context"] else {}),
             "generation_mode": "ROLE_STRUCTURED_GROUNDED_KOREAN_BRIEFING_DRAFT",
             "output_adapter": "STRUCTURAL_FIELD_PROJECTION_NO_TEXT_REWRITE",
             "tokens_used": counters["eval_count"], "prompt_tokens": counters["prompt_eval_count"],

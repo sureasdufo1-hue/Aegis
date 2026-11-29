@@ -2,7 +2,9 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
-후행 [AI 호출 보호·명시 교훈 전달](AI_DISPATCH_SECURITY_EXECUTION_2026-11-29.md)은 승인 ADR-020의 검사 구성요소·최종 payload preflight·typed403/기존 검토 보존과 미래 schema2 digest-only 영수증을 연결했다. 실제 별도 입력1회(약238초)·기존8업무/보호11파일·자산 보고서 보존을 확인했다. 새 auth 교훈은30일의 독립 publication으로 명시 선택할 수 있으며 기본 controller 선택·기존 입력/검토는 유지한다. 실제 MASK prepared/전송·전체 gateway/NER/영속 감사·E2E는 미인수이고 정식10/4와 이전 FAIL은 유지한다.
+현재 [PII 마스킹 준비·교훈 선택](AI_MASKED_PREPARATION_EXECUTION_2026-11-29.md)은 세 AI 브리핑의 허용 문장 마스킹과 새 입력 지문·발급 토큰 검증, 인증 업무의 검토 교훈 선택/해제·기간·보고서·재시작 보존을 제공한다. 실제 합성 이메일의 고정 모델1회에서 마스킹 왕복을 확인했으나 요약의 근거 없는 HTTP 요청 단정은 FAIL로 남기고 저장 전 거부를 추가했다. 자동 원문 복원·범용 의미 정확도·95초 지연의15초 SLA·새 D1 운영 AI 출력은 미인수다. 모델 없는 기본 실행·기존 조사/검토·정식10/4는 유지한다.
+
+이전 [AI 호출 보호·명시 교훈 전달](AI_DISPATCH_SECURITY_EXECUTION_2026-11-29.md) 단계는 승인 ADR-020의 검사 구성요소·최종 payload preflight·typed403/기존 검토 보존과 미래 schema2 digest-only 영수증을 연결했다. 실제 별도 입력1회(약238초)·기존8업무/보호11파일·자산 보고서 보존을 확인했다. 당시 새 auth 교훈은30일의 독립 publication으로 등록했으며 기본 controller 선택·기존 입력/검토를 유지했다. 그 시점의 실제 MASK prepared/전송·전체 gateway/NER/영속 감사·E2E는 미인수였고 정식10/4와 이전 FAIL을 유지했다.
 
 후행 [승인15분 상관창·CLI 출처 분리](CORRELATION_WINDOW_EXECUTION_2026-11-29.md)는 기존 엔진/CLI/API/telemetry의30·60분 차이를900초로 정합화했다. 최종138개 합성 영향 검사와 표준 재기동 후 기존22개 journal·자산 보고서 보존을 확인했으며 실제 현재 자동 상관·AI/전체 E2E 인수는 별도다. [Core 인수 대응](../05-testing/CORE_ACCEPTANCE_RECONCILIATION_2026-11-29.md)은 이미 전달된 튜닝 commit·auth r3와 아직 남은 전체 조건을 구분한다. 정식10/4와 이전 FAIL은 유지한다.
 

@@ -6,6 +6,7 @@ evidence of a currently running model or reviewed source provenance.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -13,6 +14,7 @@ import stat
 import threading
 import uuid
 from copy import deepcopy
+from datetime import UTC, datetime
 from pathlib import Path
 
 from analyzer.ai.observation_briefing import (
@@ -29,6 +31,12 @@ from analyzer.ai.providers.activation import (
     VERSION,
 )
 from analyzer.ai.providers.ollama_provider import _strict_json
+from analyzer.ai.rag.observation_publication import (
+    DOCUMENT_ID,
+    PUBLICATION_ID,
+    PUBLICATION_SHA256,
+    select_observation_publication,
+)
 from dashboard.case_ai_review import (
     CaseAIReviewStore,
     _identity,
@@ -45,6 +53,8 @@ from dashboard.case_briefing import (
 )
 
 MAX_CACHE_BYTES = 256 * 1024
+_UNSET = object()
+KNOWLEDGE_SCOPE = "EXPLICIT_OBSERVATION_KNOWLEDGE_SELECTION_ONLY"
 
 
 class _DraftCache:
@@ -64,7 +74,7 @@ class _DraftCache:
               _same_named_fd(path.lstat(), after) and len(raw) == after.st_size, "OBSERVATION_CACHE_CHANGED")
         return _strict_json(raw.decode("utf8")), _identity(before)
 
-    def _write(self, path, value, *, immutable=False):
+    def _write(self, path, value, *, immutable=False, expected=_UNSET):
         self.guard._check_parents()
         raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
         _need(len(raw) <= MAX_CACHE_BYTES, "OBSERVATION_CACHE_LIMIT")
@@ -80,6 +90,8 @@ class _DraftCache:
                 previous, prior_identity = self._read(path)
             except FileNotFoundError:
                 previous, prior_identity = None, None
+            if expected is not _UNSET and previous != expected:
+                raise CaseBriefingChanged("OBSERVATION_KNOWLEDGE_SELECTION_CHANGED")
             if immutable and previous is not None:
                 _need(previous == value, "OBSERVATION_CACHE_IMMUTABLE_COLLISION")
                 return
@@ -286,8 +298,116 @@ class ObservationBriefingController:
                 self._services[work_id] = ObservationBriefingService(work_id=work_id,
                     observation_id=context["subject_id"], intelligence_loader=lambda: self.intelligence_loader(work_id),
                     review_directory=self.directory, provider_session=self.provider_session,
-                    knowledge_selector=self.knowledge_selector)
+                    knowledge_selector=self._selected_knowledge)
             return self._services[work_id], work
+
+    @staticmethod
+    def _selection_path(service):
+        return service.cache.directory / (service.work_id + "-knowledge.json")
+
+    def _selection_state(self, service, work):
+        value = None
+        if service.cache is not None:
+            try:
+                value, _identity = service.cache._read(self._selection_path(service))
+            except FileNotFoundError:
+                pass
+        if value is not None:
+            keys = {"schema_version", "work_id", "source_context_sha256", "selection_revision", "publication_id",
+                    "publication_sha256", "document_sha256", "selected_at_utc"}
+            _need(type(value) is dict and set(value) == keys and type(value["schema_version"]) is int and value["schema_version"] == 1 and
+                  value["work_id"] == work["work_id"] and type(value["selection_revision"]) is int and
+                  1 <= value["selection_revision"] <= 128 and
+                  type(value["source_context_sha256"]) is str and re.fullmatch(r"[a-f0-9]{64}", value["source_context_sha256"]) and
+                  value["publication_id"] in {None, PUBLICATION_ID}, "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
+            for key in ("publication_sha256", "document_sha256"):
+                _need((value[key] is None if value["publication_id"] is None else
+                       type(value[key]) is str and re.fullmatch(r"[a-f0-9]{64}", value[key])), "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
+            stamp = datetime.fromisoformat(value["selected_at_utc"])
+            _need(stamp.tzinfo is not None and stamp.utcoffset() is not None, "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
+        basis = value if value is not None else {"schema_version": 1, "work_id": work["work_id"],
+            "source_context_sha256": work["context"]["source_context_sha256"], "selection_revision": 0,
+            "publication_id": None, "publication_sha256": None, "document_sha256": None, "selected_at_utc": None}
+        digest = hashlib.sha256(json.dumps(basis, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        return value, digest
+
+    def _publication(self, work, observation):
+        return select_observation_publication(work["work_id"], observation, allowed_work_ids=(work["work_id"],))
+
+    def _selected_knowledge(self, work_id, observation):
+        service = self._services[work_id]
+        work = self.work_loader(work_id)
+        state, _digest = self._selection_state(service, work)
+        if state is None or state["publication_id"] is None:
+            return self.knowledge_selector(work_id, observation) if self.knowledge_selector is not None else None
+        publication = self._publication(work, observation)
+        if (state["source_context_sha256"] != work["context"]["source_context_sha256"] or
+                state["publication_sha256"] != PUBLICATION_SHA256 or
+                publication["document_sha256"] != state["document_sha256"] or publication["status"] != "AVAILABLE"):
+            raise CaseBriefingChanged("OBSERVATION_SELECTED_KNOWLEDGE_UNAVAILABLE")
+        return publication
+
+    def _knowledge_view(self, service, work):
+        state, digest = self._selection_state(service, work)
+        observation = self.intelligence_loader(work["work_id"])["observation"]
+        publication = self._publication(work, observation)
+        selected = state is not None and state["publication_id"] is not None
+        stale = selected and (state["source_context_sha256"] != work["context"]["source_context_sha256"] or
+            state["publication_sha256"] != PUBLICATION_SHA256 or state["document_sha256"] != publication["document_sha256"])
+        return {"schema_version": 1, "scope": KNOWLEDGE_SCOPE, "work_id": work["work_id"], "work_revision": work["revision"],
+            "source_context_sha256": work["context"]["source_context_sha256"], "selection_sha256": digest,
+            "selected_publication_id": PUBLICATION_ID if selected else None,
+            "selection_status": "STALE" if stale else "SELECTED" if selected else "NOT_SELECTED",
+            "publication_id": PUBLICATION_ID, "publication_status": publication["status"],
+            "document_id": DOCUMENT_ID, "document_sha256": publication["document_sha256"],
+            "review": publication["review"], "validity": publication["validity"],
+            "writable": service.cache is not None and work["status"] != "CLOSED" and not service._inflight and
+                        observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY" and observation.get("rule_id") == "5760",
+            "authenticated_approval": False, "model_calls": 0, "actions_created": 0, "approval_requests": []}
+
+    def knowledge(self, work_id):
+        service, work = self._service(work_id)
+        with service._lock:
+            return self._knowledge_view(service, work)
+
+    def recorded_knowledge(self, work_id):
+        """No default lookup or report annotation before a saved explicit choice."""
+        service = self._services.get(work_id)
+        if service is None:
+            return None
+        work = self.work_loader(work_id)
+        state, _digest = self._selection_state(service, work)
+        return None if state is None else self._knowledge_view(service, work)
+
+    def select_knowledge(self, work_id, *, expected_revision, expected_selection_sha256, publication_id):
+        service, work = self._service(work_id)
+        with service._lock:
+            if service._inflight or work["status"] == "CLOSED" or work["revision"] != expected_revision:
+                raise CaseBriefingChanged("OBSERVATION_KNOWLEDGE_SELECTION_CHANGED")
+            _need(service.cache is not None and publication_id in {None, PUBLICATION_ID}, "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
+            before, digest = self._selection_state(service, work)
+            if digest != expected_selection_sha256:
+                raise CaseBriefingChanged("OBSERVATION_KNOWLEDGE_SELECTION_CHANGED")
+            view = self._knowledge_view(service, work)
+            _need(view["writable"], "OBSERVATION_KNOWLEDGE_SELECTION_NOT_WRITABLE")
+            if publication_id is not None and view["publication_status"] != "AVAILABLE":
+                raise CaseBriefingChanged("OBSERVATION_SELECTED_KNOWLEDGE_UNAVAILABLE")
+            if (before is not None and before["publication_id"] == publication_id and
+                    before["source_context_sha256"] == work["context"]["source_context_sha256"] and
+                    (publication_id is None or before["publication_sha256"] == PUBLICATION_SHA256 and
+                     before["document_sha256"] == view["document_sha256"])):
+                service.cache._write(self._selection_path(service), before, immutable=True, expected=before)
+                return view
+            if self.work_loader(work_id)["revision"] != expected_revision:
+                raise CaseBriefingChanged("OBSERVATION_KNOWLEDGE_SELECTION_CHANGED")
+            value = {"schema_version": 1, "work_id": work_id, "source_context_sha256": work["context"]["source_context_sha256"],
+                "selection_revision": before["selection_revision"] + 1 if before is not None else 1,
+                "publication_id": publication_id, "publication_sha256": PUBLICATION_SHA256 if publication_id is not None else None,
+                "document_sha256": view["document_sha256"] if publication_id is not None else None,
+                "selected_at_utc": datetime.now(UTC).isoformat().replace("+00:00", "Z")}
+            _need(value["selection_revision"] <= 128, "OBSERVATION_KNOWLEDGE_SELECTION_LIMIT")
+            service.cache._write(self._selection_path(service), value, expected=before)
+            return self._knowledge_view(service, self.work_loader(work_id))
 
     def _present(self, envelope, work):
         intelligence = self.intelligence_loader(work["work_id"])
@@ -297,12 +417,22 @@ class ObservationBriefingController:
                   draft["source_context_sha256"] == work["context"]["source_context_sha256"],
                   "OBSERVATION_BRIEFING_CONTEXT_CHANGED")
         remaining = self.remaining()
-        return {**envelope, "work_id": work["work_id"], "work_revision": work["revision"],
+        result = {**envelope, "work_id": work["work_id"], "work_revision": work["revision"],
                 "source_context_sha256": work["context"]["source_context_sha256"],
                 "intelligence_context_sha256": intelligence["context_sha256"],
                 "generation_available": self.provider_session is not None and self.directory is not None and remaining != 0,
                 "remaining_generate_requests": remaining, "source_origin": "NOT_VERIFIED",
                 "actions_created": 0, "approval_requests": []}
+        service = self._services[work["work_id"]]
+        state, _digest = self._selection_state(service, work)
+        if state is not None:
+            knowledge = self._knowledge_view(service, work)
+            result["knowledge_selection"] = knowledge
+            if knowledge["selected_publication_id"] is not None and (
+                    knowledge["publication_status"] != "AVAILABLE" or knowledge["selection_status"] == "STALE"):
+                _need(draft is None, "OBSERVATION_SELECTED_KNOWLEDGE_UNAVAILABLE")
+                result["generation_available"] = False
+        return result
 
     def get(self, work_id):
         service, work = self._service(work_id)
@@ -314,11 +444,11 @@ class ObservationBriefingController:
                     envelope["status"] = "unavailable"
                     envelope["error"] = "OBSERVATION_PREVIOUS_GENERATION_FAILED"
         except CaseBriefingChanged as error:
-            if str(error) != "OBSERVATION_CACHED_INPUT_CHANGED":
+            if str(error) not in {"OBSERVATION_CACHED_INPUT_CHANGED", "OBSERVATION_SELECTED_KNOWLEDGE_UNAVAILABLE"}:
                 raise
             envelope = {"status": "unavailable", "case_id": work["context"]["subject_id"],
                         "briefing_draft": None, "review_writable": service._review_store is not None,
-                        "generation_available": False, "error": "OBSERVATION_CACHED_INPUT_CHANGED"}
+                        "generation_available": False, "error": str(error)}
         audit = service.security_inspection(work["context"]["subject_id"])
         if audit is not None:
             envelope = {**envelope, "security_inspection": audit}
@@ -344,3 +474,23 @@ class ObservationBriefingController:
                             "runtime_proof_sha256": draft["runtime_identity"]["proof_sha256"],
                             "review_id": review["review_id"], "review_entry_sha256": review["entry_sha256"]},
                 "questions": draft["briefing"]["questions"]}
+
+
+def append_observation_knowledge_markdown(markdown, selection):
+    if selection is None:
+        return markdown
+    _need(selection["scope"] == KNOWLEDGE_SCOPE and selection["publication_id"] == PUBLICATION_ID,
+          "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
+    selected = selection["selected_publication_id"] is not None
+    lines = ["", "## 검토된 인증 교훈의 명시 선택 — 별도 앱 기록", "",
+        "참고 교훈: SSH 인증 관측의 분류·시각·신원 경계",
+        "현재 선택: " + ("선택됨" if selected else "해제됨"),
+        "선택 연결 상태: " + selection["selection_status"], "등록 자료 상태: " + selection["publication_status"],
+        "선택 변경만으로 모델을 호출하거나 기존 초안·검토를 수정하지 않습니다. 입력이 달라진 이전 초안의 ACCEPT는 현재 입력의 검토가 아닙니다.",
+        "LOCAL_SELF_REPORTED 문안 검토·참고 선택은 원천 승인·침해/안전 판정·운영 조치 승인이 아닙니다."]
+    validity = selection.get("validity")
+    if validity is not None:
+        lines.append("등록 유효기간: " + str(validity["valid_from"]) + " ~ " + str(validity["valid_until"]))
+    if selection.get("document_sha256") is not None:
+        lines.append("참고 문서 SHA-256: " + selection["document_sha256"])
+    return markdown + "\n".join(lines) + "\n"

@@ -992,7 +992,16 @@
         INSPECTION_UNAVAILABLE: "보안 패턴 검사를 완료하지 못했습니다.",
         DLP_SECRET_BLOCKED: "승인된 정책에 따라 비밀 정보의 모델 전송을 차단했습니다.",
         DLP_BULK_PII_BLOCKED: "승인된 정책에 따라 대량 개인정보의 모델 전송을 차단했습니다.",
-        DLP_MASK_PREPARATION_REQUIRED: "개인정보 마스킹 입력 준비가 완료되지 않아 전송하지 않았습니다."
+        DLP_MASK_PREPARATION_REQUIRED: "개인정보 마스킹 입력 준비가 완료되지 않아 전송하지 않았습니다.",
+        DLP_TOKEN_SCOPE_INVALID: "이번 입력에서 발급하지 않은 개인정보 토큰이 출력되어 수용하지 않았습니다.",
+        DLP_MASK_BOUNDS_EXCEEDED: "마스킹할 자료가 허용된 크기나 깊이를 벗어났습니다.",
+        DLP_MASK_INPUT_INVALID: "마스킹 준비 자료의 형식을 확인하지 못했습니다.",
+        DLP_MASK_TOKEN_COLLISION: "원 자료에 예약된 개인정보 토큰이 있어 새 입력을 준비하지 않았습니다.",
+        DLP_MASK_PAYLOAD_INVALID: "마스킹할 실제 모델 입력을 구성하지 못했습니다.",
+        DLP_MASK_METADATA_INVALID: "마스킹 정책과 토큰의 결속 정보를 확인하지 못했습니다.",
+        DLP_MASK_PROTECTED_FIELD: "근거 식별값의 개인정보를 원 신원을 바꾸면서 전송할 수 없습니다.",
+        DLP_MASK_REBUILD_INVALID: "마스킹된 입력과 선택지를 일관되게 준비하지 못했습니다.",
+        DLP_MASK_PREPARATION_UNAVAILABLE: "개인정보 마스킹 준비를 완료하지 못해 전송하지 않았습니다."
     };
     function validateDispatchInspection(value) {
         const keys = ["schema_version", "scope", "inspection_version", "phase", "decision", "reason_codes", "content_sha256", "content_bytes", "input_sha256",
@@ -1040,6 +1049,25 @@
                 "모델 요청 후 출력 수용을 차단했습니다. 새 초안을 성공으로 저장하거나 과거 초안으로 자동 대체하지 않습니다."}));
         const list = node("ul"); audit.reason_codes.forEach(code => list.append(node("li", {text: DISPATCH_SECURITY_REASONS[code]})));
         panel.append(list, node("p", {className: "packet-note", text: "앱의 제한된 보안 패턴 검사입니다. 검사 원문은 신규 저장하지 않으며 전체 보안 정책의 완료·원천 판정·조치 승인을 뜻하지 않습니다."}));
+        return panel;
+    }
+    function inputMaskingPanel(info) {
+        if (info.input_masking === undefined) return null;
+        const panel = node("aside", {className: "briefing-generation-note"}), value = info.input_masking;
+        try {
+            const keys = ["policy_version", "request_pii_count", "token_count", "issued_tokens", "unmasked_projection_sha256",
+                "masked_projection_sha256", "hash_scope", "restoration_permitted"];
+            requireValue(isObject(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
+                value.policy_version === "ADR-020-MASK-PREPARATION-1" && value.hash_scope === "LOGICAL_SYSTEM_PROMPT_FORMAT_BEFORE_MASKING_ANNOTATION" &&
+                Number.isSafeInteger(value.request_pii_count) && value.request_pii_count >= 0 && value.request_pii_count < 5 &&
+                Number.isSafeInteger(value.token_count) && value.token_count >= 1 && value.token_count <= 64 &&
+                Array.isArray(value.issued_tokens) && value.issued_tokens.length === value.token_count &&
+                value.issued_tokens.every((token, index) => new RegExp(`^\\[PII_(?:RRN|PHONE|EMAIL|CARD|BANK|PASSPORT|LICENCE)_${index + 1}\\]$`).test(token)) &&
+                HASH.test(value.unmasked_projection_sha256) && HASH.test(value.masked_projection_sha256) && value.restoration_permitted === false);
+            panel.append(node("h5", {text: "개인정보를 마스킹한 AI 입력"}), node("p", {text:
+                `요청에서 확인한 개인정보 ${value.request_pii_count}건 · 준비 복사본의 토큰 ${value.token_count}개 · 원문 자동 복원 없음`}),
+                node("p", {className: "iw-caption", text: "ADR-020 기준의 입력 준비 기록입니다. 원천 신원·참조 해시를 바꾸거나 원천 승인·전체 보안 정책 완료를 뜻하지 않습니다."}));
+        } catch { panel.append(node("p", {text: "마스킹 입력의 결속 정보를 확인하지 못했습니다. 이 주석으로 안전 여부를 판단하지 마세요."})); }
         return panel;
     }
     async function fetchBriefingJSON(caseId, method, controller, review = null) {
@@ -1796,6 +1824,7 @@
             return;
         }
         const {draft, review, references, writable} = view.data, briefing = draft.briefing;
+        const masking = inputMaskingPanel(draft.model_info); if (masking) target.append(masking);
         const reviewLabels = {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · 로컬 검토", REJECTED: "기각 · 로컬 검토"};
         const body = node("article", {className: "ai-draft-body"},
             node("div", {className: "ai-draft-summary-heading"}, node("h4", {text: "모델이 작성한 조사 요약"}),
@@ -3411,6 +3440,7 @@
         target.append(status);
         if (!view?.data?.draft) { target.append(node("p", {className: "packet-note", text: view?.data?.generationAvailable ? "아직 저장된 자산 브리핑이 없습니다." : "검증된 실측 근거와 승인 모델 연결이 확인되면 명시적으로 생성할 수 있습니다."})); return; }
         const {draft, review, references, writable} = view.data;
+        const masking = inputMaskingPanel(draft.model_info); if (masking) target.append(masking);
         const labels = {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · LOCAL_SELF_REPORTED", REJECTED: "기각 · LOCAL_SELF_REPORTED"};
         target.append(node("div", {className: "asset-record-heading"}, node("h4", {text: sourceSelection ? "근거에서 선택한 관측 요약 · 원문" : "모델이 작성한 조사 요약 · 원문"}), node("span", {className: "asset-origin-badge is-unverified", text: labels[draft.review_status]})),
             node("p", {className: "briefing-summary", text: draft.briefing.summary}), assetBriefingReferenceChips(draft.briefing.summary_refs, references),
@@ -4232,7 +4262,7 @@
             view?.workId === id && view.workRevision === row.revision && view.sourceSha === row.context.source_context_sha256;
     }
     async function fetchWorkObservationJSON(id, suffix, method, controller, payload = null) {
-        requireValue(WORK_ID.test(id) && ["/intelligence", "/ai-briefing", "/ai-briefing/review"].includes(suffix) &&
+        requireValue(WORK_ID.test(id) && ["/intelligence", "/ai-briefing", "/ai-briefing/review", "/ai-briefing/knowledge"].includes(suffix) &&
             ["GET", "POST"].includes(method) && (suffix !== "/intelligence" || method === "GET"));
         const timeout = setTimeout(() => controller.abort("timeout"), method === "POST" && suffix === "/ai-briefing" ? 330000 : 15000);
         try {
@@ -4351,16 +4381,124 @@
         [...data.unknowns, ...data.next_questions].forEach(item => { requireValue(isObject(item) && isText(item.id, 64) && isText(item.text, 1024)); refs(item.reference_ids, false); });
         return {...data, referenceMap: references};
     }
+    const OBSERVATION_KNOWLEDGE_ID = "auth-observation-boundary-v1";
+    function validateObservationKnowledge(data, row) {
+        const keys = ["schema_version", "scope", "work_id", "work_revision", "source_context_sha256", "selection_sha256",
+            "selected_publication_id", "selection_status", "publication_id", "publication_status", "document_id", "document_sha256",
+            "review", "validity", "writable", "authenticated_approval", "model_calls", "actions_created", "approval_requests"];
+        requireValue(isObject(data) && Object.keys(data).length === keys.length && keys.every(key => Object.hasOwn(data, key)) &&
+            data.schema_version === 1 && data.scope === "EXPLICIT_OBSERVATION_KNOWLEDGE_SELECTION_ONLY" &&
+            data.work_id === row.work_id && data.work_revision === row.revision && data.source_context_sha256 === row.context.source_context_sha256 &&
+            HASH.test(data.selection_sha256) && data.publication_id === OBSERVATION_KNOWLEDGE_ID && data.document_id === "auth-observation-boundary" &&
+            [null, OBSERVATION_KNOWLEDGE_ID].includes(data.selected_publication_id) && ["NOT_SELECTED", "SELECTED", "STALE"].includes(data.selection_status) &&
+            ["AVAILABLE", "NOT_APPLICABLE", "VALIDITY_NOT_CONFIGURED", "REVIEW_REQUIRED", "NOT_YET_VALID", "EXPIRED", "UNAVAILABLE"].includes(data.publication_status) &&
+            (data.document_sha256 === null || HASH.test(data.document_sha256)) && typeof data.writable === "boolean" &&
+            data.authenticated_approval === false && data.model_calls === 0 && data.actions_created === 0 && Array.isArray(data.approval_requests) && !data.approval_requests.length);
+        requireValue(data.selected_publication_id === null ? data.selection_status === "NOT_SELECTED" : data.selection_status !== "NOT_SELECTED");
+        if (row.status === "CLOSED") requireValue(data.writable === false);
+        if (data.review !== null) requireValue(isObject(data.review) && Object.keys(data.review).length === 6 &&
+            ["CANDIDATE", "APPROVED", "REJECTED"].includes(data.review.status) && isText(data.review.reviewer, 256) &&
+            isText(data.review.review_reference, 256) && data.review.principal_trust === "LOCAL_SELF_REPORTED" &&
+            data.review.authenticated_approval === false && (data.review.reviewed_at === null || isTime(data.review.reviewed_at)));
+        if (data.validity !== null) requireValue(isObject(data.validity) && Object.keys(data.validity).length === 3 &&
+            ["UNSET", "USER_EXPLICIT_FOR_THIS_PUBLICATION"].includes(data.validity.decision_basis) &&
+            ["valid_from", "valid_until"].every(key => data.validity[key] === null || isTime(data.validity[key])));
+        if (data.publication_status === "AVAILABLE") requireValue(HASH.test(data.document_sha256) && data.review?.status === "APPROVED" &&
+            isTime(data.review.reviewed_at) && data.validity?.decision_basis === "USER_EXPLICIT_FOR_THIS_PUBLICATION" &&
+            isTime(data.validity.valid_from) && isTime(data.validity.valid_until) && Date.parse(data.validity.valid_from) < Date.parse(data.validity.valid_until));
+        return data;
+    }
+    async function requestWorkObservationKnowledge(mode = "read") {
+        const work = state.work, row = work.detail?.work, view = work.observationIntel, epoch = work.observationEpoch;
+        if (!["read", "select", "clear"].includes(mode) || !row || !view?.data || !workObservationCurrent(row.work_id, epoch) ||
+            view.loading || view.ai.loading || work.observationMutations.has(row.work_id) || work.feedbackMutations.has(row.work_id)) return;
+        const ai = view.ai, knowledge = ai.knowledgeView ||= {data: ai.data?.knowledgeSelection ?? null, loading: false, error: null};
+        if (knowledge.loading) return;
+        const write = mode !== "read";
+        if (write && (!knowledge.data?.writable || row.status === "CLOSED" || work.needsRefresh)) return;
+        if (write && (work.questionsDirty || work.timeline?.dirty || unsavedWorkObservationContext(row) ||
+                ["decision", "reason", "corrected_summary"].some(key => ai.form[key]?.trim()))) {
+            knowledge.error = "작성 중인 업무·질문·검토 의견을 유지했습니다. 저장하거나 해당 입력을 직접 정리한 뒤 참고 교훈을 선택하세요.";
+            renderInvestigationWork(); return;
+        }
+        if (mode === "select" && knowledge.data.publication_status !== "AVAILABLE") return;
+        const controller = new AbortController(), expected = knowledge.data;
+        knowledge.loading = true; knowledge.error = null;
+        if (write) {
+            work.observationMutations.add(row.work_id); ai.data = null; ai.error = null;
+            ai.notice = "참고 교훈의 선택을 저장하고 있습니다. 결과가 확인되기 전에는 이전 AI 검토를 현재 입력의 검토로 표시하지 않습니다.";
+            if (work.questions) {
+                cancelWorkQuestionsRead(); work.questions.checklist.writable = false;
+                work.questionsError = "교훈 선택이 처리 중입니다. 기존 질문 답변은 읽기 전용으로 보존하며 현재 입력으로 자동 이월하지 않습니다.";
+            }
+        }
+        renderInvestigationWork();
+        try {
+            const payload = write ? {expected_revision: row.revision, expected_selection_sha256: expected.selection_sha256,
+                publication_id: mode === "clear" ? null : OBSERVATION_KNOWLEDGE_ID} : null;
+            const result = await fetchWorkObservationJSON(row.work_id, "/ai-briefing/knowledge", write ? "POST" : "GET", controller, payload);
+            if (!workObservationCurrent(row.work_id, epoch) || controller.signal.aborted || view.ai !== ai) return;
+            knowledge.data = validateObservationKnowledge(result, row);
+            if (write) {
+                ai.data = null;
+                ai.notice = "참고 교훈 선택을 저장했습니다. 모델을 호출하지 않았으며 이전 초안·검토는 이전 입력의 기록으로 보존합니다.";
+                if (work.questions) {
+                    cancelWorkQuestionsRead(); work.questions.checklist.writable = false;
+                    work.questionsError = "교훈 선택으로 AI 입력이 바뀌었습니다. 기존 질문 답변은 읽기 전용으로 보존하며 새 입력의 채택 질문으로 자동 이월하지 않습니다.";
+                }
+                resetWorkObservationFeedback();
+                const briefing = await fetchWorkObservationJSON(row.work_id, "/ai-briefing", "GET", controller);
+                if (!workObservationCurrent(row.work_id, epoch) || controller.signal.aborted || view.ai !== ai) return;
+                ai.data = validateWorkObservationBriefing(briefing, row, view.data);
+                ai.error = null;
+            }
+        } catch (error) {
+            if (!workObservationCurrent(row.work_id, epoch) || view.ai !== ai) return;
+            knowledge.error = error instanceof ViewError ? error.message : "교훈 선택 상태를 확인하지 못했습니다. 입력을 유지하며 자동으로 다시 저장하지 않습니다.";
+            if (write && error.status === 409) knowledge.data = null;
+        } finally {
+            if (write) work.observationMutations.delete(row.work_id);
+            if (workObservationCurrent(row.work_id, epoch) && view.ai === ai) { knowledge.loading = false; renderInvestigationWork(); }
+        }
+    }
+    function renderObservationKnowledge(target, row, view, busy) {
+        const ai = view.ai, knowledge = ai.knowledgeView, selected = knowledge?.data ?? ai.data?.knowledgeSelection;
+        if (view.data?.observation.source_scope !== "MANAGER_SSH_AUTH_METADATA_ONLY" || view.data.observation.rule_id !== "5760") return;
+        const section = node("section", {className: "ai-review-record"}, node("h5", {text: "검토된 인증 교훈 · 업무별 선택"}),
+            node("p", {className: "iw-caption", text: "과거 교훈을 새 AI 입력에 참고로 포함합니다. 선택은 모델 호출·기존 검토 수정·원천 승인·운영 승인과 별도입니다."}));
+        const read = node("button", {type: "button", className: "iw-button", "data-work-action": "observation-knowledge-read", text: "등록 상태·선택 조회"}); read.disabled = busy;
+        section.append(read);
+        if (knowledge?.loading) section.append(node("p", {role: "status", text: "교훈의 기간과 선택 상태를 확인하고 있습니다."}));
+        if (knowledge?.error) section.append(node("p", {className: "iw-notice is-error", role: "status", text: knowledge.error}));
+        if (selected) {
+            const labels = {AVAILABLE: "참고 가능", EXPIRED: "유효기간 만료", NOT_YET_VALID: "등록 시작 전", REVIEW_REQUIRED: "검토 미완료",
+                VALIDITY_NOT_CONFIGURED: "기간 미설정", NOT_APPLICABLE: "이 관측에 해당하지 않음", UNAVAILABLE: "자료 확인 불가"};
+            section.append(node("p", {text: `SSH 인증 관측의 분류·시각·신원 경계 · ${labels[selected.publication_status]} · ${selected.selected_publication_id ? "이 업무에 선택됨" : "선택하지 않음"}`}),
+                node("p", {className: "iw-caption", text: "문안 검토: LOCAL_SELF_REPORTED · 현재 관측의 신원·침해나 조치 승인을 증명하지 않습니다."}));
+            if (selected.validity?.valid_from && selected.validity.valid_until) section.append(node("p", {className: "iw-caption", text:
+                `등록 유효기간 ${formattedTime(selected.validity.valid_from)} ~ ${formattedTime(selected.validity.valid_until)} KST · 자동 갱신 없음`}));
+            if (selected.selection_status === "STALE") section.append(node("p", {className: "iw-notice", text: "등록 자료나 원천 연결이 달라졌습니다. 기존 선택·초안을 현재 근거로 사용하지 않으며 자동으로 다른 지식으로 바꾸지 않습니다."}));
+            const select = node("button", {type: "button", className: "iw-button", "data-work-action": "observation-knowledge-select", text: "이 교훈을 AI 입력에 선택"});
+            select.disabled = busy || !selected.writable || selected.publication_status !== "AVAILABLE" || row.status === "CLOSED" ||
+                selected.selected_publication_id !== null && selected.selection_status === "SELECTED";
+            const clear = node("button", {type: "button", className: "iw-button", "data-work-action": "observation-knowledge-clear", text: "참고 선택 해제"});
+            clear.disabled = busy || !selected.writable || selected.selected_publication_id === null || row.status === "CLOSED";
+            section.append(node("div", {className: "iw-actions"}, select, clear));
+        }
+        target.append(section);
+    }
     function validateWorkObservationBriefing(data, row, intelligence) {
         requireValue(isObject(data) && data.work_id === row.work_id && data.work_revision === row.revision && data.case_id === row.context.subject_id &&
             data.source_context_sha256 === row.context.source_context_sha256 && data.intelligence_context_sha256 === intelligence.context_sha256 &&
             ["ready", "generating", "unavailable", "draft"].includes(data.status) && typeof data.generation_available === "boolean" && typeof data.review_writable === "boolean" &&
             (data.error === null || isText(data.error, 128)));
-        const inputChanged = data.error === "OBSERVATION_CACHED_INPUT_CHANGED", generationFailed = data.error === "OBSERVATION_PREVIOUS_GENERATION_FAILED";
+        const knowledge = data.knowledge_selection === undefined ? null : validateObservationKnowledge(data.knowledge_selection, row);
+        const inputChanged = ["OBSERVATION_CACHED_INPUT_CHANGED", "OBSERVATION_SELECTED_KNOWLEDGE_UNAVAILABLE"].includes(data.error), generationFailed = data.error === "OBSERVATION_PREVIOUS_GENERATION_FAILED";
         if (inputChanged || generationFailed) requireValue(data.status === "unavailable" && data.briefing_draft === null);
         if (data.briefing_draft === null) {
             requireValue(data.status !== "draft");
-            return withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, inputChanged, generationFailed}, data);
+            const result = withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, inputChanged, generationFailed}, data);
+            return knowledge === null ? result : {...result, knowledgeSelection: knowledge};
         }
         const draft = data.briefing_draft, briefing = draft.briefing, references = new Map();
         requireValue(isObject(draft) && draft.kind === "AI_OBSERVATION_INVESTIGATION_BRIEFING" && draft.case_id === row.context.subject_id &&
@@ -4386,8 +4524,16 @@
                     text: "명시한 VM·SSH·boot·서비스의 수집 시점 자료입니다. 현재 신원·사건 시점 신원·CVE 영향·패치 완료·침해의 증거가 아닙니다."};
                 requireValue(Object.keys(ref).length === Object.keys(expected).length && Object.entries(expected).every(([key, value]) => ref[key] === value));
             }
-            else requireValue(/^D[12]$/.test(ref.id) && ref.kind === "REVIEWED_KNOWLEDGE" && ref.hash_scope === "REVIEWED_DOCUMENT_BYTES" &&
-                isText(ref.text, 500) && CASE_ID.test(ref.source_case_id) && isText(ref.chunk_id, 256) && isText(ref.access_scope, 128));
+            else {
+                requireValue(/^D[12]$/.test(ref.id) && ref.kind === "REVIEWED_KNOWLEDGE" && ref.hash_scope === "REVIEWED_DOCUMENT_BYTES" &&
+                    isText(ref.text, 500) && isText(ref.chunk_id, 256) && isText(ref.access_scope, 128));
+                if (ref.id === "D1" && knowledge?.selected_publication_id === OBSERVATION_KNOWLEDGE_ID) requireValue(
+                    knowledge.selection_status === "SELECTED" && knowledge.publication_status === "AVAILABLE" &&
+                    ref.sha256 === knowledge.document_sha256 && ref.access_scope === "explicit-auth-observation-reference" &&
+                    ref.use === "PAST_CASE_REFERENCE_NOT_SELECTED_EVENT_PROVENANCE" && isText(ref.source_version, 128) &&
+                    ref.text.startsWith("## 한계·읽기 전용 다음 조사\n") && ref.source_case_id === undefined);
+                else requireValue(CASE_ID.test(ref.source_case_id));
+            }
             references.set(ref.id, ref);
         });
         requireValue(references.get("O1")?.kind === "SELECTED_OBSERVATION");
@@ -4420,7 +4566,8 @@
             review.actions_created === 0 && review.case_verdict_changed === false && review.knowledge_promoted === false &&
             draft.review_status === (review.decision === "ACCEPT" ? "ACCEPTED" : "REJECTED"));
         else requireValue(draft.review_status === "NOT_REVIEWED");
-        return withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
+        const result = withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
+        return knowledge === null ? result : {...result, knowledgeSelection: knowledge};
     }
     async function loadWorkObservationIntelligence() {
         const work = state.work, row = work.detail?.work;
@@ -4443,7 +4590,7 @@
         const work = state.work, row = work.detail?.work, view = work.observationIntel, epoch = work.observationEpoch;
         if (!row || !view?.data || !workObservationCurrent(row.work_id, epoch) || view.loading || work.observationMutations.has(row.work_id) || work.feedbackMutations.has(row.work_id)) return;
         const previous = view.ai, generate = mode === "generate", review = mode === "review";
-        if (previous.loading || previous.data?.status === "generating" && mode !== "read" || generate && previous.data?.generationAvailable !== true || review && (!previous.data?.draft || !previous.data.writable)) return;
+        if (previous.loading || previous.knowledgeView?.loading || previous.data?.status === "generating" && mode !== "read" || generate && previous.data?.generationAvailable !== true || review && (!previous.data?.draft || !previous.data.writable)) return;
         let payload = null;
         if (review) {
             const form = previous.form;
@@ -4469,6 +4616,7 @@
             const data = await fetchWorkObservationJSON(row.work_id, review ? "/ai-briefing/review" : "/ai-briefing", mode === "read" ? "GET" : "POST", controller, payload);
             if (!workObservationCurrent(row.work_id, epoch) || controller.signal.aborted) return;
             previous.data = validateWorkObservationBriefing(data, row, view.data);
+            if (previous.data.knowledgeSelection) previous.knowledgeView = {data: previous.data.knowledgeSelection, loading: false, error: null};
             const questionBinding = work.questions?.checklist?.binding, draft = previous.data.draft;
             if (questionBinding && (!draft || questionBinding.draft_sha256 !== draft.draft_sha256 ||
                     questionBinding.input_sha256 !== draft.input_sha256 || questionBinding.runtime_proof_sha256 !== draft.runtime_identity.proof_sha256 ||
@@ -4625,11 +4773,12 @@
     }
     function renderWorkObservationBriefing(target, row, view) {
         if (!target) return;
-        const ai = view.ai, pending = state.work.observationMutations.has(row.work_id), feedbackPending = state.work.feedbackMutations.has(row.work_id), serverGenerating = ai.data?.status === "generating", busy = pending || feedbackPending || ai.loading || serverGenerating;
+        const ai = view.ai, pending = state.work.observationMutations.has(row.work_id), feedbackPending = state.work.feedbackMutations.has(row.work_id), serverGenerating = ai.data?.status === "generating", busy = pending || feedbackPending || ai.loading || ai.knowledgeView?.loading || serverGenerating;
         const read = node("button", {type: "button", className: "iw-button", "data-work-action": "observation-briefing-read", text: "저장 브리핑·상태 조회"}); read.disabled = pending || feedbackPending || ai.loading;
         const generate = node("button", {type: "button", className: "iw-button iw-primary", "data-work-action": "observation-briefing-generate", text: pending || serverGenerating ? "브리핑 처리 중" : "AI 조사 브리핑 생성"}); generate.disabled = busy || ai.data?.generationAvailable !== true;
         const report = node("button", {type: "button", className: "iw-button", "data-work-action": "report", "data-work-id": row.work_id, text: "업무·AI 보고서 내려받기"}); report.disabled = pending || feedbackPending;
         target.append(node("h4", {text: "AI 조사 브리핑 · 원천 미검토"}), node("p", {className: "iw-caption", text: "보존 관측·등록 자산 후보·관련 사례·검토 지식에서 한국어 초안과 조사 질문을 작성합니다. 생성 버튼만 모델을 호출하며 원 판정·조치 승인을 변경하지 않습니다."}), node("div", {className: "iw-actions"}, read, generate, report));
+        renderObservationKnowledge(target, row, view, busy);
         const status = node("div", {className: "briefing-status", role: "status", "aria-live": "polite"});
         if (ai.loading) status.append(node("p", {text: "저장된 브리핑·검토 상태를 읽고 있습니다."}));
         if (ai.notice) status.append(node("p", {className: pending ? "briefing-generation-note" : "iw-caption", text: ai.notice}));
@@ -4646,6 +4795,7 @@
             return;
         }
         const {draft, review, references} = ai.data, briefing = draft.briefing;
+        const masking = inputMaskingPanel(draft.model_info); if (masking) target.append(masking);
         const sourceSelectedSummary = draft.context_summary?.summary_method === "SOURCE_DERIVED_SELECTION";
         target.append(node("div", {className: "ai-draft-summary-heading"}, node("h5", {text: sourceSelectedSummary ? "원천에서 정리한 관측 요약 · 모델 선택" : "모델이 작성한 조사 요약"}),
             node("span", {className: "quiet-badge", text: {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · 로컬 검토", REJECTED: "기각 · 로컬 검토"}[draft.review_status]})),
@@ -4660,7 +4810,9 @@
         const metadata = node("details", {className: "ai-draft-metadata"}, node("summary", {text: "입력 근거·모델 실행·초안 해시 확인"}),
             node("p", {className: "iw-caption", text: "이 초안을 생성했을 당시의 기록입니다. 현재 모델 서버의 가동 증명이 아닙니다."}));
         draft.references.forEach(ref => metadata.append(node("article", {className: "briefing-reference"}, node("h5", {text: `${ref.id} · ${ref.label}`}), node("p", {text: ref.text || ""}),
-            ref.kind === "REVIEWED_KNOWLEDGE" ? node("p", {className: "iw-caption", text: `검토된 과거 참고 지식 · 원 사례 ${ref.source_case_id} · ${ref.chunk_id} · 현재 관측 사실과 별도`}) : null,
+            ref.kind === "REVIEWED_KNOWLEDGE" ? node("p", {className: "iw-caption", text: ref.source_case_id ?
+                `검토된 과거 참고 지식 · 원 사례 ${ref.source_case_id} · ${ref.chunk_id} · 현재 관측 사실과 별도` :
+                "명시 선택한 인증 관측 교훈 · LOCAL_SELF_REPORTED 문안 검토 · 현재 관측 사실과 별도"}) : null,
             ref.kind === "COLLECTION_TIME_HOST_OBSERVATION" ? node("p", {className: "iw-caption", text: "H1은 별도로 검증한 수집 당시 실행 정보입니다. O1의 원천 승인·현재/사건 시각 신원·취약점 영향·침해의 근거로 승격하지 않습니다."}) : null,
             node("p", {className: "artifact-hash", text: `${ref.kind} · ${ref.hash_scope} · ${ref.sha256}`}))));
         metadata.append(node("dl", {className: "packet-facts"}, fact("승인 모델", draft.model_info.model_name, true), fact("입력 SHA-256", draft.input_sha256, true),
@@ -5346,6 +5498,9 @@
             if (action === "observation-guide-use") { useWorkObservationGuide(workTarget.dataset.workGuideQuestion, workTarget.dataset.workId, workTarget.dataset.workRevision, workTarget.dataset.workIntelligenceSha); return; }
             if (action === "observation-briefing-read") { void requestWorkObservationBriefing("read"); return; }
             if (action === "observation-briefing-generate") { void requestWorkObservationBriefing("generate"); return; }
+            if (action === "observation-knowledge-read") { void requestWorkObservationKnowledge("read"); return; }
+            if (action === "observation-knowledge-select") { void requestWorkObservationKnowledge("select"); return; }
+            if (action === "observation-knowledge-clear") { void requestWorkObservationKnowledge("clear"); return; }
             if (action === "observation-feedback-load") { void loadWorkObservationFeedback(); return; }
             if (action === "observation-feedback-create") { void createWorkObservationFeedback(); return; }
             if (action === "navigate") { changeView("work"); return; }

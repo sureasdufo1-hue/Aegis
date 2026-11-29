@@ -1,0 +1,321 @@
+{
+  "evidence_id": "EV-INTEL-032",
+  "recorded_at_utc": "2026-11-29T03:43:53.099472+00:00",
+  "result": "FAIL",
+  "scope": "Integrated attempt retains native summary quality FAIL; bounded masking, explicit lesson selection and final guard rejection are separate component results",
+  "test_runs": [
+    {
+      "artifact": "pytest-bundle-01.xml",
+      "bytes": 241,
+      "sha256": "c2bc22334fb7445032fd52f8102cb51cc2ed0be62c4c11ea5d837f9cde18f8bf",
+      "tests": 0,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-bundle-02.xml",
+      "bytes": 96585,
+      "sha256": "3ae0e50e84106216083301e66a70644137d3c8f29b58243c9c75be873502e0f3",
+      "tests": 504,
+      "errors": 0,
+      "failures": 7,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-service-fix-03.xml",
+      "bytes": 1591,
+      "sha256": "d0b4094e0c135c82e4e8dbab68a2533524d3bbd49b73097c44529e9daefa016f",
+      "tests": 7,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-selection-narrow-03.xml",
+      "bytes": 1707,
+      "sha256": "4df7f639539394210dec08fd5638d18bd0cdb44dbff823c0d0f106c12805735e",
+      "tests": 9,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "03-assets.xml",
+      "bytes": 4158,
+      "sha256": "832f9061dbc8b74ec070ea48269b60f41f2ad3d1a8077b0208717868d5f4ba38",
+      "tests": 24,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-staged-04.xml",
+      "bytes": 1372,
+      "sha256": "cb8b6e66c2328c22b35ae8f47e7849c9a926a85ec9f757181de4f1002d2f29ac",
+      "tests": 1,
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-staged-05.xml",
+      "bytes": 14527,
+      "sha256": "aec37351b18b370d05e06db2952824eb87d2ad995cfcade23cc1b8588be51478",
+      "tests": 85,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-http-guard-06.xml",
+      "bytes": 12244,
+      "sha256": "4fedb95d6af15c92272d90d6dba827740492fb51f86560a5b0eb46cc333e3243",
+      "tests": 60,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-staged-07.xml",
+      "bytes": 14663,
+      "sha256": "b7fdf8f5e6062de25e6f5df5a97c4ff561f8b2db5fe98a3bfbc63bd3081d2416",
+      "tests": 86,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "test_interpretation": "Initial bundle497 passed/7failed; fixture-only corrections and final exact staged86 passed. Runs overlap; never sum. Missing command/test helper errors preserved.",
+  "native_forward_masking": {
+    "scope": "SYNTHETIC_PII_FORWARD_MASKING_AND_ISSUED_TOKEN_OUTPUT_ONLY",
+    "authorization_basis": "Current user-directed project completion goal and implementation-bundle validation; not reuse of a previous one-request allowance",
+    "fixture": "Synthetic observation fixture with one manufactured example.invalid email in a required unknowns enum; not a measured incident or source approval",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "runtime": "0.33.3",
+    "num_ctx": 8192,
+    "max_generate_requests": 1,
+    "timeout_seconds": 300,
+    "automatic_retries": 0,
+    "new_install_or_pull": false,
+    "external_network_requests": 0,
+    "production_work_or_review_mutations": 0,
+    "plaintext_restoration": false,
+    "receipt_content": "PRODUCTION_DIGEST_ONLY",
+    "execution_dependency": "Implementation bundle and narrow regression checks complete before execution",
+    "result": "PASS",
+    "started_at_utc": "2026-11-29T03:35:46.719418+00:00",
+    "stage": "COMPLETED",
+    "input_sha256": "d110d6bb3e3f9eee66ae1c322b7df7c32b225367d5bc9c15d422e88d82e2cd31",
+    "input_masking": {
+      "policy_version": "ADR-020-MASK-PREPARATION-1",
+      "request_pii_count": 2,
+      "token_count": 1,
+      "issued_tokens": [
+        "[PII_EMAIL_1]"
+      ],
+      "unmasked_projection_sha256": "6c3216764e46f0e1c9f9535a5f03060014fe5f4945b84201c7ec173658546794",
+      "masked_projection_sha256": "7d1c64129a14cdac67bbf23342688007e3c0d2603526eb7a6210d0082f786c7e",
+      "hash_scope": "LOGICAL_SYSTEM_PROMPT_FORMAT_BEFORE_MASKING_ANNOTATION",
+      "restoration_permitted": false
+    },
+    "native_completion_received": true,
+    "model_executed": true,
+    "output_contains_issued_token": true,
+    "output_contains_original_synthetic_email": false,
+    "runtime_proof_sha256": "d5e4070591acc23d483621c14a065ca3970fb879eae5f3c8f2cadafc3e6cf2cd",
+    "raw_output_sha256": "53c5401230981cd3fc1166f8648221ebafd7a23686635416beeb82efb7738c42",
+    "latency_ms": 95189.39050000336,
+    "finished_at_utc": "2026-11-29T03:37:39.755964+00:00",
+    "original_driver_result_scope": "INSPECTION_AND_STRUCTURE_BEFORE_NEW_SUMMARY_GUARD",
+    "request_digest_reproduces_final_encoder": true,
+    "request": {
+      "schema_version": 2,
+      "scope": "GENERATE_REQUEST_DIGEST_ONLY",
+      "ordinal": 1,
+      "content_bytes": 7257,
+      "content_sha256": "9a5267a74808176efc137d7e0d5167be8832616410cb0571d1d66bd352427ee2",
+      "hash_scope": "OLLAMA_REQUEST_JSON_BODY_ENCODER_OUTPUT",
+      "raw_content_saved": false,
+      "inspection": {
+        "schema_version": 1,
+        "scope": "AI_DISPATCH_PATTERN_INSPECTION_ONLY",
+        "inspection_version": "DISPATCH-INSPECTION-1",
+        "phase": "INPUT",
+        "decision": "ALLOW",
+        "reason_codes": [],
+        "content_sha256": "b6c055cd9826231c83c137175caff8fc79fc876bc9422ed6b26f923d033b72b9",
+        "content_bytes": 5686,
+        "input_sha256": null,
+        "generate_request_dispatched": false,
+        "generate_response_received": false,
+        "model_executed": false,
+        "execution_outcome": "NOT_DISPATCHED",
+        "raw_content_saved": false
+      },
+      "stage": "BEFORE_TRANSPORT"
+    },
+    "response": {
+      "schema_version": 2,
+      "scope": "GENERATE_RESPONSE_DIGEST_ONLY",
+      "ordinal": 1,
+      "content_bytes": 10979,
+      "content_sha256": "8ce1c5b6796af77d4ad616a36785c3d6897c58ddb47531d44972d17662ac7281",
+      "hash_scope": "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+      "raw_content_saved": false,
+      "inspection": {
+        "schema_version": 1,
+        "scope": "AI_DISPATCH_PATTERN_INSPECTION_ONLY",
+        "inspection_version": "DISPATCH-INSPECTION-1",
+        "phase": "OUTPUT",
+        "decision": "ALLOW",
+        "reason_codes": [],
+        "content_sha256": "53c5401230981cd3fc1166f8648221ebafd7a23686635416beeb82efb7738c42",
+        "content_bytes": 894,
+        "input_sha256": null,
+        "generate_request_dispatched": true,
+        "generate_response_received": true,
+        "model_executed": null,
+        "execution_outcome": "UNKNOWN",
+        "raw_content_saved": false
+      },
+      "stage": "AFTER_TRANSPORT_BEFORE_CALLER_VALIDATION"
+    },
+    "owned_server_cleanup": {
+      "server_pid": 20148,
+      "exit_code": 1,
+      "cache_preserved": true
+    },
+    "listeners_after": []
+  },
+  "native_summary_quality": {
+    "result": "FAIL",
+    "reason": "TCP banner does not establish a sent HTTP request",
+    "previous_output_preserved": true,
+    "new_application_accept": false,
+    "final_guard_replay": {
+      "result": "PASS",
+      "scope": "FINAL_VALIDATOR_REJECTS_PRESERVED_UNSUPPORTED_NATIVE_SUMMARY_WITHOUT_NEW_INFERENCE",
+      "fixed_rejection": "OBSERVATION_HTTP_REQUEST_NOT_PROVIDED",
+      "model_calls": 0,
+      "new_cache_or_review": false
+    },
+    "additional_native_requests": 0,
+    "scope_limit": "Narrow assertion guard, not complete semantic entailment"
+  },
+  "actual_selection": {
+    "scope": "ACTUAL_RETAINED_AUTH_WORK_EXPLICIT_KNOWLEDGE_SELECTION_NO_MODEL",
+    "observed_at_utc": "2026-11-29T03:38:00.544204+00:00",
+    "http": 200,
+    "work_id": "2e236805-04ad-450c-94fb-2759323cb68b",
+    "selection": {
+      "schema_version": 1,
+      "scope": "EXPLICIT_OBSERVATION_KNOWLEDGE_SELECTION_ONLY",
+      "work_id": "2e236805-04ad-450c-94fb-2759323cb68b",
+      "work_revision": 3,
+      "source_context_sha256": "f50417cd380a37c49f46b91611d9316bcb98b5c9eef15e6bb412997117cee162",
+      "selection_sha256": "7e48474dd70f8574f6565f9dbd490dd676680b6d08be9d19ae9f6b43b344c3d1",
+      "selected_publication_id": "auth-observation-boundary-v1",
+      "selection_status": "SELECTED",
+      "publication_id": "auth-observation-boundary-v1",
+      "publication_status": "AVAILABLE",
+      "document_id": "auth-observation-boundary",
+      "document_sha256": "c191e069a198acc491811bebc5e653317eb441e673a33c1c79de6eb0017c6864",
+      "review": {
+        "status": "APPROVED",
+        "reviewer": "Codex delegated local text review (LOCAL_SELF_REPORTED)",
+        "review_reference": "KRP-AUTH-20261129-01",
+        "principal_trust": "LOCAL_SELF_REPORTED",
+        "authenticated_approval": false,
+        "reviewed_at": "2026-11-29T02:39:33.839903+00:00"
+      },
+      "validity": {
+        "valid_from": "2026-11-29T02:39:33.839903+00:00",
+        "valid_until": "2026-12-29T02:39:33.839903+00:00",
+        "decision_basis": "USER_EXPLICIT_FOR_THIS_PUBLICATION"
+      },
+      "writable": true,
+      "authenticated_approval": false,
+      "model_calls": 0,
+      "actions_created": 0,
+      "approval_requests": []
+    },
+    "briefing_status": "unavailable",
+    "draft_is_none": true,
+    "briefing_error": "OBSERVATION_CACHED_INPUT_CHANGED",
+    "old_protected_files_exact": true,
+    "old_protected_file_count": 11,
+    "report_sha256": "f2818ffad2ca6dab5d471a2ee87e24971bfe481f66d3ad6183f70141b93eb406",
+    "report_contains_selection": true,
+    "report_contains_period": true,
+    "model_started": false,
+    "model_requests_from_selection": 0
+  },
+  "actual_selection_restart": {
+    "scope": "EXPLICIT_AUTH_SELECTION_RESTART_PRESERVATION_NO_MODEL",
+    "observed_at_utc": "2026-11-29T03:38:51.660051+00:00",
+    "http": 200,
+    "selection_exact": true,
+    "selection_status": "SELECTED",
+    "selection_sha256": "7e48474dd70f8574f6565f9dbd490dd676680b6d08be9d19ae9f6b43b344c3d1",
+    "draft_is_none": true,
+    "briefing_error": "OBSERVATION_CACHED_INPUT_CHANGED",
+    "model_requests": 0
+  },
+  "actual_selection_cleared": {
+    "scope": "ACTUAL_AUTH_SELECTION_CLEAR_AND_STANDARD_CONSOLE_PRESERVATION",
+    "observed_at_utc": "2026-11-29T03:39:51.005589+00:00",
+    "http": 200,
+    "selection_status": "NOT_SELECTED",
+    "selected_publication_id": null,
+    "selection_sha256": "345f024f75d5a8e6a157ab039e02fae63fca9da987eea1a2c44faa7f9b31da88",
+    "old_review_status": "ACCEPTED",
+    "old_input_sha256": "50ce2619dd5e7285072ad72dacd005229ac0339720887bcb35715c20dd61a370",
+    "old_draft_sha256": "5b382fd6a2421c744751d53501adf425841f79fd5b3ffe80af219971bcefd7a1",
+    "protected_files_exact": true,
+    "protected_file_count": 11,
+    "work_count": 8,
+    "asset_report_exact": true,
+    "asset_report_sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15",
+    "model_started": false,
+    "model_status": "NOT_REQUESTED",
+    "generation_available": false,
+    "report_sha256": "68e7c40653d3deadf095054df77a4ca417433dbd17570ed94ffa657cedca35e2",
+    "report_contains_selection_annotation": true,
+    "browser_selection_and_clear_observed": true,
+    "browser_error_count": 0,
+    "production_model_requests": 0
+  },
+  "standard_after_final_guard": {
+    "observed_at_utc": "2026-11-29T03:43:53.093616+00:00",
+    "http": 200,
+    "model_started": false,
+    "model_status": "NOT_REQUESTED",
+    "work_count": 8,
+    "protected_files_exact": 11,
+    "asset_report_bytes": 82539,
+    "asset_report_sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15",
+    "old_review_status": "ACCEPTED",
+    "old_input_sha256": "50ce2619dd5e7285072ad72dacd005229ac0339720887bcb35715c20dd61a370",
+    "old_draft_sha256": "5b382fd6a2421c744751d53501adf425841f79fd5b3ffe80af219971bcefd7a1",
+    "new_work_or_review_records": 0
+  },
+  "gate_ledger_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "gate_status": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "not_accepted": [
+    "Authenticated plaintext restoration or general PII/NER coverage",
+    "Complete semantic grounding or native summary quality",
+    "Whole AI gateway/JWT/RBAC/bypass prevention/durable SIEM audit",
+    "15-second latency SLA",
+    "New operational D1 model output/review or E2E/release"
+  ],
+  "component_results": {
+    "masked_preparation_and_native_token_roundtrip": "PASS",
+    "explicit_lesson_selection_restart_clear": "PASS",
+    "native_summary_quality": "FAIL",
+    "final_guard_rejection_replay": "PASS"
+  }
+}

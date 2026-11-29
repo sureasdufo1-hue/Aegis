@@ -21,6 +21,12 @@ from analyzer.ai.dispatch_security import (
     inspect_prepared_input,
 )
 from analyzer.ai.investigation_briefing import _SUMMARY_JUDGMENT, BriefingUnavailable, _korean
+from analyzer.ai.masked_preparation import (
+    issued_mask_tokens,
+    mask_briefing_input,
+    validate_masked_projection,
+    validate_masking_metadata,
+)
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
 
 VERSION = "asset-investigation-briefing-ko-v9"
@@ -433,11 +439,14 @@ def prepare_asset_briefing(detail):
                 per_producer[producer] = per_producer.get(producer, 0) + 1
         _need(selected and len(_json(context)) <= 49152 and
               len(_json(_model_context(context, selected))) <= 14000)
+        context, selected = mask_briefing_input(context, selected,
+            payload_builder=lambda ctx, refs: _generation_payload(
+                {"context": ctx, "references": refs}, "PREPARATION_ONLY"))
         return {"version": VERSION, "case_id": asset_id, "asset_id": asset_id,
                 "context_sha256": source_hash, "source_origin": ORIGIN, "context": context,
                 "references": selected, "input_sha256": _fingerprint(context, selected),
                 "model_executed": False}
-    except AssetBriefingUnavailable:
+    except (AssetBriefingUnavailable, SecurityInspectionRejected):
         raise
     except (KeyError, TypeError, ValueError, UnicodeError):
         raise AssetBriefingUnavailable("AI_ASSET_BRIEFING_INPUT_INVALID") from None
@@ -449,6 +458,9 @@ def _validate_prepared(prepared):
           type(prepared.get("context")) is dict and type(prepared.get("references")) is list and
           1 <= len(prepared["references"]) <= 6, "AI_ASSET_BRIEFING_PREPARED_CONTENT_CHANGED")
     refs = prepared["references"]
+    validate_masked_projection(prepared["context"], refs,
+        payload_builder=lambda ctx, rows: _generation_payload(
+            {"context": ctx, "references": rows}, "PREPARATION_ONLY"))
     _need(all(type(row) is dict and type(row.get("id")) is str and _ALIAS.fullmatch(row["id"]) and
               row.get("origin") == ORIGIN and type(row.get("sha256")) is str and
               _HASH.fullmatch(row["sha256"]) for row in refs) and
@@ -628,7 +640,8 @@ def generate_asset_briefing(provider, prepared):
         postchecked = True
         raw = native["response"]
         inspect_model_output(raw, input_sha256=prepared["input_sha256"],
-                             completed=True, identity_verified=True)
+                             completed=True, identity_verified=True,
+                             allowed_tokens=issued_mask_tokens(prepared["context"]))
         stage = "OUTPUT_JSON"
         parsed = _strict_json(raw)
         stage = "OUTPUT_GROUNDING"
@@ -643,6 +656,8 @@ def generate_asset_briefing(provider, prepared):
             "model_info": {"provider": provider.provider_name, "model_name": provider.model_name,
                 "model_executed": True, "is_mock": False, "model_identity_verified": True,
                 "runtime_identity": after, "input_sha256": prepared["input_sha256"],
+                **({"input_masking": validate_masking_metadata(prepared["context"])}
+                   if "ai_input_masking" in prepared["context"] else {}),
                 "generation_mode": "SOURCE_FACT_SCOPE_SELECTION_AND_GENERATED_READ_ONLY_QUESTIONS",
                 "summary_mode": "SOURCE_FACT_SELECTION", "reason_mode": "SOURCE_SCOPE_SELECTION",
                 "unknowns_mode": "SOURCE_SCOPE_SELECTION", "questions_mode": "GENERATED_READ_ONLY_QUESTIONS",
