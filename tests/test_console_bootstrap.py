@@ -35,6 +35,11 @@ def host(tmp_path, monkeypatch):
 
     api.configure_console_live = live
 
+    def inspection_audit(selected, *, required=False):
+        api.inspection_audit, api.inspection_audit_required = selected, required
+
+    api.configure_inspection_audit = inspection_audit
+
     def assets(registry, service=None):
         api._INTEGRATED_ASSET_REGISTRY, api._ASSET_BRIEFINGS = registry, service
 
@@ -74,7 +79,7 @@ def test_minimum_host_startup_disables_environment_model_without_optional_histor
     assert status["capabilities"] == {"registered_sources": "NOT_CONFIGURED", "investigation_work": "NOT_CONFIGURED",
                                       "improvement_candidates": "NOT_CONFIGURED", "collection_logs": "CONFIGURED",
                                       "indexer_reader": "NOT_CONFIGURED", "observation_briefings": "NOT_CONFIGURED",
-                                      "observation_improvements": "NOT_CONFIGURED"}
+                                      "observation_improvements": "NOT_CONFIGURED", "inspection_audit": "NOT_CONFIGURED"}
     assert status["runtime_verified"] is False and status["ai_generation_enabled"] is False
     assert status["indexer_reader_configured"] is False
 
@@ -188,6 +193,48 @@ def configure(provider_session=None):
     assert status["capabilities"]["indexer_reader"] == "UNAVAILABLE" and status["indexer_reader_configured"] is False
     assert status["indexer_reader_review_expires_at"] is None and status["indexer_reader_indices"] == []
     assert "SYNTHETIC PRIVATE CREDENTIAL" not in json.dumps(status)
+
+
+def test_optional_inspection_audit_inside_explicit_private_root_configures_without_creating_log(host, tmp_path):
+    from dashboard.audit import InspectionAuditLog
+
+    api, config, _, publish = host
+    private = tmp_path / "audit-private"
+    private.mkdir()
+    path = private / "inspection.jsonl"
+    config.update(private_data_directory=str(private), inspection_audit_log=str(path))
+    _, status = bootstrap.configure_host_console(publish())
+    assert type(api.inspection_audit) is InspectionAuditLog and api.inspection_audit.path == path
+    assert api.inspection_audit_required is True and status["capabilities"]["inspection_audit"] == "CONFIGURED"
+    assert not path.exists() and list(private.iterdir()) == []
+    assert api.logs is not None and status["ai_generation_enabled"] is False and status["model_started"] is False
+    assert str(path) not in json.dumps(status) and status["runtime_verified"] is False
+
+
+@pytest.mark.parametrize("selection", ["outside_root", "missing_parent"])
+def test_unavailable_optional_audit_keeps_core_collection_and_model_disabled(host, tmp_path, selection):
+    api, config, _, publish = host
+    private = tmp_path / "audit-private"
+    private.mkdir()
+    path = tmp_path / "outside.jsonl" if selection == "outside_root" else private / "absent" / "audit.jsonl"
+    config.update(private_data_directory=str(private), inspection_audit_log=str(path))
+    _, status = bootstrap.configure_host_console(publish())
+    assert api.inspection_audit is None and api.inspection_audit_required is True
+    assert status["capabilities"]["inspection_audit"] == "UNAVAILABLE"
+    assert status["errors"]["inspection_audit"] == "OPTIONAL_INSPECTION_AUDIT_UNAVAILABLE"
+    assert api.logs is not None and status["ai_generation_enabled"] is False and status["model_started"] is False
+    assert not path.exists() and str(path) not in json.dumps(status)
+
+
+def test_optional_audit_default_off_resets_previous_configuration_and_preserves_old_relative_log(host, tmp_path):
+    api, _, _, publish = host
+    legacy = tmp_path / "legacy-audit.jsonl"
+    legacy.write_bytes(b"SYNTHETIC previous audit bytes\n")
+    api.inspection_audit, api.inspection_audit_required = object(), True
+    _, status = bootstrap.configure_host_console(publish())
+    assert api.inspection_audit is None and api.inspection_audit_required is False
+    assert status["capabilities"]["inspection_audit"] == "NOT_CONFIGURED"
+    assert api.logs is not None and legacy.read_bytes() == b"SYNTHETIC previous audit bytes\n"
 
 
 def test_optional_observation_cache_configures_reading_without_provider_or_model_probe(host, tmp_path):

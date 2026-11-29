@@ -105,6 +105,12 @@ reader TTL이 지나면 새 접수와 현재 목록은 기존 경계를 따르�
 
 과거 사건을 읽는 `console_data.py`는 정식 원장 갱신과 독립적인 [과거 원장 사본](../../evidence/EV-REPO-031/runtime-gates-before.json)의 기존 SHA를 유지한다. 현재 정식 gate는 [최신 원장](../../evidence/runtime-gates.json)에서 확인한다. 과거 사본의9/5를 최신 결과로 표시하거나 최신10/4를 과거 사건/AI 입력에 소급하지 않는다.
 
+### 선택적인 로컬 AI 차단 이력
+
+`inspection_audit_log`는 기본 null이다. 필요한 운영자는 기존 `private_data_directory` 안의 private 부모 디렉터리와 ACL을 확인하고 절대 파일 경로를 선택한다. 최초 읽기는 파일을 만들지 않는다. 사건·자산·관측의 입력/출력 차단에서 원문 없는 제한된 주석을 기록하고, 재시작 후 해당 대상의 최근10건만 기존 AI 화면·보고서로 읽는다. 과거 요청 이력과 현재 초안 검사·AI 검토·운영 승인은 별도다. 빈 이력은 안전 판정이 아니다.
+
+명시한 이력이 손상되거나 보존되지 않으면 새 AI 생성을 막고 기존 관제·업무·보고서는 제공한다. 원문·토큰 복원 맵·민감 예외를 이관하거나 자동 재시도/순환 삭제하지 않는다. 로컬 hash 연결·파일 fsync는 WORM/SIEM 감사나 전원 장애 내구성 인수가 아니다. 원복은 AI 생성을 비활성화하고 이력·기존 초안·실패를 보존하는 방식이다. [설계](../03-design/AI_INSPECTION_HISTORY_2026-11-29.md)와 [실행 범위](AI_INSPECTION_HISTORY_EXECUTION_2026-11-29.md)를 따른다.
+
 ### 명시적인 CLI 소유 모델 옵션
 
 새 관측 AI 초안 생성이 필요한 운영자는 기본 host 설정과 별도로 private 모델 JSON을 선택한다. [loader](../../dashboard/host_model.py)가 받는 실제 키는 아래 네 개뿐이다. 아래 경로는 placeholder이며 운영자가 준비한 기존 private 디렉터리로 바꿔야 한다. endpoint·모델·실행 파일·cache·credentials를 이 JSON에 추가하지 않는다.

@@ -1062,10 +1062,11 @@
             data.case_id === detail.case.id && ["ready", "generating", "unavailable", "draft"].includes(data.status) &&
             typeof data.generation_available === "boolean" && typeof data.review_writable === "boolean" &&
             (data.error === null || isText(data.error, 128)));
+        const inspectionTarget = {subject_type: "case", subject_id: detail.case.id, work_id: null};
         if (data.briefing_draft === null) {
             requireValue(data.status !== "draft");
             return withDispatchInspection({draft: null, review: null, writable: data.review_writable,
-                generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
+                generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data, inspectionTarget);
         }
         const draft = data.briefing_draft, briefing = draft.briefing;
         requireValue(isObject(draft) && draft.kind === "AI_INVESTIGATION_BRIEFING" && draft.case_id === detail.case.id &&
@@ -1132,7 +1133,7 @@
                 draft.review_status === (review.decision === "ACCEPT" ? "ACCEPTED" : "REJECTED"));
         } else requireValue(draft.review_status === "NOT_REVIEWED");
         return withDispatchInspection({draft, review, writable: draft.review_writable, references,
-            generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
+            generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data, inspectionTarget);
     }
     function currentBriefingCase(caseId, epoch) {
         return epoch === state.briefingEpoch && state.scope === "historical" && !state.caseLoading &&
@@ -1179,10 +1180,38 @@
         else requireValue(value.generate_request_dispatched === true && value.generate_response_received === true && ["UNKNOWN", "COMPLETED_OUTPUT_REJECTED"].includes(value.execution_outcome));
         return value;
     }
-    function withDispatchInspection(view, data) {
-        if (data.security_inspection == null) return view;
-        try { return {...view, securityInspection: validateDispatchInspection(data.security_inspection)}; }
-        catch { return {...view, securityInspectionError: true}; }
+    function validateInspectionHistory(value, target) {
+        const keys = ["schema_version", "scope", "status", "records", "raw_content_saved", "history_only", "binding_status"];
+        requireValue(isObject(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
+            value.schema_version === 1 && value.scope === "LOCAL_AI_INSPECTION_HISTORY_ONLY" &&
+            ["AVAILABLE", "NOT_CONFIGURED", "UNAVAILABLE"].includes(value.status) && Array.isArray(value.records) && value.records.length <= 10 &&
+            value.raw_content_saved === false && value.history_only === true && value.binding_status === "RETAINED_ATTEMPTS_ONLY" && isObject(target) &&
+            ["case", "asset", "observation"].includes(target.subject_type) && isText(target.subject_id, 128));
+        requireValue(target.subject_type === "observation" ? REVIEW_ID.test(target.work_id) : target.work_id === null);
+        if (value.status !== "AVAILABLE") requireValue(value.records.length === 0);
+        const recordKeys = ["record_id", "recorded_at_utc", "subject_type", "subject_id", "work_id", "inspection"], ids = new Set();
+        value.records.forEach(record => {
+            requireValue(isObject(record) && Object.keys(record).length === recordKeys.length && recordKeys.every(key => Object.hasOwn(record, key)) &&
+                typeof record.record_id === "string" && record.record_id.startsWith("INSP-") && REVIEW_ID.test(record.record_id.slice(5)) &&
+                record.record_id.slice(5) === record.record_id.slice(5).toLowerCase() &&
+                !ids.has(record.record_id) && isTime(record.recorded_at_utc) &&
+                /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(record.recorded_at_utc) &&
+                record.subject_type === target.subject_type && record.subject_id === target.subject_id && record.work_id === target.work_id);
+            validateDispatchInspection(record.inspection); ids.add(record.record_id);
+        });
+        return value;
+    }
+    function withDispatchInspection(view, data, target) {
+        let result = view;
+        if (data.security_inspection != null) {
+            try { result = {...result, securityInspection: validateDispatchInspection(data.security_inspection)}; }
+            catch { result = {...result, securityInspectionError: true}; }
+        }
+        if (data.security_inspection_history !== undefined) {
+            try { result = {...result, securityInspectionHistory: validateInspectionHistory(data.security_inspection_history, target)}; }
+            catch { result = {...result, securityInspectionHistoryError: true}; }
+        }
+        return result;
     }
     async function dispatchInspectionError(response) {
         if (response.status !== 403) return null;
@@ -1191,8 +1220,17 @@
             const text = await response.text(); requireValue(text.length <= 16384);
             const body = JSON.parse(text), audit = validateDispatchInspection(body.security_inspection);
             requireValue(body.detail === (audit.phase === "INPUT" ? "AI_DISPATCH_INPUT_BLOCKED" : "AI_DISPATCH_OUTPUT_BLOCKED"));
-            const error = new ViewError(audit.phase === "INPUT" ? "보안 패턴 검사에서 모델 전송 전에 생성을 차단했습니다. 원천과 검사 사유를 확인하세요." :
-                "모델 출력의 보안 패턴 검사에서 새 초안 수용을 차단했습니다. 이전 실행·실패 기록은 유지됩니다.");
+            let preservationUnavailable = false;
+            if (body.security_inspection_preservation !== undefined) {
+                const value = body.security_inspection_preservation;
+                const valid = isObject(value) && Object.keys(value).length === 2 &&
+                    Object.hasOwn(value, "scope") && Object.hasOwn(value, "status") && value.scope === "LOCAL_APP_RECORD_ONLY" &&
+                    ["AVAILABLE", "UNAVAILABLE", "NOT_CONFIGURED"].includes(value.status);
+                preservationUnavailable = !valid || value.status === "UNAVAILABLE";
+            }
+            const message = audit.phase === "INPUT" ? "보안 패턴 검사에서 모델 전송 전에 생성을 차단했습니다. 원천과 검사 사유를 확인하세요." :
+                "모델 출력의 보안 패턴 검사에서 새 초안 수용을 차단했습니다. 이전 실행·실패 기록은 유지됩니다.";
+            const error = new ViewError(message + (preservationUnavailable ? " 차단은 유지했으나 로컬 이력 보존을 확인하지 못했습니다." : ""));
             error.status = 403; error.securityInspection = audit; return error;
         } catch { return null; }
     }
@@ -1203,7 +1241,7 @@
     }
     function dispatchInspectionPanel(value, unavailable = false) {
         if (!value && !unavailable) return null;
-        const panel = node("aside", {className: "briefing-generation-note", role: "status"});
+        const panel = node("aside", {className: "inspection-note", role: "status"});
         if (!value) { panel.append(node("p", {text: "AI 보안 검사 주석을 확인하지 못했습니다. 기존 모델 초안·검토와 별도로 확인하세요."})); return panel; }
         const audit = validateDispatchInspection(value);
         panel.append(node("h4", {text: audit.phase === "INPUT" ? "모델 전송 전 입력 차단" : "모델 출력 수용 차단"}),
@@ -1213,9 +1251,36 @@
         panel.append(list, node("p", {className: "packet-note", text: "앱의 제한된 보안 패턴 검사입니다. 검사 원문은 신규 저장하지 않으며 전체 보안 정책의 완료·원천 판정·조치 승인을 뜻하지 않습니다."}));
         return panel;
     }
+    function inspectionHistoryPanel(view) {
+        const history = view?.securityInspectionHistory;
+        if (!history && !view?.securityInspectionHistoryError) return null;
+        const panel = node("aside", {className: "inspection-note", "aria-label": "보존된 AI 차단 요청 이력"});
+        panel.append(node("h4", {text: "보존된 AI 차단 요청 이력"}), node("p", {text:
+            "과거 요청의 로컬 검사 기록입니다. 현재 초안의 검사·원천 실측·사람의 승인이나 전체 보안 정책 완료를 뜻하지 않습니다."}));
+        if (view?.securityInspectionHistoryError || history.status === "UNAVAILABLE") {
+            panel.append(node("p", {text: "보존된 차단 이력을 확인하지 못했습니다. 차단 요청이 없었다는 뜻은 아닙니다."})); return panel;
+        }
+        if (history.status === "NOT_CONFIGURED") {
+            panel.append(node("p", {text: "차단 이력 보존 경로가 설정되지 않았습니다."})); return panel;
+        }
+        if (!history.records.length) panel.append(node("p", {text: "이 대상의 보존된 차단 요청 이력은 0건입니다. 안전 판정이 아닙니다."}));
+        else panel.append(node("p", {text: `이 대상에서 반환된 최대10건 중 ${history.records.length}건을 표시합니다. 전체 요청 수가 아닙니다.`}));
+        history.records.forEach(record => {
+            const audit = record.inspection, row = node("article", {className: "inspection-note"});
+            row.append(node("h5", {text: audit.phase === "INPUT" ? "입력 검사 · 모델 전송 전 차단" : "출력 검사 · 모델 전송 후 수용 차단"}),
+                node("p", {text: `기록 시각(UTC): ${record.recorded_at_utc} · 요청 이력 ID: ${record.record_id}`}),
+                node("p", {text: audit.execution_outcome === "NOT_DISPATCHED" ? "모델 요청 미전송 · 모델 미실행" :
+                    audit.execution_outcome === "UNKNOWN" ? "모델 요청 후 차단 · 실행 완료 여부 미확인" : "모델 실행 후 출력 수용 거절"}),
+                node("p", {text: `입력 SHA-256: ${audit.input_sha256 ?? "미확보"}`}));
+            const reasons = node("ul"); audit.reason_codes.forEach(code => reasons.append(node("li", {text: DISPATCH_SECURITY_REASONS[code]})));
+            row.append(reasons); panel.append(row);
+        });
+        panel.append(node("p", {className: "packet-note", text: "검사 원문 저장·복원 없음 · 로컬 보존 이력이며 WORM/SIEM 전체 인수나 조치 승인이 아닙니다."}));
+        return panel;
+    }
     function inputMaskingPanel(info) {
         if (info.input_masking === undefined) return null;
-        const panel = node("aside", {className: "briefing-generation-note"}), value = info.input_masking;
+        const panel = node("aside", {className: "inspection-note"}), value = info.input_masking;
         try {
             const keys = ["policy_version", "request_pii_count", "token_count", "issued_tokens", "unmasked_projection_sha256",
                 "masked_projection_sha256", "hash_scope", "restoration_permitted"];
@@ -2012,6 +2077,8 @@
         target.append(status);
         const securityNote = dispatchInspectionPanel(view?.securityInspection ?? view?.data?.securityInspection, view?.data?.securityInspectionError);
         if (securityNote) target.append(securityNote);
+        const inspectionHistory = inspectionHistoryPanel(view?.data);
+        if (inspectionHistory) target.append(inspectionHistory);
         if (!view?.data?.draft) {
             if (!view?.loading && !pending && !serverGenerating) target.append(node("p", {className: "packet-note",
                 text: view?.data?.generationAvailable ? "아직 저장된 조사 브리핑이 없습니다. 필요할 때 생성 버튼으로 요청하세요." :
@@ -2813,10 +2880,11 @@
         requireValue(filter === "measured" && isObject(data) && data.asset_id === detail.asset.id && data.case_id === detail.asset.id &&
             (data.context_sha256 === detail.context_sha256 || data.briefing_draft === null && data.context_sha256 === null) && ["ready", "generating", "unavailable", "draft"].includes(data.status) &&
             typeof data.generation_available === "boolean" && typeof data.review_writable === "boolean" && (data.error === null || isText(data.error, 128)));
+        const inspectionTarget = {subject_type: "asset", subject_id: detail.asset.id, work_id: null};
         const referenceAnnotation = assetKevAnnotation(data, detail), impactAnnotation = assetImpactAnnotation(data, detail);
         if (data.briefing_draft === null) {
             requireValue(data.status !== "draft");
-            return withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation}, data);
+            return withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation}, data, inspectionTarget);
         }
         const draft = data.briefing_draft, briefing = draft.briefing;
         requireValue(isObject(draft) && draft.kind === "AI_ASSET_INVESTIGATION_BRIEFING" && draft.case_id === detail.asset.id && draft.asset_id === detail.asset.id &&
@@ -2857,7 +2925,7 @@
             review.case_verdict_changed === false && review.actions_created === 0 && review.knowledge_promoted === false &&
             draft.review_status === (review.decision === "ACCEPT" ? "ACCEPTED" : "REJECTED"));
         else requireValue(draft.review_status === "NOT_REVIEWED");
-        return withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation}, data);
+        return withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation}, data, inspectionTarget);
     }
     function integratedOriginBadge(origin) {
         return node("span", {className: `asset-origin-badge${origin === HISTORY ? " is-measured" : " is-unverified"}`, text: INTEGRATED_ORIGINS[origin]});
@@ -3621,6 +3689,8 @@
         if (impactAnnotation) target.append(impactAnnotation);
         const securityNote = dispatchInspectionPanel(view?.securityInspection ?? view?.data?.securityInspection, view?.data?.securityInspectionError);
         if (securityNote) target.append(securityNote);
+        const inspectionHistory = inspectionHistoryPanel(view?.data);
+        if (inspectionHistory) target.append(inspectionHistory);
         if (assets.origin !== "measured") { target.append(node("p", {className: "ai-review-unavailable", text: "이 출처 범위는 읽기 전용입니다. 합성·미확인 자료로 모델 생성이나 검토 저장을 요청하지 않습니다."})); return; }
         const toolbar = node("div", {className: "ai-draft-toolbar"}), generate = node("button", {type: "button", className: "button button-primary", "data-action": "asset-briefing-generate", text: busy ? "브리핑 처리 중" : "자산 AI 조사 브리핑 생성"});
         generate.disabled = busy || view?.data?.generationAvailable !== true;
@@ -4703,12 +4773,13 @@
             data.source_context_sha256 === row.context.source_context_sha256 && data.intelligence_context_sha256 === intelligence.context_sha256 &&
             ["ready", "generating", "unavailable", "draft"].includes(data.status) && typeof data.generation_available === "boolean" && typeof data.review_writable === "boolean" &&
             (data.error === null || isText(data.error, 128)));
+        const inspectionTarget = {subject_type: "observation", subject_id: row.context.subject_id, work_id: row.work_id};
         const knowledge = data.knowledge_selection === undefined ? null : validateObservationKnowledge(data.knowledge_selection, row);
         const inputChanged = ["OBSERVATION_CACHED_INPUT_CHANGED", "OBSERVATION_SELECTED_KNOWLEDGE_UNAVAILABLE"].includes(data.error), generationFailed = data.error === "OBSERVATION_PREVIOUS_GENERATION_FAILED";
         if (inputChanged || generationFailed) requireValue(data.status === "unavailable" && data.briefing_draft === null);
         if (data.briefing_draft === null) {
             requireValue(data.status !== "draft");
-            const result = withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, inputChanged, generationFailed}, data);
+            const result = withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, inputChanged, generationFailed}, data, inspectionTarget);
             return knowledge === null ? result : {...result, knowledgeSelection: knowledge};
         }
         const draft = data.briefing_draft, briefing = draft.briefing, references = new Map();
@@ -4799,7 +4870,7 @@
             review.actions_created === 0 && review.case_verdict_changed === false && review.knowledge_promoted === false &&
             draft.review_status === (review.decision === "ACCEPT" ? "ACCEPTED" : "REJECTED"));
         else requireValue(draft.review_status === "NOT_REVIEWED");
-        const result = withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
+        const result = withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data, inspectionTarget);
         return knowledge === null ? result : {...result, knowledgeSelection: knowledge};
     }
     async function loadWorkObservationIntelligence() {
@@ -5061,6 +5132,8 @@
         target.append(status);
         const securityNote = dispatchInspectionPanel(ai.securityInspection ?? ai.data?.securityInspection, ai.data?.securityInspectionError);
         if (securityNote) target.append(securityNote);
+        const inspectionHistory = inspectionHistoryPanel(ai.data);
+        if (inspectionHistory) target.append(inspectionHistory);
         if (!ai.data?.draft) {
             if (!busy && !ai.data?.inputChanged && !ai.data?.generationFailed) target.append(node("p", {className: "iw-caption", text: ai.data?.generationAvailable ? "저장된 초안이 없습니다. 필요할 때 생성하세요." : ai.data ? "승인 모델 연결이 확인되지 않아 생성할 수 없습니다. 보존된 조사 근거는 계속 확인할 수 있습니다." : "먼저 저장 브리핑과 모델 연결 상태를 조회하세요. 연결이 없으면 생성하지 않습니다."}));
             return;

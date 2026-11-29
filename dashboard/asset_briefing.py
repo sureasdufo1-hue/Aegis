@@ -97,10 +97,16 @@ class AssetBriefingService(CaseBriefingService):
     """
 
     def __init__(self, *, source_loader: Callable, allowed_asset_ids: Iterable[str],
-                 review_store: CaseAIReviewStore | None = None, provider_session: Callable | None = None):
+                 review_store: CaseAIReviewStore | None = None, provider_session: Callable | None = None,
+                 inspection_audit=None, inspection_audit_required=False):
         super().__init__(source_loader=source_loader, allowed_case_ids=allowed_asset_ids,
-                         review_store=review_store, provider_session=provider_session)
+                         review_store=review_store, provider_session=provider_session,
+                         inspection_audit=inspection_audit, inspection_audit_required=inspection_audit_required)
         self.asset_ids = self.case_ids
+
+    def _inspection_binding(self, asset_id):
+        _need(asset_id in self.case_ids, "ASSET_BRIEFING_NOT_REGISTERED")
+        return {"subject_type": "asset", "subject_id": asset_id, "work_id": None}
 
     def _prepare(self, asset_id):
         _need(asset_id in self.asset_ids, "ASSET_BRIEFING_NOT_REGISTERED")

@@ -346,6 +346,10 @@ h3 { font-size: 16px; font-weight: 650; }
 .briefing-unknowns { margin-top: 18px; }
 .briefing-unknowns li { font-size: 14px; line-height: 1.85; }
 .briefing-generation-note { display: flex; align-items: start; gap: 9px; }
+.inspection-note { display: block; min-width: 0; max-width: 100%; margin-block: 14px; padding: 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; background: var(--surface-alt, var(--surface)); overflow-wrap: anywhere; }
+.inspection-note > h4, .inspection-note > h5 { margin: 0 0 8px; }
+.inspection-note > p, .inspection-note > ul { margin-block: 8px; line-height: 1.85; }
+.inspection-note > ul { padding-left: 20px; }
 .briefing-generation-note::before { content: ""; flex: 0 0 14px; width: 14px; height: 14px; margin-top: 4px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: turn .9s linear infinite; }
 @media (max-width: 650px) { .case-ai-briefing { margin-inline: 17px; } .briefing-reference-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .briefing-generation-note::before { animation: none; } }

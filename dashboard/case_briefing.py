@@ -20,6 +20,7 @@ from analyzer.ai.investigation_briefing import (
 from analyzer.ai.masked_preparation import validate_masking_metadata
 from analyzer.ai.providers.native_metrics import validate_native_performance
 from analyzer.investigation import _md
+from dashboard.audit import InspectionAuditError, InspectionAuditLog
 from dashboard.case_ai_review import CaseAIReviewStore, canonical_draft_sha256
 
 
@@ -94,7 +95,7 @@ def security_inspection_annotation(value):
     return deepcopy(value)
 
 
-def append_security_inspection_markdown(markdown, envelope):
+def _append_current_security_inspection_markdown(markdown, envelope):
     """Append after the complete old report; no audit means identical bytes."""
     value = envelope.get("security_inspection")
     if value is None:
@@ -114,6 +115,63 @@ def append_security_inspection_markdown(markdown, envelope):
     return markdown + "\n".join(lines) + "\n"
 
 
+def inspection_history_envelope(status):
+    _need(status in {"NOT_CONFIGURED", "UNAVAILABLE"}, "AI_INSPECTION_HISTORY_INVALID")
+    return {"schema_version": 1, "scope": "LOCAL_AI_INSPECTION_HISTORY_ONLY", "status": status,
+            "records": [], "raw_content_saved": False, "history_only": True,
+            "binding_status": "RETAINED_ATTEMPTS_ONLY"}
+
+
+def append_security_inspection_markdown(markdown, envelope):
+    """Current refusal and retained attempts are independent report appendices."""
+    report = _append_current_security_inspection_markdown(markdown, envelope)
+    history = envelope.get("security_inspection_history")
+    if history is None:
+        return report
+    try:
+        _need(type(history) is dict and set(history) == {"schema_version", "scope", "status", "records",
+              "raw_content_saved", "history_only", "binding_status"} and
+              type(history["schema_version"]) is int and history["schema_version"] == 1 and
+              history["scope"] == "LOCAL_AI_INSPECTION_HISTORY_ONLY" and history["history_only"] is True and
+              history["raw_content_saved"] is False and history["binding_status"] == "RETAINED_ATTEMPTS_ONLY" and
+              history["status"] in {"AVAILABLE", "UNAVAILABLE", "NOT_CONFIGURED"} and type(history["records"]) is list and
+              len(history["records"]) <= 10, "AI_INSPECTION_HISTORY_INVALID")
+        if history["status"] == "NOT_CONFIGURED":
+            _need(not history["records"], "AI_INSPECTION_HISTORY_INVALID")
+            return report
+        if history["status"] == "UNAVAILABLE":
+            _need(not history["records"], "AI_INSPECTION_HISTORY_INVALID")
+            return report + "\n## 보존된 AI 차단 요청 이력\n\n로컬 보존 기록을 확인하지 못했습니다. 기록 부재·검사 통과를 뜻하지 않습니다. 기존 초안·검토는 별도입니다.\n"
+        if not history["records"]:
+            return report  # Enabling an empty journal preserves old report bytes.
+        kind = "observation" if envelope.get("work_id") is not None else "asset" if envelope.get("asset_id") is not None else "case"
+        subject = envelope.get("asset_id", envelope.get("case_id"))
+        lines = ["", "## 보존된 AI 차단 요청 이력", "",
+                 "이 대상에 연결된 과거 요청의 로컬 앱 기록입니다. 현재 초안의 검사·원천 실측·인증된 사람 승인·전체 WORM/SIEM 감사 인수가 아닙니다.", ""]
+        seen = set()
+        from uuid import UUID
+        for record in history["records"]:
+            _need(type(record) is dict and set(record) == {"record_id", "recorded_at_utc", "subject_type", "subject_id", "work_id", "inspection"} and
+                  record["subject_type"] == kind and record["subject_id"] == subject and
+                  record["work_id"] == envelope.get("work_id"), "AI_INSPECTION_HISTORY_INVALID")
+            identity = record["record_id"]
+            _need(type(identity) is str and identity.startswith("INSP-") and str(UUID(identity[5:], version=4)) == identity[5:] and identity not in seen,
+                  "AI_INSPECTION_HISTORY_INVALID")
+            seen.add(identity)
+            stamp = datetime.fromisoformat(record["recorded_at_utc"])
+            _need(stamp.utcoffset() is not None and stamp.utcoffset().total_seconds() == 0, "AI_INSPECTION_HISTORY_INVALID")
+            audit = security_inspection_annotation(record["inspection"])
+            lines.extend(["### " + identity, "", "기록 시각: " + stamp.isoformat().replace("+00:00", "Z"),
+                          "요청 단계: " + ("전송 전 입력 차단" if audit["phase"] == "INPUT" else "전송 후 출력 수용 차단"),
+                          "그 요청의 실행 결과: " + audit["execution_outcome"],
+                          "검사 입력 참조: " + (audit["input_sha256"] or "미확보 — 이전 초안의 해시로 대체하지 않음"), ""])
+            lines.extend("- " + SECURITY_REASONS[code] for code in audit["reason_codes"])
+            lines.append("")
+        return report + "\n".join(lines) + "\n"
+    except (CaseBriefingError, ValueError, TypeError, KeyError, AttributeError):
+        return report + "\n## 보존된 AI 차단 요청 이력\n\n이 대상과 보존 기록의 결속을 확인하지 못했습니다. 기존 초안·검토·원천 판정은 별도입니다.\n"
+
+
 class CaseBriefingService:
     """One explicit registration scope; cache and reviews never change a case.
 
@@ -123,7 +181,9 @@ class CaseBriefingService:
 
     def __init__(self, *, source_loader: Callable, allowed_case_ids: Iterable[str],
                  review_store: CaseAIReviewStore | None = None,
-                 provider_session: Callable | None = None):
+                 provider_session: Callable | None = None,
+                 inspection_audit: InspectionAuditLog | None = None,
+                 inspection_audit_required: bool = False):
         _need(not isinstance(allowed_case_ids, (str, bytes)))
         identities = frozenset(allowed_case_ids)
         _need(0 < len(identities) <= 256 and all(type(value) is str and
@@ -139,6 +199,44 @@ class CaseBriefingService:
         self._security_inspections = {}
         self._inflight = set()
         self._lock = threading.RLock()
+        self.configure_inspection_audit(inspection_audit, required=inspection_audit_required)
+
+    def configure_inspection_audit(self, audit, *, required=False):
+        _need((audit is None or type(audit) is InspectionAuditLog) and type(required) is bool,
+              "AI_INSPECTION_AUDIT_CONFIGURATION_INVALID")
+        with self._lock:
+            self._inspection_audit = audit
+            self._inspection_audit_required = required or audit is not None
+            self._inspection_audit_failed = False
+
+    def _inspection_binding(self, case_id):
+        _need(case_id in self.case_ids, "CASE_BRIEFING_NOT_REGISTERED")
+        return {"subject_type": "case", "subject_id": case_id, "work_id": None}
+
+    def inspection_history(self, case_id):
+        """Read retained attempts without preparing or re-inspecting a source."""
+        binding = self._inspection_binding(case_id)
+        with self._lock:
+            if self._inspection_audit is None:
+                return inspection_history_envelope("UNAVAILABLE" if self._inspection_audit_required else "NOT_CONFIGURED")
+            if self._inspection_audit_failed:
+                return inspection_history_envelope("UNAVAILABLE")
+            try:
+                return self._inspection_audit.history(**binding)
+            except (InspectionAuditError, OSError, ValueError, TypeError):
+                return inspection_history_envelope("UNAVAILABLE")
+
+    def _record_security_inspection(self, case_id, error):
+        audit = security_inspection_annotation(error.audit)
+        with self._lock:
+            self._security_inspections[case_id] = audit
+            if self._inspection_audit is not None:
+                try:
+                    self._inspection_audit.append(**self._inspection_binding(case_id), inspection=audit)
+                except (InspectionAuditError, OSError, ValueError, TypeError):
+                    self._inspection_audit_failed = True
+            # A journal failure never changes a refusal into a model call.
+            error.inspection_history = self.inspection_history(case_id)
 
     def _prepare(self, case_id):
         _need(case_id in self.case_ids, "CASE_BRIEFING_NOT_REGISTERED")
@@ -197,6 +295,10 @@ class CaseBriefingService:
                 "case_id": case_id, "briefing_draft": self._present(draft),
                 "generation_available": self._provider_session is not None,
                 "review_writable": self._review_store is not None, "error": None}
+        history = self.inspection_history(case_id)
+        result["security_inspection_history"] = history
+        if history["status"] == "UNAVAILABLE":
+            result["generation_available"] = False
         if case_id in self._security_inspections:
             result["security_inspection"] = self.security_inspection(case_id)
         return result
@@ -214,12 +316,12 @@ class CaseBriefingService:
 
     def _preflight_generation(self, case_id):
         """Inspect the exact prepared input before any generation state changes."""
+        _need(self.inspection_history(case_id)["status"] != "UNAVAILABLE", "AI_INSPECTION_AUDIT_UNAVAILABLE")
         try:
             prepared = self._prepare(case_id)
             self._inspect_generation_input(prepared)
         except SecurityInspectionRejected as error:
-            with self._lock:
-                self._security_inspections[case_id] = security_inspection_annotation(error.audit)
+            self._record_security_inspection(case_id, error)
             raise
         return prepared
 
@@ -271,8 +373,7 @@ class CaseBriefingService:
                 self._inflight.discard(case_id)
                 return self._envelope(case_id, draft)
         except SecurityInspectionRejected as error:
-            with self._lock:
-                self._security_inspections[case_id] = security_inspection_annotation(error.audit)
+            self._record_security_inspection(case_id, error)
             raise
         finally:
             with self._lock:

@@ -1,0 +1,214 @@
+{
+  "evidence_id": "EV-INTEL-037",
+  "scope": "LOCAL_AI_INSPECTION_RETENTION_AND_MODEL_DISABLED_HOST_READ_ONLY",
+  "result": "PASS",
+  "claim_boundary": "Synthetic component checks plus actual empty configured history and retained Core reads only; no production block-positive/native model/WORM/SIEM/full E2E acceptance",
+  "synthetic_tests": [
+    {
+      "artifact": "store-tests-01.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "included_in_distinct_pass_count": true
+    },
+    {
+      "artifact": "affected-tests-01.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 105,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "included_in_distinct_pass_count": true
+    },
+    {
+      "artifact": "compatibility-tests-01.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 131,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "included_in_distinct_pass_count": true
+    },
+    {
+      "artifact": "integration-tests-02.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "included_in_distinct_pass_count": true
+    },
+    {
+      "artifact": "masking-shell-final-01.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "included_in_distinct_pass_count": true
+    },
+    {
+      "artifact": "service-final-03.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "included_in_distinct_pass_count": false
+    },
+    {
+      "artifact": "ui-final-02.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "included_in_distinct_pass_count": false
+    },
+    {
+      "artifact": "integration-tests-01.xml",
+      "scope": "SYNTHETIC_COMPONENT_FIXTURES_ONLY",
+      "counts": {
+        "cases": 35,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "included_in_distinct_pass_count": false
+    }
+  ],
+  "distinct_counts": {
+    "passed": 296,
+    "skipped": 1,
+    "skip_reason": "Windows user could not create a symlink; no symlink runtime acceptance claimed"
+  },
+  "preserved_first_integration_result": {
+    "passed": 32,
+    "failures": 3,
+    "cause": "Test-only observation policy loader prohibition in two parameters and missing expected bootstrap capability; unchanged history-only no-source-call assertion"
+  },
+  "actual_host": {
+    "process_id": 24468,
+    "listen": "127.0.0.1:8878",
+    "started_at_utc": "2026-11-29T07:54:04.300614Z",
+    "model_status": "NOT_REQUESTED",
+    "model_started": false,
+    "model_listener_count": 0,
+    "bootstrap_errors": {},
+    "audit_capability": "CONFIGURED",
+    "audit_history": {
+      "schema_version": 1,
+      "scope": "LOCAL_AI_INSPECTION_HISTORY_ONLY",
+      "status": "AVAILABLE",
+      "binding_status": "RETAINED_ATTEMPTS_ONLY",
+      "records": [],
+      "raw_content_saved": false,
+      "history_only": true
+    },
+    "audit_storage": {
+      "log_exists": false,
+      "lock_exists": false,
+      "directory_entries": 0
+    },
+    "native_model_requests": 0,
+    "ssh_calls": 0,
+    "new_test_traffic": 0,
+    "vm_ids_siem_restarts": 0
+  },
+  "retained_files": {
+    "protected_count": 11,
+    "all_unchanged": true,
+    "auth_other_fields_unchanged": true,
+    "auth_work_unchanged": true,
+    "journal_revision_records": 28,
+    "works": 10
+  },
+  "reports": {
+    "asset_report": {
+      "status": 200,
+      "bytes": 7203,
+      "sha256": "63e2778d1ec007c6d5adda2e6c6f69976a4946b8dfb2a91252504ea83be1fd34",
+      "markdown_bytes": 1778,
+      "markdown_sha256": "06d78ab8f0a74a86f2ed2ea8c7f1fd725d67f4fdb4ef00e3e726535ac36e46ae",
+      "markdown_unchanged": true
+    },
+    "asset_all_report": {
+      "status": 200,
+      "bytes": 390383,
+      "sha256": "a5ca033bfab691a6fa1cc705826bf530b3ba31b4057b027697329d5d9c575e31",
+      "markdown_bytes": 82539,
+      "markdown_sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15",
+      "markdown_unchanged": true
+    },
+    "recon_report": {
+      "status": 200,
+      "bytes": 15109,
+      "sha256": "9f1c95a5acb2d773b720462f58aaab351934f41b1ac960ad5f51d603c3e966ef",
+      "markdown_bytes": 13995,
+      "markdown_sha256": "5a948b3b8f3b52adc941b81b5a4a641fb31859d5fc96c8763e5d00103bc1d29e",
+      "markdown_unchanged": true
+    },
+    "web_report": {
+      "status": 200,
+      "bytes": 9322,
+      "sha256": "79ba82e8ef3620d11356aaf98ba79c0d20396a292f5bbcdd220a6e1f519ae698",
+      "markdown_bytes": 8494,
+      "markdown_sha256": "eae792aefc4cb2013e50c2e8104052567eeb963bfffabd9abb8cdf1fb96b124e",
+      "markdown_unchanged": true
+    }
+  },
+  "actual_browser": {
+    "empty_history_shown_as_not_safe": true,
+    "previous_local_accept_visible": true,
+    "generation_disabled": true,
+    "browser_errors_observed": 0,
+    "initial_layout_failure_preserved": true,
+    "static_security_panels_moved_from_loading_flex_to_block": true,
+    "fixed_screenshot": "screenshot.jpg",
+    "synthetic_rows_added_to_production_history": 0
+  },
+  "knowledge": {
+    "publication_id": "auth-observation-boundary-v1",
+    "valid_from": "2026-11-29T02:39:33.839903+00:00",
+    "valid_until": "2026-12-29T02:39:33.839903+00:00",
+    "days": 30,
+    "current_auth_selection_revision": 2,
+    "current_auth_publication_id": null,
+    "period_reset": false,
+    "selection_auto_changed": false,
+    "review_trust": "LOCAL_SELF_REPORTED",
+    "authenticated_approval": false
+  },
+  "lint": {
+    "changed_new_python_pass": true,
+    "app_before_findings": 9,
+    "app_after_findings": 9,
+    "app_new_findings": 0,
+    "javascript_syntax_pass": true,
+    "diff_check_cr_at_eol_pass": true
+  },
+  "formal_gates": {
+    "pass": 10,
+    "blocked": 4,
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "changed": false
+  },
+  "previous_failures_preserved": true,
+  "whole_implementation_status": "IMPLEMENTATION IN PROGRESS"
+}

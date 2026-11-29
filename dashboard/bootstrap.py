@@ -78,7 +78,7 @@ def load_config(path):
 
     try:
         config = json.loads(_read_file(path, 65536).decode("utf-8-sig"), object_pairs_hook=unique)
-        _need(type(config) is dict and CONFIG_KEYS <= set(config) <= CONFIG_KEYS | {"indexer_reader", "observation_briefing_directory", "observation_feedback_directory", "asset_runtime_observations"} and
+        _need(type(config) is dict and CONFIG_KEYS <= set(config) <= CONFIG_KEYS | {"indexer_reader", "observation_briefing_directory", "observation_feedback_directory", "asset_runtime_observations", "inspection_audit_log"} and
               type(config["schema_version"]) is int and config["schema_version"] == 1 and
               type(config["port"]) is int and 1024 <= config["port"] <= 65535)
         _absolute_path(config["docker_executable"])
@@ -89,6 +89,9 @@ def load_config(path):
         for key in ("private_data_directory", "work_journal", "feedback_candidates_directory"):
             if config[key] is not None:
                 _absolute_path(config[key])
+        if config.get("inspection_audit_log") is not None:
+            _absolute_path(config["inspection_audit_log"])
+            _need(config["private_data_directory"] is not None)
         adapter = config["source_adapter"]
         if adapter is not None:
             _need(type(adapter) is dict and set(adapter) == {"path", "sha256"} and
@@ -102,6 +105,7 @@ def load_config(path):
 
 
 def _reset_optional(api):
+    api.configure_inspection_audit(None)
     api.configure_console_live(None)
     api.configure_investigation_work(None)
     api.configure_briefing_improvements(None, None)
@@ -166,7 +170,7 @@ def configure_host_console(config_path):
     api.configure_collection_logs(None)
     states = {name: "NOT_CONFIGURED" for name in
               ("registered_sources", "investigation_work", "improvement_candidates", "collection_logs", "indexer_reader",
-               "observation_briefings", "observation_improvements")}
+               "observation_briefings", "observation_improvements", "inspection_audit")}
     failures = {}
     if config["source_adapter"] is not None:
         try:
@@ -252,6 +256,17 @@ def configure_host_console(config_path):
         except (OSError, ValueError, TypeError, AttributeError):
             api.configure_asset_runtime_observations()
             failures["asset_runtime_observations"] = "OPTIONAL_ASSET_RUNTIME_UNAVAILABLE"
+    if config.get("inspection_audit_log") is not None:
+        try:
+            from dashboard.audit import InspectionAuditLog
+
+            audit = InspectionAuditLog(_private_path(config, "inspection_audit_log", directory=False))
+            api.configure_inspection_audit(audit, required=True)
+            states["inspection_audit"] = "CONFIGURED"
+        except (OSError, ValueError, TypeError):
+            api.configure_inspection_audit(None, required=True)
+            states["inspection_audit"] = "UNAVAILABLE"
+            failures["inspection_audit"] = "OPTIONAL_INSPECTION_AUDIT_UNAVAILABLE"
     status = {"schema_version": 1, "scope": "HOST_CONSOLE_CONFIGURATION_ONLY", "host": "127.0.0.1",
               "port": config["port"], "capabilities": states, "errors": failures,
               "registered_cases_configured": api._CONSOLE_RETAINED_CASES is not None,

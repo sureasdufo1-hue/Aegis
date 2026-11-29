@@ -170,17 +170,22 @@ class _DraftCache:
 
 class ObservationBriefingService(CaseBriefingService):
     def __init__(self, *, work_id, observation_id, intelligence_loader, review_directory=None, provider_session=None,
-                 knowledge_selector=None):
+                 knowledge_selector=None, inspection_audit=None, inspection_audit_required=False):
         _need(knowledge_selector is None or callable(knowledge_selector), "OBSERVATION_KNOWLEDGE_SELECTOR_INVALID")
         self.work_id, self._intelligence_loader = work_id, intelligence_loader
         self._knowledge_selector = knowledge_selector
         store = (CaseAIReviewStore(review_directory / (work_id + "-reviews.json"), allowed_case_ids={observation_id})
                  if review_directory is not None else None)
         super().__init__(source_loader=intelligence_loader, allowed_case_ids={observation_id},
-                         review_store=store, provider_session=provider_session)
+                         review_store=store, provider_session=provider_session,
+                         inspection_audit=inspection_audit, inspection_audit_required=inspection_audit_required)
         self.cache = _DraftCache(review_directory, work_id, store) if store is not None else None
         self._preparation_policy = threading.local()
         self._cache_generation_owner = None
+
+    def _inspection_binding(self, observation_id):
+        _need(observation_id in self.case_ids, "OBSERVATION_WORK_REQUIRED")
+        return {"subject_type": "observation", "subject_id": observation_id, "work_id": self.work_id}
 
     def _cached_grounding_policy(self):
         draft = self.cache.load() if self.cache is not None else None
@@ -321,12 +326,13 @@ class ObservationBriefingService(CaseBriefingService):
 
 class ObservationBriefingController:
     def __init__(self, *, work_loader, intelligence_loader, review_directory=None, provider_session=None,
-                 knowledge_selector=None):
+                 knowledge_selector=None, inspection_audit=None, inspection_audit_required=False):
         _need(knowledge_selector is None or callable(knowledge_selector), "OBSERVATION_KNOWLEDGE_SELECTOR_INVALID")
         self.work_loader, self.intelligence_loader = work_loader, intelligence_loader
         self.knowledge_selector = knowledge_selector
         self.directory, self.provider_session = review_directory, provider_session
         self._services, self._lock = {}, threading.RLock()
+        self.inspection_audit, self.inspection_audit_required = inspection_audit, inspection_audit_required
         if review_directory is not None:
             _need(isinstance(review_directory, Path) and review_directory.is_absolute() and review_directory.is_dir())
 
@@ -335,6 +341,16 @@ class ObservationBriefingController:
             self.provider_session = provider_session
             for service in self._services.values():
                 service._provider_session = provider_session
+
+    def configure_inspection_audit(self, audit, *, required=False):
+        with self._lock:
+            self.inspection_audit, self.inspection_audit_required = audit, required
+            for service in self._services.values():
+                service.configure_inspection_audit(audit, required=required)
+
+    def inspection_history(self, work_id):
+        service, work = self._service(work_id)
+        return service.inspection_history(work["context"]["subject_id"])
 
     def security_inspection(self, work_id):
         """Read only this process's audit; never prepare sources for an appendix."""
@@ -363,7 +379,8 @@ class ObservationBriefingController:
                 self._services[work_id] = ObservationBriefingService(work_id=work_id,
                     observation_id=context["subject_id"], intelligence_loader=lambda: self.intelligence_loader(work_id),
                     review_directory=self.directory, provider_session=self.provider_session,
-                    knowledge_selector=self._selected_knowledge)
+                    knowledge_selector=self._selected_knowledge, inspection_audit=self.inspection_audit,
+                    inspection_audit_required=self.inspection_audit_required)
             return self._services[work_id], work
 
     @staticmethod
@@ -489,6 +506,9 @@ class ObservationBriefingController:
                 "remaining_generate_requests": remaining, "source_origin": "NOT_VERIFIED",
                 "actions_created": 0, "approval_requests": []}
         service = self._services[work["work_id"]]
+        result["security_inspection_history"] = service.inspection_history(work["context"]["subject_id"])
+        if result["security_inspection_history"]["status"] == "UNAVAILABLE":
+            result["generation_available"] = False
         state, _digest = self._selection_state(service, work)
         if state is not None:
             knowledge = self._knowledge_view(service, work)

@@ -63,8 +63,10 @@ from dashboard.case_ai_review import (
 )
 from dashboard.case_briefing import (
     CaseBriefingBusy, CaseBriefingChanged, CaseBriefingError, CaseBriefingService,
-    append_briefing_markdown, append_security_inspection_markdown, security_inspection_annotation,
+    append_briefing_markdown, append_security_inspection_markdown, inspection_history_envelope,
+    security_inspection_annotation,
 )
+from dashboard.audit import InspectionAuditLog
 from analyzer.ai.dispatch_security import SecurityInspectionRejected
 from analyzer.ai.investigation_briefing import BriefingUnavailable
 from dashboard.integrated_assets import IntegratedAssetError, IntegratedAssetRegistry, validate_asset_id
@@ -1366,6 +1368,8 @@ _CASE_BRIEFINGS: CaseBriefingService | None = None
 _CASE_MODEL_LOCK = threading.Lock()
 _INTEGRATED_ASSET_REGISTRY: IntegratedAssetRegistry | None = None
 _ASSET_BRIEFINGS: AssetBriefingService | None = None
+_INSPECTION_AUDIT: InspectionAuditLog | None = None
+_INSPECTION_AUDIT_REQUIRED = False
 _INTEGRATED_ASSETS_LOCK = threading.RLock()
 _COLLECTION_LOG_READER: FixedDockerWazuhLogReader | None = None
 _COLLECTION_LOG_LOCK = threading.Lock()
@@ -1415,6 +1419,8 @@ def configure_integrated_assets(registry: IntegratedAssetRegistry | None,
             (briefings is not None and (registry is None or type(briefings) is not AssetBriefingService or
                                        briefings.case_ids != registry.asset_ids))):
         raise ValueError("EXPLICIT_INTEGRATED_ASSET_CONFIGURATION_REQUIRED")
+    if briefings is not None:
+        briefings.configure_inspection_audit(_INSPECTION_AUDIT, required=_INSPECTION_AUDIT_REQUIRED)
     with _INTEGRATED_ASSETS_LOCK:
         _INTEGRATED_ASSET_REGISTRY, _ASSET_BRIEFINGS = registry, briefings
 
@@ -1424,9 +1430,25 @@ def configure_case_briefings(service: CaseBriefingService | None) -> None:
     global _CASE_BRIEFINGS, briefing_case_improvements
     if service is not None and type(service) is not CaseBriefingService:
         raise ValueError("EXPLICIT_CASE_BRIEFING_SERVICE_REQUIRED")
+    if service is not None:
+        service.configure_inspection_audit(_INSPECTION_AUDIT, required=_INSPECTION_AUDIT_REQUIRED)
     with case_ai_lock:
         _CASE_BRIEFINGS = service
         briefing_case_improvements = None
+
+
+def configure_inspection_audit(audit: InspectionAuditLog | None, *, required=False) -> None:
+    """Trusted host configuration only; existing Core sources stay independent."""
+    global _INSPECTION_AUDIT, _INSPECTION_AUDIT_REQUIRED
+    if (audit is not None and type(audit) is not InspectionAuditLog) or type(required) is not bool:
+        raise ValueError("EXPLICIT_INSPECTION_AUDIT_CONFIGURATION_REQUIRED")
+    _INSPECTION_AUDIT, _INSPECTION_AUDIT_REQUIRED = audit, required
+    for service in (_CASE_BRIEFINGS, _ASSET_BRIEFINGS):
+        if service is not None:
+            service.configure_inspection_audit(audit, required=required)
+    controller = globals().get("_OBSERVATION_BRIEFINGS")
+    if controller is not None:
+        controller.configure_inspection_audit(audit, required=required)
 
 
 def configure_console_cases(registry: ReviewedRetainedCases | None) -> None:
@@ -1745,10 +1767,12 @@ def _briefing_source(case_id: str):
 
 def _briefing_unavailable(case_id: str, error="CASE_BRIEFING_NOT_CONFIGURED"):
     service = _CASE_BRIEFINGS
+    history = (service.inspection_history(case_id) if service is not None and case_id in service.case_ids
+               else inspection_history_envelope("NOT_CONFIGURED"))
     return {"status": "unavailable", "case_id": case_id, "briefing_draft": None,
             "generation_available": service is not None and case_id in service.case_ids and
-                service._provider_session is not None,
-            "review_writable": False, "error": error}
+                service._provider_session is not None and history["status"] != "UNAVAILABLE",
+            "security_inspection_history": history, "review_writable": False, "error": error}
 
 
 def _briefing_service(case_id: str):
@@ -1789,8 +1813,13 @@ class CaseBriefingGenerateRequest(BaseModel):
 def _security_inspection_rejection(error):
     audit = security_inspection_annotation(error.audit)
     code = "AI_DISPATCH_INPUT_BLOCKED" if audit["phase"] == "INPUT" else "AI_DISPATCH_OUTPUT_BLOCKED"
+    history = getattr(error, "inspection_history", None)
+    preservation = history.get("status") if type(history) is dict else "NOT_CONFIGURED"
+    if preservation not in {"AVAILABLE", "UNAVAILABLE", "NOT_CONFIGURED"}:
+        preservation = "UNAVAILABLE"
     return JSONResponse(status_code=403, content={"detail": code, "error": code,
-        "security_inspection": audit}, headers=CONSOLE_HEADERS)
+        "security_inspection": audit, "security_inspection_preservation": {
+            "scope": "LOCAL_APP_RECORD_ONLY", "status": preservation}}, headers=CONSOLE_HEADERS)
 
 
 @app.post("/api/console/cases/{case_id}/ai-briefing")
@@ -1891,8 +1920,12 @@ def _asset_briefing_source(asset_id: str) -> dict:
 
 
 def _asset_briefing_unavailable(asset_id: str, error="ASSET_BRIEFING_NOT_CONFIGURED") -> dict:
+    service = _ASSET_BRIEFINGS
+    history = (service.inspection_history(asset_id) if service is not None and asset_id in service.case_ids
+               else inspection_history_envelope("NOT_CONFIGURED"))
     return {"status": "unavailable", "case_id": asset_id, "asset_id": asset_id,
             "briefing_draft": None, "generation_available": False,
+            "security_inspection_history": history,
             "review_writable": False, "context_sha256": None, "error": error}
 
 
@@ -2898,7 +2931,8 @@ def reset_observation_briefings():
     global _OBSERVATION_BRIEFINGS
     selector = _OBSERVATION_BRIEFINGS.knowledge_selector
     _OBSERVATION_BRIEFINGS = ObservationBriefingController(work_loader=_observation_work,
-        intelligence_loader=_observation_intelligence, knowledge_selector=selector)
+        intelligence_loader=_observation_intelligence, knowledge_selector=selector,
+        inspection_audit=_INSPECTION_AUDIT, inspection_audit_required=_INSPECTION_AUDIT_REQUIRED)
 
 
 def configure_observation_briefings(*, provider_session=None, review_directory=None, knowledge_selector=None):
@@ -2907,7 +2941,8 @@ def configure_observation_briefings(*, provider_session=None, review_directory=N
     if review_directory is not None and _OBSERVATION_BRIEFINGS.directory != review_directory:
         _OBSERVATION_BRIEFINGS = ObservationBriefingController(work_loader=_observation_work,
             intelligence_loader=_observation_intelligence, review_directory=review_directory,
-            provider_session=provider_session, knowledge_selector=knowledge_selector)
+            provider_session=provider_session, knowledge_selector=knowledge_selector,
+            inspection_audit=_INSPECTION_AUDIT, inspection_audit_required=_INSPECTION_AUDIT_REQUIRED)
     else:
         _OBSERVATION_BRIEFINGS.configure_provider(provider_session)
 
@@ -3038,8 +3073,11 @@ def _observation_work_report(work_id, markdown):
 
 _WORK_CONSOLE.observation_report = _observation_work_report
 def _observation_work_security_report(work_id, markdown):
+    work = _observation_work(work_id)
     report = append_security_inspection_markdown(markdown,
-        {"security_inspection": _OBSERVATION_BRIEFINGS.security_inspection(work_id)})
+        {"case_id": work["context"]["subject_id"], "work_id": work_id,
+         "security_inspection": _OBSERVATION_BRIEFINGS.security_inspection(work_id),
+         "security_inspection_history": _OBSERVATION_BRIEFINGS.inspection_history(work_id)})
     report = append_observation_knowledge_markdown(report, _OBSERVATION_BRIEFINGS.recorded_knowledge(work_id))
     return append_observation_snort_markdown(report,
         load_observation_snort_comparison(_observation_work(work_id)))
