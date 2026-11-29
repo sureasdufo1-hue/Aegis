@@ -71,6 +71,23 @@ def _digest_record(value, *, scope, ordinal):
             "raw_content_saved": False}
 
 
+def _native_completion(value):
+    """Retain only fixed completion markers and a bounded byte count, no text."""
+    data = value if type(value) is dict else {}
+    reason = data.get("done_reason")
+    reason = reason if type(reason) is str and reason in {"stop", "length", "load", "unload"} else "OTHER" if type(reason) is str else None
+    response_bytes = None
+    if type(data.get("response")) is str:
+        try:
+            size = len(data["response"].encode("utf-8"))
+            response_bytes = size if size <= 65536 else None
+        except UnicodeError:
+            response_bytes = None
+    return {"schema_version": 1, "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+            "done": data.get("done") if type(data.get("done")) is bool else None,
+            "done_reason": reason, "response_utf8_bytes": response_bytes}
+
+
 def _make_traced_transport(transport, *, directory, budget, receipt):
     """Inspect before reservation; persist digest-only future receipts."""
     from analyzer.ai.dispatch_security import (
@@ -114,6 +131,7 @@ def _make_traced_transport(transport, *, directory, budget, receipt):
         response_record = _digest_record(result, scope="GENERATE_RESPONSE_DIGEST_ONLY", ordinal=ordinal)
         response_record.update(inspection=output_check, stage="AFTER_TRANSPORT_BEFORE_CALLER_VALIDATION",
             numeric_performance=native_performance(result, client_request_ms=client_request_ms),
+            native_completion=_native_completion(result),
             client_request_measurement="UNDERLYING_TRANSPORT_CALL_ONLY")
         _save(directory, f"native-response-{ordinal:03d}.private.json", response_record)
         return result

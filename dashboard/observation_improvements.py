@@ -14,7 +14,9 @@ import uuid
 
 from analyzer.ai.observation_briefing import (
     OBS_SOURCE_GROUNDING_V1,
+    OBS_SOURCE_GROUNDING_V2,
     prepare_observation_briefing,
+    v2_input_reference_scope,
     validate_observation_briefing,
 )
 from analyzer.ai.providers.activation import (
@@ -229,12 +231,25 @@ class ObservationImprovementService:
         if context_policy is not None or model_policy is not None:
             # The already canonical-verified, provider-bound draft chooses its
             # preparation contract; this never grants a new current review.
-            _require(context_policy == model_policy == OBS_SOURCE_GROUNDING_V1 and
+            _require(type(context_policy) is str and context_policy in {OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2} and model_policy == context_policy and
                      intelligence["observation"].get("source_scope") != "MANAGER_SSH_AUTH_METADATA_ONLY" and
+                     summary.get("summary_method") == "SOURCE_DERIVED_SELECTION" and
+                     summary.get("questions_method") == "MODEL_GENERATED_READ_ONLY_QUESTIONS" and
+                     "context_question_method" not in summary and
                      info.get("wire_format") == "COMPACT_SOURCE_IDS" and info.get("summary_mode") == "SOURCE_FACT_ID_SELECTION" and
                      info.get("questions_mode") == "GENERATED_READ_ONLY_QUESTIONS" and
                      info.get("output_adapter") == "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE")
-            options["grounding_policy"] = OBS_SOURCE_GROUNDING_V1
+            options["grounding_policy"] = context_policy
+            if context_policy == OBS_SOURCE_GROUNDING_V2:
+                _require(summary.get("input_reference_scope") == info.get("input_reference_scope") ==
+                         v2_input_reference_scope(references))
+            else:
+                _require("input_reference_scope" not in summary and "input_reference_scope" not in info)
+        else:
+            _require(info.get("wire_format") != "COMPACT_SOURCE_IDS" and
+                     info.get("summary_mode") != "SOURCE_FACT_ID_SELECTION" and
+                     summary.get("questions_method") != "MODEL_GENERATED_READ_ONLY_QUESTIONS" and
+                     "input_reference_scope" not in summary and "input_reference_scope" not in info)
         prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=[
             ref for ref in references if ref.get("kind") == "REVIEWED_KNOWLEDGE"], **options)
         _require(prepared["references"] == references and prepared["input_sha256"] == draft["input_sha256"])

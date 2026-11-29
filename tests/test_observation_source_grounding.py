@@ -143,6 +143,9 @@ def test_masking_rebuilds_derived_choices_and_counts_the_actual_compact_request(
 
 def controller(tmp_path, monkeypatch):
     selected = work(); intelligence = build(selected)
+    # These historical cache lifecycle regressions explicitly retain V1 while
+    # the production default for a newly requested generation can advance.
+    monkeypatch.setattr(ObservationBriefingService, "_new_generation_policy", lambda _self: model.OBS_SOURCE_GROUNDING_V1)
     monkeypatch.setattr(ObservationBriefingService, "_generate_prepared", lambda _s, _provider, prepared: synthetic_result(prepared))
     def make(provider_session=lambda: nullcontext(object())):
         return ObservationBriefingController(work_loader=lambda _id: selected, intelligence_loader=lambda _id: intelligence,
@@ -203,7 +206,7 @@ def test_generation_stays_exclusive_through_cache_commit_after_base_inflight_rel
 def test_feedback_rebuilds_canonical_source_mode_and_keeps_all_basis_checks(feedback_system):
     system = feedback_system; wid = system.work["work_id"]
     draft = system.controller.get(wid)["briefing_draft"]
-    assert draft["context_summary"]["grounding_policy"] == model.OBS_SOURCE_GROUNDING_V1
+    assert draft["context_summary"]["grounding_policy"] in {model.OBS_SOURCE_GROUNDING_V1, model.OBS_SOURCE_GROUNDING_V2}
     current = system.service.get(wid)
     assert current["basis_status"] == "AVAILABLE" and current["candidate_writable"] is True
     result = system.service.create(wid, expected_revision=system.work["revision"], basis_sha256=current["basis_sha256"], kind="PLAYBOOK_UPDATE")

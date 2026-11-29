@@ -44,6 +44,14 @@ from dashboard.wazuh_reader_profile import (
 LiveQueryWindow = QueryWindow
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 AUTH_PATH = "/_plugins/_security/authinfo"
+QUERY_HISTORY_SCOPE = "PROCESS_LOCAL_READER_QUERY_HISTORY_ONLY"
+
+
+def _empty_query_history() -> dict[str, Any]:
+    return {"schema_version": 1, "scope": QUERY_HISTORY_SCOPE, "last_attempt_status": "NOT_VERIFIED",
+            "last_attempt_at": None, "last_successful_query_at": None, "last_failure_at": None,
+            "last_failure_code": None, "persistence": "PROCESS_MEMORY_ONLY",
+            "runtime_verified": False, "current_data_restored": False}
 
 
 class ConsoleLiveError(ValueError):
@@ -336,6 +344,45 @@ class LiveConsoleAdapter:
         self._transport, self._clock, self._fresh_seconds = transport, clock, fresh_for_seconds
         self._lock = threading.RLock()
         self._receipt: LiveConsoleReceipt | None = None
+        self._query_history = _empty_query_history()
+        self._history_profile = self._history_profile_identity()
+        self._history_transport = self._transport
+
+    def _history_profile_identity(self) -> tuple:
+        checked = _profile(self.profile)
+        return checked.username, checked.role_name, checked.indices, checked.max_hits
+
+    def reset_query_history(self) -> None:
+        """Trusted reconfiguration only; clear receipt and process-local times."""
+        with self._lock:
+            self._receipt = None
+            self._query_history = _empty_query_history()
+            self._history_profile = self._history_profile_identity()
+            self._history_transport = self._transport
+
+    def _ensure_history_scope(self) -> None:
+        try:
+            identity = self._history_profile_identity()
+        except Exception:
+            self._receipt = None
+            self._query_history = _empty_query_history()
+            raise
+        if self._history_profile != identity or self._history_transport is not self._transport:
+            self.reset_query_history()
+
+    def _record_query_failure(self, requested: datetime | None) -> None:
+        # A failed clock cannot manufacture an occurrence time. Previous known
+        # success is operational history only; its event receipt stays cleared.
+        failed = None
+        try:
+            observed = _utc(self._clock())
+            if requested is None or observed >= requested:
+                failed = _iso(observed)
+        except Exception:  # noqa: BLE001, S110 - An unavailable clock yields unknown time, never reflected content.
+            pass
+        self._query_history["last_attempt_status"] = "FAILED"
+        if failed is not None:
+            self._query_history.update(last_failure_at=failed, last_failure_code="CURRENT_READER_QUERY_REJECTED")
 
     def _response(self, method: str, path: str, body: bytes | None) -> bytes:
         response = self._transport.request(method, path, body)
@@ -349,9 +396,11 @@ class LiveConsoleAdapter:
         with self._lock:
             requested = None
             try:
+                self._ensure_history_scope()
                 _need(type(window) is QueryWindow, "LIVE_TYPED_QUERY_WINDOW_REQUIRED")
                 checked = QueryWindow(window.start, window.end, window.queried_at, window.limit)
                 requested = _utc(self._clock())
+                self._query_history["last_attempt_at"] = _iso(requested)
                 _need(0 <= (requested - checked.queried_at).total_seconds() <= self._fresh_seconds,
                       "LIVE_QUERY_CONTEXT_IS_STALE_OR_FUTURE")
                 _need(0 <= (requested - checked.end).total_seconds() <= self._fresh_seconds,
@@ -414,12 +463,14 @@ class LiveConsoleAdapter:
                            "alert_metric": 0 if not rows else None,
                            "admission_attested_by_adapter": False, "runtime_verified": False}
                 self._receipt = LiveConsoleReceipt(_encode(payload))
+                self._query_history.update(last_attempt_status="SUCCEEDED", last_successful_query_at=_iso(observed))
                 return self._receipt
             except Exception:
                 # No raw exception/server/body content and no last-good alerts.
                 self._receipt = LiveConsoleReceipt(_encode({"status": "QUERY_FAILED", "observed_at": None,
                     "query": None, "alerts": [], "alert_metric": None,
                     "error_code": "CURRENT_READER_QUERY_REJECTED", "runtime_verified": False}))
+                self._record_query_failure(requested)
                 raise ConsoleLiveError("CURRENT_READER_QUERY_REJECTED") from None
 
     def snapshot(self, now: datetime | None = None) -> dict[str, Any]:
@@ -432,6 +483,13 @@ class LiveConsoleAdapter:
         """Never perform I/O; stale/failing/unqueried metrics remain unknown."""
         with self._lock:
             observed_now = _utc(self._clock() if now is None else now)
+            self._ensure_history_scope()
+            # Wall-clock regression cannot publish future operational history
+            # or resurrect its event receipt as current in a new time epoch.
+            if any(value is not None and parse_source_timestamp(value) > observed_now
+                   for key, value in self._query_history.items()
+                   if key in {"last_attempt_at", "last_successful_query_at", "last_failure_at"}):
+                self.reset_query_history()
             state = self._receipt.metadata_receipt() if self._receipt else {
                 "status": "NOT_VERIFIED", "observed_at": None, "query": None, "alerts": [], "alert_metric": None}
             status = state["status"]
@@ -459,6 +517,7 @@ class LiveConsoleAdapter:
                                 "error_code": state.get("error_code")},
                     "received": received_snapshot(status=status, rows=state.get("received_rows", []),
                         query=state["query"], observed_at=state["observed_at"], expires_at=expires_at),
+                    "reader_query_history": dict(self._query_history),
                     "limitations": ["조회 연결은 패킷 가시성·센서 건강·전체 SIEM/E2E PASS가 아닙니다.",
                                     "출처 미인수·합성·명시 UNKNOWN 이벤트는 현재 경보에서 제외합니다.",
                                     "raw EVE·payload·full_log와 추정 EPS·센서 가동·차단 수는 제공하지 않습니다."]}

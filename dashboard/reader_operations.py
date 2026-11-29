@@ -14,6 +14,8 @@ SCOPE = "READ_ONLY_READER_OPERATIONS_ONLY"
 _INDEX = re.compile(r"wazuh-alerts-4\.x-(\d{4}\.\d{2}\.\d{2})")
 _TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:?\d{2})")
 _KST = timezone(timedelta(hours=9))
+_HISTORY_KEYS = {"schema_version", "scope", "last_attempt_status", "last_attempt_at", "last_successful_query_at",
+                 "last_failure_at", "last_failure_code", "persistence", "runtime_verified", "current_data_restored"}
 _LIMITATIONS = [
     "연결 상태는 검토된 날짜·조건의 읽기 조회에 한정하며 전체 SIEM·센서·패킷 가시성의 정상 판정이 아닙니다.",
     "UTC index 날짜와 한국 달력 날짜는 다를 수 있습니다. 새 날짜 index·계정·권한은 자동으로 추가하지 않습니다.",
@@ -94,6 +96,49 @@ def _last_received(snapshot, start, end, observed):
         _need(start <= stamp <= end <= observed)
         times.append(stamp)
     return max(times) if times else None
+
+
+def _query_history(value, now):
+    _need(type(value) is dict and set(value) == _HISTORY_KEYS and type(value["schema_version"]) is int and
+          value["schema_version"] == 1 and value["scope"] == "PROCESS_LOCAL_READER_QUERY_HISTORY_ONLY" and
+          value["last_attempt_status"] in {"NOT_VERIFIED", "SUCCEEDED", "FAILED"} and
+          value["persistence"] == "PROCESS_MEMORY_ONLY" and value["runtime_verified"] is False and
+          value["current_data_restored"] is False and value["last_failure_code"] in {None, "CURRENT_READER_QUERY_REJECTED"})
+    times = {}
+    for key in ("last_attempt_at", "last_successful_query_at", "last_failure_at"):
+        times[key] = _stamp(value[key]) if value[key] is not None else None
+        _need(times[key] is None or times[key] <= now)
+    attempted, succeeded, failed = (times[key] for key in ("last_attempt_at", "last_successful_query_at", "last_failure_at"))
+    if value["last_attempt_status"] == "NOT_VERIFIED":
+        _need(attempted is succeeded is failed is None and value["last_failure_code"] is None)
+    elif value["last_attempt_status"] == "SUCCEEDED":
+        _need(attempted is not None and succeeded is not None and attempted <= succeeded and
+              (failed is None or failed <= attempted))
+    else:
+        _need(value["last_failure_code"] == "CURRENT_READER_QUERY_REJECTED" and
+              attempted is not None and failed is not None and attempted <= failed and
+              (succeeded is None or succeeded <= attempted))
+    _need(failed is None or value["last_failure_code"] == "CURRENT_READER_QUERY_REJECTED")
+    return dict(value)
+
+
+def _attach_query_history(result, snapshot, now):
+    if type(snapshot) is not dict or "reader_query_history" not in snapshot:
+        return
+    try:
+        history = _query_history(snapshot["reader_query_history"], now)
+        native_status = snapshot["collection"]["status"]
+        _need(native_status != "QUERY_FAILED" or history["last_attempt_status"] == "FAILED")
+        query = snapshot.get("current", {}).get("query")
+        if native_status == "QUERY_CONNECTED" or native_status == "STALE" and query is not None:
+            _need(history["last_attempt_status"] == "SUCCEEDED" and type(query) is dict and
+                  history["last_successful_query_at"] is not None and
+                  _stamp(history["last_successful_query_at"]) == _stamp(query.get("observed_at")))
+        result["query_history"] = history
+        if history["last_successful_query_at"] is not None:
+            result["freshness"]["last_successful_query_at"] = history["last_successful_query_at"]
+    except Exception:  # noqa: BLE001 - Optional diagnostic history cannot override valid current query state.
+        result["query_history"] = None
 
 
 def build_reader_operations(*, now: datetime, live_snapshot: dict | None,
@@ -180,6 +225,7 @@ def build_reader_operations(*, now: datetime, live_snapshot: dict | None,
             steps.append("OPEN_RETAINED_WORK")
             result["freshness"]["last_received_manager_at"] = None
         result["next_steps"] = steps
+        _attach_query_history(result, live_snapshot, observed_now)
         return result
     except Exception:  # noqa: BLE001 - Never reflect private configuration or a malformed snapshot.
         return _empty(observed_now if "observed_now" in locals() else None)

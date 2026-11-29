@@ -28,6 +28,8 @@ def output(prepared):
             target = targets[0]
             role = {"src_ip": "소스 IP", "dst_ip": "목적 IP", "agent_ip": "Agent 등록 주소"}[target["observation_field"]]
             question = f"등록 후보 {target['reference_id']}와 O1의 {role} {target['address']} 연결은 어떤 읽기 전용 기록으로 확인하나요?"
+            if grounding["policy"] == model.OBS_SOURCE_GROUNDING_V2:
+                question = f"등록 후보 {target['reference_id']}와 O1의 {target['observation_field']} {target['address']} 기록으로 연결을 확인하나요?"
         else:
             question = "관측 O1의 원천 식별과 기록 시각은 어떤 읽기 전용 자료로 확인하나요?"
         reference = second[-1]
@@ -37,6 +39,12 @@ def output(prepared):
         else:
             second_question = f"{reference}의 과거 참고와 O1 관측을 구분하려면 어떤 원천 기록을 확인하나요?"
             second_reason = "참고 자료를 현재 관측의 사실로 옮기지 않기 위한 읽기 전용 질문입니다."
+        if grounding["policy"] == model.OBS_SOURCE_GROUNDING_V2:
+            prefixes = {"H": f"수집 시점 {reference}과 사건 시점 O1", "D": f"교훈 {reference}과 선택 O1",
+                        "R": f"과거 {reference}과 선택 O1", "K": f"공개 {reference}과 O1 자산 영향"}
+            prefix = prefixes.get(reference[0])
+            second_question = (f"{prefix}의 차이는 어떤 기록으로 구분하나요?" if prefix else
+                               "선택 관측 O1의 원천 기록은 어떤 정보로 대조하나요?")
         return {"summary": grounding["summary_choices"][0]["text"], "summary_refs": ["O1"],
             "questions": [{"question": question, "reason": "등록 주소에 따른 후보 연결과 현재 신원은 구분해야 합니다.", "evidence_refs": first},
                           {"question": second_question, "reason": second_reason, "evidence_refs": second}],
@@ -54,10 +62,12 @@ def synthetic_result(prepared):
              "approved_lock_sha256": APPROVED_LOCK_SHA256, "model_identity_verified": True}
     # These are constructed proof fields for cache/review tests, never native
     # execution evidence. New service generation exercises the new mode too.
-    mode = ({"grounding_policy": model.OBS_SOURCE_GROUNDING_V1, "wire_format": "COMPACT_SOURCE_IDS",
+    mode = ({"grounding_policy": prepared["context"]["observation_grounding"]["policy"], "wire_format": "COMPACT_SOURCE_IDS",
              "summary_mode": "SOURCE_FACT_ID_SELECTION", "questions_mode": "GENERATED_READ_ONLY_QUESTIONS",
              "output_adapter": "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE"}
             if "observation_grounding" in prepared["context"] else {})
+    if mode.get("grounding_policy") == model.OBS_SOURCE_GROUNDING_V2:
+        mode["input_reference_scope"] = model.v2_input_reference_scope(prepared["references"])
     return {"briefing": output(prepared), "model_info": {"runtime_identity": proof,
             "model_executed": True, "is_mock": False, "input_sha256": prepared["input_sha256"], **mode}}
 

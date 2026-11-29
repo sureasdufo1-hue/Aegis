@@ -516,6 +516,29 @@
             nullableTime(freshness.effective_expires_at) &&
             (freshness.ttl_seconds === null || Number.isFinite(freshness.ttl_seconds) && freshness.ttl_seconds > 0 && freshness.ttl_seconds <= 300) &&
             (freshness.remaining_seconds === null || Number.isFinite(freshness.remaining_seconds) && freshness.remaining_seconds >= 0 && freshness.remaining_seconds <= 300));
+        if (data.query_history !== undefined && data.query_history !== null) {
+            const history = data.query_history, keys = ["schema_version", "scope", "last_attempt_status", "last_attempt_at", "last_successful_query_at",
+                "last_failure_at", "last_failure_code", "persistence", "runtime_verified", "current_data_restored"];
+            requireValue(isObject(history) && Object.keys(history).length === keys.length && keys.every(key => Object.hasOwn(history, key)) &&
+                history.schema_version === 1 && history.scope === "PROCESS_LOCAL_READER_QUERY_HISTORY_ONLY" &&
+                ["NOT_VERIFIED", "SUCCEEDED", "FAILED"].includes(history.last_attempt_status) && history.persistence === "PROCESS_MEMORY_ONLY" &&
+                history.runtime_verified === false && history.current_data_restored === false &&
+                [history.last_attempt_at, history.last_successful_query_at, history.last_failure_at].every(value => nullableTime(value) &&
+                    (value === null || Date.parse(value) <= Date.parse(data.observed_at_utc))) &&
+                [null, "CURRENT_READER_QUERY_REJECTED"].includes(history.last_failure_code) &&
+                (history.last_failure_at === null) === (history.last_failure_code === null));
+            if (history.last_attempt_status === "NOT_VERIFIED") requireValue(history.last_attempt_at === null &&
+                history.last_successful_query_at === null && history.last_failure_at === null);
+            else {
+                requireValue(isTime(history.last_attempt_at) && freshness.last_successful_query_at === history.last_successful_query_at);
+                if (history.last_attempt_status === "SUCCEEDED") requireValue(isTime(history.last_successful_query_at) &&
+                    Date.parse(history.last_attempt_at) <= Date.parse(history.last_successful_query_at) &&
+                    (history.last_failure_at === null || Date.parse(history.last_failure_at) <= Date.parse(history.last_attempt_at)));
+                else requireValue(isTime(history.last_failure_at) && Date.parse(history.last_attempt_at) <= Date.parse(history.last_failure_at) &&
+                    (history.last_successful_query_at === null || Date.parse(history.last_successful_query_at) <= Date.parse(history.last_attempt_at)) &&
+                    data.status !== "CONNECTED" && data.query === null && freshness.last_received_manager_at === null);
+            }
+        }
         if (data.query !== null) {
             const query = data.query;
             requireValue(isObject(query) && [query.start, query.end, query.requested_at, query.observed_at].every(isTime) &&
@@ -572,6 +595,13 @@
             node("p", {className: "packet-note", text: reviewExpired || calendar.unreviewed_query_days_utc.length ?
                 "검토 종료나 미검토 날짜는 자동으로 연장·추가하지 않습니다. 기존 등록 범위와 새 날짜의 읽기 전용 검토가 반영된 뒤 명시적으로 새로고침하세요. 저장된 조사 업무는 유지됩니다." :
                 "자료 유효시간이 지나면 명시적으로 새로고침하세요. 검토 기한·권한·날짜 index는 자동 변경하지 않으며 저장된 조사 업무는 보존됩니다."}));
+        if (data.query_history) {
+            const history = data.query_history, details = node("dl", {className: "packet-facts"});
+            details.append(fact("최근 조회 시도", {NOT_VERIFIED: "이 프로세스의 시도 기록 없음", SUCCEEDED: "최근 시도 성공", FAILED: "최근 시도 실패 · 현재 자료 사용 불가"}[history.last_attempt_status]),
+                fact("시도 시작", history.last_attempt_at ? `${formattedTime(history.last_attempt_at)} KST` : "시도 시각 미확인"),
+                fact("최근 실패 관측", history.last_failure_at ? `${formattedTime(history.last_failure_at)} KST` : "실패 관측 없음"));
+            target.append(details, node("p", {className: "packet-note", text: "이 프로세스에서 수행한 조회의 기록입니다. 실패 뒤 남은 과거 성공 시각은 현재 연결·현재 자료의 유효성을 증명하지 않습니다. 재시작하거나 reader를 재구성하면 초기화됩니다."}));
+        }
     }
     function safeAssetURL(value, assetId) {
         if (!ASSET_ID.test(assetId) || !isText(value, 256)) return null;
@@ -4308,7 +4338,7 @@
                 if (method === "POST" && suffix === "/ai-briefing") {
                     const blocked = await dispatchInspectionError(response); if (blocked) throw blocked;
                 }
-                let outputRejected = false;
+                let outputRejected = false, questionDiagnostic = null;
                 if (response.status === 503 && suffix === "/ai-briefing" && method === "POST") {
                     const length = response.headers.get("Content-Length");
                     if (length === null || /^\d+$/.test(length) && Number(length) <= 16384) {
@@ -4317,12 +4347,25 @@
                             let failure = null;
                             try { failure = JSON.parse(body); } catch { /* Only fixed, structured failure metadata is recognized. */ }
                             const observation = failure?.generation_observation;
+                            const diagnostic = observation?.question_diagnostic;
+                            const diagnosticReasons = ["QUESTION_SHAPE_INVALID", "QUESTION_TEXT_INVALID", "REASON_TEXT_INVALID", "EVIDENCE_BINDING_INVALID",
+                                "QUESTION_WHITESPACE_INVALID", "QUESTION_ENDING_INVALID", "READ_MATERIAL_MISSING", "QUERY_VERB_MISSING", "FORMAL_ORDER_INVALID",
+                                "UNREFERENCED_ALIAS", "ACTION_REQUEST_FORBIDDEN", "CANDIDATE_ROLE_INVALID", "CANDIDATE_ADDRESS_INVALID", "EVIDENCE_ROLE_INVALID",
+                                "ADDRESS_NOT_PROVIDED", "TIME_NOT_PROVIDED_OR_ROLE_INVALID", "UNSUPPORTED_HTTP_REQUEST_CLAIM", "UNSUPPORTED_ENDPOINT_ROLE", "SOURCE_GROUNDING_INVALID",
+                                "QUESTION_LENGTH_INVALID", "QUESTION_HANGUL_MISSING", "QUESTION_FOREIGN_SCRIPT_INVALID", "QUESTION_CHARSET_INVALID", "QUESTION_SANITIZER_REJECTED",
+                                "REASON_LENGTH_INVALID", "REASON_HANGUL_MISSING", "REASON_FOREIGN_SCRIPT_INVALID", "REASON_CHARSET_INVALID", "REASON_SANITIZER_REJECTED", "REASON_PATTERN_INVALID",
+                                "CANDIDATE_FIELD_ROLE_MISSING", "CANDIDATE_FIELD_ROLE_CONFLICT"];
+                            const diagnosticValid = diagnostic === undefined || isObject(diagnostic) && Object.keys(diagnostic).length === 4 &&
+                                diagnostic.schema_version === 1 && diagnostic.scope === "OBSERVATION_QUESTION_VALIDATION_ONLY" &&
+                                ["CONTEXT_QUESTION", "EVIDENCE_QUESTION"].includes(diagnostic.question_slot) && diagnosticReasons.includes(diagnostic.reason_code) &&
+                                observation.reason_code === `OBSERVATION_V2_${diagnostic.question_slot}_${diagnostic.reason_code}`;
                             outputRejected = isObject(failure) && failure.error === "OBSERVATION_BRIEFING_GENERATION_UNAVAILABLE" &&
-                                isObject(observation) && Object.keys(observation).length === 7 &&
+                                isObject(observation) && Object.keys(observation).length === (diagnostic === undefined ? 7 : 8) && diagnosticValid &&
                                 observation.execution_outcome === "COMPLETED_OUTPUT_REJECTED" && observation.generate_request_dispatched === true &&
                                 observation.generate_response_received === true && observation.model_executed === true && observation.fallback_used === false &&
                                 observation.post_request_identity_rechecked === true && typeof observation.reason_code === "string" &&
                                 /^[A-Z][A-Z0-9_]{0,127}$/.test(observation.reason_code);
+                            if (outputRejected && diagnostic !== undefined) questionDiagnostic = diagnostic;
                         }
                     }
                 }
@@ -4330,6 +4373,7 @@
                     response.status === 409 ? "업무 맥락·초안·검토 상태가 바뀌었거나 처리 중입니다. 입력을 유지한 채 명시적으로 다시 조회하세요." :
                     response.status === 401 || response.status === 403 ? "이 경로에서 생성·검토할 권한을 확인하지 못했습니다." :
                         response.status === 422 ? "검토 결과·표시명·사유와 입력 범위를 확인하세요." : "관측 인텔리전스 경로를 확인하지 못했습니다. 업무 원본은 유지됩니다.");
+                if (questionDiagnostic) error.message += `${questionDiagnostic.question_slot === "CONTEXT_QUESTION" ? " 첫째" : " 둘째"} 조사 질문의 형식·근거 역할을 확인하지 못했습니다. 원문을 표시하거나 질문을 자동으로 고치지 않습니다.`;
                 error.status = response.status; throw error;
             }
             const length = response.headers.get("Content-Length"); requireValue(length === null || /^\d+$/.test(length) && Number(length) <= 700000);
@@ -4536,7 +4580,7 @@
             return knowledge === null ? result : {...result, knowledgeSelection: knowledge};
         }
         const draft = data.briefing_draft, briefing = draft.briefing, references = new Map();
-        const compactGrounding = draft?.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V1";
+        const compactGrounding = ["OBS_SOURCE_GROUNDING_V1", "OBS_SOURCE_GROUNDING_V2"].includes(draft?.context_summary?.grounding_policy);
         requireValue(isObject(draft) && draft.kind === "AI_OBSERVATION_INVESTIGATION_BRIEFING" && draft.case_id === row.context.subject_id &&
             draft.work_id === row.work_id && draft.source_context_sha256 === row.context.source_context_sha256 && draft.intelligence_context_sha256 === intelligence.context_sha256 &&
             draft.source_origin === "NOT_VERIFIED" && draft.status === "DRAFT_NOT_REVIEWED" && draft.model_executed === true && isTime(draft.generated_at_utc) &&
@@ -4579,10 +4623,25 @@
         if (draft.context_summary !== undefined) requireValue(isObject(draft.context_summary));
         if (draft.context_summary?.grounding_policy !== undefined || draft.model_info.grounding_policy !== undefined) requireValue(
             compactGrounding && intelligence.observation.source_scope !== "MANAGER_SSH_AUTH_METADATA_ONLY" &&
+            draft.context_summary.summary_method === "SOURCE_DERIVED_SELECTION" && draft.context_summary.context_question_method === undefined &&
             draft.context_summary.questions_method === "MODEL_GENERATED_READ_ONLY_QUESTIONS" &&
-            draft.model_info.grounding_policy === "OBS_SOURCE_GROUNDING_V1" && draft.model_info.wire_format === "COMPACT_SOURCE_IDS" &&
+            draft.model_info.grounding_policy === draft.context_summary.grounding_policy && draft.model_info.wire_format === "COMPACT_SOURCE_IDS" &&
             draft.model_info.summary_mode === "SOURCE_FACT_ID_SELECTION" && draft.model_info.questions_mode === "GENERATED_READ_ONLY_QUESTIONS" &&
             draft.model_info.output_adapter === "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE");
+        const v2Grounding = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2";
+        if (v2Grounding) {
+            const aliases = draft.references.map(ref => ref.id);
+            const first = aliases.find(id => id.startsWith("A"));
+            const second = ["H", "D", "R", "K"].map(prefix => aliases.find(id => id.startsWith(prefix))).find(Boolean);
+            const included = new Set(["O1", first, second, ...aliases.filter(id => /^D[12]$/.test(id))].filter(Boolean));
+            const expectedIncluded = aliases.filter(id => included.has(id)), expectedOmitted = aliases.filter(id => !included.has(id));
+            for (const scope of [draft.context_summary.input_reference_scope, draft.model_info.input_reference_scope]) requireValue(
+                isObject(scope) && Object.keys(scope).length === 4 && scope.policy === "OBS_V2_REQUIRED_AND_REGISTERED_KNOWLEDGE_ONLY" &&
+                scope.prepared_references_preserved === true && Array.isArray(scope.included_reference_ids) &&
+                scope.included_reference_ids.length === expectedIncluded.length && scope.included_reference_ids.every((id, index) => id === expectedIncluded[index]) &&
+                Array.isArray(scope.omitted_reference_ids) && scope.omitted_reference_ids.length === expectedOmitted.length &&
+                scope.omitted_reference_ids.every((id, index) => id === expectedOmitted[index]));
+        } else requireValue(draft.context_summary?.input_reference_scope === undefined && draft.model_info.input_reference_scope === undefined);
         if (draft.context_summary?.summary_method !== undefined) requireValue(
             draft.context_summary.summary_method === "SOURCE_DERIVED_SELECTION" &&
             (compactGrounding || intelligence.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") &&
@@ -4878,7 +4937,7 @@
         const masking = inputMaskingPanel(draft.model_info); if (masking) target.append(masking);
         const performance = nativePerformancePanel(draft.model_info); if (performance) target.append(performance);
         const sourceSelectedSummary = draft.context_summary?.summary_method === "SOURCE_DERIVED_SELECTION";
-        const compactGrounding = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V1";
+        const compactGrounding = ["OBS_SOURCE_GROUNDING_V1", "OBS_SOURCE_GROUNDING_V2"].includes(draft.context_summary?.grounding_policy);
         target.append(node("div", {className: "ai-draft-summary-heading"}, node("h5", {text: compactGrounding ? "원천 필드로 정리한 관측 요약 · 선택 ID 해석" : sourceSelectedSummary ? "원천에서 정리한 관측 요약 · 모델 선택" : "모델이 작성한 조사 요약"}),
             node("span", {className: "quiet-badge", text: {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · 로컬 검토", REJECTED: "기각 · 로컬 검토"}[draft.review_status]})),
             node("p", {className: "briefing-summary", text: briefing.summary}), briefingReferenceChips(briefing.summary_refs, references),
@@ -4891,9 +4950,13 @@
             sourceSelectedContextQuestion ? node("p", {className: "iw-caption", text: index === 0 ? "원천 역할에서 선택한 연결 확인 질문" : "모델이 작성한 추가 조사 질문"}) : null,
             node("strong", {text: item.question}), node("p", {text: item.reason}), briefingReferenceChips(item.evidence_refs, references))));
         target.append(questions, aiTextList("아직 확인하지 못한 내용", briefing.unknowns));
-        const metadata = node("details", {className: "ai-draft-metadata"}, node("summary", {text: "입력 근거·모델 실행·초안 해시 확인"}),
+        const v2Scope = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2" ? draft.context_summary.input_reference_scope : null;
+        const metadata = node("details", {className: "ai-draft-metadata"}, node("summary", {text: v2Scope ? "보존 근거·실제 전송 범위·모델 실행 확인" : "입력 근거·모델 실행·초안 해시 확인"}),
             node("p", {className: "iw-caption", text: "이 초안을 생성했을 당시의 기록입니다. 현재 모델 서버의 가동 증명이 아닙니다."}));
+        if (v2Scope) metadata.append(node("p", {className: "iw-caption", text:
+            `이번 전송 포함: ${v2Scope.included_reference_ids.join(" · ")} / 준비본에만 보존: ${v2Scope.omitted_reference_ids.join(" · ") || "없음"}. 전송 포함은 모델의 인용·기여·원천 승인과 별도입니다.`}));
         draft.references.forEach(ref => metadata.append(node("article", {className: "briefing-reference"}, node("h5", {text: `${ref.id} · ${ref.label}`}), node("p", {text: ref.text || ""}),
+            v2Scope ? node("p", {className: "iw-caption", text: v2Scope.included_reference_ids.includes(ref.id) ? "이번 모델 전송에 포함한 참고" : "준비본에 보존한 맥락 · 이번 모델 전송에서는 생략"}) : null,
             ref.kind === "REVIEWED_KNOWLEDGE" ? node("p", {className: "iw-caption", text: ref.source_case_id ?
                 `검토된 과거 참고 지식 · 원 사례 ${ref.source_case_id} · ${ref.chunk_id} · 현재 관측 사실과 별도` :
                 "명시 선택한 인증 관측 교훈 · LOCAL_SELF_REPORTED 문안 검토 · 현재 관측 사실과 별도"}) : null,
@@ -4901,6 +4964,7 @@
             node("p", {className: "artifact-hash", text: `${ref.kind} · ${ref.hash_scope} · ${ref.sha256}`}))));
         metadata.append(node("dl", {className: "packet-facts"}, fact("승인 모델", draft.model_info.model_name, true), fact("입력 SHA-256", draft.input_sha256, true),
             fact("브리핑 SHA-256", draft.draft_sha256, true), fact("실행 근거 SHA-256", draft.runtime_identity.proof_sha256, true)));
+        if (compactGrounding) metadata.append(node("p", {className: "iw-caption", text: `질문 검증 계약: ${draft.context_summary.grounding_policy} · 생성 당시 정책이며 현재 원천 승인과 별도입니다.`}));
         target.append(metadata);
         if (review) target.append(node("article", {className: "ai-review-record"}, node("h5", {text: "최근 로컬 검토"}),
             node("p", {text: `${review.decision === "ACCEPT" ? "채택" : "기각"} · ${review.reviewer} · ${formattedTime(review.recorded_at_utc)} KST`}), node("p", {text: review.reason}),

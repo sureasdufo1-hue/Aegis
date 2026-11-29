@@ -19,9 +19,11 @@ from pathlib import Path
 
 from analyzer.ai.observation_briefing import (
     OBS_SOURCE_GROUNDING_V1,
+    OBS_SOURCE_GROUNDING_V2,
     generate_observation_briefing,
     preflight_observation_briefing_input,
     prepare_observation_briefing,
+    v2_input_reference_scope,
     validate_observation_briefing,
 )
 from analyzer.ai.providers.activation import (
@@ -188,21 +190,36 @@ class ObservationBriefingService(CaseBriefingService):
               draft.get("case_id") in self.case_ids and draft.get("source_origin") == "NOT_VERIFIED" and
               draft.get("draft_sha256") == canonical_draft_sha256(draft, allowed_case_ids=self.case_ids),
               "OBSERVATION_CACHED_DRAFT_CHANGED")
-        context_policy = draft.get("context_summary", {}).get("grounding_policy")
-        model_policy = draft.get("model_info", {}).get("grounding_policy")
+        summary, info = draft.get("context_summary", {}), draft.get("model_info", {})
+        _need(type(summary) is dict and type(info) is dict, "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
+        context_policy, model_policy = summary.get("grounding_policy"), info.get("grounding_policy")
         if context_policy is None and model_policy is None:
+            _need(info.get("wire_format") != "COMPACT_SOURCE_IDS" and
+                  info.get("summary_mode") != "SOURCE_FACT_ID_SELECTION" and
+                  summary.get("questions_method") != "MODEL_GENERATED_READ_ONLY_QUESTIONS" and
+                  "input_reference_scope" not in summary and "input_reference_scope" not in info,
+                  "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
             return None
-        _need(context_policy == model_policy == OBS_SOURCE_GROUNDING_V1 and
-              draft["model_info"].get("wire_format") == "COMPACT_SOURCE_IDS" and
-              draft["model_info"].get("summary_mode") == "SOURCE_FACT_ID_SELECTION" and
-              draft["model_info"].get("questions_mode") == "GENERATED_READ_ONLY_QUESTIONS" and
-              draft["model_info"].get("output_adapter") == "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE",
+        _need(type(context_policy) is str and context_policy in {OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2} and model_policy == context_policy and
+              summary.get("summary_method") == "SOURCE_DERIVED_SELECTION" and
+              summary.get("questions_method") == "MODEL_GENERATED_READ_ONLY_QUESTIONS" and
+              "context_question_method" not in summary and
+              info.get("wire_format") == "COMPACT_SOURCE_IDS" and
+              info.get("summary_mode") == "SOURCE_FACT_ID_SELECTION" and
+              info.get("questions_mode") == "GENERATED_READ_ONLY_QUESTIONS" and
+              info.get("output_adapter") == "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE",
               "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
-        return OBS_SOURCE_GROUNDING_V1
+        if context_policy == OBS_SOURCE_GROUNDING_V2:
+            _need(summary.get("input_reference_scope") == info.get("input_reference_scope") ==
+                  v2_input_reference_scope(draft["references"]), "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
+        else:
+            _need("input_reference_scope" not in summary and "input_reference_scope" not in info,
+                  "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
+        return context_policy
 
     def _new_generation_policy(self):
         observation = self._intelligence_loader()["observation"]
-        return None if observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY" else OBS_SOURCE_GROUNDING_V1
+        return None if observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY" else OBS_SOURCE_GROUNDING_V2
 
     def _prepare(self, case_id):
         _need(case_id in self.case_ids)
@@ -233,9 +250,12 @@ class ObservationBriefingService(CaseBriefingService):
             summary["summary_method"] = "SOURCE_DERIVED_SELECTION"
         if prepared["context"].get("auth_grounding", {}).get("context_question_method") == "SOURCE_ROLE_SELECTION":
             summary["context_question_method"] = "SOURCE_ROLE_SELECTION"
-        if prepared["context"].get("observation_grounding", {}).get("policy") == OBS_SOURCE_GROUNDING_V1:
-            summary.update(summary_method="SOURCE_DERIVED_SELECTION", grounding_policy=OBS_SOURCE_GROUNDING_V1,
+        policy = prepared["context"].get("observation_grounding", {}).get("policy")
+        if policy in {OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2}:
+            summary.update(summary_method="SOURCE_DERIVED_SELECTION", grounding_policy=policy,
                            questions_method="MODEL_GENERATED_READ_ONLY_QUESTIONS")
+        if policy == OBS_SOURCE_GROUNDING_V2:
+            summary["input_reference_scope"] = v2_input_reference_scope(prepared["references"])
         return {"kind": "AI_OBSERVATION_INVESTIGATION_BRIEFING", "source_origin": "NOT_VERIFIED",
                 "work_id": self.work_id, "source_context_sha256": prepared["source_context_sha256"],
                 "intelligence_context_sha256": prepared["intelligence_context_sha256"],

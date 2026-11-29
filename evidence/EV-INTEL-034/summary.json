@@ -1,0 +1,682 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVATION_V2_AND_PROCESS_READER_HISTORY_DELIVERY_ONLY",
+  "result": "FAIL",
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "formal_gates_unchanged": true,
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  },
+  "model": {
+    "name": "qwen2.5:7b-instruct-q4_K_M",
+    "runtime": "0.33.3",
+    "num_ctx": 8192,
+    "num_predict": 640,
+    "backend": "UNCHANGED_RUNTIME_DEFAULT_CPU_OBSERVED",
+    "gpu_trial": "DRAFT_NOT_APPROVED_NOT_EXECUTED"
+  },
+  "question_diagnostic_codes": 32,
+  "software_checks": [
+    {
+      "artifact": "pytest-bounded-output-03.xml",
+      "tests": 155,
+      "failures": 0,
+      "errors": 2,
+      "skipped": 0,
+      "passed": 153,
+      "seconds": 16.124,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-bundle-01.xml",
+      "tests": 295,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 295,
+      "seconds": 41.299,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-candidate-binding-10.xml",
+      "tests": 217,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 217,
+      "seconds": 16.219,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-completion-04.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 9,
+      "seconds": 0.226,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-field-role-08.xml",
+      "tests": 201,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 201,
+      "seconds": 15.689,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-json-wire-05.xml",
+      "tests": 171,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 171,
+      "seconds": 15.907,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-korean-role-07.xml",
+      "tests": 197,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 197,
+      "seconds": 14.698,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-korean-wire-06.xml",
+      "tests": 195,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 192,
+      "seconds": 16.651,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-reader-edge-02.xml",
+      "tests": 100,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 100,
+      "seconds": 4.285,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    },
+    {
+      "artifact": "pytest-reference-role-09.xml",
+      "tests": 210,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 210,
+      "seconds": 19.086,
+      "scope": "SOFTWARE_REGRESSION_NOT_RUNTIME_MODEL_QUALITY"
+    }
+  ],
+  "check_counts_overlap": true,
+  "actual_native_requests": [
+    {
+      "request": "A",
+      "result": "FAIL",
+      "finished_at_utc": "2026-11-29T04:54:38.862328+00:00",
+      "input_sha256": "e2c0aa8c3fdd0283f8249bc652a05a515c7b9379bf1b18743c0ef24e45d94aab",
+      "legacy_body_bytes": 10004,
+      "request_body_bytes": 8545,
+      "reason_code": "OBSERVATION_BRIEFING_NATIVE_INCOMPLETE",
+      "question_diagnostic": null,
+      "execution_outcome": "UNKNOWN",
+      "native_completion": null,
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 142232844400,
+          "load_duration": 4605982300,
+          "prompt_eval_count": 1282,
+          "prompt_eval_duration": 38874876000,
+          "eval_count": 640,
+          "eval_duration": 98716045000
+        },
+        "derived": {
+          "total_ms": 142232.8444,
+          "load_ms": 4605.9823,
+          "prompt_eval_ms": 38874.876,
+          "eval_ms": 98716.045,
+          "prompt_tokens_per_second": 32.977597150406346,
+          "eval_tokens_per_second": 6.483241908648184
+        },
+        "client": {
+          "client_request_ms": 142323.4674999985,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "owned_server_cleanup_confirmed": true,
+      "automatic_retries": 0,
+      "downloads": 0,
+      "raw_rejected_text_saved": false,
+      "quality_result": "FAIL",
+      "latency_15s_result": "FAIL"
+    },
+    {
+      "request": "B",
+      "result": "FAIL",
+      "finished_at_utc": "2026-11-29T05:02:28.615275+00:00",
+      "input_sha256": "ce824394a093e44d00ecb86af87b0da95ef011411e6c0d333c2c15d8417eb801",
+      "legacy_body_bytes": 10004,
+      "request_body_bytes": 8821,
+      "reason_code": "OBSERVATION_OUTPUT_OR_TRANSPORT_INVALID",
+      "question_diagnostic": null,
+      "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 664
+      },
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 75935353200,
+          "load_duration": 3996285000,
+          "prompt_eval_count": 1337,
+          "prompt_eval_duration": 41194866000,
+          "eval_count": 200,
+          "eval_duration": 30730388000
+        },
+        "derived": {
+          "total_ms": 75935.3532,
+          "load_ms": 3996.285,
+          "prompt_eval_ms": 41194.866,
+          "eval_ms": 30730.388,
+          "prompt_tokens_per_second": 32.455500644182216,
+          "eval_tokens_per_second": 6.508215906678432
+        },
+        "client": {
+          "client_request_ms": 76092.61870000046,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "owned_server_cleanup_confirmed": true,
+      "automatic_retries": 0,
+      "downloads": 0,
+      "raw_rejected_text_saved": false,
+      "quality_result": "FAIL",
+      "latency_15s_result": "FAIL"
+    },
+    {
+      "request": "C",
+      "result": "FAIL",
+      "finished_at_utc": "2026-11-29T05:09:17.586843+00:00",
+      "input_sha256": "fab27280dedcef3fc70d10308e5798787415a8e1b38d38dfb265a3d8605981c9",
+      "legacy_body_bytes": 10004,
+      "request_body_bytes": 8965,
+      "reason_code": "OBSERVATION_V2_CONTEXT_QUESTION_QUESTION_TEXT_INVALID",
+      "question_diagnostic": {
+        "schema_version": 1,
+        "scope": "OBSERVATION_QUESTION_VALIDATION_ONLY",
+        "question_slot": "CONTEXT_QUESTION",
+        "reason_code": "QUESTION_TEXT_INVALID"
+      },
+      "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 801
+      },
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 81714893600,
+          "load_duration": 4124908600,
+          "prompt_eval_count": 1337,
+          "prompt_eval_duration": 42604318000,
+          "eval_count": 225,
+          "eval_duration": 34968364000
+        },
+        "derived": {
+          "total_ms": 81714.8936,
+          "load_ms": 4124.9086,
+          "prompt_eval_ms": 42604.318,
+          "eval_ms": 34968.364,
+          "prompt_tokens_per_second": 31.381795619871205,
+          "eval_tokens_per_second": 6.434387379403852
+        },
+        "client": {
+          "client_request_ms": 81829.04650000273,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "owned_server_cleanup_confirmed": true,
+      "automatic_retries": 0,
+      "downloads": 0,
+      "raw_rejected_text_saved": false,
+      "quality_result": "FAIL",
+      "latency_15s_result": "FAIL"
+    },
+    {
+      "request": "D",
+      "result": "FAIL",
+      "finished_at_utc": "2026-11-29T05:22:51.305773+00:00",
+      "input_sha256": "ff7839eaf137248dc2874ce564ffb79e17a5bd2d352a07281ac437a560f9cea9",
+      "legacy_body_bytes": 10004,
+      "request_body_bytes": 9763,
+      "reason_code": "OBSERVATION_V2_CONTEXT_QUESTION_CANDIDATE_ROLE_INVALID",
+      "question_diagnostic": {
+        "schema_version": 1,
+        "scope": "OBSERVATION_QUESTION_VALIDATION_ONLY",
+        "question_slot": "CONTEXT_QUESTION",
+        "reason_code": "CANDIDATE_ROLE_INVALID"
+      },
+      "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 722
+      },
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 88539227100,
+          "load_duration": 4516847400,
+          "prompt_eval_count": 1446,
+          "prompt_eval_duration": 44947242000,
+          "eval_count": 264,
+          "eval_duration": 39041665000
+        },
+        "derived": {
+          "total_ms": 88539.2271,
+          "load_ms": 4516.8474,
+          "prompt_eval_ms": 44947.242,
+          "eval_ms": 39041.665,
+          "prompt_tokens_per_second": 32.171050673142524,
+          "eval_tokens_per_second": 6.762006692081395
+        },
+        "client": {
+          "client_request_ms": 88723.50610001013,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "owned_server_cleanup_confirmed": true,
+      "automatic_retries": 0,
+      "downloads": 0,
+      "raw_rejected_text_saved": false,
+      "quality_result": "FAIL",
+      "latency_15s_result": "FAIL"
+    },
+    {
+      "request": "E",
+      "result": "FAIL",
+      "finished_at_utc": "2026-11-29T05:31:52.260375+00:00",
+      "input_sha256": "dd5f9eef57a1b8d5a90b6a6870bebc4626c9da717a30556171b289888e9b6ff8",
+      "legacy_body_bytes": 10004,
+      "request_body_bytes": 9812,
+      "reason_code": "OBSERVATION_V2_EVIDENCE_QUESTION_UNREFERENCED_ALIAS",
+      "question_diagnostic": {
+        "schema_version": 1,
+        "scope": "OBSERVATION_QUESTION_VALIDATION_ONLY",
+        "question_slot": "EVIDENCE_QUESTION",
+        "reason_code": "UNREFERENCED_ALIAS"
+      },
+      "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 803
+      },
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 91440608600,
+          "load_duration": 4338098000,
+          "prompt_eval_count": 1446,
+          "prompt_eval_duration": 45060588000,
+          "eval_count": 281,
+          "eval_duration": 42028865000
+        },
+        "derived": {
+          "total_ms": 91440.6086,
+          "load_ms": 4338.098,
+          "prompt_eval_ms": 45060.588,
+          "eval_ms": 42028.865,
+          "prompt_tokens_per_second": 32.09012718608998,
+          "eval_tokens_per_second": 6.685881239000863
+        },
+        "client": {
+          "client_request_ms": 91604.70789999817,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "owned_server_cleanup_confirmed": true,
+      "automatic_retries": 0,
+      "downloads": 0,
+      "raw_rejected_text_saved": false,
+      "quality_result": "FAIL",
+      "latency_15s_result": "FAIL"
+    },
+    {
+      "request": "F",
+      "result": "FAIL",
+      "finished_at_utc": "2026-11-29T05:44:33.025976+00:00",
+      "input_sha256": "4a7c627efb93b3442c8eda91e4732174ddedd2921f955925af215d71458a5fef",
+      "legacy_body_bytes": 10004,
+      "request_body_bytes": 10680,
+      "reason_code": "OBSERVATION_V2_CONTEXT_QUESTION_EVIDENCE_ROLE_INVALID",
+      "question_diagnostic": {
+        "schema_version": 1,
+        "scope": "OBSERVATION_QUESTION_VALIDATION_ONLY",
+        "question_slot": "CONTEXT_QUESTION",
+        "reason_code": "EVIDENCE_ROLE_INVALID"
+      },
+      "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 672
+      },
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 89787680400,
+          "load_duration": 3717070900,
+          "prompt_eval_count": 1586,
+          "prompt_eval_duration": 47095072000,
+          "eval_count": 250,
+          "eval_duration": 38958155000
+        },
+        "derived": {
+          "total_ms": 89787.6804,
+          "load_ms": 3717.0709,
+          "prompt_eval_ms": 47095.072,
+          "eval_ms": 38958.155,
+          "prompt_tokens_per_second": 33.676559619656175,
+          "eval_tokens_per_second": 6.417141674188626
+        },
+        "client": {
+          "client_request_ms": 89853.80729999451,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "owned_server_cleanup_confirmed": true,
+      "automatic_retries": 0,
+      "downloads": 0,
+      "raw_rejected_text_saved": false,
+      "quality_result": "FAIL",
+      "latency_15s_result": "FAIL"
+    },
+    {
+      "request": "G",
+      "result": "FAIL",
+      "finished_at_utc": "2026-11-29T05:55:19.357005+00:00",
+      "input_sha256": "4a7c627efb93b3442c8eda91e4732174ddedd2921f955925af215d71458a5fef",
+      "legacy_body_bytes": 10004,
+      "request_body_bytes": 10680,
+      "reason_code": "OBSERVATION_V2_CONTEXT_QUESTION_UNREFERENCED_ALIAS",
+      "question_diagnostic": {
+        "schema_version": 1,
+        "scope": "OBSERVATION_QUESTION_VALIDATION_ONLY",
+        "question_slot": "CONTEXT_QUESTION",
+        "reason_code": "UNREFERENCED_ALIAS"
+      },
+      "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 599
+      },
+      "numeric_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 90364115900,
+          "load_duration": 3758314000,
+          "prompt_eval_count": 1586,
+          "prompt_eval_duration": 48853340000,
+          "eval_count": 246,
+          "eval_duration": 37737776000
+        },
+        "derived": {
+          "total_ms": 90364.1159,
+          "load_ms": 3758.314,
+          "prompt_eval_ms": 48853.34,
+          "eval_ms": 37737.776,
+          "prompt_tokens_per_second": 32.464515220453706,
+          "eval_tokens_per_second": 6.518667130781634
+        },
+        "client": {
+          "client_request_ms": 90512.18210000661,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "owned_server_cleanup_confirmed": true,
+      "automatic_retries": 0,
+      "downloads": 0,
+      "raw_rejected_text_saved": false,
+      "quality_result": "FAIL",
+      "latency_15s_result": "FAIL"
+    }
+  ],
+  "total_generate_requests": 7,
+  "automatic_retries": 0,
+  "downloads": 0,
+  "new_ai_drafts": 0,
+  "new_ai_acceptances": 0,
+  "operational_actions": 0,
+  "deployed_console": {
+    "host": "127.0.0.1",
+    "port": 8878,
+    "owned_pid": 21228,
+    "model_status": "NOT_REQUESTED",
+    "observed_at_utc": "2026-11-29T05:58:29.934641+00:00",
+    "reader_status": "CONNECTED",
+    "query_history": {
+      "schema_version": 1,
+      "scope": "PROCESS_LOCAL_READER_QUERY_HISTORY_ONLY",
+      "last_attempt_status": "SUCCEEDED",
+      "last_attempt_at": "2026-11-29T05:58:27.467779Z",
+      "last_successful_query_at": "2026-11-29T05:58:27.729288Z",
+      "last_failure_at": null,
+      "last_failure_code": null,
+      "persistence": "PROCESS_MEMORY_ONLY",
+      "runtime_verified": false,
+      "current_data_restored": false
+    },
+    "reader_component_result": "PASS",
+    "actual_disconnect_test": false,
+    "ui": {
+      "reader_success_history_seen_at_kst": "2026-11-29 14:58:57 KST",
+      "target_failed_no_draft_seen": true,
+      "source_status": "NOT_VERIFIED",
+      "intrusion_verdict": "UNRESOLVED"
+    }
+  },
+  "preservation": {
+    "protected_files_exact": 11,
+    "immutable_cache_files_exact": 9,
+    "previous_failed_heads_copied_before_next_request": true,
+    "final_native_source_files_exact": true,
+    "prior_auth": {
+      "review_status": "ACCEPTED",
+      "input_sha256": "50ce2619dd5e7285072ad72dacd005229ac0339720887bcb35715c20dd61a370",
+      "draft_sha256": "5b382fd6a2421c744751d53501adf425841f79fd5b3ffe80af219971bcefd7a1"
+    },
+    "asset_report": {
+      "bytes": 82539,
+      "sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15"
+    },
+    "target_ai_status": "unavailable",
+    "target_error": "OBSERVATION_PREVIOUS_GENERATION_FAILED",
+    "target_has_draft": false
+  },
+  "limitations": [
+    "SOFTWARE_TESTS_NOT_MODEL_QUALITY_OR_SOURCE_APPROVAL",
+    "REJECTED_TEXT_NOT_AVAILABLE_FOR_RETROSPECTIVE_SEMANTIC_VERDICT",
+    "PROCESS_LOCAL_HISTORY_NOT_DURABLE_AUDIT",
+    "SUCCESS_QUERY_NOT_PACKET_SENSOR_OR_WHOLE_SIEM_HEALTH",
+    "F_AND_G_BODY_10680_EXCEEDS_LEGACY_10004_NO_COMPRESSION_SUCCESS_CLAIM",
+    "NO_MORE_CPU_RETRIES_IN_THIS_BUNDLE",
+    "NO_NEW_PCAP_TRAFFIC_VM_NETWORK_IDS_OR_VERSION_CHANGE"
+  ]
+}

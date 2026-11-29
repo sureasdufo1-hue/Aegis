@@ -311,7 +311,14 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
     selected_context_question = (selected_observation and
         draft["context_summary"].get("context_question_method") == "SOURCE_ROLE_SELECTION")
     compact_observation = (selected_observation and
-        draft["context_summary"].get("grounding_policy") == "OBS_SOURCE_GROUNDING_V1")
+        draft["context_summary"].get("grounding_policy") in {"OBS_SOURCE_GROUNDING_V1", "OBS_SOURCE_GROUNDING_V2"})
+    v2_scope = None
+    if compact_observation and draft["context_summary"]["grounding_policy"] == "OBS_SOURCE_GROUNDING_V2":
+        from analyzer.ai.observation_briefing import v2_input_reference_scope
+
+        v2_scope = v2_input_reference_scope(draft["references"])
+        _need(draft["context_summary"].get("input_reference_scope") == info.get("input_reference_scope") == v2_scope,
+              "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
     observation_method = (
         "작성 방식: 관측 요약은 원천 필드에서 정리한 문장의 선택 ID를 앱이 표시 문장으로 해석합니다. "
         "두 조사 질문은 모델이 작성하며 원천 사실·신원·침해 판정과 별도입니다." if compact_observation else
@@ -360,9 +367,15 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
                 "출력 생성: " + seconds(derived["eval_ms"]),
                 "신원 확인(전/후): " + seconds(client["identity_before_ms"]) + " / " + seconds(client["identity_after_ms"]),
                 "요청·응답 구간과 모델이 보고한 시간은 측정 범위가 달라 합산하지 않습니다. 누락은 0이 아니며 SLA·전체 처리 성능의 PASS가 아닙니다."])
-    lines.extend(["", "### 사용한 근거와 검토 참고 지식", ""])
+    lines.extend(["", "### 보존한 전체 근거와 검토 참고 맥락" if v2_scope is not None else "### 사용한 근거와 검토 참고 지식", ""])
+    if v2_scope is not None:
+        lines.extend(["이번 모델 전송에 포함한 근거 ID: " + _md(", ".join(v2_scope["included_reference_ids"])),
+                      "준비본에 보존하되 이번 전송에서 생략한 근거 ID: " +
+                      _md(", ".join(v2_scope["omitted_reference_ids"]) or "없음"),
+                      "전송에 포함됐다는 사실은 모델의 인용·기여·원천 사실 승인과 별도입니다.", ""])
     for row in draft["references"]:
-        lines.append("- " + _md(row["id"] + " · " + row["label"]) +
+        suffix = (" · 이번 전송 포함" if row["id"] in v2_scope["included_reference_ids"] else " · 보존 맥락만 · 이번 전송 생략") if v2_scope is not None else ""
+        lines.append("- " + _md(row["id"] + " · " + row["label"] + suffix) +
                      " · SHA-256 " + _md(row["sha256"]))
         lines.append("  - 종류/해시 범위: " + _md(row["kind"] + " / " + row.get("hash_scope", "기록 없음")))
         if row.get("case_id"):

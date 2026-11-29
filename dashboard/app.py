@@ -1470,6 +1470,8 @@ def configure_console_live(adapter: LiveConsoleAdapter | None, *, review_expires
             review_expires_at.utcoffset() != timedelta(0)):
         raise ValueError("EXPLICIT_REVIEWED_CONSOLE_READER_REQUIRED") from None
     with _CONSOLE_LIVE_LOCK:
+        if adapter is not None:
+            adapter.reset_query_history()
         _CONSOLE_LIVE_ADAPTER = adapter
         _CONSOLE_REVIEW_EXPIRES = review_expires_at if adapter is not None else None
         _CONSOLE_LAST_REFRESH = None
