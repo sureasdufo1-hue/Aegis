@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-036",
+  "publication_status": "FROZEN_SCOPED_EXECUTION_RECORD",
+  "scope": "ACTUAL_POSITIVE_CURRENT_CORRELATION_WITH_PAIRED_CAPTURE_FAILURE",
+  "result": "FAIL",
+  "result_scope": "PLANNED_PAIRED_CAPTURE_REQUIREMENT_NOT_MET",
+  "partial_pass_scope": [
+    "SENSOR_PCAP_CHECKSUMS_AND_REQUEST_HASHES",
+    "SELECTED_EVE_EXACT_PACKET_BINDINGS",
+    "SAME_EVE_READER_METADATA",
+    "ACTUAL_TWO_MEMBER_UNKNOWN_CANDIDATE",
+    "EXPLICIT_UI_WORK_AND_TIMELINE",
+    "EXPLICIT_WORK_HISTORY_AND_DOWNLOAD_API_REPORT_MATCH"
+  ],
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "unchanged": true
+  },
+  "probe": {
+    "rows": [
+      {
+        "kind": "normal",
+        "source_port": 45140,
+        "started_at_utc": "2026-11-29T07:34:45.768102+00:00",
+        "ended_at_utc": "2026-11-29T07:34:45.772409+00:00",
+        "request_sha256": "b5753d6a2b3fd49214226c781a286e13dead68a0f567c3351e2deeecf333320a",
+        "request_bytes": 143,
+        "response_sha256": "f066ba672d06b64d057caa1da22433f226b728a7406994e0c75bd691433ebcf2",
+        "response_bytes": 185,
+        "http_status": 200,
+        "response_body_bytes": 0
+      },
+      {
+        "kind": "normal",
+        "source_port": 45141,
+        "started_at_utc": "2026-11-29T07:34:45.772489+00:00",
+        "ended_at_utc": "2026-11-29T07:34:45.776780+00:00",
+        "request_sha256": "b5753d6a2b3fd49214226c781a286e13dead68a0f567c3351e2deeecf333320a",
+        "request_bytes": 143,
+        "response_sha256": "f066ba672d06b64d057caa1da22433f226b728a7406994e0c75bd691433ebcf2",
+        "response_bytes": 185,
+        "http_status": 200,
+        "response_body_bytes": 0
+      },
+      {
+        "kind": "sql-marker",
+        "source_port": 45142,
+        "started_at_utc": "2026-11-29T07:34:45.776840+00:00",
+        "ended_at_utc": "2026-11-29T07:34:45.778883+00:00",
+        "request_sha256": "d4a44ca22c0493b06f08e9e478054d3c7db35c3b2d45b4292857cbab77a1ee7c",
+        "request_bytes": 158,
+        "response_sha256": "f066ba672d06b64d057caa1da22433f226b728a7406994e0c75bd691433ebcf2",
+        "response_bytes": 185,
+        "http_status": 200,
+        "response_body_bytes": 0
+      }
+    ],
+    "elapsed_seconds": 0.01082402199972421,
+    "source": "10.77.20.20",
+    "destination": "10.77.30.20",
+    "destination_port": 80,
+    "request_count": 3,
+    "normal_count": 2,
+    "sql_marker_count": 1,
+    "application_retries": 0,
+    "credentials_submitted": 0,
+    "shell_or_sql_execution_requested": false
+  },
+  "pcaps": [
+    {
+      "role": "sensor",
+      "bytes": 3531,
+      "sha256": "88f584c6d2abd59093afdd694dcf6abcbba8f39092ace31324a3f9366887a13f",
+      "record_count": 30,
+      "whole_container_eof_checked": true,
+      "full_source_packet_checksums": "PASS",
+      "checksum_or_frame_reason": null
+    },
+    {
+      "role": "victim",
+      "bytes": 24,
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea",
+      "record_count": 0,
+      "whole_container_eof_checked": true,
+      "full_source_packet_checksums": "NOT VERIFIED",
+      "checksum_or_frame_reason": "SOURCE_PCAP_RECORD_BOUND"
+    }
+  ],
+  "sensor_request_readback": [
+    {
+      "source_port": 45140,
+      "kind": "normal",
+      "syn_records": [
+        1
+      ],
+      "request_records": [
+        {
+          "record": 4,
+          "timestamp_utc": "2026-11-29T07:34:45.251737+00:00",
+          "bytes": 143,
+          "sha256": "b5753d6a2b3fd49214226c781a286e13dead68a0f567c3351e2deeecf333320a",
+          "method_HEAD": true,
+          "exact_probe_request_hash": true
+        }
+      ]
+    },
+    {
+      "source_port": 45141,
+      "kind": "normal",
+      "syn_records": [
+        11
+      ],
+      "request_records": [
+        {
+          "record": 14,
+          "timestamp_utc": "2026-11-29T07:34:45.257258+00:00",
+          "bytes": 143,
+          "sha256": "b5753d6a2b3fd49214226c781a286e13dead68a0f567c3351e2deeecf333320a",
+          "method_HEAD": true,
+          "exact_probe_request_hash": true
+        }
+      ]
+    },
+    {
+      "source_port": 45142,
+      "kind": "sql-marker",
+      "syn_records": [
+        21
+      ],
+      "request_records": [
+        {
+          "record": 24,
+          "timestamp_utc": "2026-11-29T07:34:45.259611+00:00",
+          "bytes": 158,
+          "sha256": "d4a44ca22c0493b06f08e9e478054d3c7db35c3b2d45b4292857cbab77a1ee7c",
+          "method_HEAD": true,
+          "exact_probe_request_hash": true
+        }
+      ]
+    }
+  ],
+  "eve_packet_matches": [
+    {
+      "sid": 9000005,
+      "rev": 1,
+      "source_port": 45142,
+      "timestamp": "2026-11-29T07:34:45.259165+0000",
+      "sensor_record_numbers": [
+        21
+      ],
+      "packet_bytes": 74,
+      "packet_sha256": "cb6a3f0d97674cbbfaa4b5c11d2afb7e628b34cc8fbf3c133ac0c5d3c418a59a",
+      "eve_line_sha256": "e1b9d6083b2b1f185f34f8675071193e1e67e890672d16b35b82185ac630772a"
+    },
+    {
+      "sid": 9010001,
+      "rev": 3,
+      "source_port": 45142,
+      "timestamp": "2026-11-29T07:34:45.260753+0000",
+      "sensor_record_numbers": [
+        28
+      ],
+      "packet_bytes": 66,
+      "packet_sha256": "9abd21f2643ef2d5f8858d3652542a2ff00ef31dc731e19a61202d42e7273091",
+      "eve_line_sha256": "4915f91cfbcebc05af317e0baac162efc920745f9de3308199c508ddd1d944c6"
+    }
+  ],
+  "candidate": {
+    "candidate_id": "corr-8f53adc0934d31a3080a22a1212a874689562cba0be7948972306ba6386da7f0",
+    "data_provenance": "UNKNOWN",
+    "src_ip": "10.77.20.20",
+    "dst_ip": "10.77.30.20",
+    "source_time_start": "2026-11-29T07:34:45.259165+0000",
+    "source_time_end": "2026-11-29T07:34:45.260753+0000",
+    "stages": [
+      "1. Reconnaissance",
+      "2. Initial Access / Exploitation"
+    ],
+    "highest_severity": "HIGH",
+    "member_observation_ids": [
+      "obs-7d4dacd58e13bb37c48df9fae477b312758dc8fd1a86222270b922cb4738eea2",
+      "obs-6169c8dcb3aa01bf8583a38dcb69d61c319714b21fa89c01e6a206de87e4ea46"
+    ],
+    "source_review": "NOT_VERIFIED",
+    "counts_as_accepted_alert": false,
+    "incident_verdict": "UNRESOLVED",
+    "activity_status": "SUSPICIOUS_ATTEMPT"
+  },
+  "reader_observations": [
+    {
+      "observation_id": "obs-7d4dacd58e13bb37c48df9fae477b312758dc8fd1a86222270b922cb4738eea2",
+      "index": "wazuh-alerts-4.x-2026.11.29",
+      "document_id": "gw46JqIB88Lf9FBiXvqY",
+      "manager_alert_id": "1795937686.168478",
+      "source_timestamp": "2026-11-29T07:34:45.259165+0000",
+      "manager_timestamp": "2026-11-29T07:34:46.264+0000",
+      "sid": "9000005",
+      "rev": "1",
+      "source_port": "45142",
+      "eve_line_sha256": "e1b9d6083b2b1f185f34f8675071193e1e67e890672d16b35b82185ac630772a",
+      "source_review": "NOT_VERIFIED",
+      "counts_as_accepted_alert": false
+    },
+    {
+      "observation_id": "obs-6169c8dcb3aa01bf8583a38dcb69d61c319714b21fa89c01e6a206de87e4ea46",
+      "index": "wazuh-alerts-4.x-2026.11.29",
+      "document_id": "hA46JqIB88Lf9FBiXvqY",
+      "manager_alert_id": "1795937686.170686",
+      "source_timestamp": "2026-11-29T07:34:45.260753+0000",
+      "manager_timestamp": "2026-11-29T07:34:46.264+0000",
+      "sid": "9010001",
+      "rev": "3",
+      "source_port": "45142",
+      "eve_line_sha256": "4915f91cfbcebc05af317e0baac162efc920745f9de3308199c508ddd1d944c6",
+      "source_review": "NOT_VERIFIED",
+      "counts_as_accepted_alert": false
+    }
+  ],
+  "reader_views": [
+    {
+      "artifact": "overview-01.private.json",
+      "received_status": "CONNECTED",
+      "received_count": 0,
+      "candidate_status": "CONNECTED",
+      "candidate_count": 0,
+      "excluded_count": 0,
+      "observed_at_utc": "2026-11-29T07:34:48.531416Z",
+      "expires_at_utc": "2026-11-29T07:35:48.491000Z",
+      "additional_info_banner_records": 0
+    },
+    {
+      "artifact": "overview-02.private.json",
+      "received_status": "CONNECTED",
+      "received_count": 5,
+      "candidate_status": "CONNECTED",
+      "candidate_count": 1,
+      "excluded_count": 0,
+      "observed_at_utc": "2026-11-29T07:34:53.629047Z",
+      "expires_at_utc": "2026-11-29T07:35:53.586000Z",
+      "additional_info_banner_records": 3
+    }
+  ],
+  "other_alert_scope": {
+    "initial_selected_append_forward_three_probe_tuples_other_alerts": 0,
+    "later_info_banner_records": 3,
+    "all_other_alerts_zero_claimed": false,
+    "whole_network_evaluated": false
+  },
+  "capture_failure": {
+    "status": "FAIL",
+    "reason_code": "VICTIM_PCAP_HEADER_ONLY",
+    "victim_records": 0,
+    "victim_bytes": 24,
+    "journal_captured": 0,
+    "journal_received_by_filter": 30,
+    "journal_kernel_dropped": 0,
+    "configured_capture_flags": [
+      "-p",
+      "-U"
+    ],
+    "immediate_mode_requested": false,
+    "requested_kill_signal": "SIGINT",
+    "actual_signal_delivery_traced": false,
+    "host_probe_completion_to_victim_stop_dispatch_ms": 9.726,
+    "not_vm_clock_difference": true,
+    "root_cause": "NOT VERIFIED",
+    "hypothesis": "INPUT_CAPTURE_BUFFER_NOT_DELIVERED_BEFORE_STOP",
+    "runtime_tcpdump_libpcap_versions_collected": false,
+    "input_buffer_state_collected": false,
+    "original_helper_pass_preserved": true,
+    "independent_review_supersedes_paired_claim": true,
+    "automatic_retrial": false,
+    "primary_references": [
+      {
+        "source": "tcpdump upstream man",
+        "url": "https://raw.githubusercontent.com/the-tcpdump-group/tcpdump/master/tcpdump.1.in",
+        "relevant_sections": [
+          "-U",
+          "--immediate-mode",
+          "capture statistics"
+        ]
+      },
+      {
+        "source": "libpcap upstream man",
+        "url": "https://raw.githubusercontent.com/the-tcpdump-group/libpcap/master/pcap.3pcap.in",
+        "relevant_sections": [
+          "packet buffer timeout"
+        ]
+      },
+      {
+        "source": "libpcap immediate mode man",
+        "url": "https://raw.githubusercontent.com/the-tcpdump-group/libpcap/master/pcap_set_immediate_mode.3pcap.in"
+      },
+      {
+        "source": "systemd KillSignal reference",
+        "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html"
+      }
+    ]
+  },
+  "work_ui": {
+    "scope": "EXPLICIT_UI_WORK_TIMELINE_AND_FINAL_API_BYTES_VERIFIED",
+    "web": {
+      "work_id": "ff905cba-82d0-484b-8ea5-4ad50f079db3",
+      "revision": 1,
+      "status": "NEW",
+      "history_rows": 1,
+      "report_bytes": 8494,
+      "report_sha256": "eae792aefc4cb2013e50c2e8104052567eeb963bfffabd9abb8cdf1fb96b124e",
+      "report_self_hash_matches": true
+    },
+    "recon": {
+      "work_id": "58be8912-7ab2-424d-a59c-386730ecbd5d",
+      "observed_revisions": [
+        1,
+        2,
+        3
+      ],
+      "latest_ui_status": "WAITING",
+      "local_timeline_verdict": "UNRESOLVED",
+      "revision": 3,
+      "status": "WAITING",
+      "history_rows": 3,
+      "report_bytes": 13995,
+      "report_sha256": "5a948b3b8f3b52adc941b81b5a4a641fb31859d5fc96c8763e5d00103bc1d29e",
+      "report_self_hash_matches": true
+    },
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "source_approved": false,
+    "model_calls": 0,
+    "operational_actions": 0,
+    "report_download_observed": true,
+    "report_bytes_api_match": true,
+    "protected_files_final_comparison": "PASS",
+    "download_scope": "RECON_WORK_BROWSER_DOWNLOAD_TO_API_REPORT",
+    "download_bytes": 13995,
+    "download_sha256": "5a948b3b8f3b52adc941b81b5a4a641fb31859d5fc96c8763e5d00103bc1d29e",
+    "download_contains_web_work_link": true,
+    "download_contains_unresolved": true,
+    "download_contains_victim_limit": true,
+    "protected_other_files": 10,
+    "protected_other_files_bytes_and_sha256_unchanged": true
+  },
+  "operation_protection": {
+    "all_four_ssh_connections_closed": true,
+    "owned_capture_units_terminal": "NOT_FOUND_MAINPID_ZERO",
+    "original_full_guards_before_after": "PASS",
+    "online_generation": 23,
+    "primary_pid": 1605,
+    "rule_files": 6,
+    "rules_loaded": 52609,
+    "source_cohort_files": 10,
+    "source_hashes_and_socket_identity_unchanged": true,
+    "ids_siem_service_config_changes": 0,
+    "firewall_or_vm_or_address_changes": 0,
+    "model_calls": 0,
+    "new_work_writes_by_collection_helper": 0,
+    "additional_traffic_after_three_heads": 0
+  },
+  "screenshot": {
+    "artifact": "evidence/EV-INTEL-036/screenshot.jpg",
+    "bytes": 83501,
+    "sha256": "c88337e4173785c6d4da0ca0b44f9cd2ee4e32b1a0abab89794e7340146e4811",
+    "scope": "ACTUAL_POSITIVE_CANDIDATE_ONLY"
+  },
+  "limitations": [
+    "paired Victim 가시성은 이번 실행에서 FAIL입니다.",
+    "원천 UNKNOWN/NOT_VERIFIED·침해 UNRESOLVED를 유지합니다.",
+    "두 선택 경보의 동일 관측 연결은 SQL 실행·셸 실행·침해·자동 조치 승인이 아닙니다.",
+    "후속 ET INFO3건을 포함하며 전체 다른 경보0으로 주장하지 않습니다.",
+    "원본 PCAP/EVE·요청/응답·자격정보는 공개하지 않습니다.",
+    "원장 보존은 이전24records의 기존 직렬화 bytes와 전체 chain으로 확인했으며 물리적 파일 prefix 보존을 주장하지 않습니다."
+  ],
+  "reader_query_count": 2,
+  "prior_handoff_query_summary_corrected": true,
+  "journal_verification": {
+    "verification_scope": "CANONICAL_PRIOR_24_RECORDS_AND_VALID_FULL_CHAIN_NOT_BYTE_PREFIX",
+    "records": 28,
+    "works": 10,
+    "prior_records": 24,
+    "prior_records_bytes": 88565,
+    "prior_records_sha256": "d70c26b5ea8596f8fe08a5a0401e9e2cb18dc4c1907fce48002697f072b112b0",
+    "prior_24_exact_serialization_preserved": true,
+    "full_chain_validated": true,
+    "new_work_ids": [
+      "58be8912-7ab2-424d-a59c-386730ecbd5d",
+      "ff905cba-82d0-484b-8ea5-4ad50f079db3"
+    ],
+    "new_sequence": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "final_bytes": 106050,
+    "final_sha256": "c67c5c8eef34f39b6fc08d7c89a96223b25b6e295b011ae64ca287ac2f338642",
+    "initial_physical_byte_prefix_comparison": false,
+    "initial_comparison_assumption_invalid_for_atomic_json_replacement": true,
+    "initial_verification_receipt_preserved": true,
+    "corrected_verification_receipt_preserved": true
+  }
+}
