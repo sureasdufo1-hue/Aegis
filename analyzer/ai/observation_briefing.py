@@ -14,6 +14,12 @@ from datetime import datetime, timedelta
 from ipaddress import ip_address
 
 from analyzer.ai.context import WITHHELD_TEXT, bounded_analysis_text
+from analyzer.ai.dispatch_security import (
+    SecurityInspectionRejected,
+    inspect_model_output,
+    inspect_payload_input,
+    inspect_prepared_input,
+)
 from analyzer.ai.investigation_briefing import _SUMMARY_JUDGMENT, BriefingUnavailable, _korean
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
 from analyzer.ai.rag.reviewed_registry import ACCESS_SCOPE, build_reviewed_retriever
@@ -494,19 +500,35 @@ def _validate_prepared(prepared):
           "OBSERVATION_BRIEFING_PREPARED_CHANGED")
 
 
+def _generation_payload(prepared, model_name):
+    system, schema = _generation_contract(prepared)
+    return {"model": model_name, "system": system, "prompt": _json(prepared["context"]),
+            "format": schema,
+            "stream": False, "think": False, "keep_alive": 0,
+            "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 640}}
+
+
+def preflight_observation_briefing_input(prepared):
+    """Inspect the exact baseline payload before callers change draft/cache state."""
+    from analyzer.ai.providers import activation
+
+    _validate_prepared(prepared)
+    inspect_prepared_input(prepared)
+    return inspect_payload_input(_generation_payload(prepared, activation.MODEL),
+                                 input_sha256=prepared["input_sha256"])
+
+
 def generate_observation_briefing(provider, prepared):
     dispatched = received = completed = postchecked = False
     start = time.perf_counter()
     try:
         _validate_prepared(prepared)
+        inspect_prepared_input(prepared)
         _need(type(provider) is OllamaProvider, "OBSERVATION_BRIEFING_LOCKED_PROVIDER_REQUIRED")
         before = provider.verified_identity_metadata()
         _need(before.get("model_identity_verified") is True and re.fullmatch(r"[a-f0-9]{64}", before["proof_sha256"]))
-        system, schema = _generation_contract(prepared)
-        payload = {"model": provider.model_name, "system": system, "prompt": _json(prepared["context"]),
-                   "format": schema,
-                   "stream": False, "think": False, "keep_alive": 0,
-                   "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 640}}
+        payload = _generation_payload(prepared, provider.model_name)
+        inspect_payload_input(payload, input_sha256=prepared["input_sha256"])
         dispatched = True
         native = provider._request_json("/api/generate", payload=payload, timeout=provider.timeout)
         received = True
@@ -517,6 +539,8 @@ def generate_observation_briefing(provider, prepared):
               native.get("done_reason") == "stop" and type(native.get("response")) is str and
               0 < len(native["response"].encode()) <= 65536, "OBSERVATION_BRIEFING_NATIVE_INCOMPLETE")
         completed = True
+        inspect_model_output(native["response"], input_sha256=prepared["input_sha256"],
+                             completed=True, identity_verified=True)
         original = _strict_json(native["response"])
         _need(type(original) is dict and set(original) == {"summary", "context_question", "evidence_question", "unknowns"})
         _need(type(original["summary"]) is dict and set(original["summary"]) == {"text", "evidence_refs"})
@@ -531,6 +555,10 @@ def generate_observation_briefing(provider, prepared):
                     "output_adapter": "STRUCTURAL_FIELD_PROJECTION_NO_TEXT_REWRITE",
                     "tokens_used": native.get("eval_count"), "prompt_tokens": native.get("prompt_eval_count"),
                     "latency_ms": (time.perf_counter() - start) * 1000, "fallback_used": False}}
+    except SecurityInspectionRejected as exc:
+        if exc.details.get("generate_request_dispatched") is True:
+            provider._runtime_identity = None
+        raise
     except Exception as error:  # noqa: BLE001 - Preserve uncertain execution; never repair, retry or substitute.
         failure = {"generate_request_dispatched": dispatched, "generate_response_received": received,
                    "model_executed": True if completed else None if dispatched else False,

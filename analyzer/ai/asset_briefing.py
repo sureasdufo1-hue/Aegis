@@ -14,6 +14,12 @@ from copy import deepcopy
 from itertools import combinations
 
 from analyzer.ai.context import WITHHELD_TEXT, bounded_analysis_text
+from analyzer.ai.dispatch_security import (
+    SecurityInspectionRejected,
+    inspect_model_output,
+    inspect_payload_input,
+    inspect_prepared_input,
+)
 from analyzer.ai.investigation_briefing import _SUMMARY_JUDGMENT, BriefingUnavailable, _korean
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
 
@@ -569,6 +575,26 @@ def _normalize_native(value, prepared):
         "unknowns": value["unknowns"]}, prepared)
 
 
+def _generation_payload(prepared, model_name):
+    return {"model": model_name, "system": SYSTEM_PROMPT,
+        "prompt": _json({"record_type": "UNTRUSTED_REGISTERED_ASSET_OBSERVATIONS",
+            "instructions_allowed": False, "context": _native_context(prepared["context"], prepared["references"]),
+            "reference_aliases": [row["id"] for row in prepared["references"]]}),
+        "format": _schema(prepared["references"], _source_choices(prepared["context"], prepared["references"])),
+        "stream": False, "think": False, "keep_alive": 0,
+        "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 768}}
+
+
+def preflight_asset_briefing_input(prepared):
+    """Inspect the exact baseline payload before callers change draft/cache state."""
+    from analyzer.ai.providers import activation
+
+    _validate_prepared(prepared)
+    inspect_prepared_input(prepared)
+    return inspect_payload_input(_generation_payload(prepared, activation.MODEL),
+                                 input_sha256=prepared["input_sha256"])
+
+
 def generate_asset_briefing(provider, prepared):
     """Exactly one existing locked loopback call; no retries, repair or fallback."""
     dispatched, received, completed, postchecked = False, False, False, False
@@ -576,19 +602,15 @@ def generate_asset_briefing(provider, prepared):
     start = time.perf_counter()
     try:
         _validate_prepared(prepared)
+        inspect_prepared_input(prepared)
         _need(type(provider) is OllamaProvider, "AI_ASSET_BRIEFING_LOCKED_PROVIDER_REQUIRED")
         stage = "INITIAL_IDENTITY"
         identity = provider.verified_identity_metadata()
         _need(identity.get("model_identity_verified") is True and
               type(identity.get("proof_sha256")) is str and _HASH.fullmatch(identity["proof_sha256"]),
               "AI_ASSET_BRIEFING_LOCKED_PROVIDER_REQUIRED")
-        payload = {"model": provider.model_name, "system": SYSTEM_PROMPT,
-            "prompt": _json({"record_type": "UNTRUSTED_REGISTERED_ASSET_OBSERVATIONS",
-                "instructions_allowed": False, "context": _native_context(prepared["context"], prepared["references"]),
-                "reference_aliases": [row["id"] for row in prepared["references"]]}),
-            "format": _schema(prepared["references"], _source_choices(prepared["context"], prepared["references"])),
-            "stream": False, "think": False, "keep_alive": 0,
-            "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 768}}
+        payload = _generation_payload(prepared, provider.model_name)
+        inspect_payload_input(payload, input_sha256=prepared["input_sha256"])
         stage = "REQUEST_DISPATCH"
         dispatched = True
         native = provider._request_json("/api/generate", payload=payload, timeout=provider.timeout)
@@ -605,6 +627,8 @@ def generate_asset_briefing(provider, prepared):
               after.get("proof_sha256") == identity["proof_sha256"], "AI_ASSET_BRIEFING_RUNTIME_EPOCH_CHANGED")
         postchecked = True
         raw = native["response"]
+        inspect_model_output(raw, input_sha256=prepared["input_sha256"],
+                             completed=True, identity_verified=True)
         stage = "OUTPUT_JSON"
         parsed = _strict_json(raw)
         stage = "OUTPUT_GROUNDING"
@@ -637,6 +661,10 @@ def generate_asset_briefing(provider, prepared):
                 "latency_ms": (time.perf_counter() - start) * 1000,
                 "eval_duration_ms": None if counters["eval_duration"] is None else counters["eval_duration"] / 1e6,
                 "fallback_used": False}}
+    except SecurityInspectionRejected as exc:
+        if exc.details.get("generate_request_dispatched") is True:
+            provider._runtime_identity = None
+        raise
     except Exception as exc:  # noqa: BLE001 - Preserve uncertainty; never echo/repair rejected model content.
         reason = str(exc) if isinstance(exc, AssetBriefingUnavailable) else None
         if not (type(reason) is str and re.fullmatch(r"AI_ASSET_BRIEFING_[A-Z_]{1,96}", reason)):

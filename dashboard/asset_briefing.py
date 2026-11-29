@@ -5,7 +5,11 @@ import re
 from collections.abc import Callable, Iterable
 from copy import deepcopy
 
-from analyzer.ai.asset_briefing import generate_asset_briefing, prepare_asset_briefing
+from analyzer.ai.asset_briefing import (
+    generate_asset_briefing,
+    preflight_asset_briefing_input,
+    prepare_asset_briefing,
+)
 from dashboard.case_ai_review import CaseAIReviewStore
 from dashboard.case_briefing import (
     CaseBriefingBusy,
@@ -106,6 +110,9 @@ class AssetBriefingService(CaseBriefingService):
 
     def _generate_prepared(self, provider, prepared):
         return generate_asset_briefing(provider, prepared)
+
+    def _inspect_generation_input(self, prepared):
+        return preflight_asset_briefing_input(prepared)
 
     def _draft_metadata(self, prepared, result):
         context = prepared["context"]

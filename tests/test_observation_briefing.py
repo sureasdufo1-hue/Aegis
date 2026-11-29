@@ -1,0 +1,129 @@
+"""Synthetic contract/cache tests; no actual model identity or inference proof."""
+import json
+from contextlib import nullcontext
+from copy import deepcopy
+from types import SimpleNamespace
+
+import pytest
+from test_observation_intelligence import build, work
+
+import analyzer.ai.observation_briefing as model
+from analyzer.ai.providers.activation import (
+    APPROVED_LOCK_SHA256,
+    EXE_SHA256,
+    MANIFEST_SHA256,
+    MODEL,
+    VERSION,
+)
+from dashboard.case_briefing import CaseBriefingError
+from dashboard.observation_briefing import ObservationBriefingController, ObservationBriefingService
+
+
+def output(prepared):
+    first, second = model._choices(prepared["references"])
+    return {"summary": "접수된 탐지 서명과 통신 주소가 기록되어 있습니다. 이 자료는 원천 미검토 관측입니다.",
+            "summary_refs": ["O1"], "questions": [
+                {"question": "등록 주소 후보의 현재 신원을 어떤 자료로 확인할 수 있나요?", "reason": "등록 주소만으로 현재 자산 신원을 확정할 수 없습니다.", "evidence_refs": first},
+                {"question": "보존 사건과 현재 관측의 시각 차이는 어떤 자료로 확인하나요?", "reason": "과거 사례의 관측과 현재 자료를 구별해야 합니다.", "evidence_refs": second}],
+            "unknowns": [prepared["context"]["unknowns"][0]]}
+
+
+def synthetic_result(prepared):
+    proof = {"proof_sha256": "e" * 64, "model_name": MODEL, "server_version": VERSION,
+             "executable_sha256": EXE_SHA256, "model_manifest_sha256": MANIFEST_SHA256,
+             "approved_lock_sha256": APPROVED_LOCK_SHA256, "model_identity_verified": True}
+    return {"briefing": output(prepared), "model_info": {"runtime_identity": proof,
+            "model_executed": True, "is_mock": False, "input_sha256": prepared["input_sha256"]}}
+
+
+@pytest.fixture
+def no_knowledge(monkeypatch):
+    monkeypatch.setattr(model, "_reviewed_knowledge", lambda _row: ([], "NO_APPLICABLE_REVIEWED_KNOWLEDGE"))
+
+
+def test_reviewed_markdown_keeps_newlines_and_requires_matching_observed_sid(monkeypatch):
+    chunks = [{"chunk_id": "synthetic-sec1", "text_data": "## 사실·교훈\nSuricata SID 2034636 참고 관측입니다."},
+              {"chunk_id": "synthetic-sec2", "document_title": "합성 검토 지식 fixture",
+               "text_data": "## 한계·읽기 전용 다음 조사\n현재 관측의 원천 근거는 별도 확인합니다."}]
+    citation = SimpleNamespace(chunk_id="synthetic-sec2", sha256="d" * 64, source_version="SYNTHETIC")
+    retriever = SimpleNamespace(retrieve_for_incident=lambda *_a, **_kw: (json.dumps({"chunks": chunks}), [citation]))
+    monkeypatch.setattr(model, "build_reviewed_retriever", lambda: retriever)
+    refs, status = model._reviewed_knowledge({"sid": 2034636})
+    assert status == "REVIEWED_KNOWLEDGE_AVAILABLE" and refs[0]["id"] == "D1"
+    assert "\n" in refs[0]["text"] and refs[0]["hash_scope"] == "REVIEWED_DOCUMENT_BYTES"
+    assert model._reviewed_knowledge({"sid": 9010001}) == ([], "NO_APPLICABLE_REVIEWED_KNOWLEDGE")
+    with pytest.raises(model.BriefingUnavailable):
+        model._safe("metadata\nsecond line")
+
+
+def test_preparation_keeps_unreviewed_origin_omits_historical_verdicts_and_binds_changes(no_knowledge):
+    intel = build(); prepared = model.prepare_observation_briefing(intel)
+    assert prepared["case_id"] == intel["observation_id"]
+    assert prepared["context"]["selected_observation"]["source_review"] == "NOT_VERIFIED"
+    assert "verdict" not in str(prepared["context"]["historical_references"])
+    model._validate_prepared(prepared)
+    changed = deepcopy(prepared); changed["context"]["selected_observation"]["signature"] = "changed"
+    with pytest.raises(model.BriefingUnavailable):
+        model._validate_prepared(changed)
+
+
+@pytest.mark.parametrize("change", [
+    lambda value: value.update(summary="현재 사건은 정상으로 판정했습니다."),
+    lambda value: value.update(summary_refs=["R1"]),
+    lambda value: value["questions"][0].update(evidence_refs=["O1", "made-up"]),
+    lambda value: value.update(unknowns=["모델이 새로 지어낸 미확인 설명입니다."]),
+    lambda value: value.update(actions=["block"]),
+])
+def test_native_language_reference_and_authority_boundaries_reject_unjustified_output(no_knowledge, change):
+    prepared = model.prepare_observation_briefing(build()); value = output(prepared); change(value)
+    with pytest.raises(model.BriefingUnavailable):
+        model.validate_observation_briefing(value, prepared)
+
+
+def test_cache_review_restore_and_failed_regeneration_never_falls_back_to_old_draft(tmp_path, monkeypatch, no_knowledge):
+    selected = work(); intel = build(selected)
+    provider = lambda: nullcontext(object())
+    provider.remaining_generate_requests = lambda: 1
+    def controller():
+        return ObservationBriefingController(work_loader=lambda _id: selected, intelligence_loader=lambda _id: intel,
+                                             review_directory=tmp_path, provider_session=provider)
+    calls = []
+    def generate(_self, _provider, prepared):
+        calls.append(prepared["input_sha256"])
+        return synthetic_result(prepared)
+    monkeypatch.setattr(ObservationBriefingService, "_generate_prepared", generate)
+    first = controller(); generated = first.generate(selected["work_id"]); draft = generated["briefing_draft"]
+    assert draft["source_origin"] == "NOT_VERIFIED" and draft["actions_created"] == 0
+    body = SimpleNamespace(draft_sha256=draft["draft_sha256"], decision="ACCEPT", reviewer="Synthetic reviewer",
+                           reason="Synthetic draft review only", corrected_summary=None, previous_review_id=None)
+    reviewed = first.review(selected["work_id"], body)
+    assert reviewed["briefing_draft"]["review_status"] == "ACCEPTED"
+    restored = controller(); restored.configure_provider(None)
+    again = restored.get(selected["work_id"])
+    assert again["generation_available"] is False and len(calls) == 1
+    assert again["briefing_draft"]["draft_sha256"] == draft["draft_sha256"]
+    assert restored.accepted_questions(selected["work_id"])["binding"]["source_sha256"] == selected["context"]["source_context_sha256"]
+    def fail(*_args):
+        raise model.BriefingUnavailable("SYNTHETIC_COMPLETED_OUTPUT_REJECTED")
+    monkeypatch.setattr(ObservationBriefingService, "_generate_prepared", fail)
+    with pytest.raises(model.BriefingUnavailable):
+        first.generate(selected["work_id"])
+    # The separate no-model reader already cached ACCEPTED in memory.
+    # It must observe another CLI's FAILED pointer without a process restart.
+    assert restored.get(selected["work_id"])["briefing_draft"] is None
+    assert controller().get(selected["work_id"])["briefing_draft"] is None
+    assert len(list(tmp_path.glob("*.draft.json"))) == 1  # Original is retained, not silently reused.
+
+
+def test_cached_draft_modification_is_rejected_without_model_call(tmp_path, monkeypatch, no_knowledge):
+    selected = work(); intel = build(selected)
+    monkeypatch.setattr(ObservationBriefingService, "_generate_prepared", lambda _s, _p, prepared: synthetic_result(prepared))
+    provider = lambda: nullcontext(object())
+    controller = ObservationBriefingController(work_loader=lambda _id: selected, intelligence_loader=lambda _id: intel,
+                                               review_directory=tmp_path, provider_session=provider)
+    controller.generate(selected["work_id"])
+    path = next(tmp_path.glob("*.draft.json")); value = json.loads(path.read_text(encoding="utf-8")); value["briefing"]["summary"] = "변조된 관측 요약입니다."
+    path.write_text(json.dumps(value), encoding="utf8")
+    reopened = ObservationBriefingController(work_loader=lambda _id: selected, intelligence_loader=lambda _id: intel, review_directory=tmp_path)
+    with pytest.raises(CaseBriefingError):
+        reopened.get(selected["work_id"])

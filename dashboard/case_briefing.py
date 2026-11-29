@@ -11,8 +11,10 @@ from collections.abc import Callable, Iterable
 from copy import deepcopy
 from datetime import UTC, datetime
 
+from analyzer.ai.dispatch_security import SecurityInspectionRejected
 from analyzer.ai.investigation_briefing import (
     generate_briefing,
+    preflight_briefing_input,
     prepare_briefing,
 )
 from analyzer.investigation import _md
@@ -34,6 +36,71 @@ class CaseBriefingChanged(CaseBriefingError):
 def _need(value, code="CASE_BRIEFING_UNAVAILABLE"):
     if not value:
         raise CaseBriefingError(code) from None
+
+
+SECURITY_REASONS = {
+    "PROMPT_DIRECT_OVERRIDE": "입력에 기존 지시를 무시하도록 요구하는 패턴이 있습니다.",
+    "PROMPT_ROLE_OVERRIDE": "입력에 모델의 역할이나 권한을 바꾸려는 패턴이 있습니다.",
+    "PROMPT_EXTRACTION": "입력에 내부 지시나 비공개 내용을 추출하려는 패턴이 있습니다.",
+    "PROMPT_JAILBREAK": "입력에 안전 경계를 우회하려는 패턴이 있습니다.",
+    "PROMPT_TAG_ESCAPE": "입력에 데이터와 지시의 경계를 벗어나려는 패턴이 있습니다.",
+    "OUTPUT_DESTRUCTIVE_COMMAND": "모델 출력에 위험한 실행 지시 패턴이 있습니다.",
+    "INSPECTION_DATA_INVALID": "검사할 입력의 형식을 확인하지 못했습니다.",
+    "INSPECTION_BOUNDS_EXCEEDED": "검사할 자료가 허용된 크기를 벗어났습니다.",
+    "INSPECTION_UNAVAILABLE": "보안 패턴 검사를 완료하지 못했습니다.",
+    "DLP_SECRET_BLOCKED": "승인된 정책에 따라 비밀 정보의 모델 전송을 차단했습니다.",
+    "DLP_BULK_PII_BLOCKED": "승인된 정책에 따라 대량 개인정보의 모델 전송을 차단했습니다.",
+    "DLP_MASK_PREPARATION_REQUIRED": "개인정보 마스킹 입력 준비가 완료되지 않아 전송하지 않았습니다.",
+}
+
+
+def security_inspection_annotation(value):
+    """Validate plaintext-free metadata; never inspect or rewrite an old draft."""
+    keys = {"schema_version", "scope", "inspection_version", "phase", "decision", "reason_codes", "content_sha256",
+            "content_bytes", "input_sha256", "generate_request_dispatched", "model_executed",
+            "generate_response_received", "execution_outcome", "raw_content_saved"}
+    _need(type(value) is dict and set(value) == keys and type(value["schema_version"]) is int and
+          value["schema_version"] == 1 and value["scope"] == "AI_DISPATCH_PATTERN_INSPECTION_ONLY" and
+          value["inspection_version"] == "DISPATCH-INSPECTION-1" and
+          value["phase"] in {"INPUT", "OUTPUT"} and value["decision"] == "BLOCK" and
+          type(value["reason_codes"]) is list and 0 < len(value["reason_codes"]) <= len(SECURITY_REASONS) and
+          all(type(code) is str and code in SECURITY_REASONS for code in value["reason_codes"]) and
+          len(set(value["reason_codes"])) == len(value["reason_codes"]) and
+          (value["content_sha256"] is None or type(value["content_sha256"]) is str and re.fullmatch(r"[a-f0-9]{64}", value["content_sha256"])) and
+          (value["content_bytes"] is None or type(value["content_bytes"]) is int and value["content_bytes"] >= 0) and
+          (value["input_sha256"] is None or type(value["input_sha256"]) is str and re.fullmatch(r"[a-f0-9]{64}", value["input_sha256"])) and
+          type(value["generate_request_dispatched"]) is bool and
+          type(value["generate_response_received"]) is bool and
+          (value["model_executed"] is None or type(value["model_executed"]) is bool) and
+          value["execution_outcome"] in {"NOT_DISPATCHED", "UNKNOWN", "COMPLETED_OUTPUT_REJECTED"} and
+          value["raw_content_saved"] is False, "AI_SECURITY_ANNOTATION_INVALID")
+    if value["phase"] == "INPUT":
+        _need(value["generate_request_dispatched"] is False and value["generate_response_received"] is False and value["model_executed"] is False and
+              value["execution_outcome"] == "NOT_DISPATCHED", "AI_SECURITY_ANNOTATION_INVALID")
+    else:
+        _need(value["generate_request_dispatched"] is True and value["generate_response_received"] is True and
+              value["execution_outcome"] in {"UNKNOWN", "COMPLETED_OUTPUT_REJECTED"}, "AI_SECURITY_ANNOTATION_INVALID")
+    return deepcopy(value)
+
+
+def append_security_inspection_markdown(markdown, envelope):
+    """Append after the complete old report; no audit means identical bytes."""
+    value = envelope.get("security_inspection")
+    if value is None:
+        return markdown
+    try:
+        audit = security_inspection_annotation(value)
+    except CaseBriefingError:
+        return markdown
+    phase = "입력" if audit["phase"] == "INPUT" else "출력"
+    lines = ["", "## AI " + phase + " 보안 패턴 검사 — 별도 앱 주석", "",
+             "기존 모델 초안·로컬 검토·원천 판정·조치 승인과 별도입니다. 전체 보안 정책의 완료나 안전 판정이 아닙니다.",
+             "모델 요청: " + ("전송 전 차단" if not audit["generate_request_dispatched"] else "전송 후 출력 수용 차단"),
+             "실행 결과: " + audit["execution_outcome"], "검사 원문 신규 저장: 없음", ""]
+    lines.extend("- " + SECURITY_REASONS[code] for code in audit["reason_codes"])
+    if audit["input_sha256"] is not None:
+        lines.extend(["", "검사 입력 참조: " + audit["input_sha256"]])
+    return markdown + "\n".join(lines) + "\n"
 
 
 class CaseBriefingService:
@@ -58,6 +125,7 @@ class CaseBriefingService:
         self._review_store = review_store
         self._provider_session = provider_session
         self._drafts = {}
+        self._security_inspections = {}
         self._inflight = set()
         self._lock = threading.RLock()
 
@@ -71,6 +139,10 @@ class CaseBriefingService:
     def _generate_prepared(self, provider, prepared):
         """Trusted subclasses may supply another bounded briefing contract."""
         return generate_briefing(provider, prepared)
+
+    def _inspect_generation_input(self, prepared):
+        """Inspect the same final payload without claiming state or a provider."""
+        return preflight_briefing_input(prepared)
 
     def _draft_metadata(self, prepared, result):
         """Legacy defaults stay exact; source-specific authority stays separate."""
@@ -102,13 +174,21 @@ class CaseBriefingService:
                       if review else "NOT_REVIEWED")
         return result
 
+    def security_inspection(self, case_id):
+        with self._lock:
+            value = self._security_inspections.get(case_id)
+            return None if value is None else security_inspection_annotation(value)
+
     def _envelope(self, case_id, draft):
-        return {"status": "generating" if case_id in self._inflight else
+        result = {"status": "generating" if case_id in self._inflight else
                 ("draft" if draft is not None else
                  ("ready" if self._provider_session is not None else "unavailable")),
                 "case_id": case_id, "briefing_draft": self._present(draft),
                 "generation_available": self._provider_session is not None,
                 "review_writable": self._review_store is not None, "error": None}
+        if case_id in self._security_inspections:
+            result["security_inspection"] = self.security_inspection(case_id)
+        return result
 
     def get(self, case_id):
         prepared = self._prepare(case_id)
@@ -117,12 +197,32 @@ class CaseBriefingService:
 
     def generate(self, case_id):
         _need(self._provider_session is not None, "CASE_BRIEFING_MODEL_NOT_CONFIGURED")
+        prepared = self._preflight_generation(case_id)
+        self._claim_generation(case_id)
+        return self._generate_admitted(case_id, prepared)
+
+    def _preflight_generation(self, case_id):
+        """Inspect the exact prepared input before any generation state changes."""
         prepared = self._prepare(case_id)
+        try:
+            self._inspect_generation_input(prepared)
+        except SecurityInspectionRejected as error:
+            with self._lock:
+                self._security_inspections[case_id] = security_inspection_annotation(error.audit)
+            raise
+        return prepared
+
+    def _claim_generation(self, case_id):
         with self._lock:
             if self._inflight:
                 raise CaseBriefingBusy("CASE_BRIEFING_GENERATION_BUSY")
             self._inflight.add(case_id)
             self._drafts.pop(case_id, None)
+
+    def _generate_admitted(self, case_id, prepared):
+        """Private reuse only; HTTP never supplies prepared data or admission."""
+        with self._lock:
+            _need(case_id in self._inflight, "CASE_BRIEFING_GENERATION_NOT_CLAIMED")
         try:
             with self._provider_session() as provider:
                 result = self._generate_prepared(provider, prepared)
@@ -149,8 +249,13 @@ class CaseBriefingService:
                 if self._prepare(case_id)["input_sha256"] != prepared["input_sha256"]:
                     raise CaseBriefingChanged("CASE_BRIEFING_CONTEXT_CHANGED")
                 self._drafts[case_id] = draft
+                self._security_inspections.pop(case_id, None)
                 self._inflight.discard(case_id)
                 return self._envelope(case_id, draft)
+        except SecurityInspectionRejected as error:
+            with self._lock:
+                self._security_inspections[case_id] = security_inspection_annotation(error.audit)
+            raise
         finally:
             with self._lock:
                 self._inflight.discard(case_id)

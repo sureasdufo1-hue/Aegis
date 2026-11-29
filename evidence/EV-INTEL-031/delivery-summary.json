@@ -1,0 +1,325 @@
+{
+  "evidence_id": "EV-INTEL-031",
+  "result": "PASS",
+  "acceptance_scope": "Bounded deterministic component/guard/cache/UI checks, explicit registered lesson preparation, one normal fixed-model request/digest receipts, and model-disabled console preservation only",
+  "recorded_at_utc": "2026-11-29T03:01:46.867683+00:00",
+  "policy_decision": "User-approved ADR-020 A: six PII categories MASK / five occurrences BLOCK; twenty Secret categories BLOCK",
+  "knowledge_preparation": {
+    "scope": "Actual registered retained auth work, explicitly selected lesson in new isolated preparation only; existing runtime selector/cache/model unchanged",
+    "result": "PASS",
+    "observed_at_utc": "2026-11-29T02:47:55.675676+00:00",
+    "work_id": "2e236805-04ad-450c-94fb-2759323cb68b",
+    "publication_status": "AVAILABLE",
+    "document_sha256": "c191e069a198acc491811bebc5e653317eb441e673a33c1c79de6eb0017c6864",
+    "validity": {
+      "valid_from": "2026-11-29T02:39:33.839903+00:00",
+      "valid_until": "2026-12-29T02:39:33.839903+00:00",
+      "decision_basis": "USER_EXPLICIT_FOR_THIS_PUBLICATION"
+    },
+    "default_input_sha256": "50ce2619dd5e7285072ad72dacd005229ac0339720887bcb35715c20dd61a370",
+    "optin_input_sha256": "372e751e3a5d621dd57d29749a1bbfa51b202fa327be6e21660f4fea3e7e8b4c",
+    "default_input_unchanged": true,
+    "selected_observation_unchanged": true,
+    "reference_ids": [
+      "O1",
+      "A1",
+      "R1",
+      "R2",
+      "R3",
+      "D1",
+      "H1"
+    ],
+    "preflight_decision": "ALLOW",
+    "model_executed": false,
+    "actions_created": 0,
+    "old_cache_or_reviews_written": false,
+    "runtime_selector_changed": false
+  },
+  "native_generation": {
+    "scope": "One retained auth preparation plus explicit locally reviewed D1 reference; dispatch security/native receipt only",
+    "started_at_utc": "2026-11-29T02:49:14.357209+00:00",
+    "input_sha256": "372e751e3a5d621dd57d29749a1bbfa51b202fa327be6e21660f4fea3e7e8b4c",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "runtime": "0.33.3",
+    "num_ctx": 8192,
+    "max_generate_requests": 1,
+    "automatic_retries": 0,
+    "application_mutations": 0,
+    "new_install_or_pull": false,
+    "result": "PASS",
+    "native_completion_received": true,
+    "model_executed": true,
+    "latency_ms": 238340.19270000863,
+    "runtime_proof_sha256": "362afee50067d289e5263a7998d0d7900cd870b82250098216acaba377105a23",
+    "raw_output_sha256": "8ad62c3dc68f7e637b94222302661982cbdd1a57288c887a5c72640627c6ba29",
+    "generation_mode": "UNREVIEWED_OBSERVATION_GROUNDED_KOREAN_DRAFT",
+    "new_cache_or_review_written": false,
+    "finished_at_utc": "2026-11-29T02:54:22.237973+00:00"
+  },
+  "native_receipts": {
+    "request": {
+      "schema_version": 2,
+      "scope": "GENERATE_REQUEST_DIGEST_ONLY",
+      "ordinal": 1,
+      "content_bytes": 22735,
+      "content_sha256": "f3b6cfa90b0d9ca6d38c7ada932d2d1cb9f84d89c65c0de03b4df3dff45036e9",
+      "hash_scope": "OLLAMA_REQUEST_JSON_BODY_ENCODER_OUTPUT",
+      "raw_content_saved": false,
+      "inspection": {
+        "schema_version": 1,
+        "scope": "AI_DISPATCH_PATTERN_INSPECTION_ONLY",
+        "inspection_version": "DISPATCH-INSPECTION-1",
+        "phase": "INPUT",
+        "decision": "ALLOW",
+        "reason_codes": [],
+        "content_sha256": "af183422fa5a72dd732f35b8880a2d7e6949516bc779ea227a039139295213ea",
+        "content_bytes": 15884,
+        "input_sha256": null,
+        "generate_request_dispatched": false,
+        "generate_response_received": false,
+        "model_executed": false,
+        "execution_outcome": "NOT_DISPATCHED",
+        "raw_content_saved": false
+      },
+      "stage": "BEFORE_TRANSPORT"
+    },
+    "response": {
+      "schema_version": 2,
+      "scope": "GENERATE_RESPONSE_DIGEST_ONLY",
+      "ordinal": 1,
+      "content_bytes": 27865,
+      "content_sha256": "82003800f6f6ab4a7b0d440ad62e25bb2965ae4ddfc9b7a8f022b0df5fd3f02c",
+      "hash_scope": "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+      "raw_content_saved": false,
+      "inspection": {
+        "schema_version": 1,
+        "scope": "AI_DISPATCH_PATTERN_INSPECTION_ONLY",
+        "inspection_version": "DISPATCH-INSPECTION-1",
+        "phase": "OUTPUT",
+        "decision": "ALLOW",
+        "reason_codes": [],
+        "content_sha256": "8ad62c3dc68f7e637b94222302661982cbdd1a57288c887a5c72640627c6ba29",
+        "content_bytes": 1032,
+        "input_sha256": null,
+        "generate_request_dispatched": true,
+        "generate_response_received": true,
+        "model_executed": null,
+        "execution_outcome": "UNKNOWN",
+        "raw_content_saved": false
+      },
+      "stage": "AFTER_TRANSPORT_BEFORE_CALLER_VALIDATION"
+    },
+    "body_reproduces_final_encoder": true,
+    "max_generate_requests": 1,
+    "observed_generate_requests": 1,
+    "additional_downloads": 0,
+    "automatic_retries": 0,
+    "owned_server_cleanup": {
+      "server_pid": 24656,
+      "exit_code": 1,
+      "cache_preserved": true
+    },
+    "listeners_after": [],
+    "native_calls_wrote_existing_app_cache": false,
+    "input_included_D1": true,
+    "output_cited_D1": false,
+    "output_citations": [
+      "O1",
+      "A1",
+      "H1"
+    ],
+    "new_native_output_review": "Root read the validated Korean source-role summary and two read-only questions; no authenticated approval or new application ACCEPT recorded",
+    "latency_scope": "238340.1927ms for this retained input; not a same-run TC-E2E-001 or 15-second SLA acceptance"
+  },
+  "test_runs": [
+    {
+      "artifact": "pytest-security-bundle-01.xml",
+      "bytes": 877642,
+      "sha256": "c14f2b8689a8df2e99cc2e31169cfeb5c9d70c99c90265dc4d3db949e8f0e79e",
+      "tests": 414,
+      "errors": 4,
+      "failures": 4,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-security-bundle-02.xml",
+      "bytes": 67469,
+      "sha256": "0bb9519ff0297f36d6645f38fef8ac29b56b7f96e5a6e4747700937c8a89970a",
+      "tests": 416,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-fixture-lint-03.xml",
+      "bytes": 6094,
+      "sha256": "30945569d3db4465ce28e735a55b1e9c6e8fe03fc3973bf985d3873b3b00e5d6",
+      "tests": 35,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-inspection-lint-04.xml",
+      "bytes": 13567,
+      "sha256": "2d5db501067ee81c35427031a7132a6064bf6c39a787c6dbc82b9eaaf8e23907",
+      "tests": 86,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-staged-checkout-05.xml",
+      "bytes": 934,
+      "sha256": "b16893802ed21d0b71dc135f2965d42b9578e85c705e19fa5b74603308b6b947",
+      "tests": 1,
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-staged-checkout-06.xml",
+      "bytes": 26256,
+      "sha256": "541199ac6f21423841a0f347b42038e2024b3e2b9aa4489f33efd33cfe235234",
+      "tests": 159,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0
+    },
+    {
+      "artifact": "pytest-staged-checkout-07.xml",
+      "bytes": 26338,
+      "sha256": "55fac16b3556d3fb1e1f9ba3e565fd3d3790f4ed297d1fa8932af95cbb6b6aa0",
+      "tests": 162,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "test_interpretation": "Working-tree bundle 416 passed; final staged-source eight-file bundle 162 passed. Follow-up and staged runs overlap and are never summed. Preserve all earlier failure/error XML and hashes. Native model executed exactly once before the cache temporary-name-only fix.",
+  "first_run_resolution": [
+    "Fixed real URL-decoding bypass on non-final JSON leaves, with two new regressions",
+    "Preserved RFC email matching; made ambiguous vault assignment fixture explicit",
+    "Kept oversized inputs and assigned short pytest IDs for Windows environment limit",
+    "Changed poisoned-template test to require stale/unavailable state; original template restores same preserved ACCEPT"
+  ],
+  "standard_console": {
+    "scope": "Standard model-disabled console restart and existing registered assets/work/accepted auth draft preserved",
+    "result": "PASS",
+    "observed_at_utc": "2026-11-29T03:00:17.987900+00:00",
+    "results": [
+      {
+        "kind": "bootstrap",
+        "http": 200,
+        "bootstrap_exact": true,
+        "model_started": false,
+        "model_status": "NOT_REQUESTED"
+      },
+      {
+        "kind": "asset-report",
+        "http": 200,
+        "report_bytes": 82539,
+        "report_sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15",
+        "report_exact": true
+      },
+      {
+        "kind": "auth-briefing",
+        "http": 200,
+        "old_review_status": "ACCEPTED",
+        "old_input_sha256": "50ce2619dd5e7285072ad72dacd005229ac0339720887bcb35715c20dd61a370",
+        "old_draft_sha256": "5b382fd6a2421c744751d53501adf425841f79fd5b3ffe80af219971bcefd7a1",
+        "generation_available": false
+      },
+      {
+        "kind": "work",
+        "http": 200,
+        "work_count": 8
+      }
+    ],
+    "protected_files_exact": 11,
+    "browser_old_accepted_review_visible": true,
+    "browser_console_errors": 0,
+    "new_runtime_model_requested": false,
+    "native_isolated_model_request_count": 1,
+    "work_or_review_changes": 0
+  },
+  "native_source_style_only_changes_after_inference": [
+    {
+      "path": "analyzer/ai/dispatch_security.py",
+      "sha256": "fe5673fc7dd539e2f77f6f723416bad53e869371b41c4beac3102eb30e26e8a3",
+      "final_change": "re.I spelling replaced with identical re.IGNORECASE flag; patterns/options/payload unchanged"
+    },
+    {
+      "path": "analyzer/ai/sensitive_inspection.py",
+      "sha256": "f20658881dd7c44327cc82dc5c5b4e25eb940106dd1e9592d5ff79b6b4be57b6",
+      "final_change": "re.I spelling replaced with identical re.IGNORECASE flag; patterns/options/payload unchanged"
+    }
+  ],
+  "gate_ledger_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "gate_status": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "not_accepted": [
+    "Actual masked prepared input/model roundtrip or authenticated restoration",
+    "Presidio NER, semantic-vector/complete jailbreak coverage or all provider credential formats",
+    "Full AI gateway, firewall bypass prevention, OPA/JWT/RBAC, durable SIEM/WORM audit",
+    "New lesson adoption in the existing runtime controller or D1 output citation",
+    "Whole model quality, current source truth/asset identity/compromise, E2E or release"
+  ],
+  "staged_source_delivery": {
+    "scope": "Only the exact Git index, existing host dependencies, eight new component/guard/cache test files; no private configuration, model or external source",
+    "result": "PASS",
+    "test_artifact": "pytest-staged-checkout-07.xml",
+    "tests_passed": 162,
+    "new_model_or_network_calls": 0,
+    "missing_test_dependency_resolution": "Included existing synthetic import/runpy helpers. First staged collection failure preserved.",
+    "windows_cache_path_resolution": {
+      "result": "PASS",
+      "probe": {
+        "parent_chars": 165,
+        "destination_chars": 230,
+        "results": [
+          {
+            "kind": "old",
+            "path_chars": 268,
+            "created": false,
+            "errno": 2,
+            "winerror": null
+          },
+          {
+            "kind": "bounded",
+            "path_chars": 207,
+            "created": true
+          }
+        ]
+      },
+      "change": "Same-directory random .obs-UUID.tmp without destination-name prefix. Destination name, O_EXCL, locks, identities, fsync and atomic replacement unchanged.",
+      "operating_system_settings_changed": false,
+      "earlier_staged_failure_preserved": true
+    },
+    "interpretation": "Final staged checks overlap the working-tree 416-test bundle; counts are never summed. Neither suite establishes full gateway, model-quality or release acceptance."
+  },
+  "standard_console_after_cache_fix": {
+    "scope": "Read-only HTTP and file preservation after the bounded cache temporary-name fix; no new model request/review/operational approval",
+    "observed_at_utc": "2026-11-29T03:16:02.339319+00:00",
+    "bootstrap_http": 200,
+    "bootstrap_exact": true,
+    "model_started": false,
+    "model_status": "NOT_REQUESTED",
+    "asset_report_http": 200,
+    "asset_report_exact": true,
+    "asset_report_bytes": 82539,
+    "asset_report_sha256": "622fa78ddececfb550c5d1c38694efe6e8b6536423a4350608f7eca75d296e15",
+    "auth_briefing_http": 200,
+    "old_review_status": "ACCEPTED",
+    "old_input_sha256": "50ce2619dd5e7285072ad72dacd005229ac0339720887bcb35715c20dd61a370",
+    "old_draft_sha256": "5b382fd6a2421c744751d53501adf425841f79fd5b3ffe80af219971bcefd7a1",
+    "generation_available": false,
+    "work_http": 200,
+    "work_count": 8,
+    "protected_file_count": 11,
+    "protected_files_exact": true,
+    "new_model_requests": 0
+  }
+}

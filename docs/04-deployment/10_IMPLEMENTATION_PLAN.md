@@ -694,18 +694,43 @@ N2SF-AIGate 프로젝트에서 검증된 Presidio 및 커스텀 패턴 인식기
 
 # 51. PII / Secret Rule Registry (`MOD-DLP-002`)
 
-| 룰 ID | 엔티티 카테고리 | 검출 대상 및 정규식 / 패턴 | 권장 조치 |
-|---|---|---|---|
-| `DLP-PII-001` | 개인정보 | 대한민국 주민등록번호 (`YYMMDD-[1-4]XXXXXX`) | `MASK` (`[PII_RRN_#]`) |
-| `DLP-PII-002` | 개인정보 | 외국인등록번호 (`YYMMDD-[5-8]XXXXXX`) | `MASK` (`[PII_FRN_#]`) |
-| `DLP-PII-003` | 개인정보 | 휴대전화번호 (`010-\d{4}-\d{4}`) | `MASK` (`[PII_PHONE_#]`) |
-| `DLP-PII-004` | 개인정보 | 이메일 주소 (`[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+`) | `MASK` (`[PII_EMAIL_#]`) |
-| `DLP-PII-005` | 개인정보 | 운전면허번호 (`\d{2}-\d{2}-\d{6}-\d{2}`) | `MASK` (`[PII_DL_#]`) |
-| `DLP-PII-006` | 개인정보 | 여권번호 (`[MS]\d{8}`) | `MASK` (`[PII_PASS_#]`) |
-| `DLP-SEC-001` | 자격증명 | AWS Access Key ID (`AKIA[0-9A-Z]{16}`) | `MASK` (`[SEC_AWS_KEY_#]`) |
-| `DLP-SEC-002` | 자격증명 | GitHub Personal Access Token (`ghp_[0-9a-zA-Z]{36}`) | `MASK` (`[SEC_GH_PAT_#]`) |
-| `DLP-SEC-003` | 자격증명 | RSA / OpenSSH Private Key (`-----BEGIN.*PRIVATE KEY-----`) | `BLOCK` (HTTP 403) |
-| `DLP-SEC-004` | 자격증명 | JWT Secret Token (`eyJ[A-Za-z0-9-_]+\.eyJ.*`) | `MASK` (`[SEC_JWT_#]`) |
+> 2026-11-29 승인 [ADR-020](../02-architecture/ADR-020-AI-INSPECTION-POLICY.md)이 이 절의 옛6개 구분·일부 Secret MASK 예시를 대체한다. 아래는 승인 정책이며 구현/시험 완료 선언이 아니다.
+
+| 정책 ID | 범주·하위 유형 | 승인 행동 |
+|---|---|---|
+| PII-001 | 주민등록번호 / 외국인등록번호 | MASK |
+| PII-002 | 휴대전화 / 유선전화번호 | MASK |
+| PII-003 | 이메일 주소 | MASK |
+| PII-004 | 신용카드 번호 | MASK |
+| PII-005 | 은행 계좌번호 | MASK |
+| PII-006 | 여권번호 / 운전면허번호 | MASK |
+
+한 실제 요청의 PII occurrence5건 이상은 BLOCK한다. 겹친 위치는 한 건, 같은 값의 별도 위치는 별도 건이며 표시용 reference 복사본을 전송 분모에 임의 합산하지 않는다.
+
+| 정책 목록 ID | 정확한 Secret 항목 | 승인 행동 |
+|---|---|---|
+| SEC-01 | AWS Access Key | BLOCK / 원문 기록 금지 |
+| SEC-02 | AWS Secret Key | BLOCK / 원문 기록 금지 |
+| SEC-03 | GCP Service Account Key | BLOCK / 원문 기록 금지 |
+| SEC-04 | Azure SAS Token | BLOCK / 원문 기록 금지 |
+| SEC-05 | OpenAI API Key | BLOCK / 원문 기록 금지 |
+| SEC-06 | Anthropic Key | BLOCK / 원문 기록 금지 |
+| SEC-07 | HuggingFace Token | BLOCK / 원문 기록 금지 |
+| SEC-08 | Cohere Key | BLOCK / 원문 기록 금지 |
+| SEC-09 | RSA Private Key | BLOCK / 원문 기록 금지 |
+| SEC-10 | OpenSSH Key | BLOCK / 원문 기록 금지 |
+| SEC-11 | PGP Private Key | BLOCK / 원문 기록 금지 |
+| SEC-12 | GitHub PAT | BLOCK / 원문 기록 금지 |
+| SEC-13 | GitLab Token | BLOCK / 원문 기록 금지 |
+| SEC-14 | Slack Webhook URL | BLOCK / 원문 기록 금지 |
+| SEC-15 | Slack Bot Token | BLOCK / 원문 기록 금지 |
+| SEC-16 | JDBC Connection String | BLOCK / 원문 기록 금지 |
+| SEC-17 | PostgreSQL Password | BLOCK / 원문 기록 금지 |
+| SEC-18 | Redis Auth | BLOCK / 원문 기록 금지 |
+| SEC-19 | JWT Signing Key | BLOCK / 원문 기록 금지 |
+| SEC-20 | 일반 password 문자열 | BLOCK / 원문 기록 금지 |
+
+SEC 번호는 ADR-020 목록과 결속한다. JWT signing key와 bearer token, GCP service-account key와 API key를 같은 항목으로 바꾸지 않는다. MASK는 확정된 source/input을 몰래 바꾸는 wrapper가 아니라 전송 준비·토큰화·새 지문에 결속하며, 검사/마스킹 준비 불가용은 fail closed다. 미래 영수증은 digest-only이고 원문/토큰맵/복호 키를 기록하지 않는다. 과거 증거·FAIL·hash는 보존한다.
 
 ---
 

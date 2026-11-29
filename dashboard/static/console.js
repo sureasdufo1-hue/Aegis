@@ -902,8 +902,8 @@
             (data.error === null || isText(data.error, 128)));
         if (data.briefing_draft === null) {
             requireValue(data.status !== "draft");
-            return {draft: null, review: null, writable: data.review_writable,
-                generationAvailable: data.generation_available, status: data.status, failed: data.error !== null};
+            return withDispatchInspection({draft: null, review: null, writable: data.review_writable,
+                generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
         }
         const draft = data.briefing_draft, briefing = draft.briefing;
         requireValue(isObject(draft) && draft.kind === "AI_INVESTIGATION_BRIEFING" && draft.case_id === detail.case.id &&
@@ -969,8 +969,8 @@
                 review.case_verdict_changed === false && review.actions_created === 0 && review.knowledge_promoted === false &&
                 draft.review_status === (review.decision === "ACCEPT" ? "ACCEPTED" : "REJECTED"));
         } else requireValue(draft.review_status === "NOT_REVIEWED");
-        return {draft, review, writable: draft.review_writable, references,
-            generationAvailable: data.generation_available, status: data.status, failed: data.error !== null};
+        return withDispatchInspection({draft, review, writable: draft.review_writable, references,
+            generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
     }
     function currentBriefingCase(caseId, epoch) {
         return epoch === state.briefingEpoch && state.scope === "historical" && !state.caseLoading &&
@@ -979,6 +979,68 @@
     function newBriefingView(caseId, loading = false) {
         return {caseId, loading, data: null, notice: null, error: null,
             form: {decision: "", reviewer: "", reason: "", corrected_summary: ""}};
+    }
+    const DISPATCH_SECURITY_REASONS = {
+        PROMPT_DIRECT_OVERRIDE: "기존 지시를 무시하도록 요구하는 입력 패턴을 발견했습니다.",
+        PROMPT_ROLE_OVERRIDE: "모델의 역할·권한을 바꾸려는 입력 패턴을 발견했습니다.",
+        PROMPT_EXTRACTION: "내부 지시·비공개 내용을 추출하려는 입력 패턴을 발견했습니다.",
+        PROMPT_JAILBREAK: "안전 경계를 우회하려는 입력 패턴을 발견했습니다.",
+        PROMPT_TAG_ESCAPE: "데이터와 지시의 경계를 벗어나려는 입력 패턴을 발견했습니다.",
+        OUTPUT_DESTRUCTIVE_COMMAND: "모델 출력에 위험한 실행 지시 패턴을 발견했습니다.",
+        INSPECTION_DATA_INVALID: "검사할 자료의 형식을 확인하지 못했습니다.",
+        INSPECTION_BOUNDS_EXCEEDED: "검사할 자료가 허용된 크기를 벗어났습니다.",
+        INSPECTION_UNAVAILABLE: "보안 패턴 검사를 완료하지 못했습니다.",
+        DLP_SECRET_BLOCKED: "승인된 정책에 따라 비밀 정보의 모델 전송을 차단했습니다.",
+        DLP_BULK_PII_BLOCKED: "승인된 정책에 따라 대량 개인정보의 모델 전송을 차단했습니다.",
+        DLP_MASK_PREPARATION_REQUIRED: "개인정보 마스킹 입력 준비가 완료되지 않아 전송하지 않았습니다."
+    };
+    function validateDispatchInspection(value) {
+        const keys = ["schema_version", "scope", "inspection_version", "phase", "decision", "reason_codes", "content_sha256", "content_bytes", "input_sha256",
+            "generate_request_dispatched", "generate_response_received", "model_executed", "execution_outcome", "raw_content_saved"];
+        requireValue(isObject(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) && value.schema_version === 1 &&
+            value.scope === "AI_DISPATCH_PATTERN_INSPECTION_ONLY" && value.inspection_version === "DISPATCH-INSPECTION-1" && ["INPUT", "OUTPUT"].includes(value.phase) && value.decision === "BLOCK" &&
+            Array.isArray(value.reason_codes) && value.reason_codes.length > 0 && value.reason_codes.length <= Object.keys(DISPATCH_SECURITY_REASONS).length &&
+            new Set(value.reason_codes).size === value.reason_codes.length && value.reason_codes.every(code => Object.hasOwn(DISPATCH_SECURITY_REASONS, code)) &&
+            (value.content_sha256 === null || HASH.test(value.content_sha256)) && (value.content_bytes === null || isCount(value.content_bytes)) && (value.input_sha256 === null || HASH.test(value.input_sha256)) &&
+            typeof value.generate_request_dispatched === "boolean" && typeof value.generate_response_received === "boolean" && [false, true, null].includes(value.model_executed) &&
+            ["NOT_DISPATCHED", "UNKNOWN", "COMPLETED_OUTPUT_REJECTED"].includes(value.execution_outcome) && value.raw_content_saved === false);
+        if (value.phase === "INPUT") requireValue(value.generate_request_dispatched === false && value.generate_response_received === false && value.model_executed === false && value.execution_outcome === "NOT_DISPATCHED");
+        else requireValue(value.generate_request_dispatched === true && value.generate_response_received === true && ["UNKNOWN", "COMPLETED_OUTPUT_REJECTED"].includes(value.execution_outcome));
+        return value;
+    }
+    function withDispatchInspection(view, data) {
+        if (data.security_inspection == null) return view;
+        try { return {...view, securityInspection: validateDispatchInspection(data.security_inspection)}; }
+        catch { return {...view, securityInspectionError: true}; }
+    }
+    async function dispatchInspectionError(response) {
+        if (response.status !== 403) return null;
+        try {
+            const size = response.headers.get("Content-Length"); requireValue(size === null || /^\d+$/.test(size) && Number(size) <= 16384);
+            const text = await response.text(); requireValue(text.length <= 16384);
+            const body = JSON.parse(text), audit = validateDispatchInspection(body.security_inspection);
+            requireValue(body.detail === (audit.phase === "INPUT" ? "AI_DISPATCH_INPUT_BLOCKED" : "AI_DISPATCH_OUTPUT_BLOCKED"));
+            const error = new ViewError(audit.phase === "INPUT" ? "보안 패턴 검사에서 모델 전송 전에 생성을 차단했습니다. 원천과 검사 사유를 확인하세요." :
+                "모델 출력의 보안 패턴 검사에서 새 초안 수용을 차단했습니다. 이전 실행·실패 기록은 유지됩니다.");
+            error.status = 403; error.securityInspection = audit; return error;
+        } catch { return null; }
+    }
+    function retainInspectionView(error, previous) {
+        const audit = error.securityInspection;
+        return audit?.phase === "INPUT" && audit.generate_request_dispatched === false && audit.model_executed === false &&
+            audit.execution_outcome === "NOT_DISPATCHED" && HASH.test(audit.input_sha256) && previous?.draft?.input_sha256 === audit.input_sha256;
+    }
+    function dispatchInspectionPanel(value, unavailable = false) {
+        if (!value && !unavailable) return null;
+        const panel = node("aside", {className: "briefing-generation-note", role: "status"});
+        if (!value) { panel.append(node("p", {text: "AI 보안 검사 주석을 확인하지 못했습니다. 기존 모델 초안·검토와 별도로 확인하세요."})); return panel; }
+        const audit = validateDispatchInspection(value);
+        panel.append(node("h4", {text: audit.phase === "INPUT" ? "모델 전송 전 입력 차단" : "모델 출력 수용 차단"}),
+            node("p", {text: audit.phase === "INPUT" ? "이 요청은 모델에 전송하지 않았습니다. 기존 초안·로컬 검토·이전 실패는 별도 기록으로 유지합니다." :
+                "모델 요청 후 출력 수용을 차단했습니다. 새 초안을 성공으로 저장하거나 과거 초안으로 자동 대체하지 않습니다."}));
+        const list = node("ul"); audit.reason_codes.forEach(code => list.append(node("li", {text: DISPATCH_SECURITY_REASONS[code]})));
+        panel.append(list, node("p", {className: "packet-note", text: "앱의 제한된 보안 패턴 검사입니다. 검사 원문은 신규 저장하지 않으며 전체 보안 정책의 완료·원천 판정·조치 승인을 뜻하지 않습니다."}));
+        return panel;
     }
     async function fetchBriefingJSON(caseId, method, controller, review = null) {
         const timeout = setTimeout(() => controller.abort("timeout"), method === "POST" && review === null ? 330000 : 15000);
@@ -993,6 +1055,8 @@
             }
             const response = await fetch(`/api/console/cases/${encodeURIComponent(caseId)}/ai-briefing${suffix}`, options);
             if (!response.ok) {
+                const inspection = method === "POST" && review === null ? await dispatchInspectionError(response) : null;
+                if (inspection) throw inspection;
                 const message = response.status === 409 ? "브리핑 또는 검토 상태가 바뀌었거나 요청이 처리 중입니다. 저장된 브리핑을 다시 조회해 주세요." :
                     response.status === 401 || response.status === 403 ? "이 경로에서 브리핑 생성·검토를 요청할 권한이 없습니다." :
                     response.status === 422 ? "검토 결과·표시명·사유·수정 요약의 내용을 확인해 주세요." :
@@ -1063,6 +1127,8 @@
             byId("announcer").textContent = state.briefing.notice;
         } catch (error) {
             if (!currentBriefingCase(caseId, epoch) || controller.signal.aborted && controller.signal.reason !== "timeout") return;
+            if (retainInspectionView(error, current.data)) state.briefing = current;
+            if (error.securityInspection) state.briefing.securityInspection = error.securityInspection;
             state.briefing.error = error instanceof ViewError ? error.message : "브리핑을 생성하지 못했습니다.";
             state.briefing.notice = null;
         } finally {
@@ -1721,6 +1787,8 @@
         if (view?.error) status.append(node("p", {className: "ai-draft-error", text: view.error}));
         if (view?.data?.failed) status.append(node("p", {className: "ai-draft-error", text: "최근 브리핑 생성 결과를 확인하지 못했습니다. 기존 브리핑이 있으면 아래에 이전 기록으로 표시하며 새 성공 결과로 대체하지 않습니다."}));
         target.append(status);
+        const securityNote = dispatchInspectionPanel(view?.securityInspection ?? view?.data?.securityInspection, view?.data?.securityInspectionError);
+        if (securityNote) target.append(securityNote);
         if (!view?.data?.draft) {
             if (!view?.loading && !pending && !serverGenerating) target.append(node("p", {className: "packet-note",
                 text: view?.data?.generationAvailable ? "아직 저장된 조사 브리핑이 없습니다. 필요할 때 생성 버튼으로 요청하세요." :
@@ -2523,7 +2591,7 @@
         const referenceAnnotation = assetKevAnnotation(data, detail), impactAnnotation = assetImpactAnnotation(data, detail);
         if (data.briefing_draft === null) {
             requireValue(data.status !== "draft");
-            return {draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation};
+            return withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation}, data);
         }
         const draft = data.briefing_draft, briefing = draft.briefing;
         requireValue(isObject(draft) && draft.kind === "AI_ASSET_INVESTIGATION_BRIEFING" && draft.case_id === detail.asset.id && draft.asset_id === detail.asset.id &&
@@ -2564,7 +2632,7 @@
             review.case_verdict_changed === false && review.actions_created === 0 && review.knowledge_promoted === false &&
             draft.review_status === (review.decision === "ACCEPT" ? "ACCEPTED" : "REJECTED"));
         else requireValue(draft.review_status === "NOT_REVIEWED");
-        return {draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation};
+        return withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, referenceAnnotation, impactAnnotation}, data);
     }
     function integratedOriginBadge(origin) {
         return node("span", {className: `asset-origin-badge${origin === HISTORY ? " is-measured" : " is-unverified"}`, text: INTEGRATED_ORIGINS[origin]});
@@ -3326,6 +3394,8 @@
         target.append(renderAssetKevBriefingAnnotation(assets.detail, view?.data?.referenceAnnotation));
         const impactAnnotation = renderAssetImpactBriefingAnnotation(assets.detail, view?.data?.impactAnnotation);
         if (impactAnnotation) target.append(impactAnnotation);
+        const securityNote = dispatchInspectionPanel(view?.securityInspection ?? view?.data?.securityInspection, view?.data?.securityInspectionError);
+        if (securityNote) target.append(securityNote);
         if (assets.origin !== "measured") { target.append(node("p", {className: "ai-review-unavailable", text: "이 출처 범위는 읽기 전용입니다. 합성·미확인 자료로 모델 생성이나 검토 저장을 요청하지 않습니다."})); return; }
         const toolbar = node("div", {className: "ai-draft-toolbar"}), generate = node("button", {type: "button", className: "button button-primary", "data-action": "asset-briefing-generate", text: busy ? "브리핑 처리 중" : "자산 AI 조사 브리핑 생성"});
         generate.disabled = busy || view?.data?.generationAvailable !== true;
@@ -3389,6 +3459,9 @@
             if (method === "POST") { options.headers["Content-Type"] = "application/json"; options.headers["X-Aegis-Review"] = "local"; options.body = JSON.stringify(payload ?? {}); }
             const response = await fetch(`/api/console/integrated-assets${path}?origin=${encodeURIComponent(filter)}`, options);
             if (!response.ok) {
+                if (method === "POST" && suffix === "/ai-briefing") {
+                    const blocked = await dispatchInspectionError(response); if (blocked) throw blocked;
+                }
                 const error = new ViewError(response.status === 409 ? "자산 근거·초안·검토 상태가 바뀌었거나 처리 중입니다. 선택 자산을 다시 조회한 뒤 검토해 주세요." :
                     response.status === 401 || response.status === 403 ? "이 경로에서 자산 브리핑 생성·검토를 요청할 권한이 없습니다." :
                     response.status === 422 ? "선택 자산과 출처·검토 입력을 확인해 주세요." : "자산 자료를 확인하지 못했습니다. 원천 상태를 다시 조회해 주세요.");
@@ -3475,6 +3548,7 @@
         const assets = state.assets, assetId = assets.selected, filter = assets.origin, view = assets.briefing, key = `${filter}:${assetId}`;
         if (state.view !== "assets" || filter !== "measured" || !assets.detail || assets.detailLoading || !view?.data || view.loading ||
             assets.mutations.has(key) || view.data.status === "generating" || (review ? !view.data.draft || !view.data.writable : !view.data.generationAvailable)) return;
+        const retainedData = view.data, retainedReport = assets.report;
         let payload = {};
         if (review) {
             const form = view.form;
@@ -3488,7 +3562,7 @@
         assets.briefingController?.abort(); assets.reportController?.abort(); ++assets.reportEpoch; assets.reportLoading = false;
         const epoch = ++assets.briefingEpoch, controller = new AbortController(); assets.briefingController = controller; assets.mutations.add(key);
         assets.report = null; assets.reportError = null; view.error = null; view.notice = review ? "자산 브리핑 검토를 저장하고 있습니다." : "승인된 모델로 자산 브리핑을 작성하고 있습니다. 수 분이 걸릴 수 있습니다.";
-        if (!review) view.data = null; renderIntegratedAssetDetail();
+        if (!review) { view.data = null; view.securityInspection = null; } renderIntegratedAssetDetail();
         try {
             const data = await fetchIntegratedAssetJSON(assetId, filter, review ? "/ai-briefing/review" : "/ai-briefing", "POST", controller, payload);
             if (!currentIntegratedAsset(assetId, filter, epoch, "briefingEpoch") || controller.signal.aborted) return;
@@ -3499,7 +3573,10 @@
             byId("announcer").textContent = view.notice;
         } catch (error) {
             if (!currentIntegratedAsset(assetId, filter, epoch, "briefingEpoch") || controller.signal.aborted && controller.signal.reason !== "timeout") return;
-            view.data = null; view.notice = null; view.error = error instanceof ViewError ? error.message : "자산 브리핑 요청을 완료하지 못했습니다. 다시 조회해 주세요.";
+            view.data = null;
+            if (!review && retainInspectionView(error, retainedData)) { view.data = retainedData; assets.report = retainedReport; }
+            if (error.securityInspection) view.securityInspection = error.securityInspection;
+            view.notice = null; view.error = error instanceof ViewError ? error.message : "자산 브리핑 요청을 완료하지 못했습니다. 다시 조회해 주세요.";
         } finally {
             assets.mutations.delete(key);
             if (currentIntegratedAsset(assetId, filter, epoch, "briefingEpoch")) { renderIntegratedAssetDetail(); byId("asset-briefing-status")?.focus(); }
@@ -4163,6 +4240,9 @@
             if (method === "POST") { options.headers["Content-Type"] = "application/json"; options.headers["X-Aegis-Review"] = "local"; options.body = JSON.stringify(payload ?? {}); }
             const response = await fetch(`/api/console/investigation-work/${id}${suffix}`, options);
             if (!response.ok) {
+                if (method === "POST" && suffix === "/ai-briefing") {
+                    const blocked = await dispatchInspectionError(response); if (blocked) throw blocked;
+                }
                 let outputRejected = false;
                 if (response.status === 503 && suffix === "/ai-briefing" && method === "POST") {
                     const length = response.headers.get("Content-Length");
@@ -4280,7 +4360,7 @@
         if (inputChanged || generationFailed) requireValue(data.status === "unavailable" && data.briefing_draft === null);
         if (data.briefing_draft === null) {
             requireValue(data.status !== "draft");
-            return {draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, inputChanged, generationFailed};
+            return withDispatchInspection({draft: null, review: null, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null, inputChanged, generationFailed}, data);
         }
         const draft = data.briefing_draft, briefing = draft.briefing, references = new Map();
         requireValue(isObject(draft) && draft.kind === "AI_OBSERVATION_INVESTIGATION_BRIEFING" && draft.case_id === row.context.subject_id &&
@@ -4340,7 +4420,7 @@
             review.actions_created === 0 && review.case_verdict_changed === false && review.knowledge_promoted === false &&
             draft.review_status === (review.decision === "ACCEPT" ? "ACCEPTED" : "REJECTED"));
         else requireValue(draft.review_status === "NOT_REVIEWED");
-        return {draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null};
+        return withDispatchInspection({draft, review, references, writable: data.review_writable, generationAvailable: data.generation_available, status: data.status, failed: data.error !== null}, data);
     }
     async function loadWorkObservationIntelligence() {
         const work = state.work, row = work.detail?.work;
@@ -4375,13 +4455,15 @@
             previous.error = "미저장 질문 답변을 유지했습니다. 질문 기록을 저장하거나 명시적으로 버린 뒤 브리핑 생성·검토를 진행하세요.";
             renderInvestigationWork(); return;
         }
+        const retainedData = previous.data, retainedQuestions = work.questions,
+            retainedResponses = work.questionResponses, retainedQuestionsError = work.questionsError;
         if (mode !== "read") resetWorkQuestions();
         resetWorkObservationFeedback();
         const controller = new AbortController(); work.observationController?.abort(); work.observationController = controller;
         if (mode !== "read") work.observationMutations.add(row.work_id);
         previous.loading = mode === "read"; previous.error = null;
         previous.notice = generate ? "승인 모델로 한국어 조사 초안을 생성하고 있습니다. 수 분이 걸릴 수 있습니다." : review ? "로컬 검토 의견을 저장하고 있습니다." : null;
-        if (generate) previous.data = null;
+        if (generate) { previous.data = null; previous.securityInspection = null; }
         renderInvestigationWork();
         try {
             const data = await fetchWorkObservationJSON(row.work_id, review ? "/ai-briefing/review" : "/ai-briefing", mode === "read" ? "GET" : "POST", controller, payload);
@@ -4405,6 +4487,12 @@
             if (review) previous.form = {reviewer: payload.reviewer, decision: "", reason: "", corrected_summary: ""};
         } catch (error) {
             if (!workObservationCurrent(row.work_id, epoch) || controller.signal.aborted && controller.signal.reason !== "timeout") return;
+            if (generate && retainInspectionView(error, retainedData)) {
+                previous.data = retainedData;
+                work.questions = retainedQuestions; work.questionResponses = retainedResponses;
+                work.questionsError = retainedQuestionsError;
+            }
+            if (error.securityInspection) previous.securityInspection = error.securityInspection;
             previous.error = error instanceof ViewError ? error.message : "AI 조사 브리핑 요청 결과를 확인하지 못했습니다."; previous.notice = null;
             if (mode === "read" || error.status === 409) previous.data = null;
         } finally {
@@ -4551,6 +4639,8 @@
         else if (ai.data?.generationFailed) status.append(node("p", {className: "iw-notice is-error", text: "이전 생성은 실패로 보존되어 현재 초안이 없습니다. 실패 기록을 확인하고 재생성은 명시적으로 진행하세요."}));
         else if (ai.data?.failed) status.append(node("p", {className: "iw-notice is-error", text: "최근 생성은 성공으로 확인되지 않았습니다. 이전 초안이 있으면 보존 기록으로 표시합니다."}));
         target.append(status);
+        const securityNote = dispatchInspectionPanel(ai.securityInspection ?? ai.data?.securityInspection, ai.data?.securityInspectionError);
+        if (securityNote) target.append(securityNote);
         if (!ai.data?.draft) {
             if (!busy && !ai.data?.inputChanged && !ai.data?.generationFailed) target.append(node("p", {className: "iw-caption", text: ai.data?.generationAvailable ? "저장된 초안이 없습니다. 필요할 때 생성하세요." : ai.data ? "승인 모델 연결이 확인되지 않아 생성할 수 없습니다. 보존된 조사 근거는 계속 확인할 수 있습니다." : "먼저 저장 브리핑과 모델 연결 상태를 조회하세요. 연결이 없으면 생성하지 않습니다."}));
             return;

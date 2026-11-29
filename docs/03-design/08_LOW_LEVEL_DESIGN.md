@@ -965,29 +965,45 @@ class PromptInspectionResult(BaseModel):
 
 # 49. PII Detection
 
-`06_AI_SECURITY_POLICY`에서 동결된 한국 6대 PII 정규식 및 체크섬 알고리즘 사양:
-1. **주민등록번호 (RRN)**: `^\d{6}-[1-4]\d{6}$` + 마지막 자리 11-마이너스 가중합 체크섬 공식 검증.
-2. **휴대전화번호 (Phone)**: `^01[016789]-?\d{3,4}-?\d{4}$`.
-3. **이메일 주소 (Email)**: `^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$`.
-4. **신용카드번호 (Card)**: `^(?:\d{4}-?){3}\d{4}$` + Luhn 알고리즘 검증.
-5. **계좌번호 (Account)**: `^\d{3,6}-\d{2,6}-\d{3,6}$` (사내 주요 은행 표준 패턴).
-6. **여권번호 (Passport)**: `^[MS]\d{8}$` 또는 `^[A-Z]\d{8}$`.
+> 2026-11-29 승인 [ADR-020](../02-architecture/ADR-020-AI-INSPECTION-POLICY.md)의6범주가 이 절의 하위유형 누락을 정합화한다. 이 설계 목록은 런타임 구현·정확도 인수와 별도다.
+
+1. **주민등록번호 / 외국인등록번호**: MASK.
+2. **휴대전화 / 유선전화번호**: MASK.
+3. **이메일 주소**: MASK.
+4. **신용카드 번호**: MASK.
+5. **은행 계좌번호**: MASK.
+6. **여권번호 / 운전면허번호**: MASK.
+
+한 실제 요청의 PII occurrence5건 이상은 BLOCK한다. 타입별 생년월일/지원형식·Luhn·은행/도메인 문맥·오탐/미탐 범위를 명시한다. 시대별 번호 체계·발급/실존 확인을 단순 정규식/구형 체크섬 성공으로 추정하지 않는다.
 
 ---
 
 # 50. Secret Detection
 
-20대 클라우드 및 시스템 자격증명 패턴 매칭 사양:
-1. AWS Access Key (`AKIA[0-9A-Z]{16}`)
-2. AWS Secret Key (40자리 Base64 문자열)
-3. GCP API Key (`AIza[0-9A-Za-z\-_]{35}`)
-4. OpenAI API Key (`sk-[a-zA-Z0-9]{48}`)
-5. GitHub Personal Access Token (`ghp_[a-zA-Z0-9]{36}`)
-6. Slack Webhook URL (`https://hooks.slack.com/services/T[0-9A-Z]{8}/B[0-9A-Z]{8}/[a-zA-Z0-9]{24}`)
-7. RSA / OpenSSH Private Key Header (`-----BEGIN OPENSSH PRIVATE KEY-----`)
-8. JWT Token Pattern (`ey[A-Za-z0-9_-]+\.ey[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+`)
-9. JDBC Database Password String (`password=[^;&\s]+`)
-10~20. Azure Key, Stripe Key, SendGrid, Telegram Bot Token 등 11개 추가 패턴.
+기존 일부 예시와 불명확한10~20 목록을 승인 ADR-020의 명시20종으로 대체한다. **모두 BLOCK·원문 새 기록 금지**다.
+
+1. AWS Access Key
+2. AWS Secret Key
+3. GCP Service Account Key
+4. Azure SAS Token
+5. OpenAI API Key
+6. Anthropic Key
+7. HuggingFace Token
+8. Cohere Key
+9. RSA Private Key
+10. OpenSSH Key
+11. PGP Private Key
+12. GitHub PAT
+13. GitLab Token
+14. Slack Webhook URL
+15. Slack Bot Token
+16. JDBC Connection String
+17. PostgreSQL Password
+18. Redis Auth
+19. JWT Signing Key
+20. 일반 password 문자열
+
+추가 보수적 패턴은20종 분모와 구분하고 정확한 prefix/문맥·범위/버전을 기록한다. Presidio NER·의미 유사도·인라인 우회 차단/감사·전체 왕복은 각각 구현/실측 전까지 미인수다. 확정된 typed ID·source/reference SHA는 바꾸지 않으며 MASK된 새 준비 내용과 실제 payload 지문을 결속한다.
 
 ---
 

@@ -58,6 +58,63 @@ def _save(directory, name, value):
         stream.write("\n")
 
 
+def _digest_record(value, *, scope, ordinal):
+    # Match the provider's JSON body encoder. A decoded response re-encoding
+    # remains a different hash scope from captured HTTP response wire bytes.
+    raw = json.dumps(value, allow_nan=False).encode()
+    return {"schema_version": 2, "scope": scope, "ordinal": ordinal,
+            "content_bytes": len(raw), "content_sha256": hashlib.sha256(raw).hexdigest(),
+            "hash_scope": "OLLAMA_REQUEST_JSON_BODY_ENCODER_OUTPUT" if scope == "GENERATE_REQUEST_DIGEST_ONLY"
+                          else "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+            "raw_content_saved": False}
+
+
+def _make_traced_transport(transport, *, directory, budget, receipt):
+    """Inspect before reservation; persist digest-only future receipts."""
+    from analyzer.ai.dispatch_security import (
+        SecurityInspectionRejected,
+        inspect_model_output,
+        inspect_payload_input,
+    )
+
+    def save_rejection(error, kind):
+        # Rejected attempts get their own create-only metadata record, never a
+        # generation ordinal or plaintext payload. An audit write cannot cause
+        # a rejected input to be sent or consume the generate budget.
+        try:
+            _save(directory, "dispatch-" + kind + "-blocked-" + uuid.uuid4().hex + ".private.json", error.audit)
+        except (OSError, ValueError, TypeError):
+            pass
+
+    def trace_request(path, *, payload=None, timeout):
+        if path != "/api/generate":
+            return transport(path, payload=payload, timeout=timeout)
+        try:
+            input_check = inspect_payload_input(payload)
+        except SecurityInspectionRejected as error:
+            save_rejection(error, "input")
+            raise
+        request_record = _digest_record(payload, scope="GENERATE_REQUEST_DIGEST_ONLY", ordinal=None)
+        ordinal = budget.reserve()
+        receipt["generate_requests"] = ordinal
+        request_record.update(ordinal=ordinal, inspection=input_check, stage="BEFORE_TRANSPORT")
+        _save(directory, f"native-request-{ordinal:03d}.private.json", request_record)
+        result = transport(path, payload=payload, timeout=timeout)
+        try:
+            output_check = inspect_model_output(result.get("response") if type(result) is dict else None,
+                completed=type(result) is dict and result.get("done") is True,
+                identity_verified=False)
+        except SecurityInspectionRejected as error:
+            save_rejection(error, "output")
+            raise
+        response_record = _digest_record(result, scope="GENERATE_RESPONSE_DIGEST_ONLY", ordinal=ordinal)
+        response_record.update(inspection=output_check, stage="AFTER_TRANSPORT_BEFORE_CALLER_VALIDATION")
+        _save(directory, f"native-response-{ordinal:03d}.private.json", response_record)
+        return result
+
+    return trace_request
+
+
 def _powershell(command):
     result = subprocess.run(
         [_POWERSHELL, "-NoProfile", "-NonInteractive", "-Command", command],
@@ -199,21 +256,8 @@ def make_provider_session(output_dir: Path, *, max_generate_requests: int = 16):
             _save(directory, "native-server-version-01.private.json", version)
             provider = activation.activate_locked_provider(activation.MODEL, timeout_seconds=300)
             _save(directory, "runtime-identity-01.private.json", provider.verified_identity_metadata())
-            transport = provider._request_json
-
-            def trace_request(path, *, payload=None, timeout):
-                if path != "/api/generate":
-                    return transport(path, payload=payload, timeout=timeout)
-                ordinal = budget.reserve()
-                receipt["generate_requests"] = ordinal
-                _save(directory, f"native-request-{ordinal:03d}.private.json", payload)
-                result = transport(path, payload=payload, timeout=timeout)
-                _save(directory, f"native-response-{ordinal:03d}.private.json", {
-                    "scope": "DECODED_NATIVE_API_RESPONSE_NOT_HTTP_WIRE_BYTES", "response": result,
-                })
-                return result
-
-            provider._request_json = trace_request
+            provider._request_json = _make_traced_transport(
+                provider._request_json, directory=directory, budget=budget, receipt=receipt)
             provider.remaining_generate_requests = budget.remaining
             _resources(directory, "resources-before-inference-01.private.json")
             receipt["runtime_identity"] = provider.verified_identity_metadata()

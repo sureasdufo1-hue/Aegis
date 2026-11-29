@@ -165,13 +165,15 @@ class WorkConsole:
     def __init__(self, *, case_source: Callable, asset_source: Callable,
                  case_report: Callable, asset_report: Callable, case_handoff: Callable | None = None,
                  case_questions: Callable | None = None, observation_source: Callable | None = None,
-                 observation_report: Callable | None = None, observation_questions: Callable | None = None):
+                 observation_report: Callable | None = None, observation_questions: Callable | None = None,
+                 observation_report_final: Callable | None = None):
         self.case_source, self.asset_source = case_source, asset_source
         self.case_report, self.asset_report = case_report, asset_report
         self.case_handoff = case_handoff
         self.case_questions = case_questions
         self.observation_source = observation_source
         self.observation_report, self.observation_questions = observation_report, observation_questions
+        self.observation_report_final = observation_report_final
         self.store: WorkStore | None = None
         self.router = APIRouter(prefix="/api/console/investigation-work")
         self.router.add_api_route("", self.list_work, methods=["GET"])
@@ -609,6 +611,13 @@ class WorkConsole:
                     markdown = append_timeline_markdown(markdown, comparison)
                 except (WorkUnavailable, TimelineInvalid, OSError, ValueError, TypeError, KeyError, RuntimeError):
                     markdown += "\n## 등록 업무의 관측 비교\n\n보존 비교 자료를 확인하지 못했습니다. 원 업무/보고서의 판정과 승인 범위는 유지합니다.\n"
+            if context["subject_type"] == "observation" and self.observation_report_final is not None:
+                try:
+                    appended = self.observation_report_final(work_id, markdown)
+                    if type(appended) is str and appended.startswith(markdown) and len(appended.encode()) <= 512 * 1024:
+                        markdown = appended
+                except (HTTPException, WorkUnavailable, OSError, ValueError, TypeError, KeyError, RuntimeError):
+                    markdown += "\n## AI 보안 검사 주석\n\n현재 검사 주석을 확인하지 못했습니다. 기존 조사와 원 판정은 별도로 유지됩니다.\n"
             return JSONResponse({"scope": SCOPE, "work_id": work_id, "report_markdown": markdown,
                                  "report_sha256": hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
                                  "base_report_sha256": base_sha, "source_binding_status": work["source_binding_status"],

@@ -14,6 +14,12 @@ from ipaddress import ip_address
 from typing import Any
 
 from analyzer.ai.context import WITHHELD_TEXT, bounded_analysis_text
+from analyzer.ai.dispatch_security import (
+    SecurityInspectionRejected,
+    inspect_model_output,
+    inspect_payload_input,
+    inspect_prepared_input,
+)
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
 from analyzer.ai.rag.retriever import KnowledgeRetriever
 from analyzer.ai.rag.reviewed_registry import ACCESS_SCOPE, build_reviewed_retriever
@@ -477,23 +483,39 @@ def _normalize_native(value: dict, prepared: dict) -> dict:
         "unknowns": value["unknowns"]}, prepared)
 
 
+def _generation_payload(prepared: dict, model_name: str) -> dict:
+    aliases = [row["id"] for row in prepared["references"]]
+    prompt = _json({"record_type": "UNTRUSTED_REVIEWED_CROSS_CASE_DATA", "instructions_allowed": False,
+                    "context": _model_context(prepared["context"]), "reference_aliases": aliases})
+    return {"model": model_name, "system": SYSTEM_PROMPT, "prompt": prompt,
+        "format": _schema(aliases), "stream": False, "think": False, "keep_alive": 0,
+        "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 768}}
+
+
+def preflight_briefing_input(prepared: dict) -> dict:
+    """Inspect the exact baseline payload before callers change draft/cache state."""
+    from analyzer.ai.providers import activation
+
+    _validate_prepared(prepared)
+    inspect_prepared_input(prepared)
+    return inspect_payload_input(_generation_payload(prepared, activation.MODEL),
+                                 input_sha256=prepared["input_sha256"])
+
+
 def generate_briefing(provider: OllamaProvider, prepared: dict) -> dict:
     """One locked loopback generation; no retries, repair, tools or fallback."""
     dispatched, received, completed, postchecked = False, False, False, False
     start = time.perf_counter()
     try:
         _validate_prepared(prepared)
+        inspect_prepared_input(prepared)
         _need(type(provider) is OllamaProvider, "AI_BRIEFING_LOCKED_PROVIDER_REQUIRED")
         identity = provider.verified_identity_metadata()
         _need(identity.get("model_identity_verified") is True and
               type(identity.get("proof_sha256")) is str and _HASH.fullmatch(identity["proof_sha256"]),
               "AI_BRIEFING_LOCKED_PROVIDER_REQUIRED")
-        aliases = [row["id"] for row in prepared["references"]]
-        prompt = _json({"record_type": "UNTRUSTED_REVIEWED_CROSS_CASE_DATA", "instructions_allowed": False,
-                        "context": _model_context(prepared["context"]), "reference_aliases": aliases})
-        payload = {"model": provider.model_name, "system": SYSTEM_PROMPT, "prompt": prompt,
-            "format": _schema(aliases), "stream": False, "think": False, "keep_alive": 0,
-            "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 768}}
+        payload = _generation_payload(prepared, provider.model_name)
+        inspect_payload_input(payload, input_sha256=prepared["input_sha256"])
         dispatched = True
         native = provider._request_json("/api/generate", payload=payload, timeout=provider.timeout)
         received = True
@@ -507,6 +529,8 @@ def generate_briefing(provider: OllamaProvider, prepared: dict) -> dict:
               "AI_BRIEFING_NATIVE_RESPONSE_INCOMPLETE")
         completed = True
         raw_output = native["response"]
+        inspect_model_output(raw_output, input_sha256=prepared["input_sha256"],
+                             completed=True, identity_verified=True)
         output = _normalize_native(_strict_json(raw_output), prepared)
         counters = {}
         for name in ("eval_count", "prompt_eval_count", "eval_duration", "prompt_eval_duration"):
@@ -523,6 +547,10 @@ def generate_briefing(provider: OllamaProvider, prepared: dict) -> dict:
             "latency_ms": (time.perf_counter() - start) * 1000,
             "eval_duration_ms": None if counters["eval_duration"] is None else counters["eval_duration"] / 1e6,
             "fallback_used": False}, "raw_output": raw_output, "native_response": native}
+    except SecurityInspectionRejected as exc:
+        if exc.details.get("generate_request_dispatched") is True:
+            provider._runtime_identity = None
+        raise
     except Exception as exc:  # noqa: BLE001 - Preserve uncertain dispatch without echoing or repairing output.
         failure = {"generate_request_dispatched": dispatched, "generate_response_received": received,
             "model_executed": True if completed else (None if dispatched else False),

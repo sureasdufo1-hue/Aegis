@@ -59,8 +59,9 @@ from dashboard.case_ai_review import (
 )
 from dashboard.case_briefing import (
     CaseBriefingBusy, CaseBriefingChanged, CaseBriefingError, CaseBriefingService,
-    append_briefing_markdown,
+    append_briefing_markdown, append_security_inspection_markdown, security_inspection_annotation,
 )
+from analyzer.ai.dispatch_security import SecurityInspectionRejected
 from analyzer.ai.investigation_briefing import BriefingUnavailable
 from dashboard.integrated_assets import IntegratedAssetError, IntegratedAssetRegistry, validate_asset_id
 from dashboard.asset_briefing import AssetBriefingService, attach_asset_kev_briefing
@@ -1704,6 +1705,9 @@ def console_case(case_id: str):
                     detail = {**detail, "improvements": envelope,
                               "improvements_base_report_sha256": hashlib.sha256(original.encode("utf-8")).hexdigest(),
                               "report_markdown": append_reviewed_answers_markdown(report, envelope.get("reviewed_answer_notes"))}
+    if isinstance(detail.get("ai_briefing"), dict):
+        detail = {**detail, "report_markdown": append_security_inspection_markdown(
+            detail["report_markdown"], detail["ai_briefing"])}
     return JSONResponse(content=detail, headers=CONSOLE_HEADERS)
 
 
@@ -1765,6 +1769,13 @@ class CaseBriefingGenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
 
 
+def _security_inspection_rejection(error):
+    audit = security_inspection_annotation(error.audit)
+    code = "AI_DISPATCH_INPUT_BLOCKED" if audit["phase"] == "INPUT" else "AI_DISPATCH_OUTPUT_BLOCKED"
+    return JSONResponse(status_code=403, content={"detail": code, "error": code,
+        "security_inspection": audit}, headers=CONSOLE_HEADERS)
+
+
 @app.post("/api/console/cases/{case_id}/ai-briefing")
 def generate_console_case_briefing(case_id: str, body: CaseBriefingGenerateRequest, request: Request):
     _require_local_case_review(request)
@@ -1776,6 +1787,8 @@ def generate_console_case_briefing(case_id: str, body: CaseBriefingGenerateReque
     try:
         envelope = _briefing_service(case_id).generate(case_id)
         return _briefing_reply(case_id, envelope)
+    except SecurityInspectionRejected as error:
+        return _security_inspection_rejection(error)
     except (CaseBriefingBusy, CaseBriefingChanged):
         return JSONResponse(status_code=409,
             content=_briefing_unavailable(case_id, "CASE_BRIEFING_CHANGED_OR_BUSY"), headers=CONSOLE_HEADERS)
@@ -1984,6 +1997,7 @@ def _integrated_asset_with_briefing(asset_id: str, origin: str) -> dict:
                 "comparison_sha256": comparison["comparison_sha256"],
                 "model_coverage": "NOT_INCLUDED_IN_MODEL_INPUT_OR_OUTPUT",
                 "ai_review_scope": "EXISTING_MODEL_DRAFT_ONLY"}
+    report = append_security_inspection_markdown(report, briefing)
     return {**detail, "report_markdown": report,
             "external_intelligence": external, "ai_briefing": briefing,
             **({"evidence_comparison_annotation": briefing["evidence_comparison_annotation"]}
@@ -2053,6 +2067,8 @@ def generate_integrated_asset_briefing(asset_id: str, body: CaseBriefingGenerate
             "context_sha256": source["context_sha256"], "status": "generating"}, headers=CONSOLE_HEADERS)
     try:
         return _asset_briefing_reply(asset_id, _asset_briefing_service(asset_id).generate(asset_id))
+    except SecurityInspectionRejected as error:
+        return _security_inspection_rejection(error)
     except (CaseBriefingBusy, CaseBriefingChanged):
         raise HTTPException(status_code=409, detail="ASSET_BRIEFING_CHANGED_OR_BUSY",
                             headers=CONSOLE_HEADERS) from None
@@ -2863,15 +2879,18 @@ _OBSERVATION_BRIEFINGS = ObservationBriefingController(work_loader=_observation_
 
 def reset_observation_briefings():
     global _OBSERVATION_BRIEFINGS
-    _OBSERVATION_BRIEFINGS = ObservationBriefingController(work_loader=_observation_work, intelligence_loader=_observation_intelligence)
+    selector = _OBSERVATION_BRIEFINGS.knowledge_selector
+    _OBSERVATION_BRIEFINGS = ObservationBriefingController(work_loader=_observation_work,
+        intelligence_loader=_observation_intelligence, knowledge_selector=selector)
 
 
-def configure_observation_briefings(*, provider_session=None, review_directory=None):
+def configure_observation_briefings(*, provider_session=None, review_directory=None, knowledge_selector=None):
     """Trusted CLI injection; a request cannot select a provider or local path."""
     global _OBSERVATION_BRIEFINGS
     if review_directory is not None and _OBSERVATION_BRIEFINGS.directory != review_directory:
         _OBSERVATION_BRIEFINGS = ObservationBriefingController(work_loader=_observation_work,
-            intelligence_loader=_observation_intelligence, review_directory=review_directory, provider_session=provider_session)
+            intelligence_loader=_observation_intelligence, review_directory=review_directory,
+            provider_session=provider_session, knowledge_selector=knowledge_selector)
     else:
         _OBSERVATION_BRIEFINGS.configure_provider(provider_session)
 
@@ -2908,6 +2927,13 @@ def generate_observation_work_briefing(work_id: str, body: CaseBriefingGenerateR
         raise HTTPException(409, "OBSERVATION_BRIEFING_BUSY", headers=CONSOLE_HEADERS)
     try:
         return _observation_briefing_response(work_id, _OBSERVATION_BRIEFINGS.generate(work_id))
+    except SecurityInspectionRejected as error:
+        if error.audit.get("generate_request_dispatched") is True:
+            _OBSERVATION_BRIEFINGS.configure_provider(None)
+            bootstrap = getattr(app.state, "host_console_bootstrap", None)
+            if type(bootstrap) is dict:
+                bootstrap["ai_generation_enabled"] = False
+        return _security_inspection_rejection(error)
     except (BriefingUnavailable, ModelAnalysisUnavailable) as error:
         failure = getattr(error, "failure_metadata", None)
         if type(failure) is dict and failure.get("generate_request_dispatched") is True:
@@ -2960,6 +2986,12 @@ def _observation_work_report(work_id, markdown):
 
 
 _WORK_CONSOLE.observation_report = _observation_work_report
+def _observation_work_security_report(work_id, markdown):
+    return append_security_inspection_markdown(markdown,
+        {"security_inspection": _OBSERVATION_BRIEFINGS.security_inspection(work_id)})
+
+
+_WORK_CONSOLE.observation_report_final = _observation_work_security_report
 _WORK_CONSOLE.observation_questions = lambda work_id: _OBSERVATION_BRIEFINGS.accepted_questions(work_id)
 
 

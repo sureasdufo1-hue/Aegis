@@ -12,10 +12,12 @@ import re
 import stat
 import threading
 import uuid
+from copy import deepcopy
 from pathlib import Path
 
 from analyzer.ai.observation_briefing import (
     generate_observation_briefing,
+    preflight_observation_briefing_input,
     prepare_observation_briefing,
     validate_observation_briefing,
 )
@@ -35,6 +37,7 @@ from dashboard.case_ai_review import (
     canonical_draft_sha256,
 )
 from dashboard.case_briefing import (
+    CaseBriefingBusy,
     CaseBriefingChanged,
     CaseBriefingError,
     CaseBriefingService,
@@ -80,7 +83,7 @@ class _DraftCache:
             if immutable and previous is not None:
                 _need(previous == value, "OBSERVATION_CACHE_IMMUTABLE_COLLISION")
                 return
-            temporary = path.with_name("." + path.name + "." + uuid.uuid4().hex + ".tmp")
+            temporary = path.with_name(".obs-" + uuid.uuid4().hex + ".tmp")
             with os.fdopen(os.open(temporary, flags, 0o600), "wb") as stream:
                 opened = os.fstat(stream.fileno()); temporary_identity = (opened.st_dev, opened.st_ino)
                 stream.write(raw); stream.flush(); os.fsync(stream.fileno())
@@ -151,8 +154,11 @@ class _DraftCache:
 
 
 class ObservationBriefingService(CaseBriefingService):
-    def __init__(self, *, work_id, observation_id, intelligence_loader, review_directory=None, provider_session=None):
+    def __init__(self, *, work_id, observation_id, intelligence_loader, review_directory=None, provider_session=None,
+                 knowledge_selector=None):
+        _need(knowledge_selector is None or callable(knowledge_selector), "OBSERVATION_KNOWLEDGE_SELECTOR_INVALID")
         self.work_id, self._intelligence_loader = work_id, intelligence_loader
+        self._knowledge_selector = knowledge_selector
         store = (CaseAIReviewStore(review_directory / (work_id + "-reviews.json"), allowed_case_ids={observation_id})
                  if review_directory is not None else None)
         super().__init__(source_loader=intelligence_loader, allowed_case_ids={observation_id},
@@ -161,12 +167,22 @@ class ObservationBriefingService(CaseBriefingService):
 
     def _prepare(self, case_id):
         _need(case_id in self.case_ids)
-        prepared = prepare_observation_briefing(self._intelligence_loader())
+        intelligence = self._intelligence_loader()
+        knowledge = (self._knowledge_selector(self.work_id, deepcopy(intelligence["observation"]))
+                     if self._knowledge_selector is not None else None)
+        if type(knowledge) is dict and knowledge.get("status") == "AVAILABLE" and knowledge.get("references"):
+            _need(type(knowledge["references"]) is list, "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
+            prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=knowledge["references"])
+        else:
+            prepared = prepare_observation_briefing(intelligence)
         _need(prepared["case_id"] == case_id and prepared["work_id"] == self.work_id)
         return prepared
 
     def _generate_prepared(self, provider, prepared):
         return generate_observation_briefing(provider, prepared)
+
+    def _inspect_generation_input(self, prepared):
+        return preflight_observation_briefing_input(prepared)
 
     def _draft_metadata(self, prepared, result):
         summary = {"knowledge_status": prepared["knowledge_status"]}
@@ -210,9 +226,14 @@ class ObservationBriefingService(CaseBriefingService):
 
     def generate(self, case_id):
         _need(self._provider_session is not None and self.cache is not None, "OBSERVATION_BRIEFING_NOT_CONFIGURED")
-        attempt = self.cache.begin()
+        prepared = self._preflight_generation(case_id)
+        with self._lock:
+            if self._inflight:
+                raise CaseBriefingBusy("CASE_BRIEFING_GENERATION_BUSY")
+            attempt = self.cache.begin()
+            self._claim_generation(case_id)
         try:
-            result = super().generate(case_id)
+            result = self._generate_admitted(case_id, prepared)
             self.cache.finish(attempt, self._drafts[case_id])
             return result
         except BaseException:
@@ -222,8 +243,11 @@ class ObservationBriefingService(CaseBriefingService):
 
 
 class ObservationBriefingController:
-    def __init__(self, *, work_loader, intelligence_loader, review_directory=None, provider_session=None):
+    def __init__(self, *, work_loader, intelligence_loader, review_directory=None, provider_session=None,
+                 knowledge_selector=None):
+        _need(knowledge_selector is None or callable(knowledge_selector), "OBSERVATION_KNOWLEDGE_SELECTOR_INVALID")
         self.work_loader, self.intelligence_loader = work_loader, intelligence_loader
+        self.knowledge_selector = knowledge_selector
         self.directory, self.provider_session = review_directory, provider_session
         self._services, self._lock = {}, threading.RLock()
         if review_directory is not None:
@@ -234,6 +258,14 @@ class ObservationBriefingController:
             self.provider_session = provider_session
             for service in self._services.values():
                 service._provider_session = provider_session
+
+    def security_inspection(self, work_id):
+        """Read only this process's audit; never prepare sources for an appendix."""
+        with self._lock:
+            service = self._services.get(work_id)
+            if service is None:
+                return None
+            return service.security_inspection(next(iter(service.case_ids)))
 
     def remaining(self):
         if self.provider_session is None:
@@ -253,7 +285,8 @@ class ObservationBriefingController:
                 _need(len(self._services) < 256, "OBSERVATION_BRIEFING_LIMIT")
                 self._services[work_id] = ObservationBriefingService(work_id=work_id,
                     observation_id=context["subject_id"], intelligence_loader=lambda: self.intelligence_loader(work_id),
-                    review_directory=self.directory, provider_session=self.provider_session)
+                    review_directory=self.directory, provider_session=self.provider_session,
+                    knowledge_selector=self.knowledge_selector)
             return self._services[work_id], work
 
     def _present(self, envelope, work):
@@ -286,6 +319,9 @@ class ObservationBriefingController:
             envelope = {"status": "unavailable", "case_id": work["context"]["subject_id"],
                         "briefing_draft": None, "review_writable": service._review_store is not None,
                         "generation_available": False, "error": "OBSERVATION_CACHED_INPUT_CHANGED"}
+        audit = service.security_inspection(work["context"]["subject_id"])
+        if audit is not None:
+            envelope = {**envelope, "security_inspection": audit}
         return self._present(envelope, work)
 
     def generate(self, work_id):
