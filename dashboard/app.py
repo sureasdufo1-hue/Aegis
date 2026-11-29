@@ -162,6 +162,7 @@ from dashboard.elk_client import (
     get_elk_timeline,
 )
 from dashboard.elk_observations import append_elk_observation_markdown
+from dashboard.elk_runtime import get_elk_runtime
 from dashboard.websocket_manager import ws_manager
 
 
@@ -2835,6 +2836,15 @@ def api_elk_health(request: Request):
     _local_collection_read_guard(request)
     value = get_elk_cluster_health()
     return JSONResponse(value, status_code=503 if value.get("status") == "UNAVAILABLE" else 200,
+                        headers=CONSOLE_HEADERS)
+
+
+@app.get("/api/elk/collector-runtime")
+def api_elk_collector_runtime(request: Request):
+    """Local process/counter metadata only; never invalidate the event reader."""
+    _local_collection_read_guard(request)
+    value = get_elk_runtime()
+    return JSONResponse(value, status_code=200 if value.get("status") in {"AVAILABLE", "PARTIAL"} else 503,
                         headers=CONSOLE_HEADERS)
 
 

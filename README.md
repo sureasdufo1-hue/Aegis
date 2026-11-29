@@ -1,6 +1,8 @@
 # 🛡️ Aegis SOC Detection & Monitoring Lab
 ### Dual-IDS (Suricata 8 & Snort 3), Wazuh SIEM, VMware Workstation 3-Zone Lab & AI-Assisted Investigation
 
+> **ELK 실시간 화면·조사 연결 (2026-11-30):** 새 정상 인증5문서가 Kibana의60초 자동 갱신에 반영되고, 수집기 누계·기존 조사·보고서로 이어지는 것을 확인했습니다([운영 기록](docs/04-deployment/ELK_SOC_BOUNDED_OPERATION_2026-11-30.md)·[조사 근거](evidence/EV-ELK-006/metadata.md)). 당일 운영 세션 기한은16:03:12 KST이며 자원 중단 한도를 적용합니다. 원천 NOT_VERIFIED·침해 UNRESOLVED·정식10/4를 유지하고, 무해 IDS 사례·선택 재시작 보존 범위는 후속 확인 중입니다. 아래11월29일 항목은 당시 실행 이력입니다.
+
 > **ELK 첫 실측 연결 (2026-11-29):** 승인8.19.20 3종과 전용 bridge를 적용해 Manager 경보5개→Logstash→ES의 SHA·ID·시각·원 규칙 일치, 제한 reader/FLS, Kibana8객체를 확인했습니다([실행](docs/04-deployment/ELK_SOC_ACTIVATION_EXECUTION_2026-11-29.md)·[ELK001](evidence/EV-ELK-001/metadata.md)). 초기 관측 종료로 새3서비스는 정지했고 볼륨은 보존했습니다. source NOT_VERIFIED·침해 UNRESOLVED·이전 FAIL·정식10/4를 유지하며 실제 화면·업무 접수·지속 운영은 미인수입니다.
 
 [![CI Pipeline](https://github.com/sureasdufo1-hue/Aegis/actions/workflows/ci.yml/badge.svg)](https://github.com/sureasdufo1-hue/Aegis/actions/workflows/ci.yml)

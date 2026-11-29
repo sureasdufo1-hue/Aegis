@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "scope": "KIBANA_OVERVIEW_DISCOVER_SELECTED_UI_OBSERVATION_ONLY",
+  "result": "PASS",
+  "result_scope": "SELECTED_RETAINED_FIVE_DOCUMENTS_DISPLAY_AND_COUNTS_ONLY",
+  "observation_source": {
+    "method": "ROOT_AGENT_CUA_TOOL_OBSERVATION_REPORTED_TO_DOCUMENT_AUTHOR",
+    "author_independent_ui_capture": false,
+    "exact_ui_observed_at_utc": null,
+    "screenshot_file": null
+  },
+  "window": {
+    "started_at_utc": "2026-11-29T22:20:30.180819Z",
+    "deadline_utc": "2026-11-29T22:50:30.180819Z",
+    "deadline_is_observed_shutdown": false
+  },
+  "versions": {
+    "elasticsearch": "8.19.20",
+    "kibana": "8.19.20",
+    "logstash": "8.19.20",
+    "wazuh": "4.14.7"
+  },
+  "selection": {
+    "time_field": "event.ingested",
+    "start_utc": "2026-11-29T15:10:00Z",
+    "end_utc": "2026-11-29T15:20:00Z",
+    "start_kst": "2026-11-30T00:10:00+09:00",
+    "end_kst": "2026-11-30T00:20:00+09:00",
+    "source_id": "wazuh-manager-alerts",
+    "provenance": "NOT_VERIFIED",
+    "current_fifteen_minute_count_observed": 0,
+    "selected_retained_period_count": 5
+  },
+  "overview": {
+    "dashboard_id": "soc-wazuh-overview-not-verified-v1",
+    "rendered_panels": 8,
+    "selected_document_count": 5,
+    "recent_rows": 5,
+    "last_ingested_display_kst": "2026-11-30T00:12:40.285+09:00",
+    "last_ingested_display_precision": "MILLISECONDS_ONLY",
+    "native_level_inspect": [
+      {
+        "level": 3,
+        "count": 5
+      }
+    ],
+    "native_rule_counts_counted_from_discover": [
+      {
+        "rule_id": "5501",
+        "count": 2
+      },
+      {
+        "rule_id": "5502",
+        "count": 2
+      },
+      {
+        "rule_id": "5715",
+        "count": 1
+      }
+    ],
+    "rule_bar_relative_lengths_match": true,
+    "rule_bar_numeric_axis_fully_visible": false,
+    "rule_inspect_numeric_table_verified": false
+  },
+  "discover": {
+    "same_selected_period": true,
+    "same_source_filter": true,
+    "same_provenance_filter": true,
+    "rows": 5,
+    "agent_ids": [
+      "001"
+    ],
+    "native_levels": [
+      3
+    ],
+    "document_id_and_source_record_sha256_observed": true,
+    "selected_records_reference": "evidence/EV-ELK-004/selected-observations.json"
+  },
+  "source_review": "NOT_VERIFIED",
+  "counts_as_accepted_alert": false,
+  "incident_verdict": "UNRESOLVED",
+  "followup": {
+    "work_intake": "BLOCKED",
+    "saved_work_report": "BLOCKED",
+    "continued_collection_or_stop_acceptance": "NOT_VERIFIED",
+    "final_owned_service_shutdown": "NOT_VERIFIED",
+    "console_configuration_restored": "NOT_VERIFIED"
+  },
+  "screenshots_saved": 0,
+  "model_calls": 0,
+  "attack_activity": false,
+  "actions_created": 0,
+  "formal_gate_counts": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "limitations": [
+    "UI values are the root agent CUA observation report; the document author did not recapture the UI.",
+    "No screenshot file is included at this draft stage.",
+    "Rule counts were counted from Discover rows; the rule visualization Inspect table was not completed.",
+    "Retained-period count5 is distinct from the current15-minute count0 and does not prove current collection activity.",
+    "Source record hashes do not complete raw-event manifest admission.",
+    "Local display and source delivery do not approve incident verdicts, AI reviews, or operational actions.",
+    "Prior FAIL records and EV-ELK-001 through EV-ELK-004 are unchanged.",
+    "The existing console reader expired: the UI displayed a failed query, not a successful zero-row response.",
+    "Automatic approval review rejected the owned console restart before shell execution with no detailed reason; no Stop or Start ran.",
+    "Logstash configuration test and Running state do not prove ongoing ingestion or an accepted investigation/report path."
+  ],
+  "console_selected_query": {
+    "observation_method": "ROOT_AGENT_CUA_TOOL_OBSERVATION_REPORTED_TO_DOCUMENT_AUTHOR",
+    "same_selected_period": true,
+    "status": "FAILED",
+    "cause": "EXISTING_READER_REVIEW_EXPIRED",
+    "failure_displayed": true,
+    "examples_or_prior_values_used_as_substitute": false,
+    "investigation_posts": 0,
+    "reports_created_or_downloaded": 0,
+    "existing_pid": 3724
+  },
+  "console_restart": {
+    "observed_at_utc": "2026-11-29T22:28:43.104833Z",
+    "status": "BLOCKED",
+    "reason": "AUTOMATIC_APPROVAL_REVIEW_REJECTED",
+    "tool_reason": "blocked by policy",
+    "detailed_reason_provided": false,
+    "shell_executed": false,
+    "stop_process_executed": false,
+    "start_process_executed": false,
+    "previous_pid": 3724,
+    "previous_pid_unchanged_reported_by_root": true,
+    "configuration_preflight": "PASS",
+    "http_queries_in_rejected_command": 0,
+    "investigation_posts": 0,
+    "model_calls": 0,
+    "bypass_attempted": false
+  },
+  "logstash_selected_status": {
+    "scope": "UNCHANGED_CONFIG_TEST_AND_EXACT_ID_RUNNING_ONLY",
+    "observed_at_utc": "2026-11-29T22:26:51.043418Z",
+    "native_config_exit_code": 0,
+    "configuration_ok": true,
+    "same_id_running_observed": true,
+    "configuration_changes": 0,
+    "pipeline_runtime_health": "NOT_VERIFIED"
+  }
+}

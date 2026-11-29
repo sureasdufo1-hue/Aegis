@@ -78,7 +78,7 @@ def load_config(path):
 
     try:
         config = json.loads(_read_file(path, 65536).decode("utf-8-sig"), object_pairs_hook=unique)
-        _need(type(config) is dict and CONFIG_KEYS <= set(config) <= CONFIG_KEYS | {"indexer_reader", "observation_briefing_directory", "observation_feedback_directory", "asset_runtime_observations", "inspection_audit_log", "elk_reader"} and
+        _need(type(config) is dict and CONFIG_KEYS <= set(config) <= CONFIG_KEYS | {"indexer_reader", "observation_briefing_directory", "observation_feedback_directory", "asset_runtime_observations", "inspection_audit_log", "elk_reader", "elk_runtime"} and
               type(config["schema_version"]) is int and config["schema_version"] == 1 and
               type(config["port"]) is int and 1024 <= config["port"] <= 65535)
         _absolute_path(config["docker_executable"])
@@ -166,8 +166,10 @@ def configure_host_console(config_path):
     config = load_config(config_path)
     os.environ["LLM_PROVIDER"] = ""
     from dashboard.elk_client import configure_elk_reader
+    from dashboard.elk_runtime import build_elk_runtime, configure_elk_runtime
 
     configure_elk_reader(None)
+    configure_elk_runtime(None)
     api = importlib.import_module("dashboard.app")
     _reset_optional(api)
     api.configure_collection_logs(None)
@@ -280,6 +282,14 @@ def configure_host_console(config_path):
         except (OSError, ValueError, TypeError):
             configure_elk_reader(None)
             failures["elk_reader"] = "OPTIONAL_ELK_READER_UNAVAILABLE"
+    if config.get("elk_runtime") is not None:
+        states["elk_runtime"] = "UNAVAILABLE"
+        try:
+            configure_elk_runtime(build_elk_runtime(config["elk_runtime"], _local_path(config["docker_executable"])))
+            states["elk_runtime"] = "CONFIGURED"
+        except (OSError, ValueError, TypeError, KeyError, OverflowError):
+            configure_elk_runtime(None)
+            failures["elk_runtime"] = "OPTIONAL_ELK_RUNTIME_UNAVAILABLE"
     status = {"schema_version": 1, "scope": "HOST_CONSOLE_CONFIGURATION_ONLY", "host": "127.0.0.1",
               "port": config["port"], "capabilities": states, "errors": failures,
               "registered_cases_configured": api._CONSOLE_RETAINED_CASES is not None,

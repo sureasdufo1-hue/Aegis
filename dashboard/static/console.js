@@ -46,7 +46,9 @@
         workspace: {overview: null, briefings: [], loading: false, aiLoading: false, error: null, search: "",
             controller: null, epoch: 0, aiChecked: null, aiTotal: null},
         collectionLogs: {data: null, loading: false, error: null, expired: false, filter: "ALL", controller: null, epoch: 0, expiryTimer: null, expiryEpoch: 0, expiryDeadline: null},
-        elkLogs: {data: null, loading: false, error: null, expired: false, provenance: "NOT_VERIFIED", start: "", end: "", controller: null, epoch: 0, expiryEpoch: 0, expiryTimer: null, expiryDeadline: null},
+        elkRuntime: {data: null, loading: false, error: null, expired: false, controller: null, epoch: 0, expiryEpoch: 0, expiryTimer: null, expiryDeadline: null},
+        elkLogs: {data: null, loading: false, error: null, expired: false, provenance: "NOT_VERIFIED", start: "", end: "", controller: null, epoch: 0, expiryEpoch: 0, expiryTimer: null, expiryDeadline: null,
+            workStatus: null, workStatusController: null, workStatusEpoch: 0},
         work: {list: null, detail: null, context: null, subject: null, selected: null, loading: false, detailLoading: false, contextLoading: false,
             listError: null, error: null, notice: null, writable: false, saving: false, needsRefresh: false, createForm: null, editForm: null,
             revision: null, registrationSource: null, listEpoch: 0, detailEpoch: 0, contextEpoch: 0, listController: null, detailController: null, contextController: null, mutations: new Set(),
@@ -4173,6 +4175,151 @@
             view.data = null; view.error = error instanceof ViewError ? error.message : "수집 로그를 확인하지 못했습니다. 예시 값이나 이전 자료로 대체하지 않습니다.";
         } finally { clearTimeout(timeout); if (current()) { view.loading = false; renderCollectionLogs(); } }
     }
+    const ELK_RUNTIME_SCOPE = "LOCAL_ELK_COLLECTOR_RUNTIME_ONLY";
+    const ELK_RUNTIME_IMAGES = {
+        "soc-elasticsearch-81920": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52",
+        "soc-kibana-81920": "docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b",
+        "soc-logstash-81920": "docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa"};
+    const ELK_RUNTIME_PIPELINES = ["wazuh-alert-metadata-ingress", "wazuh-alert-metadata-sink"];
+    const ELK_RUNTIME_OUTPUTS = ["reviewed_wazuh_create_only", "reviewed_wazuh_digest_error_create_only"];
+    function elkRuntimeKeys(value, keys) {
+        requireValue(isObject(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)));
+    }
+    function elkRuntimeCounters(value, keys) {
+        elkRuntimeKeys(value, keys);
+        requireValue(keys.every(key => value[key] === null || Number.isSafeInteger(value[key]) && value[key] >= 0));
+    }
+    function validateElkRuntime(data) {
+        elkRuntimeKeys(data, ["schema_version", "scope", "status", "observed_at_utc", "expires_at_utc", "components", "logstash", "limitations", "model_calls", "actions_created"]);
+        requireValue(data.schema_version === 1 && data.scope === ELK_RUNTIME_SCOPE &&
+            ["AVAILABLE", "PARTIAL", "NOT_CONFIGURED", "UNAVAILABLE"].includes(data.status) && data.model_calls === 0 && data.actions_created === 0 &&
+            Array.isArray(data.components) && Array.isArray(data.limitations) && data.limitations.length <= 16 &&
+            data.limitations.every(item => isText(item, 1024) && item.length > 0));
+        const stats = data.logstash;
+        elkRuntimeKeys(stats, ["status", "pipelines", "outputs", "error_counts_status"]);
+        requireValue(["AVAILABLE", "UNAVAILABLE"].includes(stats.status) && stats.error_counts_status === "NOT_COLLECTED" &&
+            Array.isArray(stats.pipelines) && Array.isArray(stats.outputs));
+        if (["NOT_CONFIGURED", "UNAVAILABLE"].includes(data.status)) {
+            requireValue(data.observed_at_utc === null && data.expires_at_utc === null && data.components.length === 0 &&
+                stats.status === "UNAVAILABLE" && stats.pipelines.length === 0 && stats.outputs.length === 0);
+            return data;
+        }
+        requireValue(isElkTime(data.observed_at_utc) && isElkTime(data.expires_at_utc) &&
+            Date.parse(data.expires_at_utc) > Date.parse(data.observed_at_utc) &&
+            Date.parse(data.expires_at_utc) - Date.parse(data.observed_at_utc) <= 60000 && data.components.length === 3);
+        const componentNames = Object.keys(ELK_RUNTIME_IMAGES), ids = new Set();
+        data.components.forEach((item, index) => {
+            elkRuntimeKeys(item, ["name", "container_id", "image", "running", "status", "started_at_utc"]);
+            requireValue(item.name === componentNames[index] && HASH.test(item.container_id) && !ids.has(item.container_id) &&
+                item.image === ELK_RUNTIME_IMAGES[item.name] && typeof item.running === "boolean" &&
+                ["created", "running", "paused", "restarting", "removing", "exited", "dead"].includes(item.status) && isElkTime(item.started_at_utc));
+            ids.add(item.container_id);
+        });
+        if (data.status === "PARTIAL") {
+            requireValue(stats.status === "UNAVAILABLE" && stats.pipelines.length === 0 && stats.outputs.length === 0);
+            return data;
+        }
+        requireValue(stats.status === "AVAILABLE" && stats.pipelines.length === 2 && stats.outputs.length === 2);
+        stats.pipelines.forEach((item, index) => {
+            elkRuntimeKeys(item, ["id", "events", "queue"]);
+            requireValue(item.id === ELK_RUNTIME_PIPELINES[index]);
+            elkRuntimeCounters(item.events, ["in", "out", "filtered", "duration_in_millis", "queue_push_duration_in_millis"]);
+            const queue = item.queue, numbers = ["events_count", "queue_size_in_bytes", "max_queue_size_in_bytes"];
+            elkRuntimeKeys(queue, ["type", "measurement_status", ...numbers]);
+            requireValue(["memory", "persisted"].includes(queue.type) && ["AVAILABLE", "NOT_MEASURED"].includes(queue.measurement_status));
+            requireValue(numbers.every(key => queue[key] === null || Number.isSafeInteger(queue[key]) && queue[key] >= 0));
+            const measured = numbers.some(key => queue[key] !== null);
+            requireValue((queue.measurement_status === "AVAILABLE") === measured &&
+                (queue.type !== "memory" || !measured && queue.measurement_status === "NOT_MEASURED"));
+        });
+        stats.outputs.forEach((item, index) => {
+            elkRuntimeKeys(item, ["id", "events", "documents", "bulk_requests"]);
+            requireValue(item.id === ELK_RUNTIME_OUTPUTS[index]);
+            elkRuntimeCounters(item.events, ["in", "out", "duration_in_millis"]);
+            elkRuntimeCounters(item.documents, ["successes", "non_retryable_failures", "retryable_failures", "dlq_routed"]);
+            const bulk = item.bulk_requests;
+            elkRuntimeKeys(bulk, ["successes", "with_errors", "failures", "responses"]);
+            elkRuntimeCounters({successes: bulk.successes, with_errors: bulk.with_errors, failures: bulk.failures}, ["successes", "with_errors", "failures"]);
+            requireValue(bulk.responses === null || isObject(bulk.responses) && Object.keys(bulk.responses).length <= 32 &&
+                Object.entries(bulk.responses).every(([code, count]) => /^[1-5][0-9]{2}$/.test(code) && (count === null || Number.isSafeInteger(count) && count >= 0)));
+        });
+        return data;
+    }
+    function cancelElkRuntimeRead() {
+        const view = state.elkRuntime; view.controller?.abort(); ++view.epoch; view.loading = false;
+    }
+    function expireElkRuntime(epoch) {
+        const view = state.elkRuntime; if (epoch !== view.expiryEpoch) return;
+        view.data = null; view.expiryTimer = null; view.expiryDeadline = null; view.expired = true;
+        if (state.view === "collection") renderElkRuntime();
+    }
+    function renderElkRuntime() {
+        const root = byId("elk-runtime-root"); if (!root) return;
+        const view = state.elkRuntime, load = byId("elk-runtime-load"); if (load) load.disabled = view.loading;
+        if (view.expiryDeadline !== null && performance.now() >= view.expiryDeadline) {
+            view.data = null; view.expiryDeadline = null; view.expired = true;
+        }
+        root.replaceChildren(); root.setAttribute("aria-busy", String(view.loading));
+        const note = "프로세스·누계의 관측 가능 여부입니다. Running·AVAILABLE을 수집 정상 PASS로 해석하지 않으며 ES cluster 상태·원천 경보·조사/승인과 별개입니다.";
+        root.append(node("p", {className: "panel-placeholder", text: note}));
+        if (view.loading) { root.append(node("p", {text: "고정된 ELK 수집기의 프로세스·누계만 명시 조회합니다."})); return; }
+        const data = view.data;
+        if (!data) { root.append(node("p", {text: view.error || (view.expired ? "상태 관측의 유효시간이 지났습니다. 이전 숫자를 제거했습니다. 다시 명시 조회하세요." : "수집기 상태 미확인 · 기본 구성은 비활성입니다. 조회 버튼으로만 확인하며 자동 기동·이벤트 조회를 하지 않습니다.")})); return; }
+        if (["NOT_CONFIGURED", "UNAVAILABLE"].includes(data.status)) {
+            root.append(node("p", {text: data.status === "NOT_CONFIGURED" ? "미구성(NOT_CONFIGURED) · 수집기 상태 조회가 명시 구성되지 않았습니다. 가동 여부·누계는 미확인입니다." :
+                "관측 불가(UNAVAILABLE) · 프로세스·누계를 확인하지 못했습니다. 중단·오류0·정상 상태로 추정하지 않습니다."}));
+            return;
+        }
+        const value = number => number === null ? "미계측" : countFormat.format(number),
+            table = headings => { const result = node("table", {className: "data-table"}), head = node("tr"); headings.forEach(label => head.append(node("th", {scope: "col", text: label}))); result.append(node("thead", {}, head)); return result; };
+        root.append(node("p", {text: `${data.status === "AVAILABLE" ? "관측 가능(AVAILABLE)" : "부분 관측(PARTIAL)"} · 관측 ${data.observed_at_utc} · 만료 ${data.expires_at_utc} · 자동 갱신 없음`}),
+            node("p", {text: "누계는 관측한 Logstash 실행 수명 범위입니다. 재시작 시 비교 기준이 달라지며 고유 문서·전체 오류·무손실을 증명하지 않습니다."}));
+        const components = table(["고정 구성요소", "프로세스 관측", "시작 시각"]), componentBody = node("tbody");
+        data.components.forEach(item => componentBody.append(node("tr", {}, node("td", {text: item.name}),
+            node("td", {text: `${item.running ? "Running" : "Not running"} · ${item.status}`}), node("td", {text: item.started_at_utc}))));
+        components.append(componentBody); root.append(node("div", {className: "table-scroll"}, components));
+        if (data.logstash.status !== "AVAILABLE") { root.append(node("p", {text: "Logstash pipeline·출력 누계 미확보 · 프로세스 관측과 분리하며0으로 표시하지 않습니다."})); return; }
+        const pipelines = table(["Pipeline", "입력 누계", "출력 누계", "필터 누계", "처리/큐 대기 누계(ms)", "큐 관측"]), pipelineBody = node("tbody");
+        data.logstash.pipelines.forEach(item => {
+            const q = item.queue, queue = q.measurement_status === "NOT_MEASURED" ? `${q.type} · 수량·크기 미계측` :
+                `${q.type} · 대기 ${value(q.events_count)}건 · 크기 ${value(q.queue_size_in_bytes)} B · 설정 상한 ${value(q.max_queue_size_in_bytes)} B`;
+            pipelineBody.append(node("tr", {}, node("td", {text: item.id}), node("td", {text: value(item.events.in)}), node("td", {text: value(item.events.out)}),
+                node("td", {text: value(item.events.filtered)}), node("td", {text: `${value(item.events.duration_in_millis)} / ${value(item.events.queue_push_duration_in_millis)}`}), node("td", {text: queue})));
+        });
+        pipelines.append(pipelineBody); root.append(node("h3", {text: "Pipeline·큐 누계"}), node("div", {className: "table-scroll"}, pipelines));
+        const outputs = table(["출력 경로", "ES 문서 응답 성공 누계", "재시도 불가 응답 누계", "재시도 응답 누계", "DLQ 전달 누계"]), outputBody = node("tbody");
+        data.logstash.outputs.forEach((item, index) => outputBody.append(node("tr", {}, node("td", {text: index === 0 ? "경보 metadata 출력" : "오류 metadata 출력 · 원천 경보 아님"}),
+            ...["successes", "non_retryable_failures", "retryable_failures", "dlq_routed"].map(key => node("td", {text: value(item.documents[key])})))));
+        outputs.append(outputBody); root.append(node("h3", {text: "문서 응답 누계 · 전체 오류 수 아님"}), node("div", {className: "table-scroll"}, outputs),
+            node("p", {text: "오류 metadata 출력의 성공 누계는 오류 기록 응답 수이며 탐지·정상 경보 수가 아닙니다. 재시도 불가에는 중복409가 포함될 수 있고 DLQ 전달은 실제 보관 완료 증명이 아닙니다. 전체 오류 수는 수집하지 않았습니다."}));
+        root.append(node("ul", {className: "intelligence-list"}, ...data.limitations.map(item => node("li", {text: item}))));
+    }
+    async function loadElkRuntime() {
+        const view = state.elkRuntime; if (state.view !== "collection" || view.loading) return;
+        cancelElkRuntimeRead(); clearTimeout(view.expiryTimer); const expiryEpoch = ++view.expiryEpoch, epoch = view.epoch,
+            controller = new AbortController(), requestedAt = performance.now();
+        view.controller = controller; view.data = null; view.expiryTimer = null; view.expiryDeadline = null;
+        view.loading = true; view.error = null; view.expired = false; renderElkRuntime();
+        const timeout = setTimeout(() => controller.abort("timeout"), 15000), current = () => state.view === "collection" && epoch === view.epoch;
+        try {
+            const response = await fetch("/api/elk/collector-runtime", {method: "GET", headers: {Accept: "application/json"}, cache: "no-store", credentials: "same-origin", redirect: "error", signal: controller.signal});
+            requireValue([200, 503].includes(response.status));
+            const length = response.headers.get("Content-Length"); requireValue(length === null || /^\d+$/.test(length) && Number(length) <= 131072);
+            const raw = await response.text(); requireValue(raw.length <= 131072);
+            const data = validateElkRuntime(JSON.parse(raw));
+            requireValue((response.status === 503) === ["NOT_CONFIGURED", "UNAVAILABLE"].includes(data.status));
+            if (!current() || controller.signal.aborted) return;
+            if (data.expires_at_utc !== null) {
+                const remaining = Math.min(60000, Date.parse(data.expires_at_utc) - Date.parse(data.observed_at_utc)) - Math.max(0, performance.now() - requestedAt);
+                if (remaining <= 0) { expireElkRuntime(expiryEpoch); return; }
+                view.expiryDeadline = performance.now() + remaining; view.expiryTimer = setTimeout(() => expireElkRuntime(expiryEpoch), remaining);
+            }
+            view.data = data;
+        } catch {
+            if (!current() || controller.signal.aborted && controller.signal.reason !== "timeout") return;
+            view.data = null; view.error = "수집기 상태 조회를 확인하지 못했습니다. 이전 숫자를 제거했으며 오류0·정상으로 대체하지 않습니다.";
+        } finally { clearTimeout(timeout); if (current()) { view.loading = false; renderElkRuntime(); } }
+    }
     const ELK_SCOPE = "ELK_WAZUH_ALERT_METADATA_ONLY";
     const ELK_PROVENANCE = {NOT_VERIFIED: "미확인 선언 · NOT_VERIFIED", LIVE_MEASURED: "실시간 실측 선언 · 승인과 별도", HISTORICAL_MEASURED: "보존 실측 선언 · 현재 상태 아님", SYNTHETIC: "합성 자료"};
     const ELK_NATIVE_KEYS = ["source_scope", "identity_basis", "index", "document_id", "event_id", "source_binding_id", "profile_sha256", "source_record_sha256", "source_declared_provenance", "ingest_mode", "timestamp", "manager_timestamp", "elk_ingested_at", "manager_alert_id", "agent_id", "agent_name", "manager_name", "rule_id", "native_level", "src_ip", "dst_ip", "src_port", "dst_port", "protocol", "sid", "rev", "signature", "signature_withheld", "source_review", "counts_as_accepted_alert", "incident_verdict"];
@@ -4273,11 +4420,80 @@
     function cancelElkLogsRead() { const view = state.elkLogs; view.controller?.abort(); ++view.epoch; view.loading = false; }
     function clearElkLogs(expired = false) {
         const view = state.elkLogs; clearTimeout(view.expiryTimer); view.expiryTimer = null; view.expiryDeadline = null; view.data = null; view.expired = expired;
+        view.workStatusController?.abort(); ++view.workStatusEpoch; view.workStatus = null;
         ++view.expiryEpoch; invalidateReceivedRegistration("ELK");
     }
     function expireElkLogs(epoch) {
         if (epoch !== state.elkLogs.expiryEpoch) return;
         clearElkLogs(true); renderElkLogs(); if (state.view === "work") renderInvestigationWork();
+    }
+    function elkSelectionFresh() {
+        const view = state.elkLogs;
+        return state.view === "collection" && view.data !== null && !view.loading && !view.error && !view.expired &&
+            Number.isFinite(view.expiryDeadline) && performance.now() < view.expiryDeadline;
+    }
+    function summarizeElkWorkStatus(data, list) {
+        validateWorkList(list);
+        const counts = {not_registered: 0, NEW: 0, IN_PROGRESS: 0, WAITING: 0, CLOSED: 0, unconfirmed: 0}, matches = [];
+        for (const selected of data.investigation_observations.rows) {
+            const candidates = list.works.filter(work => work.context.subject_type === "observation" && work.context.subject_id === selected.id &&
+                work.context.origin === "unverified");
+            const exact = candidates.filter(work => {
+                const context = work.context, native = context.native_facts.observation;
+                return context.source_origin === "NOT_VERIFIED" && work.source_binding_status === "CURRENT" &&
+                    work.current_context_sha256 === context.source_context_sha256 &&
+                    ELK_NATIVE_KEYS.every(key => native[key] === selected[key]);
+            });
+            if (exact.length === 1 && candidates.length === 1) {
+                const work = exact[0]; ++counts[work.status];
+                matches.push({subject_id: selected.id, work_id: work.work_id, revision: work.revision, status: work.status});
+            } else if (candidates.length === 0) ++counts.not_registered;
+            else ++counts.unconfirmed;
+        }
+        return {selected_count: data.count, selection_total: data.total, eligible_count: data.investigation_observations.rows.length,
+            unbound_count: data.investigation_observations.omitted_unbound_rows, counts, matches};
+    }
+    async function loadElkWorkStatus() {
+        if (!elkSelectionFresh() || state.elkLogs.workStatus?.loading) return;
+        const view = state.elkLogs, selected = view.data, selectionEpoch = view.epoch, expiryEpoch = view.expiryEpoch,
+            workListEpoch = state.work.listEpoch, epoch = ++view.workStatusEpoch, controller = new AbortController();
+        view.workStatusController?.abort(); view.workStatusController = controller;
+        view.workStatus = {selectionEpoch, expiryEpoch, workListEpoch, loading: true, summary: null, error: null};
+        const current = () => epoch === view.workStatusEpoch && view.data === selected && selectionEpoch === view.epoch &&
+            expiryEpoch === view.expiryEpoch && workListEpoch === state.work.listEpoch && !controller.signal.aborted && elkSelectionFresh();
+        renderElkLogs();
+        try {
+            const list = await fetchWorkJSON("", "GET", controller);
+            if (!current()) return;
+            view.workStatus.summary = summarizeElkWorkStatus(selected, list);
+        } catch {
+            if (!current()) return;
+            view.workStatus.error = "업무 원장과의 대조를 확인하지 못했습니다. 미접수·업무 상태 수는 미확인이며0으로 대체하지 않습니다.";
+        } finally {
+            if (epoch === view.workStatusEpoch) { if (view.workStatus) view.workStatus.loading = false; renderElkLogs(); }
+        }
+    }
+    function renderElkWorkStatus(root) {
+        const view = state.elkLogs, status = view.workStatus, fresh = elkSelectionFresh(),
+            current = fresh && status?.selectionEpoch === view.epoch && status.expiryEpoch === view.expiryEpoch && status.workListEpoch === state.work.listEpoch;
+        const panel = node("section", {className: "iw-section", "aria-label": "선택 ELK 자료의 조사 업무 상태"});
+        const load = node("button", {type: "button", className: "ed-button", "data-action": "elk-work-status-load", text: "선택 자료 조사 상태 조회"});
+        load.disabled = !fresh || Boolean(current && status.loading);
+        panel.append(node("h3", {text: "선택 자료의 조사 처리 현황"}),
+            node("p", {text: "같은 원천·문서·해시와 정확히 연결된 로컬 업무의 조회 시점 상태입니다. 고유 탐지·침해·실측 승인 경보 수가 아닙니다."}),
+            load);
+        if (!current || !status.summary) {
+            panel.append(node("p", {className: "panel-placeholder", text: current && status.loading ? "선택 자료를 업무 원장과 대조합니다." :
+                current && status.error ? status.error : "조사 상태 미확인 · 신선한 ELK 조회 후 업무 상태를 명시 조회하세요. 이전 업무 수를 현재 값으로 표시하지 않습니다."}));
+        } else {
+            const summary = status.summary, c = summary.counts;
+            panel.append(node("p", {text: `선택 반환 ${summary.selected_count}건 / 같은 조회 전체 ${summary.selection_total}건 · 정확한 접수 근거 ${summary.eligible_count}건 · 접수 근거 미확보 ${summary.unbound_count}건`}),
+                node("p", {text: `미접수 ${c.not_registered}건 · 신규(NEW) ${c.NEW}건 · 조사중(IN_PROGRESS) ${c.IN_PROGRESS}건 · 대기(WAITING) ${c.WAITING}건 · 종료(CLOSED) ${c.CLOSED}건 · 결속 대조 미확인 ${c.unconfirmed}건`}));
+            if (summary.selection_total > summary.selected_count) panel.append(node("p", {text: "반환된 선택 자료에 한정한 업무 수입니다. 조회 전체나 미표시 자료로 확대하지 않습니다."}));
+            for (const match of summary.matches) panel.append(node("button", {type: "button", className: "ed-button", "data-work-action": "open",
+                "data-work-id": match.work_id, text: `${WORK_STATUSES.includes(match.status) ? match.status : "미확인"} · 업무 ${match.work_id} · 개정 ${match.revision}`}));
+        }
+        root.append(panel);
     }
     function renderElkLogs() {
         const root = byId("elk-logs-root"); if (!root) return;
@@ -4291,6 +4507,7 @@
             node("p", {}, node("a", {href: kibanaElkLink(data), target: "_blank", rel: "noopener noreferrer", text: "같은 기간·출처의 Kibana 6패널 열기"}),
                 node("span", {text: " · 선택한 수신 기간을 전달합니다. Kibana 기동·접속 성공을 확인한 것은 아닙니다."})),
             node("p", {text: "Manager 경보 기록 시각은 네트워크 발생시각이 아닙니다. 원문·원 Manager ID·서명·SID·PCAP는 이 사본에 없습니다. AI·조치 승인과 별개입니다."}));
+        renderElkWorkStatus(root);
         const table = node("table", {className: "data-table"}), head = node("tr");
         ["Manager 기록 / ELK 수신", "Agent", "Wazuh 규칙 / 원 level", "주소", "문서·해시", "조사"].forEach(label => head.append(node("th", {scope: "col", text: label})));
         table.append(node("thead", {}, head)); const body = node("tbody");
@@ -5870,7 +6087,7 @@
     function changeView(view) {
         if (!Object.hasOwn(PAGES, view)) return;
         if (state.view === "work" && view !== "work") { resetWorkHandoff(); cancelWorkQuestionsRead(); cancelWorkTimelineRead(); resetWorkObservation(); }
-        if (state.view === "collection" && view !== "collection") { cancelCollectionLogsRead(); cancelElkLogsRead(); }
+        if (state.view === "collection" && view !== "collection") { cancelCollectionLogsRead(); cancelElkLogsRead(); cancelElkRuntimeRead(); }
         byId("app-shell").setAttribute("data-current-view", view);
         if (state.view === "assets" && view !== "assets") cancelIntegratedAssetRequests();
         if (state.view === "intelligence" && view !== "intelligence") {
@@ -5891,7 +6108,7 @@
         closeNavigation();
         if (view === "overview") { void loadPersonalWorkspace(); void loadInvestigationWorkQueue(); }
         if (view === "work") { renderInvestigationWork(); void loadInvestigationWorkQueue(); }
-        if (view === "collection") { renderCollectionLogs(); renderElkLogs(); }
+        if (view === "collection") { renderCollectionLogs(); renderElkLogs(); renderElkRuntime(); }
     }
     function changeScope(scope) {
         if (!["current", "historical"].includes(scope)) return;
@@ -6073,6 +6290,8 @@
         if (target.dataset.action === "retry-intelligence") { void loadRelations(); return; }
         if (target.dataset.action === "collection-logs-load") { void loadCollectionLogs(); return; }
         if (target.dataset.action === "elk-logs-load") { void loadElkLogs(); return; }
+        if (target.dataset.action === "elk-work-status-load") { void loadElkWorkStatus(); return; }
+        if (target.dataset.action === "elk-runtime-load") { void loadElkRuntime(); return; }
         if (target.dataset.action === "all-intelligence" || target.id === "intelligence-reset") {
             openIntelligence({asset: null, behavior: null, case_id: null}); return;
         }
