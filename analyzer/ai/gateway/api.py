@@ -13,11 +13,14 @@ import re
 import threading
 import unicodedata
 import uuid
+from contextlib import contextmanager
 from datetime import UTC, datetime
+from pathlib import Path
+from types import SimpleNamespace
 from typing import Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -29,6 +32,7 @@ from analyzer.ai.dispatch_security import (
 )
 from analyzer.ai.gateway.auth import GatewayAuthenticationError, JwtTrust, verify_bearer
 from analyzer.ai.gateway.backend import GatewayCompletion
+from analyzer.ai.gateway.restoration import GatewayRestorationError, RestorationStore
 from analyzer.ai.providers.activation import MODEL
 from analyzer.ai.sensitive_inspection import TokenVault, inspect_sensitive_text
 
@@ -69,6 +73,11 @@ class RagRequest(_Body):
     top_k: int = Field(default=3, ge=1, le=3, strict=True)
 
 
+class RestoreRequest(_Body):
+    input_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+    output_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+
+
 def _encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
                       allow_nan=False).encode("utf-8")
@@ -76,6 +85,27 @@ def _encode(value):
 
 def _sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def _resource_uuid(value):
+    try:
+        parsed = uuid.UUID(value)
+        if parsed.version == 4 and str(parsed) == value:
+            return value
+    except (ValueError, TypeError, AttributeError):
+        pass
+    return None
+
+
+@contextmanager
+def _chat_preparation(store, principal, request_id, original):
+    if store is not None:
+        with store.prepare(principal, request_id, original) as prepared:
+            yield prepared
+    else:
+        value, decision, tokens = _prepare_prompt(original)
+        yield SimpleNamespace(value=value, decision=decision, issued_tokens=tokens,
+                              input_sha256=_sha(value.encode()), finish=lambda _output: None)
 
 
 def _pairs(items):
@@ -142,11 +172,12 @@ def _prepare_prompt(value):
         return prepared, "MASK", tokens
 
 
-def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
+def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoration=None,
                    allowed_chat_roles=frozenset(), clock=None,
                    allowed_hosts=("127.0.0.1", "localhost")):
     """Trusted local assembly. HTTP cannot choose keys, ACLs, models or sinks."""
     if (trust is not None and type(trust) is not JwtTrust or
+            restoration is not None and type(restoration) is not RestorationStore or
             type(allowed_chat_roles) is not frozenset or
             trust is not None and not allowed_chat_roles <= trust.allowed_roles or
             type(allowed_hosts) not in (tuple, list) or not allowed_hosts or
@@ -170,6 +201,8 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
                  "backend_attempted": getattr(state, "backend_attempted", False),
                  "backend_response_received": getattr(state, "backend_received", False),
                  "model_executed": getattr(state, "model_executed", False)}
+        if state.route_name == "RESTORE":
+            event["related_request_id"] = getattr(state, "related_request_id", None)
         try:
             if audit is None:
                 raise ValueError()
@@ -180,7 +213,7 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
     def response(request, body, status=200):
         return JSONResponse(body, status_code=status, headers={
             "X-Trace-Id": request.state.request_id, "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff"})
+            "Pragma": "no-cache", "Expires": "0", "X-Content-Type-Options": "nosniff"})
 
     @application.exception_handler(GatewayRejected)
     async def rejected(request, error):
@@ -204,6 +237,12 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
     async def expired(request, _error):
         return await rejected(request, GatewayRejected("GATEWAY_AUTHENTICATION_EXPIRED"))
 
+    @application.exception_handler(GatewayRestorationError)
+    async def restoration_unavailable(request, _error):
+        return await rejected(request, GatewayRejected("GATEWAY_RESTORATION_DENIED"
+            if request.state.route_name == "RESTORE" else "GATEWAY_RESTORATION_UNAVAILABLE",
+            403 if request.state.route_name == "RESTORE" else 503))
+
     @application.middleware("http")
     async def safe_failure_boundary(request, call_next):
         try:
@@ -217,9 +256,15 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
 
     async def authenticate(request: Request):
         request.state.request_id = str(uuid.uuid4())
-        request.state.route_name = {"/v1/prompt/inspect": "INSPECT", "/v1/chat/completions": "CHAT",
-                                    "/v1/rag/search": "RAG"}[request.url.path]
+        if "request_id" in request.path_params:
+            request.state.route_name = "RESTORE"
+            request.state.related_request_id = _resource_uuid(request.path_params["request_id"])
+        else:
+            request.state.route_name = {"/v1/prompt/inspect": "INSPECT", "/v1/chat/completions": "CHAT",
+                                        "/v1/rag/search": "RAG"}[request.url.path]
         record(request, "RECEIVED", "ATTEMPT", "GATEWAY_REQUEST_RECEIVED")
+        if restoration is not None:
+            restoration.cleanup_expired()
         try:
             if trust is None or len(request.headers.getlist("authorization")) != 1:
                 raise GatewayAuthenticationError()
@@ -281,13 +326,19 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
         original = _encode({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
                             "messages": [item.model_dump() for item in body.messages]}).decode()
         try:
-            prepared, decision, tokens = _prepare_prompt(original)
-        except (SecurityInspectionRejected, GatewayRejected):
+            with _chat_preparation(restoration, request.state.principal,
+                                   request.state.request_id, original) as prepared:
+                return await complete_chat(request, prepared)
+        except (SecurityInspectionRejected, GatewayRejected, GatewayRestorationError,
+                GatewayAuthenticationError):
             raise
         except Exception:  # noqa: BLE001 - Scanner unavailability must fail closed.
             raise GatewayRejected("GATEWAY_INSPECTION_UNAVAILABLE", 503) from None
-        request.state.content_sha256, request.state.content_bytes = _sha(prepared.encode()), len(prepared.encode())
-        record(request, "INPUT", decision, "GATEWAY_INPUT_INSPECTED")
+
+    async def complete_chat(request, prepared):
+        request.state.content_sha256 = prepared.input_sha256
+        request.state.content_bytes = len(prepared.value.encode())
+        record(request, "INPUT", prepared.decision, "GATEWAY_INPUT_INSPECTED")
         if not request.state.principal.roles & allowed_chat_roles:
             raise GatewayRejected("GATEWAY_CHAT_ACCESS_DENIED")
         if backend is None:
@@ -307,7 +358,7 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
             raise
         request.state.backend_attempted, request.state.model_executed = True, None
         try:
-            result = await run_in_threadpool(backend.generate, prepared, trace_id=request.state.request_id)
+            result = await run_in_threadpool(backend.generate, prepared.value, trace_id=request.state.request_id)
         except SecurityInspectionRejected as error:
             request.state.backend_attempted = error.details["generate_request_dispatched"]
             request.state.backend_received = error.details["generate_response_received"]
@@ -318,24 +369,90 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None,
         finally:
             backend_slot.release()
         request.state.backend_received = True
-        if type(result) is not GatewayCompletion or type(result.model_executed) is not bool:
+        if (type(result) is not GatewayCompletion or type(result.model_executed) is not bool or
+                type(result.content) is not str):
             raise GatewayRejected("GATEWAY_BACKEND_RESPONSE_INVALID", 503)
         request.state.model_executed = result.model_executed
+        try:
+            raw_output = result.content.encode("utf-8", "strict")
+        except UnicodeError:
+            raise GatewayRejected("GATEWAY_BACKEND_RESPONSE_INVALID", 503) from None
+        if not 0 < len(raw_output) <= 262144:
+            raise GatewayRejected("GATEWAY_BACKEND_RESPONSE_INVALID", 503)
+        request.state.content_sha256, request.state.content_bytes = _sha(raw_output), len(raw_output)
         inspect_model_output(result.content, completed=result.model_executed,
-                             identity_verified=result.model_executed, allowed_tokens=tokens)
+                             identity_verified=result.model_executed, allowed_tokens=prepared.issued_tokens)
         try:
             verify_bearer(request.headers["authorization"], trust, now=now())
         except GatewayAuthenticationError:
             raise GatewayRejected("GATEWAY_AUTHENTICATION_EXPIRED") from None
-        record(request, "FINAL", decision, "GATEWAY_OUTPUT_ALLOWED")
+        # A disconnected client cannot leave a newly restorable response behind.
+        if await request.is_disconnected():
+            raise GatewayRejected("GATEWAY_CLIENT_DISCONNECTED", 503)
+        descriptor = prepared.finish(result.content)
+        record(request, "FINAL", prepared.decision, "GATEWAY_OUTPUT_ALLOWED")
         verify_bearer(request.headers["authorization"], trust, now=now())
+        retained = None if descriptor is None else {
+            "request_id": descriptor.request_id, "input_sha256": descriptor.input_sha256,
+            "output_sha256": descriptor.output_sha256,
+            "expires_at": datetime.fromtimestamp(descriptor.expires_at, UTC).isoformat().replace("+00:00", "Z")}
         return response(request, {"id": request.state.request_id, "object": "chat.completion",
             "model": MODEL, "choices": [{"index": 0, "message": {"role": "assistant", "content": result.content},
                                            "finish_reason": "stop"}],
-            "inspection": {"input_decision": decision, "restoration_permitted": False},
+            "inspection": {"input_decision": prepared.decision, "restoration_permitted": retained is not None,
+                           "restoration": retained},
             "model_executed": result.model_executed})
 
+    async def restore_body(request, request_id):
+        if request.url.scheme != "https":
+            raise GatewayRejected("GATEWAY_RESTORATION_TLS_REQUIRED")
+        if _resource_uuid(request_id) is None:
+            raise GatewayRejected("GATEWAY_RESOURCE_INVALID", 400)
+        body = await _read_body(request, RestoreRequest)
+        record(request, "INPUT", "ATTEMPT", "GATEWAY_RESTORATION_REQUESTED")
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        if restoration is None:
+            raise GatewayRejected("GATEWAY_RESTORATION_DENIED")
+        return body
+
+    @router.post("/chat/completions/{request_id}/restore")
+    async def restore_output(request: Request, request_id: str):
+        body = await restore_body(request, request_id)
+        content = restoration.restore(request.state.principal, request_id,
+            body.input_sha256, body.output_sha256)
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        record(request, "FINAL", "ALLOW", "GATEWAY_RESTORATION_RELEASE_PREPARED")
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        restoration.check_release(request.state.principal, request_id, body.input_sha256, body.output_sha256)
+        return response(request, {"request_id": request_id, "content": content, "one_time": True})
+
+    @router.post("/chat/completions/{request_id}/restore/close")
+    async def close_restoration(request: Request, request_id: str):
+        body = await restore_body(request, request_id)
+        restoration.cancel(request.state.principal, request_id, body.input_sha256, body.output_sha256)
+        record(request, "FINAL", "ALLOW", "GATEWAY_RESTORATION_CLOSED")
+        verify_bearer(request.headers["authorization"], trust, now=now())
+        return response(request, {"request_id": request_id, "closed": True})
+
     application.include_router(router)
+
+    static_root = Path(__file__).with_name("static")
+    review_headers = {"Cache-Control": "no-store", "Pragma": "no-cache", "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+                                   "frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+        "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer"}
+
+    @application.get("/review")
+    async def review_view():
+        return FileResponse(static_root / "review.html", media_type="text/html", headers=review_headers)
+
+    @application.get("/static/review.js")
+    async def review_script():
+        return FileResponse(static_root / "review.js", media_type="application/javascript", headers=review_headers)
+
+    @application.get("/static/review.css")
+    async def review_style():
+        return FileResponse(static_root / "review.css", media_type="text/css", headers=review_headers)
 
     @application.get("/healthz")
     def health():

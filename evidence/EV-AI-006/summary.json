@@ -1,0 +1,228 @@
+{
+  "evidence_id": "EV-AI-006",
+  "recorded_at_utc": "2026-11-29T10:01:24.273323+00:00",
+  "result": "PASS",
+  "scope": "IMPLEMENTATION_REGRESSIONS_AND_TEMPORARY_NATIVE_TLS_SYNTHETIC_API_ONLY",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "component_tests": {
+    "scope": "LOCAL_SYNTHETIC_COMPONENT_REGRESSIONS_LATEST_UNIQUE_BY_CLASSNAME_NAME",
+    "runs": [
+      {
+        "path": "runtime/pii-restoration-2026-11-29/component-tests-01.xml",
+        "bytes": 27205,
+        "sha256": "f5fee882ff5364f1be6fe97ac5b39d25990323f776859da0ef5127cb51bd4c38",
+        "results": {
+          "PASS": 169,
+          "SKIP": 1
+        }
+      },
+      {
+        "path": "runtime/pii-restoration-2026-11-29/release-guard-tests-02.xml",
+        "bytes": 9925,
+        "sha256": "41715ba6cc9759ae5276cc91e4c9f42662b6b9d53882c92d2ebe063d8352577c",
+        "results": {
+          "PASS": 60
+        }
+      },
+      {
+        "path": "runtime/pii-restoration-2026-11-29/boundary-regression-03.xml",
+        "bytes": 40677,
+        "sha256": "27cd0d5f013de24d37298a15e04425c75487d1e4f49e880adf9766349a687a88",
+        "results": {
+          "PASS": 217
+        }
+      }
+    ],
+    "latest_unique": {
+      "PASS": 395,
+      "SKIP": 1
+    },
+    "skip_cases": [
+      {
+        "classname": "tests.test_gateway_audit",
+        "name": "test_symlink_parent_and_file_are_rejected_when_supported",
+        "status": "SKIP",
+        "receipt": "component-tests-01.xml"
+      }
+    ],
+    "not_a_live_model_or_browser_result": true
+  },
+  "lint": {
+    "result": "PASS",
+    "command": "python -X utf8 -m ruff check analyzer/ai/gateway scripts/run_ai_gateway.py tests/test_gateway_restoration.py tests/test_gateway_restore_api.py tests/test_gateway_review_ui.py tests/test_gateway_audit.py tests/test_gateway_api.py --output-format concise",
+    "evidence": "tool returned exit 0 and All checks passed after final release guard"
+  },
+  "native_tls": {
+    "result": "PASS",
+    "tls": "TLSv1.3",
+    "host": "127.0.0.1",
+    "temporary_port": 54181,
+    "owned_pid": 22796,
+    "synthetic_identity_and_input": true,
+    "fixture_backend": true,
+    "model_executed": false,
+    "native_model_calls": 0,
+    "cases": [
+      {
+        "case": "masked-generation",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200
+      },
+      {
+        "case": "wrong-owner",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403
+      },
+      {
+        "case": "wrong-tenant",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403
+      },
+      {
+        "case": "wrong-role",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403
+      },
+      {
+        "case": "owner-one-time-release",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200
+      },
+      {
+        "case": "release-replay-blocked",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403
+      },
+      {
+        "case": "close-generation",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200
+      },
+      {
+        "case": "explicit-close",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200
+      },
+      {
+        "case": "closed-session-blocked",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403
+      },
+      {
+        "case": "short-auth-generation",
+        "result": "PASS",
+        "status": 200,
+        "expected_status": 200
+      },
+      {
+        "case": "expired-auth-blocked",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403
+      },
+      {
+        "case": "secret-no-generation",
+        "result": "PASS",
+        "status": 403,
+        "expected_status": 403
+      }
+    ],
+    "verified_checks": {
+      "authorized_plaintext_matched_expected": true,
+      "plaintext_saved_in_receipt": false,
+      "one_use_replay_denied": true,
+      "foreign_attempts_did_not_delete_owner_session": true,
+      "explicit_close_denied_subsequent_restore": true,
+      "idle_timer_removed_short_auth_session_before_any_subsequent_api_request": true,
+      "consumed_session_crypto_references_absent": true,
+      "all_restore_audit_schema2_and_model_false": true,
+      "audit_final_trace_covers_all_cases": true,
+      "product_audit_contains_no_synthetic_plaintext": true
+    },
+    "round_trip_ms_range": [
+      53.602,
+      420.525
+    ],
+    "sla_50ms_verified": false
+  },
+  "audit": {
+    "result": "PASS",
+    "scope": "LOCAL_FIXTURE_RECORDS_ONLY_NOT_WORM_OR_SIEM",
+    "bytes": 33856,
+    "sha256": "ea8742279b994b525705a11ad1d508638be5061994751d49588ded65083ac75d",
+    "records": 41,
+    "legacy_v1_records": 18,
+    "restore_v2_records": 23,
+    "outer_field_count": 7,
+    "plaintext_retained": false,
+    "original_v1_prefix_rewritten": false
+  },
+  "ui": {
+    "node_dom_regression": "PASS",
+    "node_dom_data": "SYNTHETIC",
+    "actual_browser_result": "BLOCKED",
+    "browser_error": "NET::ERR_CERT_AUTHORITY_INVALID",
+    "certificate_validation_weakened": false,
+    "test_ca_installed_in_host_trust": false,
+    "jwt_or_pii_entered_in_browser": false,
+    "error_tab_closed": true,
+    "actual_browser_positive_flow_verified": false
+  },
+  "cleanup": {
+    "result": "PASS",
+    "scope": "OWNED_TEMPORARY_FIXTURE_ONLY",
+    "server_exit_code_observed": 0,
+    "remaining_sessions": 0,
+    "fixture_backend_calls": 3,
+    "native_model_calls": 0,
+    "os_observed_at": "2026-11-29T09:58:12.5323215+00:00",
+    "owned_process_and_listener_absent": true,
+    "model_listener_11434_absent_at_observation": true,
+    "console_pid": 25456,
+    "console_process_started_at_utc": "2026-11-29T09:18:37.5070757Z"
+  },
+  "not_verified": [
+    "ACTUAL_MODEL_ROUND_TRIP",
+    "ACTUAL_BROWSER_POSITIVE_RESTORATION",
+    "OPERATIONAL_IDENTITY_TRUST",
+    "PRODUCTION_GATEWAY_ROUTE",
+    "WORM_AND_SIEM_AUDIT_DELIVERY",
+    "FULL_TC_E2E_003",
+    "FORENSIC_MEMORY_ERASURE"
+  ],
+  "operational_gateway": {
+    "result": "BLOCKED",
+    "approved_port": 8080,
+    "existing_listener_pid": 4612,
+    "existing_service": "OracleXETNSListener",
+    "service_changed": false,
+    "candidate_adr": "ADR-CANDIDATE-023",
+    "candidate_port": 8880,
+    "candidate_approved": false,
+    "candidate_applied": false
+  },
+  "preserved": {
+    "formal_gates": {
+      "PASS": 10,
+      "BLOCKED": 4,
+      "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+    },
+    "console_config_sha256": "b9efe261d3194b978c98980539b9e878b00f6a4153e5fbf8b5f20eea8c77e41b",
+    "work_journal_bytes": 131172,
+    "work_journal_sha256": "9b44c19f0ab2c0c938082c878501b39de8f08a43d1a90bfa811de2fedab2e406",
+    "approved_vmware_model_and_version_pins": true,
+    "previous_fail_records": true,
+    "knowledge_expiry_and_selection": true,
+    "reader_scope_and_expiry": true,
+    "source_verdict_ai_review_action_approval_separation": true
+  }
+}

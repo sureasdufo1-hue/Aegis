@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>안전한 AI 질의 · SOC Gateway</title>
+  <link rel="stylesheet" href="/static/review.css">
+  <script defer src="/static/review.js"></script>
+</head>
+<body>
+  <header class="frame">
+    <div class="heading"><span class="brand">SOC / GATEWAY</span><span class="environment">별도 TLS 보조 화면</span></div>
+    <h1>안전한 AI 질의</h1>
+    <p>가명화된 분석 결과를 먼저 확인하고, 허용된 개인정보만 별도로 복원합니다.</p>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="connection-title">
+      <div class="section-heading"><h2 id="connection-title"><span class="step">01</span>접근 토큰</h2><span id="connection-state" class="badge">토큰 미연결</span></div>
+      <form id="connection-form" method="post" action="/review" autocomplete="off">
+        <label for="access-token">Gateway JWT</label>
+        <p class="help" id="token-help">토큰은 연결 후 입력칸에서 지우며 이 페이지의 메모리에만 유지합니다. 서버가 각 요청의 권한을 확인합니다.</p>
+        <div class="token-line"><input id="access-token" type="password" maxlength="8192" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="token-help"><button id="connect" type="submit" disabled>토큰 연결</button><button id="disconnect" type="button" class="secondary">연결 해제</button></div>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="query-title">
+      <div class="section-heading"><h2 id="query-title"><span class="step">02</span>질의 작성</h2><span class="badge neutral">고정 로컬 모델</span></div>
+      <form id="analysis-form" method="post" action="/review" autocomplete="off">
+        <label for="question">분석할 내용</label>
+        <p class="help" id="question-help">개인정보는 승인 정책에 따라 가명화하고 비밀 정보는 차단합니다. 분석 버튼을 누를 때만 전송하며 입력칸은 즉시 비웁니다.</p>
+        <textarea id="question" rows="5" maxlength="8192" autocomplete="off" spellcheck="false" aria-describedby="question-help"></textarea>
+        <div class="actions"><button id="analyze" type="submit" disabled>가명화 후 분석</button><button id="cancel" type="button" class="secondary">취소하고 민감정보 지우기</button></div>
+      </form>
+    </section>
+    <p id="notice" class="notice" role="status" aria-live="polite">토큰을 연결한 뒤 질의를 작성하세요. 이 화면은 TLS 연결에서만 요청합니다.</p>
+    <section class="panel result" aria-labelledby="masked-title">
+      <div class="section-heading"><h2 id="masked-title"><span class="step">03</span>가명화된 결과</h2><span id="result-state" class="badge neutral">결과 없음</span></div>
+      <p id="model-state" class="help">서버 보고: 모델 실행 미확인 · 독립 검증 아님</p>
+      <pre id="masked-result" tabindex="0" aria-label="가명화된 모델 결과"></pre>
+      <div class="restoration-bar"><p id="restoration-state" class="help">복원할 결과가 없습니다.</p><button id="restore" type="button" class="secondary" disabled>권한 확인 후 원문 한 번 보기</button></div>
+    </section>
+    <section id="plaintext-panel" class="panel plaintext" aria-labelledby="plaintext-title" hidden>
+      <div class="section-heading"><h2 id="plaintext-title">허용된 원문 · 일회 표시</h2><button id="hide-plaintext" type="button" class="secondary">원문 숨기고 지우기</button></div>
+      <pre id="plaintext-result" tabindex="0" aria-label="권한 확인 후 복원된 원문"></pre>
+      <p class="help">가명화 결과와 별도입니다. 이 화면은 복원 원문을 저장하거나 보고서로 내보내지 않습니다.</p>
+    </section>
+    <footer>이 화면의 분석·복원은 사건 판정, AI 초안 검토 또는 운영 조치 승인이 아닙니다.</footer>
+  </main>
+</body>
+</html>

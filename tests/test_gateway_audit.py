@@ -1,4 +1,5 @@
 """Synthetic digest-only gateway audit tests; no model/service/network use."""
+import hashlib
 import json
 import multiprocessing
 import os
@@ -154,3 +155,142 @@ def test_two_processes_have_no_successful_lost_append_and_reopen_releases_lock(t
     assert "OK" in results and len(read(path)) == results.count("OK")
     sink = GatewayAuditLog(path);sink.append(event());sink.close()
     assert len(read(path)) == results.count("OK") + 1
+
+
+def restore_event(**changes):
+    return event(request_id="6d6e54d2-f303-4921-bfe5-1c7b49da1909", route="RESTORE", phase="FINAL",
+        decision="ALLOW", reason_code="GATEWAY_RESTORATION_ALLOWED") | {
+            "related_request_id": "15f58028-cada-4576-8ebd-c268c4776c67"} | changes
+
+
+def test_restore_v2_appends_after_exact_v1_bytes_and_reopens_without_migration(tmp_path):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    original = event(route="CHAT", phase="FINAL", decision="MASK", reason_code="GATEWAY_OUTPUT_MASKED",
+        backend_attempted=True, backend_response_received=True, model_executed=None)
+    sink.append(original)
+    prefix = path.read_bytes()
+    prefix_sha = hashlib.sha256(prefix).hexdigest()
+    sink.append(restore_event(phase="RECEIVED", decision="ATTEMPT", reason_code="GATEWAY_REQUEST_RECEIVED", related_request_id=None))
+    sink.append(restore_event())
+    sink.append(event(route="RAG", phase="FINAL", decision="REJECT", reason_code="GATEWAY_RAG_DENIED"))
+    raw = path.read_bytes()
+    assert raw[:len(prefix)] == prefix and hashlib.sha256(raw[:len(prefix)]).hexdigest() == prefix_sha
+    sink.close()
+    reopened = GatewayAuditLog(path)
+    assert path.read_bytes() == raw
+    rows = read(path)
+    details = [json.loads(row["detail"]) for row in rows]
+    assert [row["schema_version"] for row in details] == [1, 2, 2, 1]
+    assert [len(row) for row in details] == [15, 16, 16, 15]
+    assert details[0] == {"schema_version": 1, "scope": gateway_audit.SCOPE, "event_domain": "AI_SECURITY", **original}
+    assert details[1]["related_request_id"] is None
+    assert details[2]["related_request_id"] == original["request_id"]
+    assert details[2]["request_id"] != details[2]["related_request_id"]
+    assert rows[2]["action"] == "gateway.RESTORE"
+    assert all(details[2][key] is False for key in ("backend_attempted", "backend_response_received", "model_executed"))
+    assert all("related_request_id" not in details[index] for index in (0, 3))
+    reopened.close()
+
+
+@pytest.mark.parametrize("phase,decision,reason", [("RECEIVED", "ATTEMPT", "GATEWAY_REQUEST_RECEIVED"),
+    ("FINAL", "REJECT", "GATEWAY_AUTHENTICATION_FAILED"), ("FINAL", "REJECT", "GATEWAY_RESTORATION_RESOURCE_INVALID"),
+    ("FINAL", "UNAVAILABLE", "GATEWAY_RESTORATION_UNAVAILABLE")])
+def test_restore_authentication_or_resource_failures_may_have_no_original_chat_reference(tmp_path, phase, decision, reason):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    sink.append(restore_event(phase=phase, decision=decision, reason_code=reason, related_request_id=None))
+    detail = json.loads(read(path)[0]["detail"])
+    assert detail["schema_version"] == 2 and detail["related_request_id"] is None
+    assert all(detail[key] is False for key in ("backend_attempted", "backend_response_received", "model_executed"))
+
+
+@pytest.mark.parametrize("changes", [{"related_request_id": None}, {"related_request_id": "not-uuid"},
+    {"related_request_id": "15F58028-CADA-4576-8EBD-C268C4776C67"},
+    {"related_request_id": "15f58028-cada-1576-8ebd-c268c4776c67"}, {"related_request_id": 1},
+    {"backend_attempted": True}, {"backend_attempted": True, "backend_response_received": True},
+    {"backend_attempted": True, "backend_response_received": True, "model_executed": True},
+    {"model_executed": None}, {"backend_attempted": 0}, {"backend_response_received": 0}, {"model_executed": 0},
+    {"raw_token": "SYNTHETIC_PRIVATE_CANARY"}, {"query": "SYNTHETIC_PRIVATE_CANARY"},
+    {"restored_text": "SYNTHETIC_PRIVATE_CANARY"}, {"pii": "SYNTHETIC_PRIVATE_CANARY"},
+    {"vault_key": "SYNTHETIC_PRIVATE_CANARY"}])
+def test_restore_missing_reference_false_execution_flags_or_plaintext_never_reach_log(tmp_path, changes):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    sink.append(event())
+    prefix = path.read_bytes()
+    with pytest.raises(GatewayAuditError) as caught:
+        sink.append(restore_event(**changes))
+    assert str(caught.value) == "GATEWAY_AUDIT_UNAVAILABLE" and caught.value.__context__ is None
+    assert path.read_bytes() == prefix and b"SYNTHETIC_PRIVATE_CANARY" not in path.read_bytes()
+
+
+@pytest.mark.parametrize("route", ["INSPECT", "CHAT", "RAG"])
+def test_related_request_id_cannot_expand_existing_route_v1_schema(tmp_path, route):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    with pytest.raises(GatewayAuditError):
+        sink.append(event(route=route, related_request_id=None))
+    assert path.read_bytes() == b""
+
+
+def test_restore_event_requires_the_new_link_key_even_when_resource_is_unknown(tmp_path):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    value = restore_event(phase="FINAL", decision="REJECT", related_request_id=None)
+    del value["related_request_id"]
+    with pytest.raises(GatewayAuditError):
+        sink.append(value)
+    assert path.read_bytes() == b""
+
+
+@pytest.mark.parametrize("corruption", ["restore-as-v1", "legacy-as-v2", "restore-missing-reference", "extra-raw-key", "null-allowed-reference",
+    "restore-claims-model", "unknown-version", "bool-version"])
+def test_mixed_schema_parser_rejects_invalid_version_route_or_restore_contract_without_rewriting(tmp_path, corruption):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    sink.append(event())
+    sink.append(restore_event())
+    rows = read(path)
+    detail = json.loads(rows[1]["detail"])
+    if corruption == "restore-as-v1":
+        detail["schema_version"] = 1
+    elif corruption == "legacy-as-v2":
+        detail["route"] = "CHAT"
+        rows[1]["action"] = "gateway.CHAT"
+    elif corruption == "restore-missing-reference":
+        del detail["related_request_id"]
+    elif corruption == "extra-raw-key":
+        detail["raw"] = "SYNTHETIC_PRIVATE_CANARY"
+    elif corruption == "null-allowed-reference":
+        detail["related_request_id"] = None
+    elif corruption == "restore-claims-model":
+        detail.update(backend_attempted=True, backend_response_received=True, model_executed=True)
+    elif corruption == "unknown-version":
+        detail["schema_version"] = 3
+    else:
+        detail["schema_version"] = True
+    rows[1]["detail"] = gateway_audit._encode(detail).decode("ascii")
+    invalid = b"".join(gateway_audit._encode(row) + b"\n" for row in rows)
+    path.write_bytes(invalid)
+    for call in (lambda: GatewayAuditLog(path), lambda: sink.append(event())):
+        with pytest.raises(GatewayAuditError, match="^GATEWAY_AUDIT_UNAVAILABLE$"):
+            call()
+        assert path.read_bytes() == invalid
+
+
+def test_restore_append_fsync_error_is_not_success_and_does_not_truncate_prior_rows(tmp_path, monkeypatch):
+    path = tmp_path / "gateway.jsonl"
+    sink = GatewayAuditLog(path)
+    sink.append(event())
+    prefix = path.read_bytes()
+
+    def failed_fsync(_fd):
+        raise OSError("SYNTHETIC_PRIVATE_CANARY")
+
+    monkeypatch.setattr(gateway_audit.os, "fsync", failed_fsync)
+    with pytest.raises(GatewayAuditError) as caught:
+        sink.append(restore_event())
+    assert str(caught.value) == "GATEWAY_AUDIT_UNAVAILABLE" and caught.value.__context__ is None
+    assert path.read_bytes().startswith(prefix)
+    assert b"SYNTHETIC_PRIVATE_CANARY" not in path.read_bytes()

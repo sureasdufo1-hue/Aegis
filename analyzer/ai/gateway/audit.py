@@ -24,6 +24,8 @@ _EVENT = {"request_id", "route", "phase", "decision", "reason_code", "subject_sh
           "tenant_sha256", "content_sha256", "content_bytes", "backend_attempted",
           "backend_response_received", "model_executed"}
 _DETAIL = _EVENT | {"schema_version", "scope", "event_domain"}
+_RESTORE_EVENT = _EVENT | {"related_request_id"}
+_RESTORE_DETAIL = _DETAIL | {"related_request_id"}
 _HASH = re.compile(r"[a-f0-9]{64}\Z")
 _CODE = re.compile(r"[A-Z][A-Z0-9_]{0,63}\Z")
 
@@ -47,9 +49,11 @@ def _uuid(value):
 
 
 def _event(value):
-    _need(type(value) is dict and set(value) == _EVENT)
+    _need(type(value) is dict)
+    restoring = value.get("route") == "RESTORE"
+    _need(set(value) == (_RESTORE_EVENT if restoring else _EVENT))
     _uuid(value["request_id"])
-    _need(type(value["route"]) is str and value["route"] in {"INSPECT", "CHAT", "RAG"} and
+    _need(type(value["route"]) is str and value["route"] in {"INSPECT", "CHAT", "RAG", "RESTORE"} and
           type(value["phase"]) is str and value["phase"] in {"RECEIVED", "INPUT", "DISPATCH", "OUTPUT", "FINAL"} and
           type(value["decision"]) is str and value["decision"] in {"ALLOW", "MASK", "BLOCK", "REJECT", "UNAVAILABLE", "ATTEMPT"} and
           type(value["reason_code"]) is str and _CODE.fullmatch(value["reason_code"]) is not None)
@@ -63,6 +67,14 @@ def _event(value):
     _need(value["model_executed"] is not True or
           value["backend_attempted"] and value["backend_response_received"])
     _need(value["backend_attempted"] or value["model_executed"] is False)
+    if restoring:
+        _need(value["backend_attempted"] is False and value["backend_response_received"] is False and
+              value["model_executed"] is False)
+        related = value["related_request_id"]
+        if related is not None:
+            _uuid(related)
+        if value["phase"] == "FINAL" and value["decision"] == "ALLOW":
+            _need(related is not None)
     return dict(value)
 
 
@@ -89,10 +101,12 @@ class _GatewayFile(InspectionAuditLog):
             occurred = datetime.fromisoformat(outer["timestamp"])
             _need(occurred.tzinfo is not None and occurred.utcoffset() == UTC.utcoffset(occurred))
             detail = decode_json_object(outer["detail"].encode("utf-8"))
-            _need(set(detail) == _DETAIL and type(detail["schema_version"]) is int and
-                  detail["schema_version"] == 1 and detail["scope"] == SCOPE and
+            _need(type(detail.get("schema_version")) is int and detail["scope"] == SCOPE and
                   detail["event_domain"] == "AI_SECURITY")
-            event = _event({key: detail[key] for key in _EVENT})
+            version = detail["schema_version"]
+            _need((version == 1 and set(detail) == _DETAIL and detail["route"] != "RESTORE") or
+                  (version == 2 and set(detail) == _RESTORE_DETAIL and detail["route"] == "RESTORE"))
+            event = _event({key: detail[key] for key in (_RESTORE_EVENT if version == 2 else _EVENT)})
             _need(outer["type"] == "AI_ACTION" and outer["actor"] == "authenticated-ai-gateway" and
                   outer["action"] == "gateway." + event["route"] and outer["result"] == event["decision"])
             ids.add(outer["id"])
@@ -152,7 +166,8 @@ class GatewayAuditLog:
                     with os.fdopen(os.open(store.path, flags), "r+b", buffering=0) as stream:
                         prior, records, prior_identity = store._read(stream)
                         _need(len(records) < MAX_RECORDS)
-                        detail = {"schema_version": 1, "scope": SCOPE, "event_domain": "AI_SECURITY", **event}
+                        detail = {"schema_version": 2 if event["route"] == "RESTORE" else 1,
+                            "scope": SCOPE, "event_domain": "AI_SECURITY", **event}
                         outer = AuditLogRecord(id=str(uuid.uuid4()), timestamp=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
                             type="AI_ACTION", actor="authenticated-ai-gateway", action="gateway." + event["route"],
                             result=event["decision"], detail=_encode(detail).decode("ascii"))

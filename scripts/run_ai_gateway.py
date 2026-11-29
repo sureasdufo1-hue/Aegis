@@ -22,6 +22,7 @@ def load_gateway(path):
     from analyzer.ai.gateway.audit import GatewayAuditLog
     from analyzer.ai.gateway.auth import JwtTrust
     from analyzer.ai.gateway.rag import GatewayDocumentPolicy, GatewayRagService
+    from analyzer.ai.gateway.restoration import RestorationStore
     from analyzer.ai.rag.knowledge_store import KnowledgeAdmission, KnowledgeStore
     from dashboard.bootstrap import _local_path, _read_file
 
@@ -40,7 +41,8 @@ def load_gateway(path):
         need(type(value) is dict and set(value) == set(keys))
 
     data = json.loads(_read_file(path, 65536).decode("utf-8-sig"), object_pairs_hook=unique)
-    fields(data, {"schema_version", "jwt", "audit_log", "tls", "rag", "allowed_chat_roles", "owned_model"})
+    required = {"schema_version", "jwt", "audit_log", "tls", "rag", "allowed_chat_roles", "owned_model"}
+    need(type(data) is dict and required <= set(data) <= required | {"restoration"})
     need(type(data["schema_version"]) is int and data["schema_version"] == 1)
     jwt = data["jwt"]
     fields(jwt, {"issuer", "audience", "key_file", "key_sha256", "allowed_roles", "max_token_lifetime_seconds"})
@@ -80,11 +82,21 @@ def load_gateway(path):
         model = {"output_directory": _local_path(model["output_directory"]),
                  "max_generate_requests": model["max_generate_requests"]}
         need(model["output_directory"].is_dir())
+    restoration = None
+    if data.get("restoration") is not None:
+        cfg = data["restoration"]
+        fields(cfg, {"ttl_seconds", "max_sessions", "allowed_roles"})
+        need(type(cfg["allowed_roles"]) is list and
+             len(set(cfg["allowed_roles"])) == len(cfg["allowed_roles"]))
+        roles = frozenset(cfg["allowed_roles"])
+        need(roles <= trust.allowed_roles)
+        restoration = RestorationStore(ttl_seconds=cfg["ttl_seconds"],
+            max_sessions=cfg["max_sessions"], allowed_roles=roles)
     # Audit creation is the last configuration operation, after all validation.
     audit = GatewayAuditLog(_local_path(data["audit_log"]))
     return {"factory": create_gateway, "trust": trust, "audit": audit, "rag": rag,
             "allowed_chat_roles": chat_roles, "certificate": certificate, "private_key": private_key,
-            "owned_model": model}
+            "owned_model": model, "restoration": restoration}
 
 
 def main(argv=None):
@@ -104,8 +116,12 @@ def main(argv=None):
                 provider = stack.enter_context(make_provider_session(cfg["output_directory"],
                     max_generate_requests=cfg["max_generate_requests"])())
                 backend = OwnedOllamaBackend(provider)
+            if selected["restoration"] is not None:
+                # Destroy memory keys before the potentially slower model cleanup.
+                stack.callback(selected["restoration"].close)
             application = selected["factory"](trust=selected["trust"], audit=audit, rag=selected["rag"],
-                backend=backend, allowed_chat_roles=selected["allowed_chat_roles"])
+                backend=backend, allowed_chat_roles=selected["allowed_chat_roles"],
+                restoration=selected["restoration"])
             import uvicorn
             cfg = uvicorn.Config(application, host="127.0.0.1", port=8080, lifespan="off", workers=1,
                 access_log=False, log_level="warning", proxy_headers=False, server_header=False,

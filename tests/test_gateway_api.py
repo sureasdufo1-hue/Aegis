@@ -101,7 +101,8 @@ def test_mask_is_new_payload_and_only_issued_tokens_can_leave_without_plaintext(
         json=chat_body("이 이메일을 참고하세요: " + synthetic), headers=headers())
     audit.close()
     assert response.status_code == 200 and response.json()["model_executed"] is False
-    assert response.json()["inspection"] == {"input_decision": "MASK", "restoration_permitted": False}
+    assert response.json()["inspection"] == {"input_decision": "MASK", "restoration_permitted": False,
+                                             "restoration": None}
     assert len(backend.calls) == 1 and synthetic not in backend.calls[0][0]
     assert "[PII_EMAIL_1]" in backend.calls[0][0] and synthetic.encode() not in path.read_bytes()
     assert synthetic not in response.text and response.headers["cache-control"] == "no-store"
