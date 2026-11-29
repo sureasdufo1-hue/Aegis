@@ -1,11 +1,9 @@
-"""
-Unit & Infrastructure Validation Tests for Phase ELK-1 / ELK-2
-Validates:
-1. docker-compose.elk.yml structure, image pinning (8.17.3), port isolation (9201/5602)
-2. elasticsearch.yml configuration, single-node discovery, security parameters
-3. .env.elk.example structure and safety (no raw credentials)
-4. docs/elk architecture and design documentation completeness
-5. Port collision absence with Wazuh (wazuh 9200/5601 vs elk 9201/5602)
+"""Legacy source preservation plus current offline draft/local API contracts.
+
+The 8.17.3 Compose/config/pipeline assertions preserve historical source only;
+they neither authorize activation nor prove safe configuration or native PASS.
+Current 8.19.20 reader details are tested in test_elk_reader_contract.py. Source
+presence does not attest a running container, license, ingestion or dashboard.
 """
 
 from pathlib import Path
@@ -119,7 +117,8 @@ def test_elk_documentation_specifications_presence():
 
 
 def test_wazuh_vs_elk_port_matrix_non_interference():
-    wazuh_compose = REPO_ROOT / "infrastructure" / "docker" / "docker-compose.wazuh.yml"
+    # The legacy path delegates to this single canonical source through Compose include.
+    wazuh_compose = REPO_ROOT / "wazuh" / "docker" / "docker-compose.yml"
     elk_compose = REPO_ROOT / "infrastructure" / "elk" / "docker-compose.elk.yml"
 
     assert wazuh_compose.exists()
@@ -288,19 +287,27 @@ def test_ilm_policy_and_verification_script():
 
 
 def test_kibana_dashboard_and_provisioning_script():
+    """Offline saved-object drafts cannot enrich or update Elasticsearch logs."""
+    import runpy
+
     script_path = REPO_ROOT / "infrastructure" / "elk" / "scripts" / "provision_kibana_dashboard.py"
     assert script_path.exists(), "provision_kibana_dashboard.py must exist"
 
     content = script_path.read_text(encoding="utf-8")
-    assert "soc-unified-logs" in content
-    assert "soc-unified-threat-dashboard" in content
-    assert "soc-threat-event-feed" in content
-    assert "soc-lens-module-dist" in content
-    assert "soc-lens-technique-donut" in content
-    assert "soc-lens-severity-dist" in content
-    assert "soc-map-global-threats" in content
-    assert "soc-lens-top-countries-hbar" in content
-    assert "source.geo.location" in content
+    assert "_update_by_query" not in content
+    assert "source.geo.location" not in content
+    module = runpy.run_path(str(script_path), run_name="offline_kibana_source_test")
+    unconfigured = module["build_draft"]("SYNTHETIC")
+    assert unconfigured["query_ready"] is False
+    assert all(panel["status"] == "FIELD_UNAVAILABLE" for panel in unconfigured["panels"])
+    draft = module["build_draft"]("SYNTHETIC", fields=module["FIELD_TYPES"])
+    assert draft["stream"] == "logs-wazuh.alert-default"
+    assert draft["time_field"] == "event.ingested" and draft["provenance"] == "SYNTHETIC"
+    dashboard = next(obj for obj in draft["objects"] if obj["type"] == "dashboard")
+    import json
+
+    assert len(json.loads(dashboard["attributes"]["panelsJSON"])) == 6
+    assert dashboard["attributes"]["refreshInterval"]["pause"] is True
 
 
 def test_correlation_rules_and_eql_queries():
@@ -318,44 +325,58 @@ def test_correlation_rules_and_eql_queries():
     assert "T1078" in content
 
 
-def test_fastapi_elk_endpoints():
+def test_fastapi_elk_endpoints(monkeypatch):
+    """Only route forwarding/no-store is tested; synthetic functions do no IO."""
     from fastapi.testclient import TestClient
-    from dashboard.app import app
+    import dashboard.app as api
 
-    client = TestClient(app)
+    calls = []
+    fixtures = {
+        "get_elk_cluster_health": {"status": "CONNECTED", "cluster_status": "UNKNOWN"},
+        "get_elk_stats": {"status": "CONNECTED", "total_documents": 0},
+        "get_elk_events": {"status": "CONNECTED", "total": 0, "count": 0, "events": []},
+        "get_elk_timeline": {"status": "CONNECTED", "total": 0, "timeline": []},
+    }
+    def stub(name):
+        def selected(**kwargs):
+            calls.append((name, kwargs))
+            return fixtures[name]
+        return selected
+    for name in fixtures:
+        monkeypatch.setattr(api, name, stub(name))
+    client = TestClient(api.app, base_url="http://127.0.0.1:8878", client=("127.0.0.1", 50000))
+    for path, name in (("health", "get_elk_cluster_health"), ("stats", "get_elk_stats"),
+                       ("events?limit=5", "get_elk_events"), ("timeline/10.77.20.20", "get_elk_timeline")):
+        result = client.get("/api/elk/" + path)
+        assert result.status_code == 200 and result.json() == fixtures[name]
+        assert result.headers["cache-control"] == "no-store"
+    assert calls[2][1]["limit"] == 5 and calls[2][1]["provenance"] is None
+    assert calls[3][1]["ip"] == "10.77.20.20"
+    before = len(calls)
+    assert client.get("/api/elk/events?unknown=value").status_code == 400
+    assert client.get("/api/elk/events?limit=1&limit=2").status_code == 400
+    assert client.get("/api/elk/health", headers={"Origin": "https://example.invalid"}).status_code == 403
+    remote = TestClient(api.app, base_url="http://127.0.0.1:8878", client=("10.77.20.20", 50001))
+    assert remote.get("/api/elk/health").status_code == 403
+    assert len(calls) == before
 
-    # 1. Health check endpoint
-    res_health = client.get("/api/elk/health")
-    assert res_health.status_code == 200
-    data_h = res_health.json()
-    assert data_h.get("cluster_status") == "GREEN"
-    assert "kibana_dashboard_url" in data_h
 
-    # 2. Stats endpoint
-    res_stats = client.get("/api/elk/stats")
-    assert res_stats.status_code == 200
-    data_s = res_stats.json()
-    assert data_s.get("total_documents", 0) >= 40
-    assert "modules" in data_s
-    assert "suricata" in data_s["modules"]
+def test_elk_unavailable_is_not_reported_as_green():
+    from fastapi.testclient import TestClient
+    import dashboard.app as api
+    import dashboard.elk_client as elk
 
-    # 3. Events endpoint
-    res_events = client.get("/api/elk/events?limit=5")
-    assert res_events.status_code == 200
-    data_e = res_events.json()
-    assert data_e.get("count") == 5
-    assert len(data_e.get("events", [])) == 5
-    first_event = data_e["events"][0]
-    assert "module" in first_event
-    assert "timestamp" in first_event
-
-    # 4. Timeline endpoint
-    res_timeline = client.get("/api/elk/timeline/10.77.20.20")
-    assert res_timeline.status_code == 200
-    data_t = res_timeline.json()
-    assert data_t.get("ip") == "10.77.20.20"
-    assert data_t.get("total", 0) >= 15
-    assert len(data_t.get("modules", [])) >= 3
+    elk.configure_elk_reader(None)
+    client = TestClient(api.app, base_url="http://127.0.0.1:8878", client=("127.0.0.1", 50000))
+    result = client.get("/api/elk/health")
+    assert result.status_code == 503
+    data = result.json()
+    assert data["status"] == "UNAVAILABLE" and data["cluster_status"] == "UNKNOWN"
+    assert data["nodes"] is None and data["kibana"]["available"] is None
+    for path, total in (("events", "total"), ("stats", "total_documents"), ("timeline/10.77.20.20", "total")):
+        result = client.get("/api/elk/" + path)
+        assert result.status_code == 503 and result.json()[total] is None
+        assert result.headers["cache-control"] == "no-store"
 
 
 def test_elk_final_release_gate_script():

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_NOT_APPLIED",
+  "scope": "ROLE_DESCRIPTORS_REQUIRE_OBSERVED_BINDING_AND_NATIVE_PRIVILEGE_TESTS",
+  "writer": {
+    "cluster": [
+      "monitor"
+    ],
+    "indices": [
+      {
+        "names": [
+          "logs-wazuh.alert-default",
+          "logs-wazuh.ingest_error-default"
+        ],
+        "privileges": [
+          "create_doc",
+          "view_index_metadata"
+        ],
+        "allow_restricted_indices": false
+      }
+    ]
+  },
+  "reader": {
+    "cluster": [],
+    "indices": [
+      {
+        "names": [
+          "REPLACE_WITH_REVIEWED_EXACT_BACKING_INDEX"
+        ],
+        "privileges": [
+          "read",
+          "view_index_metadata"
+        ],
+        "field_security": {
+          "grant": [
+            "@timestamp",
+            "event.id",
+            "event.module",
+            "event.dataset",
+            "event.action",
+            "event.ingested",
+            "rule.id",
+            "source.ip",
+            "source.port",
+            "destination.ip",
+            "destination.port",
+            "network.transport",
+            "wazuh.rule.level",
+            "wazuh.agent.id",
+            "wazuh.agent.name",
+            "wazuh.manager.name",
+            "aegis.source_id",
+            "aegis.provenance",
+            "aegis.source_record_sha256",
+            "aegis.source_record_bytes",
+            "aegis.source_binding_id",
+            "aegis.profile_sha256",
+            "aegis.ingest_mode"
+          ]
+        },
+        "allow_restricted_indices": false
+      }
+    ]
+  },
+  "reader_role_and_user": "Choose explicit non-default private identities; do not give this reader Kibana administrative privileges.",
+  "kibana_ui": "Prepare separate space-scoped privileges after the dedicated space exists; no superuser in the UI or application.",
+  "limits": [
+    "A role declaration is not effective grants/FLS evidence.",
+    "The placeholder must be replaced only with actual reviewed concrete backing identity.",
+    "Basic does not satisfy the existing FLS requirement; no automatic Trial or downgrade."
+  ]
+}

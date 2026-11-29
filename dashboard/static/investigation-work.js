@@ -39,9 +39,9 @@
         const links = node("div", "iw-actions");
         if (source.subject_type === "observation") {
             const scope = source.native_facts.observation.source_scope;
-            const service = scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = scope === "MANAGER_SSH_AUTH_METADATA_ONLY";
-            const link = button(authentication ? "인증 수집 로그 보기" : service ? "서비스 수집 로그 보기" : "현재 수신 목록 보기", "source-observation"); link.removeAttribute("data-work-action");
-            link.setAttribute("data-view", service || authentication ? "collection" : "overview"); links.append(link);
+            const service = scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = scope === "MANAGER_SSH_AUTH_METADATA_ONLY", elk = scope === "ELK_WAZUH_ALERT_METADATA_ONLY";
+            const link = button(elk ? "ELK 수집 자료 보기" : authentication ? "인증 수집 로그 보기" : service ? "서비스 수집 로그 보기" : "현재 수신 목록 보기", "source-observation"); link.removeAttribute("data-work-action");
+            link.setAttribute("data-view", service || authentication || elk ? "collection" : "overview"); links.append(link);
         } else if (source.subject_type === "case") {
             const link = button("원 사례 조사 열기", "source-case"); link.removeAttribute("data-work-action"); link.setAttribute("data-case-id", source.subject_id); links.append(link);
         } else {
@@ -64,7 +64,7 @@
         if (source.subject_type === "observation") {
             section.append(notice("미검토 수신 기록의 조사 접수입니다. 식별 해시는 중복 접수용이며 원천 인증·실측 승인·침해 확정이 아닙니다."));
             const observation = source.native_facts.observation, metadata = node("dl", "iw-facts");
-            const service = observation.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY";
+            const service = observation.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY", elk = observation.source_scope === "ELK_WAZUH_ALERT_METADATA_ONLY";
             const labels = {index: "원천 index", document_id: "Document ID", manager_alert_id: "Manager 경보 ID",
                 manager_timestamp: "Manager 수신 시각", timestamp: "원천 발생 시각", agent_id: "Agent ID", agent_name: "Agent 이름",
                 rule_id: "Wazuh 규칙", native_level: "원문 level", signature: "탐지 내용", sid: "IDS SID", rev: "규칙 rev",
@@ -76,12 +76,16 @@
                 Object.assign(labels, {manager_name: "Manager 이름", identity_basis: "원천 식별 범위", agent_ip: "Agent 등록 주소 · 목적 IP와 별도",
                     location: "수집 경로", decoder: "디코더", auth_outcome: "Wazuh 인증 분류", outcome_authority: "분류 주체·범위", user_ref: "원천 내 계정 참조 SHA-256"});
             }
+            if (elk) Object.assign(labels, {index: "Elasticsearch backing index", manager_timestamp: "Manager 경보 기록 시각 · 발생시각 아님",
+                elk_ingested_at: "ELK 수신 시각", event_id: "ELK event ID", source_declared_provenance: "선언 출처 · 원천 승인과 별도",
+                source_record_sha256: "원 레코드 SHA-256", source_binding_id: "수집 원천 결속", profile_sha256: "수집 프로필 SHA-256"});
             for (const [key, label] of Object.entries(labels)) {
                 const value = observation[key];
                 metadata.append(node("dt", "", label), node("dd", "", value === null || value === undefined ? "미제공" :
                     authentication && key === "auth_outcome" ? `${value === "SUCCESS" ? "성공" : "실패"} 분류 · Wazuh` : String(value).slice(0, 2048)));
             }
-            section.append(metadata, node("p", "iw-caption", authentication ?
+            section.append(metadata, node("p", "iw-caption", elk ?
+                "ELK metadata 사본입니다. Wazuh Indexer 원 문서·원 Manager ID·네트워크 발생시각·탐지 SID·PCAP는 미제공입니다. 선언 출처는 원천 실측 승인·침해 판정·AI 검토·조치 승인이 아닙니다." : authentication ?
                 "Agent002의 sshd 인증 분류 metadata입니다. 성공·실패는 Wazuh 규칙의 분류이며 침해·정탐·브루트포스 판정이 아닙니다. 계정 원문 대신 원천 범위의 SHA 참조만 보존하며 다른 원천의 같은 사람을 뜻하지 않습니다. Indexer 문서·원천 발생 시각·패킷·현재 자산 신원은 미확인입니다." : service ?
                 "Agent002의 정보성 웹 서비스 수집 metadata입니다. Manager 식별자만 보존하며 Indexer 문서·원천 발생 시각·패킷·자산 신원·침해는 미확인입니다." :
                 `${observation.synthetic_marker_present ? "합성 표식 있음" : "합성 표식 미관찰 · 실측 미확인"} · ${observation.unknown_marker_present ? "미확인 표식 있음" : "원천 미검토"}`));

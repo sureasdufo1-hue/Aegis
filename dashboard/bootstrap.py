@@ -78,7 +78,7 @@ def load_config(path):
 
     try:
         config = json.loads(_read_file(path, 65536).decode("utf-8-sig"), object_pairs_hook=unique)
-        _need(type(config) is dict and CONFIG_KEYS <= set(config) <= CONFIG_KEYS | {"indexer_reader", "observation_briefing_directory", "observation_feedback_directory", "asset_runtime_observations", "inspection_audit_log"} and
+        _need(type(config) is dict and CONFIG_KEYS <= set(config) <= CONFIG_KEYS | {"indexer_reader", "observation_briefing_directory", "observation_feedback_directory", "asset_runtime_observations", "inspection_audit_log", "elk_reader"} and
               type(config["schema_version"]) is int and config["schema_version"] == 1 and
               type(config["port"]) is int and 1024 <= config["port"] <= 65535)
         _absolute_path(config["docker_executable"])
@@ -165,6 +165,9 @@ def configure_host_console(config_path):
     """Configure the existing app without any service probe or model session."""
     config = load_config(config_path)
     os.environ["LLM_PROVIDER"] = ""
+    from dashboard.elk_client import configure_elk_reader
+
+    configure_elk_reader(None)
     api = importlib.import_module("dashboard.app")
     _reset_optional(api)
     api.configure_collection_logs(None)
@@ -267,12 +270,23 @@ def configure_host_console(config_path):
             api.configure_inspection_audit(None, required=True)
             states["inspection_audit"] = "UNAVAILABLE"
             failures["inspection_audit"] = "OPTIONAL_INSPECTION_AUDIT_UNAVAILABLE"
+    if config.get("elk_reader") is not None:
+        states["elk_reader"] = "UNAVAILABLE"
+        try:
+            from dashboard.host_elk import load_host_elk
+
+            configure_elk_reader(load_host_elk(config["elk_reader"]))
+            states["elk_reader"] = "CONFIGURED"
+        except (OSError, ValueError, TypeError):
+            configure_elk_reader(None)
+            failures["elk_reader"] = "OPTIONAL_ELK_READER_UNAVAILABLE"
     status = {"schema_version": 1, "scope": "HOST_CONSOLE_CONFIGURATION_ONLY", "host": "127.0.0.1",
               "port": config["port"], "capabilities": states, "errors": failures,
               "registered_cases_configured": api._CONSOLE_RETAINED_CASES is not None,
               "integrated_assets_configured": api._INTEGRATED_ASSET_REGISTRY is not None,
               "indexer_reader_configured": states["indexer_reader"] == "CONFIGURED",
               "indexer_reader_review_expires_at": reader_expiry, "indexer_reader_indices": reader_indices,
+              "elk_reader_configured": states.get("elk_reader") == "CONFIGURED",
               "ai_generation_enabled": False,
               "model_started": False, "runtime_verified": False,
               "private_directory_scope": "OPERATOR_SELECTED_NOT_AN_ACL_ATTESTATION"}

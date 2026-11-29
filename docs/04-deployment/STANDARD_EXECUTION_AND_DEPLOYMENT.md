@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+[ELK 첫 실측 실행](ELK_SOC_ACTIVATION_EXECUTION_2026-11-29.md)은 별도 [approved profile](../../infrastructure/elk/approved-profile/README.md)과 ADR024/025를 따른다. ES/Kibana/Logstash8.19.20·localhost HTTPS9201/5602·Wazuh 경보 메타데이터 한 경로이며, 표준8878은 선택 `elk_reader: {path,sha256}`로만 연결한다. 생략/null은 기본 off이고 계정/CA/정확 backing·기간/만료를 private 입력으로 지정한다. 초기 창 종료 후 새3종은 정지·볼륨 보존 상태다. 현재 코드는 원 구성 그대로8878에 재실행했고 실제 ELK 기본 off/503·total=null을 확인했다. 준비된 별도 ELK private 구성으로 활성 전환은 실행하지 않았다. 옛 `infrastructure/elk/scripts/start_elk.ps1` 및8.17.3 Compose는 현재 실행 경로가 아니다. 조회 실패를0건으로 처리하거나 새 창 승인 없이 재기동하지 않는다.
+
 [HEAD 소스 전달](HEAD_SOURCE_DELIVERY_EXECUTION_2026-11-29.md)은 기존 자산 대조 시험의 미등록 의존3개를 복구하고 별도 사본의100회귀·기본 CLI 읽기만 확인했다. [승인 계약·최소 gate 근거 전달](APPROVED_CONTRACT_EVIDENCE_DELIVERY_2026-11-29.md)은 기존 ADR014~017과 현재 원장·선택 공개 근거를 원 bytes로 전달한다. 현재10 PASS/4 BLOCKED와 과거 사본·이전 FAIL은 유지하며 전체 재현성·E2E·Release 완료로 확대하지 않는다.
 
 [인증된 AI Gateway 실행](AUTHENTICATED_GATEWAY_EXECUTION_2026-11-29.md)은 별도 `scripts/run_ai_gateway.py --config C:\OPERATOR_PRIVATE\ai-gateway.private.json`을 제공한다. 명시한 JWT 신뢰/문서 ACL·private 감사·TLS 구성으로만 동작하며 기본 모델 off다. 기존8878 콘솔의 로컬 검토·provider 연결을 자동으로 Gateway 인증·운영 승인으로 바꾸지 않는다. 승인8080의 현재 bind 거부는 [DESIGN-ISSUE-018](../02-architecture/DESIGN-ISSUE-018-AI-GATEWAY-PORT-ADMISSION.md)을 따른다. 임시 TLS 합성 시험은 운영8080·실제 모델·전면 우회 차단·SIEM/WORM 인수가 아니다.

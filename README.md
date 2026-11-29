@@ -1,5 +1,7 @@
 # 🛡️ Aegis SOC Detection & Monitoring Lab
-### Enterprise Dual-IDS (Suricata 8 & Snort 3), Wazuh 4.x SIEM, Hyper-V 3-Zone Isolation & AI-Assisted Incident Triage
+### Dual-IDS (Suricata 8 & Snort 3), Wazuh SIEM, VMware Workstation 3-Zone Lab & AI-Assisted Investigation
+
+> **ELK 첫 실측 연결 (2026-11-29):** 승인8.19.20 3종과 전용 bridge를 적용해 Manager 경보5개→Logstash→ES의 SHA·ID·시각·원 규칙 일치, 제한 reader/FLS, Kibana8객체를 확인했습니다([실행](docs/04-deployment/ELK_SOC_ACTIVATION_EXECUTION_2026-11-29.md)·[ELK001](evidence/EV-ELK-001/metadata.md)). 초기 관측 종료로 새3서비스는 정지했고 볼륨은 보존했습니다. source NOT_VERIFIED·침해 UNRESOLVED·이전 FAIL·정식10/4를 유지하며 실제 화면·업무 접수·지속 운영은 미인수입니다.
 
 [![CI Pipeline](https://github.com/sureasdufo1-hue/Aegis/actions/workflows/ci.yml/badge.svg)](https://github.com/sureasdufo1-hue/Aegis/actions/workflows/ci.yml)
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-brightgreen.svg?logo=github)](https://sureasdufo1-hue.github.io/Aegis/)

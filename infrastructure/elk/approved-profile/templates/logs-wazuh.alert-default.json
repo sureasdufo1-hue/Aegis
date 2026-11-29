@@ -1,0 +1,217 @@
+{
+  "index_patterns": [
+    "logs-wazuh.alert-default"
+  ],
+  "priority": 600,
+  "data_stream": {},
+  "template": {
+    "settings": {
+      "index.number_of_shards": 1,
+      "index.number_of_replicas": 0,
+      "index.refresh_interval": "5s"
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "_meta": {
+        "contract": "WAZUH_ALERT_METADATA_FRAGMENT_V1",
+        "status": "CANDIDATE_NATIVE_NOT_VERIFIED",
+        "raw_storage": "HASH_ONLY"
+      },
+      "properties": {
+        "@timestamp": {
+          "type": "date",
+          "format": "strict_date_optional_time_nanos"
+        },
+        "event": {
+          "type": "object",
+          "dynamic": "strict",
+          "properties": {
+            "id": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "module": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "dataset": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "kind": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "category": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "ingested": {
+              "type": "date",
+              "format": "strict_date_optional_time_nanos"
+            }
+          }
+        },
+        "rule": {
+          "type": "object",
+          "dynamic": "strict",
+          "properties": {
+            "id": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        },
+        "wazuh": {
+          "type": "object",
+          "dynamic": "strict",
+          "properties": {
+            "timestamp": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "rule": {
+              "type": "object",
+              "dynamic": "strict",
+              "properties": {
+                "level": {
+                  "type": "integer",
+                  "coerce": false
+                }
+              }
+            },
+            "agent": {
+              "type": "object",
+              "dynamic": "strict",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "name": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "ip": {
+                  "type": "ip"
+                }
+              }
+            },
+            "manager": {
+              "type": "object",
+              "dynamic": "strict",
+              "properties": {
+                "name": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                }
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "dynamic": "strict",
+          "properties": {
+            "ip": {
+              "type": "ip"
+            },
+            "port": {
+              "type": "integer",
+              "coerce": false
+            }
+          }
+        },
+        "destination": {
+          "type": "object",
+          "dynamic": "strict",
+          "properties": {
+            "ip": {
+              "type": "ip"
+            },
+            "port": {
+              "type": "integer",
+              "coerce": false
+            }
+          }
+        },
+        "aegis": {
+          "type": "object",
+          "dynamic": "strict",
+          "properties": {
+            "source_id": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "source_binding_id": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "provenance": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "ingest_mode": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "profile_sha256": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "source_record_sha256": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "source_framing": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "raw_storage_policy": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "contract": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "source_review": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "incident_verdict": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "timestamp_role": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "omitted_fields": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "error_codes": {
+              "type": "keyword",
+              "ignore_above": 256
+            },
+            "source_record_bytes": {
+              "type": "long",
+              "coerce": false
+            },
+            "unified_event": {
+              "type": "boolean"
+            },
+            "counts_as_accepted_alert": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "_meta": {
+    "scope": "ADR024_REVIEW_CANDIDATE",
+    "not_full_unified_event": true
+  }
+}

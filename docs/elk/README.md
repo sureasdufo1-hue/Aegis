@@ -1,7 +1,10 @@
 # 🛡️ SOC Detection & Monitoring Lab — ELK Stack Architecture Index
 
 > **Master Guide**: Central Security Data, Search, Threat Hunting & Correlation Layer  
-> **Status**: `IMPLEMENTATION COMPLETE` (All 14 Phases & 8 Critical Release Gates Passed)  
+> **Status**: `IMPLEMENTATION IN PROGRESS` — 승인된8.19.20 첫 실측에서 Manager→Logstash→ES 선택5행 전달과 제한 reader·Kibana8객체를 확인했다. 승인 초기 관측 종료로 현재3서비스는 정지했고 볼륨은 보존했다. 실제 화면·Discover·업무 접수·지속 운영은 미인수다.
+
+
+현재 실행은 승인된 [ADR024](../02-architecture/ADR-024-ELK-SOC-ACTIVATION.md)·[ADR025](../02-architecture/ADR-025-ELK-HOST-PUBLISHING.md), [새 profile](../../infrastructure/elk/approved-profile/README.md), [실행 보고서](../04-deployment/ELK_SOC_ACTIVATION_EXECUTION_2026-11-29.md)를 따른다. 옛 bootstrap은 실행을 거부하며 provisioner의 임의 지리정보·원문 update 기능은 제거했다. 아래8.17.3 설계/HTTP 링크/검증 스크립트 목록은 **역사 참고**이며 현재 배포 진입점·인수 근거가 아니다. 원문/통합schema·전체 ELK/Release를 소스 존재만으로 선언하지 않는다.
 
 ---
 

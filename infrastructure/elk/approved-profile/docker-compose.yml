@@ -1,0 +1,166 @@
+# ADR-024 accepted; native activation remains bounded by its approved window.
+# Never combine this file with the historical 8.17.3 Compose file.
+name: soc-elk81920
+
+x-runtime: &runtime
+  profiles: [elk-review]
+  restart: "no"
+  pull_policy: never
+  privileged: false
+  security_opt: [no-new-privileges:true]
+  stop_grace_period: 120s
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+  networks: [elk_private]
+
+services:
+  soc-elasticsearch-81920:
+    <<: *runtime
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52
+    container_name: soc-elasticsearch-81920
+    hostname: soc-elasticsearch-81920
+    user: "1000:0"
+    mem_limit: 6g
+    entrypoint: [/bin/tini, --, /usr/local/bin/aegis-bootstrap-secret.sh]
+    tmpfs:
+      - /run/aegis-bootstrap:rw,noexec,nosuid,nodev,uid=1000,gid=0,mode=0700,size=1048576
+    environment:
+      ES_JAVA_OPTS: "-Xms4g -Xmx4g"
+      ELASTIC_PASSWORD_FILE: /run/secrets/es_bootstrap_password
+    ports: ["127.0.0.1:9201:9200"]
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      nofile: {soft: 65536, hard: 65536}
+    volumes:
+      - type: bind
+        source: ./es-bootstrap-secret.sh
+        target: /usr/local/bin/aegis-bootstrap-secret.sh
+        read_only: true
+        bind: {create_host_path: false}
+      - type: volume
+        source: es_data
+        target: /usr/share/elasticsearch/data
+      - type: bind
+        source: ${AEGIS_ELK_ES_CONFIG:?Explicit reviewed private ES config required}
+        target: /usr/share/elasticsearch/config/elasticsearch.yml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AEGIS_ELK_ES_TLS:?Explicit private ES leaf certificate directory required}
+        target: /usr/share/elasticsearch/config/reviewed-certs
+        read_only: true
+        bind: {create_host_path: false}
+    secrets: [es_bootstrap_password]
+    healthcheck:
+      # An unauthenticated TLS 401 only; not an authenticated cluster/license PASS.
+      test: [CMD-SHELL, "code=$$(curl --silent --show-error --connect-timeout 2 --max-time 4 --cacert /usr/share/elasticsearch/config/reviewed-certs/ca.crt --output /dev/null --write-out '%{http_code}' https://localhost:9200/) && test \"$$code\" = '401'"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s
+
+  soc-kibana-81920:
+    <<: *runtime
+    image: docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b
+    container_name: soc-kibana-81920
+    hostname: soc-kibana-81920
+    user: "1000:0"
+    mem_limit: 2g
+    depends_on:
+      soc-elasticsearch-81920: {condition: service_healthy}
+    ports: ["127.0.0.1:5602:5601"]
+    volumes:
+      - type: volume
+        source: kibana_data
+        target: /usr/share/kibana/data
+      - type: bind
+        source: ${AEGIS_ELK_KIBANA_CONFIG:?Explicit reviewed private Kibana config required}
+        target: /usr/share/kibana/config/kibana.yml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AEGIS_ELK_KIBANA_KEYSTORE:?Explicit private Kibana keystore required}
+        target: /usr/share/kibana/config/kibana.keystore
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AEGIS_ELK_KIBANA_TLS:?Explicit private Kibana leaf certificate directory required}
+        target: /usr/share/kibana/config/reviewed-certs
+        read_only: true
+        bind: {create_host_path: false}
+    # Real HTTPS /api/status readiness is observed with a scoped credential.
+    # Do not equate a listening TCP socket or redirect with Kibana readiness.
+
+  soc-logstash-81920:
+    <<: *runtime
+    # Version alignment accepted by ADR-024; preserve the exact RepoDigest.
+    image: docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa
+    container_name: soc-logstash-81920
+    hostname: soc-logstash-81920
+    user: "1000:0"
+    group_add: ["${AEGIS_ELK_WAZUH_LOG_GID:?Observed read group for the existing Wazuh log required}"]
+    mem_limit: 3g
+    depends_on:
+      soc-elasticsearch-81920: {condition: service_healthy}
+    environment:
+      LS_JAVA_OPTS: "-Xms1g -Xmx1g"
+      SOC_WAZUH_PROFILE_SHA256: ${SOC_WAZUH_PROFILE_SHA256:?Exact reviewed ingest profile SHA256 required}
+    secrets:
+      - source: wazuh_ingest_profile
+        target: wazuh_ingest_profile.json
+    # No external ingest ports. Read the existing Manager volume once.
+    volumes:
+      - type: volume
+        source: logstash_data
+        target: /usr/share/logstash/data
+      - type: volume
+        source: wazuh_logs
+        target: /var/ossec/logs
+        read_only: true
+      - type: bind
+        source: ./pipeline
+        target: /usr/share/logstash/pipeline
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./config/logstash.yml
+        target: /usr/share/logstash/config/logstash.yml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./config/pipelines.yml
+        target: /usr/share/logstash/config/pipelines.yml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AEGIS_ELK_LOGSTASH_KEYSTORE:?Explicit private Logstash keystore required}
+        target: /usr/share/logstash/config/logstash.keystore
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${AEGIS_ELK_LOGSTASH_CA:?Explicit reviewed ES CA certificate required}
+        target: /usr/share/logstash/config/es-ca.crt
+        read_only: true
+        bind: {create_host_path: false}
+
+volumes:
+  # New, explicitly prepared volumes. Never mount or delete old soc-es-data.
+  es_data: {external: true, name: soc-es81920-validation-data}
+  kibana_data: {external: true, name: soc-kibana81920-data}
+  logstash_data: {external: true, name: soc-logstash81920-data}
+  wazuh_logs: {external: true, name: docker_wazuh-manager-logs}
+
+networks:
+  elk_private:
+    name: soc-es81920-validation-net
+    driver: bridge
+    internal: true
+
+secrets:
+  es_bootstrap_password:
+    # Compose local file mounts do not enforce Swarm mode/uid/gid semantics.
+    # Actual Windows ACL and uid1000 readability must be observed before startup.
+    file: ${AEGIS_ELK_ES_PASSWORD_FILE:?Explicit private nondefault ES password file required}
+  wazuh_ingest_profile:
+    file: ${AEGIS_ELK_WAZUH_PROFILE:?Explicit reviewed private Wazuh metadata ingest profile required}

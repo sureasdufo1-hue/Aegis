@@ -12,6 +12,8 @@ from ipaddress import IPv4Address
 
 from dashboard.asset_kev import _InvalidInput, _LimitExceeded, _source_links
 from dashboard.collection_logs import _safe
+from dashboard.elk_observations import SCOPE as ELK_SCOPE
+from dashboard.elk_observations import validate_elk_native
 from dashboard.integrated_assets import IntegratedAssetError, canonical_sha256
 from dashboard.investigation_work import WorkUnavailable, _context, _work_id
 
@@ -118,6 +120,11 @@ def _observation(context):
                      "location": "/var/log/auth.log", "decoder": "sshd", "auth_outcome": outcome,
                      "outcome_authority": native["outcome_authority"], "user_ref": native.get("user_ref"),
                      "agent_ip": _address(native.get("agent_ip"))}
+    elif native.get("source_scope") == ELK_SCOPE:
+        checked = validate_elk_native(native)
+        projected = {key: checked[key] for key in ("source_scope", "identity_basis", "index", "document_id",
+            "manager_alert_id", "event_id", "source_binding_id", "profile_sha256", "source_record_sha256",
+            "source_declared_provenance", "ingest_mode", "elk_ingested_at", "manager_name")}
     else:
         # Preserve the original receipt projection and all existing cache hashes.
         _need(native.get("source_scope") is None)
@@ -249,6 +256,15 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
                   (_safe(observation["signature"], 512) or "설명 미제공") + ". 원천 미검토이며 침해는 미확인입니다.")
         service = observation.get("source_scope") == "MANAGER_WEB_ACCESS_METADATA_ONLY"
         authentication = observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY"
+        elk_source = observation.get("source_scope") == ELK_SCOPE
+        if elk_source:
+            references[0]["label"] = "ELK metadata 사본 · 접수 당시 미검토 관측"
+            references[0]["text"] = ("Elasticsearch 선택 사본의 Wazuh 규칙 " + observation["rule_id"] +
+                "; Manager 경보 기록 시각 " + observation["manager_timestamp"] +
+                "; ELK 수신 시각 " + observation["elk_ingested_at"] +
+                "; 선언 출처 " + observation["source_declared_provenance"] +
+                ". 실제 네트워크 발생시각·Manager alert ID·원문·SID/rev·서명·PCAP는 미제공입니다. "
+                "Wazuh Indexer 문서·원천 실측 승인·현재 신원·침해 판정으로 승격하지 않습니다.")
         if authentication:
             references[0]["text"] = ("Wazuh 인증 분류 규칙 " + observation["rule_id"] +
                 "; Agent " + (observation["agent_name"] or observation["agent_id"]) +
@@ -354,6 +370,10 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
                              "text": "SUCCESS/FAILURE는 Wazuh sshd 규칙의 분류입니다. 실제 계정 신원·행위 의도·무차별 대입·침해는 미확인이며 TCP 관측으로 대체하지 않습니다.",
                              "reference_ids": ["O1"]})
             questions[0]["text"] = "같은 호스트·요청자·계정 가명의 정상/실패 기록과 해당 Wazuh 분류가 일치하나요? 허가된 시험과 실제 침해를 구분할 근거가 있나요?"
+        if elk_source:
+            unknowns.append({"id": "elk-source-scope", "reference_ids": ["O1"],
+                "text": "ELK 수신 metadata 사본입니다. Manager 기록·ELK 수신·조회 시각은 별개이며 네트워크 발생시각은 미제공입니다. 원문·원 Manager ID·SID·PCAP·원천 승인·침해는 미확인입니다."})
+            questions[0]["text"] = "이 source binding·원 레코드 해시·Agent·Wazuh 규칙은 어떤 자료를 가리키나요? Manager 기록 시각과 ELK 수신 시각 및 미제공 근거를 구분해 확인합니다."
         binding = {"scope": SCOPE, "observation_id": context["subject_id"],
                    "observation_context_sha256": context["source_context_sha256"],
                    "observation": observation, "assets": assets, "related_cases": historical[:3],

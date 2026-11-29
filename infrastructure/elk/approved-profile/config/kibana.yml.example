@@ -1,0 +1,22 @@
+# Private instance config candidate; no credentials in this example.
+server.name: soc-kibana-81920
+server.host: 0.0.0.0
+server.port: 5601
+server.publicBaseUrl: https://localhost:5602
+pid.file: /usr/share/kibana/data/kibana.pid
+server.ssl.enabled: true
+server.ssl.certificate: /usr/share/kibana/config/reviewed-certs/node.crt
+server.ssl.key: /usr/share/kibana/config/reviewed-certs/node.key
+server.ssl.supportedProtocols: [TLSv1.3, TLSv1.2]
+elasticsearch.hosts: [https://soc-elasticsearch-81920:9200]
+elasticsearch.ssl.certificateAuthorities: [/usr/share/kibana/config/reviewed-certs/ca.crt]
+elasticsearch.ssl.verificationMode: full
+# Put elasticsearch.serviceAccountToken for the kibana service in kibana.keystore.
+# UI users use separate scoped roles. Never use elastic as the application reader.
+# Set these independently generated persistent secrets in kibana.keystore:
+# xpack.security.encryptionKey
+# xpack.encryptedSavedObjects.encryptionKey
+# xpack.reporting.encryptionKey
+telemetry.enabled: false
+telemetry.optIn: false
+newsfeed.enabled: false

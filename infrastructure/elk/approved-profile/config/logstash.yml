@@ -1,0 +1,19 @@
+# REVIEW CANDIDATE: do not activate before ADR-024 and native plugin validation.
+node.name: soc-logstash-81920
+api.http.host: 127.0.0.1
+api.http.port: 9600
+pipeline.ecs_compatibility: v8
+pipeline.ordered: true
+pipeline.workers: 1
+pipeline.batch.size: 25
+# The ingress stays in memory. pipelines.yml overrides ONLY the safe metadata
+# sink with a 512MiB persistent queue; never persist the uninspected input.
+queue.type: memory
+dead_letter_queue.enable: false
+config.reload.automatic: false
+config.debug: false
+# Required for delimiter => "\n" to mean an actual LF, not two characters.
+# https://www.elastic.co/guide/en/logstash/8.19/logstash-settings-file.html
+config.support_escapes: true
+log.level: warn
+xpack.monitoring.enabled: false

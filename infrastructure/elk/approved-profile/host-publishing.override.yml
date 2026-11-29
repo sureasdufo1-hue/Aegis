@@ -1,0 +1,12 @@
+# ADR-025 accepted. Existing internal network and original time limit are preserved.
+# Only the new three ELK containers move; Wazuh/VM/zone policy is unchanged.
+networks:
+  elk_private:
+    name: soc-elk81920-published-net
+    driver: bridge
+    internal: false
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: "127.0.0.1"
+    ipam:
+      config:
+        - subnet: ${AEGIS_ELK_PUBLISH_SUBNET:?Observed nonconflicting Docker-only subnet required}

@@ -46,6 +46,7 @@
         workspace: {overview: null, briefings: [], loading: false, aiLoading: false, error: null, search: "",
             controller: null, epoch: 0, aiChecked: null, aiTotal: null},
         collectionLogs: {data: null, loading: false, error: null, expired: false, filter: "ALL", controller: null, epoch: 0, expiryTimer: null, expiryEpoch: 0, expiryDeadline: null},
+        elkLogs: {data: null, loading: false, error: null, expired: false, provenance: "NOT_VERIFIED", start: "", end: "", controller: null, epoch: 0, expiryEpoch: 0, expiryTimer: null, expiryDeadline: null},
         work: {list: null, detail: null, context: null, subject: null, selected: null, loading: false, detailLoading: false, contextLoading: false,
             listError: null, error: null, notice: null, writable: false, saving: false, needsRefresh: false, createForm: null, editForm: null,
             revision: null, registrationSource: null, listEpoch: 0, detailEpoch: 0, contextEpoch: 0, listController: null, detailController: null, contextController: null, mutations: new Set(),
@@ -350,7 +351,7 @@
             data?.status === "CONNECTED" && data.rows.some(row => row.id === subject.subject_id);
     }
     function observationRegistrationAvailable(subject) {
-        return authenticationRegistrationAvailable(subject) || serviceRegistrationAvailable(subject) || receivedRegistrationAvailable(subject);
+        return elkRegistrationAvailable(subject) || authenticationRegistrationAvailable(subject) || serviceRegistrationAvailable(subject) || receivedRegistrationAvailable(subject);
     }
     function invalidateReceivedRegistration(source = "RECEIVED") {
         const work = state.work;
@@ -360,6 +361,7 @@
         work.context = null; work.writable = false; work.needsRefresh = true;
         work.error = source === "AUTHENTICATION" ? "인증 수집 로그의 60초 유효시간이 지났거나 조회에 실패했습니다. 입력과 기존 업무는 유지됩니다. 수집 로그를 다시 조회한 뒤 인증 원천을 명시적으로 확인하세요." :
             source === "SERVICE" ? "서비스 수집 로그의 60초 유효시간이 지났거나 조회에 실패했습니다. 입력과 기존 업무는 유지됩니다. 수집 로그를 다시 조회한 뒤 등록 원천을 명시적으로 확인하세요." :
+            source === "ELK" ? "ELK 선택 자료가 만료되었거나 조회에 실패했습니다. 미저장 입력과 기존 업무는 유지됩니다. 수집 로그에서 같은 출처를 다시 조회한 뒤 원천을 명시적으로 확인하세요." :
             "수신 자료가 만료되었거나 조회에 실패했습니다. 입력은 유지됩니다. 현재 범위를 명시적으로 새로고침한 뒤 등록 원천을 다시 확인하세요.";
     }
     function expireReceived(epoch) {
@@ -4171,6 +4173,162 @@
             view.data = null; view.error = error instanceof ViewError ? error.message : "수집 로그를 확인하지 못했습니다. 예시 값이나 이전 자료로 대체하지 않습니다.";
         } finally { clearTimeout(timeout); if (current()) { view.loading = false; renderCollectionLogs(); } }
     }
+    const ELK_SCOPE = "ELK_WAZUH_ALERT_METADATA_ONLY";
+    const ELK_PROVENANCE = {NOT_VERIFIED: "미확인 선언 · NOT_VERIFIED", LIVE_MEASURED: "실시간 실측 선언 · 승인과 별도", HISTORICAL_MEASURED: "보존 실측 선언 · 현재 상태 아님", SYNTHETIC: "합성 자료"};
+    const ELK_NATIVE_KEYS = ["source_scope", "identity_basis", "index", "document_id", "event_id", "source_binding_id", "profile_sha256", "source_record_sha256", "source_declared_provenance", "ingest_mode", "timestamp", "manager_timestamp", "elk_ingested_at", "manager_alert_id", "agent_id", "agent_name", "manager_name", "rule_id", "native_level", "src_ip", "dst_ip", "src_port", "dst_port", "protocol", "sid", "rev", "signature", "signature_withheld", "source_review", "counts_as_accepted_alert", "incident_verdict"];
+    const ELK_EVENT_KEYS = ["id", "index", "timestamp", "received_at", "event_id", "module", "dataset", "action", "severity", "native_level", "rule_name", "rule_id", "source_ip", "source_port", "destination_ip", "destination_port", "protocol", "mitre_technique", "host", "agent_id", "agent_name", "manager_name", "source_record_sha256", "source_record_bytes", "source_binding_id", "profile_sha256", "ingest_mode", "provenance", "source_review", "counts_as_accepted_alert", "incident_verdict"];
+    const isElkTime = value => isText(value, 40) && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|\+00:?00)$/.test(value) && Number.isFinite(Date.parse(value));
+    const elkIndex = value => isText(value, 128) && /^\.ds-logs-wazuh\.alert-default-\d{4}\.\d{2}\.\d{2}-\d{6}$/.test(value);
+    const elkIP = value => value === null || typeof value === "string" && /^\d{1,3}(?:\.\d{1,3}){3}$/.test(value) && value.split(".").every(part => Number(part) <= 255 && String(Number(part)) === part);
+    function elkTimeEqual(left, right) {
+        const key = value => { if (!isElkTime(value)) return null; const [base, fraction = ""] = value.replace(/(?:Z|\+00:?00)$/, "").split("."); return `${base}.${fraction.padEnd(9, "0")}`; };
+        return key(left) !== null && key(left) === key(right);
+    }
+    function elkSelectedWindow(start, end) {
+        const invalid = () => { throw new ViewError("시작·종료 시각을 모두 UTC로 입력하세요. 유효한 날짜·초 단위(소수점 최대6자리)이며, 종료가 시작보다 늦고 기간이15분 이하여야 합니다."); };
+        if (typeof start !== "string" || typeof end !== "string") return invalid();
+        start = start.trim(); end = end.trim();
+        if (!start && !end) return null;
+        const parse = value => {
+            const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,6}))?(?:Z|\+00:00)$/.exec(value);
+            if (!match || Number(value.slice(0, 4)) < 1) return invalid();
+            const milliseconds = Date.parse(`${match[1]}Z`);
+            if (!Number.isFinite(milliseconds) || new Date(milliseconds).toISOString().slice(0, 19) !== match[1]) return invalid();
+            return {value: value.replace(/\+00:00$/, "Z"), micros: BigInt(milliseconds) * 1000n + BigInt((match[2] || "").padEnd(6, "0"))};
+        };
+        const from = parse(start), to = parse(end), duration = to.micros - from.micros;
+        if (duration <= 0n || duration > 900000000n) return invalid();
+        return {start: from.value, end: to.value};
+    }
+    function setElkLogSelection(field, value) {
+        if (!["start", "end"].includes(field) || !isText(value, 128) || state.elkLogs[field] === value) return;
+        cancelElkLogsRead(); clearElkLogs(); state.elkLogs[field] = value;
+        state.elkLogs.error = null; renderElkLogs();
+    }
+    function kibanaElkLink(data) {
+        requireValue(Object.hasOwn(ELK_PROVENANCE, data.provenance) && data.query?.time_field === "event.ingested" &&
+            isElkTime(data.query.start) && isElkTime(data.query.end));
+        // Kibana 8.19 URL state uses Rison; only the fixed UTC grammar enters its quoted values.
+        // https://www.elastic.co/blog/how-to-embed-kibana-dashboards
+        const globalState = `(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'${data.query.start}',to:'${data.query.end}'))`;
+        return `https://localhost:5602/s/soc-lab-live/app/dashboards#/view/soc-wazuh-received-${data.provenance.toLowerCase().replaceAll("_", "-")}?_g=${encodeURIComponent(globalState)}`;
+    }
+    function validateElkObservationRow(row) {
+        requireValue(isObject(row) && Object.keys(row).length === ELK_NATIVE_KEYS.length + 1 &&
+            [...ELK_NATIVE_KEYS, "id"].every(key => Object.hasOwn(row, key)) && OBSERVATION_ID.test(row.id) && row.source_scope === ELK_SCOPE &&
+            row.identity_basis === "ELASTICSEARCH_DOCUMENT_AND_SOURCE_RECORD_HASH" && elkIndex(row.index) &&
+            HASH.test(row.document_id) && row.document_id === row.event_id && HASH.test(row.source_record_sha256) && HASH.test(row.profile_sha256) &&
+            isText(row.source_binding_id, 128) && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(row.source_binding_id) &&
+            Object.hasOwn(ELK_PROVENANCE, row.source_declared_provenance) && ["ONLINE", "OFFLINE_REPLAY"].includes(row.ingest_mode) &&
+            row.timestamp === null && row.manager_alert_id === null && row.sid === null && row.rev === null && row.signature === null && row.signature_withheld === false &&
+            isElkTime(row.manager_timestamp) && isElkTime(row.elk_ingested_at) && /^\d{1,8}$/.test(row.agent_id) &&
+            (row.agent_name === null || isText(row.agent_name, 128)) && isText(row.manager_name, 128) && row.manager_name.length > 0 &&
+            /^\d{1,10}$/.test(row.rule_id) && Number.isInteger(row.native_level) && row.native_level >= 0 && row.native_level <= 16 &&
+            elkIP(row.src_ip) && elkIP(row.dst_ip) && [row.src_port, row.dst_port].every(port => port === null || Number.isInteger(port) && port >= 0 && port <= 65535) &&
+            (row.protocol === null || isText(row.protocol, 16)) && row.source_review === "NOT_VERIFIED" && row.counts_as_accepted_alert === false && row.incident_verdict === "UNRESOLVED");
+        return row;
+    }
+    function validateElkLogs(data, provenance) {
+        requireValue(isObject(data) && data.scope === "EXPLICIT_ELK_METADATA_READ_ONLY" && data.status === "CONNECTED" && data.error === null &&
+            data.runtime_verified === false && data.source_review === "NOT_VERIFIED" && data.counts_as_accepted_alert === false && data.actions_created === 0 &&
+            isElkTime(data.observed_at_utc) && data.provenance === provenance && Object.hasOwn(ELK_PROVENANCE, provenance) &&
+            Number.isSafeInteger(data.total) && data.total >= 0 && Number.isInteger(data.count) && data.count >= 0 && data.count <= 100 &&
+            Array.isArray(data.events) && data.events.length === data.count && data.total >= data.count);
+        const query = data.query;
+        requireValue(isObject(query) && query.provenance === provenance && query.time_field === "event.ingested" && isElkTime(query.start) && isElkTime(query.end) &&
+            Date.parse(query.end) > Date.parse(query.start) && Date.parse(query.end) - Date.parse(query.start) <= 900000 &&
+            Number.isInteger(query.limit) && query.limit >= 1 && query.limit <= 100 && data.count <= query.limit &&
+            Array.isArray(query.indices) && query.indices.length > 0 && query.indices.length <= 8 && new Set(query.indices).size === query.indices.length && query.indices.every(elkIndex));
+        const events = new Map();
+        data.events.forEach(event => {
+            requireValue(isObject(event) && Object.keys(event).length === ELK_EVENT_KEYS.length && ELK_EVENT_KEYS.every(key => Object.hasOwn(event, key)) &&
+                isText(event.id, 128) && event.id.length > 0 && query.indices.includes(event.index) && !events.has(`${event.index}/${event.id}`) &&
+                event.provenance === provenance && event.source_review === "NOT_VERIFIED" && event.counts_as_accepted_alert === false && event.incident_verdict === "UNRESOLVED" &&
+                (event.timestamp === null || isElkTime(event.timestamp)) && isElkTime(event.received_at) && Date.parse(event.received_at) >= Date.parse(query.start) && Date.parse(event.received_at) <= Date.parse(query.end) &&
+                (event.native_level === null || Number.isInteger(event.native_level) && event.native_level >= 0 && event.native_level <= 16) &&
+                event.severity === null && event.rule_name === null && event.mitre_technique === null && event.host === null &&
+                [event.source_ip, event.destination_ip].every(elkIP) && [event.source_port, event.destination_port].every(port => port === null || Number.isInteger(port) && port >= 0 && port <= 65535));
+            ["agent_id", "agent_name", "manager_name", "rule_id", "protocol", "event_id", "source_record_sha256", "source_binding_id", "profile_sha256", "ingest_mode", "module", "dataset", "action"].forEach(key => requireValue(event[key] === null || isText(event[key], 128)));
+            events.set(`${event.index}/${event.id}`, event);
+        });
+        const intake = data.investigation_observations;
+        requireValue(isObject(intake) && intake.schema_version === 1 && intake.scope === ELK_SCOPE && intake.status === "CONNECTED" &&
+            intake.observed_at === data.observed_at_utc && isElkTime(intake.expires_at) && Date.parse(intake.expires_at) > Date.parse(intake.observed_at) &&
+            Date.parse(intake.expires_at) - Date.parse(intake.observed_at) <= 60000 && Array.isArray(intake.rows) && intake.rows.length <= data.count &&
+            Number.isInteger(intake.omitted_unbound_rows) && intake.omitted_unbound_rows >= 0 && intake.omitted_unbound_rows + intake.rows.length === data.count &&
+            intake.model_calls === 0 && intake.actions_created === 0 && new Set(intake.rows.map(row => row.id)).size === intake.rows.length);
+        intake.rows.forEach(row => {
+            validateElkObservationRow(row); const event = events.get(`${row.index}/${row.document_id}`); requireValue(event && row.source_declared_provenance === provenance);
+            const mappings = {event_id: "event_id", source_binding_id: "source_binding_id", profile_sha256: "profile_sha256", source_record_sha256: "source_record_sha256", ingest_mode: "ingest_mode", manager_timestamp: "timestamp", elk_ingested_at: "received_at", agent_id: "agent_id", agent_name: "agent_name", manager_name: "manager_name", rule_id: "rule_id", native_level: "native_level", src_ip: "source_ip", dst_ip: "destination_ip", src_port: "source_port", dst_port: "destination_port", protocol: "protocol"};
+            requireValue(Object.entries(mappings).every(([key, field]) => row[key] === event[field]));
+        });
+        return data;
+    }
+    function elkRegistrationAvailable(subject) {
+        const view = state.elkLogs;
+        return subject?.subject_type === "observation" && subject.origin === "unverified" && OBSERVATION_ID.test(subject.subject_id) &&
+            !view.loading && !view.error && !view.expired && view.expiryDeadline !== null && performance.now() < view.expiryDeadline &&
+            view.data?.investigation_observations.rows.some(row => row.id === subject.subject_id);
+    }
+    function cancelElkLogsRead() { const view = state.elkLogs; view.controller?.abort(); ++view.epoch; view.loading = false; }
+    function clearElkLogs(expired = false) {
+        const view = state.elkLogs; clearTimeout(view.expiryTimer); view.expiryTimer = null; view.expiryDeadline = null; view.data = null; view.expired = expired;
+        ++view.expiryEpoch; invalidateReceivedRegistration("ELK");
+    }
+    function expireElkLogs(epoch) {
+        if (epoch !== state.elkLogs.expiryEpoch) return;
+        clearElkLogs(true); renderElkLogs(); if (state.view === "work") renderInvestigationWork();
+    }
+    function renderElkLogs() {
+        const root = byId("elk-logs-root"); if (!root) return;
+        const view = state.elkLogs; root.replaceChildren(); root.setAttribute("aria-busy", String(view.loading));
+        if (view.loading) { root.append(node("p", {className: "panel-placeholder", text: "선택한 출처의 ELK metadata를 조회합니다."})); return; }
+        if (!view.data) { root.append(node("p", {className: "panel-placeholder", text: view.error || (view.expired ? "선택 자료의 60초 유효시간이 지났습니다. 현재 수치·접수 가능 여부는 미확인입니다. 다시 명시 조회하세요." : "현재 ELK 조회는 미확인입니다. 선택 출처로 명시 조회하며 미구성·정지·실패를0건으로 바꾸지 않습니다.")})); return; }
+        const data = view.data, query = data.query;
+        root.append(node("p", {className: "panel-placeholder", text: `${ELK_PROVENANCE[data.provenance]} · 수신 metadata 문서 ${data.total}개 중 ${data.count}행. 실측 승인 경보·고유 사건·침해 집계가 아닙니다.`}),
+            node("p", {text: `ELK 수신 시각 기준 · ${query.start} ~ ${query.end} · 최대 ${query.limit}행 · 자동 갱신 없음`}),
+            node("p", {text: `정확한 조회 대상: ${query.indices.join(", ")}`}),
+            node("p", {}, node("a", {href: kibanaElkLink(data), target: "_blank", rel: "noopener noreferrer", text: "같은 기간·출처의 Kibana 6패널 열기"}),
+                node("span", {text: " · 선택한 수신 기간을 전달합니다. Kibana 기동·접속 성공을 확인한 것은 아닙니다."})),
+            node("p", {text: "Manager 경보 기록 시각은 네트워크 발생시각이 아닙니다. 원문·원 Manager ID·서명·SID·PCAP는 이 사본에 없습니다. AI·조치 승인과 별개입니다."}));
+        const table = node("table", {className: "data-table"}), head = node("tr");
+        ["Manager 기록 / ELK 수신", "Agent", "Wazuh 규칙 / 원 level", "주소", "문서·해시", "조사"].forEach(label => head.append(node("th", {scope: "col", text: label})));
+        table.append(node("thead", {}, head)); const body = node("tbody");
+        data.events.forEach(event => {
+            const received = data.investigation_observations.rows.find(row => row.document_id === event.id && row.index === event.index);
+            const metadata = node("details", {}, node("summary", {text: "선택 metadata 보기"}), node("p", {text: `문서 ID: ${event.id}`}), node("p", {text: `원 레코드 SHA-256: ${event.source_record_sha256 || "미제공"}`}), node("p", {text: `선언 출처: ${ELK_PROVENANCE[event.provenance]}`}));
+            const action = received ? node("button", {type: "button", className: "ed-button", "data-work-register-observation": received.id, text: "ELK 자료 조사 접수"}) : node("span", {text: "결속 근거 미확인 · 접수 불가"});
+            body.append(node("tr", {}, node("td", {}, node("p", {text: event.timestamp || "Manager 기록 시각 미제공"}), node("p", {text: event.received_at})),
+                node("td", {text: `${event.agent_id || "ID 미제공"} · ${event.agent_name || "이름 미제공"}`}),
+                node("td", {text: `${event.rule_id || "규칙 미제공"} · Wazuh level ${event.native_level === null ? "미제공" : event.native_level}`}),
+                node("td", {text: `${event.source_ip || "미제공"} → ${event.destination_ip || "미제공"}`}), node("td", {}, metadata), node("td", {}, action)));
+        });
+        if (!data.events.length) body.append(node("tr", {}, node("td", {colspan: "6", text: "이 정확한 출처·기간에서 반환된 문서가 없습니다. 전체 수집 정상이나 안전을 뜻하지 않습니다."})));
+        table.append(body); root.append(node("div", {className: "table-scroll"}, table));
+    }
+    async function loadElkLogs() {
+        const view = state.elkLogs; if (state.view !== "collection" || view.loading) return;
+        let window;
+        try { window = elkSelectedWindow(view.start, view.end); }
+        catch (error) { cancelElkLogsRead(); clearElkLogs(); view.error = error instanceof ViewError ? error.message : "UTC 조회 기간을 확인하세요."; renderElkLogs(); return; }
+        cancelElkLogsRead(); clearElkLogs(); const controller = new AbortController(), epoch = ++view.epoch, expiryEpoch = ++view.expiryEpoch;
+        const selected = view.provenance, selectedStart = view.start, selectedEnd = view.end, requestedAt = performance.now(),
+            current = () => epoch === view.epoch && state.view === "collection" && selected === view.provenance && selectedStart === view.start && selectedEnd === view.end;
+        view.controller = controller; view.loading = true; view.error = null; renderElkLogs();
+        try {
+            const params = new URLSearchParams({limit: "50", provenance: selected, time_field: "event.ingested"});
+            if (window) { params.set("start", window.start); params.set("end", window.end); }
+            const data = validateElkLogs(await fetchJSON(`/api/elk/events?${params}`, controller), selected);
+            if (window) requireValue(elkTimeEqual(data.query.start, window.start) && elkTimeEqual(data.query.end, window.end));
+            if (!current() || controller.signal.aborted) return;
+            const remaining = Math.min(60000, Date.parse(data.investigation_observations.expires_at) - Date.parse(data.observed_at_utc)) - Math.max(0, performance.now() - requestedAt);
+            if (remaining <= 0) { expireElkLogs(expiryEpoch); return; }
+            view.data = data; view.expiryDeadline = performance.now() + remaining; view.expiryTimer = setTimeout(() => expireElkLogs(expiryEpoch), remaining);
+        } catch {
+            if (!current() || controller.signal.aborted && controller.signal.reason !== "timeout") return;
+            clearElkLogs(); view.error = "ELK 조회를 확인하지 못했습니다. 현재 수치·접수 가능 여부는 미확인이며 예시·이전 값으로 대체하지 않습니다.";
+        } finally { if (current()) { view.loading = false; renderElkLogs(); } }
+    }
     const WORK_SCOPE = "LOCAL_INVESTIGATION_WORK_ONLY";
     const WORK_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
     const WORK_STATUSES = ["NEW", "IN_PROGRESS", "WAITING", "CLOSED"];
@@ -4199,7 +4357,10 @@
                 isTime(facts.observed_at_utc) && isObject(observation) && !Object.hasOwn(observation, "id") &&
                 (observation.signature_withheld === undefined || typeof observation.signature_withheld === "boolean" && (!observation.signature_withheld || observation.signature === null)));
             const projected = {...observation, id: c.subject_id};
-            if (observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") {
+            if (observation.source_scope === ELK_SCOPE) {
+                requireValue(c.signals.length === 0 && c.evidence_refs.length === 1 && c.evidence_refs[0] === c.subject_id && c.observed_at === null);
+                validateElkObservationRow(projected);
+            } else if (observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") {
                 requireValue(c.signals.length === 0 && c.evidence_refs.length === 1 && c.evidence_refs[0] === c.subject_id);
                 validateAuthenticationObservationRow(projected);
             } else if (observation.identity_basis === "MANAGER_EVENT_AND_SOURCE_IDENTITY") {
@@ -4613,16 +4774,17 @@
             new Set(values).size === values.length && values.every(value => typeof value === "string" && references.has(value)));
         const nullable = (value, max = 128) => value === null || isText(value, max), observation = data.observation;
         const native = row.context.native_facts.observation, service = native.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY",
-            authentication = native.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY";
+            authentication = native.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY", elk = native.source_scope === ELK_SCOPE;
         requireValue(isObject(observation) && observation.subject_id === row.context.subject_id &&
-            (authentication ? ["source_scope", "identity_basis", "manager_name", "manager_alert_id", "agent_id", "agent_name", "agent_ip", "location", "decoder",
+            (elk ? ELK_NATIVE_KEYS.filter(key => key !== "manager_timestamp").every(key => observation[key] === native[key]) && elkTimeEqual(observation.manager_timestamp, native.manager_timestamp) :
+            authentication ? ["source_scope", "identity_basis", "manager_name", "manager_alert_id", "agent_id", "agent_name", "agent_ip", "location", "decoder",
                 "rule_id", "native_level", "auth_outcome", "outcome_authority", "user_ref", "src_ip", "src_port", "timestamp", "manager_timestamp", "index", "document_id",
                 "source_review", "counts_as_accepted_alert", "incident_verdict"].every(key => observation[key] === native[key]) :
                 service ? ["source_scope", "identity_basis", "manager_name", "manager_alert_id", "agent_id", "agent_name", "agent_ip", "location", "decoder",
                 "rule_id", "native_level", "http_method", "http_status", "src_ip", "timestamp", "manager_timestamp", "index", "document_id",
                 "source_review", "counts_as_accepted_alert", "incident_verdict"].every(key => observation[key] === native[key]) :
                 ["index", "document_id", "manager_alert_id"].every(key => isText(observation[key], 512) && observation[key].length > 0 && observation[key] === native[key])) &&
-            (observation.timestamp === null || isTime(observation.timestamp)) && (observation.manager_timestamp === null || isTime(observation.manager_timestamp)) &&
+            (observation.timestamp === null || isTime(observation.timestamp)) && (observation.manager_timestamp === null || (elk ? isElkTime(observation.manager_timestamp) : isTime(observation.manager_timestamp))) &&
             isTime(observation.received_at_utc) && observation.source_review === "NOT_VERIFIED" && observation.counts_as_accepted_alert === false &&
             observation.incident_verdict === "UNRESOLVED" && typeof observation.signature_withheld === "boolean" &&
             (!observation.signature_withheld || observation.signature === null) && nullable(observation.signature, 2048) &&
@@ -5584,13 +5746,15 @@
         }
         const service = serviceRegistrationAvailable(subject) || (refresh && state.work.registrationSource === "SERVICE");
         const authentication = authenticationRegistrationAvailable(subject) || (refresh && state.work.registrationSource === "AUTHENTICATION");
-        const registrationSource = authentication ? "AUTHENTICATION" : service ? "SERVICE" : "RECEIVED";
+        const elk = elkRegistrationAvailable(subject) || (refresh && state.work.registrationSource === "ELK");
+        const registrationSource = elk ? "ELK" : authentication ? "AUTHENTICATION" : service ? "SERVICE" : "RECEIVED";
         if (subject.subject_type === "observation" && !observationRegistrationAvailable(subject)) {
             invalidateReceivedRegistration(registrationSource); renderInvestigationWork(); return;
         }
         if (!refresh) {
             const valid = subject.subject_type === "case" ? state.scope === "historical" && !state.caseLoading && state.detail?.case.id === subject.subject_id && subject.origin === "measured" :
-                subject.subject_type === "observation" ? authentication ? state.view === "collection" && authenticationRegistrationAvailable(subject) :
+                subject.subject_type === "observation" ? elk ? state.view === "collection" && elkRegistrationAvailable(subject) :
+                    authentication ? state.view === "collection" && authenticationRegistrationAvailable(subject) :
                     service ? state.view === "collection" && serviceRegistrationAvailable(subject) :
                     state.scope === "current" && state.view === "overview" && receivedRegistrationAvailable(subject) :
                     state.view === "assets" && !state.assets.detailLoading && state.assets.detail?.asset.id === subject.subject_id && state.assets.selected === subject.subject_id && state.assets.origin === subject.origin;
@@ -5612,6 +5776,8 @@
             workAuthority(data); validateWorkContext(data.source, subject); requireValue(typeof data.writable === "boolean" && ["AVAILABLE", "UNAVAILABLE"].includes(data.store_status) && (data.existing_work_id === null || WORK_ID.test(data.existing_work_id)));
             if (epoch !== work.contextEpoch || JSON.stringify(work.subject) !== JSON.stringify(subject) || controller.signal.aborted) return;
             if (subject.subject_type === "observation" && !observationRegistrationAvailable(subject)) { invalidateReceivedRegistration(registrationSource); return; }
+            if (elk) requireValue(state.elkLogs.data.investigation_observations.rows.some(row => row.id === subject.subject_id &&
+                ELK_NATIVE_KEYS.every(key => row[key] === data.source.native_facts.observation[key])));
             if (authentication) requireValue(data.source.native_facts.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY" &&
                 state.collectionLogs.data.authenticationView.rows.some(row => row.id === subject.subject_id &&
                     row.manager_alert_id === data.source.native_facts.observation.manager_alert_id &&
@@ -5704,7 +5870,7 @@
     function changeView(view) {
         if (!Object.hasOwn(PAGES, view)) return;
         if (state.view === "work" && view !== "work") { resetWorkHandoff(); cancelWorkQuestionsRead(); cancelWorkTimelineRead(); resetWorkObservation(); }
-        if (state.view === "collection" && view !== "collection") cancelCollectionLogsRead();
+        if (state.view === "collection" && view !== "collection") { cancelCollectionLogsRead(); cancelElkLogsRead(); }
         byId("app-shell").setAttribute("data-current-view", view);
         if (state.view === "assets" && view !== "assets") cancelIntegratedAssetRequests();
         if (state.view === "intelligence" && view !== "intelligence") {
@@ -5725,7 +5891,7 @@
         closeNavigation();
         if (view === "overview") { void loadPersonalWorkspace(); void loadInvestigationWorkQueue(); }
         if (view === "work") { renderInvestigationWork(); void loadInvestigationWorkQueue(); }
-        if (view === "collection") renderCollectionLogs();
+        if (view === "collection") { renderCollectionLogs(); renderElkLogs(); }
     }
     function changeScope(scope) {
         if (!["current", "historical"].includes(scope)) return;
@@ -5906,6 +6072,7 @@
         }
         if (target.dataset.action === "retry-intelligence") { void loadRelations(); return; }
         if (target.dataset.action === "collection-logs-load") { void loadCollectionLogs(); return; }
+        if (target.dataset.action === "elk-logs-load") { void loadElkLogs(); return; }
         if (target.dataset.action === "all-intelligence" || target.id === "intelligence-reset") {
             openIntelligence({asset: null, behavior: null, case_id: null}); return;
         }
@@ -5943,6 +6110,9 @@
         if (target.dataset.action === "briefing-load") { void loadCaseBriefing(); return; }
     });
     document.addEventListener("input", event => {
+        if (event.target?.id === "elk-start-utc" || event.target?.id === "elk-end-utc") {
+            setElkLogSelection(event.target.id === "elk-start-utc" ? "start" : "end", event.target.value); return;
+        }
         const timelineField = event.target?.dataset?.workTimelineField;
         if (["note", "assessment_reason"].includes(timelineField)) { updateWorkTimeline(timelineField, event.target.value, event.target.dataset.timelineWorkId); return; }
         const observationField = event.target?.dataset?.observationBriefingField;
@@ -5964,6 +6134,13 @@
         if (event.target?.dataset?.dashboardSearch === "true") updateDashboardSearch(event.target);
     });
     document.addEventListener("change", event => {
+        if (event.target?.id === "elk-provenance") {
+            if (Object.hasOwn(ELK_PROVENANCE, event.target.value)) {
+                cancelElkLogsRead(); clearElkLogs(); state.elkLogs.provenance = event.target.value;
+                state.elkLogs.error = null; renderElkLogs();
+            }
+            return;
+        }
         const timelineField = event.target?.dataset?.workTimelineField;
         if (["selection", "evidence", "verdict"].includes(timelineField)) { updateWorkTimeline(timelineField, event.target.value, event.target.dataset.timelineWorkId, event.target.checked); return; }
         if (state.work.observationIntel?.ai && event.target?.dataset?.observationBriefingField === "decision") state.work.observationIntel.ai.form.decision = event.target.value;

@@ -155,11 +155,13 @@ from dashboard.telemetry import (
 )
 from dashboard.rules_manager import get_all_detection_rules
 from dashboard.elk_client import (
+    get_elk_observation_context,
     get_elk_cluster_health,
     get_elk_events,
     get_elk_stats,
     get_elk_timeline,
 )
+from dashboard.elk_observations import append_elk_observation_markdown
 from dashboard.websocket_manager import ws_manager
 
 
@@ -2824,31 +2826,49 @@ def get_known_exploited_reference(cve: str):
 
 
 # -------------------------------------------------------------
-# ELK Stack 8.17.3 Integration Endpoints
+# Optional, explicit ELK metadata reads. No service/model activation.
 # -------------------------------------------------------------
 
 @app.get("/api/elk/health")
-async def api_elk_health():
-    """Returns real-time cluster health for Elasticsearch 8.17.3 and Kibana."""
-    return get_elk_cluster_health()
+def api_elk_health(request: Request):
+    """Return a scoped transport observation; missing configuration is unknown."""
+    _local_collection_read_guard(request)
+    value = get_elk_cluster_health()
+    return JSONResponse(value, status_code=503 if value.get("status") == "UNAVAILABLE" else 200,
+                        headers=CONSOLE_HEADERS)
 
 
 @app.get("/api/elk/events")
-async def api_elk_events(limit: int = 50, module: str | None = None, severity: int | None = None):
-    """Returns normalized security events from logs-* with optional module and severity filters."""
-    return get_elk_events(limit=limit, module=module, severity=severity)
+def api_elk_events(request: Request, limit: int = 50, module: str | None = None,
+                   severity: int | None = None, start: str | None = None, end: str | None = None,
+                   provenance: str | None = None, time_field: str | None = None):
+    """Read bounded selected metadata; native Wazuh level is not a threat verdict."""
+    _local_collection_read_guard(request, ("limit", "module", "severity", "start", "end", "provenance", "time_field"))
+    value = get_elk_events(limit=limit, module=module, severity=severity, start=start, end=end,
+                           provenance=provenance, time_field=time_field)
+    return JSONResponse(value, status_code=503 if value.get("status") == "UNAVAILABLE" else 200,
+                        headers=CONSOLE_HEADERS)
 
 
 @app.get("/api/elk/timeline/{ip}")
-async def api_elk_timeline(ip: str, limit: int = 50):
-    """Returns multi-source correlated incident timeline for a specified attacker/victim IP."""
-    return get_elk_timeline(ip=ip, limit=limit)
+def api_elk_timeline(request: Request, ip: str, limit: int = 50, start: str | None = None,
+                     end: str | None = None, provenance: str | None = None, time_field: str | None = None):
+    """Selected address observations; same address does not establish an incident."""
+    _local_collection_read_guard(request, ("limit", "start", "end", "provenance", "time_field"))
+    value = get_elk_timeline(ip=ip, limit=limit, start=start, end=end,
+                             provenance=provenance, time_field=time_field)
+    return JSONResponse(value, status_code=503 if value.get("status") == "UNAVAILABLE" else 200,
+                        headers=CONSOLE_HEADERS)
 
 
 @app.get("/api/elk/stats")
-async def api_elk_stats():
-    """Returns aggregated security metrics across all 4 telemetry streams."""
-    return get_elk_stats()
+def api_elk_stats(request: Request, start: str | None = None, end: str | None = None,
+                  provenance: str | None = None, time_field: str | None = None):
+    """Aggregate only the same explicit source/provenance/time selection."""
+    _local_collection_read_guard(request, ("start", "end", "provenance", "time_field"))
+    value = get_elk_stats(start=start, end=end, provenance=provenance, time_field=time_field)
+    return JSONResponse(value, status_code=503 if value.get("status") == "UNAVAILABLE" else 200,
+                        headers=CONSOLE_HEADERS)
 
 
 # -------------------------------------------------------------
@@ -2912,6 +2932,13 @@ async def websocket_channel_endpoint(websocket: WebSocket, channel: str):
 # Separate analyst-work metadata; original source/AI report handlers stay intact.
 def _received_observation_source(subject_id: str):
     """Cache-only unreviewed intake; a work request cannot select an index or query."""
+    try:
+        elk_context = get_elk_observation_context(subject_id)
+    except ValueError:
+        # Independent ELK absence/expiry cannot disable the existing sources.
+        elk_context = None
+    if elk_context is not None:
+        return elk_context
     if _COLLECTION_LOG_LOCK.acquire(blocking=False):
         try:
             authentication = _COLLECTION_AUTH_SNAPSHOT
@@ -3118,6 +3145,7 @@ def review_observation_work_briefing(work_id: str, body: CaseAIDraftReviewReques
 
 
 def _observation_work_report(work_id, markdown):
+    markdown = append_elk_observation_markdown(markdown, _observation_work(work_id))
     intelligence = _observation_intelligence(work_id)
     report = append_observation_intelligence(markdown, intelligence)
     try:
