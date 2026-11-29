@@ -286,6 +286,84 @@
         else if (destination !== null) parts.push(`목적 ${destination}`);
         return parts.join(" · ");
     }
+    const relatedFilters = new WeakMap();
+    function sameRecordedSource(left, right) {
+        return ["subject_type", "origin", "source_origin"].every(key => left[key] === right[key]) &&
+            ["source_scope", "agent_id", "agent_name"].every(key => typeof left.metadata[key] === "string" &&
+                left.metadata[key].length > 0 && left.metadata[key] === right.metadata[key]);
+    }
+    function relatedReasons(anchor, candidate) {
+        const left = anchor.metadata, right = candidate.metadata, reasons = [];
+        for (const [key, label] of [["src_ip", "출발 IP"], ["dst_ip", "목적 IP"], ["agent_ip", "Agent 등록 IP"]]) {
+            if (typeof left[key] === "string" && left[key].length > 0 && left[key] === right[key]) reasons.push(`${label} 값 일치: ${left[key]}`);
+        }
+        if (sameRecordedSource(anchor, candidate)) {
+            if (left.sid !== undefined && left.sid !== null && left.sid === right.sid &&
+                left.rev !== undefined && left.rev !== null && left.rev === right.rev) reasons.push(`같은 출처의 IDS SID ${left.sid} / rev ${left.rev} 일치`);
+            if (typeof left.rule_id === "string" && left.rule_id.length > 0 && left.rule_id === right.rule_id) reasons.push(`같은 출처의 Wazuh 규칙 ${left.rule_id} 일치`);
+            if (left.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY" && left.decoder === "sshd" && right.decoder === "sshd" &&
+                typeof left.user_ref === "string" && /^user-sha256:[0-9a-f]{64}$/.test(left.user_ref) && left.user_ref === right.user_ref &&
+                [left.auth_outcome, right.auth_outcome].every(value => ["SUCCESS", "FAILURE"].includes(value))) {
+                reasons.push(`같은 원천 내 가명 계정 참조 일치 · Wazuh 분류 ${left.auth_outcome} ↔ ${right.auth_outcome}`);
+            }
+        }
+        return reasons;
+    }
+    function workNavigationBlock(model, anchor) {
+        const current = model.detail?.work;
+        if (model.selected !== anchor.work_id || current?.work_id !== anchor.work_id || current.revision !== anchor.revision ||
+            current.context.source_context_sha256 !== anchor.context.source_context_sha256) return "조사 기준이 바뀌었습니다. 현재 업무에서 다시 선택하세요.";
+        if (model.saving || model.detailLoading || model.contextLoading || model.feedbackMutations?.size || model.observationMutations?.size) return "현재 조회·저장이 끝난 뒤 이동하세요.";
+        if (model.timeline?.dirty || model.questionsDirty) return "미저장 비교·질문 입력을 유지했습니다. 저장하거나 기존 폐기 버튼으로 명시적으로 정리한 뒤 이동하세요.";
+        const form = model.editForm;
+        if (form && (String(form.reason ?? "") !== "" || String(form.actor ?? "") !== "" && form.actor !== current.actor ||
+            ["status", "assignee", "next_action", "closure_summary", "manual_criticality", "exposure", "context_reason"].some(key =>
+                String(form[key] ?? "") !== String(current[key] ?? (["manual_criticality", "exposure"].includes(key) ? "UNKNOWN" : ""))))) {
+            return "미저장 업무 입력을 유지했습니다. 업무를 저장하거나 해당 입력을 직접 정리한 뒤 이동하세요.";
+        }
+        return null;
+    }
+    function guardedWorkOpen(model, anchor, id, feedback) {
+        const open = button("이 업무 열기", "open", id);
+        open.onclick = event => {
+            const blocked = workNavigationBlock(model, anchor);
+            if (blocked) { event.preventDefault(); event.stopImmediatePropagation(); feedback.textContent = blocked; }
+        };
+        return open;
+    }
+    function relatedWorkNavigation(model, item, data) {
+        const section = node("section", "iw-section iw-related-work"), filters = node("div", "iw-actions"), list = node("div", "iw-timeline-choices");
+        const feedback = node("p", "iw-caption"); feedback.setAttribute("role", "status"); feedback.setAttribute("aria-live", "polite");
+        section.append(node("h4", "", "관련 등록 업무 찾아보기"), node("p", "iw-caption",
+            "제공된 같은 역할의 주소·같은 출처의 규칙 값만 비교합니다. 주소 일치는 자산 신원이나 같은 공격의 증명이 아닙니다. 필터는 아래 비교 선택·미저장 입력을 바꾸지 않습니다."));
+        const choices = timelineOrder(data.candidates).map(candidate => ({candidate, reasons: relatedReasons(data.anchor, candidate), sameSource: sameRecordedSource(data.anchor, candidate)}));
+        const buttons = new Map(), labels = {RELATED: "관련 값 일치", ALL: "전체 등록 업무", SOURCE: "같은 출처"};
+        function show(filter) {
+            relatedFilters.set(data, filter); list.replaceChildren();
+            for (const [key, control] of buttons) { control.setAttribute("aria-pressed", key === filter ? "true" : "false"); control.className = `iw-button${key === filter ? " iw-primary" : ""}`; }
+            const visible = choices.filter(value => filter === "ALL" || (filter === "SOURCE" ? value.sameSource : value.reasons.length > 0));
+            list.append(node("p", "iw-caption", `표시 ${visible.length} / 다른 등록 업무 ${choices.length} · 현재 원천·신원을 재확인한 집계가 아닙니다.`));
+            if (!visible.length) list.append(node("p", "iw-caption", "이 필터에서 명시적으로 일치한 보존 업무가 없습니다. 전체 등록 업무에서 직접 살펴볼 수 있으며 안전·관련 사건 없음 판정은 아닙니다."));
+            for (const {candidate, reasons, sameSource} of visible) {
+                const row = node("article", "iw-timeline-choice"); row.setAttribute("data-work-related-id", candidate.work_id);
+                const heading = node("div", "iw-actions"); heading.append(node("h5", "", candidate.title), guardedWorkOpen(model, item, candidate.work_id, feedback));
+                row.append(heading, node("p", "iw-caption", `${ORIGINS[candidate.origin]} · ${candidate.source_origin} · ${SOURCE_BINDINGS[candidate.source_binding_status]}`),
+                    node("p", "iw-caption", `${candidate.observed_at || "시각 미제공"} · ${TIME_ROLES[candidate.observed_at_role]} · 업무 개정 ${candidate.work_revision}`));
+                const metadataLine = timelineMetadataLine(candidate); if (metadataLine) row.append(node("p", "iw-caption", metadataLine));
+                for (const reason of reasons) row.append(node("p", "iw-caption", reason));
+                if (!reasons.length) row.append(node("p", "iw-caption", "같은 역할의 주소·규칙·가명 참조 일치 근거 미제공"));
+                if (sameSource) row.append(node("p", "iw-caption", "같은 보존 출처 범위 · 현재 원천 재확인 아님"));
+                if (candidate.metadata.user_ref) row.append(node("p", "iw-caption", "가명 참조는 이 원천의 분류 비교용이며 사람의 신원·다른 원천의 계정 연결이 아닙니다."));
+                list.append(row);
+            }
+        }
+        for (const [key, label] of Object.entries(labels)) {
+            const control = node("button", "iw-button", label); control.setAttribute("type", "button"); control.setAttribute("data-work-related-filter", key);
+            control.onclick = () => show(key); buttons.set(key, control); filters.append(control);
+        }
+        section.append(filters, node("p", "iw-caption", "같은 출처는 자료 유형·자료 구분·원천 범위·Agent ID·이름이 모두 제공되어 일치할 때만 표시합니다."), list, feedback);
+        show(relatedFilters.get(data) || "RELATED"); return section;
+    }
     function timelineItem(item, anchorId) {
         const row = node("li", "iw-timeline-event"), heading = node("div", "iw-actions");
         const open = button(item.work_id === anchorId ? "현재 조사 기준" : "이 업무 열기", "open", item.work_id);
@@ -349,6 +427,7 @@
                 node("p", "iw-caption", `근거 업무: ${saved.evidence_work_ids.join(", ")} · LOCAL_SELF_REPORTED · 원천 판정 변경 없음 · 조치 승인 없음`));
             section.append(conclusion);
         } else section.append(node("p", "iw-caption", "저장된 비교 선택·분석가 결론이 없습니다. 원천의 판정이 비어 있다는 의미는 아닙니다."));
+        section.append(relatedWorkNavigation(model, item, data));
         const form = node("form", "iw-form"), fields = node("fieldset"); form.setAttribute("id", "investigation-work-timeline-form"); fields.disabled = !writable;
         fields.append(node("legend", "", "비교 선택과 별도 로컬 결론 기록"), node("p", "iw-caption", "아래 선택은 저장 전 미리보기입니다. 원 판정과 기존 AI 입력·검토를 변경하지 않습니다."));
         const candidateList = node("div", "iw-timeline-choices");
