@@ -28,6 +28,12 @@ from dashboard.case_ai_review import (
     _text,
 )
 from dashboard.investigation_checklist import ChecklistInvalid, validate_stored
+from dashboard.investigation_timeline import (
+    TimelineInvalid,
+    TimelineSelectionChanged,
+    build_timeline,
+)
+from dashboard.investigation_timeline import validate_stored as validate_timeline
 
 MAX_RECORDS, MAX_ITEMS, MAX_BYTES = 512, 256, 2 * 1024 * 1024
 MAX_CONTEXT_BYTES = 24 * 1024
@@ -278,10 +284,10 @@ class WorkStore:
 
     def _validate_rows(self, rows):
         _need(type(rows) is list and len(rows) <= MAX_RECORDS, "WORK_RECORD_LIMIT")
-        latest, subjects, tail = {}, {}, None
+        latest, subjects, history, tail = {}, {}, {}, None
         for sequence, row in enumerate(rows, 1):
             _need(type(row) is dict and _RECORD_KEYS <= set(row) <=
-                  _RECORD_KEYS | {"investigation_checklist"}, "WORK_RECORD_INVALID")
+                  _RECORD_KEYS | {"investigation_checklist", "investigation_timeline"}, "WORK_RECORD_INVALID")
             work_id = _work_id(row["work_id"])
             context = _context(row["context"])
             subject = tuple(context[key] for key in ("subject_type", "subject_id", "origin", "source_context_sha256"))
@@ -301,6 +307,11 @@ class WorkStore:
                     validate_stored(row["investigation_checklist"], context)
                 except ChecklistInvalid:
                     raise WorkUnavailable("WORK_CHECKLIST_INVALID") from None
+            if "investigation_timeline" in row:
+                try:
+                    validate_timeline(row["investigation_timeline"], context, work_id, history)
+                except TimelineInvalid:
+                    raise WorkUnavailable("WORK_TIMELINE_INVALID") from None
             for name, maximum in (("actor", 80), ("reason", 2000)):
                 _need(_safe_text(row[name], maximum) == row[name], "WORK_TEXT_REJECTED")
             for name in ("created_at_utc", "recorded_at_utc"):
@@ -317,6 +328,7 @@ class WorkStore:
             _need(row["entry_sha256"] == _digest({key: value for key, value in row.items() if key != "entry_sha256"}),
                   "WORK_DIGEST_CHANGED")
             latest[work_id], tail = row, row["entry_sha256"]
+            history[(work_id, row["revision"])] = row
         return latest
 
     def _read(self):
@@ -442,6 +454,8 @@ class WorkStore:
                 "knowledge_promoted": False}
         if prior is not None and "investigation_checklist" in prior:
             row["investigation_checklist"] = json.loads(_encode(prior["investigation_checklist"]))
+        if prior is not None and "investigation_timeline" in prior:
+            row["investigation_timeline"] = json.loads(_encode(prior["investigation_timeline"]))
         return row
 
     def create(self, context, *, actor, reason, status="NEW", assignee=None, next_action=None,
@@ -516,6 +530,37 @@ class WorkStore:
             fields = {key: prior[key] for key in _EDITABLE}
             row = self._revision(context=prior["context"], fields=fields, actor=actor, reason=reason, prior=prior)
             row["investigation_checklist"] = admitted
+            return row, True
+
+        try:
+            return self._commit(build)
+        except OSError:
+            raise WorkUnavailable("WORK_STORAGE_UNAVAILABLE") from None
+
+    def save_timeline(self, work_id, *, expected_revision, actor, reason, selected, analyst_assessment):
+        """Select registered revisions atomically inside the existing journal transaction."""
+        _work_id(work_id)
+        _need(type(expected_revision) is int and expected_revision >= 1, "WORK_EXPECTED_REVISION_REQUIRED")
+        actor, reason = _safe_text(actor, 80), _safe_text(reason, 2000)
+
+        def build(rows):
+            latest = {row["work_id"]: row for row in rows}
+            prior = latest.get(work_id)
+            if prior is None:
+                raise WorkNotFound("WORK_NOT_FOUND")
+            if prior["revision"] != expected_revision:
+                raise WorkConflict("WORK_STALE_REVISION")
+            if prior["status"] == "CLOSED":
+                raise WorkConflict("WORK_TIMELINE_CLOSED")
+            try:
+                timeline = build_timeline(prior, selected, analyst_assessment, latest)
+            except TimelineSelectionChanged:
+                raise WorkConflict("WORK_TIMELINE_SELECTION_CHANGED") from None
+            except TimelineInvalid:
+                raise WorkUnavailable("WORK_TIMELINE_INVALID") from None
+            fields = {key: prior[key] for key in _EDITABLE}
+            row = self._revision(context=prior["context"], fields=fields, actor=actor, reason=reason, prior=prior)
+            row["investigation_timeline"] = timeline
             return row, True
 
         try:

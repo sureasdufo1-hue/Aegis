@@ -52,6 +52,7 @@
             assetImpactGuide: null, assetImpactGuideNotice: null,
             questions: null, questionResponses: null, questionsDirty: false, questionsLoading: false, questionsError: null,
             questionsController: null, questionsEpoch: 0,
+            timeline: null, timelineController: null, timelineEpoch: 0,
             observationIntel: null, observationController: null, observationEpoch: 0, observationMutations: new Set(),
             observationFeedback: null, feedbackController: null, feedbackEpoch: 0, feedbackMutations: new Set()},
         assets: {origin: "measured", overview: null, selected: null, detail: null, report: null,
@@ -2729,7 +2730,7 @@
     }
     function assetImpactGuideHasUnsavedInput() {
         const work = state.work;
-        if (work.questionsDirty || work.saving || work.detailLoading || work.contextLoading || work.feedbackMutations.size || work.observationMutations.size) return true;
+        if (work.timeline?.dirty || work.questionsDirty || work.saving || work.detailLoading || work.contextLoading || work.feedbackMutations.size || work.observationMutations.size) return true;
         const row = work.detail?.work, form = row ? work.editForm : (work.subject || work.context) ? work.createForm : null;
         if (!form) return false;
         const original = newWorkForm(row || null);
@@ -4422,6 +4423,155 @@
         }
         fields.append(node("button", {type: "submit", className: "iw-button iw-primary", text: pending ? "검토 저장 중" : "브리핑 검토 저장"})); form.append(fields); target.append(form);
     }
+    const TIMELINE_VERDICTS = ["TRUE_POSITIVE", "FALSE_POSITIVE", "BENIGN", "UNRESOLVED"];
+    const TIMELINE_METADATA = new Set(["source_scope", "manager_alert_id", "agent_id", "agent_name", "agent_ip", "src_ip", "dst_ip", "src_port", "dst_port", "protocol", "rule_id", "sid", "rev", "native_level", "signature", "signature_withheld", "auth_outcome", "user_ref", "http_method", "http_status", "decoder", "observed_rules", "synthetic_marker_present", "unknown_marker_present"]);
+    function validateWorkTimelineItem(item) {
+        requireValue(isObject(item) && WORK_ID.test(item.work_id) && Number.isSafeInteger(item.work_revision) && item.work_revision > 0 && HASH.test(item.entry_sha256) &&
+            ["case", "asset", "observation"].includes(item.subject_type) && CASE_ID.test(item.subject_id) && isText(item.title, 256) && item.title.length > 0 &&
+            ["measured", "unverified", "synthetic"].includes(item.origin) && [HISTORY, "NOT_VERIFIED", "SYNTHETIC", "MIXED"].includes(item.source_origin) && HASH.test(item.source_context_sha256) &&
+            ["SOURCE_EVENT_TIME", "MANAGER_RECORD_TIME", "RECEIVED_OBSERVATION_TIME", "NOT_PROVIDED"].includes(item.observed_at_role) &&
+            ["CURRENT", "STALE", "UNAVAILABLE", "NOT_RECHECKED"].includes(item.source_binding_status) &&
+            ["CURRENT", "REVISION_CHANGED", "UNAVAILABLE"].includes(item.selection_revision_status) &&
+            (item.current_work_revision === null || Number.isSafeInteger(item.current_work_revision) && item.current_work_revision > 0) &&
+            typeof item.evidence_refs_truncated === "boolean" && (item.note === null || isText(item.note, 1000)) && isObject(item.metadata));
+        for (const key of ["observed_at", "source_timestamp", "manager_timestamp", "received_at_utc"]) requireValue(item[key] === null || isTime(item[key]));
+        for (const key of ["source_verdict", "classification_verdict"]) requireValue(item[key] === null || isText(item[key], 256));
+        workRefs(item.evidence_refs); requireValue(item.evidence_refs.length <= 16);
+        requireValue(Object.keys(item.metadata).length <= TIMELINE_METADATA.size);
+        for (const [key, value] of Object.entries(item.metadata)) {
+            requireValue(TIMELINE_METADATA.has(key));
+            if (key === "observed_rules") requireValue(Array.isArray(value) && value.length <= 32 && value.every(ref => isText(ref, 512)));
+            else if (["synthetic_marker_present", "unknown_marker_present"].includes(key)) requireValue(value === null || typeof value === "boolean");
+            else requireValue(value === null || typeof value === "boolean" || Number.isSafeInteger(value) || isText(value, 4096));
+        }
+        if (item.metadata.user_ref !== undefined) requireValue(/^user-sha256:[a-f0-9]{64}$/.test(item.metadata.user_ref));
+        if (item.metadata.auth_outcome !== undefined) requireValue(["SUCCESS", "FAILURE"].includes(item.metadata.auth_outcome));
+        if (item.metadata.signature_withheld === true) requireValue(item.metadata.signature === undefined || item.metadata.signature === null);
+        return item;
+    }
+    function validateWorkTimeline(data, row) {
+        requireValue(isObject(data) && data.schema_version === 1 && data.scope === "REGISTERED_WORK_TIMELINE_COMPARISON_ONLY" &&
+            data.work_id === row.work_id && data.work_revision === row.revision && data.source_context_sha256 === row.context.source_context_sha256 &&
+            ["CURRENT", "STALE", "UNAVAILABLE"].includes(data.source_binding_status) && isObject(data.limits) && data.limits.max_selected === 8);
+        workAuthority({...data, scope: WORK_SCOPE});
+        const anchor = validateWorkTimelineItem(data.anchor);
+        requireValue(anchor.work_id === row.work_id && anchor.work_revision === row.revision && anchor.subject_type === row.context.subject_type &&
+            anchor.subject_id === row.context.subject_id && anchor.origin === row.context.origin && anchor.source_origin === row.context.source_origin &&
+            anchor.source_context_sha256 === row.context.source_context_sha256 && anchor.source_binding_status === data.source_binding_status);
+        requireValue(Array.isArray(data.candidates) && data.candidates.length <= 1000 && new Set(data.candidates.map(item => item?.work_id)).size === data.candidates.length);
+        data.candidates.forEach(item => { validateWorkTimelineItem(item); requireValue(item.work_id !== row.work_id && item.source_binding_status === "NOT_RECHECKED"); });
+        const timeline = data.timeline;
+        requireValue(isObject(timeline) && ["NOT_RECORDED", "AVAILABLE", "RETAINED_WITH_CHANGES"].includes(timeline.status) && typeof timeline.writable === "boolean" &&
+            (timeline.selection_sha256 === null || HASH.test(timeline.selection_sha256)) && Array.isArray(timeline.selected) && timeline.selected.length <= 8 &&
+            new Set(timeline.selected.map(item => item?.work_id)).size === timeline.selected.length && Array.isArray(data.limitations) &&
+            data.limitations.length <= 32 && data.limitations.every(value => isText(value, 4000)));
+        timeline.selected.forEach(item => { validateWorkTimelineItem(item); requireValue(item.work_id !== row.work_id); });
+        if (timeline.writable) requireValue(row.status !== "CLOSED" && state.work.writable);
+        if (timeline.status === "NOT_RECORDED") requireValue(timeline.selection_sha256 === null && timeline.selected.length === 0 && timeline.analyst_assessment === null);
+        else {
+            const assessment = timeline.analyst_assessment, allowed = new Set([row.work_id, ...timeline.selected.map(item => item.work_id)]);
+            requireValue(HASH.test(timeline.selection_sha256) && isObject(assessment) && TIMELINE_VERDICTS.includes(assessment.verdict) &&
+                isText(assessment.reason, 2000) && assessment.reason.trim().length > 0 && assessment.principal_trust === "LOCAL_SELF_REPORTED" &&
+                assessment.scope === "LOCAL_TIMELINE_ASSESSMENT_ONLY" && Array.isArray(assessment.evidence_work_ids) && assessment.evidence_work_ids.length > 0 &&
+                assessment.evidence_work_ids.length <= 9 && new Set(assessment.evidence_work_ids).size === assessment.evidence_work_ids.length &&
+                assessment.evidence_work_ids.every(id => allowed.has(id)));
+        }
+        return data;
+    }
+    function timelineForm(data) {
+        const assessment = data.timeline.analyst_assessment;
+        return {selected: Object.fromEntries(data.timeline.selected.map(item => [item.work_id,
+            {expected_revision: item.work_revision, note: item.note || ""}])), verdict: assessment?.verdict || "UNRESOLVED",
+            assessment_reason: assessment?.reason || "", evidence_work_ids: [...(assessment?.evidence_work_ids || [])]};
+    }
+    function cancelWorkTimelineRead() {
+        const work = state.work; work.timelineController?.abort(); work.timelineController = null;
+        work.timelineEpoch = (work.timelineEpoch || 0) + 1;
+        if (work.timeline) work.timeline.loading = false;
+    }
+    function resetWorkTimeline() { cancelWorkTimelineRead(); state.work.timeline = null; }
+    function timelineCurrent(id, epoch) {
+        const work = state.work;
+        return state.view === "work" && work.selected === id && work.detail?.work.work_id === id && epoch === work.timelineEpoch;
+    }
+    async function loadWorkTimeline(discard = false) {
+        const work = state.work, row = work.detail?.work;
+        if (state.view !== "work" || !row || work.saving || work.detailLoading || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
+        if (work.timeline?.dirty && !discard) { work.timeline.error = "미저장 비교 선택·분석가 결론을 유지했습니다. 저장하거나 입력을 명시적으로 폐기한 뒤 다시 조회하세요."; renderInvestigationWork(); return; }
+        cancelWorkTimelineRead(); const controller = new AbortController(), epoch = work.timelineEpoch;
+        const view = {workId: row.work_id, workRevision: row.revision, sourceSha: row.context.source_context_sha256, data: null, form: null, loading: true, dirty: false, needsRefresh: false, error: null};
+        work.timelineController = controller; work.timeline = view; renderInvestigationWork();
+        try {
+            const data = validateWorkTimeline(await fetchWorkJSON(`/${row.work_id}/timeline`, "GET", controller), row);
+            if (!timelineCurrent(row.work_id, epoch) || controller.signal.aborted || work.detail.work.revision !== row.revision) return;
+            view.data = data; view.form = timelineForm(data);
+        } catch (error) {
+            if (!timelineCurrent(row.work_id, epoch) || controller.signal.aborted && controller.signal.reason !== "timeout") return;
+            view.error = error instanceof ViewError ? error.message : "비교할 보존 업무를 확인하지 못했습니다. 원 조사와 입력은 그대로 유지됩니다.";
+        } finally { if (timelineCurrent(row.work_id, epoch)) { view.loading = false; renderInvestigationWork(); } }
+    }
+    function updateWorkTimeline(key, value, id = null, checked = false) {
+        const work = state.work, view = work.timeline, row = work.detail?.work;
+        if (state.view !== "work" || !view?.data || !view.form || !row || !work.writable || work.detailLoading || view.workId !== row.work_id || view.workRevision !== row.revision || view.needsRefresh || !view.data.timeline.writable ||
+            row.status === "CLOSED" || work.saving || work.needsRefresh || work.questionsDirty || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
+        if (key === "selection") {
+            const candidate = view.data.candidates.find(item => item.work_id === id);
+            if (checked) {
+                if (!candidate) return;
+                if (Object.keys(view.form.selected).length >= 8) { view.error = "다른 등록 업무는 최대 8개까지 선택할 수 있습니다."; renderInvestigationWork(); return; }
+                view.form.selected[id] = {expected_revision: candidate.work_revision, note: ""};
+            } else { if (!view.form.selected[id]) return; delete view.form.selected[id]; view.form.evidence_work_ids = view.form.evidence_work_ids.filter(ref => ref !== id); }
+        } else if (key === "note") {
+            if (!view.form.selected[id] || !isText(value, 1000)) return;
+            view.form.selected[id].note = value;
+        } else if (key === "evidence") {
+            if (id !== row.work_id && !Object.hasOwn(view.form.selected, id)) return;
+            const refs = new Set(view.form.evidence_work_ids); if (checked) refs.add(id); else refs.delete(id); view.form.evidence_work_ids = [...refs];
+        } else if (key === "verdict") { if (!TIMELINE_VERDICTS.includes(value)) return; view.form.verdict = value; }
+        else if (key === "assessment_reason") { if (!isText(value, 2000)) return; view.form.assessment_reason = value; }
+        else return;
+        view.error = null; view.dirty = JSON.stringify(view.form) !== JSON.stringify(timelineForm(view.data));
+        if (["note", "assessment_reason"].includes(key)) {
+            if (view.dirty) document.querySelectorAll(".iw-question-fields").forEach(fields => { fields.disabled = true; });
+            for (const controlId of ["iw-timeline-save", "iw-timeline-discard"]) { const control = byId(controlId); if (control) control.disabled = !view.dirty; }
+            if (!view.dirty) renderInvestigationWork();
+        } else renderInvestigationWork();
+    }
+    async function saveWorkTimeline() {
+        const work = state.work, row = work.detail?.work, view = work.timeline, form = work.editForm;
+        if (state.view !== "work" || !row || !view?.data || !view.form || !view.dirty || !form || work.saving || work.detailLoading || work.needsRefresh || view.needsRefresh || !work.writable ||
+            row.status === "CLOSED" || !view.data.timeline.writable || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
+        if (work.questionsDirty) { view.error = "미저장 질문 답변을 유지했습니다. 먼저 질문을 저장하거나 입력을 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
+        try { validateWorkTimeline(view.data, row); } catch { view.error = "업무 개정이나 비교 기준이 달라졌습니다. 입력을 유지한 채 원천·업무와 비교 목록을 다시 조회하세요."; view.needsRefresh = true; renderInvestigationWork(); return; }
+        if (!isText(form.actor, 80) || !form.actor.trim() || !isText(form.reason, 2000) || !form.reason.trim() ||
+            !isText(view.form.assessment_reason, 2000) || !view.form.assessment_reason.trim() || !TIMELINE_VERDICTS.includes(view.form.verdict)) {
+            view.error = "분석가 결론·분석 사유와 아래 업무 폼의 작성자 표시명·기록 사유를 작성하세요."; renderInvestigationWork(); return;
+        }
+        const selected = Object.entries(view.form.selected).map(([id, item]) => ({work_id: id, expected_revision: item.expected_revision, note: item.note.trim() || null}));
+        const allowed = new Set([row.work_id, ...selected.map(item => item.work_id)]), refs = view.form.evidence_work_ids;
+        if (selected.length > 8 || !refs.length || refs.length > 9 || new Set(refs).size !== refs.length || refs.some(id => !allowed.has(id)) ||
+            selected.some(item => !view.data.candidates.some(candidate => candidate.work_id === item.work_id && candidate.work_revision === item.expected_revision) || item.note !== null && !isText(item.note, 1000))) {
+            view.error = "선택한 업무의 개정과 분석 근거 선택을 확인하세요. 바뀐 비교 자료는 자동 이월하지 않습니다."; renderInvestigationWork(); return;
+        }
+        const payload = {expected_revision: row.revision, actor: form.actor.trim(), reason: form.reason.trim(), selected,
+            analyst_assessment: {verdict: view.form.verdict, reason: view.form.assessment_reason.trim(), evidence_work_ids: [...refs]}};
+        const epoch = work.detailEpoch, id = row.work_id;
+        cancelWorkTimelineRead(); const timelineEpoch = work.timelineEpoch;
+        work.saving = true; view.error = null; work.mutations.add(id); renderInvestigationWork();
+        try {
+            const data = validateWorkDetail(await fetchWorkJSON(`/${id}/timeline`, "POST", new AbortController(), payload), id, row.context);
+            work.list = null;
+            if (work.selected !== id || work.detailEpoch !== epoch || work.timelineEpoch !== timelineEpoch || work.timeline !== view) return;
+            work.detail = data; work.revision = data.work.revision; work.writable = data.writable; work.needsRefresh = false;
+            work.timeline = null; resetWorkHandoff(); resetWorkObservation(); cancelWorkQuestionsRead();
+            work.notice = "비교 자료와 로컬 분석가 결론을 별도 기록했습니다. 다른 업무 입력은 유지했습니다. 비교 타임라인을 명시적으로 다시 조회하세요. 기존 AI 초안은 이번 비교를 읽지 않았습니다.";
+            void loadInvestigationWorkQueue();
+        } catch (error) {
+            if (work.selected !== id || work.detailEpoch !== epoch || work.timelineEpoch !== timelineEpoch || work.timeline !== view) return;
+            view.error = error instanceof ViewError ? error.message : "비교 기록의 저장 결과를 확인하지 못했습니다. 입력을 유지하며 자동 재요청하지 않습니다.";
+            view.needsRefresh = error.status === 409 || !error.status || error.status >= 500;
+        } finally { work.mutations.delete(id); work.saving = false; renderInvestigationWork(); }
+    }
     function resetWorkQuestions() {
         const work = state.work; work.questionsController?.abort(); ++work.questionsEpoch;
         work.questions = null; work.questionResponses = null; work.questionsDirty = false;
@@ -4506,6 +4656,7 @@
     }
     async function saveWorkQuestions() {
         const work = state.work, row = work.detail?.work, form = work.editForm, envelope = work.questions;
+        if (work.timeline?.dirty) { work.questionsError = "미저장 비교·분석가 결론을 유지했습니다. 먼저 비교 기록을 저장하거나 입력을 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
         if (state.view !== "work" || !row || !form || work.saving || work.detailLoading || work.needsRefresh || !work.writable ||
             row.status === "CLOSED" || work.feedbackMutations.has(row.work_id) || !envelope?.checklist.writable || !work.questionResponses || !work.questionsDirty) return;
         try { validateWorkQuestions(envelope, row); } catch { work.questionsError = "업무나 질문 근거가 바뀌었습니다. 현재 입력을 보존하고 원천·업무를 다시 확인하세요."; renderInvestigationWork(); return; }
@@ -4638,6 +4789,8 @@
     }
     async function loadInvestigationWorkDetail(id, preserve = true) {
         if (!WORK_ID.test(id)) return;
+        if (state.work.timeline?.dirty && state.work.selected !== id) { state.work.timeline.error = "미저장 비교·분석가 결론을 유지했습니다. 저장하거나 입력을 명시적으로 폐기한 뒤 다른 업무를 여세요."; renderInvestigationWork(); return; }
+        if (state.work.selected === id) cancelWorkTimelineRead(); else resetWorkTimeline();
         if (state.work.assetImpactGuide && state.work.selected !== id && assetImpactGuideHasUnsavedInput()) {
             state.work.assetImpactGuideNotice = "미저장 업무·질문 입력을 유지했습니다. 저장하거나 직접 정리한 뒤 다른 업무를 선택하세요.";
             renderInvestigationWork(); return;
@@ -4658,6 +4811,7 @@
         finally { if (epoch === work.detailEpoch && work.selected === id) { work.detailLoading = false; renderInvestigationWork(); } }
     }
     async function openWorkRegistration(subject, refresh = false) {
+        if (state.work.timeline?.dirty) { state.work.timeline.error = "미저장 비교·분석가 결론을 유지했습니다. 저장하거나 입력을 명시적으로 폐기한 뒤 등록 원천을 바꾸세요."; if (state.view !== "work") changeView("work"); renderInvestigationWork(); return; }
         if (!refresh && state.work.assetImpactGuide && assetImpactGuideHasUnsavedInput()) {
             state.work.assetImpactGuideNotice = "미저장 업무·질문 입력을 유지했습니다. 저장하거나 직접 정리한 뒤 다른 등록 원천을 선택하세요.";
             renderInvestigationWork(); return;
@@ -4680,6 +4834,7 @@
         resetWorkObservation();
         resetWorkHandoff();
         resetWorkQuestions();
+        resetWorkTimeline();
         const work = state.work, same = JSON.stringify(work.subject) === JSON.stringify(subject);
         work.detailController?.abort(); ++work.detailEpoch; work.detailLoading = false; work.selected = null; work.detail = null; work.editForm = null;
         work.contextController?.abort(); const controller = new AbortController(), epoch = ++work.contextEpoch;
@@ -4706,6 +4861,7 @@
     }
     async function saveInvestigationWork(mode) {
         const work = state.work, create = mode === "create", selected = work.selected, subject = create ? work.subject : work.detail?.work.context;
+        if (work.timeline?.dirty) { work.error = "미저장 비교·분석가 결론을 유지했습니다. 먼저 비교 기록을 저장하거나 해당 입력을 명시적으로 폐기한 뒤 업무를 저장하세요."; renderInvestigationWork(); return; }
         const form = create ? work.createForm : work.editForm, epoch = create ? work.contextEpoch : work.detailEpoch;
         if (!create && work.feedbackMutations.has(selected)) return;
         if (create && subject?.subject_type === "observation" && !observationRegistrationAvailable(subject)) {
@@ -4727,6 +4883,7 @@
         resetWorkObservation();
         resetWorkHandoff();
         resetWorkQuestions();
+        resetWorkTimeline();
         work.mutations.add(key); work.saving = true; work.error = null; work.notice = null; renderInvestigationWork();
         try {
             const data = validateWorkDetail(await fetchWorkJSON(create ? "" : `/${selected}`, "POST", new AbortController(), payload), create ? null : selected, subject);
@@ -4779,7 +4936,7 @@
     }
     function changeView(view) {
         if (!Object.hasOwn(PAGES, view)) return;
-        if (state.view === "work" && view !== "work") { resetWorkHandoff(); cancelWorkQuestionsRead(); resetWorkObservation(); }
+        if (state.view === "work" && view !== "work") { resetWorkHandoff(); cancelWorkQuestionsRead(); cancelWorkTimelineRead(); resetWorkObservation(); }
         if (state.view === "collection" && view !== "collection") cancelCollectionLogsRead();
         byId("app-shell").setAttribute("data-current-view", view);
         if (state.view === "assets" && view !== "assets") cancelIntegratedAssetRequests();
@@ -4941,6 +5098,10 @@
             if (action === "questions-load") { void loadWorkQuestions(); return; }
             if (action === "questions-discard-reload") { resetWorkQuestions(); void loadWorkQuestions(); return; }
             if (action === "questions-save") { void saveWorkQuestions(); return; }
+            if (action === "timeline-load") { void loadWorkTimeline(); return; }
+            if (action === "timeline-save") { void saveWorkTimeline(); return; }
+            if (action === "timeline-discard-reload") { void loadWorkTimeline(true); return; }
+            if (action === "timeline-remove") { updateWorkTimeline("selection", "", workTarget.dataset.timelineWorkId, false); return; }
         }
         if (!(event.target instanceof Element)) return;
         const target = event.target.closest("button");
@@ -5008,6 +5169,8 @@
         if (target.dataset.action === "briefing-load") { void loadCaseBriefing(); return; }
     });
     document.addEventListener("input", event => {
+        const timelineField = event.target?.dataset?.workTimelineField;
+        if (["note", "assessment_reason"].includes(timelineField)) { updateWorkTimeline(timelineField, event.target.value, event.target.dataset.timelineWorkId); return; }
         const observationField = event.target?.dataset?.observationBriefingField;
         if (state.work.observationIntel?.ai && ["reviewer", "reason", "corrected_summary", "decision"].includes(observationField)) state.work.observationIntel.ai.form[observationField] = event.target.value;
         if (event.target?.dataset?.workQuestionField === "answer") { updateWorkQuestion(event.target.dataset.workQuestionId, "answer", event.target.value); return; }
@@ -5027,6 +5190,8 @@
         if (event.target?.dataset?.dashboardSearch === "true") updateDashboardSearch(event.target);
     });
     document.addEventListener("change", event => {
+        const timelineField = event.target?.dataset?.workTimelineField;
+        if (["selection", "evidence", "verdict"].includes(timelineField)) { updateWorkTimeline(timelineField, event.target.value, event.target.dataset.timelineWorkId, event.target.checked); return; }
         if (state.work.observationIntel?.ai && event.target?.dataset?.observationBriefingField === "decision") state.work.observationIntel.ai.form.decision = event.target.value;
         if (event.target?.dataset?.collectionChannel === "true") {
             if (Object.hasOwn(COLLECTION_CHANNELS, event.target.value)) { state.collectionLogs.filter = event.target.value; renderCollectionLogs(); }
@@ -5043,6 +5208,7 @@
         if (state.assets.briefing && event.target?.dataset?.assetBriefingField === "decision") state.assets.briefing.form.decision = event.target.value;
     });
     document.addEventListener("submit", event => {
+        if (event.target?.id === "investigation-work-timeline-form") { event.preventDefault(); void saveWorkTimeline(); return; }
         if (event.target?.id === "observation-briefing-review-form") { event.preventDefault(); void requestWorkObservationBriefing("review"); return; }
         if (["investigation-work-create-form", "investigation-work-edit-form"].includes(event.target?.id)) { event.preventDefault(); void saveInvestigationWork(event.target.id === "investigation-work-create-form" ? "create" : "edit"); return; }
         if (event.target?.id === "intelligence-filter-form") {

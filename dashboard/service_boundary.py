@@ -23,7 +23,7 @@ _WORK_ID = r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}
 _CONSOLE_POSTS = tuple(re.compile(pattern + r"\Z") for pattern in (
     rf"/api/console/cases/{_SUBJECT}/(?:ai-briefing(?:/review)?|ai-analysis(?:/review)?|improvements)",
     rf"/api/console/integrated-assets/{_SUBJECT}/ai-briefing(?:/review)?",
-    rf"/api/console/investigation-work(?:/{_WORK_ID}(?:/questions)?)?",
+    rf"/api/console/investigation-work(?:/{_WORK_ID}(?:/(?:questions|timeline))?)?",
     rf"/api/console/investigation-work/{_WORK_ID}/ai-briefing(?:/review)?",
     rf"/api/console/investigation-work/{_WORK_ID}/improvements",
 ))

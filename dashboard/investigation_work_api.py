@@ -27,6 +27,11 @@ from dashboard.investigation_checklist import (
     checklist_view,
 )
 from dashboard.investigation_handoff import build_handoff, handoff_markdown
+from dashboard.investigation_timeline import (
+    TimelineInvalid,
+    append_timeline_markdown,
+    timeline_view,
+)
 from dashboard.investigation_work import (
     WorkConflict,
     WorkNotFound,
@@ -95,6 +100,29 @@ class WorkQuestionsRequest(BaseModel):
     responses: list[QuestionResponseRequest] = Field(min_length=1, max_length=8)
 
 
+class TimelineSelectionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+    work_id: StrictStr = Field(min_length=36, max_length=36)
+    expected_revision: StrictInt = Field(gt=0)
+    note: StrictStr | None = Field(default=None, max_length=1000)
+
+
+class TimelineAssessmentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+    verdict: Literal["TRUE_POSITIVE", "FALSE_POSITIVE", "BENIGN", "UNRESOLVED"]
+    reason: StrictStr = Field(min_length=1, max_length=2000)
+    evidence_work_ids: list[StrictStr] = Field(min_length=1, max_length=9)
+
+
+class WorkTimelineRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+    expected_revision: StrictInt = Field(gt=0)
+    actor: StrictStr = Field(min_length=1, max_length=80)
+    reason: StrictStr = Field(min_length=1, max_length=2000)
+    selected: list[TimelineSelectionRequest] = Field(max_length=8)
+    analyst_assessment: TimelineAssessmentRequest
+
+
 def _digest(value: dict) -> str:
     encoded = json.dumps(value, ensure_ascii=False, sort_keys=True,
                          separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -155,6 +183,8 @@ class WorkConsole:
         self.router.add_api_route("/{work_id}/handoff", self.get_handoff, methods=["GET"])
         self.router.add_api_route("/{work_id}/questions", self.get_questions, methods=["GET"])
         self.router.add_api_route("/{work_id}/questions", self.save_questions, methods=["POST"])
+        self.router.add_api_route("/{work_id}/timeline", self.get_timeline, methods=["GET"])
+        self.router.add_api_route("/{work_id}/timeline", self.save_timeline, methods=["POST"])
 
     def configure(self, store: WorkStore | None) -> None:
         if store is not None and type(store) is not WorkStore:
@@ -178,6 +208,8 @@ class WorkConsole:
             return HTTPException(422, "INVESTIGATION_WORK_INPUT_INVALID", headers=HEADERS)
         if isinstance(error, ChecklistInvalid) or isinstance(error, WorkUnavailable) and str(error) == "WORK_QUESTIONS_INVALID":
             return HTTPException(422, "INVESTIGATION_WORK_QUESTIONS_INVALID", headers=HEADERS)
+        if isinstance(error, TimelineInvalid) or isinstance(error, WorkUnavailable) and str(error) == "WORK_TIMELINE_INVALID":
+            return HTTPException(422, "INVESTIGATION_WORK_TIMELINE_INVALID", headers=HEADERS)
         return HTTPException(503, "INVESTIGATION_WORK_UNAVAILABLE", headers=HEADERS)
 
     def context(self, subject_type: str, subject_id: str, origin: str) -> dict:
@@ -468,6 +500,43 @@ class WorkConsole:
         except (WorkUnavailable, ChecklistInvalid, OSError, ValueError, TypeError, KeyError) as error:
             raise self._error(error) from None
 
+    def _timeline(self, work_id):
+        # The candidate list comes only from registered journal contexts. Source
+        # callbacks are limited to the anchor and at most eight saved selections,
+        # outside WorkStore locks; they never discover or register new sources.
+        works = self._store().list()
+        latest = {row["work_id"]: row for row in works}
+        anchor = latest.get(work_id)
+        if anchor is None:
+            raise WorkNotFound("WORK_NOT_FOUND")
+        identities = [work_id, *[row["work_id"] for row in
+                               anchor.get("investigation_timeline", {}).get("selected", [])]]
+        cache, bindings = {}, {}
+        for identity in identities:
+            row = latest.get(identity)
+            bindings[identity] = self._view(row, cache)["source_binding_status"] if row else "UNAVAILABLE"
+        return {**timeline_view(anchor, works, bindings), "authority": AUTHORITY}
+
+    def get_timeline(self, work_id: str, request: Request):
+        _read_guard(request)
+        try:
+            # Validate the UUID even if no registered work has that literal ID.
+            self._store().get(work_id)
+            return JSONResponse(self._timeline(work_id), headers=HEADERS)
+        except (WorkUnavailable, TimelineInvalid, OSError, ValueError, TypeError, KeyError) as error:
+            raise self._error(error) from None
+
+    def save_timeline(self, work_id: str, body: WorkTimelineRequest, request: Request):
+        _write_guard(request)
+        try:
+            self._store().save_timeline(work_id, expected_revision=body.expected_revision,
+                                       actor=body.actor, reason=body.reason,
+                                       selected=[row.model_dump() for row in body.selected],
+                                       analyst_assessment=body.analyst_assessment.model_dump())
+            return JSONResponse(self._detail(work_id), headers=HEADERS)
+        except (WorkUnavailable, TimelineInvalid, OSError, ValueError, TypeError, KeyError) as error:
+            raise self._error(error) from None
+
     def report(self, work_id: str, request: Request):
         _read_guard(request)
         try:
@@ -531,6 +600,15 @@ class WorkConsole:
                         markdown = appended
                 except (HTTPException, WorkUnavailable, OSError, ValueError, TypeError, KeyError, RuntimeError):
                     markdown += "\n## 관측 인텔리전스·AI 부록\n\n현재 참고 자료를 확인하지 못해 보존 업무 기록만 내보냈습니다.\n"
+            if "investigation_timeline" in work:
+                try:
+                    comparison = self._timeline(work_id)
+                    if (comparison["work_revision"] != work["revision"] or
+                            comparison["source_context_sha256"] != context["source_context_sha256"]):
+                        raise WorkUnavailable("WORK_TIMELINE_REPORT_CHANGED")
+                    markdown = append_timeline_markdown(markdown, comparison)
+                except (WorkUnavailable, TimelineInvalid, OSError, ValueError, TypeError, KeyError, RuntimeError):
+                    markdown += "\n## 등록 업무의 관측 비교\n\n보존 비교 자료를 확인하지 못했습니다. 원 업무/보고서의 판정과 승인 범위는 유지합니다.\n"
             return JSONResponse({"scope": SCOPE, "work_id": work_id, "report_markdown": markdown,
                                  "report_sha256": hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
                                  "base_report_sha256": base_sha, "source_binding_status": work["source_binding_status"],

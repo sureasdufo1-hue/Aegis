@@ -1,0 +1,159 @@
+{
+  "actions_created": 0,
+  "analyst_assessment": {
+    "evidence_work_ids": [
+      "cca10089-ae1e-4bf5-952e-7e2be0123455",
+      "c984b89b-184b-4603-942c-02fe5b14586f"
+    ],
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "reason": "EV-SURI-017의 승인된 무해 시험 두 관측만 BENIGN으로 기록합니다. SSH 배너 5회·POST 10회의 빈도 관측이며 자격증명은 보내지 않았고 HTTP는 501이었습니다. 실제 인증 결과·계정 안전·침해·현재 자산 신원은 확정하지 않습니다.",
+    "scope": "LOCAL_TIMELINE_ASSESSMENT_ONLY",
+    "verdict": "BENIGN"
+  },
+  "anchor_revision": 2,
+  "approval_requests": [],
+  "browser_download_exact": true,
+  "evidence_id": "EV-INTEL-029",
+  "incident_verdict": "UNRESOLVED",
+  "invariants": {
+    "automatic_correlation_incidents": 0,
+    "both_entire_source_contexts_unchanged": true,
+    "global_gate_ledger_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "new_external_services": 0,
+    "new_model_requests": 0,
+    "old_source_verdicts_and_ai_reviews_unchanged": true,
+    "operational_actions": 0,
+    "other_selected_work_revision_unchanged": true,
+    "previous_19_records_and_entry_hashes_unchanged": true,
+    "source_admissions": 0,
+    "temporary_debug_logging_removed": true,
+    "versions_and_vmware_unchanged": true
+  },
+  "journal_after_sha256": "b57942e5ec3310dd0c0cba444130342ea5df6029a91dda8dbeec9730c8f57f85",
+  "native_facts_unchanged": true,
+  "new_model_requests": 0,
+  "new_record_count": 22,
+  "observed_at_utc": "2026-11-29T01:33:26.985481+00:00",
+  "old_record_count": 19,
+  "old_records_unchanged": true,
+  "preserved_failures": [
+    {
+      "actual": "1 failed,127 passed,1 skipped; test compared raw stored row to API view with four extra projection fields",
+      "resolution": "Compare full stored snapshot before/after report reads; current new tests pass",
+      "scope": "first narrow local run"
+    },
+    {
+      "actual": "No write; native POST invalid revision0 returned403 LEGACY_WRITE_ENDPOINT_DISABLED",
+      "resolution": "Add exact UUID timeline POST to SafeWriteBoundary; retain same-origin/local/schema checks; actual UI save succeeds",
+      "scope": "first actual UI save"
+    },
+    {
+      "actual": "Initial owned wrapper interrupt did not stop child PID6868; first new bind failed10048",
+      "resolution": "Observed exact same original owner/command/creation/listener, stopped owned process and relaunched standard CLI; no other process killed",
+      "scope": "owned console switch"
+    }
+  ],
+  "private_receipts": [
+    {
+      "bytes": 1783,
+      "path": "runtime/investigation-timeline-2026-11-29/actual-flow-summary-01.json",
+      "sha256": "56eadcb7abb102e069df20129572466bad7aa326ae887733486626b9d45f2928"
+    },
+    {
+      "bytes": 11484,
+      "path": "runtime/investigation-timeline-2026-11-29/timeline-before-01.private.json",
+      "sha256": "a2b35613a93cd3b93a235515f95cf148533876ba074bdde243602a31418800c4"
+    },
+    {
+      "bytes": 13471,
+      "path": "runtime/investigation-timeline-2026-11-29/timeline-after-01.private.json",
+      "sha256": "f051499ea42464c712fc753c3b0d1359e8c2c985bfb47b749e289595b4cc2d06"
+    },
+    {
+      "bytes": 8894,
+      "path": "runtime/investigation-timeline-2026-11-29/anchor-report-before-01.private.json",
+      "sha256": "b275d4a9908bac2480d99dcab0e37ebf432880327511c296b6cd1e944f1d180c"
+    },
+    {
+      "bytes": 13495,
+      "path": "runtime/investigation-timeline-2026-11-29/anchor-report-after-01.private.json",
+      "sha256": "ae7c1d9179bdb4dfd2d9f9185d631c6964026abd21b11e836c8239a4c65a1d9b"
+    },
+    {
+      "bytes": 8901,
+      "path": "runtime/investigation-timeline-2026-11-29/selected-report-before-01.private.json",
+      "sha256": "6e56630258300da24e0f5a562124c3af067aeafaf49facf697d7f9f03668c642"
+    },
+    {
+      "bytes": 8901,
+      "path": "runtime/investigation-timeline-2026-11-29/selected-report-after-01.private.json",
+      "sha256": "6e56630258300da24e0f5a562124c3af067aeafaf49facf697d7f9f03668c642"
+    },
+    {
+      "bytes": 12407,
+      "path": "runtime/investigation-timeline-2026-11-29/browser-downloaded-work-report-01.md",
+      "sha256": "a218dbafd19f4ec904ed43244c344af9306abcbdaa2956b4d44d58097fed111e"
+    },
+    {
+      "bytes": 74715,
+      "path": "runtime/investigation-timeline-2026-11-29/work-journal-after-timeline-01.private.json",
+      "sha256": "b57942e5ec3310dd0c0cba444130342ea5df6029a91dda8dbeec9730c8f57f85"
+    }
+  ],
+  "report_bytes": 12407,
+  "report_sha256": "a218dbafd19f4ec904ed43244c344af9306abcbdaa2956b4d44d58097fed111e",
+  "result": "PASS",
+  "runtime": {
+    "console_host": "127.0.0.1",
+    "console_port": 8878,
+    "model_started": false,
+    "observed_listener_pid": 4572,
+    "reader_review_expires_at": "2026-11-30T00:00:00Z"
+  },
+  "scope": "Actual two registered Lab observations selected in browser; one explicit local comparison/reload/download only; not automatic correlation, source admission, AI or operation approval",
+  "selected_revision": 1,
+  "selection_sha256": "e96f4160a16cb4cb6332b89ed1275aacc8dcef28426e376e8f87f2cca362c3ea",
+  "source_origin": "NOT_VERIFIED",
+  "test_scope": "Synthetic temporary stores/API/JS shell, plus separately recorded actual browser and downloaded report; overlapping runs must not be added",
+  "tests": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "path": "runtime/investigation-timeline-2026-11-29/pytest-boundary-04.xml",
+      "sha256": "d383fb509d881c9361de0b200786b9f44ffb5617a007c87c42810c7247d9c940",
+      "skipped": 0,
+      "tests": 91
+    },
+    {
+      "errors": 0,
+      "failures": 1,
+      "path": "runtime/investigation-timeline-2026-11-29/pytest-timeline-01.xml",
+      "sha256": "6c20ef23bdd7049df007b4a4c4b1dd0a072f12c1c9ba570d29f8576368766bb3",
+      "skipped": 1,
+      "tests": 129
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "path": "runtime/investigation-timeline-2026-11-29/pytest-timeline-02.xml",
+      "sha256": "ee1eb8022fab20cc8b6587380c3cff1e1eac4df03da5d95cb6b74d11b83ed865",
+      "skipped": 0,
+      "tests": 42
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "path": "runtime/investigation-timeline-2026-11-29/pytest-ui-click-03.xml",
+      "sha256": "255242360a7164c80d038256a4e46c412954d0af3cdefd2d11f18e0bda5bfa3b",
+      "skipped": 0,
+      "tests": 20
+    }
+  ],
+  "timeline_status": "RETAINED_WITH_CHANGES",
+  "unmodified_selected_report_exact": true,
+  "work_count": 8,
+  "work_ids": {
+    "anchor": "cca10089-ae1e-4bf5-952e-7e2be0123455",
+    "selected": "c984b89b-184b-4603-942c-02fe5b14586f"
+  }
+}

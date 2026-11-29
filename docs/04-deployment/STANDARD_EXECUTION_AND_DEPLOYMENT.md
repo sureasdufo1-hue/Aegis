@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+후행 [조사 타임라인 전달](INVESTIGATION_TIMELINE_EXECUTION_2026-11-29.md)은 같은 표준 실행에서 등록 업무 최대8개 비교·별도 로컬 분석가 결론을 제공한다. 실제 두 빈도 관측의 화면 저장·재열기·12407B 동일 보고서를 확인했으며 source/원판정·AI/조치 승인과 정식10/4는 유지한다. 이미 timeline을 쓴 journal은 구 parser로 직접 원복하지 않고 compatible reader 또는 보존 사본의 별도 경로를 사용한다.
+
 2026-11-29 후행 [auth r3 운영 반영](AUTH_RULE_LIVE_RELOAD_EXECUTION_2026-11-29.md)에서는 기존 Sensor의 한 파일을 같은 PID에서 단회 재로드하고 실제 SYN4/5·POST9/10의 대상0/1과 Wazuh100103/8 두 metadata를 표준 콘솔·조사 업무로 연결했다. 원 적용 영수증의 로그 수집 BLOCKED와 전체 auth 상관·튜닝/E2E/Release 미인수는 보존하며 정식10/4를 유지한다.
 
 2026-11-29의 [운영일 전환·절차 게시·소스 전달](STANDARD_OPERATIONS_DELIVERY_EXECUTION_2026-11-29.md)에서는 정확한 `.28/.29` reader를 다음2026-11-30T00:00Z까지 수동 검토하고 새 정상 HEAD 관측1건을 업무·보고서로 연결했다. 기존 후보의 별도 수동 보충문서와 표준 소스 commit0d0449f를 전달했다. 원천/침해·규칙 적용·전체 Release 인수는 별도이며 이전 FAIL·정식10/4를 유지한다.

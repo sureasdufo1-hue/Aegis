@@ -197,7 +197,7 @@
         const bound = data.work_id === item.work_id && data.work_revision === item.revision &&
             data.source_context_sha256 === item.context.source_context_sha256 && data.source_binding_status === item.source_binding_status;
         const writable = bound && checklist.status === "AVAILABLE" && checklist.writable && item.status !== "CLOSED" &&
-            model.writable && !model.saving && !model.needsRefresh && !model.feedbackMutations?.has(item.work_id);
+            model.writable && !model.saving && !model.needsRefresh && !model.timeline?.dirty && !model.feedbackMutations?.has(item.work_id);
         if (!bound) section.append(notice("업무 개정이나 원천 연결이 바뀌었습니다. 이전 입력을 읽기 전용으로 보존합니다. 최신 질문으로 자동 이월하지 않습니다."));
         if (checklist.status === "STALE") section.append(notice("이전 원천·브리핑 검토에 연결된 보존 기록입니다. 현재 근거로 확인되지 않았으며 답변을 자동 이월하지 않습니다."));
         if (item.status === "CLOSED") section.append(notice("종료된 업무의 질문은 읽기 전용입니다. 답변을 이어 쓰려면 아래 업무 상태에서 ‘조사 중’으로 명시적으로 재개하고 사유와 함께 업무 기록을 저장한 뒤 질문을 다시 조회하세요."));
@@ -266,6 +266,134 @@
         const actions = node("div", "iw-actions"), submit = node("button", "iw-button iw-primary", model.saving ? "저장 중" : mode === "create" ? "조사 업무 등록" : "업무 기록 저장");
         submit.setAttribute("type", "submit"); actions.append(submit); fields.append(actions); result.append(fields); return result;
     }
+    const TIMELINE_VERDICTS = {TRUE_POSITIVE: "정탐 · 로컬 결론", FALSE_POSITIVE: "오탐 · 로컬 결론", BENIGN: "무해 · 로컬 결론", UNRESOLVED: "미확인 · 추가 조사"};
+    const TIME_ROLES = {SOURCE_EVENT_TIME: "원천 발생 시각", MANAGER_RECORD_TIME: "Manager 기록 시각", RECEIVED_OBSERVATION_TIME: "접수 관측 시각", NOT_PROVIDED: "비교 시각 미제공"};
+    const SOURCE_BINDINGS = {CURRENT: "이번 조회의 원천 연결 일치", STALE: "보존 자료 · 원천 연결 변경", UNAVAILABLE: "보존 자료 · 현재 원천 미확인", NOT_RECHECKED: "이번 조회에서 원천 재확인 안 함"};
+    function timelineOrder(items) {
+        return [...items].sort((a, b) => (a.observed_at === null ? Infinity : Date.parse(a.observed_at)) -
+            (b.observed_at === null ? Infinity : Date.parse(b.observed_at)) || a.work_id.localeCompare(b.work_id));
+    }
+    function timelineMetadataLine(item) {
+        const metadata = item.metadata, parts = [], provided = key => metadata[key] !== undefined && metadata[key] !== null;
+        if (provided("sid")) parts.push(`SID ${metadata.sid}${provided("rev") ? ` / rev ${metadata.rev}` : ""}`);
+        else if (provided("rev")) parts.push(`rev ${metadata.rev}`);
+        const agent = [metadata.agent_id, metadata.agent_name].filter(value => value !== undefined && value !== null);
+        if (agent.length) parts.push(`Agent ${agent.join(" · ")}`);
+        const endpoint = (ip, port, label) => provided(ip) ? `${metadata[ip]}${provided(port) ? `:${metadata[port]}` : ""}` : provided(port) ? `${label} port ${metadata[port]}` : null;
+        const source = endpoint("src_ip", "src_port", "출발"), destination = endpoint("dst_ip", "dst_port", "목적");
+        if (source !== null && destination !== null) parts.push(`${source} → ${destination}`);
+        else if (source !== null) parts.push(`출발 ${source}`);
+        else if (destination !== null) parts.push(`목적 ${destination}`);
+        return parts.join(" · ");
+    }
+    function timelineItem(item, anchorId) {
+        const row = node("li", "iw-timeline-event"), heading = node("div", "iw-actions");
+        const open = button(item.work_id === anchorId ? "현재 조사 기준" : "이 업무 열기", "open", item.work_id);
+        if (item.work_id === anchorId) open.disabled = true;
+        heading.append(node("h4", "", item.title), open); row.append(heading);
+        row.append(node("p", "iw-caption", `${item.observed_at || "시각 미제공"} · ${TIME_ROLES[item.observed_at_role]}`),
+            node("p", "iw-caption", `${ORIGINS[item.origin]} · ${item.source_origin} · ${SOURCE_BINDINGS[item.source_binding_status]}`),
+            node("p", "iw-caption", `보존 업무 개정 ${item.work_revision} · ${item.work_id}`));
+        if (item.selection_revision_status !== "CURRENT") row.append(notice(item.selection_revision_status === "REVISION_CHANGED" ?
+            `선택 당시 개정과 현재 업무 개정 ${item.current_work_revision}이 다릅니다. 보존된 비교 자료를 현재 자료로 바꾸지 않습니다.` : "선택 당시 보존 자료입니다. 현재 업무 개정을 확인하지 못했습니다."));
+        const facts = node("dl", "iw-facts");
+        const labels = {agent_id: "Agent", agent_name: "Agent 이름", src_ip: "출발 IP", src_port: "출발 port", dst_ip: "목적 IP", dst_port: "목적 port", rule_id: "Wazuh 규칙", sid: "IDS SID", rev: "규칙 rev",
+            http_method: "HTTP 메서드", http_status: "HTTP 코드", auth_outcome: "Wazuh 인증 분류", observed_rules: "관측 규칙"};
+        for (const [key, label] of Object.entries(labels)) {
+            const value = item.metadata[key]; if (value === undefined || value === null) continue;
+            facts.append(node("dt", "", label), node("dd", "", Array.isArray(value) ? value.join(", ") : value));
+        }
+        facts.append(node("dt", "", "원천 판정 · 해당 원천 범위"), node("dd", "", item.source_verdict || "미제공"),
+            node("dt", "", "분류 결과 · 원천 판정과 별도"), node("dd", "", item.classification_verdict || "미제공"));
+        for (const [key, label] of [["synthetic_marker_present", "원천 합성 표식"], ["unknown_marker_present", "원천 미확인 표식"]]) {
+            const value = item.metadata[key]; facts.append(node("dt", "", label), node("dd", "", value === true ? "있음" : value === false ? "없음으로 제공됨" : "미제공"));
+        }
+        row.append(facts);
+        if (item.note) row.append(node("p", "iw-timeline-note", item.note));
+        if (item.evidence_refs.length) row.append(node("p", "iw-caption", `보존 참조: ${item.evidence_refs.join(", ")}${item.evidence_refs_truncated ? " · 일부 참조만 표시" : ""}`));
+        row.append(node("p", "iw-caption", `원천 맥락 SHA-256 ${item.source_context_sha256}`));
+        return row;
+    }
+    function timelineInput(label, key, value, maximum, workId = null) {
+        const wrap = node("div", "iw-field"), id = `iw-timeline-${key}${workId ? `-${workId}` : ""}`;
+        const caption = node("label", "", label), input = node("textarea"); caption.setAttribute("for", id);
+        input.setAttribute("id", id); input.setAttribute("rows", key === "note" ? "2" : "4"); input.setAttribute("maxlength", maximum);
+        input.setAttribute("data-work-timeline-field", key); if (workId) input.setAttribute("data-timeline-work-id", workId);
+        input.value = value; wrap.append(caption, input); return wrap;
+    }
+    function timelinePanel(model, item) {
+        const section = node("section", "iw-section iw-timeline"), view = model.timeline;
+        const controls = node("div", "iw-actions"), load = button(view?.data ? "비교 자료 다시 조회" : "조사 타임라인 열기", "timeline-load", item.work_id);
+        load.disabled = !!view?.loading || !!model.saving || !!model.detailLoading;
+        controls.append(node("h3", "", "조사 타임라인 · 분석가 결론"), load); section.append(controls,
+            node("p", "iw-caption", "현재 업무를 기준으로 다른 등록 업무를 최대 8개 비교합니다. 원천 발생·Manager 기록·접수 시각의 역할을 구분하며 시간순 나열만으로 같은 사건이나 인과관계가 성립하지 않습니다."),
+            node("p", "iw-caption", "로컬 분석가 결론은 원천 판정·AI 초안 검토·조치 승인과 별개입니다. 기존 AI 초안이 이 타임라인을 읽었다는 뜻은 아닙니다."));
+        if (!view || view.workId !== item.work_id) { section.append(node("p", "iw-caption", "명시적으로 열면 이미 등록된 업무의 보존 맥락을 비교할 수 있습니다. 새 원천 수집이나 업무 자동 등록은 없습니다.")); return section; }
+        if (view.error) section.append(notice(view.error, "error"));
+        if (view.loading) { section.append(node("p", "iw-caption", "등록된 비교 자료와 보존 결론을 읽고 있습니다.")); return section; }
+        if (!view.data || !view.form) { section.append(node("p", "iw-caption", "비교 자료를 확인하지 못했습니다. 기존 조사와 보고서는 계속 사용할 수 있습니다.")); return section; }
+        const data = view.data, timeline = data.timeline, formValues = view.form;
+        const bound = view.workRevision === item.revision && view.sourceSha === item.context.source_context_sha256 && data.work_revision === item.revision;
+        const writable = bound && !view.needsRefresh && timeline.writable && model.writable && !model.saving && !model.needsRefresh && item.status !== "CLOSED" && !model.questionsDirty &&
+            !model.feedbackMutations?.has(item.work_id) && !model.observationMutations?.has(item.work_id);
+        if (!bound || view.needsRefresh) section.append(notice("업무 개정이나 비교 기준이 바뀌었습니다. 미저장 입력은 유지하며 최신 자료에 자동 이월하지 않습니다."));
+        if (item.status === "CLOSED") section.append(notice("종료된 업무의 비교와 분석가 결론은 읽기 전용입니다. 업무를 명시적으로 재개한 뒤 다시 조회하세요."));
+        if (model.questionsDirty) section.append(notice("질문 답변을 작성 중입니다. 질문을 저장하거나 입력을 명시적으로 폐기한 뒤 비교 자료를 편집하세요."));
+        if (timeline.status === "RETAINED_WITH_CHANGES") section.append(notice("현재 원천 연결 또는 업무 개정을 다시 확인해야 합니다. 저장한 비교와 결론은 보존 자료로 읽을 수 있습니다."));
+        const sequence = node("ol", "iw-timeline-events");
+        for (const value of timelineOrder([data.anchor, ...timeline.selected])) sequence.append(timelineItem(value, item.work_id));
+        section.append(sequence);
+        if (timeline.analyst_assessment) {
+            const saved = timeline.analyst_assessment, conclusion = node("div", "iw-timeline-conclusion");
+            conclusion.append(node("h4", "", "보존된 로컬 분석가 결론"), node("p", "", TIMELINE_VERDICTS[saved.verdict]), node("p", "", saved.reason),
+                node("p", "iw-caption", `근거 업무: ${saved.evidence_work_ids.join(", ")} · LOCAL_SELF_REPORTED · 원천 판정 변경 없음 · 조치 승인 없음`));
+            section.append(conclusion);
+        } else section.append(node("p", "iw-caption", "저장된 비교 선택·분석가 결론이 없습니다. 원천의 판정이 비어 있다는 의미는 아닙니다."));
+        const form = node("form", "iw-form"), fields = node("fieldset"); form.setAttribute("id", "investigation-work-timeline-form"); fields.disabled = !writable;
+        fields.append(node("legend", "", "비교 선택과 별도 로컬 결론 기록"), node("p", "iw-caption", "아래 선택은 저장 전 미리보기입니다. 원 판정과 기존 AI 입력·검토를 변경하지 않습니다."));
+        const candidateList = node("div", "iw-timeline-choices");
+        for (const candidate of timelineOrder(data.candidates)) {
+            const choice = node("div", "iw-timeline-choice"), label = node("label", "iw-question-ref"), checkbox = node("input");
+            checkbox.setAttribute("type", "checkbox"); checkbox.setAttribute("data-work-timeline-field", "selection"); checkbox.setAttribute("data-timeline-work-id", candidate.work_id);
+            checkbox.checked = Object.hasOwn(formValues.selected, candidate.work_id);
+            label.append(checkbox, node("span", "", `${candidate.title} · 개정 ${candidate.work_revision} · ${ORIGINS[candidate.origin]}`));
+            choice.append(label, node("p", "iw-caption", `${candidate.observed_at || "시각 미제공"} · ${TIME_ROLES[candidate.observed_at_role]} · 이번 조회에서 원천 재확인 안 함`));
+            const metadataLine = timelineMetadataLine(candidate);
+            if (metadataLine) choice.append(node("p", "iw-caption", metadataLine));
+            if (checkbox.checked) {
+                const selected = formValues.selected[candidate.work_id];
+                if (selected.expected_revision !== candidate.work_revision) choice.append(notice("선택 당시 업무 개정입니다. 현재 개정으로 비교하려면 선택을 해제한 뒤 다시 선택하고 분석 사유를 확인하세요."));
+                choice.append(timelineInput("이 업무를 비교하는 이유 · 선택", "note", selected.note, 1000, candidate.work_id));
+            }
+            candidateList.append(choice);
+        }
+        for (const id of Object.keys(formValues.selected).filter(value => !data.candidates.some(candidate => candidate.work_id === value))) {
+            const missing = node("div", "iw-timeline-choice"), remove = button("미확인 비교 선택 해제", "timeline-remove"); remove.setAttribute("data-timeline-work-id", id);
+            missing.append(notice(`현재 목록에서 확인하지 못한 보존 선택 ${id}`), remove); candidateList.append(missing);
+        }
+        if (!data.candidates.length) candidateList.append(node("p", "iw-caption", "비교할 다른 등록 업무가 없습니다. 현재 조사 기준만으로도 결론을 남길 수 있으며 자료를 자동 생성하지 않습니다."));
+        fields.append(candidateList);
+        const verdictId = "iw-timeline-verdict", verdictWrap = node("div", "iw-field"), verdictLabel = node("label", "", "분석가 결론 · 원천 판정과 별도"), verdict = node("select");
+        verdictLabel.setAttribute("for", verdictId); verdict.setAttribute("id", verdictId); verdict.setAttribute("data-work-timeline-field", "verdict");
+        for (const [value, label] of Object.entries(TIMELINE_VERDICTS)) { const option = node("option", "", label); option.setAttribute("value", value); verdict.append(option); }
+        verdict.value = formValues.verdict; verdictWrap.append(verdictLabel, verdict); fields.append(verdictWrap,
+            timelineInput("분석 사유 · 확인한 범위와 남은 한계", "assessment_reason", formValues.assessment_reason, 2000));
+        const references = node("div", "iw-question-refs"); references.append(node("p", "iw-caption", "이 결론의 근거 업무를 명시적으로 선택하세요. 근거 선택은 원천 승인이나 현재 침해 증명이 아닙니다."));
+        for (const id of [item.work_id, ...Object.keys(formValues.selected)]) {
+            const candidate = id === item.work_id ? data.anchor : data.candidates.find(value => value.work_id === id) || timeline.selected.find(value => value.work_id === id);
+            const label = node("label", "iw-question-ref"), checkbox = node("input"); checkbox.setAttribute("type", "checkbox");
+            checkbox.setAttribute("data-work-timeline-field", "evidence"); checkbox.setAttribute("data-timeline-work-id", id); checkbox.checked = formValues.evidence_work_ids.includes(id);
+            label.append(checkbox, node("span", "", `${id === item.work_id ? "현재 조사" : "비교 업무"} · ${candidate?.title || id}`)); references.append(label);
+        }
+        fields.append(references, node("p", "iw-caption", "작성자 표시명과 기록 사유는 아래 기존 업무 폼에서 입력합니다. 비교 저장은 다른 업무 입력을 덮어쓰지 않으며 보고서에는 별도 기록으로 연결됩니다."));
+        const actions = node("div", "iw-actions"), save = node("button", "iw-button iw-primary", model.saving ? "저장 중" : "비교와 분석가 결론 저장");
+        save.setAttribute("id", "iw-timeline-save"); save.setAttribute("type", "button"); save.setAttribute("data-work-action", "timeline-save"); save.disabled = !writable || !view.dirty; actions.append(save); fields.append(actions); form.append(fields); section.append(form);
+        const discard = button("비교 입력만 폐기하고 다시 조회", "timeline-discard-reload", item.work_id); discard.setAttribute("id", "iw-timeline-discard");
+        discard.disabled = !!model.saving || !!view.loading || !view.dirty && !view.needsRefresh && bound; section.append(discard);
+        if (view.dirty) section.append(notice("미저장 비교 입력이 있습니다. 저장하거나 위 버튼으로 명시적으로 폐기하기 전에는 다른 업무 선택과 업무·질문 저장을 보류합니다."));
+        for (const limitation of data.limitations) section.append(node("p", "iw-caption", limitation));
+        return section;
+    }
     function renderDetail(target, model) {
         target.replaceChildren();
         if (model.detailLoading || model.contextLoading) { target.append(node("p", "iw-caption", "선택한 조사 업무의 원천과 이력을 읽고 있습니다.")); return; }
@@ -282,7 +410,7 @@
                 intelligence.setAttribute("id", "work-observation-intelligence"); intelligence.setAttribute("aria-label", "보존 관측 인텔리전스와 AI 검토");
                 target.append(intelligence);
             }
-            target.append(handoffPanel(model, item), questionChecklist(model, item));
+            target.append(timelinePanel(model, item), handoffPanel(model, item), questionChecklist(model, item));
             if (item.context.subject_type === "observation") {
                 const feedback = node("section", "iw-section iw-observation-feedback");
                 feedback.setAttribute("id", "work-observation-feedback"); feedback.setAttribute("aria-label", "검토 답변과 미적용 개선 후보"); target.append(feedback);
