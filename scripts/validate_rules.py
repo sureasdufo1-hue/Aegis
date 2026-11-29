@@ -54,6 +54,9 @@ class RuleValidator:
         self.wazuh_rule_ids: dict[int, tuple[str, int]] = {}
 
     def parse_suricata_rules(self) -> int:
+        # Each call rescans files; prior observations are not extra definitions.
+        self.suricata_sids.clear()
+        self.findings[:] = [finding for finding in self.findings if finding.rule_type != "Suricata"]
         count = 0
         suricata_dirs = [self.repo_root / "suricata" / "rules"]
         if self.include_legacy:
@@ -106,18 +109,18 @@ class RuleValidator:
                         # Check duplication
                         if sid in self.suricata_sids:
                             prev_file, prev_line = self.suricata_sids[sid]
-                            # If it's the exact same file or mirrored directory, note it
-                            if prev_file != rel_path:
-                                self.findings.append(RuleFinding(
-                                    rel_path, line_num, "Suricata", sid, "INFO",
-                                    f"Duplicate SID {sid} also defined in {prev_file}:{prev_line}"
-                                ))
+                            self.findings.append(RuleFinding(
+                                rel_path, line_num, "Suricata", sid, "ERROR",
+                                f"Duplicate SID {sid} also defined in {prev_file}:{prev_line}"
+                            ))
                         else:
                             self.suricata_sids[sid] = (rel_path, line_num)
 
         return count
 
     def parse_snort_rules(self) -> int:
+        self.snort_sids.clear()
+        self.findings[:] = [finding for finding in self.findings if finding.rule_type != "Snort"]
         count = 0
         snort_dirs = [self.repo_root / "snort" / "rules"]
         if self.include_legacy:
@@ -160,11 +163,10 @@ class RuleValidator:
 
                         if sid in self.snort_sids:
                             prev_file, prev_line = self.snort_sids[sid]
-                            if prev_file != rel_path:
-                                self.findings.append(RuleFinding(
-                                    rel_path, line_num, "Snort", sid, "INFO",
-                                    f"Duplicate SID {sid} also defined in {prev_file}:{prev_line}"
-                                ))
+                            self.findings.append(RuleFinding(
+                                rel_path, line_num, "Snort", sid, "ERROR",
+                                f"Duplicate SID {sid} also defined in {prev_file}:{prev_line}"
+                            ))
                         else:
                             self.snort_sids[sid] = (rel_path, line_num)
 

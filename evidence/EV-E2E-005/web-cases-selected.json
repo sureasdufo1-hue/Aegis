@@ -1,0 +1,240 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_WHOLE_NATIVE_BYTES",
+  "source_field_paths": [
+    "two actual probe/capture/comparison reports and their preserved raw PCAP bytes",
+    "normal and SQL correlation target/window summaries"
+  ],
+  "selected": [
+    {
+      "case": "normal",
+      "run_id": "web-normal-20261124-01",
+      "marker": "5e70f6a4b1c249d8ad93f24e0167c8b5",
+      "operation_count": 1,
+      "actual_socket_name": [
+        "10.77.20.20",
+        45120
+      ],
+      "actual_peer_name": [
+        "10.77.30.20",
+        80
+      ],
+      "started_at_utc": "2026-11-24T23:17:28.753784+00:00",
+      "ended_at_utc": "2026-11-24T23:17:28.759907+00:00",
+      "request_ascii": "HEAD /index.html?lab=5e70f6a4b1c249d8ad93f24e0167c8b5 HTTP/1.1\r\nHost: 10.77.30.20\r\nUser-Agent: SOC-Lab-WebValidation/1.0\r\nConnection: close\r\n\r\n",
+      "request_bytes": 143,
+      "request_sha256": "85d6801a06732a1f30531da688f49817057f1367948a640fff5c5912ffbaf370",
+      "response_header_bytes": 185,
+      "response_sha256": "f3208a75bffb92a5385676b9d8b4f9a96f69910068bc06d350d6103c1eb648f2",
+      "http": {
+        "status": 200,
+        "headers": {
+          "server": "SimpleHTTP/0.6 Python/3.12.3",
+          "date": "Tue, 24 Nov 2026 23:17:28 GMT",
+          "content-type": "text/html",
+          "content-length": "27",
+          "last-modified": "Tue, 25 Aug 2026 06:04:45 GMT"
+        },
+        "body_bytes": 0,
+        "header_bytes": 185
+      },
+      "tcp_streams": {
+        "request": {
+          "initial_sequence": 1229868488,
+          "stream_bytes": 143,
+          "stream_sha256": "85d6801a06732a1f30531da688f49817057f1367948a640fff5c5912ffbaf370",
+          "payload_records": [
+            4
+          ],
+          "first_complete_record": 4,
+          "identical_retransmitted_bytes": 0,
+          "fin_records": [
+            9
+          ],
+          "syn_records": [
+            1
+          ]
+        },
+        "response": {
+          "initial_sequence": 4279861414,
+          "stream_bytes": 185,
+          "stream_sha256": "f3208a75bffb92a5385676b9d8b4f9a96f69910068bc06d350d6103c1eb648f2",
+          "payload_records": [
+            6
+          ],
+          "first_complete_record": 6,
+          "identical_retransmitted_bytes": 0,
+          "fin_records": [
+            7
+          ],
+          "syn_records": [
+            2
+          ]
+        }
+      },
+      "captures": {
+        "sensor": {
+          "public_file": "normal-sensor.pcap",
+          "guest_original": "/var/lib/soc-lab-web-cases/20261125-01/web-normal-20261124-01/capture.pcap",
+          "bytes": 1188,
+          "sha256": "cdbc22080cdd370cb64d53817022a3afccd035e20473dbd5debaea7052ee515e",
+          "record_count": 10,
+          "capture_direction": "bidirectional",
+          "tcpdump_statistics": {
+            "captured": 10,
+            "received_by_filter": 10,
+            "dropped_by_kernel": 0
+          },
+          "full_EOF_and_all_IP_TCP_checksums_verified": true,
+          "all_original_record_timestamp_bytes_preserved": true
+        },
+        "victim": {
+          "public_file": "normal-victim-ingress.pcap",
+          "guest_original": "/var/lib/soc-lab-web-cases/20261125-01/web-normal-20261124-01/capture.pcap",
+          "bytes": 585,
+          "sha256": "2ed48f49fd425568ada35a856fcf1ee07e1e7cce40c19ee43dfdcd86e0096a62",
+          "record_count": 5,
+          "capture_direction": "ingress",
+          "tcpdump_statistics": {
+            "captured": 5,
+            "received_by_filter": 10,
+            "dropped_by_kernel": 0
+          },
+          "full_EOF_and_all_IP_TCP_checksums_verified": true,
+          "all_original_record_timestamp_bytes_preserved": true
+        }
+      },
+      "directional_comparison": {
+        "victim": "ALL_INGRESS_RECORDS",
+        "sensor": "EXACT_REQUEST_DIRECTION_SUBSET",
+        "victim_records": 5,
+        "sensor_request_records": 5,
+        "sensor_reverse_records": 5,
+        "whole_frame_multiset_equal": true,
+        "reverse_frames_preserved": true
+      },
+      "target_sid": 9010001,
+      "target_revision": 3,
+      "target_EVE_count": 0,
+      "all_observed_window_alert_sid_counts": {
+        "2034636": 1
+      },
+      "total_network_loss": "NOT VERIFIED"
+    },
+    {
+      "case": "sql",
+      "run_id": "web-sql-20261124-01",
+      "marker": "b4e632a9d8f14100a7eac5963f02d174",
+      "operation_count": 1,
+      "actual_socket_name": [
+        "10.77.20.20",
+        45130
+      ],
+      "actual_peer_name": [
+        "10.77.30.20",
+        80
+      ],
+      "started_at_utc": "2026-11-24T23:20:13.865110+00:00",
+      "ended_at_utc": "2026-11-24T23:20:13.869237+00:00",
+      "request_ascii": "HEAD /index.html?lab=b4e632a9d8f14100a7eac5963f02d174&q=union+select HTTP/1.1\r\nHost: 10.77.30.20\r\nUser-Agent: SOC-Lab-WebValidation/1.0\r\nConnection: close\r\n\r\n",
+      "request_bytes": 158,
+      "request_sha256": "483a106773fdcfc7e9906d7f95a5a61c7a6c0cd9bfa65ea528e4071a6a682531",
+      "response_header_bytes": 185,
+      "response_sha256": "6e7c6266c26b11c2dcdc00748a92d66bcb60eb939ee15197d8d618767befd951",
+      "http": {
+        "status": 200,
+        "headers": {
+          "server": "SimpleHTTP/0.6 Python/3.12.3",
+          "date": "Tue, 24 Nov 2026 23:20:13 GMT",
+          "content-type": "text/html",
+          "content-length": "27",
+          "last-modified": "Tue, 25 Aug 2026 06:04:45 GMT"
+        },
+        "body_bytes": 0,
+        "header_bytes": 185
+      },
+      "tcp_streams": {
+        "request": {
+          "initial_sequence": 2140671975,
+          "stream_bytes": 158,
+          "stream_sha256": "483a106773fdcfc7e9906d7f95a5a61c7a6c0cd9bfa65ea528e4071a6a682531",
+          "payload_records": [
+            4
+          ],
+          "first_complete_record": 4,
+          "identical_retransmitted_bytes": 0,
+          "fin_records": [
+            9
+          ],
+          "syn_records": [
+            1
+          ]
+        },
+        "response": {
+          "initial_sequence": 968530070,
+          "stream_bytes": 185,
+          "stream_sha256": "6e7c6266c26b11c2dcdc00748a92d66bcb60eb939ee15197d8d618767befd951",
+          "payload_records": [
+            6
+          ],
+          "first_complete_record": 6,
+          "identical_retransmitted_bytes": 0,
+          "fin_records": [
+            7
+          ],
+          "syn_records": [
+            2
+          ]
+        }
+      },
+      "captures": {
+        "sensor": {
+          "public_file": "sql-sensor.pcap",
+          "guest_original": "/var/lib/soc-lab-web-cases/20261125-01/web-sql-20261124-01/capture.pcap",
+          "bytes": 1203,
+          "sha256": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5",
+          "record_count": 10,
+          "capture_direction": "bidirectional",
+          "tcpdump_statistics": {
+            "captured": 10,
+            "received_by_filter": 10,
+            "dropped_by_kernel": 0
+          },
+          "full_EOF_and_all_IP_TCP_checksums_verified": true,
+          "all_original_record_timestamp_bytes_preserved": true
+        },
+        "victim": {
+          "public_file": "sql-victim-ingress.pcap",
+          "guest_original": "/var/lib/soc-lab-web-cases/20261125-01/web-sql-20261124-01/capture.pcap",
+          "bytes": 600,
+          "sha256": "5b6c710b545581a674d808c12ce42f12a418a0a6526f6d53d3588022d21df637",
+          "record_count": 5,
+          "capture_direction": "ingress",
+          "tcpdump_statistics": {
+            "captured": 5,
+            "received_by_filter": 10,
+            "dropped_by_kernel": 0
+          },
+          "full_EOF_and_all_IP_TCP_checksums_verified": true,
+          "all_original_record_timestamp_bytes_preserved": true
+        }
+      },
+      "directional_comparison": {
+        "victim": "ALL_INGRESS_RECORDS",
+        "sensor": "EXACT_REQUEST_DIRECTION_SUBSET",
+        "victim_records": 5,
+        "sensor_request_records": 5,
+        "sensor_reverse_records": 5,
+        "whole_frame_multiset_equal": true,
+        "reverse_frames_preserved": true
+      },
+      "target_sid": 9010001,
+      "target_revision": 3,
+      "target_EVE_count": 1,
+      "all_observed_window_alert_sid_counts": {
+        "9010001": 1,
+        "2034636": 1
+      },
+      "total_network_loss": "NOT VERIFIED"
+    }
+  ]
+}

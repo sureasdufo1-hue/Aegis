@@ -1,0 +1,87 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_WHOLE_NATIVE_BYTES",
+  "source_field_paths": [
+    "indexed04/selected_documents[0]",
+    "indexed04/original_API_response_bodies (decoded privately, selected hit only published)",
+    "indexed04/queries"
+  ],
+  "selected": {
+    "document": {
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "UmLcD6IBdv-_rbnYJSdL",
+      "_source": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9010001"
+          },
+          "flow_id": "1632104176930560.000000"
+        },
+        "rule": {
+          "level": 10,
+          "mitre": {
+            "technique": [
+              "Exploit Public-Facing Application"
+            ],
+            "id": [
+              "T1190"
+            ],
+            "tactic": [
+              "Initial Access"
+            ]
+          },
+          "id": "100102"
+        },
+        "id": "1795562413.2404187",
+        "full_log": "{\"timestamp\":\"2026-11-24T23:20:13.448538+0000\",\"flow_id\":1.63210417693056e+15,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"src_port\":45130,\"dest_ip\":\"10.77.30.20\",\"dest_port\":80,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:X0nwS3QbHxyCrLiHbwEvh2sTRSk=\",\"tx_id\":0,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9010001,\"rev\":3,\"signature\":\"SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt\",\"category\":\"Web Application Attack\",\"severity\":1,\"metadata\":{\"attack_technique\":[\"T1190\"],\"severity\":[\"High\"],\"stage\":[\"Initial_Access\"]}},\"ts_progress\":\"request_complete\",\"tc_progress\":\"response_complete\",\"http\":{\"hostname\":\"10.77.30.20\",\"url\":\"/index.html?lab=b4e632a9d8f14100a7eac5963f02d174&q=union+select\",\"http_user_agent\":\"SOC-Lab-WebValidation/1.0\",\"http_content_type\":\"text/html\",\"http_method\":\"HEAD\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":0},\"app_proto\":\"http\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":4,\"pkts_toclient\":4,\"bytes_toserver\":430,\"bytes_toclient\":457,\"start\":\"2026-11-24T23:20:13.445539+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"src_port\":45130,\"dest_port\":80},\"packet\":\"AAwpkvplAAwpH99aCABFAAA0PVJAAD8Gt7AKTRQUCk0eFLBKAFB/mBCGObqZUIAQAH4pHAAAAQEICvni7j2tmVzj\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T23:20:13.870+0000"
+      },
+      "manager_full_log_utf8_sha256": "b4431f6a958bdb1315c7b3cf729936bbd89cac020291c9db9d0cdc904cf4626f",
+      "packet_sha256": "a1391442f3157e8757452c327a72bffffa92c4ae8738d85ae970835574cce7dc"
+    },
+    "original_response_bodies_verified": [
+      {
+        "label": "web-representation-indexer",
+        "bytes": 2063,
+        "sha256": "e8f8b3fad65e5e3cfb615349233b59b8267ed66a5a74e23a01dc093fe527d288"
+      },
+      {
+        "label": "web-representation-dashboard",
+        "bytes": 2058,
+        "sha256": "fa091aa8fa19626d31be9de058ee16bb6a8aa9e1ee07265fb4bce217e3aee422"
+      }
+    ],
+    "queries": [
+      {
+        "label": "web-representation-indexer",
+        "host": "localhost",
+        "port": 9200,
+        "method": "POST",
+        "path": "/wazuh-alerts-*/_search",
+        "client_certificate": false,
+        "peer_certificate_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+        "status": 200,
+        "response_bytes": 2063
+      },
+      {
+        "label": "web-representation-dashboard",
+        "host": "10.77.10.10",
+        "port": 443,
+        "method": "POST",
+        "path": "/api/console/proxy?path=wazuh-alerts-%2A%2F_search&method=POST",
+        "client_certificate": false,
+        "peer_certificate_der_sha256": "76dbbbcacc7535d4f887c3b90778ae1ae1fed5485d2556ce14f97c240373bea3",
+        "status": 200,
+        "response_bytes": 2058
+      }
+    ],
+    "explicit_rule_mitre_projected": true,
+    "Manager_full_log_exact_in_both_APIs": true,
+    "EVE_original_utf8_equal": false,
+    "event_original_baseline_compliance": "NOT VERIFIED; separate preserved EVE bytes do not replace the approved event.original contract",
+    "recorded_at_utc": "2026-11-24T23:40:54.111133+00:00"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_WHOLE_NATIVE_BYTES",
+  "source_field_paths": [
+    "correlatorR03 exact original ACK+HTTP transaction attachment",
+    "preserved original EVE and Manager raw rows",
+    "R04 local exact-Decimal reconciliation and actual two API selected document"
+  ],
+  "selected": {
+    "normal_target_count": 0,
+    "sql_target_count": 1,
+    "selected_sid": 9010001,
+    "revision": 3,
+    "http_transaction_attachment": {
+      "attachment_kind": "ACTUAL_ACK_WITHOUT_PAYLOAD",
+      "record": 8,
+      "tcp_flags": 16,
+      "tcp_payload_bytes": 0,
+      "seq": 2140672134,
+      "ack": 968530256,
+      "http": {
+        "hostname": "10.77.30.20",
+        "url": "/index.html?lab=b4e632a9d8f14100a7eac5963f02d174&q=union+select",
+        "http_user_agent": "SOC-Lab-WebValidation/1.0",
+        "http_content_type": "text/html",
+        "http_method": "HEAD",
+        "protocol": "HTTP/1.1",
+        "status": 200,
+        "length": 0
+      },
+      "tx_id": 0,
+      "actual_flow_prefix": {
+        "pkts_toserver": 4,
+        "pkts_toclient": 4,
+        "bytes_toserver": 430,
+        "bytes_toclient": 457
+      },
+      "flow_start": "2026-11-24T23:20:13.445539+0000",
+      "request_payload_records": [
+        4
+      ],
+      "response_payload_records": [
+        6
+      ],
+      "request_stream_sha256": "483a106773fdcfc7e9906d7f95a5a61c7a6c0cd9bfa65ea528e4071a6a682531",
+      "response_stream_sha256": "6e7c6266c26b11c2dcdc00748a92d66bcb60eb939ee15197d8d618767befd951"
+    },
+    "matched_packets": [
+      {
+        "sensor_record": 8,
+        "victim_record_candidates": [
+          4
+        ],
+        "packet_sha256": "a1391442f3157e8757452c327a72bffffa92c4ae8738d85ae970835574cce7dc",
+        "packet_bytes": 66,
+        "packet_timestamp_ns": 1795562413448538000,
+        "eve_timestamp": "2026-11-24T23:20:13.448538+0000",
+        "eve_flow_id": 1632104176930560,
+        "eve_line_sha256": "3d13a5d8d18a28ff0b54b30773557293fb9a599186cbf4a8d2a341e1fd94f0dc",
+        "eve_line_without_lf_sha256": "d127f06ed926ffc3c68baa73006207bb21c99fd832b3d296d63096bca98eed5b",
+        "offset_start": 256944158,
+        "offset_end": 256945459
+      }
+    ],
+    "raw_EVE_line_sha256": "3d13a5d8d18a28ff0b54b30773557293fb9a599186cbf4a8d2a341e1fd94f0dc",
+    "raw_Manager_line_sha256": "c929024e639cac8c2b1fdd67ba3c7b480a1ebbcbac40fae752c65c9654424bb3",
+    "strict_original_utf8_criterion": "FAIL",
+    "raw_utf8_equal": false,
+    "representation": {
+      "original_eve_bytes": 1300,
+      "manager_full_log_bytes": 1304,
+      "original_eve_utf8_sha256": "d127f06ed926ffc3c68baa73006207bb21c99fd832b3d296d63096bca98eed5b",
+      "manager_full_log_utf8_sha256": "b4431f6a958bdb1315c7b3cf729936bbd89cac020291c9db9d0cdc904cf4626f",
+      "original_flow_token": "1632104176930560",
+      "manager_flow_token": "1.63210417693056e+15",
+      "original_token_byte_range": [
+        57,
+        73
+      ],
+      "manager_token_byte_range": [
+        57,
+        77
+      ],
+      "exact_integral_flow_id": "1632104176930560",
+      "all_other_literal_bytes_identical": true,
+      "full_log_raw_bytes_equal": false
+    },
+    "same_event_identity": "PASS_EXACT_SINGLE_FLOW_TOKEN_ONLY",
+    "Manager_alert_id": "1795562413.2404187",
+    "Manager_received_timestamp": "2026-11-24T23:20:13.870+0000",
+    "stored_rule": {
+      "level": 10,
+      "description": "SOC-WEB: Web Application Attack Exploitation Attempt [SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt] targeting 10.77.30.20:80",
+      "id": "100102",
+      "mitre": {
+        "id": [
+          "T1190"
+        ],
+        "tactic": [
+          "Initial Access"
+        ],
+        "technique": [
+          "Exploit Public-Facing Application"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "suricata",
+        "ids",
+        "soc_correlation"
+      ]
+    },
+    "Manager_full_log_utf8_sha256": "b4431f6a958bdb1315c7b3cf729936bbd89cac020291c9db9d0cdc904cf4626f",
+    "exact_Manager_full_log_in_both_APIs": true,
+    "selected_document_identity": {
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "UmLcD6IBdv-_rbnYJSdL"
+    },
+    "observed_intercase_packet_gap_ns": 165104595000,
+    "original_EVE_collector": "BLOCKED: Actual HTTP trigger must carry payload",
+    "original_Manager_collector": "BLOCKED: Manager full_log bytes differ from original EVE",
+    "event_original_baseline_compliance": "NOT VERIFIED; separate preserved EVE bytes do not replace the approved event.original contract",
+    "other_SID2034636": "One in each observed EVE window; raw/flow not exported, association and FP verdict NOT VERIFIED",
+    "analyst_case_verdict": "BENIGN: authorized harmless marker against static HTTP server; not SQL execution or compromise"
+  }
+}

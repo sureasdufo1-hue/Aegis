@@ -10,7 +10,7 @@ SEVERITY_MAP = {
     "CRITICAL": {
         "ko": "심각",
         "en": "Critical",
-        "desc": "즉각적인 격리 및 차단이 필요한 긴급 침해 사고 (RCE, C2, 악성코드 역방향 셸 등)",
+        "desc": "원천 경보가 부여한 최상위 조사 우선순위입니다. 침해 성공·격리/차단 필요성·조치 승인을 확정하지 않습니다.",
         "badge_class": "bg-red-500/20 text-red-400 border-red-500/30",
     },
     "HIGH": {
@@ -113,10 +113,10 @@ SIGNATURE_MAP = {
         "investigation_guide": "대상 호스트의 `/var/log/auth.log`를 검토하여 'Accepted password' 기록이 존재하는지, 성공한 로그인이 있는지 점검하십시오.",
     },
     "SOC-MALWARE: Interactive Reverse Shell Session Established (/bin/sh prompt detected)": {
-        "ko_title": "대화형 리버스 셸 세션 수립 의심 (/bin/sh 프롬프트 감지)",
-        "category_ko": "네트워크 트로이목마 / C2",
-        "explanation": "내부 호스트에서 공격자 IP로 아웃바운드 연결이 맺어지고 유닉스 셸 프롬프트가 오간 패턴이 탐지되었습니다. 침해 가능성이 매우 높습니다.",
-        "investigation_guide": "피해 호스트의 실행 중인 프로세스 트리(sh, bash, python 등) 및 외향 연결 소켓을 즉각 격리하고 메모리 덤프를 확보하십시오.",
+        "ko_title": "셸 관련 네트워크 문자열 지표 관측 (/bin/sh)",
+        "category_ko": "셸 관련 네트워크 관측",
+        "explanation": "셸 관련 문자열이 네트워크 탐지 규칙 조건과 일치한 관측입니다. 실제 셸 실행·C2 세션 수립·데이터 유출·침해 성공은 확인되지 않았습니다.",
+        "investigation_guide": "원문·PCAP과 대상 호스트의 프로세스·로그·연결 기록을 읽기 전용으로 대조하십시오. 격리·차단 등 조치는 별도 승인과 검증이 필요합니다.",
     },
     "SOC-ATTACK: Apache Log4j JNDI RCE Exploit (${jndi:})": {
         "ko_title": "Apache Log4j 원격 코드 실행 취약점 악용 시도 (${jndi:})",
@@ -143,10 +143,10 @@ SIGNATURE_MAP = {
         "investigation_guide": "대상 호스트의 `/var/log/auth.log`를 검토하여 'Accepted password' 기록이 존재하는지 점검하십시오.",
     },
     "SNORT-MALWARE: Reverse Shell Session Activity (/bin/sh)": {
-        "ko_title": "대화형 리버스 셸 세션 수립 의심 (/bin/sh 프롬프트 감지)",
-        "category_ko": "네트워크 트로이목마 / C2",
-        "explanation": "내부 호스트에서 공격자 IP로 아웃바운드 연결이 맺어지고 유닉스 셸 프롬프트가 오간 패턴이 탐지되었습니다.",
-        "investigation_guide": "피해 호스트의 실행 중인 프로세스 트리 및 외향 연결 소켓을 즉각 격리하십시오.",
+        "ko_title": "셸 관련 네트워크 문자열 지표 관측 (/bin/sh)",
+        "category_ko": "셸 관련 네트워크 관측",
+        "explanation": "셸 관련 문자열이 네트워크 탐지 규칙 조건과 일치한 관측입니다. 실제 셸 실행·C2 세션 수립·데이터 유출·침해 성공은 확인되지 않았습니다.",
+        "investigation_guide": "원문·PCAP과 대상 호스트의 프로세스·로그·연결 기록을 읽기 전용으로 대조하십시오. 격리·차단 등 조치는 별도 승인과 검증이 필요합니다.",
     },
     "SNORT-ATTACK: Apache Log4j JNDI RCE Exploit (${jndi:})": {
         "ko_title": "Apache Log4j 원격 코드 실행 취약점 악용 시도 (${jndi:})",

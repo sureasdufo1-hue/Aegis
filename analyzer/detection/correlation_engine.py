@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 from pydantic import BaseModel, Field
 
-from analyzer.models import NormalizedAlert, Severity
+from analyzer.models import EngineType, NormalizedAlert, Severity
 
 
 class Incident(BaseModel):
@@ -34,6 +34,13 @@ class CorrelationEngine:
         sid = alert.sid
         sig = alert.signature.upper()
         mitre = (alert.mitre_technique or "").upper()
+
+        # These owned rules observe packet/request volume, including legacy
+        # revisions with authentication wording or ATT&CK metadata. Retain the
+        # observation without treating it as authentication or exploitation.
+        if ((alert.engine == EngineType.SURICATA and alert.gid == 1 and sid in (9020001, 9020010))
+                or (alert.engine == EngineType.WAZUH and sid == 100103)):
+            return "Generic Security Activity"
 
         # 1. Non-attack diagnostic telemetry
         if sid in [9000020, 9100001] or ("PING" in sig and "FLOOD" not in sig and "SWEEP" not in sig and "ATTACK" not in sig):
@@ -80,37 +87,28 @@ class CorrelationEngine:
         
         # Classify stages, filtering out non-attack diagnostic events
         classified_stages = [self.classify_stage(a) for a in alerts]
-        actionable_stages = sorted(set(
-            s for s in classified_stages 
-            if s not in ["Diagnostic / Telemetry", "Generic Security Activity"]
-        ))
+        actionable = [(a, stage) for a, stage in zip(alerts, classified_stages)
+                      if stage not in ["Diagnostic / Telemetry", "Generic Security Activity"]]
+        actionable_stages = sorted({stage for _, stage in actionable})
         
         # Escalation criteria:
         # 1. At least 2 distinct actionable attack stages, OR
         # 2. Any alert with CRITICAL severity that is an actionable attack stage
         has_critical = any(
-            a.severity == Severity.CRITICAL for a in alerts 
-            if self.classify_stage(a) not in ["Diagnostic / Telemetry", "Generic Security Activity"]
+            a.severity == Severity.CRITICAL for a, _ in actionable
         )
 
-        # 3. Cross-correlation: Connection Anomaly / Auth Failures followed by Auth Success
-        has_auth_success = any(
-            ("AUTHENTICATION SUCCESS" in a.signature.upper() or "ACCEPTED PASSWORD" in a.signature.upper() or a.sid == 5715)
-            for a in alerts
-        )
-        has_brute_or_anomaly = any(
-            ("BRUTE" in a.signature.upper() or "CONNECTION THRESHOLD" in a.signature.upper() or a.sid in [9020001, 5710, 5716, 5720])
-            for a in alerts
-        )
-        has_auth_takeover = has_auth_success and has_brute_or_anomaly
-
-        if len(actionable_stages) >= 2 or has_critical or has_auth_takeover:
-            severities = [a.severity for a in alerts]
-            highest = Severity.CRITICAL if (Severity.CRITICAL in severities or has_auth_takeover) else (
+        # Authentication SIDs/signature words do not establish account takeover.
+        # A supported host-authentication evidence contract is a separate path.
+        if len(actionable_stages) >= 2 or has_critical:
+            first_actionable_time = min(a.timestamp for a, _ in actionable)
+            last_actionable_time = max(a.timestamp for a, _ in actionable)
+            severities = [a.severity for a, _ in actionable]
+            highest = Severity.CRITICAL if Severity.CRITICAL in severities else (
                 Severity.HIGH if Severity.HIGH in severities else Severity.MEDIUM
             )
             
-            targets = list(set(a.dst_ip for a in alerts))
+            targets = list({a.dst_ip for a, _ in actionable})
             
             # Map Playbook
             playbook = None
@@ -118,51 +116,30 @@ class CorrelationEngine:
                 playbook = "playbooks/04_malware_c2_investigation.md"
             elif "2. Initial Access / Exploitation" in actionable_stages:
                 # Distinguish web attack vs SSH brute force if possible
-                if any("SSH" in a.signature.upper() or "BRUTE" in a.signature.upper() for a in alerts):
+                if any("SSH" in a.signature.upper() or "BRUTE" in a.signature.upper()
+                       for a, stage in actionable if stage == "2. Initial Access / Exploitation"):
                     playbook = "playbooks/05_ssh_brute_force_investigation.md"
                 else:
                     playbook = "playbooks/03_web_attack_investigation.md"
             elif "1. Reconnaissance" in actionable_stages:
                 playbook = "playbooks/01_port_scan_investigation.md"
 
-            # Determine Activity Status (Attempt vs Confirmed)
-            has_auth_success = any(
-                ("AUTHENTICATION SUCCESS" in a.signature.upper() or "ACCEPTED PASSWORD" in a.signature.upper() or a.sid == 5715)
-                for a in alerts
-            )
-            has_brute_or_anomaly = any(
-                ("BRUTE" in a.signature.upper() or "CONNECTION THRESHOLD" in a.signature.upper() or a.sid in [9020001, 5710, 5716, 5720])
-                for a in alerts
-            )
-
-            is_confirmed = any(
-                "3. Command & Control / Execution" in s or "4. Exfiltration" in s 
-                for s in actionable_stages
-            )
-
-            if has_auth_success and has_brute_or_anomaly:
-                is_confirmed = True
-                highest = Severity.CRITICAL
-                status = "CONFIRMED_COMPROMISE"
-                status_text = "Confirmed Account Takeover (Brute Force Followed by Successful Login)"
-                playbook = "playbooks/05_ssh_brute_force_investigation.md"
-            else:
-                status = "CONFIRMED_COMPROMISE" if is_confirmed else "SUSPICIOUS_ATTEMPT"
-                status_text = "Confirmed Post-Exploitation Activity" if is_confirmed else "Suspicious Multi-Stage Exploit Attempt"
-
+            # A network classification does not prove successful execution,
+            # unauthorized use or compromise. No verified outcome provider is wired.
+            status = "SUSPICIOUS_ATTEMPT"
             verdict = (
-                f"{status_text} Detected: {' -> '.join(actionable_stages)} "
-                f"from {src} targeting {len(targets)} internal host(s)."
+                f"UNRESOLVED: Correlation candidate with stages {' -> '.join(actionable_stages)} "
+                f"from {src} across {len(targets)} target host(s); compromise not established."
             )
 
             return Incident(
-                incident_id=f"INC-{src}-{int(now.timestamp())}",
+                incident_id=f"INC-{src}-{int(last_actionable_time.timestamp())}",
                 src_ip=src,
                 target_ips=targets,
                 attack_stages=actionable_stages,
                 alerts=alerts,
-                start_time=alerts[0].timestamp,
-                last_seen=alerts[-1].timestamp,
+                start_time=first_actionable_time,
+                last_seen=last_actionable_time,
                 highest_severity=highest,
                 verdict=verdict,
                 playbook_ref=playbook,

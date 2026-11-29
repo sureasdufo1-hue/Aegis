@@ -5,7 +5,7 @@
 # ==============================================================================
 
 # 1. SQL Injection (SQLi)
-alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"; flow:established,to_server; http.uri; content:"union",nocase; http.uri; content:"select",nocase,distance:1; pcre:"/\bunion\b(?:\s|\/\*.*?\*\/|\+)+(?:all\s+)?\bselect\b/i"; classtype:web-application-attack; sid:9010001; rev:2; metadata:attack_technique T1190, severity High, stage Initial_Access;)
+alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"; flow:established,to_server; http.uri; content:"union"; nocase; http.uri; content:"select"; nocase; distance:1; pcre:"/\bunion\b(?:\s|\/\*.*?\*\/|\+)+(?:all\s+)?\bselect\b/i"; classtype:web-application-attack; sid:9010001; rev:3; metadata:attack_technique T1190, severity High, stage Initial_Access;)
 alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - Boolean or Time-Based Injection Attempt"; flow:established,to_server; http.uri; pcre:"/(?:'|%27)\s*\b(or|and)\b\s*(?:\d+=\d+|sleep\s*\(\s*\d+\s*\))/i"; classtype:web-application-attack; sid:9010002; rev:2; metadata:attack_technique T1190, severity High, stage Initial_Access;)
 
 # 2. Cross-Site Scripting (XSS)
@@ -17,4 +17,4 @@ alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web Path Tr
 alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web LFI - Sensitive Credential File (/etc/passwd) Access Attempt"; flow:established,to_server; http.uri; content:"/etc/passwd"; classtype:web-application-attack; sid:9010021; rev:2; metadata:attack_technique T1083, severity High, stage Initial_Access;)
 
 # 4. Remote Code Execution (RCE) / Log4j JNDI Exploit
-alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Remote Code Execution - Apache Log4j JNDI Exploit Attempt (${jndi:})"; flow:established,to_server; content:"${jndi:",nocase,fast_pattern; pcre:"/\$\{jndi:(ldap|rmi|dns|nis|iiop|corba):\/\//i"; classtype:attempted-admin; sid:9010040; rev:2; metadata:attack_technique T1190, cve CVE-2021-44228, severity Critical, stage Initial_Access;)
+alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Remote Code Execution - Apache Log4j JNDI Exploit Attempt (${jndi:})"; flow:established,to_server; content:"${jndi:"; nocase; fast_pattern; pcre:"/\$\{jndi:(ldap|rmi|dns|nis|iiop|corba):\/\//i"; classtype:attempted-admin; sid:9010040; rev:3; metadata:attack_technique T1190, cve CVE-2021-44228, severity Critical, stage Initial_Access;)

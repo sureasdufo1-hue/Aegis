@@ -1,8 +1,9 @@
+"""Bounded analysis shapes; omitted conclusions remain unknown, not accepted."""
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 
 from analyzer.models import Severity
 
@@ -14,50 +15,50 @@ class AnalysisStatus(StrEnum):
     PARTIAL = "partial"
 
 
-class AttackTechniqueMapping(BaseModel):
-    technique_id: str = Field(description="MITRE ATT&CK Technique ID, e.g. T1046")
-    technique_name: str
-    tactic: str
-    confidence: str = Field(default="HIGH", description="Confidence level: HIGH, MEDIUM, LOW")
-    grounded_in_evidence: list[str] = Field(default_factory=list, description="Evidence IDs proving this technique")
+class _AnalysisModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False,
+                              hide_input_in_errors=True, validate_assignment=True)
 
 
-class RiskAssessment(BaseModel):
-    level: Severity
-    rationale: str
-    blast_radius: str = Field(default="Single Target Host", description="Estimated scope of impact")
-    data_loss_risk: bool = Field(default=False)
+class AttackTechniqueMapping(_AnalysisModel):
+    technique_id: StrictStr = Field(pattern=r"^T[0-9]{4}(?:\.[0-9]{3})?$")
+    technique_name: StrictStr | None = Field(default=None, max_length=512)
+    tactic: StrictStr | None = Field(default=None, max_length=128)
+    confidence: Literal["HIGH", "MEDIUM", "LOW"] | None = None
+    grounded_in_evidence: list[StrictStr] = Field(default_factory=list, max_length=128)
 
 
-class KnowledgeCitation(BaseModel):
-    document_title: str
-    chunk_id: str
-    file_path: str
-    relevance_score: float = 1.0
-    key_takeaway: str
+class RiskAssessment(_AnalysisModel):
+    level: Severity | None = Field(default=None, strict=False)
+    rationale: StrictStr | None = Field(default=None, max_length=4096)
+    blast_radius: StrictStr | None = Field(default=None, max_length=4096)
+    data_loss_risk: StrictBool | None = None
 
 
-class AIIncidentAnalysis(BaseModel):
-    """
-    Structured AI Analysis Output.
-    Enforces strict separation between observed facts, hypotheses, unknowns, and recommendations.
-    """
-    incident_id: str
-    analysis_status: AnalysisStatus = AnalysisStatus.COMPLETED
-    summary: str = Field(description="Executive incident summary grounded in evidence")
-    
-    # Strict separation
-    observed_facts: list[str] = Field(default_factory=list, description="Verifiable facts observed in telemetry")
-    hypotheses: list[str] = Field(default_factory=list, description="Inferred possibilities regarding attacker intent and next steps")
-    unknowns: list[str] = Field(default_factory=list, description="Unconfirmed aspects, gaps, and blind spots")
-    
-    risk_assessment: RiskAssessment
-    attack_mapping: list[AttackTechniqueMapping] = Field(default_factory=list)
-    evidence_refs: list[str] = Field(default_factory=list, description="IDs of all cited security evidences")
-    knowledge_refs: list[KnowledgeCitation] = Field(default_factory=list, description="Playbook / ATT&CK citations")
-    
-    recommended_investigations: list[str] = Field(default_factory=list, description="Read-only investigation suggestions")
-    recommended_actions: list[str] = Field(default_factory=list, description="Proposed containment and response actions")
-    
-    model_info: dict[str, Any] = Field(default_factory=dict, description="Metadata about the LLM provider, latency, and tokens")
+class KnowledgeCitation(_AnalysisModel):
+    document_title: StrictStr = Field(min_length=1, max_length=512)
+    chunk_id: StrictStr = Field(min_length=1, max_length=256)
+    file_path: StrictStr = Field(min_length=1, max_length=1024)
+    relevance_score: float | None = Field(default=None, ge=0, le=1)
+    key_takeaway: StrictStr | None = Field(default=None, max_length=4096)
+    sha256: StrictStr | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    source_version: StrictStr | None = Field(default=None, max_length=256)
+
+
+class AIIncidentAnalysis(_AnalysisModel):
+    """A model/fixture response, never an independent evidence or runtime gate."""
+    incident_id: StrictStr = Field(min_length=1, max_length=128)
+    analysis_status: AnalysisStatus = Field(default=AnalysisStatus.PENDING, strict=False)
+    summary: StrictStr | None = Field(default=None, max_length=8192)
+    observed_facts: list[StrictStr] = Field(default_factory=list, max_length=128)
+    hypotheses: list[StrictStr] = Field(default_factory=list, max_length=128)
+    unknowns: list[StrictStr] = Field(default_factory=list, max_length=128)
+    risk_assessment: RiskAssessment | None = None
+    attack_mapping: list[AttackTechniqueMapping] = Field(default_factory=list, max_length=64)
+    evidence_refs: list[StrictStr] = Field(default_factory=list, max_length=128)
+    knowledge_refs: list[KnowledgeCitation] = Field(default_factory=list, max_length=32)
+    recommended_investigations: list[StrictStr] = Field(default_factory=list, max_length=64)
+    recommended_actions: list[StrictStr] = Field(default_factory=list, max_length=64)
+    model_info: dict[str, Any] = Field(default_factory=dict, max_length=32)
+    # Response-object creation time, never the incident's source timestamp.
     generated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

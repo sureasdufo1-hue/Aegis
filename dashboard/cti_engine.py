@@ -1,41 +1,51 @@
-"""
-dashboard/cti_engine.py
-Cyber Threat Intelligence (CTI) & Reputation Lookup Engine.
-Combines AbuseIPDB confidence scores, VirusTotal engine detections, GeoIP/ASN enrichment,
-and MITRE ATT&CK threat actor intelligence with low-latency memory caching.
-"""
+"""Truthful lookup metadata with separately enabled synthetic references.
 
+No external provider or verified reputation feed is configured by this module.
+Historical fixture payloads are preserved below and excluded by default.
+"""
 from __future__ import annotations
 
-import re
+from copy import deepcopy
 from datetime import UTC, datetime
-from typing import Any
-from pydantic import BaseModel, Field
+from ipaddress import ip_address, ip_network
+from typing import Any, Literal
 
-from analyzer.detection.threat_intel import ThreatIntelEngine, KNOWN_BAD_IPS, KNOWN_BAD_DOMAINS
-from dashboard.telemetry import get_geo_info
+from pydantic import BaseModel, ConfigDict, Field
+
+from analyzer.detection.threat_intel import ThreatIntelEngine
 
 
 class CTIReport(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    data_provenance: Literal["NOT_VERIFIED", "SYNTHETIC"] = "NOT_VERIFIED"
+    runtime_verified: Literal[False] = False
+    source: str = "NO_VERIFIED_FEED_CONFIGURED"
+    source_observed_at: None = None
+    expires_at: None = None
+    external_provider_queried: Literal[False] = False
     indicator: str
-    indicator_type: str  # IP or DOMAIN
-    reputation_score: int  # 0 to 100
-    verdict: str  # MALICIOUS, SUSPICIOUS, BENIGN, INTERNAL_SAFE, UNKNOWN
-    abuseipdb_score: int
-    total_reports: int
-    last_reported_at: str
-    threat_categories: list[str]
-    virustotal: dict[str, Any]
-    geo: dict[str, str]
-    asn: str
-    isp: str
-    mitre_techniques: list[str]
-    recommended_action: str
+    indicator_type: str
+    reputation_score: int | None = Field(default=None, ge=0, le=100)
+    verdict: Literal["UNKNOWN", "SYNTHETIC_MATCH"] = "UNKNOWN"
+    abuseipdb_score: int | None = Field(default=None, ge=0, le=100)
+    total_reports: int | None = Field(default=None, ge=0)
+    last_reported_at: None = None
+    threat_categories: list[str] | None = None
+    virustotal: dict[str, Any] | None = None
+    geo: dict[str, str] = Field(default_factory=lambda: {"country": "UNKNOWN", "code": "UNKNOWN"})
+    asn: str | None = None
+    isp: str | None = None
+    mitre_techniques: list[str] | None = None
+    recommended_action: str = "No action is authorized by this lookup. Obtain verified, time-scoped evidence before a verdict."
     cached_at: str
     is_private_ip: bool
+    lookup_scope: Literal["VERIFIED_FEEDS_ONLY", "SYNTHETIC_FIXTURE_ONLY"]
+    synthetic_sample: dict[str, Any] | None = None
 
 
-# Enriched CTI Reputation Database for SOC Lab & Public Indicators
+# Historical synthetic fixtures only. Vendor labels/counts and suggested actions
+# below are not queried providers, real observations or authorized actions.
 CTI_DATABASE: dict[str, dict[str, Any]] = {
     "10.77.20.20": {
         "reputation_score": 95,
@@ -149,113 +159,56 @@ CTI_DATABASE: dict[str, dict[str, Any]] = {
 
 
 class CTIEngine:
-    def __init__(self) -> None:
-        self.cache: dict[str, CTIReport] = {}
+    """An explicit local fixture mode cannot populate ordinary lookup results."""
+
+    _PRIVATE_NETWORKS = tuple(ip_network(value) for value in
+                              ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"))
+
+    def __init__(self, *, include_synthetic: bool = False) -> None:
+        if type(include_synthetic) is not bool:
+            raise ValueError("EXPLICIT_SYNTHETIC_CTI_MODE_REQUIRED")
+        self._include_synthetic = include_synthetic
+        self.cache: dict[tuple[str, str], CTIReport] = {}
+
+    @property
+    def include_synthetic(self) -> bool:
+        return self._include_synthetic
 
     def lookup(self, indicator: str) -> CTIReport:
+        if type(indicator) is not str or not 0 < len(indicator.strip()) <= 253:
+            raise ValueError("CTI_INDICATOR_REQUIRED")
         clean_ind = indicator.strip()
+        try:
+            address = ip_address(clean_ind)
+        except ValueError:
+            address = None
+            clean_ind = clean_ind.casefold()
+        is_private = address is not None and (address.is_loopback or any(
+            address.version == network.version and address in network for network in self._PRIVATE_NETWORKS))
+        scope = "SYNTHETIC_FIXTURE_ONLY" if self._include_synthetic else "VERIFIED_FEEDS_ONLY"
+        key = (scope, clean_ind)
+        if key in self.cache:
+            return self.cache[key].model_copy(deep=True)
 
-        if clean_ind in self.cache:
-            return self.cache[clean_ind]
-
-        is_ip = bool(re.match(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$", clean_ind))
-        is_private = clean_ind.startswith(("10.", "192.168.", "172.16.", "127."))
-        now_iso = datetime.now(UTC).isoformat()
-
-        # Check curated database first
-        if clean_ind in CTI_DATABASE:
-            entry = CTI_DATABASE[clean_ind]
-            geo = get_geo_info(clean_ind)
-            report = CTIReport(
-                indicator=clean_ind,
-                indicator_type="IP" if is_ip else "DOMAIN",
-                reputation_score=entry["reputation_score"],
-                verdict=entry["verdict"],
-                abuseipdb_score=entry["abuseipdb_score"],
-                total_reports=entry["total_reports"],
-                last_reported_at=now_iso,
-                threat_categories=entry["threat_categories"],
-                virustotal=entry["virustotal"],
-                geo=geo,
-                asn=entry["asn"],
-                isp=entry["isp"],
-                mitre_techniques=entry["mitre_techniques"],
-                recommended_action=entry["recommended_action"],
-                cached_at=now_iso,
-                is_private_ip=is_private,
-            )
-            self.cache[clean_ind] = report
-            return report
-
-        # Check ThreatIntelEngine IOCs
-        ti_match = ThreatIntelEngine.check_ip(clean_ind) if is_ip else ThreatIntelEngine.check_domain(clean_ind)
-        geo = get_geo_info(clean_ind)
-
-        if ti_match:
-            score = int(ti_match.confidence * 100)
-            report = CTIReport(
-                indicator=clean_ind,
-                indicator_type="IP" if is_ip else "DOMAIN",
-                reputation_score=score,
-                verdict="MALICIOUS" if score >= 80 else "SUSPICIOUS",
-                abuseipdb_score=score,
-                total_reports=45,
-                last_reported_at=now_iso,
-                threat_categories=[ti_match.threat_group, "Known IOC Hit"],
-                virustotal={
-                    "positives": int(score * 0.6),
-                    "total": 72,
-                    "detections": [f"Known Threat: {ti_match.description}"],
-                },
-                geo=geo,
-                asn="AS-Unknown (Threat Actor)",
-                isp=f"Threat Actor Infrastructure ({ti_match.threat_group})",
-                mitre_techniques=["T1071", "T1059"],
-                recommended_action="Block via gateway firewall and investigate affected hosts",
-                cached_at=now_iso,
-                is_private_ip=is_private,
-            )
-        elif is_private:
-            report = CTIReport(
-                indicator=clean_ind,
-                indicator_type="IP",
-                reputation_score=0,
-                verdict="INTERNAL_SAFE",
-                abuseipdb_score=0,
-                total_reports=0,
-                last_reported_at="Never",
-                threat_categories=["Internal RFC 1918 Private Network"],
-                virustotal={"positives": 0, "total": 72, "detections": []},
-                geo=geo,
-                asn="RFC 1918 Private Allocation",
-                isp="Enterprise Internal Network",
-                mitre_techniques=[],
-                recommended_action="Authorized internal IP. No perimeter action needed.",
-                cached_at=now_iso,
-                is_private_ip=True,
-            )
-        else:
-            report = CTIReport(
-                indicator=clean_ind,
-                indicator_type="IP" if is_ip else "DOMAIN",
-                reputation_score=15,
-                verdict="BENIGN",
-                abuseipdb_score=5,
-                total_reports=1,
-                last_reported_at="2026-09-01T00:00:00Z",
-                threat_categories=["Low Risk Ingress"],
-                virustotal={"positives": 0, "total": 72, "detections": ["Clean"]},
-                geo=geo,
-                asn="AS13335 (Internet Gateway)",
-                isp="Public WAN Gateway",
-                mitre_techniques=[],
-                recommended_action="Normal monitoring; No immediate blocking required.",
-                cached_at=now_iso,
-                is_private_ip=False,
-            )
-
-        self.cache[clean_ind] = report
-        return report
+        report = CTIReport(indicator=clean_ind, indicator_type="IP" if address is not None else "DOMAIN",
+                           cached_at=datetime.now(UTC).isoformat(), is_private_ip=is_private,
+                           lookup_scope=scope)
+        if self._include_synthetic:
+            sample = deepcopy(CTI_DATABASE.get(clean_ind))
+            if sample is None:
+                match = (ThreatIntelEngine.check_ip(clean_ind, include_synthetic=True) if address is not None else
+                         ThreatIntelEngine.check_domain(clean_ind, include_synthetic=True))
+                if match is not None:
+                    sample = {"threat_group": match.threat_group, "confidence": match.sample_confidence,
+                              "description": match.description}
+            if sample is not None:
+                report = report.model_copy(update={"data_provenance": "SYNTHETIC", "verdict": "SYNTHETIC_MATCH",
+                    "source": "BUNDLED_CTI_DEMO_FIXTURES", "synthetic_sample": sample,
+                    "recommended_action": "Synthetic reference only. Do not act on the sample labels or suggested actions."})
+        if len(self.cache) >= 256:
+            self.cache.pop(next(iter(self.cache)))
+        self.cache[key] = report.model_copy(deep=True)
+        return report.model_copy(deep=True)
 
     def batch_lookup(self, indicators: list[str]) -> list[CTIReport]:
         return [self.lookup(ind) for ind in indicators]

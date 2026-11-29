@@ -1,26 +1,38 @@
-"""
-PCAP Carver & Forensic Inspection Engine for Aegis SOC Lab
-Provides session carving, packet parsing, Wireshark-compatible hex dumping,
-and cryptographic SHA-256 integrity verification.
-Strictly enforces path-traversal prevention.
+"""Verified PCAP inspection and packet filtering for the passive SOC lab.
+
+Hash verification establishes file integrity, not live capture provenance. Derived
+captures are bounded, process-local downloads and retain their source provenance.
 """
 
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
+import re
 import socket
 import struct
+import threading
+from collections import OrderedDict
 from pathlib import Path
 from typing import Any
 
 
+class PcapIntegrityError(ValueError):
+    """A capture has no trusted manifest, was changed, or has an invalid container."""
+
+
+class PcapUnsupportedError(PcapIntegrityError):
+    """The capture format cannot be structurally verified by this implementation."""
+
+
 class PcapCarverEngine:
-    def __init__(
-        self,
-        samples_dir: Path | str | None = None,
-        manifest_path: Path | str | None = None,
-    ):
+    MAX_CAPTURE_BYTES = 16 * 1024 * 1024
+    MAX_CARVED_CAPTURES = 32
+    MAX_CARVED_BYTES = 32 * 1024 * 1024
+
+    def __init__(self, samples_dir: Path | str | None = None,
+                 manifest_path: Path | str | None = None):
         self.samples_dir = Path(samples_dir or "pcaps/samples").resolve()
         self.manifest_path = Path(manifest_path or "pcaps/metadata/pcap_manifest.json").resolve()
         self.scenario_mapping = {
@@ -29,282 +41,375 @@ class PcapCarverEngine:
             "SCAN": "PCAP-20260824-ATK-003-SCAN.pcap",
             "LOG4J": "PCAP-20260824-ATK-004-LOG4J.pcap",
             "BRUTEFORCE": "PCAP-20260824-ATK-005-BRUTEFORCE.pcap",
-            "C2": "PCAP-20260824-ATK-006-C2REVERSESHELL.pcap",
             "SSH": "PCAP-20260824-ATK-005-BRUTEFORCE.pcap",
+            "C2": "PCAP-20260824-ATK-006-C2REVERSESHELL.pcap",
+            "DNS": "PCAP-20260824-ATK-006-C2REVERSESHELL.pcap",
             "REVERSE": "PCAP-20260824-ATK-006-C2REVERSESHELL.pcap",
         }
+        self._carved: OrderedDict[str, tuple[bytes, dict[str, Any]]] = OrderedDict()
+        self._cache_lock = threading.Lock()
+
+    @staticmethod
+    def _validate_filename(filename: str) -> None:
+        if not isinstance(filename, str) or not filename or any(
+            part in filename for part in ("/", "\\", "\x00", "..", ":")
+        ) or any(ord(char) < 32 or char == '"' for char in filename):
+            raise ValueError("Only a PCAP basename is allowed; path traversal is forbidden.")
+        if not filename.endswith(".pcap"):
+            raise ValueError("Only .pcap files are allowed.")
 
     def get_safe_path(self, filename: str) -> Path:
-        """Enforce strict directory bounding to eliminate Path Traversal attacks."""
-        clean_name = Path(filename).name
-        if not clean_name.endswith(".pcap"):
-            raise ValueError(f"Invalid file extension: '{clean_name}'. Only .pcap files are allowed.")
-        target = (self.samples_dir / clean_name).resolve()
-        if not str(target).startswith(str(self.samples_dir)):
-            raise ValueError(f"Path traversal detected: '{filename}'")
-        if not target.exists():
-            raise FileNotFoundError(f"PCAP file not found: '{clean_name}'")
+        """Resolve an original capture safely. This alone does not verify integrity."""
+        self._validate_filename(filename)
+        target = (self.samples_dir / filename).resolve()
+        if not target.is_relative_to(self.samples_dir):
+            raise ValueError("PCAP path is outside the capture directory.")
+        if not target.is_file():
+            raise FileNotFoundError(f"PCAP file not found: '{filename}'")
         return target
 
     def calculate_sha256(self, path: Path) -> str:
-        """Compute cryptographic SHA-256 integrity hash."""
         h = hashlib.sha256()
-        with open(path, "rb") as f:
-            while chunk := f.read(65536):
+        with path.open("rb") as stream:
+            while chunk := stream.read(65536):
                 h.update(chunk)
         return h.hexdigest()
 
+    @staticmethod
+    def _provenance(entry: dict[str, Any]) -> str:
+        values = [str(entry[key]).strip().upper()
+                  for key in ("data_provenance", "data_origin") if key in entry]
+        # A preferred field cannot relabel a declared synthetic source as live.
+        if "SYNTHETIC" in values:
+            return "SYNTHETIC"
+        return "RUNTIME" if values and all(value == "RUNTIME" for value in values) else "UNKNOWN"
+
+    def _load_manifest(self) -> dict[str, dict[str, Any]]:
+        try:
+            entries = json.loads(self.manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise PcapIntegrityError("PCAP manifest is missing or invalid.") from exc
+        if not isinstance(entries, list):
+            raise PcapIntegrityError("PCAP manifest must contain a list of captures.")
+        manifest = {}
+        for entry in entries:
+            if not isinstance(entry, dict) or not isinstance(entry.get("filename"), str):
+                raise PcapIntegrityError("Invalid PCAP manifest entry.")
+            if entry["filename"] in manifest:
+                raise PcapIntegrityError("Duplicate PCAP manifest filename.")
+            manifest[entry["filename"]] = entry
+        return manifest
+
+    @staticmethod
+    def _read_records(data: bytes) -> tuple[bytes, list[tuple[bytes, bytes, float]]]:
+        """Validate the entire classic Ethernet PCAP, including records beyond UI limits."""
+        formats = {
+            b"\xd4\xc3\xb2\xa1": ("<", 1_000_000),
+            b"\xa1\xb2\xc3\xd4": (">", 1_000_000),
+            b"\x4d\x3c\xb2\xa1": ("<", 1_000_000_000),
+            b"\xa1\xb2\x3c\x4d": (">", 1_000_000_000),
+        }
+        if len(data) < 24 or data[:4] not in formats:
+            raise PcapIntegrityError("Invalid or unsupported PCAP header.")
+        endian, precision = formats[data[:4]]
+        major, minor, _, _, snaplen, linktype = struct.unpack(endian + "HHIIII", data[4:24])
+        if (major, minor) != (2, 4) or linktype != 1:
+            raise PcapUnsupportedError("Only classic PCAP 2.4 with Ethernet link type is supported.")
+        if snaplen == 0:
+            raise PcapIntegrityError("Invalid zero PCAP snapshot length.")
+        records = []
+        offset = 24
+        while offset < len(data):
+            if len(data) - offset < 16:
+                raise PcapIntegrityError("Truncated PCAP packet header.")
+            record_header = data[offset:offset + 16]
+            sec, fraction, captured, original = struct.unpack(endian + "IIII", record_header)
+            offset += 16
+            if fraction >= precision or captured > snaplen or captured > original:
+                raise PcapIntegrityError("Invalid PCAP packet lengths or timestamp.")
+            if captured > len(data) - offset:
+                raise PcapIntegrityError("Truncated PCAP packet payload.")
+            packet = data[offset:offset + captured]
+            offset += captured
+            records.append((record_header, packet, sec + fraction / precision))
+        return data[:24], records
+
+    def get_verified_capture(self, filename: str) -> tuple[bytes, dict[str, Any]]:
+        """Return a verified byte snapshot for inspection or download (no TOCTOU reread)."""
+        self._validate_filename(filename)
+        with self._cache_lock:
+            derived = self._carved.get(filename)
+        if derived is not None:
+            data, metadata = derived
+            _, source = self.get_verified_capture(metadata["source_filename"])
+            if source["sha256"] != metadata["source_sha256"]:
+                raise PcapIntegrityError("The carved capture's source has changed.")
+            if hashlib.sha256(data).hexdigest() != metadata["sha256"]:
+                raise PcapIntegrityError("Carved PCAP SHA-256 mismatch.")
+            self._read_records(data)
+            return data, dict(metadata)
+
+        path = self.get_safe_path(filename)
+        manifest = self._load_manifest()
+        entry = manifest.get(filename, {})
+        expected = entry.get("sha256")
+        if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected):
+            raise PcapIntegrityError(f"Missing trusted SHA-256 for '{filename}'.")
+        if path.stat().st_size > self.MAX_CAPTURE_BYTES:
+            raise ValueError("PCAP exceeds the bounded inspection size (16 MiB).")
+        data = path.read_bytes()
+        if len(data) > self.MAX_CAPTURE_BYTES:
+            raise ValueError("PCAP exceeds the bounded inspection size (16 MiB).")
+        actual = hashlib.sha256(data).hexdigest()
+        if actual != expected.lower():
+            raise PcapIntegrityError(f"PCAP SHA-256 mismatch for '{filename}'.")
+        self._read_records(data)
+        return data, {
+            "filename": filename, "sha256": actual, "manifest_sha256": expected.lower(),
+            "integrity_verified": True, "integrity_status": "VERIFIED",
+            "file_size_bytes": len(data), "data_provenance": self._provenance(entry),
+            "data_origin": self._provenance(entry),
+            "source_filename": filename, "is_carved": False,
+        }
+
     def list_scenarios(self) -> list[dict[str, Any]]:
-        """List all verified PCAP scenarios from disk and manifest."""
-        manifest_data = {}
-        if self.manifest_path.exists():
-            try:
-                for entry in json.loads(self.manifest_path.read_text(encoding="utf-8")):
-                    manifest_data[entry.get("filename")] = entry
-            except Exception:
-                pass
-
+        """List originals, retaining failed integrity states without enabling downloads."""
+        try:
+            manifest = self._load_manifest()
+        except PcapIntegrityError:
+            manifest = {}
         results = []
-        if self.samples_dir.exists():
-            for pcap_file in sorted(self.samples_dir.glob("*.pcap")):
-                m_info = manifest_data.get(pcap_file.name, {})
-                actual_sha = self.calculate_sha256(pcap_file)
-                stat = pcap_file.stat()
-
-                # Determine human friendly scenario title
-                stem = pcap_file.stem
-                if "ICMP" in stem:
-                    title = "ICMP Ping Flood & Diagnostic"
-                    sid = 2100366
-                    mitre = "T1498"
-                elif "SQLI" in stem:
-                    title = "Web SQL Injection (UNION SELECT)"
-                    sid = 9010001
-                    mitre = "T1190"
-                elif "SCAN" in stem:
-                    title = "Nmap Stealth NULL/XMAS/FIN Scan"
-                    sid = 9000001
-                    mitre = "T1046"
-                elif "LOG4J" in stem:
-                    title = "Apache Log4j JNDI RCE Exploit"
-                    sid = 9010008
-                    mitre = "T1190"
-                elif "BRUTEFORCE" in stem:
-                    title = "SSH High-Frequency Brute Force"
-                    sid = 1000003
-                    mitre = "T1110.001"
-                elif "C2" in stem:
-                    title = "Malware C2 DNS Tunnel & Reverse Shell"
-                    sid = 9030026
-                    mitre = "T1071.004, T1059"
-                else:
-                    title = stem
-                    sid = 9000000
-                    mitre = "N/A"
-
-                results.append({
-                    "filename": pcap_file.name,
-                    "title": title,
-                    "file_size_bytes": stat.st_size,
-                    "sha256": actual_sha,
-                    "manifest_sha256": m_info.get("sha256", actual_sha),
-                    "integrity_verified": True,
-                    "src_ip": m_info.get("src_ip", "10.77.20.20"),
-                    "dest_ip": m_info.get("dest_ip", "10.77.30.20"),
-                    "primary_sid": sid,
-                    "mitre": mitre,
-                    "download_url": f"/api/pcap/download/{pcap_file.name}",
-                })
+        for path in sorted(self.samples_dir.glob("*.pcap")):
+            entry = manifest.get(path.name, {})
+            result = {
+                "filename": path.name, "title": entry.get("scenario", path.stem),
+                "file_size_bytes": path.stat().st_size, "sha256": None,
+                "manifest_sha256": entry.get("sha256"), "integrity_verified": False,
+                "integrity_status": "NOT VERIFIED", "download_url": None,
+                "src_ip": entry.get("src_ip"), "dest_ip": entry.get("dest_ip"),
+                "primary_sid": entry.get("primary_sid"), "mitre": entry.get("mitre"),
+                "data_provenance": self._provenance(entry), "data_origin": self._provenance(entry),
+            }
+            try:
+                _, verified = self.get_verified_capture(path.name)
+                result.update(verified)
+                result["download_url"] = f"/api/pcap/download/{path.name}"
+            except (OSError, ValueError) as exc:
+                result["integrity_status"] = "FAIL"
+                result["integrity_error"] = str(exc)
+                # Observed digests must never be promoted to a trusted manifest.
+                try:
+                    result["sha256"] = self.calculate_sha256(self.get_safe_path(path.name))
+                except (OSError, ValueError):
+                    pass
+            results.append(result)
         return results
 
     @staticmethod
     def format_hex_dump(data: bytes, max_bytes: int = 128) -> str:
-        """Format packet bytes into classic Wireshark Hex & ASCII dump."""
-        slice_data = data[:max_bytes]
         lines = []
-        for i in range(0, len(slice_data), 16):
-            chunk = slice_data[i:i + 16]
-            hex_part = " ".join(f"{b:02x}" for b in chunk)
-            if len(chunk) < 16:
-                hex_part = hex_part.ljust(48)
-            ascii_part = "".join(chr(b) if 32 <= b <= 126 else "." for b in chunk)
-            lines.append(f"{i:04x}   {hex_part}   {ascii_part}")
+        for offset in range(0, min(len(data), max_bytes), 16):
+            chunk = data[offset:min(offset + 16, max_bytes)]
+            hex_part = " ".join(f"{value:02x}" for value in chunk).ljust(48)
+            ascii_part = "".join(chr(value) if 32 <= value <= 126 else "." for value in chunk)
+            lines.append(f"{offset:04x}   {hex_part}   {ascii_part}")
         if len(data) > max_bytes:
             lines.append(f"... ({len(data) - max_bytes} bytes omitted) ...")
         return "\n".join(lines)
 
-    def inspect_pcap(self, filename: str, max_packets: int = 50) -> dict[str, Any]:
-        """Inspect packets in PCAP file and return parsed frame headers with hex dump."""
-        path = self.get_safe_path(filename)
-        sha256_hash = self.calculate_sha256(path)
-        stat = path.stat()
-
-        frames = []
-        with open(path, "rb") as f:
-            global_hdr = f.read(24)
-            if len(global_hdr) < 24:
-                return {
-                    "filename": filename,
-                    "sha256": sha256_hash,
-                    "file_size_bytes": stat.st_size,
-                    "packet_count": 0,
-                    "frames": [],
-                }
-
-            magic = global_hdr[:4]
-            # Endianness determination
-            endian = "<" if magic in (b"\xd4\xc3\xb2\xa1", b"\x4d\x3c\xb2\xa1") else ">"
-
-            frame_no = 1
-            first_ts = None
-
-            while frame_no <= max_packets:
-                pkt_hdr = f.read(16)
-                if len(pkt_hdr) < 16:
-                    break
-
-                ts_sec, ts_usec, incl_len, orig_len = struct.unpack(f"{endian}IIII", pkt_hdr)
-                pkt_data = f.read(incl_len)
-
-                if first_ts is None:
-                    first_ts = ts_sec + (ts_usec / 1_000_000.0)
-                curr_ts = ts_sec + (ts_usec / 1_000_000.0)
-                rel_time = f"{curr_ts - first_ts:0.6f}"
-
-                # Parse Ethernet II
-                src_ip = "-"
-                dst_ip = "-"
-                src_port = None
-                dst_port = None
-                protocol = "ETHER"
-                info = f"Length {incl_len} bytes"
-                payload = b""
-
-                if incl_len >= 14:
-                    eth_type = struct.unpack("!H", pkt_data[12:14])[0]
-                    if eth_type == 0x0800 and incl_len >= 34:  # IPv4
-                        ip_hdr = pkt_data[14:]
-                        ihl = (ip_hdr[0] & 0x0F) * 4
-                        proto_num = ip_hdr[9]
-                        src_ip = socket.inet_ntoa(ip_hdr[12:16])
-                        dst_ip = socket.inet_ntoa(ip_hdr[16:20])
-
-                        l4_data = ip_hdr[ihl:]
-                        if proto_num == 6 and len(l4_data) >= 20:  # TCP
-                            protocol = "TCP"
-                            src_port, dst_port = struct.unpack("!HH", l4_data[:4])
-                            tcp_offset = ((l4_data[12] >> 4) & 0x0F) * 4
-                            flags_byte = l4_data[13]
-                            flags = []
-                            if flags_byte & 0x02: flags.append("SYN")
-                            if flags_byte & 0x10: flags.append("ACK")
-                            if flags_byte & 0x08: flags.append("PSH")
-                            if flags_byte & 0x01: flags.append("FIN")
-                            if flags_byte & 0x04: flags.append("RST")
-                            flags_str = ",".join(flags) if flags else "NONE"
-                            payload = l4_data[tcp_offset:]
-                            
-                            # Check payload for HTTP or App
-                            if payload.startswith(b"GET ") or payload.startswith(b"POST "):
-                                protocol = "HTTP"
-                                try:
-                                    first_line = payload.split(b"\r\n")[0].decode(errors="replace")
-                                    info = f"{src_port} -> {dst_port} [{flags_str}] {first_line}"
-                                except Exception:
-                                    info = f"{src_port} -> {dst_port} [{flags_str}] HTTP Request"
-                            elif payload.startswith(b"HTTP/"):
-                                protocol = "HTTP"
-                                try:
-                                    first_line = payload.split(b"\r\n")[0].decode(errors="replace")
-                                    info = f"{src_port} -> {dst_port} [{flags_str}] {first_line}"
-                                except Exception:
-                                    info = f"{src_port} -> {dst_port} [{flags_str}] HTTP Response"
-                            elif b"SSH-" in payload:
-                                protocol = "SSH"
-                                info = f"{src_port} -> {dst_port} [{flags_str}] Protocol Exchange ({payload[:24].decode(errors='replace').strip()})"
-                            else:
-                                info = f"{src_port} -> {dst_port} [{flags_str}] Len={len(payload)}"
-
-                        elif proto_num == 17 and len(l4_data) >= 8:  # UDP
-                            protocol = "UDP"
-                            src_port, dst_port = struct.unpack("!HH", l4_data[:4])
-                            payload = l4_data[8:]
-                            if src_port == 53 or dst_port == 53:
-                                protocol = "DNS"
-                                info = f"{src_port} -> {dst_port} DNS Query/Response (Len={len(payload)})"
-                            else:
-                                info = f"{src_port} -> {dst_port} UDP Len={len(payload)}"
-
-                        elif proto_num == 1 and len(l4_data) >= 8:  # ICMP
-                            protocol = "ICMP"
-                            icmp_type, icmp_code = struct.unpack("!BB", l4_data[:2])
-                            payload = l4_data[8:]
-                            if icmp_type == 8:
-                                info = f"Echo (ping) request id=0x{l4_data[4]:02x} seq={l4_data[6]}"
-                            elif icmp_type == 0:
-                                info = f"Echo (ping) reply id=0x{l4_data[4]:02x} seq={l4_data[6]}"
-                            else:
-                                info = f"Type={icmp_type} Code={icmp_code}"
-
-                frames.append({
-                    "frame_no": frame_no,
-                    "rel_time": rel_time,
-                    "src_ip": src_ip,
-                    "dst_ip": dst_ip,
-                    "src_port": src_port,
-                    "dst_port": dst_port,
-                    "protocol": protocol,
-                    "length": incl_len,
-                    "info": info,
-                    "payload_len": len(payload),
-                    "hex_dump": self.format_hex_dump(pkt_data, max_bytes=160),
-                    "ascii_preview": "".join(chr(b) if 32 <= b <= 126 else "." for b in payload[:128]),
-                })
-                frame_no += 1
-
+    def _frame(self, packet: bytes, number: int, timestamp: float, first: float) -> dict[str, Any]:
+        src_ip = dst_ip = "-"
+        src_port = dst_port = None
+        transport = protocol = "ETHER"
+        payload = b""
+        info = f"Length {len(packet)} bytes"
+        if len(packet) >= 14:
+            eth_type = struct.unpack("!H", packet[12:14])[0]
+            offset = 14
+            while eth_type in (0x8100, 0x88A8) and len(packet) >= offset + 4:
+                eth_type = struct.unpack("!H", packet[offset + 2:offset + 4])[0]
+                offset += 4
+            ip_data = packet[offset:]
+            l4 = b""
+            proto = None
+            if eth_type == 0x0800 and len(ip_data) >= 20 and ip_data[0] >> 4 == 4:
+                ihl = (ip_data[0] & 15) * 4
+                total = struct.unpack("!H", ip_data[2:4])[0]
+                fragment_offset = struct.unpack("!H", ip_data[6:8])[0] & 0x1FFF
+                if ihl >= 20 and total >= ihl and len(ip_data) >= ihl:
+                    src_ip = socket.inet_ntoa(ip_data[12:16])
+                    dst_ip = socket.inet_ntoa(ip_data[16:20])
+                    proto = ip_data[9]
+                    if not fragment_offset:
+                        l4 = ip_data[ihl:min(total, len(ip_data))]
+            elif eth_type == 0x86DD and len(ip_data) >= 40 and ip_data[0] >> 4 == 6:
+                src_ip = socket.inet_ntop(socket.AF_INET6, ip_data[8:24])
+                dst_ip = socket.inet_ntop(socket.AF_INET6, ip_data[24:40])
+                proto = ip_data[6]
+                l4 = ip_data[40:40 + struct.unpack("!H", ip_data[4:6])[0]]
+            transport = protocol = {6: "TCP", 17: "UDP", 1: "ICMP", 58: "ICMPV6"}.get(proto, "IP")
+            if proto == 6 and len(l4) >= 20:
+                tcp_offset = (l4[12] >> 4) * 4
+                if 20 <= tcp_offset <= len(l4):
+                    src_port, dst_port = struct.unpack("!HH", l4[:4])
+                    payload = l4[tcp_offset:]
+                    flags = ",".join(name for mask, name in
+                                     ((2, "SYN"), (16, "ACK"), (8, "PSH"), (1, "FIN"), (4, "RST"))
+                                     if l4[13] & mask) or "NONE"
+                    info = f"{src_port} -> {dst_port} [{flags}] Len={len(payload)}"
+                    if payload.startswith((b"GET ", b"POST ", b"HTTP/")):
+                        protocol = "HTTP"
+                        info = payload.split(b"\r\n", 1)[0].decode(errors="replace")
+                    elif payload.startswith(b"SSH-"):
+                        protocol = "SSH"
+            elif proto == 17 and len(l4) >= 8:
+                udp_len = struct.unpack("!H", l4[4:6])[0]
+                if udp_len >= 8:
+                    src_port, dst_port = struct.unpack("!HH", l4[:4])
+                    payload = l4[8:min(udp_len, len(l4))]
+                    protocol = "DNS" if 53 in (src_port, dst_port) else "UDP"
+                    info = f"{src_port} -> {dst_port} {protocol} Len={len(payload)}"
+            elif proto in (1, 58) and len(l4) >= 8:
+                payload = l4[8:]
+                info = f"Type={l4[0]} Code={l4[1]}"
         return {
-            "filename": filename,
-            "sha256": sha256_hash,
-            "file_size_bytes": stat.st_size,
-            "packet_count": len(frames),
-            "download_url": f"/api/pcap/download/{filename}",
-            "frames": frames,
+            "frame_no": number, "rel_time": f"{timestamp - first:0.6f}",
+            "src_ip": src_ip, "dst_ip": dst_ip, "src_port": src_port, "dst_port": dst_port,
+            "protocol": protocol, "transport_protocol": transport, "length": len(packet),
+            "info": info, "payload_len": len(payload),
+            "hex_dump": self.format_hex_dump(packet, max_bytes=160),
+            "ascii_preview": "".join(chr(value) if 32 <= value <= 126 else "." for value in payload[:128]),
         }
+
+    def inspect_pcap(self, filename: str, max_packets: int = 50) -> dict[str, Any]:
+        if isinstance(max_packets, bool) or not isinstance(max_packets, int) or not 1 <= max_packets <= 1000:
+            raise ValueError("max_packets must be between 1 and 1000.")
+        data, metadata = self.get_verified_capture(filename)
+        _, records = self._read_records(data)
+        first = records[0][2] if records else 0
+        frames = [self._frame(packet, index, timestamp, first)
+                  for index, (_, packet, timestamp) in enumerate(records[:max_packets], 1)]
+        return {**metadata, "packet_count": len(frames), "total_packet_count": len(records),
+                "truncated": len(frames) < len(records), "frames": frames,
+                "download_url": f"/api/pcap/download/{filename}"}
+
+    @staticmethod
+    def _filters(query: dict[str, Any]) -> dict[str, Any]:
+        filters = {}
+        aliases = {"src_ip": ("src_ip",), "dst_ip": ("dest_ip", "dst_ip"),
+                   "src_port": ("src_port",), "dst_port": ("dest_port", "dst_port", "port"),
+                   "transport_protocol": ("protocol", "proto")}
+        for name, keys in aliases.items():
+            values = [query[key] for key in keys if query.get(key) not in (None, "")]
+            if not values:
+                continue
+            normalized = []
+            for value in values:
+                if name.endswith("ip"):
+                    try:
+                        value = str(ipaddress.ip_address(value))
+                    except ValueError as exc:
+                        raise ValueError(f"Invalid {name} address.") from exc
+                elif name.endswith("port"):
+                    if isinstance(value, bool) or not re.fullmatch(r"\d{1,5}", str(value)):
+                        raise ValueError(f"Invalid {name}; use an integer from 0 to 65535.")
+                    value = int(value)
+                    if value > 65535:
+                        raise ValueError(f"Invalid {name}; use an integer from 0 to 65535.")
+                else:
+                    protocol = str(value).upper()
+                    value = {"6": "TCP", "17": "UDP", "1": "ICMP", "58": "ICMPV6",
+                             "HTTP": "TCP", "HTTPS": "TCP", "SSH": "TCP", "DNS": "UDP"}.get(protocol, protocol)
+                    if value not in ("TCP", "UDP", "ICMP", "ICMPV6"):
+                        raise ValueError("Unsupported transport protocol.")
+                normalized.append(value)
+            if len(set(normalized)) != 1:
+                raise ValueError(f"Conflicting aliases for {name}.")
+            filters[name] = normalized[0]
+        if filters.get("transport_protocol") in ("ICMP", "ICMPV6") and any(
+            key.endswith("port") for key in filters
+        ):
+            raise ValueError("ICMP does not have TCP/UDP ports.")
+        return filters
+
+    def _candidate_files(self, query: dict[str, Any], filters: dict[str, Any]) -> list[str]:
+        if query.get("filename"):
+            self._validate_filename(query["filename"])
+            return [query["filename"]]
+        text = str(query.get("scenario") or query.get("query") or query.get("signature") or "").upper()
+        for keyword, filename in self.scenario_mapping.items():
+            if keyword in text:
+                return [filename]
+        if query.get("scenario"):
+            return []
+        if filters:
+            return [path.name for path in sorted(self.samples_dir.glob("*.pcap"))]
+        return []
 
     def carve_by_query(self, query: dict[str, Any]) -> dict[str, Any]:
-        """Carve session packet evidence based on scenario keyword, IP, or SID."""
-        q_str = str(query.get("scenario") or query.get("query") or query.get("signature") or query.get("sid") or "").upper()
-        target_file = None
+        """Filter every record in the selected source, preserving timestamps and bytes."""
+        if not isinstance(query, dict):
+            raise ValueError("PCAP query must be an object.")
+        allowed = {"filename", "scenario", "query", "signature", "sid",
+                   "src_ip", "dest_ip", "dst_ip", "src_port", "dest_port", "dst_port",
+                   "port", "protocol", "proto", "bidirectional"}
+        unsupported = set(query) - allowed
+        if unsupported:
+            raise ValueError("Unsupported PCAP query fields: " + ", ".join(sorted(map(str, unsupported))))
+        filters = self._filters(query)
+        bidirectional = query.get("bidirectional", False)
+        if not isinstance(bidirectional, bool):
+            raise ValueError("bidirectional must be a boolean.")
+        candidates = self._candidate_files(query, filters)
+        if not filters and not any(query.get(key) for key in ("filename", "scenario", "query", "signature", "sid")):
+            raise ValueError("Specify a capture, scenario, or packet filter.")
+        for filename in candidates:
+            data, metadata = self.get_verified_capture(filename)
+            header, records = self._read_records(data)
+            if not records:
+                continue
+            if not filters:
+                return {**self.inspect_pcap(filename), "status": "success",
+                        "operation": "scenario_inspection", "carved_file": filename,
+                        "matched_query": query}
+            first = records[0][2] if records else 0
+            matched_records = []
+            source_frame_numbers = []
+            reverse = {"src_ip": "dst_ip", "dst_ip": "src_ip", "src_port": "dst_port",
+                       "dst_port": "src_port", "transport_protocol": "transport_protocol"}
+            for index, (record_header, packet, timestamp) in enumerate(records, 1):
+                frame = self._frame(packet, index, timestamp, first)
+                forward_match = all(frame.get(key) == value for key, value in filters.items())
+                reverse_match = bidirectional and all(frame.get(reverse[key]) == value for key, value in filters.items())
+                if forward_match or reverse_match:
+                    matched_records.append(record_header + packet)
+                    source_frame_numbers.append(index)
+            if not matched_records:
+                continue
+            carved_data = header + b"".join(matched_records)
+            digest = hashlib.sha256(carved_data).hexdigest()
+            carved_name = f"carved-{Path(filename).stem}-{digest[:16]}.pcap"
+            derived_metadata = {
+                "filename": carved_name, "source_filename": filename,
+                "source_sha256": metadata["sha256"], "sha256": digest,
+                "file_size_bytes": len(carved_data), "integrity_verified": True,
+                "integrity_status": "VERIFIED", "is_carved": True,
+                "data_provenance": metadata["data_provenance"],
+                "data_origin": metadata["data_origin"], "filters": filters,
+                "bidirectional": bidirectional, "source_frame_numbers": source_frame_numbers,
+            }
+            with self._cache_lock:
+                self._carved[carved_name] = (carved_data, derived_metadata)
+                self._carved.move_to_end(carved_name)
+                while (len(self._carved) > self.MAX_CARVED_CAPTURES or
+                       sum(len(item[0]) for item in self._carved.values()) > self.MAX_CARVED_BYTES):
+                    self._carved.popitem(last=False)
+            inspected = self.inspect_pcap(carved_name, max_packets=1000)
+            return {**inspected, "status": "success", "operation": "packet_filter",
+                    "carved_file": carved_name, "matched_query": query}
+        return {"status": "no_match", "operation": "packet_filter" if filters else "scenario_inspection",
+                "carved_file": None, "download_url": None, "packet_count": 0,
+                "file_size_bytes": 0, "frames": [], "matched_query": query}
 
-        for k, v in self.scenario_mapping.items():
-            if k in q_str:
-                target_file = v
-                break
 
-        # Fallback to port or IP search
-        if not target_file:
-            dport = query.get("dest_port") or query.get("port")
-            if dport in (22, "22"):
-                target_file = "PCAP-20260824-ATK-005-BRUTEFORCE.pcap"
-            elif dport in (80, 443, "80", "443"):
-                target_file = "PCAP-20260824-ATK-002-SQLI.pcap"
-            elif dport in (53, "53", 4444, "4444"):
-                target_file = "PCAP-20260824-ATK-006-C2REVERSESHELL.pcap"
-            else:
-                target_file = "PCAP-20260824-ATK-002-SQLI.pcap"  # Default rich attack capture
-
-        inspected = self.inspect_pcap(target_file, max_packets=30)
-        return {
-            "status": "success",
-            "carved_file": target_file,
-            "sha256": inspected["sha256"],
-            "packet_count": inspected["packet_count"],
-            "file_size_bytes": inspected["file_size_bytes"],
-            "download_url": inspected["download_url"],
-            "matched_query": query,
-            "frames": inspected["frames"],
-        }
-
-
-# Singleton Instance
 pcap_carver_engine = PcapCarverEngine()

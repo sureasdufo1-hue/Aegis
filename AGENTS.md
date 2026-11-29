@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **Current platform decision — 2026-11-24:** The user explicitly directed this project to use the existing **VMware Workstation Pro** environment instead of Hyper-V. [Approved ADR-013](docs/02-architecture/ADR-013-VMWARE-WORKSTATION-PLATFORM.md) supersedes the Hyper-V-specific platform, vSwitch/capture implementation, and Phase 2 instructions below. Do not continue Hyper-V provisioning, resume, or installation. Preserve existing Hyper-V artifacts; do not uninstall host features or delete VMs. All evidence, isolation, passive sensor, version pins, secret-handling, phase dependencies, and failure gates remain mandatory. VMware packet delivery is NOT VERIFIED until measured. The existing fixed-IP versus supplied runtime-IP difference is not resolved by the platform choice.
+
 > **Scope:** Repository-wide operating contract for AI coding agents and automation agents working on the **SOC Detection & Monitoring Lab**.
 >
 > **Applies to:** Codex, Claude Code, Gemini CLI, AGY, and any other agent that reads, modifies, validates, tests, documents, or automates this repository.
@@ -16,7 +18,7 @@ The project MUST demonstrate this evidence-backed pipeline:
 Attacker
 → Gateway
 → Victim
-→ Hyper-V Port Mirroring
+→ VMware Victim-Segment Passive Traffic Delivery (verification required)
 → Sensor
 → Suricata
 → Detection Rule
@@ -118,7 +120,7 @@ Deployment Model:
 Hybrid
 
 Host:
-Windows + Hyper-V
+Windows + VMware Workstation Pro (ADR-013)
 
 Container Runtime:
 Docker Desktop + WSL2
@@ -142,7 +144,8 @@ Primary SIEM:
 Wazuh 4.14.7
 
 Primary Capture:
-Hyper-V Port Mirroring
+VMware victim-segment passive traffic delivery
+Exact delivery mechanism: RUNTIME VERIFICATION REQUIRED (ADR-013)
 
 Suricata Capture:
 AF_PACKET
@@ -167,7 +170,7 @@ MITRE ATT&CK 19.2
 
 The agent MUST NOT independently:
 
-- replace Hyper-V;
+- replace the approved VMware Workstation platform without newer user direction and approved change control;
 - replace Suricata as Primary IDS;
 - promote Snort to Primary IDS;
 - replace Wazuh as SIEM;
@@ -206,7 +209,11 @@ ZONE-VICTIM
 | Sensor MGMT | `10.77.10.20` |
 | Sensor Monitor | **NO L3 IP** |
 
-### Hyper-V vSwitch baseline
+### Virtual network implementation
+
+The active platform is VMware under ADR-013. Preserve the three logical zones and discover their existing LAN segment/VMnet identifiers. Prior Hyper-V resource names below are historical; do not create or repair them as the active Lab network. Do not infer that VMnet10 is the same as an observed private LAN segment.
+
+Prior Hyper-V names:
 
 ```text
 soc-vsw-mgmt
@@ -214,7 +221,9 @@ soc-vsw-attack
 soc-vsw-victim
 ```
 
-### Port mirroring baseline
+### Passive packet delivery baseline
+
+The logical source/destination roles below remain. Under VMware, discover the actual NIC/segment mapping and prove identical victim traffic reaches the sensor monitor NIC. Prior Hyper-V adapter names are historical implementation labels; a promiscuous setting alone does not pass the gate.
 
 ```text
 Source:
@@ -237,7 +246,7 @@ The agent MUST NOT change VM names, switch names, CIDRs, or fixed IP assignments
 | libDAQ | `3.0.27` |
 | Wazuh | `4.14.7` |
 | MITRE ATT&CK | `19.2` |
-| Capture | Hyper-V Port Mirroring + AF_PACKET |
+| Capture | VMware victim-segment passive delivery + AF_PACKET; delivery NOT VERIFIED until measured |
 | Packet analysis | `tcpdump`, `tshark`, Wireshark |
 | SIEM mode | Docker single-node |
 | Offline validation | PCAP |
@@ -308,7 +317,7 @@ Approved phase order:
 ```text
 Phase 0  Host Readiness
 Phase 1  Repository Baseline
-Phase 2  Hyper-V Virtual Network
+Phase 2  VMware Isolated Virtual Networks (ADR-013)
 Phase 3  VM Provisioning
 Phase 4  Network Address Configuration
 Phase 5  Gateway Routing

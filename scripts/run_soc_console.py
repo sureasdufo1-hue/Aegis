@@ -1,0 +1,49 @@
+"""Run the host console from an explicitly selected private configuration file."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Start the loopback SOC console; model startup requires --model-config.")
+    parser.add_argument("--config", required=True, type=Path, help="Absolute local JSON configuration path")
+    parser.add_argument("--model-config", type=Path, help="Optional absolute private JSON for a CLI-owned fixed-model lifetime")
+    arguments = parser.parse_args(argv)
+    from dashboard.bootstrap import ConsoleBootstrapError, configure_host_console
+
+    try:
+        application, status = configure_host_console(arguments.config)
+    except ConsoleBootstrapError:
+        print(json.dumps({"error": "HOST_CONSOLE_CONFIGURATION_INVALID"}), file=sys.stderr)
+        return 2
+    import uvicorn
+
+    from dashboard.host_model import optional_host_model
+
+    try:
+        with optional_host_model(application, arguments.model_config):
+            print(json.dumps(application.state.host_console_bootstrap, ensure_ascii=False), flush=True)
+            try:
+                uvicorn.run(application, host="127.0.0.1", port=status["port"], lifespan="off",
+                            access_log=False, log_level="warning")
+            except KeyboardInterrupt:
+                # Uvicorn re-raises SIGINT after its own graceful shutdown.
+                # Leave the owned model context normally so cleanup is recorded.
+                pass
+    except Exception:  # noqa: BLE001 - CLI failures never print private native/configuration details.
+        print(json.dumps({"error": "HOST_CONSOLE_SERVE_UNAVAILABLE"}), file=sys.stderr)
+        return 2
+    if application.state.host_console_bootstrap.get("model_status") == "CLEANUP_UNVERIFIED":
+        print(json.dumps({"error": "HOST_OWNED_MODEL_CLEANUP_UNVERIFIED"}), file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

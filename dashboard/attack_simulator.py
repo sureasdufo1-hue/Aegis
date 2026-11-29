@@ -1,7 +1,7 @@
 """
 dashboard/attack_simulator.py
-Red Team Live Attack Scenario Emulator & Telemetry Injection Engine.
-Provides 1-click execution of realistic attack scenarios adhering to MITRE ATT&CK v19.2
+Synthetic scenario event generator. It does not run attacks or an IDS engine.
+Writes only to an isolated synthetic dataset, adhering to MITRE ATT&CK v19.2
 and repository baseline SID allocations (Suricata 9000000-9099999, Snort 9100000-9199999).
 """
 
@@ -17,8 +17,11 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SURICATA_LOG = Path(os.getenv("SURICATA_EVE_PATH", REPO_ROOT / "logs" / "suricata" / "eve.json"))
-SNORT_LOG = Path(os.getenv("SNORT_ALERT_PATH", REPO_ROOT / "logs" / "snort" / "alert_json.txt"))
+from analyzer.models import DataProvenance
+
+SYNTHETIC_LOG_ROOT = REPO_ROOT / "logs" / "synthetic"
+SURICATA_LOG = SYNTHETIC_LOG_ROOT / "suricata" / "eve.json"
+SNORT_LOG = SYNTHETIC_LOG_ROOT / "snort" / "alert_json.txt"
 
 
 class AttackScenario(BaseModel):
@@ -47,7 +50,7 @@ class AttackScenario(BaseModel):
 class LaunchRequest(BaseModel):
     scenario_id: str
     intensity: int = Field(default=3, ge=1, le=20)
-    live_inject: bool = True
+    live_inject: bool = Field(default=True, description="Compatibility option: write isolated SYNTHETIC events only")
 
 
 class SimulationResult(BaseModel):
@@ -66,7 +69,10 @@ class SimulationResult(BaseModel):
     timestamp: str
     suricata_log_path: str
     snort_log_path: str
-    details: list[dict[str, Any]] = []
+    data_provenance: DataProvenance = DataProvenance.SYNTHETIC
+    runtime_verified: bool = False
+    execution_mode: str = "SYNTHETIC_ONLY"
+    details: list[dict[str, Any]] = Field(default_factory=list)
 
 
 SCENARIOS_CATALOG: list[AttackScenario] = [
@@ -203,12 +209,28 @@ SCENARIOS_CATALOG: list[AttackScenario] = [
 class AttackSimulatorEngine:
     def __init__(
         self,
-        eve_log_path: Path = SURICATA_LOG,
-        snort_log_path: Path = SNORT_LOG,
+        eve_log_path: Path | None = None,
+        snort_log_path: Path | None = None,
+        *,
+        synthetic_root: Path = SYNTHETIC_LOG_ROOT,
     ) -> None:
-        self.eve_log_path = eve_log_path
-        self.snort_log_path = snort_log_path
+        self.synthetic_root = Path(synthetic_root).resolve()
+        self.eve_log_path = Path(eve_log_path) if eve_log_path is not None else self.synthetic_root / "suricata" / "eve.json"
+        self.snort_log_path = Path(snort_log_path) if snort_log_path is not None else self.synthetic_root / "snort" / "alert_json.txt"
+        self._validate_output_paths()
         self.history: list[SimulationResult] = []
+
+    def _validate_output_paths(self) -> None:
+        runtime_paths = {
+            Path(os.getenv("SURICATA_EVE_PATH", REPO_ROOT / "logs" / "suricata" / "eve.json")).resolve(),
+            Path(os.getenv("SNORT_ALERT_PATH", REPO_ROOT / "logs" / "snort" / "alert_json.txt")).resolve(),
+        }
+        paths = [self.eve_log_path.resolve(), self.snort_log_path.resolve()]
+        if paths[0] == paths[1] or any(
+            path in runtime_paths or not path.is_relative_to(self.synthetic_root)
+            for path in paths
+        ):
+            raise ValueError("Simulator output must remain in its isolated synthetic dataset")
 
     def get_catalog(self) -> list[AttackScenario]:
         return SCENARIOS_CATALOG
@@ -226,6 +248,9 @@ class AttackSimulatorEngine:
         scenario = self.get_scenario(scenario_id)
         if not scenario:
             raise ValueError(f"Unknown attack scenario ID: {scenario_id}")
+        if not 1 <= intensity <= 20:
+            raise ValueError("Simulation intensity must be between 1 and 20")
+        self._validate_output_paths()
 
         now = datetime.now(UTC)
         details = []
@@ -245,6 +270,9 @@ class AttackSimulatorEngine:
 
                     # 1. Suricata EVE JSON Record
                     eve_record: dict[str, Any] = {
+                        "data_provenance": DataProvenance.SYNTHETIC.value,
+                        "generator": "aegis.attack_simulator",
+                        "scenario_id": scenario.id,
                         "timestamp": iso_time,
                         "flow_id": flow_id,
                         "event_type": "alert",
@@ -280,12 +308,17 @@ class AttackSimulatorEngine:
 
                     # 2. Snort 3 Alert Record
                     snort_record = {
+                        "data_provenance": DataProvenance.SYNTHETIC.value,
+                        "generator": "aegis.attack_simulator",
+                        "scenario_id": scenario.id,
                         "timestamp": iso_time,
                         "pkt_num": random.randint(100, 50000),
                         "proto": scenario.protocol,
                         "src_addr": scenario.attacker_ip,
+                        "src_port": src_port,
                         "src_ap": f"{scenario.attacker_ip}:{src_port}",
                         "dst_addr": scenario.target_ip,
+                        "dst_port": scenario.target_port,
                         "dst_ap": f"{scenario.target_ip}:{scenario.target_port}",
                         "msg": scenario.snort_sig,
                         "sid": scenario.snort_sid,
@@ -315,7 +348,7 @@ class AttackSimulatorEngine:
             target_port=scenario.target_port,
             suricata_sid=scenario.suricata_sid,
             snort_sid=scenario.snort_sid,
-            alerts_generated=intensity,
+            alerts_generated=intensity if live_inject else 0,
             timestamp=now.isoformat(),
             suricata_log_path=str(self.eve_log_path),
             snort_log_path=str(self.snort_log_path),

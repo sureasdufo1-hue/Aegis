@@ -10,14 +10,30 @@
     <description>Suricata: Security Alert Detected [$(alert.signature)]</description>
   </rule>
 
+  <!-- Exact benign validation SID; no attack classification or ATT&CK mapping. -->
+  <rule id="100120" level="3">
+    <if_sid>100100</if_sid>
+    <field name="alert.signature_id" type="pcre2">^9039001$</field>
+    <description>SOC-LAB: Benign Suricata pipeline validation [$(alert.signature)]</description>
+    <group>soc_lab_validation,</group>
+  </rule>
+
   <!-- Reconnaissance & Scans -->
   <rule id="100101" level="6">
     <if_sid>86601,100100</if_sid>
-    <field name="alert.signature_id">^9000</field>
+    <field name="alert.signature_id" type="pcre2">^900000[1-5]$</field>
     <mitre>
       <id>T1046</id>
     </mitre>
     <description>SOC-RECON: Network Scanning &amp; Reconnaissance Detected [$(alert.signature)] from $(src_ip)</description>
+  </rule>
+
+  <!-- Preserve benign diagnostics as searchable information; no ATT&CK mapping. -->
+  <rule id="100121" level="3">
+    <if_sid>86601,100100</if_sid>
+    <field name="alert.signature_id" type="pcre2">^9000020$</field>
+    <description>SOC-INFO: ICMP echo diagnostic observed [$(alert.signature)]</description>
+    <group>soc_diagnostic,</group>
   </rule>
 
   <!-- Web Application Attacks (SQLi, XSS, Path Traversal, Log4j) -->
@@ -30,52 +46,27 @@
     <description>SOC-WEB: Web Application Attack Exploitation Attempt [$(alert.signature)] targeting $(dest_ip):$(dest_port)</description>
   </rule>
 
-  <!-- Authentication Brute Force -->
+  <!-- Observed network/request volume only; no authentication outcome or ATT&CK assertion. -->
   <rule id="100103" level="8">
     <if_sid>86601,100100</if_sid>
-    <field name="alert.signature_id">^9020</field>
-    <mitre>
-      <id>T1110</id>
-    </mitre>
-    <description>SOC-AUTH: High-Frequency Brute Force Authentication Attempt [$(alert.signature)]</description>
+    <field name="alert.signature_id" type="pcre2">^(?:9020001|9020010)$</field>
+    <description>SOC-ANOMALY: Network SYN or HTTP login-request volume threshold matched; authentication outcome not established [$(alert.signature)]</description>
   </rule>
 
-  <!-- Critical Malware C2 & Reverse Shell Execution -->
+  <!-- Network indicator classification only; execution, compromise and technique mapping require independent evidence. -->
   <rule id="100104" level="13">
     <if_sid>86601,100100</if_sid>
     <field name="alert.signature_id">^9030</field>
-    <mitre>
-      <id>T1071</id>
-      <id>T1059.004</id>
-    </mitre>
-    <description>SOC-CRITICAL: Active Malware C2 Communication / Reverse Shell Established [$(alert.signature)]</description>
+    <description>SOC-INDICATOR: C2-related network indicator observed; execution and compromise not established [$(alert.signature)]</description>
   </rule>
 
   <!-- ===================================================================== -->
   <!-- Cross-Correlation Rules: Network Anomaly + Endpoint Host Telemetry    -->
   <!-- ===================================================================== -->
-  <!-- High-Confidence SSH Brute Force: Network Connection Anomaly + Host Auth Failures -->
-  <rule id="100110" level="11" timeframe="120">
-    <if_matched_sid>100103</if_matched_sid>
-    <if_sid>5710, 5716, 5720</if_sid>
-    <same_source_ip />
-    <description>SOC-CORRELATION: Confirmed SSH Brute Force - Network Anomaly Correlated with Host Auth Failures [$(src_ip)]</description>
-    <mitre>
-      <id>T1110</id>
-      <id>T1110.001</id>
-    </mitre>
-  </rule>
+  <!-- Rule 100110 inactive: host outcome, principal and target correlation require independent validation. -->
 
-  <!-- Critical Account Takeover: Successful Login Following Brute Force Anomaly -->
-  <rule id="100111" level="14" timeframe="180">
-    <if_matched_sid>100103</if_matched_sid>
-    <if_sid>5715</if_sid>
-    <same_source_ip />
-    <description>SOC-CRITICAL: Potential Account Takeover - Successful SSH Login Following Brute Force Anomaly [$(src_ip)]</description>
-    <mitre>
-      <id>T1110</id>
-      <id>T1078</id>
-    </mitre>
-  </rule>
+
+  <!-- Rule 100111 inactive: a successful login after volume does not establish account takeover. -->
+
 </group>
 

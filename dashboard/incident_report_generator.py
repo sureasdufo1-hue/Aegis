@@ -44,8 +44,8 @@ class ExecutiveSummary(BaseModel):
     target_asset_ip: str
     first_detected_at: str
     contained_at: str
-    mttd: str = "0.4s"
-    mttr: str = "1.2s"
+    mttd: str = Field(default="NOT VERIFIED", description="명시적으로 제공된 탐지 시간 측정값; 미측정 시 미확인")
+    mttr: str = Field(default="NOT VERIFIED", description="명시적으로 제공된 대응 시간 측정값; 미측정 시 미확인")
     summary_ko: str
 
 
@@ -55,15 +55,9 @@ class AssetAndActorProfile(BaseModel):
     attacker_role: str = "외부 비인가 공격자 모의 인프라 (soc-attacker)"
     victim_ip: str
     victim_zone: str = "ZONE-VICTIM (10.77.30.0/24)"
-    victim_hostname: str = "soc-victim.lab.internal"
-    victim_services: list[str] = Field(
-        default_factory=lambda: [
-            "Apache HTTP Server 2.4.52 (Port 80/TCP)",
-            "OpenSSH Server 8.9p1 (Port 22/TCP)",
-            "Web Applications / Admin Portal (Port 8080/TCP)"
-        ]
-    )
-    capture_point: str = "Hyper-V Port Mirroring -> Sensor nic-monitor (Promiscuous AF_PACKET Zero-Drop)"
+    victim_hostname: str = "NOT VERIFIED"
+    victim_services: list[str] = Field(default_factory=list, description="관측 근거가 제공된 서비스 목록")
+    capture_point: str = Field(default="NOT VERIFIED", description="관측 근거가 제공된 실제 패킷 수집 경로")
 
 
 class KillChainStageItem(BaseModel):
@@ -135,14 +129,19 @@ class ThreatIntelEnrichment(BaseModel):
         default="Perimeter Drop via nftables on soc-gateway (ZONE-ATTACK to ZONE-VICTIM)",
         description="권고 침입 차단 조치"
     )
-    simulation_verified: bool = Field(default=True, description="레드팀 모의 침투 시뮬레이션 실측 입증 여부")
+    data_provenance: str = "SYNTHETIC"
+    runtime_verified: bool = False
+    simulation_verified: bool = Field(default=False, description="실환경 검증은 합성 시나리오에서 추론하지 않음")
     simulation_scenario: str = Field(
-        default="Red Team Live Attack Scenario Verified (Suricata 8 + Snort 3 Dual IDS Match)",
+        default="Synthetic scenario template; live IDS detection NOT VERIFIED",
         description="연계 공격 재현 시뮬레이션 명칭"
     )
 
 
 class IncidentInvestigationReport(BaseModel):
+    data_provenance: str = "SYNTHETIC"
+    runtime_verified: bool = False
+    scope: str = "scenario_template"
     metadata: ReportMetadata
     executive_summary: ExecutiveSummary
     asset_and_actor: AssetAndActorProfile
@@ -168,7 +167,8 @@ class IncidentInvestigationReport(BaseModel):
         ti = self.threat_intelligence
 
         lines = [
-            f"# [공식] SOC 침해사고 종합 분석 및 대응 보고서 (Incident Response Report)",
+            f"# [합성 시나리오] SOC 침해사고 보고서 예시 (Incident Response Report)",
+            "> **SYNTHETIC — 시나리오 템플릿. 실환경 사건·IDS 탐지·차단·외부 CTI 조회는 NOT VERIFIED.**",
             f"",
             f"> **문서번호:** `{meta.doc_number}`  |  **보안등급:** `{meta.classification}`",
             f"> **발행처:** `{meta.issuing_cert}`  |  **조사책임자:** `{meta.lead_analyst}`",
@@ -200,7 +200,7 @@ class IncidentInvestigationReport(BaseModel):
             f"- **피해 대상 호스트:** `{actor.victim_ip}` ({actor.victim_zone}) - `{actor.victim_hostname}`",
             f"- **표적 서비스:**",
         ]
-        for s in actor.victim_services:
+        for s in actor.victim_services or ["NOT VERIFIED"]:
             lines.append(f"  - {s}")
         lines.extend([
             f"- **패킷 수집 경로:** {actor.capture_point}",
@@ -211,7 +211,7 @@ class IncidentInvestigationReport(BaseModel):
             f"- **VirusTotal 백신 탐지:** `{ti.virustotal_positives} / {ti.virustotal_total}` 보안 엔진 악성 판정",
             f"- **공격자 인프라/ISP:** `{ti.isp}` (`{ti.asn}`)",
             f"- **식별 위협 카테고리:** {', '.join(ti.threat_categories)}",
-            f"- **레드팀 모의 침투 실측 검증:** {'[검증 완료 (VERIFIED)]' if ti.simulation_verified else '[미검증]'} {ti.simulation_scenario}",
+            f"- **합성 시나리오 참조:** [실측 미검증] {ti.simulation_scenario}",
             f"- **권고 차단 조치:** {ti.recommended_action}",
             f"",
             f"---",
@@ -338,7 +338,7 @@ class IncidentInvestigationReport(BaseModel):
         short_actions = "".join([f"<li>{a}</li>" for a in rem.short_term_actions])
         mid_actions = "".join([f"<li>{a}</li>" for a in rem.mid_term_actions])
         long_actions = "".join([f"<li>{a}</li>" for a in rem.long_term_actions])
-        services_list = "".join([f"<li>{s}</li>" for s in actor.victim_services])
+        services_list = "".join([f"<li>{s}</li>" for s in actor.victim_services or ["NOT VERIFIED"]])
 
         json_pretty = self._format_json_snippet(forensic.eve_json_snippet)
 
@@ -552,6 +552,7 @@ class IncidentInvestigationReport(BaseModel):
     </style>
 </head>
 <body>
+    <p role="status" style="padding:12px;background:#fff4ce;color:#704500;font-weight:bold;">SYNTHETIC — 시나리오 템플릿. 실환경 사건·IDS 탐지·차단·외부 CTI 조회는 NOT VERIFIED.</p>
     <div class="print-btn-bar">
         <button class="btn" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
         <button class="btn btn-secondary" onclick="window.close()">✕ 닫기</button>
@@ -634,7 +635,7 @@ class IncidentInvestigationReport(BaseModel):
         <!-- 2.1 CTI Threat Intel & Attack Simulation Card -->
         <div style="margin-top: 15px; margin-bottom: 20px; padding: 12px 16px; background: #fff5f5; border: 1px solid #fecaca; border-radius: 6px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <strong style="color: #991b1b; font-size: 13px;">🛡️ 사이버 위협 인텔리전스 (CTI) &amp; 모의 침투 실측 검증</strong>
+                <strong style="color: #991b1b; font-size: 13px;">🛡️ 사이버 위협 인텔리전스 (CTI) &amp; 합성 시나리오 참조</strong>
                 <span class="badge-confidential" style="background:#fee2e2; color:#991b1b; border:1px solid #f87171;">
                     평판 점수: {ti.reputation_score}/100 ({ti.verdict})
                 </span>
@@ -830,9 +831,9 @@ class IncidentReportEngine:
         recent_sims = attack_simulator_engine.get_history(limit=5)
         matching_sim = next((s for s in recent_sims if s.attacker_ip == attacker_ip), None)
         sim_name = (
-            f"{matching_sim.scenario_name} (SID {matching_sim.suricata_sid} 실측 완료)"
+            f"{matching_sim.scenario_name} (SID {matching_sim.suricata_sid}, SYNTHETIC)"
             if matching_sim
-            else "Red Team Live Attack Scenario Verified (Suricata 8 + Snort 3 Dual IDS Match)"
+            else "Synthetic scenario template; live IDS detection NOT VERIFIED"
         )
 
         ti_enrichment = ThreatIntelEnrichment(
@@ -849,7 +850,7 @@ class IncidentReportEngine:
             isp=cti_data.isp,
             mitre_techniques=cti_data.mitre_techniques,
             recommended_action=cti_data.recommended_action,
-            simulation_verified=True,
+            simulation_verified=False,
             simulation_scenario=sim_name,
         )
 

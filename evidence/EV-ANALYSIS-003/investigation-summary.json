@@ -1,0 +1,248 @@
+{
+  "evidence_id": "EV-ANALYSIS-003",
+  "result": "PASS",
+  "scope": "ONE_AUTHORIZED_RECON_CASE_AND_THREE_DIAGNOSTIC_CLASSIFICATION_FALSE_POSITIVES_ONLY",
+  "data_provenance": "RUNTIME",
+  "created_at_utc": "2026-11-24T10:56:57.997262+00:00",
+  "investigation_id": "RECON-CASE-20261124-01",
+  "overall_case_verdict": "BENIGN",
+  "pattern_match_verified": true,
+  "authorized_lab_context": "Root-authorized fixed 10.77.20.20→10.77.30.20 controlled probes; no public target",
+  "syn_case": {
+    "run_id": "recon-syn-pos-20261124-01",
+    "primary_probe_count": 3,
+    "eve_alert_count": 1,
+    "manager_alert_count": 1,
+    "indexed_dashboard_document_count": 1,
+    "events": [
+      {
+        "case": "syn",
+        "eve_timestamp": "2026-11-24T10:33:50.653596+0000",
+        "eve_line_sha256": "8a409f3d5a92ca3e02eff80f4e286c881d9617866abe1ad4aa852c756e64d911",
+        "eve_without_lf_sha256": "af49efc6a745fc8f4da085d2855ea6095c972aa25dbb8ac64f81c05d6c5c1b19",
+        "sid": 9000005,
+        "rev": 1,
+        "flow_id": 1962749172518982,
+        "packet_sha256": "166f83c581525b2dddcb183b6788599c0a81fd1f57084687570075263f64e27c",
+        "manager_alert_id": "1795516431.1380460",
+        "manager_timestamp": "2026-11-24T10:33:51.852+0000",
+        "wazuh_rule": "100101",
+        "wazuh_level": 6,
+        "manager_line_sha256": "f583f891f8596e146be74ab8d0045a1eb9a690b7425fe256d22c15d451828350",
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "WkoeDaIBhpH2XjaZhy8A",
+        "indexer_dashboard_exact_documents_equal": true,
+        "observed_indexed_flow_id": "1962749172518982.000000"
+      }
+    ],
+    "capture_direction_contract": {
+      "sensor": "BIDIRECTIONAL_ALL_WIRE_RECORDS",
+      "victim": "INGRESS_ONLY_ALL_ORIGINAL_RECORDS"
+    },
+    "directional_comparison": {
+      "victim": "ALL_INGRESS_RECORDS",
+      "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+      "victim_ingress_frames": 5,
+      "sensor_ingress_frames": 5,
+      "sensor_reverse_frames_preserved": 3,
+      "whole_frame_multiset_equal": true,
+      "all_records_both_original_pcaps_checksum_verified": true,
+      "total_network_packet_loss": "NOT VERIFIED"
+    },
+    "engine": {
+      "pid": 121429,
+      "process_start_ticks": 85324250,
+      "argv": [
+        "/usr/bin/suricata",
+        "--af-packet",
+        "-c",
+        "/etc/suricata/suricata.yaml",
+        "--pidfile",
+        "/run/suricata.pid",
+        "--user",
+        "suricata",
+        "--group",
+        "suricata"
+      ],
+      "executable": "/usr/bin/suricata",
+      "version_output": "This is Suricata version 8.0.6 RELEASE",
+      "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+      "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+      "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+      "ifaces": [
+        "ens38"
+      ]
+    }
+  },
+  "diagnostic": {
+    "run_id": "recon-diag-baseline-20261124-01",
+    "primary_probe_count": 3,
+    "eve_alert_count": 3,
+    "manager_alert_count": 3,
+    "indexed_dashboard_document_count": 3,
+    "events": [
+      {
+        "case": "diagnostic",
+        "eve_timestamp": "2026-11-24T10:37:54.915853+0000",
+        "eve_line_sha256": "11092faf08ba4ec7f17a8b35c8d5913eebd7f792d004ac098d48f1f7d72ea285",
+        "eve_without_lf_sha256": "8b1b3b4f72b9032db53ae6110cfffb08632c7c86074c7e4206e019ac3d7be8a0",
+        "sid": 9000020,
+        "rev": 2,
+        "flow_id": 837337556190469,
+        "packet_sha256": "66458d0c63d4c16fce45bba58e8a5cd828be41ce89e9197ee48c20b2df0d1885",
+        "manager_alert_id": "1795516675.1405642",
+        "manager_timestamp": "2026-11-24T10:37:55.978+0000",
+        "wazuh_rule": "100101",
+        "wazuh_level": 6,
+        "manager_line_sha256": "e532f646c7c4d6490e394e9f57a34e4d58f8ca8207e11aca0349642cf917c232",
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "gUoiDaIBhpH2XjaZPC8z",
+        "indexer_dashboard_exact_documents_equal": true,
+        "observed_indexed_flow_id": "837337556190469.000000"
+      },
+      {
+        "case": "diagnostic",
+        "eve_timestamp": "2026-11-24T10:37:55.917675+0000",
+        "eve_line_sha256": "9982559c52d8bcca7342b7262356272d2abd26f48ca0bb8321a481e224e76e65",
+        "eve_without_lf_sha256": "0b1cd2537399300fe65ced538c18c713a64451b5b06cf0fd95d137c16f651304",
+        "sid": 9000020,
+        "rev": 2,
+        "flow_id": 837337556190469,
+        "packet_sha256": "912f4c3e392145d2fe1863e487b77fab4dcc4188fd1f7e8e921c61d670ec2ee0",
+        "manager_alert_id": "1795516676.1407770",
+        "manager_timestamp": "2026-11-24T10:37:56.133+0000",
+        "wazuh_rule": "100101",
+        "wazuh_level": 6,
+        "manager_line_sha256": "ce571f8b4b5d3a706efdca15c59500a539d1010255a25b33852d5c1eaa86aded",
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "gkoiDaIBhpH2XjaZQC8b",
+        "indexer_dashboard_exact_documents_equal": true,
+        "observed_indexed_flow_id": "837337556190469.000000"
+      },
+      {
+        "case": "diagnostic",
+        "eve_timestamp": "2026-11-24T10:37:56.919914+0000",
+        "eve_line_sha256": "bab7fefb8c242c51dac149e5b61a2784be709cd34df51fecd0885cb57ddc00cd",
+        "eve_without_lf_sha256": "14b4da560dcb2766bed6e88453143f1c5c150cc2ad47152c71cf3258bc70bbd6",
+        "sid": 9000020,
+        "rev": 2,
+        "flow_id": 837337556190469,
+        "packet_sha256": "586fb46014380d83e291cd2ea48e92572d6ef7e18af7d7da9453ac0f7c88a3e8",
+        "manager_alert_id": "1795516677.1409902",
+        "manager_timestamp": "2026-11-24T10:37:57.978+0000",
+        "wazuh_rule": "100101",
+        "wazuh_level": 6,
+        "manager_line_sha256": "d98407629fe899188ab4944ffd004b179276084c82b17c1e8c3e6ac78b41564c",
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "g0oiDaIBhpH2XjaZSy_V",
+        "indexer_dashboard_exact_documents_equal": true,
+        "observed_indexed_flow_id": "837337556190469.000000"
+      }
+    ],
+    "capture_direction_contract": {
+      "sensor": "BIDIRECTIONAL_ALL_WIRE_RECORDS",
+      "victim": "INGRESS_ONLY_ALL_ORIGINAL_RECORDS"
+    },
+    "directional_comparison": {
+      "victim": "ALL_INGRESS_RECORDS",
+      "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+      "victim_ingress_frames": 3,
+      "sensor_ingress_frames": 3,
+      "sensor_reverse_frames_preserved": 3,
+      "whole_frame_multiset_equal": true,
+      "all_records_both_original_pcaps_checksum_verified": true,
+      "total_network_packet_loss": "NOT VERIFIED"
+    },
+    "engine": {
+      "pid": 121429,
+      "process_start_ticks": 85324250,
+      "argv": [
+        "/usr/bin/suricata",
+        "--af-packet",
+        "-c",
+        "/etc/suricata/suricata.yaml",
+        "--pidfile",
+        "/run/suricata.pid",
+        "--user",
+        "suricata",
+        "--group",
+        "suricata"
+      ],
+      "executable": "/usr/bin/suricata",
+      "version_output": "This is Suricata version 8.0.6 RELEASE",
+      "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+      "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+      "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+      "ifaces": [
+        "ens38"
+      ]
+    },
+    "traffic_verdict": "BENIGN",
+    "siem_classification_verdict": "FALSE_POSITIVE",
+    "false_positive_event_count": 3,
+    "reason": "Known harmless echo diagnostic SID9000020/rev2 was classified as rule100101/level6/T1046"
+  },
+  "baseline_two_syn_control": {
+    "primary_probe_count": 2,
+    "actual_suricata_alerts": 0,
+    "actual_native_snort_alerts": 0,
+    "scope": "Baseline boundary control; not a fresh post-tuning negative test"
+  },
+  "native_snort": {
+    "version": "3.12.2.0",
+    "libdaq": "3.0.27",
+    "config_sha256": "76221dee855a4fca1de45257f0b57c77b1f30c5dc3e85a6fa627577e31441fd2",
+    "source_helper_sha256": "344e41a30fd8c2cecd1194638b478c3847babc92432c88cb8005fa533075e90b",
+    "cases": {
+      "syn-negative": {
+        "primary_probe_count": 2,
+        "alert_count": 0,
+        "records": 6,
+        "pcap_sha256": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78"
+      },
+      "syn-positive": {
+        "primary_probe_count": 3,
+        "alert_count": 1,
+        "records": 8,
+        "pcap_sha256": "c97adffa3951ba18d66421ff32e18391f2628e2b865eed0f3c3f154e0910c0d0"
+      },
+      "diagnostic": {
+        "primary_probe_count": 3,
+        "alert_count": 3,
+        "records": 6,
+        "pcap_sha256": "8d9157f90503fd45fbf0f8ad6238b9a0efdb75bcf8724cc044140f57dc9bc13f"
+      }
+    }
+  },
+  "attack_mapping": {
+    "baseline": "19.2",
+    "technique": "T1046",
+    "technique_name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "scope": "Observed three-port SYN service probing behavior only; not malicious attribution or compromise",
+    "diagnostic_icmp_mapping": null,
+    "official_commit": "6cda5ad8462c79e14fbb872f4e09059b18e0cfc4",
+    "official_source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/6cda5ad8462c79e14fbb872f4e09059b18e0cfc4/enterprise-attack/enterprise-attack.json",
+    "official_bundle_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+    "local_extraction_sha256": "521559e4105e9737f1182833d48d0fcd881985a5b0c3f8db67fd59f82571122a"
+  },
+  "current_retuning_scope": "Wazuh diagnostic classification only",
+  "post_tune_live_retest": "NOT VERIFIED: root separately owns apply and new positive/diagnostic joins",
+  "browser_rendering_of_these_new_documents": "NOT VERIFIED: actual Dashboard search API used; earlier benign canary GUI is separate",
+  "whole_project_gates": {
+    "GATE-ANALYSIS-01": "BLOCKED",
+    "GATE-TUNE-01": "BLOCKED",
+    "GATE-E2E-01": "BLOCKED",
+    "RELEASE": "BLOCKED"
+  },
+  "limitations": [
+    "Full-network packet loss NOT VERIFIED; directional counts differ by design",
+    "Whole unexported append-range SHA was collector-observed, not independently recomputed",
+    "No malicious actor, exploit, authentication success, persistence or compromise established",
+    "No external reputation lookup of private Lab addresses",
+    "No automatic blocking/allowlisting action performed by this investigation",
+    "Single-case evidence does not complete all required scenarios or release gates"
+  ]
+}

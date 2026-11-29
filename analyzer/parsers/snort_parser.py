@@ -1,11 +1,21 @@
-import json
+import copy
 import uuid
 from collections.abc import Generator
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from analyzer.models import EngineType, EventType, NormalizedAlert, Severity
+from analyzer.evidence import RawEventEvidence
+from analyzer.models import (
+    DataProvenance,
+    EngineType,
+    EventType,
+    NormalizedAlert,
+    Severity,
+    classify_data_provenance,
+)
+from analyzer.parsers.coordinates import parse_snort_timestamp, required_ip
+from analyzer.parsers.raw_json import ErrorHandler, RawJSONError, report_error, stream_raw_json
+from analyzer.parsers.snort_identity import parse_snort_identity
 
 
 def parse_snort_severity(msg: str) -> Severity:
@@ -21,23 +31,22 @@ def parse_snort_severity(msg: str) -> Severity:
     return Severity.MEDIUM
 
 
-def parse_snort_record(record: dict[str, Any]) -> NormalizedAlert | None:
-    # Timestamp parsing
-    ts_raw = record.get("timestamp")
-    try:
-        ts = datetime.fromisoformat(ts_raw.replace("Z", "+00:00")) if ts_raw else datetime.now(UTC)
-    except Exception:
-        ts = datetime.now(UTC)
+def parse_snort_record(record: dict[str, Any], *, source_path: str | None = None,
+                       raw_evidence: RawEventEvidence | None = None) -> NormalizedAlert | None:
+    if raw_evidence is not None:
+        raw_evidence.assert_record(record)
+        if source_path is not None and source_path != raw_evidence.source_path:
+            raise ValueError("SOURCE_PATH_AND_EVIDENCE_DIFFER")
+        source_path = raw_evidence.source_path
+    ts = parse_snort_timestamp(record)
 
     msg = record.get("msg", "Unknown Snort Alert")
-    sid = record.get("sid", 0)
-    rev = record.get("rev", 1)
-    gid = record.get("gid", 1)
+    gid, sid, rev = parse_snort_identity(record)
     category = record.get("class", "Generic Security Event")
 
-    src_ip = record.get("src_addr", "0.0.0.0")
+    src_ip = required_ip(record, "src_addr")
     src_port = record.get("src_port")
-    dst_ip = record.get("dst_addr", "0.0.0.0")
+    dst_ip = required_ip(record, "dst_addr")
     dst_port = record.get("dst_port")
     proto = record.get("proto", "TCP")
 
@@ -46,6 +55,8 @@ def parse_snort_record(record: dict[str, Any]) -> NormalizedAlert | None:
         timestamp=ts,
         engine=EngineType.SNORT,
         event_type=EventType.ALERT,
+        data_provenance=classify_data_provenance(record),
+        source_path=source_path,
         signature=msg,
         sid=sid,
         rev=rev,
@@ -57,24 +68,23 @@ def parse_snort_record(record: dict[str, Any]) -> NormalizedAlert | None:
         dst_ip=dst_ip,
         dst_port=dst_port,
         protocol=proto,
-        raw_data=record,
+        raw_data=copy.deepcopy(record),
+        raw_evidence=raw_evidence,
     )
 
 
-def stream_snort_log(file_path: Path | str) -> Generator[NormalizedAlert, None, None]:
+def stream_snort_log(file_path: Path | str, *, on_error: ErrorHandler | None = None) -> Generator[NormalizedAlert, None, None]:
     path = Path(file_path)
-    if not path.exists():
-        return
-
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                record = json.loads(line)
-                alert = parse_snort_record(record)
-                if alert:
-                    yield alert
-            except Exception:
-                continue
+    for raw in stream_raw_json(path, on_error=on_error):
+        try:
+            alert = parse_snort_record(raw.data, raw_evidence=raw.evidence)
+        except (ValueError, TypeError, AttributeError) as error:
+            report_error(RawJSONError(str(path), raw.evidence.byte_offset or 0,
+                                      raw.evidence.byte_length, raw.evidence.sha256,
+                                      "NORMALIZATION_" + type(error).__name__,
+                                      raw.evidence.original.encode("utf-8")), on_error)
+            continue
+        if alert:
+            if "synthetic" in (part.lower() for part in path.parts):
+                alert.data_provenance = DataProvenance.SYNTHETIC
+            yield alert

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="관측 출처와 근거를 연결하는 Aegis Security Operations Center">
+    <title>Aegis · Security Operations Center</title>
+    <link rel="stylesheet" href="/static/console.css">
+    <script src="/static/workspace.js" defer></script>
+    <script src="/static/investigation-work.js" defer></script>
+    <script src="/static/console.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 이동</a>
+<div class="app-shell" id="app-shell">
+    <button class="navigation-backdrop" id="navigation-backdrop" type="button" aria-label="메뉴 닫기" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+        <a class="brand" href="/" aria-label="Aegis 관제 홈">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27H3Z"/><path d="M11 21h10M13.5 16h5"/></svg>
+            <span><strong>AEGIS</strong><small>Security operations</small></span>
+        </a>
+        <div class="workspace-label">관제 워크스페이스</div>
+        <nav class="main-nav" aria-label="관제 화면">
+            <button class="nav-button is-active" type="button" data-view="overview" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>대시보드</span>
+            </button>
+            <button class="nav-button" type="button" data-view="alerts">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19h18.4Z"/><path d="M12 9v4m0 3v.1"/></svg>
+                <span>경보·사건</span><span class="nav-count" id="navigation-alert-count" hidden></span>
+            </button>
+            <button class="nav-button" type="button" data-view="collection">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5ZM8 7h8m-8 5h8m-8 5h5"/></svg>
+                <span>수집 로그</span>
+            </button>
+            <button class="nav-button" type="button" data-view="work">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9ZM9 5H5v16h14V5h-4M8 12h8m-8 4h5"/></svg>
+                <span>조사 업무</span>
+            </button>
+            <button class="nav-button" type="button" data-view="investigation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></svg>
+                <span>조사 작업대</span>
+            </button>
+            <button class="nav-button" type="button" data-view="assets">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/><path d="M7 6h.1M7 18h.1M12 9v6"/></svg>
+                <span>자산·통합 결과</span>
+            </button>
+            <button class="nav-button" type="button" data-view="intelligence">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m7.2 10.8 8.6-4.6m-8.6 7 8.6 4.6M18 7.5v9"/></svg>
+                <span>인텔리전스</span>
+            </button>
+            <button class="nav-button" type="button" data-view="evidence">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6ZM14 3v5h4M9 12h6m-6 4h4"/></svg>
+                <span>실증 기록</span>
+            </button>
+        </nav>
+        <div class="sidebar-note">
+            <span class="small-label">표시 기준</span>
+            <p>출처와 관측 범위를 구분해 읽습니다.</p>
+            <span class="status-line" id="sidebar-current-status"><i class="status-dot is-neutral"></i>보존 자료 조회 준비</span>
+        </div>
+        <div class="sidebar-footer"><strong>Suricata &amp; Snort Lab</strong><span>VMware · 패시브 센서</span></div>
+    </aside>
+
+    <div class="main-shell">
+        <header class="topbar">
+            <div class="topbar-leading">
+                <button class="icon-button mobile-menu" id="navigation-toggle" type="button" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                <span class="breadcrumb">SOC Operations <span aria-hidden="true">/</span> <strong id="breadcrumb-current">통합 관제 대시보드</strong></span>
+            </div>
+            <div class="topbar-actions">
+                <label class="scope-select"><span class="sr-only">관측 범위</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 3v5m10-5v5M4 5h16v16H4Z"/></svg><select id="scope-select"><option value="current">현재 조회</option><option value="historical" selected>보존된 실측</option></select></label>
+                <button class="button button-secondary refresh-button" id="refresh-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.7 7a7 7 0 0 1 11.6-2L20 8M4 16l2.7 3A7 7 0 0 0 18.3 17"/></svg><span>새로고침</span></button>
+            </div>
+        </header>
+
+        <main id="main-content" class="main-content" tabindex="-1">
+            <div class="page-heading">
+                <div><h1 id="page-title">통합 관제 대시보드</h1><p id="page-description">관측 범위와 경보 분포에서 사건·자산·조사 근거로 이어갑니다.</p></div>
+                <div class="page-meta"><span class="status-line" id="scope-status"><i class="status-dot is-neutral"></i><span>보존 실측 조회 중</span></span><span id="screen-fetched-at">아직 자료를 조회하지 않았습니다.</span></div>
+            </div>
+            <div class="scope-notice is-historical" id="scope-notice" role="status"><span class="notice-symbol" aria-hidden="true">i</span><div><strong id="scope-notice-title">보존 실측 자료를 확인하고 있습니다.</strong><p id="scope-notice-description">현재 수집 상태와 구분해 보존된 관측 범위와 출처를 조회합니다.</p></div><button class="text-button" type="button" id="history-shortcut">실측 기록 보기 <span aria-hidden="true">→</span></button></div>
+            <div class="error-banner" id="global-error" role="alert" hidden><strong>자료를 불러오지 못했습니다.</strong><p id="global-error-message"></p><button class="text-button" id="retry-button" type="button">다시 조회</button></div>
+            <noscript><div class="error-banner">관제 자료를 조회하려면 JavaScript를 사용해야 합니다. 관측값을 대신하는 예시 자료는 제공하지 않습니다.</div></noscript>
+
+            <section class="page-view" id="view-overview" data-page="overview" aria-label="통합 관제 대시보드">
+                <div id="personal-workbench" class="personal-workbench" aria-live="polite"></div>
+                <div id="investigation-work-summary" class="investigation-work-summary" aria-live="polite"></div>
+                <div class="collection-log-entry"><span>운영 로그·수신 경보 메타데이터 · 명시 조회 후 60초 표시</span><button class="text-button" type="button" data-view="collection">실제 수집 로그 보기 <span aria-hidden="true">→</span></button></div>
+                <details class="operations-disclosure">
+                    <summary>운영 현황·조회 근거 <span class="quiet-badge" id="reader-operations-summary">읽기 운영 범위 미확인</span></summary>
+                    <div class="operations-disclosure-content">
+                <div class="metric-strip" id="metric-strip" aria-live="polite">
+                    <article class="metric"><span class="metric-label" id="metric-alerts-label">현재 경보</span><strong class="metric-value" id="metric-alerts">—</strong><span class="metric-caption" id="metric-alerts-caption">수집 연결 확인 필요</span></article>
+                    <article class="metric"><span class="metric-label" id="metric-cases-label">조사할 사건</span><strong class="metric-value" id="metric-cases">—</strong><span class="metric-caption" id="metric-cases-caption">현재 관측 미확인</span></article>
+                    <article class="metric"><span class="metric-label" id="metric-latest-label">마지막 성공 조회</span><strong class="metric-value metric-time" id="metric-latest">—</strong><span class="metric-caption" id="metric-latest-caption">조회 시각 미확인</span></article>
+                    <article class="metric"><span class="metric-label">Wazuh 읽기 조회</span><strong class="metric-value metric-status" id="metric-connection">미확인</strong><span class="metric-caption" id="metric-connection-caption">패킷 가시성·센서 정상 여부는 별도 검증</span></article>
+                </div>
+                <section class="surface" id="current-query-panel" aria-labelledby="current-query-title" aria-busy="false">
+                    <div class="section-heading"><div><h2 id="current-query-title">Wazuh 읽기 조회 기록</h2><p>검토된 조회 범위와 출처 확인 상태</p></div><span class="quiet-badge" id="current-query-status">Wazuh 읽기 조회 미확인</span></div>
+                    <div id="reader-operations-root" aria-live="polite"><p class="packet-note">읽기 구성과 검토 기한·정확한 index를 조회한 뒤 운영 범위를 표시합니다.</p></div>
+                    <dl class="case-facts" id="current-query-facts"><div class="case-fact"><dt>조회 구간 · Manager 시각</dt><dd>미확인</dd></div><div class="case-fact"><dt>마지막 성공 조회</dt><dd>미확인</dd></div></dl>
+                    <div class="case-limitations"><p id="current-query-quality">연결·조회 범위가 확인되기 전에는 현재 수치를 표시하지 않습니다.</p><div id="current-query-indices"><p class="source-history">승인된 조회 index를 확인하지 못했습니다.</p></div><p class="source-history">조회 구간은 Wazuh Manager 시각 기준입니다. 원천 발생 시각·시각 동기화의 증명은 별도이며, 새 날짜 index는 자동으로 조회하지 않습니다.</p></div>
+                </section>
+                <div class="overview-grid">
+                    <div class="overview-primary">
+                        <section class="surface trend-panel" aria-labelledby="trend-title">
+                            <div class="section-heading"><div><h2 id="trend-title">관측 흐름</h2><p id="trend-description">조회한 관측 구간의 경보를 표시합니다.</p></div><span class="subtle-label" id="trend-range">관측 구간 없음</span></div>
+                            <div class="trend-canvas" id="trend-canvas"><div class="empty-state compact"><span class="empty-mark" aria-hidden="true">∿</span><strong>현재 관측값이 없습니다.</strong><p>수집 연결이 확인되면 관측 흐름을 표시합니다.</p></div></div>
+                        </section>
+                        <section class="surface" aria-labelledby="recent-alerts-title">
+                            <div class="section-heading"><div><h2 id="recent-alerts-title">경보 목록</h2><p id="recent-alerts-description">확인할 경보에서 조사 근거로 이동합니다.</p></div><button class="text-button" type="button" data-view="alerts">전체 보기 <span aria-hidden="true">→</span></button></div>
+                            <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">심각도</th><th scope="col">발생 시각</th><th scope="col">탐지 내용</th><th scope="col">통신 구간</th><th scope="col">규칙</th></tr></thead><tbody id="recent-alerts-body"><tr><td colspan="5"><div class="table-empty">자료를 읽는 중입니다.</div></td></tr></tbody></table></div>
+                        </section>
+                    </div>
+                    <aside class="overview-secondary" aria-label="수집원과 망 구성">
+                        <section class="surface sources-panel"><div class="section-heading"><div><h2>수집원</h2><p>연결 상태와 보존된 관측을 구분합니다.</p></div></div><div id="source-list" class="source-list"><p class="panel-placeholder">수집원 자료를 읽는 중입니다.</p></div></section>
+                        <section class="surface zones-panel"><div class="section-heading"><div><h2>망 구성</h2><p>승인 설계 인벤토리</p></div><span class="quiet-badge">연결 관측 아님</span></div><div id="zone-list" class="zone-list"><p class="panel-placeholder">설계 자료를 읽는 중입니다.</p></div></section>
+                    </aside>
+                </div>
+                    </div>
+                </details>
+            </section>
+
+            <section class="page-view" id="view-alerts" data-page="alerts" aria-label="경보와 사건" hidden>
+                <section class="surface"><div class="section-heading"><div><h2>경보</h2><p id="alerts-scope-description">현재 수집에 결속된 경보를 표시합니다.</p></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="alert-search" type="search" placeholder="규칙·주소·탐지 내용 검색" aria-label="경보 검색" autocomplete="off"></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">심각도</th><th scope="col">발생 시각</th><th scope="col">탐지 내용</th><th scope="col">통신 구간</th><th scope="col">규칙</th></tr></thead><tbody id="all-alerts-body"><tr><td colspan="5"><div class="table-empty">현재 관측 미확인</div></td></tr></tbody></table></div></section>
+                <section class="surface case-summary-panel"><div class="section-heading"><div><h2>조사 사례</h2><p>탐지 사실과 분석가의 판정을 구분합니다.</p></div></div><div id="case-summary-list" class="case-summary-list"></div></section>
+            </section>
+
+            <section class="page-view" id="view-work" data-page="work" aria-label="조사 업무" hidden>
+                <div id="investigation-work-root" aria-live="polite"><p class="panel-placeholder">조사 업무를 선택하면 기록과 확인할 근거를 조회합니다.</p></div>
+            </section>
+
+            <section class="page-view" id="view-collection" data-page="collection" aria-label="수집 로그" hidden>
+                <section class="surface" aria-labelledby="collection-log-title">
+                    <div class="section-heading"><div><h2 id="collection-log-title">Manager 수집 로그</h2><p>Manager 로컬 읽기 · 원천 실측 미확인</p></div><button class="button button-secondary" type="button" data-action="collection-logs-load">수집 로그 조회</button></div>
+                    <div id="collection-logs-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회 버튼을 누르면 운영 로그와 수신 경보 메타데이터를 읽습니다. 자동으로 조회하지 않습니다.</p></div>
+                </section>
+            </section>
+
+            <section class="page-view" id="view-investigation" data-page="investigation" aria-label="조사 작업대" hidden>
+                <div class="workbench">
+                    <aside class="surface case-picker"><div class="section-heading"><div><h2>조사 자료</h2><p>근거가 연결된 보존 사례</p></div></div><div id="case-picker-list" class="case-picker-list"></div></aside>
+                    <section class="surface case-workspace" id="case-workspace" aria-live="polite" aria-busy="false"><div class="empty-state workspace-empty"><span class="empty-mark" aria-hidden="true">⌕</span><strong>조사할 자료를 선택하세요.</strong><p>사건의 시각·규칙·패킷 근거를 같은 작업대에서 확인합니다.</p><button class="button button-primary" type="button" data-action="historical">실측 기록 선택</button></div></section>
+                </div>
+            </section>
+
+            <section class="page-view" id="view-assets" data-page="assets" aria-label="등록 자산과 통합 결과" hidden>
+                <div class="asset-workspace-layout">
+                <section class="surface asset-register asset-filmstrip" aria-labelledby="asset-register-title">
+                    <div class="section-heading asset-register-heading"><div><h2 id="asset-register-title">등록 자산</h2><p>조사할 자산을 선택합니다.</p></div><label class="asset-origin-select" for="asset-origin-filter">자료 출처<select id="asset-origin-filter"><option value="measured">실측만 · 기본</option><option value="synthetic">합성만</option><option value="unverified">미확인만</option><option value="all">전체 · 출처별 구분</option></select></label></div>
+                    <p class="asset-boundary-note">등록된 연결만 사용하며 같은 주소로 자산을 합치지 않습니다. 결과 수는 선택 출처에서 읽은 기록입니다.</p>
+                    <div id="integrated-asset-list" class="integrated-asset-list" aria-live="polite" aria-busy="false"><p class="panel-placeholder">자산·통합 결과를 선택하면 등록 자산을 조회합니다.</p></div>
+                </section>
+                <div class="asset-investigation-grid">
+                <section class="surface integrated-asset-workspace asset-investigation-main" id="integrated-asset-detail" aria-label="선택 자산의 결과와 근거" aria-busy="false" tabindex="-1"><div class="empty-state"><strong>등록 자산을 선택하세요.</strong><p>연결 근거와 각 원천의 조회 가능 범위를 확인합니다.</p></div></section>
+                <aside class="surface asset-evidence-inspector" id="asset-evidence-inspector" aria-label="선택한 조사 근거" aria-live="polite" tabindex="-1">
+                    <div class="asset-inspector-heading"><h2>선택한 조사 근거</h2><span class="quiet-badge">읽기 전용</span></div>
+                    <div class="asset-inspector-empty"><p>근거 표시를 선택하면 연결된 원천과 해시를 확인합니다.</p></div>
+                </aside>
+                </div>
+                </div>
+            </section>
+
+            <section class="page-view" id="view-intelligence" data-page="intelligence" aria-label="보존 사건 인텔리전스" hidden>
+                <section class="surface intelligence-explorer" aria-labelledby="intelligence-explorer-title" aria-busy="false">
+                    <div class="section-heading"><div><h2 id="intelligence-explorer-title">자산·행동으로 사건 연결</h2><p>같은 자산과 기록된 탐지 행동을 따라 보존 사건을 살펴봅니다.</p></div><span class="quiet-badge">보존된 실측</span></div>
+                    <p class="intelligence-scope-note">명시적으로 보존한 선택 사건만 다룹니다. 관련성은 조사할 연결 근거이며 동일 공격이나 공격 주체의 확정이 아닙니다.</p>
+                    <form id="intelligence-filter-form" class="intelligence-filters">
+                        <label for="intelligence-asset-filter">자산 주소<select id="intelligence-asset-filter" name="asset"><option value="">모든 자산</option></select></label>
+                        <label for="intelligence-behavior-filter">탐지 행동<select id="intelligence-behavior-filter" name="behavior"><option value="">모든 행동</option></select></label>
+                        <div class="intelligence-filter-actions"><button class="button button-primary" type="submit">연결 보기</button><button class="button button-secondary" id="intelligence-reset" type="button">전체 사건</button></div>
+                    </form>
+                    <div id="intelligence-filter-context" class="intelligence-filter-context" role="status"></div>
+                    <div id="intelligence-results" class="intelligence-results" aria-live="polite"><p class="panel-placeholder">인텔리전스를 선택하면 보존 사건을 연결해 표시합니다.</p></div>
+                </section>
+            </section>
+
+            <section class="page-view" id="view-evidence" data-page="evidence" aria-label="실증 기록" hidden>
+                <section class="surface evidence-register"><div class="section-heading"><div><h2>실측 기록</h2><p>수집 당시의 관측과 확인 범위를 보존한 기록입니다.</p></div><span class="quiet-badge">역사 자료</span></div><div id="evidence-case-list" class="evidence-case-list"></div></section>
+                <div class="method-note"><h3>기록을 읽는 기준</h3><p>과거의 탐지·수집 결과는 현재 가동 상태를 의미하지 않습니다. 기록의 시각과 근거를 확인하고, 경보의 존재와 침해 성공·차단 결과를 구분하세요.</p></div>
+            </section>
+
+            <footer class="content-footer"><span>Security Operations Center</span><span>숫자에서 관측 근거까지 연결합니다.</span></footer>
+        </main>
+    </div>
+</div>
+<div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+</body>
+</html>

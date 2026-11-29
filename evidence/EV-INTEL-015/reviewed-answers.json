@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "scope": "REVIEWED_INVESTIGATION_ANSWERS",
+  "case_id": "web-sql-20261126-01",
+  "candidate_id": "98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd",
+  "origin": "HISTORICAL_MEASURED",
+  "source_context_sha256": "30998637bc8d4fa80bee781bc5c585a717b2b4c26b740db1986915f9fa6e1171",
+  "basis_sha256": "5cda6d5014698fb93459e370fea7bcb7869e208b26e1b8a8bee05081a97ec70e",
+  "binding": {
+    "case_id": "web-sql-20261126-01",
+    "draft_sha256": "310dd046cfde906555b045b9ee551bb78c72b25ebd7ce0aa398603f1636198b5",
+    "input_sha256": "197edf48d5c71b2927ddb8e1448e3da2b14df0fcee8e96ed76505bee7f942e05",
+    "review_entry_sha256": "41342ffa36b2989b4fcfdde609b771e43602e3027e30a363bd8c7382971e593e",
+    "review_id": "99574e6a-38f8-4aed-ab97-08bd803db883",
+    "runtime_proof_sha256": "4c752d1f80a09e27149d62b44f5002a0d944b83d064ce30bb1f456d318be9675",
+    "source_sha256": "cf1afeb4021a7757660e2d5d68bb625cabddd548eb6bace26148f3b3c50721aa"
+  },
+  "work": {
+    "work_id": "cf22b265-d06c-4a0c-b1e1-6308073f2005",
+    "revision": 8,
+    "entry_sha256": "7499422ca235d94175e28ebec1e9629cd03e269221047da053df5155dd10fa01"
+  },
+  "review": {
+    "reviewer": "Codex 근거 검토 · 사용자 위임",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "reviewed_at_utc": "2026-11-28T05:54:29.830895Z",
+    "reason": "보존 수집 자료의 실제 내용·시각·SHA와 과거 서비스 구성을 대조했다. 해당 요청과 연결된 access/DB 감사로그는 선언된 검색 범위에서 발견하지 못했다. SQL/침해는 미확인이며 새로운 안전/비침해 판정·인증된 사람 승인·조치 권한을 만들지 않는다."
+  },
+  "answers": [
+    {
+      "answer": "EV-INTEL-014의 보존 PCAP/EVE 직접 대조 결과, 두 요청은 모두 HEAD /index.html?lab=<실행별 표식>&q=union+select HTTP/1.1이다. 메서드·경로·q 조건은 같고 lab 값과 관측 시각만 다르다. 두 Sensor 요청 record4(158B payload)와 Victim record3의 요청 bytes가 각 사례에서 일치한다. EVE 첨부는 기존 record8/선택 record7의 payload0B ACK로 요청과 구분했다. 두 사례의 관측 차이는 확인했지만 같은 공격자·새 침해·현재 상태는 판단하지 않는다.",
+      "answer_evidence_refs": [
+        "E1",
+        "R1"
+      ],
+      "evidence_refs": [
+        "E1",
+        "R1"
+      ],
+      "question": "이번 탐지와 2026년 11월 24일의 탐지 사이에 HTTP 메서드와 URI가 어떻게 다릅니까?",
+      "question_id": "4233e9c43773ade611d03d0cd7cca937710d7cbb8abf8856928d086945d701ca",
+      "reason": "R1의 관측 차이를 확인하기 위함.",
+      "status": "EVIDENCE_RECORDED",
+      "verified_scope": [
+        "두 Sensor 원본 요청 record4와 Victim 요청 record3의 payload를 대조했다.",
+        "HEAD·/index.html·q=union+select는 같고 실행별 lab 값과 시각은 다르다.",
+        "선택 EVE 메서드/URL은 해당 요청과 일치하고 ACK 첨부는 요청과 다르다."
+      ],
+      "unknowns": [
+        "이 두 흐름의 비교는 동일 공격자·새 침해·현재 서버 상태를 입증하지 않는다."
+      ],
+      "evidence_ids": [
+        "EV-INTEL-015"
+      ]
+    },
+    {
+      "answer": "EV-INTEL-015의 보존 서버·DB 자료 추가 조사에서도 SQL 실행·서비스 침해는 미확인이다. 요청 직전 2026-11-26T10:53:30Z의 python3 PID947/80 리스너와 11월24일의 http.server·CGI 비활성·문서 루트 과거 구성을 확인했다. PID 일치만으로 요청 시점의 동일 boot/프로세스나 DB 부재를 확정할 수 없다. 명시14폴더의 지정 형식 내용 검색과 별도 서비스 구성 검색에서 해당 표식/시각에 연결된 HTTP access·DB 실행 감사로그를 찾지 못했다. 기존 HTTP200은 SQL 실행 증거가 아니며 정지 VM 디스크/회전·별도 보관 로그는 미조회다. 원 BENIGN과 이전 FAIL을 보존한다.",
+      "answer_evidence_refs": [
+        "E1"
+      ],
+      "evidence_refs": [
+        "E1",
+        "K1"
+      ],
+      "question": "실제 SQL 실행과 서비스 침해의 증거는 무엇인가요?",
+      "question_id": "39dcc108ad93d63e41c67eb2b4a6145efbe3b496df63a810751bc6825073a624",
+      "reason": "E1의 미확인 사항을 구별하기 위함.",
+      "status": "UNKNOWN",
+      "verified_scope": [
+        "요청 전 10:52:50Z/10:53:30Z에 python3 PID947/80 리스너를 보존 metadata에서 확인했다.",
+        "11월24일 http.server·CGI 비활성·문서 루트 metadata는 과거 구성 관측으로만 연결했다.",
+        "선언된14폴더 지정 형식 내용 검색과 별도114텍스트 서비스 조사에서 해당 표식/시각의 서버 접수·DB 실행 감사자료를 찾지 못했다."
+      ],
+      "unknowns": [
+        "실제 SQL 실행·서비스 침해는 계속 미확인이다.",
+        "검토한 보존 자료에서 11월26일 요청 시점의 boot/start_ticks/argv 연속성과 같은 요청의 서버/DB 실행 자료를 확인하지 못했다.",
+        "정지 VM 디스크 내부·별도 보관/회전/압축 로그는 조사하지 않아 존재·내용을 판단하지 않는다."
+      ],
+      "evidence_ids": [
+        "EV-INTEL-015"
+      ]
+    }
+  ],
+  "playbook": {
+    "route_id": "03-web-server-db-followup",
+    "path": "playbooks/supplements/03_web_server_db_followup_2026-11-28.md",
+    "sha256": "c6933ca662ade89fbbcab319c50686e7f072c6e96fd9e5956602059a7638e72f"
+  },
+  "source_artifacts": [
+    {
+      "id": "EV-INTEL-014",
+      "path": "evidence/EV-INTEL-014/packet-observations.json",
+      "sha256": "60985dcfc9439b8059b2f787ce0aa876f608b3bf6821d393e02d4a02297a4e3a"
+    },
+    {
+      "id": "EV-INTEL-015",
+      "path": "evidence/EV-INTEL-015/server-db-observations.json",
+      "sha256": "f1f8cd2eb42172d9d024c73988c7ffb85ee77aa6ef57b5c29881e578143ba233"
+    }
+  ],
+  "actions_created": 0,
+  "case_verdict_changed": false,
+  "candidate_applied": false,
+  "knowledge_promoted": false
+}

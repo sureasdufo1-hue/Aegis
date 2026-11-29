@@ -1,16 +1,17 @@
 from abc import ABC, abstractmethod
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 
 from analyzer.ai.schemas.analysis import AIIncidentAnalysis
 
 
 class ProviderResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False, hide_input_in_errors=True)
     analysis: AIIncidentAnalysis
-    model_name: str
-    tokens_used: int = 0
-    latency_ms: float = 0.0
-    raw_output: str | None = None
+    model_name: StrictStr = Field(min_length=1, max_length=256)
+    tokens_used: StrictInt | None = Field(default=None, ge=0)
+    latency_ms: float | None = Field(default=None, ge=0)
+    raw_output: StrictStr | None = Field(default=None, max_length=262144)
 
 
 class BaseLLMProvider(ABC):

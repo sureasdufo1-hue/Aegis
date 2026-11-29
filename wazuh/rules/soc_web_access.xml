@@ -1,0 +1,12 @@
+<!-- Informational receipt only; selects the existing Victim journald path. -->
+<group name="soc_lab_web_access,">
+  <rule id="100130" level="3">
+    <decoded_as>soc-lab-python-http</decoded_as>
+    <!-- The existing Agent key uses literal any; JSON agent.ip is a separate label. -->
+    <location type="pcre2">^\(soc-victim\) any-\x3ejournald$</location>
+    <!-- A program-name decoder can be selected even when its regex fails. -->
+    <field name="http_method" type="pcre2">^(?:GET|HEAD)$</field>
+    <field name="http_status" type="pcre2">^[1-5][0-9]{2}$</field>
+    <description>SOC-INFO: Lab HTTP request observed; method=$(http_method), status=$(http_status).</description>
+  </rule>
+</group>

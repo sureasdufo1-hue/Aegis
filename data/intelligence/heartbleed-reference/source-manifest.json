@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "cve_id": "CVE-2014-0160",
+  "origin": "EXTERNAL_PUBLISHED_REFERENCE",
+  "sources": [
+    {
+      "id": "OPENSSL-SECADV-20140407",
+      "publisher": "OpenSSL",
+      "title": "OpenSSL Security Advisory, 7 April 2014",
+      "source_url": "https://openssl-library.org/news/secadv/20140407.txt",
+      "published_at": "2014-04-07",
+      "published_at_precision": "DAY",
+      "publication_basis": "dated advisory heading",
+      "retrieved_at_utc": "2026-11-27T13:41:21.779146+00:00",
+      "bytes": 762,
+      "sha256": "34d421a5e22fd42664011a5d9c0fde9af94ee295f77766d324d4c7443714ec52",
+      "license": "NOT_DETERMINED",
+      "original_content_storage": "PRIVATE_RUNTIME_ONLY"
+    },
+    {
+      "id": "DEBIAN-CVE-2014-0160",
+      "publisher": "Debian Security Team",
+      "title": "Debian Security Tracker CVE-2014-0160",
+      "source_url": "https://security-tracker.debian.org/tracker/CVE-2014-0160",
+      "published_at": null,
+      "published_at_precision": "NOT_PROVIDED",
+      "publication_basis": "tracker page does not state publication timestamp",
+      "retrieved_at_utc": "2026-11-27T13:41:22.679976+00:00",
+      "bytes": 4923,
+      "sha256": "ad3b6abc40f0d8534d604f4a27dba9e396395d6d91a607f26f9ee6062e2d2ece",
+      "license": "NOT_DETERMINED",
+      "original_content_storage": "PRIVATE_RUNTIME_ONLY"
+    }
+  ],
+  "criteria": {
+    "upstream": {
+      "source_id": "OPENSSL-SECADV-20140407",
+      "version_scheme": "OPENSSL_UPSTREAM",
+      "affected_stable_branch": "1.0.1",
+      "affected_stable_from_inclusive": "1.0.1",
+      "affected_stable_before_exclusive": "1.0.1g",
+      "affected_beta_release": "1.0.2-beta1",
+      "advisory_fixed_release_tokens": [
+        "1.0.1g",
+        "1.0.2-beta2"
+      ],
+      "compile_time_mitigation": "-DOPENSSL_NO_HEARTBEATS"
+    },
+    "debian": {
+      "source_id": "DEBIAN-CVE-2014-0160",
+      "package_type": "SOURCE_PACKAGE",
+      "package_name": "openssl",
+      "release_rules": [
+        {
+          "release": "squeeze",
+          "status": "NOT_AFFECTED",
+          "fixed_version": null
+        },
+        {
+          "release": "wheezy",
+          "status": "FIXED_VERSION_PUBLISHED",
+          "fixed_version": "1.0.1e-2+deb7u5",
+          "advisory_id": "DSA-2896-1"
+        },
+        {
+          "release": "unstable",
+          "status": "FIXED_VERSION_PUBLISHED",
+          "fixed_version": "1.0.1g-1"
+        }
+      ],
+      "comparison_scope": "Exact distribution release and full package revision; upstream threshold alone does not assess a Debian backport."
+    },
+    "scope": {
+      "reference_snapshot_only": true,
+      "runtime_verified": false,
+      "asset_applicability": "NOT_EVALUATED",
+      "incident_verdict": "NOT_EVALUATED",
+      "observed_time_policy": "Source observation time must be kept distinct from import, run, database, review, and reference retrieval times.",
+      "identity_policy": "A package or CVE identifier alone does not establish the exact asset, loaded library, service exposure, or compromise.",
+      "authority_policy": "Public affected-version criteria do not authorize changing producer verdicts or approving actions."
+    }
+  }
+}

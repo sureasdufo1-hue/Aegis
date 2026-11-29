@@ -1,0 +1,4 @@
+# Snort 3.12.2.0 secondary offline SYN-pattern rule, SID9100023/rev1.
+# Pair with the tested event_filter in ../config/recon-validation.lua.
+# No rate threshold is embedded in this rule; see the standalone validation config.
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"SNORT-RECON: TCP SYN Burst Pattern"; flags:S; sid:9100023; rev:1;)

@@ -27,6 +27,8 @@ class QuarantineStatus(str, Enum):
 
 
 class QuarantineRecord(BaseModel):
+    execution_mode: str = "DRY_RUN"
+    runtime_verified: bool = False
     id: str = Field(description="격리 고유 식별자 (예: QRN-10.77.20.20-8392)")
     ip: str = Field(description="격리 대상 IP 주소")
     target_type: str = Field(default="IP", description="격리 대상 유형 (IP, SUBNET, PORT)")
@@ -211,7 +213,7 @@ class QuarantineManager:
                                 action="Quarantine TTL Expired",
                                 actor="system-scheduler",
                                 result="SUCCESS",
-                                detail=f"Auto-released quarantine for IP {rec.ip} (Record: {rec.id}, TTL: {rec.ttl_seconds}s).",
+                                detail=f"DRY_RUN record expired for IP {rec.ip} (Record: {rec.id}, TTL: {rec.ttl_seconds}s). Firewall rollback NOT VERIFIED.",
                             )
                     except Exception:
                         continue
@@ -258,10 +260,10 @@ class QuarantineManager:
         ttl_label = f"{ttl_seconds}s" if ttl_seconds > 0 else "Permanent"
         record_audit_log(
             event_type="POLICY",
-            action="IP Quarantined (Active Defense)",
+            action="Quarantine Preview Recorded (DRY_RUN)",
             actor=operator,
             result="SUCCESS",
-            detail=f"Quarantined IP {ip} at Gateway nftables. TTL: {ttl_label}, Reason: {reason} (Record: {rec.id}).",
+            detail=f"DRY_RUN only: recorded quarantine preview for IP {ip}. TTL: {ttl_label}, Reason: {reason} (Record: {rec.id}). Gateway firewall application NOT VERIFIED.",
         )
         return rec
 
@@ -292,10 +294,10 @@ class QuarantineManager:
 
         record_audit_log(
             event_type="POLICY",
-            action="Quarantine Rolled Back (1-Click Restore)",
+            action="Quarantine Preview Rolled Back (DRY_RUN)",
             actor=operator,
             result="SUCCESS",
-            detail=f"Restored firewall rule for IP {rec.ip} (Record: {rec.id}). Rollback Reason: {reason}.",
+            detail=f"DRY_RUN record rollback for IP {rec.ip} (Record: {rec.id}). Reason: {reason}. Firewall restoration NOT VERIFIED.",
         )
         return True, rec
 

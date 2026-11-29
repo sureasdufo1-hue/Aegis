@@ -1,11 +1,20 @@
-import json
+import copy
 import uuid
 from collections.abc import Generator
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from analyzer.models import EngineType, EventType, NormalizedAlert, Severity
+from analyzer.evidence import RawEventEvidence
+from analyzer.models import (
+    DataProvenance,
+    EngineType,
+    EventType,
+    NormalizedAlert,
+    Severity,
+    classify_data_provenance,
+)
+from analyzer.parsers.coordinates import eve_destination_ip, parse_source_timestamp, required_ip
+from analyzer.parsers.raw_json import ErrorHandler, RawJSONError, report_error, stream_raw_json
 
 
 def parse_suricata_severity(raw_severity: int | str | None, msg: str = "") -> Severity:
@@ -32,22 +41,23 @@ def parse_suricata_severity(raw_severity: int | str | None, msg: str = "") -> Se
     return Severity.MEDIUM
 
 
-def parse_eve_record(record: dict[str, Any]) -> NormalizedAlert | None:
+def parse_eve_record(record: dict[str, Any], *, source_path: str | None = None,
+                     raw_evidence: RawEventEvidence | None = None) -> NormalizedAlert | None:
+    if raw_evidence is not None:
+        raw_evidence.assert_record(record)
+        if source_path is not None and source_path != raw_evidence.source_path:
+            raise ValueError("SOURCE_PATH_AND_EVIDENCE_DIFFER")
+        source_path = raw_evidence.source_path
     event_type_str = record.get("event_type", "alert")
     if event_type_str not in ["alert", "anomaly", "http", "dns", "tls"]:
         return None
 
-    # Timestamp
-    ts_raw = record.get("timestamp")
-    try:
-        ts = datetime.fromisoformat(ts_raw.replace("Z", "+00:00")) if ts_raw else datetime.now(UTC)
-    except Exception:
-        ts = datetime.now(UTC)
+    ts = parse_source_timestamp(record.get("timestamp"))
 
     # Network 5-tuple
-    src_ip = record.get("src_ip", "0.0.0.0")
+    src_ip = required_ip(record, "src_ip")
     src_port = record.get("src_port")
-    dst_ip = record.get("dest_ip", record.get("dst_ip", "0.0.0.0"))
+    dst_ip = eve_destination_ip(record)
     dst_port = record.get("dest_port", record.get("dst_port"))
     proto = record.get("proto", "TCP")
     comm_id = record.get("community_id")
@@ -76,6 +86,8 @@ def parse_eve_record(record: dict[str, Any]) -> NormalizedAlert | None:
             timestamp=ts,
             engine=EngineType.SURICATA,
             event_type=EventType.ALERT,
+            data_provenance=classify_data_provenance(record),
+            source_path=source_path,
             signature=signature,
             sid=sid,
             rev=rev,
@@ -93,26 +105,25 @@ def parse_eve_record(record: dict[str, Any]) -> NormalizedAlert | None:
             http_hostname=http_data.get("hostname"),
             http_uri=http_data.get("url"),
             http_user_agent=http_data.get("http_user_agent"),
-            raw_data=record,
+            raw_data=copy.deepcopy(record),
+            raw_evidence=raw_evidence,
         )
         
     return None
 
 
-def stream_eve_log(file_path: Path | str) -> Generator[NormalizedAlert, None, None]:
+def stream_eve_log(file_path: Path | str, *, on_error: ErrorHandler | None = None) -> Generator[NormalizedAlert, None, None]:
     path = Path(file_path)
-    if not path.exists():
-        return
-
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                record = json.loads(line)
-                alert = parse_eve_record(record)
-                if alert:
-                    yield alert
-            except Exception:
-                continue
+    for raw in stream_raw_json(path, on_error=on_error):
+        try:
+            alert = parse_eve_record(raw.data, raw_evidence=raw.evidence)
+        except (ValueError, TypeError, AttributeError) as error:
+            report_error(RawJSONError(str(path), raw.evidence.byte_offset or 0,
+                                      raw.evidence.byte_length, raw.evidence.sha256,
+                                      "NORMALIZATION_" + type(error).__name__,
+                                      raw.evidence.original.encode("utf-8")), on_error)
+            continue
+        if alert:
+            if "synthetic" in (part.lower() for part in path.parts):
+                alert.data_provenance = DataProvenance.SYNTHETIC
+            yield alert

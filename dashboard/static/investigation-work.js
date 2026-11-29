@@ -1,0 +1,362 @@
+/* Local investigation records only. The controller owns reads and explicit writes. */
+(() => {
+    "use strict";
+    const STATUSES = {NEW: "미착수", IN_PROGRESS: "조사 중", WAITING: "추가 확인", CLOSED: "조사 종료"};
+    const PRIORITIES = {SOURCE_REVIEW: "원천 재확인", CONTEXT_REVIEW: "조사 맥락 확인", URGENT: "긴급 조사", HIGH: "우선 조사", NORMAL: "일반 조사", ROUTINE: "정기 확인"};
+    const ORIGINS = {measured: "보존 실측", unverified: "출처 미확인", synthetic: "합성 자료"};
+    const CRITERIA = {MEASURED_SOURCE_PROVENANCE: "실측 출처 근거", MANUAL_CRITICALITY: "자산 중요도", EXPOSURE: "노출 범위", CURRENT_SOURCE_BINDING: "현재 원천 연결"};
+    const QUESTION_STATUSES = {NOT_STARTED: "미조사", IN_PROGRESS: "조사 중", EVIDENCE_RECORDED: "근거 기록", UNKNOWN: "미확인"};
+    const authority = "로컬 조사 업무 기록입니다. 작성자는 자체 기재한 표시명이며 인증된 신원이 아닙니다. 원 판정·AI 검토·패치 운영 승인은 별도로 유지됩니다.";
+    function node(tag, className, content) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (content !== undefined) element.textContent = String(content);
+        return element;
+    }
+    function button(label, action, id = null) {
+        const element = node("button", "iw-button", label); element.setAttribute("type", "button");
+        element.setAttribute("data-work-action", action);
+        if (id) element.setAttribute("data-work-id", id);
+        return element;
+    }
+    function badge(value, kind) {
+        const labels = kind === "status" ? STATUSES : PRIORITIES;
+        return node("span", `iw-${kind} is-${value.toLowerCase().replaceAll("_", "-")}`, labels[value]);
+    }
+    function notice(text, kind = "warning") { return node("p", `iw-notice is-${kind}`, text); }
+    function field(label, name, value, mode, options = null, required = false, maximum = 2000) {
+        const wrap = node("div", "iw-field"), id = `iw-${mode}-${name}`;
+        const control = node(options ? "select" : ["reason", "next_action", "closure_summary", "context_reason"].includes(name) ? "textarea" : "input");
+        control.setAttribute("id", id); control.setAttribute("name", name); control.setAttribute("data-work-field", name);
+        control.setAttribute("data-work-form", mode);
+        if (options) for (const [key, text] of Object.entries(options)) { const option = node("option", "", text); option.setAttribute("value", key); control.append(option); }
+        else { control.setAttribute("maxlength", maximum); if (control.tagName === "TEXTAREA") control.setAttribute("rows", "3"); }
+        control.value = value ?? "";
+        if (required) control.setAttribute("required", "");
+        const caption = node("label", "", label); caption.setAttribute("for", id); wrap.append(caption, control); return wrap;
+    }
+    function sourceLinks(source) {
+        const links = node("div", "iw-actions");
+        if (source.subject_type === "observation") {
+            const scope = source.native_facts.observation.source_scope;
+            const service = scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = scope === "MANAGER_SSH_AUTH_METADATA_ONLY";
+            const link = button(authentication ? "인증 수집 로그 보기" : service ? "서비스 수집 로그 보기" : "현재 수신 목록 보기", "source-observation"); link.removeAttribute("data-work-action");
+            link.setAttribute("data-view", service || authentication ? "collection" : "overview"); links.append(link);
+        } else if (source.subject_type === "case") {
+            const link = button("원 사례 조사 열기", "source-case"); link.removeAttribute("data-work-action"); link.setAttribute("data-case-id", source.subject_id); links.append(link);
+        } else {
+            const link = button("원 자산 자료 열기", "source-asset"); link.removeAttribute("data-work-action");
+            link.setAttribute("data-workbench-asset-id", source.subject_id); link.setAttribute("data-workbench-origin", source.origin); links.append(link);
+            if (source.origin === "measured") { const ai = button("자산 AI 조사 기록 보기", "source-ai"); ai.removeAttribute("data-work-action");
+                ai.setAttribute("data-workbench-asset-id", source.subject_id); ai.setAttribute("data-workbench-origin", source.origin); ai.setAttribute("data-workbench-ai", "true"); links.append(ai); }
+        }
+        return links;
+    }
+    function sourceContext(source) {
+        const section = node("section", "iw-section iw-context"), facts = node("dl", "iw-facts");
+        section.append(node("h3", "", source.title));
+        for (const [label, value] of [["대상", `${{case: "사례", asset: "자산", observation: "수신 관측"}[source.subject_type]} · ${source.subject_id}`],
+            ["자료 범위", ORIGINS[source.origin]], ["원천 출처", source.source_origin], ["관측 시각", source.observed_at || "원천 시각 미제공"],
+            ["원천 맥락 SHA-256", source.source_context_sha256]]) {
+            facts.append(node("dt", "", label), node("dd", "", value));
+        }
+        section.append(facts, sourceLinks(source));
+        if (source.subject_type === "observation") {
+            section.append(notice("미검토 수신 기록의 조사 접수입니다. 식별 해시는 중복 접수용이며 원천 인증·실측 승인·침해 확정이 아닙니다."));
+            const observation = source.native_facts.observation, metadata = node("dl", "iw-facts");
+            const service = observation.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY";
+            const labels = {index: "원천 index", document_id: "Document ID", manager_alert_id: "Manager 경보 ID",
+                manager_timestamp: "Manager 수신 시각", timestamp: "원천 발생 시각", agent_id: "Agent ID", agent_name: "Agent 이름",
+                rule_id: "Wazuh 규칙", native_level: "원문 level", signature: "탐지 내용", sid: "IDS SID", rev: "규칙 rev",
+                src_ip: "출발 IP", dst_ip: "목적 IP", src_port: "출발 port", dst_port: "목적 port", protocol: "프로토콜"};
+            if (service) Object.assign(labels, {manager_name: "Manager 이름", identity_basis: "원천 식별 범위", agent_ip: "Agent 등록 주소 · 목적 IP와 별도",
+                location: "수집 경로", decoder: "디코더", http_method: "HTTP 메서드", http_status: "HTTP 응답 코드"});
+            if (authentication) {
+                for (const key of ["sid", "rev", "dst_ip", "dst_port", "protocol", "signature"]) delete labels[key];
+                Object.assign(labels, {manager_name: "Manager 이름", identity_basis: "원천 식별 범위", agent_ip: "Agent 등록 주소 · 목적 IP와 별도",
+                    location: "수집 경로", decoder: "디코더", auth_outcome: "Wazuh 인증 분류", outcome_authority: "분류 주체·범위", user_ref: "원천 내 계정 참조 SHA-256"});
+            }
+            for (const [key, label] of Object.entries(labels)) {
+                const value = observation[key];
+                metadata.append(node("dt", "", label), node("dd", "", value === null || value === undefined ? "미제공" :
+                    authentication && key === "auth_outcome" ? `${value === "SUCCESS" ? "성공" : "실패"} 분류 · Wazuh` : String(value).slice(0, 2048)));
+            }
+            section.append(metadata, node("p", "iw-caption", authentication ?
+                "Agent002의 sshd 인증 분류 metadata입니다. 성공·실패는 Wazuh 규칙의 분류이며 침해·정탐·브루트포스 판정이 아닙니다. 계정 원문 대신 원천 범위의 SHA 참조만 보존하며 다른 원천의 같은 사람을 뜻하지 않습니다. Indexer 문서·원천 발생 시각·패킷·현재 자산 신원은 미확인입니다." : service ?
+                "Agent002의 정보성 웹 서비스 수집 metadata입니다. Manager 식별자만 보존하며 Indexer 문서·원천 발생 시각·패킷·자산 신원·침해는 미확인입니다." :
+                `${observation.synthetic_marker_present ? "합성 표식 있음" : "합성 표식 미관찰 · 실측 미확인"} · ${observation.unknown_marker_present ? "미확인 표식 있음" : "원천 미검토"}`));
+            if (observation.signature_withheld) section.append(node("p", "iw-caption", "원 메시지 비공개 · 메타데이터만 표시. 업무의 원천 식별 정보는 유지됩니다."));
+        }
+        if (source.evidence_refs.length) section.append(node("p", "iw-caption", `근거 참조: ${source.evidence_refs.join(", ")}`));
+        return section;
+    }
+    function priority(item) {
+        const section = node("section", "iw-section iw-priority-explanation");
+        section.append(node("h3", "", "조사 우선순위와 근거"), badge(item.priority.level, "priority"),
+            node("p", "iw-caption", "서버의 설명 가능한 업무 순서입니다. 침해 위험 점수나 운영 조치 승인이 아닙니다."));
+        if (item.source_binding_status !== "CURRENT") section.append(notice(item.source_binding_status === "STALE" ?
+            "등록 당시 원천과 현재 맥락이 다릅니다. 원천을 다시 확인해야 합니다." : "현재 원천을 확인하지 못했습니다. 재확인이 필요합니다."));
+        const reasons = node("ul", "iw-priority-reasons");
+        for (const reason of item.priority.reasons) {
+            const line = node("li", "", reason.text);
+            if (reason.evidence_refs.length) line.append(node("span", "iw-caption", `근거: ${reason.evidence_refs.join(", ")}`));
+            reasons.append(line);
+        }
+        section.append(reasons);
+        if (item.priority.missing_criteria.length) section.append(node("p", "iw-caption", `아직 확인할 기준: ${item.priority.missing_criteria.map(value => CRITERIA[value] || value).join(", ")}`));
+        section.append(node("p", "iw-caption", "중요도·노출 범위는 분석가가 근거와 함께 입력한 로컬 맥락입니다."));
+        if (item.recorded_priority.level !== item.priority.level) section.append(node("p", "iw-caption", `보존된 우선순위: ${PRIORITIES[item.recorded_priority.level]} · 현재 원천 상태에 따라 별도로 표시합니다.`));
+        return section;
+    }
+    function handoffPanel(model, item) {
+        const section = node("section", "iw-section iw-handoff"), heading = node("div", "iw-actions");
+        const refresh = button(model.handoff ? "후속 조사 다시 조회" : "후속 조사 열기", "handoff-load", item.work_id);
+        refresh.disabled = !!model.handoffLoading || !!model.saving || !!model.needsRefresh;
+        heading.append(node("h3", "", "다음 조사와 개선 검토"), refresh);
+        section.append(heading, node("p", "iw-caption", "선택한 업무의 원천에서 정리한 조사 제안입니다. 새 AI 분석이나 룰 변경·운영 승인이 아닙니다."));
+        if (model.handoffError) section.append(notice(model.handoffError, "error"));
+        if (model.handoffLoading) { section.append(node("p", "iw-caption", "이 업무에 연결된 후속 조사를 읽고 있습니다.")); return section; }
+        const data = model.handoff;
+        if (!data) { section.append(node("p", "iw-caption", "후속 조사를 열면 확인할 질문과 개선 제안·향후 재시험 기준을 볼 수 있습니다.")); return section; }
+        const handoff = data.handoff, source = item.context, subject = handoff?.subject;
+        if (data.work_id !== item.work_id || data.work_revision !== item.revision ||
+            data.source_context_sha256 !== source.source_context_sha256 || data.source_binding_status !== item.source_binding_status ||
+            subject?.subject_type !== source.subject_type || subject.subject_id !== source.subject_id || subject.origin !== source.origin) {
+            section.append(notice("현재 선택한 업무와 후속 조사 기준이 다릅니다. 원천·업무를 다시 조회한 뒤 후속 조사를 여세요."));
+            return section;
+        }
+        section.append(node("p", "iw-caption", `조회 기준: 개정 ${data.work_revision} · ${subject.title}`));
+        if (handoff.status === "SOURCE_REVIEW") section.append(notice("원천과 자료 범위를 먼저 확인해야 합니다. 이 제안으로 실측성이나 개선 효과를 확정하지 않습니다."));
+        else if (handoff.status === "UNAVAILABLE") section.append(notice("후속 조사 근거를 현재 확인하지 못했습니다. 기존 업무 기록과 원 판정은 그대로 보존됩니다."));
+        const steps = node("div", "iw-handoff-steps");
+        for (const step of handoff.steps) {
+            const row = node("article", "iw-handoff-step");
+            row.append(node("h4", "", step.title), node("p", "", step.text));
+            if (step.evidence_refs.length) row.append(node("p", "iw-caption", `근거: ${step.evidence_refs.join(", ")}`));
+            const use = button("다음 작업에 입력", "handoff-use", item.work_id);
+            use.setAttribute("data-work-step", step.id);
+            use.disabled = !!model.saving || !!model.needsRefresh || !model.writable;
+            row.append(use); steps.append(row);
+        }
+        if (handoff.steps.length) section.append(steps, node("p", "iw-caption", "버튼은 저장 전 ‘다음 조사 행동’에 문구만 입력합니다. 사유를 확인하고 업무 기록을 별도로 저장하세요. 조사나 변경을 실행하지 않습니다."));
+        else section.append(node("p", "iw-caption", "이 자료에서 확인된 후속 조사 항목이 없습니다. 조사가 완료됐다는 뜻은 아닙니다."));
+        if (handoff.proposal) {
+            const proposal = node("article", "iw-handoff-proposal");
+            proposal.append(node("h4", "", "미적용 개선 제안"), node("p", "", handoff.proposal.lesson), node("p", "", handoff.proposal.text),
+                node("p", "iw-caption", "원 사례의 근거 정리에서 가져온 제안입니다. 새 AI 생성·검토된 후보 등록·배포 결과가 아닙니다."));
+            if (handoff.proposal.evidence_refs.length) proposal.append(node("p", "iw-caption", `근거: ${handoff.proposal.evidence_refs.join(", ")}`));
+            section.append(proposal);
+        }
+        const review = handoff.candidate_review, candidate = node("article", "iw-handoff-review");
+        candidate.append(node("h4", "", "기존 개선 후보 검토"));
+        if (review.status === "AVAILABLE") {
+            candidate.append(node("p", "iw-caption", review.candidate_count === null ? "등록 후보 수는 미확인입니다." : `이 사건의 등록 후보 ${review.candidate_count}건`),
+                node("p", "iw-caption", review.writable ? "원 조사 화면에서 현재 초안·검토 근거를 확인한 뒤 후보 등록을 진행할 수 있습니다. 운영 승인은 별도입니다." :
+                    "후보를 열람할 수 있습니다. 새 등록에는 해당 사건의 현재 초안과 검토 근거 확인이 필요합니다."));
+            if (source.subject_type === "case" && review.case_id === source.subject_id) {
+                const link = button("원 사건의 검토·개선 후보 보기", "source-case"); link.removeAttribute("data-work-action");
+                link.setAttribute("data-case-id", review.case_id); candidate.append(link);
+            }
+        } else candidate.append(node("p", "iw-caption", review.status === "NOT_SUPPORTED" ?
+            "이 대상에는 검토된 후보 등록 경로가 준비되지 않았습니다. 표시된 개선 제안과 등록된 후보를 구분하세요." :
+            "이 사건의 검토·후보 저장소를 현재 확인하지 못했습니다. 후보가 0건이거나 검토가 끝났다고 해석하지 않습니다."));
+        section.append(candidate);
+        const retest = node("article", "iw-handoff-retest");
+        retest.append(node("h4", "", "향후 재시험 기준"), node("p", "iw-caption", "앞으로 확인할 수용 기준입니다. 이번 화면에서 재시험을 실행하거나 PASS를 부여하지 않습니다."));
+        const criteria = node("ul", "iw-priority-reasons");
+        for (const criterion of handoff.retest.criteria) {
+            const row = node("li"); row.append(node("strong", "", criterion.title), node("p", "", criterion.text));
+            if (criterion.evidence_refs.length) row.append(node("p", "iw-caption", `근거: ${criterion.evidence_refs.join(", ")}`));
+            criteria.append(row);
+        }
+        if (handoff.retest.criteria.length) retest.append(criteria);
+        else retest.append(node("p", "iw-caption", "자료 범위와 변경 대상을 확인한 뒤 기준을 정해야 합니다. 실제 재시험 결과는 없습니다."));
+        section.append(retest);
+        if (handoff.linked_cases.length) {
+            const linked = node("div", "iw-actions");
+            for (const related of handoff.linked_cases) {
+                const link = button(`연결된 원 사건: ${related.title}`, "source-case"); link.removeAttribute("data-work-action");
+                link.setAttribute("data-case-id", related.case_id); linked.append(link);
+            }
+            section.append(node("p", "iw-caption", "등록 자산에 명시적으로 연결된 사건입니다. 다른 사건의 검토를 이 업무에 적용하지 않습니다."), linked);
+        }
+        return section;
+    }
+    function questionChecklist(model, item) {
+        const section = node("section", "iw-section iw-questions"), heading = node("div", "iw-actions");
+        const load = button(model.questions ? "질문 기록 다시 조회" : "AI 질문 체크리스트 열기", "questions-load", item.work_id);
+        load.disabled = !!model.questionsLoading || !!model.saving || !!model.needsRefresh;
+        heading.append(node("h3", "", "AI 질문 체크리스트"), load);
+        section.append(heading, node("p", "iw-caption", "기존 AI 브리핑에서 검토된 조사 질문을 명시적으로 조회합니다. 새 모델 요청이나 조사는 실행하지 않습니다."));
+        if (item.context.subject_type === "observation") section.append(notice("접수 당시 보존 관측의 AI 초안에서 로컬 채택한 질문입니다. 현재 수신 원천의 연결·정상 상태나 실측 승인을 뜻하지 않습니다."));
+        if (model.questionsError) section.append(notice(model.questionsError, "error"));
+        if (model.questionsLoading) { section.append(node("p", "iw-caption", "선택한 업무와 기존 브리핑의 질문 연결을 읽고 있습니다.")); return section; }
+        const data = model.questions;
+        if (!data) { section.append(node("p", "iw-caption", "질문을 열어 각 조사 상태·답변·기존 근거를 별도로 기록할 수 있습니다.")); return section; }
+        const checklist = data.checklist;
+        const bound = data.work_id === item.work_id && data.work_revision === item.revision &&
+            data.source_context_sha256 === item.context.source_context_sha256 && data.source_binding_status === item.source_binding_status;
+        const writable = bound && checklist.status === "AVAILABLE" && checklist.writable && item.status !== "CLOSED" &&
+            model.writable && !model.saving && !model.needsRefresh && !model.feedbackMutations?.has(item.work_id);
+        if (!bound) section.append(notice("업무 개정이나 원천 연결이 바뀌었습니다. 이전 입력을 읽기 전용으로 보존합니다. 최신 질문으로 자동 이월하지 않습니다."));
+        if (checklist.status === "STALE") section.append(notice("이전 원천·브리핑 검토에 연결된 보존 기록입니다. 현재 근거로 확인되지 않았으며 답변을 자동 이월하지 않습니다."));
+        if (item.status === "CLOSED") section.append(notice("종료된 업무의 질문은 읽기 전용입니다. 답변을 이어 쓰려면 아래 업무 상태에서 ‘조사 중’으로 명시적으로 재개하고 사유와 함께 업무 기록을 저장한 뒤 질문을 다시 조회하세요."));
+        if (["UNAVAILABLE", "NOT_SUPPORTED"].includes(checklist.status)) section.append(node("p", "iw-caption", checklist.status === "NOT_SUPPORTED" ?
+            "이 대상에는 현재 검토된 AI 질문 체크리스트가 연결되지 않았습니다. 원천 재확인과 기존 조사 업무는 계속할 수 있습니다." :
+            "현재 브리핑·검토 근거를 확인하지 못했습니다. 조사 질문이 없거나 조사가 끝났다는 뜻은 아닙니다."));
+        if (checklist.binding) {
+            section.append(node("p", "iw-caption", `조회 기준: 업무 개정 ${data.work_revision} · ${item.context.subject_type === "observation" ? "접수 관측" : "원 사건"} ${checklist.binding.case_id}`),
+                node("p", "iw-caption", `브리핑 검토: ${checklist.binding.review_id} · 원천 SHA-256: ${checklist.binding.source_sha256}`));
+        }
+        for (const [index, question] of checklist.items.entries()) {
+            const response = model.questionResponses?.[question.question_id] || question;
+            const row = node("article", "iw-question"), fields = node("fieldset", "iw-question-fields");
+            fields.disabled = !writable;
+            row.append(node("h4", "", `${index + 1}. ${question.question}`), node("p", "iw-question-reason", question.reason));
+            row.append(node("p", "iw-caption", question.evidence_refs.length ?
+                `브리핑 근거: ${question.evidence_refs.join(", ")} · 원 사건 AI 근거에서 확인하세요.` : "이 질문에 연결된 브리핑 근거는 없습니다."));
+            const statusId = `iw-question-${question.question_id}-status`, statusField = node("div", "iw-field");
+            const statusLabel = node("label", "", "조사 상태"), status = node("select"); statusLabel.setAttribute("for", statusId);
+            status.setAttribute("id", statusId); status.setAttribute("data-work-question-id", question.question_id); status.setAttribute("data-work-question-field", "status");
+            for (const [value, title] of Object.entries(QUESTION_STATUSES)) { const option = node("option", "", title); option.setAttribute("value", value); status.append(option); }
+            status.value = response.status; statusField.append(statusLabel, status); fields.append(statusField);
+            const answerId = `iw-question-${question.question_id}-answer`, answerField = node("div", "iw-field");
+            const answerLabel = node("label", "", "조사 답변 · 미확인은 사유 기록"), answer = node("textarea"); answerLabel.setAttribute("for", answerId);
+            answer.setAttribute("id", answerId); answer.setAttribute("rows", "4"); answer.setAttribute("maxlength", "2000");
+            answer.setAttribute("data-work-question-id", question.question_id); answer.setAttribute("data-work-question-field", "answer");
+            answer.value = response.answer || ""; answerField.append(answerLabel, answer); fields.append(answerField);
+            if (question.evidence_refs.length) {
+                const refs = node("div", "iw-question-refs"); refs.append(node("p", "iw-caption", "답변에 연결할 기존 브리핑 근거"));
+                for (const ref of question.evidence_refs) {
+                    const label = node("label", "iw-question-ref"), checkbox = node("input"); checkbox.setAttribute("type", "checkbox");
+                    checkbox.setAttribute("data-work-question-id", question.question_id); checkbox.setAttribute("data-work-question-field", "evidence");
+                    checkbox.setAttribute("value", ref); checkbox.value = ref; checkbox.checked = response.answer_evidence_refs.includes(ref);
+                    label.append(checkbox, node("span", "", ref)); refs.append(label);
+                }
+                fields.append(refs);
+            }
+            fields.append(node("p", "iw-caption", "‘근거 기록’은 답변과 기존 참조를 남긴 상태입니다. 확인 완료·검증 성공 판정이 아닙니다. 미조사는 답변과 선택 근거를 비워 두세요."));
+            row.append(fields); section.append(row);
+        }
+        if (checklist.items.length) {
+            section.append(node("p", "iw-authority", "질문 답변은 로컬 조사 기록입니다. AI 참고 지식·다른 사건의 근거는 이 사건의 새 실측 증거가 아닙니다. 원 판정·AI 검토·조치 승인은 별도로 유지됩니다."));
+            const actions = node("div", "iw-actions"), save = button("질문 기록 저장", "questions-save", item.work_id);
+            save.setAttribute("id", "iw-questions-save"); save.disabled = !writable || !model.questionsDirty; actions.append(save);
+            const discard = button("미저장 답변 버리고 다시 조회", "questions-discard-reload", item.work_id);
+            discard.setAttribute("id", "iw-questions-discard"); discard.disabled = !model.questionsDirty || !!model.saving || !!model.needsRefresh; actions.append(discard);
+            section.append(node("p", "iw-caption", "저장 시 아래 업무 입력의 작성자 표시명·기록 사유를 사용합니다. 질문만 별도로 저장하며 업무 상태·다음 행동은 업무 기록 저장에서 반영합니다."), actions);
+        }
+        return section;
+    }
+    function form(model, mode) {
+        const values = mode === "create" ? model.createForm : model.editForm;
+        const result = node("form", "iw-form"), fields = node("fieldset"); fields.disabled = model.saving || model.needsRefresh || !model.writable || !!model.feedbackMutations?.has(model.detail?.work.work_id);
+        result.setAttribute("id", `investigation-work-${mode}-form`);
+        fields.append(node("legend", "", mode === "create" ? "선택한 원천에서 조사 업무 등록" : "로컬 업무 상태와 맥락 기록"));
+        if (mode !== "create") fields.append(field("업무 상태", "status", values.status, mode, STATUSES));
+        fields.append(field("작성자 표시명 · 자체 기재", "actor", values.actor, mode, null, true, 80),
+            field("기록 사유", "reason", values.reason, mode, null, true), field("담당자 · 선택", "assignee", values.assignee, mode, null, false, 80),
+            field("다음 조사 행동 · 선택", "next_action", values.next_action, mode, null, false, 1000),
+            field("수동 자산 중요도", "manual_criticality", values.manual_criticality, mode,
+                {UNKNOWN: "미확인", STANDARD: "일반", IMPORTANT: "중요", CRITICAL: "핵심"}),
+            field("노출 범위", "exposure", values.exposure, mode, {UNKNOWN: "미확인", INTERNAL: "내부", EXTERNAL: "외부"}),
+            field("중요도·노출 범위의 근거", "context_reason", values.context_reason, mode, null,
+                values.manual_criticality !== "UNKNOWN" || values.exposure !== "UNKNOWN"));
+        if (mode !== "create") fields.append(field("종료 요약 · 종료할 때 필수", "closure_summary", values.closure_summary, mode, null, values.status === "CLOSED"));
+        const actions = node("div", "iw-actions"), submit = node("button", "iw-button iw-primary", model.saving ? "저장 중" : mode === "create" ? "조사 업무 등록" : "업무 기록 저장");
+        submit.setAttribute("type", "submit"); actions.append(submit); fields.append(actions); result.append(fields); return result;
+    }
+    function renderDetail(target, model) {
+        target.replaceChildren();
+        if (model.detailLoading || model.contextLoading) { target.append(node("p", "iw-caption", "선택한 조사 업무의 원천과 이력을 읽고 있습니다.")); return; }
+        if (model.error) target.append(notice(model.error, "error"));
+        if (model.notice) target.append(notice(model.notice, "info"));
+        if (model.needsRefresh) target.append(notice("저장 결과나 개정 번호를 다시 확인해야 합니다. 입력은 유지됩니다. 다시 조회한 뒤 명시적으로 저장하세요."));
+        if (model.detail) {
+            const item = model.detail.work;
+            const header = node("header", "iw-detail-heading"); header.append(node("h2", "", "조사 업무 기록"), badge(item.status, "status"),
+                node("p", "iw-caption", `개정 ${item.revision} · ${item.work_id}`), button("원천·업무 다시 조회", "refresh-detail", item.work_id), button("업무 부록 내려받기", "report", item.work_id));
+            target.append(header, sourceContext(item.context), priority(item));
+            if (item.context.subject_type === "observation") {
+                const intelligence = node("section", "iw-section iw-observation-intelligence");
+                intelligence.setAttribute("id", "work-observation-intelligence"); intelligence.setAttribute("aria-label", "보존 관측 인텔리전스와 AI 검토");
+                target.append(intelligence);
+            }
+            target.append(handoffPanel(model, item), questionChecklist(model, item));
+            if (item.context.subject_type === "observation") {
+                const feedback = node("section", "iw-section iw-observation-feedback");
+                feedback.setAttribute("id", "work-observation-feedback"); feedback.setAttribute("aria-label", "검토 답변과 미적용 개선 후보"); target.append(feedback);
+            }
+            target.append(form(model, "edit"));
+            const history = node("section", "iw-section iw-history"); history.append(node("h3", "", "변경 이력 · 보존 기록"));
+            for (const entry of model.detail.history) {
+                const line = node("article", "iw-history-entry"); line.append(node("h4", "", `개정 ${entry.revision} · ${STATUSES[entry.status]}`),
+                    node("p", "", `${entry.actor} · ${entry.recorded_at_utc ?? entry.updated_at_utc}`), node("p", "", entry.reason));
+                line.append(node("p", "iw-caption", `담당자: ${entry.assignee || "미지정"} · 다음 조사: ${entry.next_action || "미기록"}`),
+                    node("p", "iw-caption", `기록된 맥락: ${entry.manual_criticality} / ${entry.exposure} · 당시 권고: ${PRIORITIES[entry.priority.level]}`));
+                if (entry.context_reason) line.append(node("p", "iw-caption", `맥락 근거: ${entry.context_reason}`));
+                if (entry.closure_summary) line.append(node("p", "", `종료 요약: ${entry.closure_summary}`));
+                history.append(line);
+            }
+            target.append(history);
+        } else if (model.context) {
+            target.append(sourceContext(model.context.source));
+            if (model.context.store_status !== "AVAILABLE") target.append(notice("원천 자료는 확인했지만 업무 저장소 연결은 미확인입니다. 현재 등록할 수 없습니다."));
+            if (model.needsRefresh) target.append(button("등록 원천 다시 조회", "refresh-context"));
+            if (model.context.existing_work_id) target.append(notice("이 대상에 등록된 조사 업무가 있습니다. 기존 기록을 열어 이어서 확인하세요."), button("기존 업무 열기", "open", model.context.existing_work_id));
+            else target.append(form(model, "create"));
+        } else {
+            target.append(node("p", "iw-caption", "등록된 업무를 선택하세요. 새 업무는 수신 기록·사례·자산을 선택한 뒤 명시적으로 등록합니다."));
+            if (model.subject) target.append(button("등록 원천 다시 조회", "refresh-context"));
+        }
+        target.append(node("p", "iw-authority", authority));
+    }
+    function render(target, model) {
+        if (!target) return;
+        const shell = node("div", "iw-shell"), toolbar = node("header", "iw-toolbar");
+        toolbar.append(node("div", "", "직접 등록한 조사 업무"), button("업무 목록 다시 조회", "refresh"));
+        if (model.listError) toolbar.append(notice(model.listError, "error"));
+        const layout = node("div", "iw-layout"), queue = node("section", "iw-queue"), detail = node("section", "iw-detail");
+        queue.append(node("h2", "", "조사 업무 목록"));
+        if (model.loading) queue.append(node("p", "iw-caption", "등록된 업무를 읽고 있습니다."));
+        else if (!model.list) queue.append(node("p", "iw-caption", "업무 저장소의 등록 범위는 미확인입니다. 사례나 자산을 자동 등록하지 않습니다."));
+        else {
+            const table = node("table", "iw-table"), head = node("thead"), headRow = node("tr"), body = node("tbody");
+            for (const label of ["조사 대상", "업무 상태", "우선순위", "담당자", "개정"]) headRow.append(node("th", "", label)); head.append(headRow);
+            for (const item of model.list.works) {
+                const row = node("tr"), title = node("td"), state = node("td"), rank = node("td");
+                title.append(button(item.context.title, "open", item.work_id), node("p", "iw-caption", `${item.context.subject_id} · ${ORIGINS[item.context.origin]}`));
+                state.append(badge(item.status, "status")); rank.append(badge(item.priority.level, "priority"));
+                row.append(title, state, rank, node("td", "", item.assignee || "미지정"), node("td", "", item.revision)); body.append(row);
+            }
+            table.append(head, body); const wrap = node("div", "iw-table-wrap"); wrap.append(table); queue.append(wrap);
+            if (!model.list.works.length) queue.append(node("p", "iw-caption", "직접 등록한 업무가 없습니다. 보존 사례 수를 업무 수로 대신하지 않습니다."));
+        }
+        renderDetail(detail, model); layout.append(queue, detail); shell.append(toolbar, layout); target.replaceChildren(shell);
+    }
+    function renderSummary(target, model) {
+        if (!target) return;
+        const section = node("section", "iw-summary"); section.append(node("h2", "", "등록된 조사 업무"));
+        if (model.loading) section.append(node("p", "iw-caption", "업무 목록을 확인하고 있습니다."));
+        else if (model.list) { const counts = model.list.counts;
+            section.append(node("p", "", `전체 ${counts.total} · 미착수 ${counts.new} · 조사 중 ${counts.in_progress} · 추가 확인 ${counts.waiting} · 조사 종료 ${counts.closed}`));
+            const summary = model.list.followup_summary;
+            if (summary) {
+                const followup = node("div", "iw-followup-summary"), questions = summary.question_counts;
+                followup.append(node("p", "", `미종료 업무에 저장된 조사 질문 ${questions.saved} · 미조사 ${questions.not_started} · 미확인 ${questions.unknown} · 조사 중 ${questions.in_progress} · 근거 기록 ${questions.evidence_recorded}`),
+                    node("p", "iw-caption", `관측 개선 후보 ${summary.candidate_count === null ? "수 미확인" : `${summary.candidate_count}${summary.candidates_status === "PARTIAL" ? " (조회된 기록만)" : ""}`}${summary.candidates_status === "PARTIAL" ? " · 후보 저장 상태 미확인" : summary.candidates_status === "NOT_CONFIGURED" ? " · 저장 연결 없음" : " · 미종료 관측 업무의 보존 후보"}`),
+                    node("p", "iw-caption", "저장된 로컬 질문과 미적용 후보의 집계이며 현재 채택·근거 연결을 재확인한 수치는 아닙니다. ‘근거 기록’은 조사 완료·검증 성공 판정이 아닙니다."));
+                for (const [heading, ids] of [["추가 조사가 남은 업무", summary.unresolved_work_ids], ["보존 후보가 있는 관측 업무", summary.proposal_work_ids]]) {
+                    if (!ids.length) continue;
+                    const links = node("div", "iw-actions"); links.append(node("span", "iw-caption", heading));
+                    for (const id of ids.slice(0, 6)) { const item = model.list.works.find(work => work.work_id === id); if (item) links.append(button(item.context.title, "open", id)); }
+                    if (ids.length > 6) links.append(node("span", "iw-caption", `등록 업무 ${ids.length}개 중 6개 표시 · 전체 업무에서 나머지 확인`));
+                    followup.append(links);
+                }
+                section.append(followup);
+            } else if (model.list.followupSummaryError) section.append(node("p", "iw-caption", "저장 질문·후속 후보 집계는 미확인입니다. 등록 업무 수와 별도로 유지합니다."));
+        } else section.append(node("p", "iw-caption", model.loading ? "업무 목록을 확인하고 있습니다." : "등록 업무 수 미확인 · 사례를 자동 등록하지 않습니다."));
+        section.append(button("조사 업무 열기", "navigate")); target.replaceChildren(section);
+    }
+    globalThis.AegisInvestigationWork = Object.freeze({render, renderSummary});
+})();

@@ -1,0 +1,6 @@
+# Suricata 8.0.6: benign Lab validation, not an attack or ATT&CK technique.
+# Exact 16-byte marker: SOC-LAB-EVE-TEST (no trailing exclamation mark).
+# Match requests only; replies and marker-free diagnostics are negative controls.
+# Runtime HOME_NET must be 10.77.30.0/24; capture-interface selection is configuration.
+# https://docs.suricata.io/en/suricata-8.0.6/rules/payload-keywords.html#content
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-LAB: Benign ICMP EVE Pipeline Validation Marker"; itype:8; icode:0; content:"|53 4F 43 2D 4C 41 42 2D 45 56 45 2D 54 45 53 54|"; classtype:misc-activity; sid:9039001; rev:1; metadata:severity Info, stage Lab_Validation, traffic_type Benign;)

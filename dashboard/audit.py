@@ -14,7 +14,7 @@ class AuditLogRecord(BaseModel):
     type: str = Field(description="Event category: AUTH, POLICY, INCIDENT, AI_ACTION, SYSTEM")
     actor: str = Field(description="User or system triggering the event")
     action: str = Field(description="Short human-readable action description")
-    result: str = Field(default="SUCCESS", description="SUCCESS, FAILED, BLOCKED, REVIEWED")
+    result: str = Field(default="NOT VERIFIED", description="Caller-declared result; missing results remain NOT VERIFIED")
     detail: str = Field(default="", description="Extended context or technical parameters")
 
 
@@ -70,15 +70,18 @@ INITIAL_AUDIT_SEEDS: list[dict[str, Any]] = [
 def init_audit_log_if_needed() -> None:
     if not AUDIT_LOG_FILE.exists():
         AUDIT_LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with open(AUDIT_LOG_FILE, "w", encoding="utf-8") as f:
-            f.writelines(json.dumps(item, ensure_ascii=False) + "\n" for item in INITIAL_AUDIT_SEEDS)
+        try:
+            with open(AUDIT_LOG_FILE, "x", encoding="utf-8"):
+                pass  # New logs start empty; known demonstration rows are never observations.
+        except FileExistsError:
+            pass
 
 
 def record_audit_log(
     event_type: str,
     action: str,
     actor: str = "soc-analyst",
-    result: str = "SUCCESS",
+    result: str = "NOT VERIFIED",
     detail: Any = "",
 ) -> AuditLogRecord:
     init_audit_log_if_needed()
@@ -103,20 +106,19 @@ def record_audit_log(
 
 
 def get_audit_logs(limit: int = 100) -> list[AuditLogRecord]:
-    init_audit_log_if_needed()
     records: list[AuditLogRecord] = []
     if not AUDIT_LOG_FILE.exists():
         return records
-    try:
-        with open(AUDIT_LOG_FILE, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    try:
-                        records.append(AuditLogRecord.model_validate(json.loads(line)))
-                    except (json.JSONDecodeError, ValueError, KeyError):
-                        continue
-    except OSError:
-        pass
+    with open(AUDIT_LOG_FILE, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                try:
+                    value = json.loads(line)
+                    if value in INITIAL_AUDIT_SEEDS:
+                        continue  # Preserve old files, exclude exact known demonstration rows.
+                    records.append(AuditLogRecord.model_validate(value))
+                except (json.JSONDecodeError, ValueError, KeyError):
+                    continue
     records.sort(key=lambda x: x.timestamp, reverse=True)
     return records[:limit]
