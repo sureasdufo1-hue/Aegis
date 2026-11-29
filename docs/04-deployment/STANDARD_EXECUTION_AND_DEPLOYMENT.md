@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+[SYN 수량 분류 수정](SYN_VOLUME_CLASSIFICATION_EXECUTION_2026-11-29.md)은 `9000005`를 포트 스캔과 구분한다. 현재 source는 Suricata rev2·Wazuh100122이며, 옛 rev1과100101 원문은 역사 자료로 보존한다. 같은 포트의 SYN 수량만으로 정찰 단계나 T1046을 추가하지 않고 수신 관측은 그대로 표시한다. 같은 설정의 host 콘솔을 재실행해 소비 코드를 갱신하며 새 모델·reader 권한·기간 변경은 필요하지 않다. 실제 확인 범위와 남은 전체 gate는 연결된 실행 기록을 따른다.
+
 후행 [C2 방향 교정](C2_DIRECTION_EXECUTION_2026-11-29.md)은 같은4개 합성 PCAP로9030010/9100030 r3 방향을 대조하고 Snort 기본 rules3837B/SHA1002abc…를 반영했다. 이어 [Suricata 운영 배포](C2_LIVE_DEPLOYMENT_EXECUTION_2026-11-29.md)에서 C2 파일2649B/SHA360865…·YAML 한 항목을 게시하고 전체 `-T`·동일 PID1605 단회 SIGUSR2·52609/failed0/skipped0·guard6조건을 확인했다. 이는 배포 한정 PASS이며 실제 대상 SID 양성·C2 EVE→Wazuh는 NOT VERIFIED다. apply02의 변경 전 BLOCKED와 native 경고를 보존하고 합성 입력을 실제 관제 집계로 올리지 않는다. VMware·고정 버전·원 FAIL·정식10 PASS/4 BLOCKED는 유지한다.
 
 후행 [웹 사건 범위 종결](../07-investigation/WEB_CASE_BOUNDED_CLOSURE_2026-11-29.md)은 같은 표준 화면에서 기존 웹 업무의 별도 SQL/침해 UNRESOLVED 의견과 CLOSED/revision10을 기록했다. 원 활동 BENIGN·기존 UNKNOWN 답·미적용 후보·원 보고서는 보존했다. 사건 질문의 정확한 서버 범위 표식을 UI가 거절하던 오류도 수정해 종료 후 답을 읽기 전용으로 열 수 있다. 이는 해당 조사 업무의 종료이며 현재 안전·전체 gate 완료가 아니다. 새 모델·트래픽·VM/서비스 재시작은 없다.

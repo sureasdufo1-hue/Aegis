@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-TUNE-004",
+  "scope": "SYN_VOLUME_CLASSIFICATION_COMPONENT_AND_ONE_NEW_CONTROLLED_LAB_INPUT",
+  "result": "PASS",
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "formal_gates": {
+    "passed": 10,
+    "blocked": 4,
+    "unchanged": true,
+    "ledger_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+  },
+  "sources": [
+    {
+      "path": "analyzer/detection/correlation_engine.py",
+      "bytes": 9910,
+      "sha256": "ad05f9440fbde172b85f48ee2bbcaad386a0fb11ca1244350466c3c04c46680d"
+    },
+    {
+      "path": "analyzer/ai/localization/interpreter.py",
+      "bytes": 13719,
+      "sha256": "a4da2cab54ea63001ddf9b98a1da1298e672557e5fb6eda508003777ca216267"
+    },
+    {
+      "path": "analyzer/ai/localization/korean_dict.py",
+      "bytes": 18183,
+      "sha256": "65fdf0c86533b269ff3413c99dde567ef6a999dfe00a81d271e5eebca1a9a2ff"
+    },
+    {
+      "path": "suricata/rules/9000-network-recon.rules",
+      "bytes": 3021,
+      "sha256": "144a8aa5a3fa7559d404ee2e712d64464c187521005b0cb7d156bd58755e4988"
+    },
+    {
+      "path": "wazuh/rules/local_rules.xml",
+      "bytes": 3756,
+      "sha256": "1c3d7db8cc513798c22e2e9d9744371b1a9ec66b486155a3a02a276978b27ea9"
+    },
+    {
+      "path": "tests/test_wazuh_auth_canonical_source.py",
+      "bytes": 5915,
+      "sha256": "27d22301257d0fd979ccd2a1dc4228a6c2bd6988991c5bd7e7c189c04d06beec"
+    },
+    {
+      "path": "tests/test_syn_volume_stage_boundaries.py",
+      "bytes": 6801,
+      "sha256": "308d2b38bc137c5e5c46fbbe35b6e4c91b6cf455c5e7a6c92b62bfcb3c84a3b8"
+    },
+    {
+      "path": "tests/test_wazuh_syn_volume_source.py",
+      "bytes": 6846,
+      "sha256": "92a4aa122346f9530c36d2503827eb41395525fdf05473a7a2a469e45f482fef"
+    }
+  ],
+  "synthetic_tests": {
+    "runs": [
+      {
+        "artifact": "narrow-tests-01.xml",
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "artifact": "affected-tests-01.xml",
+        "tests": 223,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "total_distinct_tests": 287,
+    "runtime_pipeline_acceptance": false,
+    "new_lint_findings": 0,
+    "preexisting_unchanged_lint_findings": [
+      "C408"
+    ]
+  },
+  "preserved_metadata_replay": {
+    "scope": "OFFLINE_REPLAY_OF_SAME_TWO_PRESERVED_EV036_EVE_METADATA_ONLY_NOT_NEW_TRAFFIC_OR_NATIVE_IDS",
+    "raw_source_pins": [
+      {
+        "sid": 9000005,
+        "rev": 1,
+        "eve_line_sha256": "e1b9d6083b2b1f185f34f8675071193e1e67e890672d16b35b82185ac630772a"
+      },
+      {
+        "sid": 9010001,
+        "rev": 3,
+        "eve_line_sha256": "4915f91cfbcebc05af317e0baac162efc920745f9de3308199c508ddd1d944c6"
+      }
+    ],
+    "results": {
+      "before": {
+        "source_sha256": "7674269893ad3314d9218b4b8126cdc271e6174af0d8a72d27fefa7deb6c8157",
+        "stages": [
+          {
+            "sid": 9000005,
+            "stage": "1. Reconnaissance"
+          },
+          {
+            "sid": 9010001,
+            "stage": "2. Initial Access / Exploitation"
+          }
+        ],
+        "candidate_count": 1,
+        "candidate_stages": [
+          "1. Reconnaissance",
+          "2. Initial Access / Exploitation"
+        ],
+        "retained_source_events": 2
+      },
+      "after": {
+        "source_sha256": "ad05f9440fbde172b85f48ee2bbcaad386a0fb11ca1244350466c3c04c46680d",
+        "stages": [
+          {
+            "sid": 9000005,
+            "stage": "Generic Security Activity"
+          },
+          {
+            "sid": 9010001,
+            "stage": "2. Initial Access / Exploitation"
+          }
+        ],
+        "candidate_count": 0,
+        "candidate_stages": [],
+        "retained_source_events": 2
+      }
+    },
+    "original_raw_objects_unchanged": true,
+    "new_model_or_network_requests": 0
+  },
+  "host_console_same_received_input": {
+    "overview": {
+      "status": 200,
+      "bytes": 21726,
+      "sha256": "1278bdd6c2e4c5345810a1b3e844432e234915b103caafefb5614e74568d9798",
+      "received_count": 5,
+      "before_candidates": 1,
+      "after_candidates": 0,
+      "received_rows_exactly_unchanged": true,
+      "reader_status": "CONNECTED"
+    },
+    "bootstrap": {
+      "status": 200,
+      "bytes": 909,
+      "sha256": "5fdd9055da55c566c68d048c36bae818867a3b10d7c8f813a05a2d54d68b4422",
+      "model_status": "NOT_REQUESTED",
+      "model_started": false,
+      "errors": {}
+    },
+    "dictionary": {
+      "status": 200,
+      "bytes": 14967,
+      "sha256": "df8baabb9cacffda65989a58e3c1bcaf1efc63ccda2d89b0ab91af7623f333ff"
+    },
+    "journal_bytes_unchanged": true
+  },
+  "two_preserved_real_pcaps_offline": {
+    "result": "PASS",
+    "comparisons": [
+      {
+        "input": "positive",
+        "input_sha256": "88f584c6d2abd59093afdd694dcf6abcbba8f39092ace31324a3f9366887a13f",
+        "same_all_alert_counts_excluding_selected_rev": true,
+        "same_all_alert_packet_tuple_time": true,
+        "before_counts": {
+          "1:2034636:2": 3,
+          "1:9000005:1": 1,
+          "1:9010001:3": 1
+        },
+        "after_counts": {
+          "1:2034636:2": 3,
+          "1:9000005:2": 1,
+          "1:9010001:3": 1
+        }
+      },
+      {
+        "input": "tx-control",
+        "input_sha256": "f4b3e73144d7e5c3502839e433e48d88e1965e045dd48326a73e2d1c9ec183c5",
+        "same_all_alert_counts_excluding_selected_rev": true,
+        "same_all_alert_packet_tuple_time": true,
+        "before_counts": {
+          "1:2034636:2": 3,
+          "1:9000005:1": 1,
+          "1:9010001:3": 1
+        },
+        "after_counts": {
+          "1:2034636:2": 3,
+          "1:9000005:2": 1,
+          "1:9010001:3": 1
+        }
+      }
+    ]
+  },
+  "native_manager_deployment": {
+    "scope": "EXISTING_MANAGER_DEPLOYMENT_AND_SYNTHETIC_CLASSIFICATION_ONLY",
+    "result": "PASS",
+    "at_utc": "2026-11-29T08:25:13.871158+00:00",
+    "rules_bytes": 3756,
+    "rules_sha256": "1c3d7db8cc513798c22e2e9d9744371b1a9ec66b486155a3a02a276978b27ea9",
+    "manager_id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+    "analysisd_pid_before": "14704",
+    "analysisd_pid_after": "25736",
+    "required_daemons": 10,
+    "active_agents": [
+      "001",
+      "002"
+    ],
+    "pre_cases": 12,
+    "post_cases": 12,
+    "fixture_bytes_identical": true,
+    "container_id_image_started_at_mount_ports_networks_unchanged": true,
+    "host_bind_inode_acl_unchanged": true,
+    "protected_native_file_bytes_modes_unchanged": true,
+    "client_keys_inode_changes": [
+      {
+        "native_path": "/var/ossec/etc/client.keys",
+        "before": "565432",
+        "after": "475693"
+      }
+    ],
+    "owned_manager_restarts": 1,
+    "container_changes": 0,
+    "model_calls": 0,
+    "real_event_pipeline_verified": false
+  },
+  "native_sensor_deployment": {
+    "result": "PASS",
+    "selected": {
+      "canonical_yaml_unchanged": true,
+      "changed_rule_lines": 1,
+      "guard_checks": 6,
+      "live_sid9000005_event_verified": false,
+      "other_nine_cohort_inputs_unchanged": true,
+      "primary_pid": 1605,
+      "rule_files": 6,
+      "rules_failed": 0,
+      "rules_loaded": 52609,
+      "rules_skipped": 0,
+      "same_primary": true,
+      "single_signal_sent": true,
+      "source_after_bytes": 730,
+      "source_after_sha256": "fe028d8069a46bb9a591fd29bfbe3a357a91fd22bf588805258ba7096c7f99c7",
+      "source_before_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+      "wazuh_pipeline_for_revised_source_verified": false
+    },
+    "signal_sent_at_utc": "2026-11-29T08:39:15.487889+00:00",
+    "completed_at_utc": "2026-11-29T08:40:14.691708+00:00",
+    "before": {
+      "boot_id": "c5747480-9d6a-4ff5-a7e0-293865a7b9e6",
+      "pid": 1605,
+      "start_ticks": 20751,
+      "unit_start": "207517165"
+    },
+    "after": {
+      "boot_id": "c5747480-9d6a-4ff5-a7e0-293865a7b9e6",
+      "pid": 1605,
+      "start_ticks": 20751,
+      "unit_start": "207517165"
+    },
+    "fresh_input_files": 10,
+    "service_stop_start_calls": 0
+  },
+  "post_tune_real_input": {
+    "schema_version": 1,
+    "scope": "SINGLE_POST_TUNING_SYN_VOLUME_AND_WEB_INPUT_WITH_PAIRED_CAPTURE",
+    "result": "PASS",
+    "source_review": "NOT_VERIFIED",
+    "counts_as_accepted_alert": false,
+    "incident_verdict": "UNRESOLVED",
+    "head_requests": 3,
+    "normal_requests": 2,
+    "harmless_sql_string_requests": 1,
+    "application_retries": 0,
+    "source_ports": [
+      45170,
+      45171,
+      45172
+    ],
+    "http_statuses": [
+      200,
+      200,
+      200
+    ],
+    "response_body_bytes": [
+      0,
+      0,
+      0
+    ],
+    "elapsed_seconds": 0.00814036899828352,
+    "pcaps": {
+      "sensor": {
+        "bytes": 3531,
+        "sha256": "3530c7be593b38e38307eee7738aee04345c7dc2879bcac640ee37f947e927d2",
+        "record_count": 30,
+        "full_eof_and_all_ipv4_tcp_checksums": "PASS",
+        "request_sha_by_tuple_exact": true,
+        "requests": [
+          {
+            "record": 4,
+            "source_port": 45170,
+            "bytes": 143,
+            "sha256": "d8b7f9a80ef4f86239c706acc2f011c8d81fad12d8d1473b41742abae3c3bbed",
+            "timestamp": "2026-11-29T08:43:56.932855+00:00"
+          },
+          {
+            "record": 14,
+            "source_port": 45171,
+            "bytes": 143,
+            "sha256": "d8b7f9a80ef4f86239c706acc2f011c8d81fad12d8d1473b41742abae3c3bbed",
+            "timestamp": "2026-11-29T08:43:56.935518+00:00"
+          },
+          {
+            "record": 24,
+            "source_port": 45172,
+            "bytes": 158,
+            "sha256": "8dbe2067c201310a22b4d6d0475be03c369a89e07ac3168c22af20118c127e60",
+            "timestamp": "2026-11-29T08:43:56.938112+00:00"
+          }
+        ]
+      },
+      "victim": {
+        "bytes": 3531,
+        "sha256": "8118e7fb93174ef780926cc5df414c5505e8a3ebf3dfc7cdf758972e2ff7b9cb",
+        "record_count": 30,
+        "full_eof_and_all_ipv4_tcp_checksums": "PASS",
+        "request_sha_by_tuple_exact": true,
+        "requests": [
+          {
+            "record": 4,
+            "source_port": 45170,
+            "bytes": 143,
+            "sha256": "d8b7f9a80ef4f86239c706acc2f011c8d81fad12d8d1473b41742abae3c3bbed",
+            "timestamp": "2026-11-29T08:43:57.387778+00:00"
+          },
+          {
+            "record": 14,
+            "source_port": 45171,
+            "bytes": 143,
+            "sha256": "d8b7f9a80ef4f86239c706acc2f011c8d81fad12d8d1473b41742abae3c3bbed",
+            "timestamp": "2026-11-29T08:43:57.390451+00:00"
+          },
+          {
+            "record": 24,
+            "source_port": 45172,
+            "bytes": 158,
+            "sha256": "8dbe2067c201310a22b4d6d0475be03c369a89e07ac3168c22af20118c127e60",
+            "timestamp": "2026-11-29T08:43:57.393020+00:00"
+          }
+        ]
+      }
+    },
+    "raw_ipv4_multiset_exact": true,
+    "directional_flow_tcp_sequence_exact": true,
+    "global_record_order_exact": true,
+    "global_record_order_is_gate": false,
+    "snapshot_rounds": 1,
+    "snapshot_elapsed_seconds": 0.27963249999447726,
+    "eve_volume_semantics": [
+      {
+        "sid": 9000005,
+        "rev": 2,
+        "signature": "SOC-VOLUME: Bounded TCP SYN burst observed",
+        "severity": 2,
+        "metadata": {
+          "severity": [
+            "Medium"
+          ],
+          "stage": [
+            "Observation"
+          ]
+        },
+        "metadata_has_no_T1046": true,
+        "source_port": 45172
+      }
+    ],
+    "eve_packet_matches": [
+      {
+        "sid": 9000005,
+        "rev": 2,
+        "source_port": 45172,
+        "timestamp": "2026-11-29T08:43:56.937483+0000",
+        "packet_bytes": 74,
+        "packet_sha256": "2c41b2c549704adb2631e1705c4d834aca80af6ceeb9081c80200351ce95988f",
+        "eve_line_sha256": "caefed0e814426479adb81fa41dd43acdc09eb95af5305df712259a1f423ffe8",
+        "sensor_records": [
+          21
+        ],
+        "victim_records": [
+          21
+        ]
+      },
+      {
+        "sid": 9010001,
+        "rev": 3,
+        "source_port": 45172,
+        "timestamp": "2026-11-29T08:43:56.939543+0000",
+        "packet_bytes": 66,
+        "packet_sha256": "6b9005e586bd03d77cd2c76dd52b6ac718db47f0dbb4c0ebcc5503c0923daa73",
+        "eve_line_sha256": "e87559d8dfdf823aa9bd749601e886bdacd85ae5c5b92cd10f3ac386e52344b3",
+        "sensor_records": [
+          28
+        ],
+        "victim_records": [
+          28
+        ]
+      }
+    ],
+    "normal_port_web_alerts": 0,
+    "reader_views": [
+      {
+        "attempt": 1,
+        "received_status": "CONNECTED",
+        "received_count": 0,
+        "correlation_status": "CONNECTED",
+        "candidate_count": 0,
+        "this_run_selected_rows": 0
+      },
+      {
+        "attempt": 2,
+        "received_status": "CONNECTED",
+        "received_count": 5,
+        "correlation_status": "CONNECTED",
+        "candidate_count": 0,
+        "this_run_selected_rows": 2
+      }
+    ],
+    "selected_manager_handoff": [
+      {
+        "id": "obs-820c44039c796f879650923e47a694a8ea264b8b67605d62e841fe3833b76762",
+        "index": "wazuh-alerts-4.x-2026.11.29",
+        "document_id": "Lg55JqIB88Lf9FBiyPy5",
+        "manager_alert_id": "1795941837.380696",
+        "timestamp": "2026-11-29T08:43:56.937483+0000",
+        "manager_timestamp": "2026-11-29T08:43:57.429+0000",
+        "sid": "9000005",
+        "rev": "2",
+        "src_ip": "10.77.20.20",
+        "dst_ip": "10.77.30.20",
+        "src_port": "45172",
+        "dst_port": "80",
+        "rule_id": "100122",
+        "native_level": 6,
+        "source_review": "NOT_VERIFIED",
+        "counts_as_accepted_alert": false,
+        "eve_line_sha256": "caefed0e814426479adb81fa41dd43acdc09eb95af5305df712259a1f423ffe8",
+        "packet_sha256": "2c41b2c549704adb2631e1705c4d834aca80af6ceeb9081c80200351ce95988f"
+      },
+      {
+        "id": "obs-c9a13d4e5dad2bdce89f3121536fc7682749783d1e1d51edea3d29e2bd05246f",
+        "index": "wazuh-alerts-4.x-2026.11.29",
+        "document_id": "Lw55JqIB88Lf9FBiyPy5",
+        "manager_alert_id": "1795941837.382835",
+        "timestamp": "2026-11-29T08:43:56.939543+0000",
+        "manager_timestamp": "2026-11-29T08:43:57.429+0000",
+        "sid": "9010001",
+        "rev": "3",
+        "src_ip": "10.77.20.20",
+        "dst_ip": "10.77.30.20",
+        "src_port": "45172",
+        "dst_port": "80",
+        "rule_id": "100102",
+        "native_level": 10,
+        "source_review": "NOT_VERIFIED",
+        "counts_as_accepted_alert": false,
+        "eve_line_sha256": "e87559d8dfdf823aa9bd749601e886bdacd85ae5c5b92cd10f3ac386e52344b3",
+        "packet_sha256": "6b9005e586bd03d77cd2c76dd52b6ac718db47f0dbb4c0ebcc5503c0923daa73"
+      }
+    ],
+    "post_tune_checks": {
+      "post_tune_volume_eve_expected": true,
+      "post_tune_manager_rules_expected": true,
+      "post_tune_current_candidates_zero": true,
+      "source_review_unapproved_preserved": true
+    },
+    "features": {
+      "count": 65,
+      "before_tx": "on",
+      "during_tx": "off",
+      "after_tx": "on",
+      "off_actual_delta": {
+        "tcp-segmentation-offload": {
+          "before": "on",
+          "actual": "off"
+        },
+        "tx-checksum-ip-generic": {
+          "before": "on",
+          "actual": "off"
+        },
+        "tx-checksumming": {
+          "before": "on",
+          "actual": "off"
+        },
+        "tx-tcp-segmentation": {
+          "before": "on",
+          "actual": "off [requested on]"
+        }
+      },
+      "entire_feature_text_and_values_restored": true,
+      "before_final_feature_text_sha256": "1842bb1f9ec47edd7d82c34dd0f7268d2ef68dca6bf77abeebbde6e81517bfa2",
+      "nic_boot_identity_exact": true,
+      "other_feature_mutation_commands": 0
+    },
+    "deployment_pins": {
+      "deployment_receipt_sha256": "10e31e2e48cf366f5bb1ff79013e742a9160602c33527bbccb6484b5db33f40e",
+      "after_cohort_sha256": "d1a8092bbe7d0de01e07a362d79c22d05badfe6fa2c7ba1984190a479e928e97",
+      "runtime_recon_rules_sha256": "fe028d8069a46bb9a591fd29bfbe3a357a91fd22bf588805258ba7096c7f99c7",
+      "old_sealed_receipts_unchanged": true
+    },
+    "protection": {
+      "source_cohort_guards_socket_unchanged": true,
+      "captures_closed": true,
+      "owned_capture_units_not_found": true,
+      "feature_restore_after_final_cleanup": true,
+      "all_ssh_closed": true,
+      "cleanup_errors": [],
+      "model_calls": 0,
+      "snort_calls": 0,
+      "new_work_writes": 0,
+      "signal_or_service_restart_or_mode_or_firewall_or_rules_or_vm_or_address_changes_by_this_run": 0,
+      "formal_gates_unchanged": true
+    },
+    "preserved_old_fail_and_capture_artifacts": {
+      "EV036": true,
+      "EV_NET013": true,
+      "run02": true,
+      "run03": true
+    },
+    "raw_packet_or_checksum_or_order_rewritten": false
+  },
+  "historical_capture_handoff_manager_status": "NOT_VERIFIED_HANDED_TO_ROOT_FOR_EXACT_MANAGER_ID_READ",
+  "subsequent_exact_manager_confirmation": {
+    "scope": "ONE_BOUNDED_NATIVE_MANAGER_READ_OF_TWO_EXACT_NEW_IDS",
+    "result": "PASS",
+    "manager_container_id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+    "started_at_utc": "2026-11-29T08:45:06.052916+00:00",
+    "completed_at_utc": "2026-11-29T08:45:06.182288+00:00",
+    "tail_limit_bytes": 1048576,
+    "tail_returned_bytes": 740801,
+    "tail_sha256": "b79340a9f529a3d70df01e8d6c2196e31086e1eb48dd9f3e346831ce411d00fb",
+    "partial_or_invalid_line_indices": [],
+    "native_commands": 1,
+    "command_exit_code": 0,
+    "selected_count": 2,
+    "selected": [
+      {
+        "manager_alert_id": "1795941837.380696",
+        "result": "PASS",
+        "rule_id": "100122",
+        "rule_level": 6,
+        "sid": "9000005",
+        "rev": "2",
+        "agent_id": "001",
+        "location": "/var/log/suricata/eve.json",
+        "source_timestamp": "2026-11-29T08:43:56.937483+0000",
+        "manager_timestamp": "2026-11-29T08:43:57.429+0000",
+        "tuple": [
+          "10.77.20.20",
+          45172,
+          "10.77.30.20",
+          80
+        ],
+        "rule_mitre": null,
+        "volume_no_mitre_and_neutral_description": true,
+        "original_eve_line_sha256": "caefed0e814426479adb81fa41dd43acdc09eb95af5305df712259a1f423ffe8",
+        "full_log_exact_eve_with_optional_one_lf": true,
+        "full_log_sha256": "c15e0e3450760b0b4795ac9d7e918e494928ea43c59ed0e974dfb3d1abb83894",
+        "full_log_plus_one_lf_sha256": "caefed0e814426479adb81fa41dd43acdc09eb95af5305df712259a1f423ffe8",
+        "original_alert_metadata": {
+          "severity": [
+            "Medium"
+          ],
+          "stage": [
+            "Observation"
+          ]
+        },
+        "original_signature": "SOC-VOLUME: Bounded TCP SYN burst observed",
+        "selected_row_sha256": "8a591e299407d9394934942b807e18c3b88cfe6a8e7f63619d0e8603a5131793"
+      },
+      {
+        "manager_alert_id": "1795941837.382835",
+        "result": "PASS",
+        "rule_id": "100102",
+        "rule_level": 10,
+        "sid": "9010001",
+        "rev": "3",
+        "agent_id": "001",
+        "location": "/var/log/suricata/eve.json",
+        "source_timestamp": "2026-11-29T08:43:56.939543+0000",
+        "manager_timestamp": "2026-11-29T08:43:57.429+0000",
+        "tuple": [
+          "10.77.20.20",
+          45172,
+          "10.77.30.20",
+          80
+        ],
+        "rule_mitre": {
+          "id": [
+            "T1190"
+          ],
+          "tactic": [
+            "Initial Access"
+          ],
+          "technique": [
+            "Exploit Public-Facing Application"
+          ]
+        },
+        "volume_no_mitre_and_neutral_description": null,
+        "original_eve_line_sha256": "e87559d8dfdf823aa9bd749601e886bdacd85ae5c5b92cd10f3ac386e52344b3",
+        "full_log_exact_eve_with_optional_one_lf": true,
+        "full_log_sha256": "a97a787859f0c7a39466506707ebab71814529e38fccc8deef10a068091b0270",
+        "full_log_plus_one_lf_sha256": "e87559d8dfdf823aa9bd749601e886bdacd85ae5c5b92cd10f3ac386e52344b3",
+        "original_alert_metadata": {
+          "attack_technique": [
+            "T1190"
+          ],
+          "severity": [
+            "High"
+          ],
+          "stage": [
+            "Initial_Access"
+          ]
+        },
+        "original_signature": "SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt",
+        "selected_row_sha256": "80737cb6f64b85ff553bf51b2a4508713ca92f66cf575004c4db4ed0137f5f6e"
+      }
+    ],
+    "new_reader_or_permissions": false,
+    "model_calls": 0,
+    "writes_to_manager": 0,
+    "global_gate_changed": false
+  },
+  "actual_browser_confirmation": {
+    "scope": "ACTUAL_STANDARD_CONSOLE_BROWSER_SNAPSHOT_AFTER_POST_TUNE_INPUT",
+    "result": "PASS",
+    "url": "http://127.0.0.1:8878/",
+    "ui_displayed_query_observed_kst": "2026-11-29 17:45:28 KST",
+    "ui_displayed_expiry_kst": "2026-11-29 17:46:28 KST",
+    "receipt_created_at_utc": "2026-11-29T08:47:23.247425+00:00",
+    "checks": {
+      "volume_signature_visible": true,
+      "volume_manager_rule_and_level_visible": true,
+      "five_received_rows_visible": true,
+      "no_current_candidate_visible": true,
+      "unverified_source_visible": true,
+      "accepted_counts_not_inferred_visible": true,
+      "connected_visible": true
+    },
+    "model_or_work_or_approval_changes_by_ui": 0,
+    "snapshot_is_not_continuous_health": true,
+    "artifacts": [
+      {
+        "path": "dashboard-01.private.txt",
+        "bytes": 15759,
+        "sha256": "aad0e99acee948eae5c806aee09a65751fa7a11f7c16a1c5f48784ef5d92a6f6"
+      },
+      {
+        "path": "dashboard-01.private.png",
+        "bytes": 79916,
+        "sha256": "f1798adb21cc28a64b3c40ab8b307e03806a3f1855245ae5b9f4a0c497c69b8d"
+      }
+    ]
+  },
+  "preserved_failure_records": {
+    "capture_run01": "FAIL",
+    "capture_run02": "FAIL",
+    "first_offline_before_helper": {
+      "result": "BLOCKED",
+      "error_code": "WEB_MARKER_COUNT_DIFFERED",
+      "cause": "tx-control input was incorrectly expected normal-only; original capture intent and bytes show normal2 plus harmless marker1",
+      "native_engines_exit_zero": true,
+      "read_only_reconciled_against_capture_intent": true,
+      "before_engine_reruns": 0,
+      "original_receipt_rewritten": false
+    }
+  },
+  "boundaries": {
+    "source_review": "NOT_VERIFIED",
+    "counts_as_accepted_alert": false,
+    "incident_verdict": "UNRESOLVED",
+    "model_calls": 0,
+    "new_work_writes_by_post_tune_run": 0,
+    "approval_changes": 0,
+    "raw_packet_or_checksum_rewritten": false,
+    "full_tuning_and_e2e_accepted": false,
+    "vmware_model_versions_unchanged": true,
+    "original_evidence_and_failures_preserved": true
+  },
+  "limitations": [
+    "One bounded same-port input does not establish detection quality for all benign/attack inputs or ongoing packet visibility.",
+    "SQL string matching and preserved T1190 metadata do not establish SQL execution or compromise.",
+    "Global GATE-TUNE-01/ANALYSIS/E2E/PORTFOLIO remain BLOCKED.",
+    "Browser receipt is a bounded 60-second query snapshot, not continuous service health."
+  ]
+}

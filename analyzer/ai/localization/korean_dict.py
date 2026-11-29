@@ -94,6 +94,18 @@ ATTACK_STAGE_MAP = {
 
 # 4. Common Alert Signatures & Meanings (주요 경보 시그니처 사전)
 SIGNATURE_MAP = {
+    "SOC-RECON: Bounded TCP SYN burst observed": {
+        "ko_title": "제한된 TCP SYN 패킷 빈도 관측",
+        "category_ko": "네트워크 수량 관측",
+        "explanation": "정해진 TCP SYN 패킷 수량 조건과 일치한 관측입니다. 단일 목적지 포트의 정상 요청이나 재전송도 포함될 수 있으며, 포트 스캔 의도·열린 포트·침해 성공을 증명하지 않습니다.",
+        "investigation_guide": "원문·PCAP과 규칙의 수량·시간 조건을 읽기 전용으로 대조하고 정상 업무·승인된 시험 여부를 확인하십시오. 차단 등 운영 조치는 별도 승인이 필요합니다.",
+    },
+    "SOC-VOLUME: Bounded TCP SYN burst observed": {
+        "ko_title": "제한된 TCP SYN 패킷 빈도 관측",
+        "category_ko": "네트워크 수량 관측",
+        "explanation": "정해진 TCP SYN 패킷 수량 조건과 일치한 관측입니다. 단일 목적지 포트의 정상 요청이나 재전송도 포함될 수 있으며, 포트 스캔 의도·열린 포트·침해 성공을 증명하지 않습니다.",
+        "investigation_guide": "원문·PCAP과 규칙의 수량·시간 조건을 읽기 전용으로 대조하고 정상 업무·승인된 시험 여부를 확인하십시오. 차단 등 운영 조치는 별도 승인이 필요합니다.",
+    },
     "SOC-SCAN: Nmap Stealth NULL Scan Detected (Zero Flags)": {
         "ko_title": "Nmap 스텔스 NULL 포트 스캔 탐지",
         "category_ko": "정보 수집 시도 (스캔)",

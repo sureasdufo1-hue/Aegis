@@ -18,14 +18,21 @@
     <group>soc_lab_validation,</group>
   </rule>
 
-  <!-- Reconnaissance & Scans -->
+  <!-- Scan-specific signatures only; a bounded SYN count is not scan evidence. -->
   <rule id="100101" level="6">
     <if_sid>86601,100100</if_sid>
-    <field name="alert.signature_id" type="pcre2">^900000[1-5]$</field>
+    <field name="alert.signature_id" type="pcre2">^900000[1-4]$</field>
     <mitre>
       <id>T1046</id>
     </mitre>
     <description>SOC-RECON: Network Scanning &amp; Reconnaissance Detected [$(alert.signature)] from $(src_ip)</description>
+  </rule>
+
+  <!-- Preserve SYN packet volume without inferring scan intent or a technique. -->
+  <rule id="100122" level="6">
+    <if_sid>86601,100100</if_sid>
+    <field name="alert.signature_id" type="pcre2">^9000005$</field>
+    <description>SOC-VOLUME: Bounded TCP SYN packet threshold matched; scan intent and compromise not established [$(alert.signature)]</description>
   </rule>
 
   <!-- Preserve benign diagnostics as searchable information; no ATT&CK mapping. -->

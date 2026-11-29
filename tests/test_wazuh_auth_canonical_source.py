@@ -23,21 +23,26 @@ NEUTRAL_DESCRIPTION = (
     "SOC-ANOMALY: Network SYN or HTTP login-request volume threshold matched; "
     "authentication outcome not established [$(alert.signature)]"
 )
-# Current auth node and five unrelated nodes must survive the separate C2 correction.
+# Current auth and unchanged nodes survive subsequent classification corrections.
 RETAINED_NODES = {
     "100100": (151, "0a1365fb9480d0d53aad756a94c6faa5d40f563bcc36817c866be3247724a0a3"),
     "100120": (270, "b0df8699da505176c3341ec4485c8cb09ed61343c983e522785f0f83262901ac"),
-    "100101": (315, "bbe0ab16574c29d6d3d7f294702a0b6693c166bc372d5b680a9d741f96e56bcd"),
     "100121": (267, "50d33b2d7020280d553b1d89a78d9c037409fd8f30761edae3221f7d68fce3af"),
     "100102": (309, "38ef203c9d61b5eb1132af9c5725d3aae6e962ce7ae49d1942bae32778f97897"),
     "100103": (316, "d3221af7236f185dae0cff09958cc0ab4f7b698831c6f49eed05a5e1eabb9df6"),
 }
+HISTORICAL_RECON_NODE = (315, "bbe0ab16574c29d6d3d7f294702a0b6693c166bc372d5b680a9d741f96e56bcd")
 
 
 def test_historical_deployed_snapshot_keeps_the_exact_reviewed_candidate_without_private_dependencies():
     raw = HISTORICAL_SNAPSHOT.read_bytes()
     assert len(raw) == 3312
     assert hashlib.sha256(raw).hexdigest() == HISTORICAL_SHA256
+    # This old node is intentionally changed in current source; its reviewed
+    # bytes and the original auth snapshot pin remain historical commitments.
+    old_recon = re.findall(rb'<rule id="100101".*?</rule>', raw, re.DOTALL)
+    assert len(old_recon) == 1
+    assert (len(old_recon[0]), hashlib.sha256(old_recon[0]).hexdigest()) == HISTORICAL_RECON_NODE
 
 
 def test_volume_rule_selects_only_the_reviewed_sids_without_authentication_or_attack_mapping():
@@ -58,7 +63,7 @@ def test_volume_rule_selects_only_the_reviewed_sids_without_authentication_or_at
 
 
 @pytest.mark.parametrize("rule_id", RETAINED_NODES)
-def test_auth_and_five_unrelated_rule_nodes_keep_their_exact_prechange_bytes(rule_id):
+def test_auth_and_unchanged_rule_nodes_keep_their_exact_prechange_bytes(rule_id):
     nodes = re.findall(rb'<rule id="' + rule_id.encode("ascii") + rb'".*?</rule>', SOURCE.read_bytes(), re.DOTALL)
     expected_bytes, expected_sha256 = RETAINED_NODES[rule_id]
     assert len(nodes) == 1
@@ -69,8 +74,8 @@ def test_auth_and_five_unrelated_rule_nodes_keep_their_exact_prechange_bytes(rul
 def test_disabled_volume_to_host_outcome_correlations_are_not_active_rules():
     root = ET.parse(SOURCE).getroot()
     ids = [rule.attrib["id"] for rule in root.findall(".//rule")]
-    assert len(ids) == len(set(ids)) == 7
-    assert set(ids) == set(RETAINED_NODES) | {"100104"}
+    assert len(ids) == len(set(ids)) == 8
+    assert set(ids) == set(RETAINED_NODES) | {"100101", "100104", "100122"}
     assert not {"100110", "100111", "5715", "5760", "100130"}.intersection(ids)
 
 

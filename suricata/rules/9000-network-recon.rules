@@ -12,7 +12,7 @@ alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-SCAN: Nmap SYN-FIN Anomal
 
 # Bounded Lab observation: three SYN packets within ten seconds; this signal
 # alone does not establish distinct scanned ports, tool identity or compromise.
-alert tcp $EXTERNAL_NET any -> $HOME_NET [22,80,443] (msg:"SOC-RECON: Bounded TCP SYN burst observed"; flags:S; flow:stateless; threshold:type both, track by_src, count 3, seconds 10; classtype:attempted-recon; sid:9000005; rev:1; metadata:attack_technique T1046, severity Medium, stage Discovery;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET [22,80,443] (msg:"SOC-VOLUME: Bounded TCP SYN burst observed"; flags:S; flow:stateless; threshold:type both, track by_src, count 3, seconds 10; classtype:misc-activity; priority:2; sid:9000005; rev:2; metadata:severity Medium, stage Observation;)
 
 # 2. Automated Vulnerability Scanners (Low-Confidence User-Agent Indicator)
 alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-SCAN: Automated Vulnerability Scanner - Nikto Probe Detected"; flow:established,to_server; http.user_agent; content:"Nikto",nocase; classtype:web-application-activity; sid:9000010; rev:2; metadata:attack_technique T1595, severity Low, confidence Low, stage Reconnaissance;)

@@ -61,6 +61,13 @@ class SecurityEventInterpreter:
         manager_volume = signature.startswith(
             "SOC-ANOMALY: Network SYN or HTTP login-request volume threshold matched; authentication outcome not established ["
         ) and signature.endswith("]")
+        manager_bounded_syn = signature.startswith(
+            "SOC-VOLUME: Bounded TCP SYN packet threshold matched; scan intent and compromise not established ["
+        ) and signature.endswith("]")
+        bounded_syn = signature in {
+            "SOC-RECON: Bounded TCP SYN burst observed",
+            "SOC-VOLUME: Bounded TCP SYN burst observed",
+        }
         c2_indicator = manager_c2 or signature in {
             "SOC-MALWARE: Interactive Reverse Shell Session Established (/bin/sh prompt detected)",
             "SNORT-MALWARE: Reverse Shell Session Activity (/bin/sh)",
@@ -79,7 +86,17 @@ class SecurityEventInterpreter:
         }
         # A canonical wrapper is an observation label, not source authentication.
         # Its embedded signature must not override that label via keyword guesses.
-        if manager_volume:
+        if manager_bounded_syn or bounded_syn:
+            bounded_info = SIGNATURE_MAP["SOC-VOLUME: Bounded TCP SYN burst observed"]
+            korean_title = bounded_info["ko_title"]
+            security_meaning = bounded_info["explanation"]
+            if manager_bounded_syn:
+                security_meaning += " 제공된 Manager 형식의 표현 일치는 원천의 신원·진실성을 검증하지 않습니다."
+            checks = [bounded_info["investigation_guide"]]
+            # Historical T1046/category labels cannot turn a packet count into
+            # evidence of service discovery. Preserve the original signature.
+            mitre_info = None
+        elif manager_volume:
             korean_title = "SYN·로그인 URI HTTP POST 빈도 조건의 원천 분류"
             security_meaning = (
                 "제공된 Manager 형식의 설명은 SYN 또는 로그인 URI HTTP POST의 빈도 조건 분류입니다. "
@@ -154,7 +171,9 @@ class SecurityEventInterpreter:
             "compromise_status": "경보 발생 상태 (공격의 침해 성공 여부는 응답 로그 추가 검증 필요)",
             "recommended_checks": checks,
             "severity_ko": sev_info["ko"],
-            "severity_desc": ("원천이 제공한 경보 우선순위입니다. 인증 결과나 침해 판정을 뜻하지 않습니다."
+            "severity_desc": ("원천이 제공한 경보 우선순위입니다. 스캔 의도·인증 결과·침해 판정을 뜻하지 않습니다."
+                              if manager_bounded_syn or bounded_syn else
+                              "원천이 제공한 경보 우선순위입니다. 인증 결과나 침해 판정을 뜻하지 않습니다."
                               if manager_volume or syn_volume or post_volume else sev_info["desc"]),
             "generated_at": datetime.now(UTC).isoformat(),
         }
