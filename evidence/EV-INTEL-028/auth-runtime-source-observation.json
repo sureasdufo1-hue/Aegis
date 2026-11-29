@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "READ_ONLY_AUTH_SOURCE_AND_SERVICE_OBSERVATION_NOT_LOADED_RULE_OR_DEPLOYMENT_PROOF",
+  "runtime_observation": {
+    "bytes": 374,
+    "observed_at_utc": "2026-11-29T00:21:41.802456+00:00",
+    "path": "/etc/suricata/rules/9020-auth-validation.rules",
+    "service": {
+      "ActiveState": "active",
+      "ExecMainStartTimestampMonotonic": "207517165",
+      "MainPID": "1605",
+      "SubState": "running"
+    },
+    "service_controls": 0,
+    "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+    "writes": 0
+  },
+  "runtime_declared_rules": [
+    {
+      "sid": 9020001,
+      "rev": 2
+    }
+  ],
+  "repository_path": "suricata/rules/9020-auth-bruteforce.rules",
+  "repository_bytes": 1161,
+  "repository_sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+  "repository_declared_rules": [
+    {
+      "sid": 9020001,
+      "rev": 3
+    },
+    {
+      "sid": 9020010,
+      "rev": 3
+    }
+  ],
+  "runtime_matches_repository": false,
+  "loaded_rule_revision_verified": false,
+  "service_changes": 0,
+  "deployment_performed": false,
+  "next_action": "Preserve backup and existing service-change gates, validate the selected current configuration, and deploy only the reviewed auth file when prerequisites hold. Independent Core/intelligence delivery continues."
+}

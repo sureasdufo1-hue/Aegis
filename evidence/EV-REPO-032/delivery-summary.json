@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": "STANDARD_HOST_SOURCE_AND_SELECTED_TEST_DELIVERY_EXISTING_HOST_ONLY",
+  "policy_commit": "52476c794ade2e91d7826fb43cd9390788b9fa38",
+  "source_commit": "0d0449ff7f0be6623ba7d6f0843f8ecf67cddb1e",
+  "explicit_dependency_paths": 204,
+  "changed_paths_in_source_commit": 176,
+  "export_files_including_existing_head": 615,
+  "working_git_blob_export_bytes_all_equal": true,
+  "temporary_index_preserved_actual_index": true,
+  "tests": {
+    "selected_test_file_count": 14,
+    "started_at_utc": "2026-11-29T00:16:35.253526+00:00",
+    "finished_at_utc": "2026-11-29T00:16:45.992885+00:00",
+    "exit_code": 0,
+    "summary": "176 passed, 1 warning in 9.45s",
+    "stdout_sha256": "e91415ad3f05c908ebb0c19e73b098d54e902a01977a312c898d79c02b336970",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skip_count": 0
+  },
+  "native_default_launcher": {
+    "port": 8881,
+    "request_results": [
+      {
+        "name": "bootstrap",
+        "path": "/api/console/bootstrap",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 785,
+        "sha256": "7a45b2b3177e7dff027f76c584423455fe52da75e3cc638941dde00252d5217e"
+      },
+      {
+        "name": "root",
+        "path": "/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 21615,
+        "sha256": "8488a2b2498bbb92abb95fe61771874bf238c999e30ecc20e0917f9da9c99492"
+      },
+      {
+        "name": "static",
+        "path": "/static/console.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 497980,
+        "sha256": "54500fe621a183a9e2f66efbd70deb42d6ab2fec96f7a7d3f245021b1d618fc6"
+      },
+      {
+        "name": "overview",
+        "path": "/api/console/overview",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 12484,
+        "sha256": "5f21fd429909fd2df71a89c451f3100b0b8a2c502cf8bb1d2bdfb5fb09578e45"
+      },
+      {
+        "name": "optional_work",
+        "path": "/api/console/investigation-work",
+        "status": 503,
+        "expected_status": 503,
+        "bytes": 46,
+        "sha256": "b2e4443399002d194f6bbc9333cc52daff71cab6240a85fee58066276c2b690a"
+      }
+    ],
+    "historical_alert_count": 5,
+    "historical_case_count": 3,
+    "private_adapters_used": false,
+    "model_started": false,
+    "optional_work_status": 503,
+    "owned_process_stopped": true
+  },
+  "staged_secret_review": {
+    "reviewed_changed_blobs": 176,
+    "private_secret_runtime_render_paths": 0,
+    "blocking_findings_in_reviewed_patterns": 0,
+    "whole_repository_history_or_unrecognized_secret_safety_verified": false
+  },
+  "diff_whitespace_check": {
+    "plain_result": "FAIL",
+    "reason": "Existing exact-byte Markdown hard breaks and EOF blank lines; no sealed/baseline bytes rewritten for style.",
+    "paths": [
+      "dashboard/static/console.css",
+      "docs/02-architecture/ADR-013-VMWARE-WORKSTATION-PLATFORM.md",
+      "evidence/EV-WAZUH-012/deployed-local-rules.snapshot.xml"
+    ]
+  },
+  "helper_failures_preserved": [
+    "First UI synthetic fixture current answer did not match frozen UNKNOWN; corrected only the fixture. Final affected66 pass, overlapping export176 not summed.",
+    "Initial export-native helper assumed optional current property existed; corrected expected no-reader shape without a product change.",
+    "Initial preservation helper stopped on nonexistent artifact-manifest filename before work mutation; correct artifact-hashes filenames preserved.",
+    "First public metadata builder stopped on wrong projection key; no completed or sealed record overwritten."
+  ],
+  "private_operator_data_credentials_ca_models_or_vm_disks_delivered": false,
+  "fresh_dependency_install_or_clean_OS_verified": false,
+  "full_project_release_verified": false,
+  "gate_ledger_changed": false,
+  "push_performed": false,
+  "recorded_at_utc": "2026-11-29T00:26:24.750995+00:00"
+}

@@ -2,7 +2,9 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
-2026-11-29의 [인증 빈도 분류 소스·배포](WAZUH_AUTH_SOURCE_DEPLOYMENT_2026-11-29.md)에서는 기존 Manager에 중립100103과 비활성100110/100111을 반영했다. 소스·보존·고정 native 합성7입력의 범위이며 새 실제 인증/Indexer 경로 인수는 아니다. 100104의 과도한 침해 확정과 전체 인증 상관은 아직 열려 있다.
+2026-11-29의 [운영일 전환·절차 게시·소스 전달](STANDARD_OPERATIONS_DELIVERY_EXECUTION_2026-11-29.md)에서는 정확한 `.28/.29` reader를 다음2026-11-30T00:00Z까지 수동 검토하고 새 정상 HEAD 관측1건을 업무·보고서로 연결했다. 기존 후보의 별도 수동 보충문서와 표준 소스 commit0d0449f를 전달했다. 원천/침해·규칙 적용·전체 Release 인수는 별도이며 이전 FAIL·정식10/4를 유지한다.
+
+2026-11-29의 [인증 빈도 분류 소스·배포](WAZUH_AUTH_SOURCE_DEPLOYMENT_2026-11-29.md)에서는 기존 Manager에 중립100103과 비활성100110/100111을 반영했다. 소스·보존·고정 native 합성7입력의 범위이며 새 실제 인증/Indexer 경로 인수는 아니다. 이 auth 묶음 당시100104 미수정 사항은 아래 후행 C2 기록에서 해결한 범위와 구분하며, 전체 인증 상관 인수는 남아 있다.
 
 2026-11-28의 실제 기존 volume 배포와8878 전환 결과는 [실행 기록](JSON_DECODER_AND_STANDARD_EXECUTION_2026-11-28.md)·[EV-WAZUH-011](../../evidence/EV-WAZUH-011/metadata.md)을 따른다. 빈 volume 초기 배포·전체 release와 구분한다.
 
@@ -35,7 +37,7 @@
 
 host 설정의 선택 `indexer_reader`는 `{ "path": "C:/OPERATOR_PRIVATE/reader.private.json", "sha256": "검토한 파일의 SHA256" }` 형식이다. 경로와 해시는 신뢰된 로컬 운영자만 선택한다. 앱은 새 계정/권한/날짜 범위를 만들지 않고 기존 VerifiedWazuhReader와 LiveConsoleAdapter만 구성한다. 구성 성공도 `runtime_verified=false`이며 실제 backend/TLS/조회 결과와 구분한다. 잘못되거나 만료된 reader는 해당 기능만 UNAVAILABLE이고 기존 수집 로그·보존 사건·검토·업무는 유지한다.
 
-첫 화면은 현재 관제를 기본으로 한다. 현재 수신 metadata의 미검토 목록·그래프와 독립 인수된 실측 경보를 구분하고, 보존 사건은 범위 전환으로 연다. 동일 조회의 index/document/Manager event ID에 결속한 미확인 관측을 로컬 조사로 접수할 수 있다. 접수는 원천 승인·침해 판정·AI/조치 승인이 아니다. 조회60초 또는 reader 검토 종료 후 목록/신규 접수를 비우며 이미 접수한 업무·이력·보고서는 보존한다. [접수 계약](../03-design/CURRENT_OBSERVATION_INTAKE_2026-11-28.md)과 [이번 날짜 범위 검토](OPERATIONAL_READER_SCOPE_REVIEW_2026-11-28.md)를 따른다.
+첫 화면은 현재 관제를 기본으로 한다. 현재 수신 metadata의 미검토 목록·그래프와 독립 인수된 실측 경보를 구분하고, 보존 사건은 범위 전환으로 연다. 동일 조회의 index/document/Manager event ID에 결속한 미확인 관측을 로컬 조사로 접수할 수 있다. 접수는 원천 승인·침해 판정·AI/조치 승인이 아니다. 조회60초 또는 reader 검토 종료 후 목록/신규 접수를 비우며 이미 접수한 업무·이력·보고서는 보존한다. [접수 계약](../03-design/CURRENT_OBSERVATION_INTAKE_2026-11-28.md)과 [최신 날짜 범위 검토](OPERATIONAL_READER_SCOPE_REVIEW_2026-11-29.md)를 따른다.
 
 기존 실행기에서 이행할 때 먼저 별도 loopback 포트로 표준 실행의 사례·자산·기존 AI/검토/업무 보존을 확인한다. 이후 기존8878의 정확한 소유 PID·명령·listener를 대조해 종료하고 같은 private 자료로 표준 실행을 시작한다. 실패하면 직전 실행기로 복귀하며 자료·journal·실패 영수증을 삭제하지 않는다.
 
