@@ -1,0 +1,352 @@
+{
+  "result": "PASS",
+  "scope": "EXISTING001002_EXACT_PUBLIC_CA_CONFIG_AND_ONE_OWNED_RESTART_EACH_ONLY",
+  "data_provenance": "RUNTIME",
+  "applies": [
+    {
+      "result": "PASS",
+      "role": "sensor",
+      "source_sha256": "dfd6ce28afdb0fdc8f04187f0c99c46b0ad5b45f5e6dff3c4050f57d96b2cbfe",
+      "common_source_sha256": "baff763cdc53ea2ab435b66480a6b60d8d9ba6a5a547d8b2335f94500be78b60",
+      "actual_prepare_report_sha256": "a31a14dda8d212c2c6fcdb141ef2caf5fd3fa881aadb9b82abbb9b8c63e3d67f",
+      "original_config": {
+        "device": 64512,
+        "inode": 331529,
+        "uid": 0,
+        "gid": 126,
+        "mode": "0o660",
+        "link_count": 1,
+        "path": "/var/ossec/etc/ossec.conf",
+        "bytes": 5944,
+        "sha256": "d9f5c523378e9dd72dbbfe6c5e075ecbbb0efd62fbab72a213aa7f44e9e81108"
+      },
+      "candidate_config_sha256": "108f97c44f16d9acb121d6224886e2ceb3d97bde50eb02ec6b130c5d1de188c4",
+      "public_ca_sha256": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f",
+      "owned_ca_identity": {
+        "device": 64512,
+        "inode": 332240,
+        "uid": 0,
+        "gid": 126,
+        "mode": "0o644",
+        "link_count": 1
+      },
+      "client_keys_before_metadata_only": {
+        "device": 64512,
+        "inode": 331547,
+        "uid": 0,
+        "gid": 126,
+        "mode": "0o640",
+        "link_count": 1,
+        "path": "/var/ossec/etc/client.keys",
+        "bytes": 84,
+        "sha256": "84b466c237c27f0d0b652ed8d7acd5a6aa444bfd8fd7db461c5140c956baaa5c"
+      },
+      "client_keys_after_metadata_only": {
+        "device": 64512,
+        "inode": 331547,
+        "uid": 0,
+        "gid": 126,
+        "mode": "0o640",
+        "link_count": 1,
+        "path": "/var/ossec/etc/client.keys",
+        "bytes": 84,
+        "sha256": "84b466c237c27f0d0b652ed8d7acd5a6aa444bfd8fd7db461c5140c956baaa5c"
+      },
+      "native_commands": [
+        {
+          "name": "native-agent-version",
+          "argv": [
+            "/var/ossec/bin/wazuh-agentd",
+            "-V"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "f87a44d67ffa8913d4f472cd59dc91d15ce5693fe3cb26578e2c591371701245"
+        },
+        {
+          "name": "original-agent-parser",
+          "argv": [
+            "/var/ossec/bin/wazuh-agentd",
+            "-t"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "applied-agent-parser",
+          "argv": [
+            "/var/ossec/bin/wazuh-agentd",
+            "-t"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "owned_restarts": [
+        {
+          "name": "owned-agent-restart",
+          "argv": [
+            "/usr/bin/systemctl",
+            "restart",
+            "wazuh-agent"
+          ],
+          "completion": "COMPLETED",
+          "control_pid": 6072,
+          "control_start_ticks": "187887",
+          "control_argv_sha256": "76c3be970ad148c1e5ba310b63b4f4c2fdc691c1495507203a34d8797b0357c4",
+          "exit_code": 0
+        }
+      ],
+      "service_before": {
+        "Type": "forking",
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "disabled",
+        "Job": "",
+        "native_processes": {
+          "wazuh-agentd": [
+            {
+              "pid": 2773,
+              "ppid": 1,
+              "start_ticks": "116503",
+              "exe": "/var/ossec/bin/wazuh-agentd",
+              "uid": 126,
+              "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ],
+          "wazuh-logcollector": [
+            {
+              "pid": 2800,
+              "ppid": 1,
+              "start_ticks": "116722",
+              "exe": "/var/ossec/bin/wazuh-logcollector",
+              "uid": 0,
+              "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ]
+        },
+        "native_processes_ready": true,
+        "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+      },
+      "service_after": {
+        "Type": "forking",
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "disabled",
+        "Job": "",
+        "native_processes": {
+          "wazuh-agentd": [
+            {
+              "pid": 6158,
+              "ppid": 1,
+              "start_ticks": "188052",
+              "exe": "/var/ossec/bin/wazuh-agentd",
+              "uid": 126,
+              "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ],
+          "wazuh-logcollector": [
+            {
+              "pid": 6184,
+              "ppid": 1,
+              "start_ticks": "188164",
+              "exe": "/var/ossec/bin/wazuh-logcollector",
+              "uid": 0,
+              "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ]
+        },
+        "native_processes_ready": true,
+        "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+      },
+      "source_and_key_inodes_permissions_preserved": true,
+      "actual_private_apply_report_sha256": "65b4557fbd498937d758759d2b5353ba0a21cb7ddf2476ae6503ba1487dcab0b"
+    },
+    {
+      "result": "PASS",
+      "role": "victim",
+      "source_sha256": "dfd6ce28afdb0fdc8f04187f0c99c46b0ad5b45f5e6dff3c4050f57d96b2cbfe",
+      "common_source_sha256": "baff763cdc53ea2ab435b66480a6b60d8d9ba6a5a547d8b2335f94500be78b60",
+      "actual_prepare_report_sha256": "3366534f6820a0526e45ae2659e42bffe6c0f0a24c0d32992817142cdc91fbb1",
+      "original_config": {
+        "device": 64512,
+        "inode": 551,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o660",
+        "link_count": 1,
+        "path": "/var/ossec/etc/ossec.conf",
+        "bytes": 1575,
+        "sha256": "bf14d48b0af7aeb9ca2bf0892144c855baf8b2dc3577db9b9ff0b5888e4ad794"
+      },
+      "candidate_config_sha256": "8d321fec8a35243707a3bff2c515eb97dd29b03c38a84f547d5142c49891785b",
+      "public_ca_sha256": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f",
+      "owned_ca_identity": {
+        "device": 64512,
+        "inode": 777,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o644",
+        "link_count": 1
+      },
+      "client_keys_before_metadata_only": {
+        "device": 64512,
+        "inode": 180,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o640",
+        "link_count": 1,
+        "path": "/var/ossec/etc/client.keys",
+        "bytes": 84,
+        "sha256": "05dfa77b55ea4e34debd6edfb7cf035baf87d45dec77f3309d92271d3376d353"
+      },
+      "client_keys_after_metadata_only": {
+        "device": 64512,
+        "inode": 180,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o640",
+        "link_count": 1,
+        "path": "/var/ossec/etc/client.keys",
+        "bytes": 84,
+        "sha256": "05dfa77b55ea4e34debd6edfb7cf035baf87d45dec77f3309d92271d3376d353"
+      },
+      "native_commands": [
+        {
+          "name": "native-agent-version",
+          "argv": [
+            "/var/ossec/bin/wazuh-agentd",
+            "-V"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "f87a44d67ffa8913d4f472cd59dc91d15ce5693fe3cb26578e2c591371701245"
+        },
+        {
+          "name": "original-agent-parser",
+          "argv": [
+            "/var/ossec/bin/wazuh-agentd",
+            "-t"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "applied-agent-parser",
+          "argv": [
+            "/var/ossec/bin/wazuh-agentd",
+            "-t"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "owned_restarts": [
+        {
+          "name": "owned-agent-restart",
+          "argv": [
+            "/usr/bin/systemctl",
+            "restart",
+            "wazuh-agent"
+          ],
+          "completion": "COMPLETED",
+          "control_pid": 2990,
+          "control_start_ticks": "209239",
+          "control_argv_sha256": "76c3be970ad148c1e5ba310b63b4f4c2fdc691c1495507203a34d8797b0357c4",
+          "exit_code": 0
+        }
+      ],
+      "service_before": {
+        "Type": "forking",
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "Job": "",
+        "native_processes": {
+          "wazuh-agentd": [
+            {
+              "pid": 1113,
+              "ppid": 1,
+              "start_ticks": "2954",
+              "exe": "/var/ossec/bin/wazuh-agentd",
+              "uid": 110,
+              "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ],
+          "wazuh-logcollector": [
+            {
+              "pid": 1337,
+              "ppid": 1,
+              "start_ticks": "3091",
+              "exe": "/var/ossec/bin/wazuh-logcollector",
+              "uid": 0,
+              "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ]
+        },
+        "native_processes_ready": true,
+        "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+      },
+      "service_after": {
+        "Type": "forking",
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "Job": "",
+        "native_processes": {
+          "wazuh-agentd": [
+            {
+              "pid": 3076,
+              "ppid": 1,
+              "start_ticks": "209386",
+              "exe": "/var/ossec/bin/wazuh-agentd",
+              "uid": 110,
+              "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ],
+          "wazuh-logcollector": [
+            {
+              "pid": 3104,
+              "ppid": 1,
+              "start_ticks": "209498",
+              "exe": "/var/ossec/bin/wazuh-logcollector",
+              "uid": 0,
+              "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+              "in_wazuh_agent_service_cgroup": true
+            }
+          ]
+        },
+        "native_processes_ready": true,
+        "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+      },
+      "source_and_key_inodes_permissions_preserved": true,
+      "actual_private_apply_report_sha256": "83029dbe9ce0b31488de26384cf1c7e6f94f2140181d756c4556a9c3d6db2d99"
+    }
+  ],
+  "existing_registered_ids": [
+    "001",
+    "002"
+  ],
+  "explicit_key_writes_agent_auth_or_registration_requests": 0,
+  "fresh_registration": "NOT VERIFIED",
+  "config_parser_scope": "Syntax only; separate actual TLS/native/API evidence is below."
+}

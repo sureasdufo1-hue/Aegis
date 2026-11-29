@@ -1,0 +1,79 @@
+{
+  "scope": "CURRENT_WINDOWS_CANONICAL_MGMT_IP_ROUTES_AND_WAZUH_LISTENERS_ONLY",
+  "data_provenance": "RUNTIME",
+  "observed_at_utc": "2026-11-24T16:04:05.1637944Z",
+  "active_ip": [
+    {
+      "IPAddress": "10.77.10.10",
+      "PrefixLength": 24,
+      "InterfaceIndex": 10,
+      "InterfaceAlias": "VMware Network Adapter VMnet10",
+      "AddressState": 4
+    }
+  ],
+  "persistent_ip": [
+    {
+      "IPAddress": "10.77.10.10",
+      "PrefixLength": 24,
+      "InterfaceIndex": 10,
+      "InterfaceAlias": "VMware Network Adapter VMnet10"
+    }
+  ],
+  "active_routes": [
+    {
+      "DestinationPrefix": "10.77.30.0/24",
+      "NextHop": "10.77.10.1",
+      "InterfaceIndex": 10,
+      "RouteMetric": 50
+    },
+    {
+      "DestinationPrefix": "10.77.20.0/24",
+      "NextHop": "10.77.10.1",
+      "InterfaceIndex": 10,
+      "RouteMetric": 50
+    }
+  ],
+  "persistent_routes": [
+    {
+      "DestinationPrefix": "10.77.30.0/24",
+      "NextHop": "10.77.10.1",
+      "InterfaceIndex": 10,
+      "RouteMetric": 50
+    },
+    {
+      "DestinationPrefix": "10.77.20.0/24",
+      "NextHop": "10.77.10.1",
+      "InterfaceIndex": 10,
+      "RouteMetric": 50
+    }
+  ],
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 55000,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 9200,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "10.77.10.10",
+      "LocalPort": 1515,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "10.77.10.10",
+      "LocalPort": 1514,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "10.77.10.10",
+      "LocalPort": 443,
+      "OwningProcess": 18372
+    }
+  ],
+  "runtime_mutations": 0,
+  "global_gates": "BLOCKED"
+}

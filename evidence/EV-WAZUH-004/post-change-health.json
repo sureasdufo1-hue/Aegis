@@ -1,0 +1,200 @@
+{
+  "result": "PASS",
+  "scope": "CANONICAL_CONTAINERS_NATIVE_MANAGER_AND_FULL_TLS_API_HEALTH_WITH_DECLARED_MAINTENANCE",
+  "data_provenance": "RUNTIME",
+  "finished_at_utc": "2026-11-24T13:07:53.298798+00:00",
+  "native_manager_status": {
+    "wazuh-clusterd": "stopped",
+    "wazuh-modulesd": "running",
+    "wazuh-monitord": "running",
+    "wazuh-logcollector": "running",
+    "wazuh-remoted": "running",
+    "wazuh-syscheckd": "running",
+    "wazuh-analysisd": "running",
+    "wazuh-maild": "stopped",
+    "wazuh-execd": "running",
+    "wazuh-db": "running",
+    "wazuh-authd": "running",
+    "wazuh-agentlessd": "stopped",
+    "wazuh-integratord": "stopped",
+    "wazuh-csyslogd": "stopped",
+    "wazuh-apid": "running"
+  },
+  "manager_info_selected": {
+    "version": "v4.14.7",
+    "type": "server"
+  },
+  "https_requests": [
+    {
+      "name": "manager-auth",
+      "url": "https://localhost:55000/security/user/authenticate?raw=true",
+      "http_status": 200,
+      "full_ca_and_hostname_verified": true,
+      "response_bytes": 404
+    },
+    {
+      "name": "manager-info",
+      "url": "https://localhost:55000/manager/info",
+      "http_status": 200,
+      "full_ca_and_hostname_verified": true,
+      "response_bytes": 373,
+      "response_sha256": "afa86794eea72764f77b2b6dfdb1c23810f47f75181647a8e2091f3f252afd71"
+    },
+    {
+      "name": "manager-agents",
+      "url": "https://localhost:55000/agents?select=id,name,ip,status,version,lastKeepAlive&limit=100",
+      "http_status": 200,
+      "full_ca_and_hostname_verified": true,
+      "response_bytes": 646,
+      "response_sha256": "d6c92f31cbdf5dc2c299b9086f54ef902fdb63ce7ad1b2ff08b6e57ce148e7f4"
+    },
+    {
+      "name": "indexer-root",
+      "url": "https://localhost:9200/",
+      "http_status": 200,
+      "full_ca_and_hostname_verified": true,
+      "response_bytes": 541,
+      "response_sha256": "2217a0358f403ebd27f195a8d80679d59bde24e686d02e7c97f155dbe2738205"
+    },
+    {
+      "name": "indexer-health",
+      "url": "https://localhost:9200/_cluster/health",
+      "http_status": 200,
+      "full_ca_and_hostname_verified": true,
+      "response_bytes": 454,
+      "response_sha256": "c9d328501284ff1c38e4efc2f271430eb64b060781710f512672aaf67e0cdcdd"
+    },
+    {
+      "name": "indexer-authinfo",
+      "url": "https://localhost:9200/_plugins/_security/authinfo",
+      "http_status": 200,
+      "full_ca_and_hostname_verified": true,
+      "response_bytes": 376,
+      "response_sha256": "fcce62ef065a4f0e605a90b89e31b52cd2e2d0a46a287e0a3016a85fce408604"
+    },
+    {
+      "name": "dashboard-api-status",
+      "url": "https://10.77.10.10/api/status",
+      "http_status": 200,
+      "full_ca_and_hostname_verified": true,
+      "response_bytes": 12176,
+      "response_sha256": "fe08497f7955bf112319290bb1be0f8f3b0994acc4d9210e034e74cf24ce5735"
+    }
+  ],
+  "agents": [
+    {
+      "ip": "127.0.0.1",
+      "name": "soc-wazuh-manager",
+      "id": "000",
+      "lastKeepAlive": "9999-12-31T23:59:59+00:00",
+      "status": "active",
+      "version": "Wazuh v4.14.7"
+    },
+    {
+      "ip": "10.77.10.20",
+      "name": "soc-sensor",
+      "id": "001",
+      "lastKeepAlive": "2026-11-24T11:59:44+00:00",
+      "status": "disconnected",
+      "version": "Wazuh v4.14.7"
+    },
+    {
+      "ip": "10.77.30.20",
+      "name": "soc-victim",
+      "id": "002",
+      "lastKeepAlive": "2026-11-24T12:40:32+00:00",
+      "status": "disconnected",
+      "version": "Wazuh v4.14.7"
+    }
+  ],
+  "maintenance_agent_ids_declared_by_parent": [
+    "001",
+    "002"
+  ],
+  "vm_power_independently_measured_by_helper": false,
+  "indexer_selected": {
+    "status": "green",
+    "timed_out": false,
+    "number_of_nodes": 1,
+    "native_version": {
+      "number": "7.10.2",
+      "build_type": "rpm",
+      "build_hash": "2dee7e9c22f8de94b259b6ab2cc26b47cfa424f6",
+      "build_date": "2026-07-10T09:16:00.681764091Z",
+      "build_snapshot": false,
+      "lucene_version": "9.12.3",
+      "minimum_wire_compatibility_version": "7.10.0",
+      "minimum_index_compatibility_version": "7.0.0"
+    },
+    "authenticated_user": "admin"
+  },
+  "dashboard_selected": {
+    "overall": {
+      "since": "2026-11-24T13:07:50.400Z",
+      "state": "green",
+      "title": "Green",
+      "nickname": "Looking good",
+      "icon": "success",
+      "uiColor": "secondary"
+    },
+    "version": {
+      "number": "2.19.5",
+      "build_hash": "2b6a8a495f11c014e3e83698d05c67861b2839c9",
+      "build_number": "414701",
+      "build_snapshot": false
+    }
+  },
+  "windows_listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 55000,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 9200,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "10.77.10.10",
+      "LocalPort": 1515,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "10.77.10.10",
+      "LocalPort": 1514,
+      "OwningProcess": 18372
+    },
+    {
+      "LocalAddress": "10.77.10.10",
+      "LocalPort": 443,
+      "OwningProcess": 18372
+    }
+  ],
+  "required_listener_pairs": [
+    [
+      "10.77.10.10",
+      1514
+    ],
+    [
+      "10.77.10.10",
+      1515
+    ],
+    [
+      "10.77.10.10",
+      443
+    ],
+    [
+      "127.0.0.1",
+      55000
+    ],
+    [
+      "127.0.0.1",
+      9200
+    ]
+  ],
+  "all_agents_active": "NOT VERIFIED;001/002 actualDBstatus disconnected and parent-declared intentionalVMmaintenance",
+  "browser_gui_and_fresh_eve_pipeline": "NOT VERIFIED",
+  "native_registration": "NOT VERIFIED",
+  "source_sha256": "9b542f99ecd4fb277d2a114bb28385dac6944d558fe75ac29223a3c02c87e7c8"
+}

@@ -1,0 +1,90 @@
+{
+  "result": "PASS",
+  "scope": "SELECTED_HISTORICAL_ACTUAL_SURICATA_NATIVE_T_AND_READY_ENGINE_ONLY",
+  "data_provenance": "RUNTIME",
+  "publication_form": "SELECTED_ORIGINAL_JSON_FIELDS_NOT_WHOLE_WRAPPER_OR_NATIVE_WIRE_BYTES",
+  "source": {
+    "path": "runtime/suricata-integration-2026-11-24/recon-suricata-apply-r02-01.json",
+    "bytes": 380326,
+    "sha256": "3a1f82f35fe291a8ba27d2ef5c238e616058e5ad3895a7ca615f305437c60902"
+  },
+  "source_field_paths": [
+    "helper.result",
+    "helper.phase",
+    "helper.configuration_result",
+    "helper.actual",
+    "helper.config_sha256",
+    "helper.rule_sha256",
+    "helper.runtime_rule_path",
+    "helper.commands[argv contains -T]",
+    "helper.timestamp_epoch"
+  ],
+  "historical_phase": "apply",
+  "configuration_result": "PASS",
+  "actual": {
+    "service": {
+      "MainPID": "121429",
+      "ExecStart": "{ path=/usr/bin/suricata ; argv[]=/usr/bin/suricata --af-packet -c /etc/suricata/suricata.yaml --pidfile /run/suricata.pid --user suricata --group suricata ; ignore_errors=no ; start_time=[Tue 2026-11-24 10:10:31 UTC] ; stop_time=[n/a] ; pid=121429 ; code=(null) ; status=0/0 }",
+      "ActiveState": "active",
+      "SubState": "running",
+      "actual_argv": [
+        "/usr/bin/suricata",
+        "--af-packet",
+        "-c",
+        "/etc/suricata/suricata.yaml",
+        "--pidfile",
+        "/run/suricata.pid",
+        "--user",
+        "suricata",
+        "--group",
+        "suricata"
+      ]
+    },
+    "ifaces": [
+      "ens38"
+    ],
+    "readiness": "PASS"
+  },
+  "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+  "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+  "runtime_rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+  "native_T_commands_exact_record_fields": [
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-T",
+        "--init-errors-fatal",
+        "-c",
+        "/var/lib/soc-lab-recon/20261124-suricata-02/validation.yaml",
+        "-l",
+        "/var/lib/soc-lab-recon/20261124-suricata-02/test-log-2a2e8a49457d4885b386aff231af88e4"
+      ],
+      "started_epoch": 1795514943.4882662,
+      "exit_code": 0,
+      "stdout": "i: suricata: This is Suricata version 8.0.6 RELEASE running in SYSTEM mode\nW: detect: rule 9000005: SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction\ni: suricata: Configuration provided was successfully loaded. Exiting.\n",
+      "stderr": "",
+      "ended_epoch": 1795514986.6583652
+    },
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-T",
+        "--init-errors-fatal",
+        "-c",
+        "/etc/suricata/suricata.yaml",
+        "-l",
+        "/var/lib/soc-lab-recon/20261124-suricata-02/test-log-f6fd4a172ef1478e840dff12809bf804"
+      ],
+      "started_epoch": 1795514987.5472903,
+      "exit_code": 0,
+      "stdout": "i: suricata: This is Suricata version 8.0.6 RELEASE running in SYSTEM mode\nW: detect: rule 9000005: SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction\ni: suricata: Configuration provided was successfully loaded. Exiting.\n",
+      "stderr": "",
+      "ended_epoch": 1795515027.9484084
+    }
+  ],
+  "timestamp_epoch": 1795515095.6811907,
+  "observed_at_utc_from_original_epoch": "2026-11-24T10:11:35.681191+00:00",
+  "fresh_native_T_executed_by_publication": false,
+  "global_gates": "BLOCKED",
+  "limits": "Historical validated config/rules. Current config/rules/binary and live event identity are separate proofs. Omitted readiness retries and unrelated native commands remain private; no complete original stdout claim."
+}

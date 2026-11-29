@@ -1,0 +1,966 @@
+{
+  "result": "PASS",
+  "scope": "ALL_FOUR_RUNNING_SELECTED_HARDWARE_AND_CANONICAL_STACK_HOST_OBSERVATION_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "runtime_mutations": 0,
+  "guest_commands": 0,
+  "docker_exec_commands": 0,
+  "source_sha256": "89d1c0c3ff0920a964d4c4c7c591eb367e3f3b195dc27fe662eb286346ff936e",
+  "references": {
+    "hardware_sha256": "403469726a23cffc082b5d50e26bba36f0490ce519c40520e945d40d1afe1ef1",
+    "prior_off_state_sha256": "e4cbfd91831bfac02dbb4b26c3e9195a2833d573d7e50b30ace0f069c2530e10",
+    "readonly_support_sha256": "9d59b8ea9718c1088bded719890dc971e825e0062037f665c67e9c806d52dade"
+  },
+  "private_acl": {
+    "protected": true,
+    "exact_three_allowed_principals": true
+  },
+  "sample_before": {
+    "storage": {
+      "at_utc": "2026-11-24T15:57:16.787889+00:00",
+      "monotonic_seconds": 398842.2020686,
+      "c_free_bytes": 29224476672,
+      "i_free_bytes": 65792487424,
+      "docker_vhd": {
+        "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+        "apparent_bytes": 133753208832,
+        "allocated_bytes": 133753208832
+      }
+    },
+    "host_memory": {
+      "total_bytes": 68552052736,
+      "available_bytes": 16281722880,
+      "load_percent": 76
+    }
+  },
+  "hardware_before": {
+    "soc-gateway": {
+      "vmx_sha256": "a8d3534586b8adc41e9eaa21f0a5452224165a3c538d6092861368cddf9cf226",
+      "selected_hardware": {
+        "displayName": "soc-gateway",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "nat",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:1F:DF:3C",
+        "ethernet1.connectionType": "custom",
+        "ethernet1.present": "TRUE",
+        "ethernet1.generatedAddress": "00:0C:29:1F:DF:46",
+        "ethernet3.connectionType": "pvn",
+        "ethernet2.connectionType": "pvn",
+        "ethernet2.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b",
+        "ethernet3.present": "TRUE",
+        "ethernet2.present": "TRUE",
+        "ethernet3.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f",
+        "ethernet2.generatedAddress": "00:0c:29:1f:df:50",
+        "ethernet3.generatedAddress": "00:0c:29:1f:df:5a",
+        "ethernet1.vnet": "VMnet10"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-sensor": {
+      "vmx_sha256": "e8177b243bd47815665790f23d448e2c6c2dfb5556064fa66d63b55c24419d06",
+      "selected_hardware": {
+        "displayName": "soc-sensor",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "custom",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:20:2A:A3",
+        "ethernet1.connectionType": "pvn",
+        "ethernet1.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b",
+        "ethernet1.present": "TRUE",
+        "ethernet1.generatedAddress": "00:0c:29:20:2a:ad",
+        "ethernet2.connectionType": "pvn",
+        "ethernet2.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f",
+        "ethernet2.present": "TRUE",
+        "ethernet2.generatedAddress": "00:0c:29:20:2a:b7",
+        "ethernet0.vnet": "VMnet10"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-victim": {
+      "vmx_sha256": "7baf26dc7c075bbd03108d5f70262b6d7156618b3c782ca665ed257d24d78e50",
+      "selected_hardware": {
+        "displayName": "soc-victim",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "pvn",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:92:FA:65",
+        "ethernet0.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-attacker": {
+      "vmx_sha256": "4207d77340d6c429b2646b8090d71cc03f6a72c98ef6dfbbcda310c098e2581a",
+      "selected_hardware": {
+        "displayName": "soc-attacker",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "pvn",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:56:F4:4E",
+        "ethernet0.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    }
+  },
+  "running_vm_paths": [
+    "c:\\users\\user\\documents\\virtual machines\\soc-attacker\\soc-attacker.vmx",
+    "c:\\users\\user\\documents\\virtual machines\\soc-gateway\\soc-gateway.vmx",
+    "c:\\users\\user\\documents\\virtual machines\\soc-sensor\\soc-sensor.vmx",
+    "c:\\users\\user\\documents\\virtual machines\\soc-siem\\soc-siem.vmx",
+    "c:\\users\\user\\documents\\virtual machines\\soc-victim\\soc-victim.vmx"
+  ],
+  "all_four_approved_VMs_running": true,
+  "containers_before": {
+    "soc-wazuh-dashboard": {
+      "name": "/soc-wazuh-dashboard",
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "image": "sha256:eeff857a664b3c09d3df4407b8749a351f321e4f366ca60ea1dffaa76f2146a7",
+      "running": true,
+      "status": "running",
+      "exit_code": 0,
+      "oom": false,
+      "mounts": [
+        {
+          "Destination": "/usr/share/wazuh-dashboard/certs/root-ca.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/root-ca.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-dashboard-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-dashboard.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/dashboard-opensearch.yml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/data/wazuh/config",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-dashboard-config",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-dashboard-config/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/dashboard-wazuh.yml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-dashboard-custom",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-dashboard-custom/_data",
+          "Type": "volume"
+        }
+      ],
+      "ports": {
+        "5601/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "443"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-indexer": {
+      "name": "/soc-wazuh-indexer",
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "image": "sha256:66b7640cce54f5f20a65e8320601b4570a1306d9f9b334d30bcaa324720a517c",
+      "running": true,
+      "status": "running",
+      "exit_code": 0,
+      "oom": false,
+      "mounts": [
+        {
+          "Destination": "/var/lib/wazuh-indexer",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-indexer-data",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-indexer-data/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/opensearch.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/indexer-opensearch.yml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/admin-key.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/admin-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/admin.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/admin.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/root-ca.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/root-ca.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/wazuh.indexer.key",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-indexer-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-indexer.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/internal_users.yml",
+          "Type": "bind"
+        }
+      ],
+      "ports": {
+        "9200/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "9200"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-manager": {
+      "name": "/soc-wazuh-manager",
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "running": true,
+      "status": "running",
+      "exit_code": 0,
+      "oom": false,
+      "mounts": [
+        {
+          "Destination": "/etc/filebeat",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-etc",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-etc/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/etc/ssl/filebeat.key",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-manager-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/etc/ssl/filebeat.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-manager.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/etc/ssl/root-ca.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/root-ca-manager.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/lib/filebeat",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-var",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-var/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/agentless",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-agentless",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-agentless/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/etc",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-etc",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-etc/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/integrations",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-integrations",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-integrations/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/logs",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-logs",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-logs/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/queue",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-queue",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-queue/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/wodles",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-wodles",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-wodles/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/wazuh-config-mount/etc/ossec.conf",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/manager-ossec.conf",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/ossec/active-response/bin",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-active-response",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-active-response/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/api/configuration",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-api-config",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-api-config/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/var/multigroups",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-var-multigroups",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-var-multigroups/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/api/configuration/api.yaml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/manager-api.yaml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/ossec/etc/rules/local_rules.xml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\wazuh\\rules\\local_rules.xml",
+          "Type": "bind"
+        }
+      ],
+      "ports": {
+        "1514/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1514"
+          }
+        ],
+        "1515/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1515"
+          }
+        ],
+        "55000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55000"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    }
+  },
+  "containers_after": {
+    "soc-wazuh-dashboard": {
+      "name": "/soc-wazuh-dashboard",
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "image": "sha256:eeff857a664b3c09d3df4407b8749a351f321e4f366ca60ea1dffaa76f2146a7",
+      "running": true,
+      "status": "running",
+      "exit_code": 0,
+      "oom": false,
+      "mounts": [
+        {
+          "Destination": "/usr/share/wazuh-dashboard/certs/root-ca.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/root-ca.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-dashboard-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-dashboard.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/dashboard-opensearch.yml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/data/wazuh/config",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-dashboard-config",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-dashboard-config/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/dashboard-wazuh.yml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-dashboard-custom",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-dashboard-custom/_data",
+          "Type": "volume"
+        }
+      ],
+      "ports": {
+        "5601/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "443"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-indexer": {
+      "name": "/soc-wazuh-indexer",
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "image": "sha256:66b7640cce54f5f20a65e8320601b4570a1306d9f9b334d30bcaa324720a517c",
+      "running": true,
+      "status": "running",
+      "exit_code": 0,
+      "oom": false,
+      "mounts": [
+        {
+          "Destination": "/var/lib/wazuh-indexer",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-indexer-data",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-indexer-data/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/opensearch.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/indexer-opensearch.yml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/admin-key.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/admin-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/admin.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/admin.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/root-ca.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/root-ca.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/wazuh.indexer.key",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-indexer-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-indexer.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/internal_users.yml",
+          "Type": "bind"
+        }
+      ],
+      "ports": {
+        "9200/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "9200"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-manager": {
+      "name": "/soc-wazuh-manager",
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "running": true,
+      "status": "running",
+      "exit_code": 0,
+      "oom": false,
+      "mounts": [
+        {
+          "Destination": "/etc/filebeat",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-etc",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-etc/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/etc/ssl/filebeat.key",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-manager-key.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/etc/ssl/filebeat.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/soc-wazuh-manager.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/etc/ssl/root-ca.pem",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/tls-20261124-01/root-ca-manager.pem",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/lib/filebeat",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-var",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-var/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/agentless",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-agentless",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-agentless/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/etc",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-etc",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-etc/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/integrations",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-integrations",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-integrations/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/logs",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-logs",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-logs/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/queue",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-queue",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-queue/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/wodles",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-wodles",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-wodles/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/wazuh-config-mount/etc/ossec.conf",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/manager-ossec.conf",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/ossec/active-response/bin",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-active-response",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-active-response/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/api/configuration",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-api-config",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-api-config/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/var/multigroups",
+          "Driver": "local",
+          "Mode": "rw",
+          "Name": "docker_wazuh-manager-var-multigroups",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/docker_wazuh-manager-var-multigroups/_data",
+          "Type": "volume"
+        },
+        {
+          "Destination": "/var/ossec/api/configuration/api.yaml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wazuh-preparation-2026-11-24/config-20261124-01/manager-api.yaml",
+          "Type": "bind"
+        },
+        {
+          "Destination": "/var/ossec/etc/rules/local_rules.xml",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\wazuh\\rules\\local_rules.xml",
+          "Type": "bind"
+        }
+      ],
+      "ports": {
+        "1514/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1514"
+          }
+        ],
+        "1515/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1515"
+          }
+        ],
+        "55000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55000"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    }
+  },
+  "hardware_after": {
+    "soc-gateway": {
+      "vmx_sha256": "a8d3534586b8adc41e9eaa21f0a5452224165a3c538d6092861368cddf9cf226",
+      "selected_hardware": {
+        "displayName": "soc-gateway",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "nat",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:1F:DF:3C",
+        "ethernet1.connectionType": "custom",
+        "ethernet1.present": "TRUE",
+        "ethernet1.generatedAddress": "00:0C:29:1F:DF:46",
+        "ethernet3.connectionType": "pvn",
+        "ethernet2.connectionType": "pvn",
+        "ethernet2.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b",
+        "ethernet3.present": "TRUE",
+        "ethernet2.present": "TRUE",
+        "ethernet3.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f",
+        "ethernet2.generatedAddress": "00:0c:29:1f:df:50",
+        "ethernet3.generatedAddress": "00:0c:29:1f:df:5a",
+        "ethernet1.vnet": "VMnet10"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-sensor": {
+      "vmx_sha256": "e8177b243bd47815665790f23d448e2c6c2dfb5556064fa66d63b55c24419d06",
+      "selected_hardware": {
+        "displayName": "soc-sensor",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "custom",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:20:2A:A3",
+        "ethernet1.connectionType": "pvn",
+        "ethernet1.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b",
+        "ethernet1.present": "TRUE",
+        "ethernet1.generatedAddress": "00:0c:29:20:2a:ad",
+        "ethernet2.connectionType": "pvn",
+        "ethernet2.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f",
+        "ethernet2.present": "TRUE",
+        "ethernet2.generatedAddress": "00:0c:29:20:2a:b7",
+        "ethernet0.vnet": "VMnet10"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-victim": {
+      "vmx_sha256": "7baf26dc7c075bbd03108d5f70262b6d7156618b3c782ca665ed257d24d78e50",
+      "selected_hardware": {
+        "displayName": "soc-victim",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "pvn",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:92:FA:65",
+        "ethernet0.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-attacker": {
+      "vmx_sha256": "4207d77340d6c429b2646b8090d71cc03f6a72c98ef6dfbbcda310c098e2581a",
+      "selected_hardware": {
+        "displayName": "soc-attacker",
+        "numvcpus": "2",
+        "memsize": "4096",
+        "ethernet0.connectionType": "pvn",
+        "ethernet0.present": "TRUE",
+        "ethernet0.generatedAddress": "00:0C:29:56:F4:4E",
+        "ethernet0.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b"
+      },
+      "selected_hardware_equal": true,
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    }
+  },
+  "sample_after": {
+    "storage": {
+      "at_utc": "2026-11-24T15:57:18.038768+00:00",
+      "monotonic_seconds": 398843.4529591,
+      "c_free_bytes": 29224271872,
+      "i_free_bytes": 65792487424,
+      "docker_vhd": {
+        "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+        "apparent_bytes": 133753208832,
+        "allocated_bytes": 133753208832
+      }
+    },
+    "host_memory": {
+      "total_bytes": 68552052736,
+      "available_bytes": 16355799040,
+      "load_percent": 76
+    }
+  },
+  "limitations": [
+    "Read-only host metadata and two resource samples; no guest boot/config/network/Agent/packet/EVE acceptance.",
+    "Existing unrelated SIEM VM is only observed, not approved as a fifth Lab role.",
+    "No archive rehash, queue traversal, Docker exec, WSL changes, mount, power or configuration commands.",
+    "Finite restore-job C29GiB/I20GiB/RAM8GiB/forecast constraints are not lowered or redefined as global host minima; no new job admitted.",
+    "All-ON instantaneous free space is distinct from earlier maintenance/offline observations; no growth rate, retention, long-term capacity or independent DR claim."
+  ]
+}

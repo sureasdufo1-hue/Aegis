@@ -1,0 +1,144 @@
+{
+  "result": "PASS",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "scenarios": "POST_CA_REBOOT_FRESH_SYN2_SYN3_ICMP3",
+  "engine": {
+    "pid": 1312,
+    "process_start_ticks": 1872,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "same_original_pcap_byte_reconstruction": true,
+  "no_replay_or_remote_actions_by_publication": true,
+  "scope": "THREE_NEW_LIVE_AF_PACKET_CASES_SELECTED_EVE_AND_EXACT_ORIGINAL_FRAME_JOINS_ONLY",
+  "cases": [
+    {
+      "case": "syn-negative",
+      "selected_sid": 9000005,
+      "selected_revision": 1,
+      "expected_count": 0,
+      "actual_count": 0,
+      "checkpoint_sha256": "538f7b0eed5f62aa91cdc24ab2bb9f02b1c087487f385ef5aa3ee1a8222ec256",
+      "range_start": 223455406,
+      "range_end": 223633311,
+      "range_bytes": 177905,
+      "range_sha256": "ebea2a9d1f77c3da532bd52d51c0b9fb9b225e0a8fa6d87fa99c8a6802d9fb3d",
+      "complete_lines": 25,
+      "foreign_lines_not_exported": 25,
+      "whole_range_sha256_independently_recomputed": false,
+      "matched_packets": []
+    },
+    {
+      "case": "syn-positive",
+      "selected_sid": 9000005,
+      "selected_revision": 1,
+      "expected_count": 1,
+      "actual_count": 1,
+      "checkpoint_sha256": "38282616ed16fe13ba28a247d04f5581f2e106ed86de5c021e4ef45f75eaf15f",
+      "range_start": 223967381,
+      "range_end": 224066392,
+      "range_bytes": 99011,
+      "range_sha256": "ab398eb7153cdd0171ef1b3f3f943f9f55ae2d92d88d9ec77c0c3e0f366195ac",
+      "complete_lines": 15,
+      "foreign_lines_not_exported": 14,
+      "whole_range_sha256_independently_recomputed": false,
+      "matched_packets": [
+        {
+          "sensor_record": 7,
+          "victim_record": 5,
+          "packet_sha256": "38fea3e4d9d3e2c67fb1e3e2c18da20ff231efe96a92e2e28b0b29d81b9df406",
+          "packet_bytes": 60,
+          "packet_timestamp_ns": 1795532505047198000,
+          "eve_timestamp": "2026-11-24T15:01:45.047198+0000",
+          "eve_flow_id": 484191221216108,
+          "eve_line_sha256": "c587194dedb5956200c82a4fb2ec4596c04e1c3d305d1d437de8f2cccc76f4e6",
+          "eve_line_without_lf_sha256": "2464889d090a5711cf7d44706ca4bbe0d008c98f3b1cc8363adafe27b12eeb54",
+          "offset_start": 224004139,
+          "offset_end": 224005065
+        }
+      ]
+    },
+    {
+      "case": "diagnostic",
+      "selected_sid": 9000020,
+      "selected_revision": 2,
+      "expected_count": 3,
+      "actual_count": 3,
+      "checkpoint_sha256": "16c559f8ba0e88c250925439298bd20d2788287a9c17f8a2030eb3511bcfdd59",
+      "range_start": 224238762,
+      "range_end": 224332200,
+      "range_bytes": 93438,
+      "range_sha256": "8145b67e09f864e1c2db3b74ad960408a8f15bad16ebe36fc2acb10dddf2ec77",
+      "complete_lines": 19,
+      "foreign_lines_not_exported": 16,
+      "whole_range_sha256_independently_recomputed": false,
+      "matched_packets": [
+        {
+          "sensor_record": 1,
+          "victim_record": 1,
+          "packet_sha256": "584c18449428eb0470d30ad2c9596b8106541bb56c76454376b1d73b86a75bcc",
+          "packet_bytes": 106,
+          "packet_timestamp_ns": 1795532738067966000,
+          "eve_timestamp": "2026-11-24T15:05:38.067966+0000",
+          "eve_flow_id": 573389052515816,
+          "eve_line_sha256": "b9004cb22a5dd2b2fcad1e5ec9eb980d05119e794c0e2bc41461117b1aeb5355",
+          "eve_line_without_lf_sha256": "d240f7ad53a3dbc67d47687f15859a6c81f8e3626e8efdfb0a8b587fa72668e9",
+          "offset_start": 224267567,
+          "offset_end": 224268481
+        },
+        {
+          "sensor_record": 3,
+          "victim_record": 2,
+          "packet_sha256": "1ed76b989f16a0805bbaf05ca4381f87a5e9a40e61fb85553f123d451e856092",
+          "packet_bytes": 106,
+          "packet_timestamp_ns": 1795532739069344000,
+          "eve_timestamp": "2026-11-24T15:05:39.069344+0000",
+          "eve_flow_id": 573389052515816,
+          "eve_line_sha256": "ab216ea2130a8e4102d76dc4035ec6ba9aaefbc855ab1b8ddab5077dd293f2c0",
+          "eve_line_without_lf_sha256": "de393c20b891c62ba66ca14895b75cad6a268f8f901d1d646cffd402db697ba4",
+          "offset_start": 224268481,
+          "offset_end": 224269397
+        },
+        {
+          "sensor_record": 5,
+          "victim_record": 3,
+          "packet_sha256": "b21407942c10f931d711d0e3c1186912608560c0f750159e2e5cbec567a0e554",
+          "packet_bytes": 106,
+          "packet_timestamp_ns": 1795532740071319000,
+          "eve_timestamp": "2026-11-24T15:05:40.071319+0000",
+          "eve_flow_id": 573389052515816,
+          "eve_line_sha256": "753bb8e63aac30ebdf2105e349e2919ca152f4c70ef2d95c97ebb01cf1b493f4",
+          "eve_line_without_lf_sha256": "e3662c316c988ff7fd1aa35ea90b24158e50fc686ab9f0bff76baa825d8f2f05",
+          "offset_start": 224278164,
+          "offset_end": 224279080
+        }
+      ]
+    }
+  ],
+  "negative_scope": "Selected SID9000005 only in the measured new EVE range; no all-alert or negative-SIEM-zero claim",
+  "pcap_reference": "evidence/EV-PCAP-004",
+  "fresh_suricata_config_test_this_window": false,
+  "existing_config_test_reference": "evidence/EV-SURI-003/configuration-proof.json",
+  "configuration_changed_during_these_cases": false,
+  "rule_general_equivalence": "NOT VERIFIED"
+}

@@ -1,0 +1,51 @@
+{
+  "result": "PASS",
+  "scope": "SELECTED_HISTORICAL_NATIVE_NFT_SYNTAX_AND_BASELINE_SOURCE_IDENTITY_ONLY",
+  "data_provenance": "RUNTIME",
+  "publication_form": "SELECTED_ORIGINAL_JSON_FIELDS_NOT_WHOLE_WRAPPER",
+  "source": {
+    "path": "runtime/vmware-web-2026-11-24/gateway-final.json",
+    "bytes": 375960,
+    "sha256": "0340715db0bf749024aa362031009861593221621657a2f9635c7658a93e6f2f"
+  },
+  "source_field_paths": [
+    "helper.result",
+    "helper.phase",
+    "helper.current",
+    "helper.armed",
+    "helper.timestamp",
+    "helper.commands[exact nft -c -f argv]",
+    "state.candidate_hashes",
+    "state.run"
+  ],
+  "historical_phase": "final",
+  "historical_current": "final",
+  "historical_armed": true,
+  "timestamp_epoch": 1795498057.9312432,
+  "observed_at_utc_from_original_epoch": "2026-11-24T05:27:37.931243+00:00",
+  "native_syntax_command_exact_record": {
+    "argv": [
+      "nft",
+      "-c",
+      "-f",
+      "/var/lib/soc-lab-canonical/20261124-canonical-gw-01/to-final.nft"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "candidate_hashes": {
+    "final": "894d80d4ad957defb3d8e227a87f6b23a56bb8cbe2dfe063f2c5900e8b9dd2ab",
+    "old": "19bf340af10638d99b240aac686495ed7b4971a80aa58cc3b62a8579272ac3b9",
+    "transition": "540c0c7ccf17aa6dc6656729fd822545b68e74d9504d90da5687a78205f233e7"
+  },
+  "source_run": "20261124-canonical-gw-01",
+  "native_stdout_bytes": 0,
+  "native_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "native_stderr_bytes": 0,
+  "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "new_native_syntax_or_policy_changes": 0,
+  "current_mode_reference": "evidence/EV-E2E-004/final-guest-observations.json",
+  "global_gates": "BLOCKED",
+  "limits": "Only the historical syntax command and source identities. Historical armed/apply state is not the final gen11 ONLINE state. Canonical tests/counters are in EV-NET-010/011; current full guard and tested policy hash equality are separate actual observations."
+}

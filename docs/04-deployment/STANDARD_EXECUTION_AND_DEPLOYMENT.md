@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+[HEAD 소스 전달](HEAD_SOURCE_DELIVERY_EXECUTION_2026-11-29.md)은 기존 자산 대조 시험의 미등록 의존3개를 복구하고 별도 사본의100회귀·기본 CLI 읽기만 확인했다. [승인 계약·최소 gate 근거 전달](APPROVED_CONTRACT_EVIDENCE_DELIVERY_2026-11-29.md)은 기존 ADR014~017과 현재 원장·선택 공개 근거를 원 bytes로 전달한다. 현재10 PASS/4 BLOCKED와 과거 사본·이전 FAIL은 유지하며 전체 재현성·E2E·Release 완료로 확대하지 않는다.
+
 [인증된 AI Gateway 실행](AUTHENTICATED_GATEWAY_EXECUTION_2026-11-29.md)은 별도 `scripts/run_ai_gateway.py --config C:\OPERATOR_PRIVATE\ai-gateway.private.json`을 제공한다. 명시한 JWT 신뢰/문서 ACL·private 감사·TLS 구성으로만 동작하며 기본 모델 off다. 기존8878 콘솔의 로컬 검토·provider 연결을 자동으로 Gateway 인증·운영 승인으로 바꾸지 않는다. 승인8080의 현재 bind 거부는 [DESIGN-ISSUE-018](../02-architecture/DESIGN-ISSUE-018-AI-GATEWAY-PORT-ADMISSION.md)을 따른다. 임시 TLS 합성 시험은 운영8080·실제 모델·전면 우회 차단·SIEM/WORM 인수가 아니다.
 
 [PII 일회 복원](PII_RESTORATION_EXECUTION_2026-11-29.md)은 기본 비활성이다. 활성화에는 신뢰 구성의 `restoration`에 `ttl_seconds`(1~900), `max_sessions`(1~64), `allowed_roles`를 모두 지정해야 하며 허용 역할은 JWT 신뢰 역할의 부분집합이어야 한다. `null` 또는 생략은 기존 마스킹 전용 동작이다. `/review`는 같은 HTTPS origin의 검토 화면으로, 사용자가 JWT를 명시적으로 연결하고 원문 복원 버튼을 눌렀을 때만 일회 복원을 요청한다. JWT·원문을 영속 저장하거나 AI 검토·운영 조치를 승인하지 않는다. 실제 브라우저 양성 흐름과 모델 왕복은 미검증이며, [포트 ADR 후보023](../02-architecture/ADR-CANDIDATE-023-AI-GATEWAY-LOOPBACK-PORT.md)은 미승인이라8080을 유지한다. RESTORE schema2 감사가 추가된 로그는 구 parser로 직접 원복하지 말고 보존하며, Gateway를 끄거나 검토된 별도 감사 경로를 선택한다.

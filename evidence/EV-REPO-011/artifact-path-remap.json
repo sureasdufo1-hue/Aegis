@@ -1,0 +1,355 @@
+{
+  "result": "PASS",
+  "scope": "PREPARED_SOURCE_ARTIFACT_PATH_AND_HASH_REMAP_NOT_CANONICAL_WRITE",
+  "candidate_source": {
+    "path": "runtime/ops-validation-2026-11-24/core-gates-candidate-20261125-01.json",
+    "bytes": 53546,
+    "sha256": "8ff2ba4836336deab4cd0fdd6a76ad1ee237ed5737304e88997a67589cea771d"
+  },
+  "source_artifact_count": 46,
+  "runtime_source_artifacts_selected": 5,
+  "mappings": [
+    {
+      "source_artifact": {
+        "path": "runtime/ops-validation-2026-11-24/core-gates-sensor-preflight-exact-20261125-01.json",
+        "sha256": "0c608e91f2ab2868b9c85f691b7b09925a6ba268c364e38e608e43f491f71029",
+        "kind": "json_event",
+        "bytes": 14240
+      },
+      "public_artifact": {
+        "path": "evidence/EV-REPO-011/sensor-preflight-exact.json",
+        "sha256": "0c608e91f2ab2868b9c85f691b7b09925a6ba268c364e38e608e43f491f71029",
+        "bytes": 14240,
+        "kind": "json_event"
+      },
+      "publication_mode": "EXACT_ORIGINAL_BYTES",
+      "selection": "Exact14240-byte helper stdout UTF-8 bytes; unmodified parsed alias matches successful source transport. No reformatting.",
+      "whole_source_bytes_equal": true,
+      "root_writer_must_replace_both_path_and_sha256": true
+    },
+    {
+      "source_artifact": {
+        "path": "runtime/suricata-integration-2026-11-24/recon-suricata-plan-r02-01.json",
+        "sha256": "b39660927ebdd362abfae09fc136f073f37dc36da4d5fe106fa97b3d13531074",
+        "kind": "json_event",
+        "bytes": 12399
+      },
+      "public_artifact": {
+        "path": "evidence/EV-REPO-011/suricata-plan-exact.json",
+        "sha256": "bc23a7722c0cf97ba4fdd88501b2352530cc8e74a5dc2229fe9b27f235fb5606",
+        "bytes": 5064,
+        "kind": "json_event"
+      },
+      "publication_mode": "EXACT_ORIGINAL_HELPER_STDOUT_NOT_OUTER_WRAPPER",
+      "selection": "All original plan helper stdout5064bytes, not the12399-byte outer wrapper. Retains frozen_files/binary/candidate/rule/validation SHA, actual commands and timestamp. Update both source path and SHA.",
+      "whole_source_bytes_equal": false,
+      "root_writer_must_replace_both_path_and_sha256": true
+    },
+    {
+      "source_artifact": {
+        "path": "runtime/suricata-integration-2026-11-24/recon-suricata-apply-r02-01.json",
+        "sha256": "3a1f82f35fe291a8ba27d2ef5c238e616058e5ad3895a7ca615f305437c60902",
+        "kind": "json_event",
+        "bytes": 380326
+      },
+      "public_artifact": {
+        "path": "evidence/EV-REPO-011/suricata-apply-selected.json",
+        "sha256": "c0b98dfb88af732a6277ef88355f0f1eaf84608afb4a4033af18bbb2c855e382",
+        "bytes": 3650,
+        "kind": "json_event"
+      },
+      "publication_mode": "SELECTED_ORIGINAL_FIELDS_NEW_JSON_BYTES",
+      "selection": "Exact two native-T command records including argv, exit, original stdout/stderr and original start/end epochs, actual engine readiness/config/rule fields. Complete162181-byte helper stdout is not exported.",
+      "whole_source_bytes_equal": false,
+      "root_writer_must_replace_both_path_and_sha256": true
+    },
+    {
+      "source_artifact": {
+        "path": "runtime/vmware-web-2026-11-24/gateway-final.json",
+        "sha256": "0340715db0bf749024aa362031009861593221621657a2f9635c7658a93e6f2f",
+        "kind": "json_event",
+        "bytes": 375960
+      },
+      "public_artifact": {
+        "path": "evidence/EV-REPO-011/firewall-native-syntax-selected.json",
+        "sha256": "68702c46b1f93b9de3453e0c7001597b8cd8a1eebc90026944602d70f3b64841",
+        "bytes": 2059,
+        "kind": "json_event"
+      },
+      "publication_mode": "SELECTED_ORIGINAL_FIELDS_NEW_JSON_BYTES",
+      "selection": "Native syntax argv/exit/full stdout+stderr (both exact empty), original helper timestamp/phase/armed and candidate hashes; no375960-byte original wrapper export.",
+      "whole_source_bytes_equal": false,
+      "root_writer_must_replace_both_path_and_sha256": true
+    },
+    {
+      "source_artifact": {
+        "path": "runtime/recon-validation-2026-11-24/indexed-trace-recon-ops-syn-pos-20261124-01-5af075a1/result.json",
+        "sha256": "646c7a850fde4d8890fb8c835e6e58851ab51c475c0a18a2fa8e1792deed6e90",
+        "kind": "json_event",
+        "bytes": 5472
+      },
+      "public_artifact": {
+        "path": "evidence/EV-REPO-011/wazuh-authenticated-api-selected.json",
+        "sha256": "0f64b127632fbfc8b9a4bfc4a36fc6d1d27e404ef5e06cbebe1c2f392a2caebb",
+        "bytes": 2872,
+        "kind": "json_event"
+      },
+      "publication_mode": "SELECTED_ORIGINAL_FIELDS_NEW_JSON_BYTES",
+      "selection": "Original recorded full-TLS/nondefault-password acceptance boolean and three full selected API command metadata records/HTTP200/peerDER SHA/response lengths/time; duplicate raw events are referenced in sealed EV-SIEM-003, not republished.",
+      "whole_source_bytes_equal": false,
+      "root_writer_must_replace_both_path_and_sha256": true
+    }
+  ],
+  "unchanged_public_artifacts": [
+    {
+      "path": "evidence/EV-HOST-019/platform-observation.json",
+      "sha256": "d440023900f2a8622751fe8614a68c1d5aa207e5bf611f903b7def7bfb984b91",
+      "kind": "json_event",
+      "bytes": 5308
+    },
+    {
+      "path": "evidence/EV-HOST-019/host-snapshot.json",
+      "sha256": "e7f7ccea4c828ce519ce2ed10164533eed82a9cfd3211f42c01e04f271a58a16",
+      "kind": "json_event",
+      "bytes": 36073
+    },
+    {
+      "path": "evidence/EV-HOST-019/host-network.json",
+      "sha256": "4e94b0ae56e200cee1f689ce2d937ed98b7965e9656ebf85bf3ed8aaebd3d019",
+      "kind": "json_event",
+      "bytes": 1838
+    },
+    {
+      "path": "evidence/EV-NET-010/summary.json",
+      "sha256": "e2b3bd8c3c250071b963d841ca1ef45a51e40757a84c301d2fa788e45b6f22aa",
+      "kind": "json_event",
+      "bytes": 17073
+    },
+    {
+      "path": "evidence/EV-NET-011/summary.json",
+      "sha256": "e47ed740bd8c79b50d4e2798319037c3f5632ec5b00b9ff8f77f8a928a0457be",
+      "kind": "json_event",
+      "bytes": 13739
+    },
+    {
+      "path": "evidence/EV-E2E-004/online-mode-proof.json",
+      "sha256": "8ab7d7d46510d383770c786d9435a6d79a6365fcce496d1d4e666f960445ffcd",
+      "kind": "json_event",
+      "bytes": 18028
+    },
+    {
+      "path": "evidence/EV-E2E-004/final-guest-observations.json",
+      "sha256": "bdbec88849f8fb4153566cc4d2fc5080d794a67aca340c7b1a89280887cb7ed7",
+      "kind": "json_event",
+      "bytes": 18705
+    },
+    {
+      "path": "evidence/EV-PCAP-004/summary.json",
+      "sha256": "e90fc223cfdda8365fb8fd595ee368688f9b2303b2ad6015ae9dc1e9cee3be82",
+      "kind": "json_event",
+      "bytes": 16362
+    },
+    {
+      "path": "evidence/EV-PCAP-004/syn-positive-network-observations.json",
+      "sha256": "624be5555e666a54feed7e4d271726de11de71a5283032790c136137510ec8af",
+      "kind": "json_event",
+      "bytes": 28200
+    },
+    {
+      "path": "evidence/EV-PCAP-004/syn-negative-capture-proof.json",
+      "sha256": "b3b7a39a9779589a8e569f69a87336ed48c889ffb75573cc30fac6241b9fb5c4",
+      "kind": "json_event",
+      "bytes": 15085
+    },
+    {
+      "path": "evidence/EV-PCAP-004/syn-positive-capture-proof.json",
+      "sha256": "c737dcb67005c094205ae6d94459a9e809e8308bafea8fed191ec32e9b011755",
+      "kind": "json_event",
+      "bytes": 18869
+    },
+    {
+      "path": "evidence/EV-PCAP-004/diagnostic-capture-proof.json",
+      "sha256": "ae50ba6e14c5391de8b545aca3f8720adab5bf8153aa06eca2fb38f56b53c647",
+      "kind": "json_event",
+      "bytes": 13801
+    },
+    {
+      "path": "evidence/EV-PCAP-004/syn-negative-sensor.pcap",
+      "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+      "kind": "pcap",
+      "bytes": 480
+    },
+    {
+      "path": "evidence/EV-PCAP-004/syn-negative-victim.pcap",
+      "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+      "kind": "pcap",
+      "bytes": 328
+    },
+    {
+      "path": "evidence/EV-PCAP-004/syn-positive-sensor.pcap",
+      "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+      "kind": "pcap",
+      "bytes": 632
+    },
+    {
+      "path": "evidence/EV-PCAP-004/syn-positive-victim.pcap",
+      "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1",
+      "kind": "pcap",
+      "bytes": 404
+    },
+    {
+      "path": "evidence/EV-PCAP-004/diagnostic-sensor.pcap",
+      "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+      "kind": "pcap",
+      "bytes": 756
+    },
+    {
+      "path": "evidence/EV-PCAP-004/diagnostic-victim.pcap",
+      "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819",
+      "kind": "pcap",
+      "bytes": 390
+    },
+    {
+      "path": "evidence/EV-SURI-003/configuration-proof.json",
+      "sha256": "12f3a5eee5200c0808af976874604cc99f9e3f12fcba745ef86aaaf9d56fe9e4",
+      "kind": "json_event",
+      "bytes": 129565
+    },
+    {
+      "path": "evidence/EV-SURI-004/summary.json",
+      "sha256": "8d7ad1db5037705103d661818f2dd6d28c3890140565e24769a0ad9dd1186258",
+      "kind": "json_event",
+      "bytes": 5865
+    },
+    {
+      "path": "evidence/EV-SURI-004/syn-negative-correlation.json",
+      "sha256": "46f69b9f1310380870318864455089ba24fbf7532984fac6ef5423b99659ac7a",
+      "kind": "json_event",
+      "bytes": 5891
+    },
+    {
+      "path": "evidence/EV-SURI-004/syn-positive-correlation.json",
+      "sha256": "5e5f932471c6c2ce9d582f54bedc31b388398ccb4b775277ef783bff495e730e",
+      "kind": "json_event",
+      "bytes": 9574
+    },
+    {
+      "path": "evidence/EV-SURI-004/diagnostic-correlation.json",
+      "sha256": "b26de70f25ef6fa29cacef7c2d743d1cca0ca6ca1cb3d79b46f60226821f4178",
+      "kind": "json_event",
+      "bytes": 16639
+    },
+    {
+      "path": "evidence/EV-SURI-004/syn-negative-eve-observation.json",
+      "sha256": "e41445d271595f09cfc201fd5bb2759cf8a249c88dfb7d5e2849a204bc46d870",
+      "kind": "json_event",
+      "bytes": 9638
+    },
+    {
+      "path": "evidence/EV-SURI-004/syn-positive-eve-observation.json",
+      "sha256": "9e70fd98bcc060314cb762b5e22c2268a82d7e67bb51273e75a2ac66a7b41815",
+      "kind": "json_event",
+      "bytes": 12736
+    },
+    {
+      "path": "evidence/EV-SURI-004/diagnostic-eve-observation.json",
+      "sha256": "869f5b494eda6eacd65465b6587e30c9a335032671abc551ec76cfc9b62a9c58",
+      "kind": "json_event",
+      "bytes": 18633
+    },
+    {
+      "path": "evidence/EV-SURI-004/cooldown-proof.json",
+      "sha256": "ac3bc171c037257499c6460ecaf5b77d1c4330bf8508a693412910575e1788d4",
+      "kind": "json_event",
+      "bytes": 6331
+    },
+    {
+      "path": "evidence/EV-SNORT-004/native-validation.json",
+      "sha256": "cab78753c7c3d3eaefdb034acf9eaf557c259b0a0cdb3f05a8918942c4664b0f",
+      "kind": "json_event",
+      "bytes": 61913
+    },
+    {
+      "path": "evidence/EV-SNORT-004/pcap-eve-snort-join.json",
+      "sha256": "d8d833f13e6813ab3c42f940cdb85375bbf54398ddce0d8f3f977d24ec4196a7",
+      "kind": "json_event",
+      "bytes": 10330
+    },
+    {
+      "path": "evidence/EV-SNORT-004/version.stdout.txt",
+      "sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4",
+      "kind": "command_output",
+      "bytes": 591
+    },
+    {
+      "path": "evidence/EV-SNORT-004/daq-api.stdout.txt",
+      "sha256": "a50d6403fe8295f273a3df96d2c2f389adb3bf5dee5688c5dbf10e019ec8996d",
+      "kind": "command_output",
+      "bytes": 7
+    },
+    {
+      "path": "evidence/EV-SNORT-004/config-test.stdout.txt",
+      "sha256": "fb03c176ff1fd5106c893587c75b3bbe6e224e1a72795d4994ca1ccc979abe7a",
+      "kind": "command_output",
+      "bytes": 1317
+    },
+    {
+      "path": "evidence/EV-SNORT-004/syn-negative.stdout.txt",
+      "sha256": "3f5cb197c9bb507cfe30f9d0e425fc3bfb866be6fe913ab61d34229ba24be2d2",
+      "kind": "command_output",
+      "bytes": 2741
+    },
+    {
+      "path": "evidence/EV-SNORT-004/syn-positive.stdout.txt",
+      "sha256": "5f5e2a431982f48326b498ee7f090039d06325b835880cfade84a70dec2c6588",
+      "kind": "command_output",
+      "bytes": 2828
+    },
+    {
+      "path": "evidence/EV-SNORT-004/diagnostic.stdout.txt",
+      "sha256": "bf122a586fbd6f43734e53658df82b434e483ff178d3100d9624f14999ac797c",
+      "kind": "command_output",
+      "bytes": 2793
+    },
+    {
+      "path": "evidence/EV-WAZUH-004/post-change-health.json",
+      "sha256": "1ce6ac2fa41107c49314fd20c15d3f272938238e93597fd5c4de8470a84ad718",
+      "kind": "json_event",
+      "bytes": 5829
+    },
+    {
+      "path": "evidence/EV-WAZUH-005/agent-ca-applies.json",
+      "sha256": "eeea140b5c413ccb6db326728834b163618f0b5588232992219f27fe39490c36",
+      "kind": "json_event",
+      "bytes": 12740
+    },
+    {
+      "path": "evidence/EV-WAZUH-005/guest-tls-tests.json",
+      "sha256": "0f0f0ef860fce47b0590013cce33b27d6ff4ada07902fefc9dc918a83c8e2ec0",
+      "kind": "json_event",
+      "bytes": 5599
+    },
+    {
+      "path": "evidence/EV-WAZUH-005/effective-agent-config.json",
+      "sha256": "06d99079e2f0eabfba13e5f92cb91b809c2c0bb943976b8ea69e313d1c9accb0",
+      "kind": "json_event",
+      "bytes": 7835
+    },
+    {
+      "path": "evidence/EV-WAZUH-005/sensor-autostart.json",
+      "sha256": "a8792674a7a95c81da6d182c403ba84ee381239fd48dd0131c87ceca06faea2c",
+      "kind": "json_event",
+      "bytes": 6771
+    },
+    {
+      "path": "evidence/EV-E2E-004/native-process-observations.json",
+      "sha256": "104eb1773b239709c65bb82246232d718cd990594e4e16f860d8597092c7ec1c",
+      "kind": "json_event",
+      "bytes": 5208
+    }
+  ],
+  "root_canonical_writer_required": true,
+  "whole_proof_equivalence": "Projection sufficiency is manually reviewed gate by gate. JSON selection is not byte equality to original wrapper, nor a new runtime experiment. A canonical writer must update both path and SHA; never reuse the old wrapper hash for selected new bytes.",
+  "automatic_gate_promotion": false,
+  "global_release": "BLOCKED"
+}

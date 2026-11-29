@@ -1,0 +1,74 @@
+{
+  "result": "PASS",
+  "scope": "SAME_FRESH_SCENARIO_INDEXER_AND_DASHBOARD_DOCUMENTS_ONLY",
+  "data_provenance": "RUNTIME",
+  "run_id": "recon-ops-syn-pos-20261124-01",
+  "case": "syn-scan",
+  "source_sha256": "68a430b3bad22346e70eda203c26185d74f3caa4fcd81913116e0652b06b8405",
+  "matched_document_count": 1,
+  "indexer_dashboard_exact_documents_equal": true,
+  "full_ca_hostname_and_nondefault_password_verified": true,
+  "credentials_jwt_or_sessions_persisted": false,
+  "commands": [
+    {
+      "label": "fieldcaps",
+      "host": "localhost",
+      "port": 9200,
+      "path": "/wazuh-alerts-*/_field_caps?fields=id,agent.id,rule.id,data.alert.signature_id,data.flow_id,timestamp,full_log",
+      "method": "GET",
+      "client_certificate": false,
+      "peer_certificate_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+      "status": 200,
+      "response_bytes": 1347
+    },
+    {
+      "label": "indexer-1",
+      "host": "localhost",
+      "port": 9200,
+      "path": "/wazuh-alerts-*/_search",
+      "method": "POST",
+      "client_certificate": false,
+      "peer_certificate_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+      "status": 200,
+      "response_bytes": 1535
+    },
+    {
+      "label": "dashboard-1",
+      "host": "10.77.10.10",
+      "port": 443,
+      "path": "/api/console/proxy?path=wazuh-alerts-%2A%2F_search&method=POST",
+      "method": "POST",
+      "client_certificate": false,
+      "peer_certificate_der_sha256": "76dbbbcacc7535d4f887c3b90778ae1ae1fed5485d2556ce14f97c240373bea3",
+      "status": 200,
+      "response_bytes": 1531
+    }
+  ],
+  "recorded_at_utc": "2026-11-24T15:03:48.369818+00:00",
+  "limitation": "One bounded authorized Lab scenario event set only; no GUI/investigation/tuning/E2E/release acceptance",
+  "publication_form": "SELECTED_ORIGINAL_JSON_FIELDS_NOT_FULL_HTTP_RESPONSE",
+  "original_source": {
+    "path": "runtime/recon-validation-2026-11-24/indexed-trace-recon-ops-syn-pos-20261124-01-5af075a1/result.json",
+    "bytes": 5472,
+    "sha256": "646c7a850fde4d8890fb8c835e6e58851ab51c475c0a18a2fa8e1792deed6e90"
+  },
+  "source_field_paths": [
+    "result",
+    "scope",
+    "data_provenance",
+    "run_id",
+    "case",
+    "source_sha256",
+    "matched_document_count",
+    "indexer_dashboard_exact_documents_equal",
+    "full_ca_hostname_and_nondefault_password_verified",
+    "credentials_jwt_or_sessions_persisted",
+    "commands",
+    "recorded_at_utc",
+    "limitation"
+  ],
+  "full_log_and_document_reference": "evidence/EV-SIEM-003/selected-documents.json",
+  "full_log_and_raw_EVE_join_reference": "evidence/EV-SIEM-003/correlation.json",
+  "global_gates": "BLOCKED",
+  "account_role_or_live_AI_tool_acceptance": "NOT VERIFIED; this proof uses already measured operational APIs and does not grant least-privilege AI tool access"
+}

@@ -1,0 +1,88 @@
+--------------------------------------------------
+o")~   Snort++ 3.12.2.0
+--------------------------------------------------
+Loading /var/lib/soc-lab-recon-snort/recon-snort-20261124-03/snort-recon.lua:
+Loading snort_defaults.lua:
+Finished snort_defaults.lua:
+	output
+	ips
+	alert_json
+	event_filter
+	classifications
+	active
+	decode
+	hosts
+	alerts
+	daq
+	host_cache
+	host_tracker
+	network
+	packets
+	process
+	search_engine
+Finished /var/lib/soc-lab-recon-snort/recon-snort-20261124-03/snort-recon.lua:
+Loading ips.rules:
+Finished ips.rules:
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               1       2       0       2    /var/lib/soc-lab-recon-snort/recon-snort-20261124-03/snort-recon.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 2
+               text rules: 2
+            option chains: 2
+            chain headers: 2
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any       1       0       1       0
+   total       1       0       1       0
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /var/lib/soc-lab-recon/recon-ops-diag-20261124-01/capture.pcap
+-- [0] /var/lib/soc-lab-recon/recon-ops-diag-20261124-01/capture.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 1
+                 received: 6
+                 analyzed: 6
+                    allow: 6
+                 rx_bytes: 636
+--------------------------------------------------
+codec
+                    total: 6           	(100.000%)
+                      eth: 6           	(100.000%)
+                    icmp4: 6           	(100.000%)
+                     ipv4: 6           	(100.000%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+detection
+                 analyzed: 6
+               hard_evals: 6
+                   alerts: 3
+             total_alerts: 3
+                   logged: 3
+--------------------------------------------------
+ips_actions
+                    alert: 3
+--------------------------------------------------
+search_engine
+     non_qualified_events: 3
+         qualified_events: 3
+--------------------------------------------------
+stream
+     no_flow_no_inspector: 6
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.041771
+                 pkts/sec: 144
+o")~   Snort exiting

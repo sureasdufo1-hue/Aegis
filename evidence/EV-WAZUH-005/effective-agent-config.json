@@ -1,0 +1,252 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_NATIVE_AGENT_CLIENT_CONFIG_AND_EXISTING1514_RECONNECT_ONLY",
+  "data_provenance": "RUNTIME",
+  "before_sensor_reboot": {
+    "observed_utc": "2026-11-24T14:33:21.316229+00:00",
+    "agents_selected": [
+      {
+        "name": "soc-sensor",
+        "id": "001",
+        "status": "active",
+        "version": "Wazuh v4.14.7"
+      },
+      {
+        "name": "soc-victim",
+        "id": "002",
+        "status": "active",
+        "version": "Wazuh v4.14.7"
+      }
+    ],
+    "effective_enrollment_selected": [
+      {
+        "agent_id": "001",
+        "enabled": "yes",
+        "manager_address": "10.77.10.10",
+        "port": 1515,
+        "server_ca_path": null,
+        "server_ca_path_field_present": false,
+        "server_certificate_path": "/var/ossec/etc/enrollment-root-ca.pem",
+        "server_certificate_path_field_present": true,
+        "native_api_ca_field": "server_certificate_path",
+        "xml_ca_option": "server_ca_path"
+      },
+      {
+        "agent_id": "002",
+        "enabled": "yes",
+        "manager_address": "10.77.10.10",
+        "port": 1515,
+        "server_ca_path": null,
+        "server_ca_path_field_present": false,
+        "server_certificate_path": "/var/ossec/etc/enrollment-root-ca.pem",
+        "server_certificate_path_field_present": true,
+        "native_api_ca_field": "server_certificate_path",
+        "xml_ca_option": "server_ca_path"
+      }
+    ],
+    "registered_keys_before_metadata_only": {
+      "device": 2096,
+      "inode": 841038,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "link_count": 1,
+      "bytes": 168,
+      "sha256": "03b98eeda86d53ea83fc9e92337a8aedfd6eb017e73288ffd0e0cdbb932a763e",
+      "identities_without_keys": [
+        {
+          "id": "001",
+          "name": "soc-sensor"
+        },
+        {
+          "id": "002",
+          "name": "soc-victim"
+        }
+      ]
+    },
+    "registered_keys_after_metadata_only": {
+      "device": 2096,
+      "inode": 841038,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "link_count": 1,
+      "bytes": 168,
+      "sha256": "03b98eeda86d53ea83fc9e92337a8aedfd6eb017e73288ffd0e0cdbb932a763e",
+      "identities_without_keys": [
+        {
+          "id": "001",
+          "name": "soc-sensor"
+        },
+        {
+          "id": "002",
+          "name": "soc-victim"
+        }
+      ]
+    },
+    "requests": [
+      {
+        "path": "/security/user/authenticate?raw=true",
+        "method": "POST",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 404
+      },
+      {
+        "path": "/agents?select=id,name,status,version&limit=100",
+        "method": "GET",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 435,
+        "response_sha256": "d03dbc7dfc9d6c2efef63c162df132c590fe11c447b4c305f253a6cf61000e24"
+      },
+      {
+        "path": "/agents/001/config/agent/client",
+        "method": "GET",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 661,
+        "response_sha256": "d678b35886708160da15a4234e8d4b69270569b55280fd4aec7508f3ae2c07f4"
+      },
+      {
+        "path": "/agents/002/config/agent/client",
+        "method": "GET",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 582,
+        "response_sha256": "1c74eda645fc0571018145edf22ab246fc7bfe90749c9968cc534af15ef6081a"
+      }
+    ]
+  },
+  "after_sensor_reboot": {
+    "observed_utc": "2026-11-24T14:49:22.968566+00:00",
+    "agents_selected": [
+      {
+        "name": "soc-sensor",
+        "id": "001",
+        "status": "active",
+        "version": "Wazuh v4.14.7"
+      },
+      {
+        "name": "soc-victim",
+        "id": "002",
+        "status": "active",
+        "version": "Wazuh v4.14.7"
+      }
+    ],
+    "effective_enrollment_selected": [
+      {
+        "agent_id": "001",
+        "enabled": "yes",
+        "manager_address": "10.77.10.10",
+        "port": 1515,
+        "server_ca_path": null,
+        "server_ca_path_field_present": false,
+        "server_certificate_path": "/var/ossec/etc/enrollment-root-ca.pem",
+        "server_certificate_path_field_present": true,
+        "native_api_ca_field": "server_certificate_path",
+        "xml_ca_option": "server_ca_path"
+      },
+      {
+        "agent_id": "002",
+        "enabled": "yes",
+        "manager_address": "10.77.10.10",
+        "port": 1515,
+        "server_ca_path": null,
+        "server_ca_path_field_present": false,
+        "server_certificate_path": "/var/ossec/etc/enrollment-root-ca.pem",
+        "server_certificate_path_field_present": true,
+        "native_api_ca_field": "server_certificate_path",
+        "xml_ca_option": "server_ca_path"
+      }
+    ],
+    "registered_keys_before_metadata_only": {
+      "device": 2096,
+      "inode": 841038,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "link_count": 1,
+      "bytes": 168,
+      "sha256": "03b98eeda86d53ea83fc9e92337a8aedfd6eb017e73288ffd0e0cdbb932a763e",
+      "identities_without_keys": [
+        {
+          "id": "001",
+          "name": "soc-sensor"
+        },
+        {
+          "id": "002",
+          "name": "soc-victim"
+        }
+      ]
+    },
+    "registered_keys_after_metadata_only": {
+      "device": 2096,
+      "inode": 841038,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "link_count": 1,
+      "bytes": 168,
+      "sha256": "03b98eeda86d53ea83fc9e92337a8aedfd6eb017e73288ffd0e0cdbb932a763e",
+      "identities_without_keys": [
+        {
+          "id": "001",
+          "name": "soc-sensor"
+        },
+        {
+          "id": "002",
+          "name": "soc-victim"
+        }
+      ]
+    },
+    "requests": [
+      {
+        "path": "/security/user/authenticate?raw=true",
+        "method": "POST",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 404
+      },
+      {
+        "path": "/agents?select=id,name,status,version&limit=100",
+        "method": "GET",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 435,
+        "response_sha256": "d03dbc7dfc9d6c2efef63c162df132c590fe11c447b4c305f253a6cf61000e24"
+      },
+      {
+        "path": "/agents/001/config/agent/client",
+        "method": "GET",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 661,
+        "response_sha256": "d678b35886708160da15a4234e8d4b69270569b55280fd4aec7508f3ae2c07f4"
+      },
+      {
+        "path": "/agents/002/config/agent/client",
+        "method": "GET",
+        "http_status": 200,
+        "full_ca_hostname_leaf_verified": true,
+        "response_bytes": 582,
+        "response_sha256": "1c74eda645fc0571018145edf22ab246fc7bfe90749c9968cc534af15ef6081a"
+      }
+    ]
+  },
+  "official_source_mapping": {
+    "result": "PASS",
+    "scope": "OFFICIAL_PINNED_4_14_7_SOURCE_MAPPING_ONLY_NOT_RUNTIME_CONFIG",
+    "url": "https://raw.githubusercontent.com/wazuh/wazuh/v4.14.7/src/client-agent/config.c",
+    "file": "client-agent-config.c",
+    "sha256": "d33a6907a4905a12b38254174b0bcb0b1d4f6f7c241cbaedae9a481ff06e679d",
+    "bytes": 10488,
+    "mapping": {
+      "XML_option": "server_ca_path",
+      "parsed_member": "cert_cfg->ca_cert",
+      "native_API_field": "server_certificate_path"
+    },
+    "actual_native_API_value": "NOT VERIFIED by source inspection"
+  },
+  "fresh_eve_or_registration": "NOT VERIFIED by active/config API observations"
+}

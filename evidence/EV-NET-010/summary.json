@@ -1,0 +1,500 @@
+{
+  "evidence_id": "EV-NET-010",
+  "data_provenance": "RUNTIME",
+  "result": "PASS",
+  "scope": "Canonical endpoint addresses, host management move and canonical-baseline specified firewall tests only",
+  "generated_at": "2026-11-24T14:40:26.527251+09:00",
+  "project_status": "IMPLEMENTATION IN PROGRESS",
+  "endpoint_results": [
+    {
+      "role": "attacker",
+      "result": "PASS",
+      "scope": "canonical address and fresh gateway-origin SSH, not passive visibility",
+      "interface": "eth0",
+      "mac": "00:0c:29:56:f4:4e",
+      "before_ipv4": [
+        "10.77.20.50/24"
+      ],
+      "observed_ipv4": [
+        "10.77.20.20/24"
+      ],
+      "observed_at": "2026-11-24T13:13:52.361425+09:00",
+      "default_gateway": "10.77.20.1",
+      "phase": "finalized",
+      "armed": false,
+      "timer_fired": false,
+      "source_candidate_sha256": "658efd649883a4e64e5bf1383f6e727581a44a2d917c10ce75a205414b6f882b",
+      "source_original_sha256": "fa2783e8e33bc28ce8e476583bd4dc701c0445c9956c4d5919891894cded2493",
+      "network_snapshot_semantics": "state.network is preserved BEFORE data; observed_ipv4 comes from actual final ip command output",
+      "fresh_ssh": {
+        "source": "10.77.20.1",
+        "destination": "10.77.20.20",
+        "port": 22,
+        "proof_source": "runtime/vmware-canonical-2026-11-24/attacker-fresh-ssh-proof.json"
+      }
+    },
+    {
+      "role": "victim",
+      "result": "PASS",
+      "scope": "canonical address and fresh gateway-origin SSH, not passive visibility",
+      "interface": "ens33",
+      "mac": "00:0c:29:92:fa:65",
+      "before_ipv4": [
+        "10.77.30.100/24"
+      ],
+      "observed_ipv4": [
+        "10.77.30.20/24"
+      ],
+      "observed_at": "2026-11-24T13:58:26.327623+09:00",
+      "default_gateway": "10.77.30.1",
+      "phase": "finalized",
+      "armed": false,
+      "timer_fired": false,
+      "source_candidate_sha256": "18be3c0b9ad8691339447f1d4182fde68f765373e38122f9cc210abe0a572c19",
+      "source_original_sha256": "dbe2eff14cba36e11e782d8e2e6d678cb750531c910b6eab014b7a7f4db7cbfe",
+      "network_snapshot_semantics": "state.network is preserved BEFORE data; observed_ipv4 comes from actual final ip command output",
+      "fresh_ssh": {
+        "source": "10.77.30.1",
+        "destination": "10.77.30.20",
+        "port": 22,
+        "proof_source": "runtime/vmware-canonical-2026-11-24/victim-r03-fresh-ssh-proof.json"
+      }
+    }
+  ],
+  "host_management": {
+    "result": "PASS",
+    "phase": "finalized",
+    "completed_at": "2026-11-24T14:26:21.0634252+09:00",
+    "elapsed_seconds": 166.9881786,
+    "owners": [
+      {
+        "Store": "PersistentStore",
+        "Index": 10,
+        "IP": "10.77.10.10",
+        "Prefix": 24,
+        "State": "Invalid",
+        "Origin": "Manual"
+      },
+      {
+        "Store": "ActiveStore",
+        "Index": 10,
+        "IP": "10.77.10.10",
+        "Prefix": 24,
+        "State": "Preferred",
+        "Origin": "Manual"
+      }
+    ],
+    "return_routes": [
+      {
+        "Store": "PersistentStore",
+        "Index": 10,
+        "Prefix": "10.77.30.0/24",
+        "NextHop": "10.77.10.1",
+        "Metric": 50,
+        "Protocol": "NetMgmt"
+      },
+      {
+        "Store": "PersistentStore",
+        "Index": 10,
+        "Prefix": "10.77.20.0/24",
+        "NextHop": "10.77.10.1",
+        "Metric": 50,
+        "Protocol": "NetMgmt"
+      },
+      {
+        "Store": "ActiveStore",
+        "Index": 10,
+        "Prefix": "10.77.30.0/24",
+        "NextHop": "10.77.10.1",
+        "Metric": 50,
+        "Protocol": "NetMgmt"
+      },
+      {
+        "Store": "ActiveStore",
+        "Index": 10,
+        "Prefix": "10.77.20.0/24",
+        "NextHop": "10.77.10.1",
+        "Metric": 50,
+        "Protocol": "NetMgmt"
+      }
+    ],
+    "source_bound_ssh": [
+      {
+        "role": "gateway",
+        "source": "10.77.10.10",
+        "destination": "10.77.10.1",
+        "port": 22,
+        "result": "PASS",
+        "transport_exit": 0
+      },
+      {
+        "role": "sensor",
+        "source": "10.77.10.10",
+        "destination": "10.77.10.20",
+        "port": 22,
+        "result": "PASS",
+        "transport_exit": 0
+      }
+    ],
+    "network_tests": [
+      {
+        "role": "sensor",
+        "source": "10.77.10.20",
+        "destination": "10.77.10.10",
+        "port": 1514,
+        "result": "PASS",
+        "marker_received": true,
+        "observed_at": "2026-11-24T14:25:49.749057+09:00"
+      },
+      {
+        "role": "sensor",
+        "source": "10.77.10.20",
+        "destination": "10.77.10.10",
+        "port": 1515,
+        "result": "PASS",
+        "marker_received": true,
+        "observed_at": "2026-11-24T14:25:49.749057+09:00"
+      },
+      {
+        "role": "victim",
+        "source": "10.77.30.20",
+        "destination": "10.77.10.10",
+        "port": 1514,
+        "result": "PASS",
+        "marker_received": true,
+        "observed_at": "2026-11-24T14:25:47.651560+09:00"
+      },
+      {
+        "role": "victim",
+        "source": "10.77.30.20",
+        "destination": "10.77.10.10",
+        "port": 1515,
+        "result": "PASS",
+        "marker_received": true,
+        "observed_at": "2026-11-24T14:25:47.651560+09:00"
+      }
+    ],
+    "accepted_connections_total": 7,
+    "retained_inbound_policy": {
+      "interface": "VMware Network Adapter VMnet10",
+      "local_address": "10.77.10.10",
+      "remote_addresses": [
+        "10.77.10.20",
+        "10.77.30.20"
+      ],
+      "protocol": "TCP",
+      "local_ports": [
+        1514,
+        1515
+      ],
+      "scope": "exact owned rule filter validation by finalized helper; not all Windows effective policy"
+    },
+    "retired_source_native_ipv4": [
+      {
+        "Store": "ActiveStore",
+        "Index": 65,
+        "IP": "169.254.154.171",
+        "Prefix": 16,
+        "State": "Preferred",
+        "Origin": "WellKnown"
+      }
+    ],
+    "temporary_listeners": "closed by helper finalization; no independent post-exit socket inventory in this evidence",
+    "wazuh_integration": "BLOCKED",
+    "runtime_gate": "BLOCKED"
+  },
+  "canonical_firewall_snapshot": {
+    "result": "PASS",
+    "scope": "canonical final baseline policy application, persistence guard, fresh SSH, specified seven management denials and Lab connectivity only",
+    "finalized_at": "2026-11-24T14:29:58.521637+09:00",
+    "phase": "finalized",
+    "armed": false,
+    "policy_sha256": "894d80d4ad957defb3d8e227a87f6b23a56bb8cbe2dfe063f2c5900e8b9dd2ab",
+    "external_proof_sha256": "8cd6fcb335f799b7b8dafd8377640659abf10ce60562c7eb763e9c3d927052fa",
+    "confirmation_tag_sha256": "7466dd04410168530b02349d1c79230a85c1536676b4413f4282640d37e4dcf7",
+    "confirmation_link": "confirmation tag SHA hashes KIND:RUN:artifactSHA; tag suffix separately equals external proof file SHA",
+    "owned_units_after": {
+      ".service": {
+        "ActiveState": "inactive",
+        "ExecMainStartTimestampMonotonic": "0",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "SubState": "dead"
+      },
+      ".timer": {
+        "ActiveState": "inactive",
+        "LoadState": "not-found",
+        "SubState": "dead"
+      }
+    },
+    "negative_probes": [
+      {
+        "role": "attacker",
+        "target": "10.77.10.1",
+        "port": 22,
+        "observed": "TimeoutError",
+        "observed_at": "2026-11-24T14:28:46.435799+09:00"
+      },
+      {
+        "role": "attacker",
+        "target": "10.77.10.20",
+        "port": 22,
+        "observed": "TimeoutError",
+        "observed_at": "2026-11-24T14:28:46.435799+09:00"
+      },
+      {
+        "role": "attacker",
+        "target": "10.77.10.10",
+        "port": 1514,
+        "observed": "TimeoutError",
+        "observed_at": "2026-11-24T14:28:46.435799+09:00"
+      },
+      {
+        "role": "victim",
+        "target": "10.77.10.1",
+        "port": 22,
+        "observed": "TimeoutError",
+        "observed_at": "2026-11-24T14:28:49.185732+09:00"
+      },
+      {
+        "role": "victim",
+        "target": "10.77.10.20",
+        "port": 22,
+        "observed": "TimeoutError",
+        "observed_at": "2026-11-24T14:28:49.185732+09:00"
+      },
+      {
+        "role": "victim",
+        "target": "10.77.10.30",
+        "port": 1514,
+        "observed": "TimeoutError",
+        "observed_at": "2026-11-24T14:28:49.185732+09:00"
+      },
+      {
+        "role": "victim",
+        "target": "10.77.10.10",
+        "port": 22,
+        "observed": "TimeoutError",
+        "observed_at": "2026-11-24T14:28:49.185732+09:00"
+      }
+    ],
+    "counter_before": {
+      "deny_attack_router_mgmt": 0,
+      "deny_victim_router_mgmt": 0,
+      "allow_canonical_admin_ssh": 1,
+      "deny_attack_forward_mgmt": 0,
+      "allow_baseline_agent": 0,
+      "deny_victim_forward_mgmt": 10,
+      "allow_lab_icmp": 0
+    },
+    "counter_after": {
+      "deny_attack_router_mgmt": 2,
+      "deny_victim_router_mgmt": 2,
+      "allow_canonical_admin_ssh": 2,
+      "deny_attack_forward_mgmt": 4,
+      "allow_baseline_agent": 0,
+      "deny_victim_forward_mgmt": 17,
+      "allow_lab_icmp": 0
+    },
+    "counter_delta": {
+      "deny_attack_router_mgmt": 2,
+      "deny_victim_router_mgmt": 2,
+      "allow_canonical_admin_ssh": 1,
+      "deny_attack_forward_mgmt": 4,
+      "allow_baseline_agent": 0,
+      "deny_victim_forward_mgmt": 7,
+      "allow_lab_icmp": 0
+    },
+    "counter_scope": "Shared before/after window; retransmissions/background may contribute; no one-packet-per-probe claim",
+    "lab": {
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "ping_transmitted": 3,
+      "ping_received": 3,
+      "tcp_port": 22,
+      "tcp_new_connection": "PASS",
+      "passive_capture": false
+    },
+    "web_mode": "Later ADR-014 ONLINE policy changes are a separate observation/acceptance; this source snapshot is not their current-mode proof"
+  },
+  "history": [
+    {
+      "attempt": "Attacker original verifier",
+      "result": "BLOCKED",
+      "actual": "Applied canonical address; routes4 expected-list order caused verifier rejection, then empty systemctl jobs JSON handling also failed",
+      "subsequent_result": "PASS",
+      "configuration_reapplied": false,
+      "deadline_extended": false,
+      "final_phase": "finalized",
+      "raw_failures_preserved": true
+    },
+    {
+      "attempt": "Victim R02",
+      "result": "FAIL",
+      "scope": "automatic rollback",
+      "actual": "FAIL",
+      "subsequent_metadata_recovery": "PASS",
+      "fresh_old_address_ssh": "PASS",
+      "retired_phase": "rolled-back-after-metadata-recovery",
+      "native_reference_gid": 998,
+      "note": "R02 automatic rollback failure remains FAIL; later recovery and R03 success do not rewrite it"
+    },
+    {
+      "attempt": "Victim R03",
+      "result": "PASS",
+      "phase": "finalized",
+      "armed": false,
+      "source_uid": 0,
+      "source_gid": 0,
+      "generated_unit_gid": 998,
+      "note": "Native systemd-network ownership/reference and metadata accounted for; actual canonical address from final ip output"
+    },
+    {
+      "attempt": "Host03",
+      "result": "BLOCKED",
+      "phase_at_failure": "staged",
+      "apply_mutation_started": false,
+      "raw_ip_route_differences": 0,
+      "rollback_result": "BLOCKED",
+      "cause": "Windows PowerShell 5.1 JSON array roundtrip compared collection objects, despite identical raw keys",
+      "note": "Pre-write false positive; source records unchanged, rollback BLOCKED is preserved"
+    },
+    {
+      "attempt": "Host04",
+      "result": "BLOCKED",
+      "rollback_result": "PASS",
+      "rollback_errors": [],
+      "actual_native_side_effect": "retired source65 generated ActiveStore 169.254.154.171/16 WellKnown Tentative APIPA",
+      "protected_ip_added": [
+        "ActiveStore|65|169.254.154.171|16|IPv4|False|WellKnown"
+      ],
+      "protected_route_added": [],
+      "note": "Address move had occurred; narrow guard refused APIPA and exact rollback passed"
+    },
+    {
+      "attempt": "Host05",
+      "result": "PASS",
+      "phase": "finalized",
+      "note": "Only exact observed native APIPA/derived route side effects admitted under owned move guards; no autoconfiguration disable or APIPA deletion"
+    }
+  ],
+  "gates": {
+    "GATE-NET-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED",
+    "GATE-WAZUH-01": "BLOCKED",
+    "GATE-SIEM-01": "BLOCKED"
+  },
+  "limitations": [
+    "No measured victim/monitor third-party unicast PCAP in this evidence",
+    "No IDS detection or SIEM integration acceptance",
+    "No automatic timer expiry, reboot persistence, or long-term losslessness acceptance",
+    "No current ADR-014 WEB mode acceptance inherited from canonical snapshot",
+    "Raw host/network inventories and transport stdout remain ignored/private; only scoped sanitized values copied"
+  ],
+  "sources": [
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/attacker-apply-report.json",
+      "sha256": "63f70c76e3c03bbb0cc54392b06231de007e9ee26aa5ef7501e612cb18666807",
+      "bytes": 22032
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/attacker-audit-report.json",
+      "sha256": "0cd69dc9e57da690741ba7511dc5f3504e7e34606f12bab053138f2ff781739b",
+      "bytes": 346
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/attacker-complete-report.json",
+      "sha256": "4fe39a3a1a41a227098782268dcf8639c4b9d72859da8c6fbb3571ffeda06648",
+      "bytes": 38606
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/attacker-fresh-ssh-proof.json",
+      "sha256": "175cb413cdbb2ed1a30b1a2228fb9608a2046abbc88c330e3597099f41fdbeaa",
+      "bytes": 226
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/victim-recovered-retirement-report.json",
+      "sha256": "0103c9aebcb357eb665b17bb8f2799702b7f3eeddf12462448dcb6b290379cd3",
+      "bytes": 12408
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/victim-r03-finalize-report.json",
+      "sha256": "51e3a5ba90f2fb097baaf32e4ee8ba38089a02a695fda79fa679f8cb65f2df95",
+      "bytes": 20586
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/victim-r03-fresh-ssh-proof.json",
+      "sha256": "bd5e5934b8a2617f9656f9ed7655f10f9439770d6bcf73e68cf216c8943523e9",
+      "bytes": 257
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-03/host-run-03/result.json",
+      "sha256": "03584fc142d1b2430365d42316facf419e3645abb8deb71bf32654425100fcdc",
+      "bytes": 176870
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-03/host-run-03/first-mismatch.json",
+      "sha256": "4ab79504c64af12cb99189622487941c5e912b22a38b644f0740e33b5965c6db",
+      "bytes": 130077
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-04/host-run-04/result.json",
+      "sha256": "e9a79da2004e8c22fd703b2ef2bebd34cc8452d14702df5ec776989942f6d0e2",
+      "bytes": 205190
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-04/host-run-04/first-mismatch.json",
+      "sha256": "5bd3fa5511b0ac027a3a843b94add27caba79606def692e3db998bdc8bce872b",
+      "bytes": 109424
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-05/host-management-step.ps1",
+      "sha256": "bfd446267e43c00b4121b7ef1329027c17558dc3e0efbb8ac12448a5da5e7621",
+      "bytes": 35672
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-05/host-run-05/result.json",
+      "sha256": "0514d058d5377ece647be305b0a2c47c8835910e5b55332e9fac8e7699e8cdc6",
+      "bytes": 135108
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-05/host-run-05/source-bound-ssh.json",
+      "sha256": "8822fb1f5be893375ff029fa0db257ab3e5e2eeae1c5a32d92de80fb56af82f8",
+      "bytes": 1598
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-05/host-run-05/management-network.json",
+      "sha256": "4c321d4ac1ee337331f98f074904352462fa65126b124890ddb68097fc0dd900",
+      "bytes": 3329
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/host-helper-run-05/host-run-05/native-source-apipa.json",
+      "sha256": "3f28421f2bd9c0494be0aff6aa2c2a27ac66b8e24b0ef0dc936fb2810fc6ef2e",
+      "bytes": 53422
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/canonical-final-proof.json",
+      "sha256": "8cd6fcb335f799b7b8dafd8377640659abf10ce60562c7eb763e9c3d927052fa",
+      "bytes": 4070
+    },
+    {
+      "path": "runtime/vmware-canonical-2026-11-24/gateway-final.nft",
+      "sha256": "894d80d4ad957defb3d8e227a87f6b23a56bb8cbe2dfe063f2c5900e8b9dd2ab",
+      "bytes": 8722
+    },
+    {
+      "path": "runtime/vmware-web-2026-11-24/gateway-final.json",
+      "sha256": "0340715db0bf749024aa362031009861593221621657a2f9635c7658a93e6f2f",
+      "bytes": 375960
+    },
+    {
+      "path": "runtime/vmware-web-2026-11-24/gateway-finalize.json",
+      "sha256": "afa35b03fb3a774f12f0351d7f5224b8dfeeb886418b363160177a0c65341e47",
+      "bytes": 380563
+    }
+  ],
+  "git": {
+    "base_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  }
+}

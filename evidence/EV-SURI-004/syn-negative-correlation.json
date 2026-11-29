@@ -1,0 +1,130 @@
+{
+  "result": "PASS",
+  "scope": "ONE_DIRECTIONAL_CAPTURE_CASE_TO_NEW_LIVE_EVE_EXACT_PACKET_CORRELATION_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "inputs": {
+    "sensor": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\sensor.json",
+      "bytes": 38891,
+      "sha256": "d46803bf1995f0123506d3fe80787e2da7b1ef18c8092af9fbb5186a5a4fd1ab"
+    },
+    "victim": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\victim.json",
+      "bytes": 34631,
+      "sha256": "43cdc65fbeaa6ebdc338f5e36847060e529db1a5372fa8243ce20a3ecfca6348"
+    },
+    "probe": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\probe.json",
+      "bytes": 8290,
+      "sha256": "d3f2be71a4698c894e71403d144b891666c562d737cc140b9c68ff8618367e22"
+    },
+    "comparison": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\comparison.json",
+      "bytes": 15085,
+      "sha256": "b3b7a39a9779589a8e569f69a87336ed48c889ffb75573cc30fac6241b9fb5c4"
+    },
+    "supervisor": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\supervisor.json",
+      "bytes": 7196,
+      "sha256": "14e00c626687165e3aab6ca534b34b8643637d8566b125c4dd77061b06d29daf"
+    },
+    "ready": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\ready-proof.json",
+      "bytes": 1066,
+      "sha256": "6f3f2bb956b37abef16aa57fe496a1c7aba844b82a19b68bf5c6ecec88d963f3"
+    },
+    "external_fw_proof": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\recon-postboot-prep-01\\formal-admission-01.json",
+      "bytes": 4550,
+      "sha256": "9c481ac3d0569a7dc2a95be796c8e3b3cf1842c4dab393e9d510e2c5e1bb0f7e"
+    },
+    "eve_wrapper": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\formal-eve-syn-negative-inner-01.json",
+      "bytes": 9374,
+      "sha256": "f98dca6edd81ce6d86a0fcfe25acfc8faa9db35632c5157de62ce1d539c3e74f"
+    }
+  },
+  "case": "syn-negative",
+  "scenario": {
+    "run_id": "recon-ops-syn-neg-20261124-01",
+    "kind": "syn",
+    "icmp_id": 49620,
+    "marker": "534f432d4f50532d4e45472d30303031",
+    "source_port_base": 45520,
+    "ip_id_base": 55520,
+    "tcp_count": 2,
+    "fw_proof_sha256": "9c481ac3d0569a7dc2a95be796c8e3b3cf1842c4dab393e9d510e2c5e1bb0f7e"
+  },
+  "selected_sid": 9000005,
+  "selected_revision": 1,
+  "expected_alert_count": 0,
+  "actual_alert_count": 0,
+  "primary_probe_count": 2,
+  "matched_packets": [],
+  "engine": {
+    "pid": 1312,
+    "process_start_ticks": 1872,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "selected_raw_eve_lines": [],
+  "sensor_original": {
+    "path": "/var/lib/soc-lab-recon/recon-ops-syn-neg-20261124-01/capture.pcap",
+    "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+    "bytes": 480
+  },
+  "victim_original": {
+    "path": "/var/lib/soc-lab-recon/recon-ops-syn-neg-20261124-01/capture.pcap",
+    "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+    "bytes": 328
+  },
+  "capture_direction_contract": {
+    "sensor": "BIDIRECTIONAL_ALL_WIRE_RECORDS",
+    "victim": "INGRESS_ONLY_ALL_ORIGINAL_RECORDS"
+  },
+  "directional_comparison": {
+    "victim": "ALL_INGRESS_RECORDS",
+    "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+    "victim_ingress_frames": 4,
+    "sensor_ingress_frames": 4,
+    "sensor_reverse_frames_preserved": 2,
+    "whole_frame_multiset_equal": true,
+    "all_records_both_original_pcaps_checksum_verified": true,
+    "total_network_packet_loss": "NOT VERIFIED"
+  },
+  "supervisor_timing_verified": true,
+  "capture_comparison_reverified": true,
+  "range_summary": {
+    "range_start": 223455406,
+    "range_end": 223633311,
+    "range_bytes": 177905,
+    "range_sha256": "ebea2a9d1f77c3da532bd52d51c0b9fb9b225e0a8fa6d87fa99c8a6802d9fb3d",
+    "all_complete_lines": 25,
+    "foreign_lines_not_exported": 25,
+    "checkpoint_sha256": "538f7b0eed5f62aa91cdc24ab2bb9f02b1c087487f385ef5aa3ee1a8222ec256",
+    "range_observed_at_utc": "2026-11-24T14:56:06.143990+00:00"
+  },
+  "whole_range_sha256_independently_recomputed": false,
+  "limitation": "Victim ingress-only originals match the exact request-direction Sensor subset including kernel RST; all Sensor reverse wire records remain preserved/checksum-verified and total network packet loss is NOT VERIFIED. Only selected actual EVE raw lines and exact original packet bytes were independently joined; foreign EVE rows were not exported or rehashed. No Nmap identity, open service, compromise, SIEM, tuning or global release acceptance.",
+  "verified_at_utc": "2026-11-24T14:56:08.374763+00:00"
+}

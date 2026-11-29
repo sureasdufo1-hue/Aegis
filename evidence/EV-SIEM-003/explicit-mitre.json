@@ -1,0 +1,245 @@
+{
+  "result": "PASS",
+  "scope": "EXPLICIT_ACTUAL_RULE_MITRE_ON_EXACT_SAME_DOCS_FROM_BOTH_APIS_ONLY",
+  "data_provenance": "RUNTIME",
+  "proofs": [
+    {
+      "case": "syn-scan",
+      "expected_mitre_ids": [
+        "T1046"
+      ],
+      "accepted_indexed_proof_sha256": "646c7a850fde4d8890fb8c835e6e58851ab51c475c0a18a2fa8e1792deed6e90",
+      "source_sha256": "541a671efbfdb21e93a889babcf6e732b3cf052bc22e61b0f0f2eac0d8a9b5ce",
+      "exact_document_count": 1,
+      "documents": [
+        {
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "2mITDqIBdv-_rbnY2yEh",
+          "manager_alert_id": "1795532506.1842138",
+          "rule_id": "100101",
+          "rule_level": 6,
+          "mitre": {
+            "technique": [
+              "Network Service Discovery"
+            ],
+            "id": [
+              "T1046"
+            ],
+            "tactic": [
+              "Discovery"
+            ]
+          },
+          "mitre_field_present": true,
+          "sid": "9000005",
+          "full_log_utf8_sha256": "2464889d090a5711cf7d44706ca4bbe0d008c98f3b1cc8363adafe27b12eeb54"
+        }
+      ],
+      "indexer_dashboard_exact_metadata_equal": true,
+      "query": {
+        "size": 2,
+        "track_total_hits": true,
+        "_source": [
+          "id",
+          "agent.id",
+          "agent.name",
+          "rule.id",
+          "rule.level",
+          "timestamp",
+          "full_log",
+          "data.alert.signature_id",
+          "data.flow_id",
+          "rule.mitre"
+        ],
+        "query": {
+          "bool": {
+            "filter": [
+              {
+                "terms": {
+                  "id": [
+                    "1795532506.1842138"
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "agent.id": "001"
+                }
+              },
+              {
+                "term": {
+                  "rule.id": "100101"
+                }
+              },
+              {
+                "term": {
+                  "data.alert.signature_id": "9000005"
+                }
+              },
+              {
+                "range": {
+                  "timestamp": {
+                    "gte": 1795532505950,
+                    "lte": 1795532507950,
+                    "format": "epoch_millis"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "queries": [
+        {
+          "label": "current-indexer-mitre",
+          "host": "localhost",
+          "port": 9200,
+          "method": "POST",
+          "path": "/wazuh-alerts-*/_search",
+          "client_certificate": false,
+          "peer_certificate_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+          "status": 200,
+          "response_bytes": 1624
+        },
+        {
+          "label": "current-dashboard-mitre",
+          "host": "10.77.10.10",
+          "port": 443,
+          "method": "POST",
+          "path": "/api/console/proxy?path=wazuh-alerts-%2A%2F_search&method=POST",
+          "client_certificate": false,
+          "peer_certificate_der_sha256": "76dbbbcacc7535d4f887c3b90778ae1ae1fed5485d2556ce14f97c240373bea3",
+          "status": 200,
+          "response_bytes": 1621
+        }
+      ],
+      "observed_at_utc": "2026-11-24T15:09:59.833474+00:00",
+      "mitre_scope": "Explicitly requested actual rule.mitre from both APIs; absence is not inferred from the original projection"
+    },
+    {
+      "case": "diagnostic-tuned",
+      "expected_mitre_ids": [],
+      "accepted_indexed_proof_sha256": "594b4e0c499682b68f748bad4314d3c2250af21f55a56edb8c586616dd45ebdc",
+      "source_sha256": "541a671efbfdb21e93a889babcf6e732b3cf052bc22e61b0f0f2eac0d8a9b5ce",
+      "exact_document_count": 3,
+      "documents": [
+        {
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "BGIXDqIBdv-_rbnYYSJy",
+          "manager_alert_id": "1795532741.1870227",
+          "rule_id": "100121",
+          "rule_level": 3,
+          "mitre": null,
+          "mitre_field_present": false,
+          "sid": "9000020",
+          "full_log_utf8_sha256": "de393c20b891c62ba66ca14895b75cad6a268f8f901d1d646cffd402db697ba4"
+        },
+        {
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "AWIXDqIBdv-_rbnYXSKV",
+          "manager_alert_id": "1795532739.1865854",
+          "rule_id": "100121",
+          "rule_level": 3,
+          "mitre": null,
+          "mitre_field_present": false,
+          "sid": "9000020",
+          "full_log_utf8_sha256": "d240f7ad53a3dbc67d47687f15859a6c81f8e3626e8efdfb0a8b587fa72668e9"
+        },
+        {
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "BWIXDqIBdv-_rbnYYSJy",
+          "manager_alert_id": "1795532741.1872339",
+          "rule_id": "100121",
+          "rule_level": 3,
+          "mitre": null,
+          "mitre_field_present": false,
+          "sid": "9000020",
+          "full_log_utf8_sha256": "e3662c316c988ff7fd1aa35ea90b24158e50fc686ab9f0bff76baa825d8f2f05"
+        }
+      ],
+      "indexer_dashboard_exact_metadata_equal": true,
+      "query": {
+        "size": 4,
+        "track_total_hits": true,
+        "_source": [
+          "id",
+          "agent.id",
+          "agent.name",
+          "rule.id",
+          "rule.level",
+          "timestamp",
+          "full_log",
+          "data.alert.signature_id",
+          "data.flow_id",
+          "rule.mitre"
+        ],
+        "query": {
+          "bool": {
+            "filter": [
+              {
+                "terms": {
+                  "id": [
+                    "1795532739.1865854",
+                    "1795532741.1870227",
+                    "1795532741.1872339"
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "agent.id": "001"
+                }
+              },
+              {
+                "term": {
+                  "rule.id": "100121"
+                }
+              },
+              {
+                "term": {
+                  "data.alert.signature_id": "9000020"
+                }
+              },
+              {
+                "range": {
+                  "timestamp": {
+                    "gte": 1795532738049,
+                    "lte": 1795532742046,
+                    "format": "epoch_millis"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "queries": [
+        {
+          "label": "current-indexer-mitre",
+          "host": "localhost",
+          "port": 9200,
+          "method": "POST",
+          "path": "/wazuh-alerts-*/_search",
+          "client_certificate": false,
+          "peer_certificate_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+          "status": 200,
+          "response_bytes": 4226
+        },
+        {
+          "label": "current-dashboard-mitre",
+          "host": "10.77.10.10",
+          "port": 443,
+          "method": "POST",
+          "path": "/api/console/proxy?path=wazuh-alerts-%2A%2F_search&method=POST",
+          "client_certificate": false,
+          "peer_certificate_der_sha256": "76dbbbcacc7535d4f887c3b90778ae1ae1fed5485d2556ce14f97c240373bea3",
+          "status": 200,
+          "response_bytes": 4219
+        }
+      ],
+      "observed_at_utc": "2026-11-24T15:09:59.773399+00:00",
+      "mitre_scope": "Explicitly requested actual rule.mitre from both APIs; absence is not inferred from the original projection"
+    }
+  ],
+  "absence_is_not_inferred_from_original_projection": true,
+  "global_gates": "BLOCKED"
+}

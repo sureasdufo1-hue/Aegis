@@ -1,0 +1,4048 @@
+{
+  "result": "PASS",
+  "scope": "BASELINE_ACTUAL_APPEND_AND_READY_ENGINE_ONLY",
+  "data_provenance": "RUNTIME",
+  "engine_at_test": {
+    "pid": 121429,
+    "process_start_ticks": 85324250,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "source": {
+    "bytes": 380326,
+    "sha256": "3a1f82f35fe291a8ba27d2ef5c238e616058e5ad3895a7ca615f305437c60902"
+  },
+  "actual_commands": [
+    {
+      "argv": [
+        "systemctl",
+        "list-jobs",
+        "--no-legend",
+        "--no-pager",
+        "--plain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-V"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2e82f44e11cb38705bd6027b1b7d53e88495d7c46dc40149acd4b7d2b6cd3f0c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3171e61a5b01ed61c6aae8b65aa97f917ed1bda594d3c1b99700c080c2d63c1a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-T",
+        "--init-errors-fatal",
+        "-c",
+        "/var/lib/soc-lab-recon/20261124-suricata-02/validation.yaml",
+        "-l",
+        "/var/lib/soc-lab-recon/20261124-suricata-02/test-log-2a2e8a49457d4885b386aff231af88e4"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "021440a059c1805d40918e1396f27b47882186ac5cb654089799cf30d0216b46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "list-jobs",
+        "--no-legend",
+        "--no-pager",
+        "--plain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2e82f44e11cb38705bd6027b1b7d53e88495d7c46dc40149acd4b7d2b6cd3f0c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-T",
+        "--init-errors-fatal",
+        "-c",
+        "/etc/suricata/suricata.yaml",
+        "-l",
+        "/var/lib/soc-lab-recon/20261124-suricata-02/test-log-f6fd4a172ef1478e840dff12809bf804"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "021440a059c1805d40918e1396f27b47882186ac5cb654089799cf30d0216b46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "list-jobs",
+        "--no-legend",
+        "--no-pager",
+        "--plain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "restart",
+        "suricata.service"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60f63a91068c3cc5d202d446f1cd29faa1d3b5ce1c5b777b1aa81974d7ff4428"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata.service",
+        "--property=MainPID,ActiveState,SubState,ExecStart"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bf3138dedd74d79a0b6f01dfdf0b5857998540f2213ade7c084aa40309e631f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3171e61a5b01ed61c6aae8b65aa97f917ed1bda594d3c1b99700c080c2d63c1a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-V"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "list-jobs",
+        "--no-legend",
+        "--no-pager",
+        "--plain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "global_gates": "BLOCKED"
+}

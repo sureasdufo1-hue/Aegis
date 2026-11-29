@@ -1,0 +1,141 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_SENSOR_VICTIM_TO_DEPLOYED1515_HANDSHAKE_ONLY_CA_IP_AND_NEGATIVE_CASES",
+  "data_provenance": "RUNTIME",
+  "guests": [
+    {
+      "role": "sensor",
+      "boot_id": "0d0a6622-151f-4f7d-93f0-28ffda170a8d",
+      "cases": [
+        {
+          "case": "approved-ca-and-ip",
+          "endpoint": "10.77.10.10:1515",
+          "server_hostname": "10.77.10.10",
+          "application_bytes_sent": 0,
+          "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+          "result": "PASS",
+          "peer_der_sha256": "b6d9ae15587bf7ff319664ed050d8b7e4a7879693337739c3ebbb61fb22f5c75",
+          "tls_version": "TLSv1.2",
+          "cipher": [
+            "ECDHE-RSA-AES256-GCM-SHA384",
+            "TLSv1.2",
+            256
+          ],
+          "actual_certificate_verification": true
+        },
+        {
+          "case": "wrong-ca",
+          "endpoint": "10.77.10.10:1515",
+          "server_hostname": "10.77.10.10",
+          "application_bytes_sent": 0,
+          "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+          "result": "PASS",
+          "actual_certificate_verification_rejection": true,
+          "verify_code": 20,
+          "verify_message": "unable to get local issuer certificate"
+        },
+        {
+          "case": "wrong-identity",
+          "endpoint": "10.77.10.10:1515",
+          "server_hostname": "wrong-manager.invalid",
+          "application_bytes_sent": 0,
+          "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+          "result": "PASS",
+          "actual_certificate_verification_rejection": true,
+          "verify_code": 62,
+          "verify_message": "Hostname mismatch, certificate is not valid for 'wrong-manager.invalid'."
+        }
+      ],
+      "key_config_ca_metadata_preserved": true
+    },
+    {
+      "role": "victim",
+      "boot_id": "cd01fc4e-452d-491a-9817-75c04823c1d4",
+      "cases": [
+        {
+          "case": "approved-ca-and-ip",
+          "endpoint": "10.77.10.10:1515",
+          "server_hostname": "10.77.10.10",
+          "application_bytes_sent": 0,
+          "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+          "result": "PASS",
+          "peer_der_sha256": "b6d9ae15587bf7ff319664ed050d8b7e4a7879693337739c3ebbb61fb22f5c75",
+          "tls_version": "TLSv1.2",
+          "cipher": [
+            "ECDHE-RSA-AES256-GCM-SHA384",
+            "TLSv1.2",
+            256
+          ],
+          "actual_certificate_verification": true
+        },
+        {
+          "case": "wrong-ca",
+          "endpoint": "10.77.10.10:1515",
+          "server_hostname": "10.77.10.10",
+          "application_bytes_sent": 0,
+          "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+          "result": "PASS",
+          "actual_certificate_verification_rejection": true,
+          "verify_code": 20,
+          "verify_message": "unable to get local issuer certificate"
+        },
+        {
+          "case": "wrong-identity",
+          "endpoint": "10.77.10.10:1515",
+          "server_hostname": "wrong-manager.invalid",
+          "application_bytes_sent": 0,
+          "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+          "result": "PASS",
+          "actual_certificate_verification_rejection": true,
+          "verify_code": 62,
+          "verify_message": "Hostname mismatch, certificate is not valid for 'wrong-manager.invalid'."
+        }
+      ],
+      "key_config_ca_metadata_preserved": true
+    }
+  ],
+  "sensor_after_normal_reboot": {
+    "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+    "cases": [
+      {
+        "case": "approved-ca-and-ip",
+        "endpoint": "10.77.10.10:1515",
+        "server_hostname": "10.77.10.10",
+        "application_bytes_sent": 0,
+        "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+        "result": "PASS",
+        "peer_der_sha256": "b6d9ae15587bf7ff319664ed050d8b7e4a7879693337739c3ebbb61fb22f5c75",
+        "tls_version": "TLSv1.2",
+        "cipher": [
+          "ECDHE-RSA-AES256-GCM-SHA384",
+          "TLSv1.2",
+          256
+        ],
+        "actual_certificate_verification": true
+      },
+      {
+        "case": "wrong-ca",
+        "endpoint": "10.77.10.10:1515",
+        "server_hostname": "10.77.10.10",
+        "application_bytes_sent": 0,
+        "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+        "result": "PASS",
+        "actual_certificate_verification_rejection": true,
+        "verify_code": 20,
+        "verify_message": "unable to get local issuer certificate"
+      },
+      {
+        "case": "wrong-identity",
+        "endpoint": "10.77.10.10:1515",
+        "server_hostname": "wrong-manager.invalid",
+        "application_bytes_sent": 0,
+        "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+        "result": "PASS",
+        "actual_certificate_verification_rejection": true,
+        "verify_code": 62,
+        "verify_message": "Hostname mismatch, certificate is not valid for 'wrong-manager.invalid'."
+      }
+    ]
+  },
+  "native_enrollment_registration": "NOT VERIFIED by PythonTLS; separate native fixture uses isolated synthetic input"
+}

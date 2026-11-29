@@ -1,0 +1,725 @@
+{
+  "result": "PASS",
+  "scope": "TWO_CURRENT_MODE_APPLIES_AND_FOUR_FRESH_BENIGN_HTTPS_ONLY",
+  "data_provenance": "RUNTIME",
+  "mode": "online",
+  "mode_changes": {
+    "gateway": {
+      "reference": {
+        "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-gateway-web-apply-online-01.json",
+        "sha256": "6d48d33dd3dcde47cf8c4054117ceaaafb0a989d904ba5c6be0c8243bc78854e",
+        "bytes": 517756
+      },
+      "generation": 11,
+      "current": "online",
+      "phase": "applied",
+      "armed": true,
+      "owned_policy_sha256": "0179a20b600a2489e30bbba8fbc76e66b610236a1a75335f1c1b9e0bf86a9412",
+      "owned_semantic_sha256": "b1f67de4c8b57d6fcbba8daa5d6bdeae72b2ad95bf9f08ec171b3cc6a280449d",
+      "deadline": 1795534280.6502984
+    },
+    "sensor": {
+      "reference": {
+        "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-sensor-web-apply-online-01.json",
+        "sha256": "95434cc265847c507a44fcd4ecb71c70f9db1ae03a0428c94ba07a2421e16da0",
+        "bytes": 245543
+      },
+      "generation": 11,
+      "current": "online",
+      "phase": "applied",
+      "armed": true,
+      "owned_policy_sha256": "a20d355e224209d4efdafe8e67842e3fa1b8f608d0101f8ec50ac347102f594e",
+      "owned_semantic_sha256": "488aa5720b9eb5547973d575c1b835e1abec680a48dc7fdc631381b2b6edb59d",
+      "deadline": 1795534294.4814692
+    }
+  },
+  "https_observations": {
+    "gateway": {
+      "reference": {
+        "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-gateway-https-online-01.json",
+        "sha256": "00f5b010f17faaf53eb7bdcd19d9e7100a38a1c0fb900b6e77abe1eb19aed425",
+        "bytes": 275215
+      },
+      "source_ip": "192.168.111.140",
+      "destination_ip": "104.20.23.154",
+      "curl_exit": 0,
+      "response_fields": {
+        "http_code": "200",
+        "ssl_verify_result": "0",
+        "local_ip": "192.168.111.140",
+        "remote_ip": "104.20.23.154"
+      },
+      "started_at_utc": "2026-11-24T15:21:58.242635+00:00",
+      "ended_at_utc": "2026-11-24T15:21:58.522533+00:00",
+      "counters_before": {
+        "web_allow_online": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_validation": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_private": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_old": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_unapproved": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_allow_dns": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_loopback": {
+          "packets": 2,
+          "bytes": 168
+        },
+        "deny_spoof_red": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_spoof_blue": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_spoof_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_router_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_victim_router_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_input_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_established": {
+          "packets": 63,
+          "bytes": 14964
+        },
+        "deny_retired_nat_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_retired_endpoint_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_retired_endpoint_forward": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_retired_endpoint_output": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_canonical_admin_ssh": {
+          "packets": 1,
+          "bytes": 52
+        },
+        "allow_dhcp_reply": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_zone_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_input_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_forward_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_forward_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_victim_forward_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_forward_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_baseline_agent": {
+          "packets": 12,
+          "bytes": 2432
+        },
+        "deny_victim_forward_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_dns": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_ntp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_other_mgmt_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_forward_established": {
+          "packets": 7,
+          "bytes": 720
+        },
+        "allow_lab_tcp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_lab_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_forward_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_loopback": {
+          "packets": 2,
+          "bytes": 168
+        },
+        "deny_output_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_established": {
+          "packets": 67,
+          "bytes": 38307
+        },
+        "allow_sensor_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_new_attacker_ssh": {
+          "packets": 1,
+          "bytes": 60
+        },
+        "allow_new_victim_ssh": {
+          "packets": 1,
+          "bytes": 60
+        },
+        "allow_output_zone_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_dhcp_request": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_gateway_dns": {
+          "packets": 1,
+          "bytes": 68
+        },
+        "allow_gateway_ntp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_output_default": {
+          "packets": 0,
+          "bytes": 0
+        }
+      },
+      "counters_after": {
+        "web_allow_online": {
+          "packets": 11,
+          "bytes": 1262
+        },
+        "web_deny_validation": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_private": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_old": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_unapproved": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_allow_dns": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_loopback": {
+          "packets": 2,
+          "bytes": 168
+        },
+        "deny_spoof_red": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_spoof_blue": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_spoof_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_router_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_victim_router_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_input_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_established": {
+          "packets": 82,
+          "bytes": 20738
+        },
+        "deny_retired_nat_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_retired_endpoint_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_retired_endpoint_forward": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_retired_endpoint_output": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_canonical_admin_ssh": {
+          "packets": 1,
+          "bytes": 52
+        },
+        "allow_dhcp_reply": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_zone_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_input_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_forward_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_forward_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_victim_forward_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_forward_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_baseline_agent": {
+          "packets": 15,
+          "bytes": 5246
+        },
+        "deny_victim_forward_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_dns": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_ntp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_other_mgmt_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_forward_established": {
+          "packets": 10,
+          "bytes": 876
+        },
+        "allow_lab_tcp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_lab_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_forward_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_loopback": {
+          "packets": 2,
+          "bytes": 168
+        },
+        "deny_output_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_established": {
+          "packets": 74,
+          "bytes": 38839
+        },
+        "allow_sensor_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_new_attacker_ssh": {
+          "packets": 1,
+          "bytes": 60
+        },
+        "allow_new_victim_ssh": {
+          "packets": 1,
+          "bytes": 60
+        },
+        "allow_output_zone_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_dhcp_request": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_gateway_dns": {
+          "packets": 1,
+          "bytes": 68
+        },
+        "allow_gateway_ntp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_output_default": {
+          "packets": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "sensor": {
+      "reference": {
+        "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-sensor-https-online-01.json",
+        "sha256": "36d02c9ddde1e1eded2fa93a40c918c5df3c644b9a3a4c1a29f4d92134d98631",
+        "bytes": 110790
+      },
+      "source_ip": "10.77.10.20",
+      "destination_ip": "104.20.23.154",
+      "curl_exit": 0,
+      "response_fields": {
+        "http_code": "200",
+        "ssl_verify_result": "0",
+        "local_ip": "10.77.10.20",
+        "remote_ip": "104.20.23.154"
+      },
+      "started_at_utc": "2026-11-24T15:21:58.783301+00:00",
+      "ended_at_utc": "2026-11-24T15:21:59.025888+00:00",
+      "counters_before": {
+        "web_allow_online": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_validation": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_private": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_old": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_unapproved": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_allow_dns": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_monitor_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_crosszone_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_input_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_established": {
+          "packets": 44,
+          "bytes": 6582
+        },
+        "allow_gateway_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_canonical_admin_ssh": {
+          "packets": 1,
+          "bytes": 52
+        },
+        "allow_gateway_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_input_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_forward_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_monitor_output": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_output_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_established": {
+          "packets": 65,
+          "bytes": 61535
+        },
+        "allow_baseline_agent": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_dns": {
+          "packets": 1,
+          "bytes": 57
+        },
+        "allow_sensor_ntp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_gateway_diagnostic_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_output_default": {
+          "packets": 0,
+          "bytes": 0
+        }
+      },
+      "counters_after": {
+        "web_allow_online": {
+          "packets": 11,
+          "bytes": 1262
+        },
+        "web_deny_validation": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_private": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_old": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_deny_unapproved": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "web_allow_dns": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_monitor_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_crosszone_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_input_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_established": {
+          "packets": 57,
+          "bytes": 11875
+        },
+        "allow_gateway_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_canonical_admin_ssh": {
+          "packets": 1,
+          "bytes": 52
+        },
+        "allow_gateway_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_input_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_forward_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_monitor_output": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_output_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_established": {
+          "packets": 66,
+          "bytes": 61953
+        },
+        "allow_baseline_agent": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_dns": {
+          "packets": 1,
+          "bytes": 57
+        },
+        "allow_sensor_ntp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_gateway_diagnostic_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_output_default": {
+          "packets": 0,
+          "bytes": 0
+        }
+      }
+    },
+    "attacker": {
+      "reference": {
+        "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-attacker-https-online-01.json",
+        "sha256": "2be25457b7eddbe2473eea3cfc3fd166a539709d6616ee0337414eecb1d26349",
+        "bytes": 9818
+      },
+      "source_ip": "10.77.20.20",
+      "destination_ip": "104.20.23.154",
+      "curl_exit": 0,
+      "response_fields": {
+        "http_code": "200",
+        "ssl_verify_result": "0",
+        "local_ip": "10.77.20.20",
+        "remote_ip": "104.20.23.154"
+      },
+      "started_at_utc": "2026-11-24T15:21:59.153106+00:00",
+      "ended_at_utc": "2026-11-24T15:21:59.447436+00:00",
+      "counters_before": null,
+      "counters_after": null
+    },
+    "victim": {
+      "reference": {
+        "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-victim-https-online-01.json",
+        "sha256": "673524d3762c490ac7c8ff55b4e70b2c6930118ef7512bbd1757cbf8321322a5",
+        "bytes": 9820
+      },
+      "source_ip": "10.77.30.20",
+      "destination_ip": "104.20.23.154",
+      "curl_exit": 0,
+      "response_fields": {
+        "http_code": "200",
+        "ssl_verify_result": "0",
+        "local_ip": "10.77.30.20",
+        "remote_ip": "104.20.23.154"
+      },
+      "started_at_utc": "2026-11-24T15:21:59.261201+00:00",
+      "ended_at_utc": "2026-11-24T15:21:59.490769+00:00",
+      "counters_before": null,
+      "counters_after": null
+    }
+  },
+  "global_gates": "BLOCKED",
+  "observed_at_utc": "2026-11-24T15:22:09.377960+00:00",
+  "limitation": "Mode/benign-request proof only. Finalized/unarmed audits, packet delivery, IDS and SIEM require separate actual evidence; no established-session revocation claim."
+}

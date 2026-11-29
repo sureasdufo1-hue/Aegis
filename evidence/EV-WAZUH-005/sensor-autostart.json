@@ -1,0 +1,184 @@
+{
+  "result": "PASS",
+  "scope": "ONE_SENSOR_ENABLE_AND_PARENT_NORMAL_REBOOT_WITH_NEW_BOOT_AND_ACTUAL_AGENT_LIVENESS_ONLY",
+  "data_provenance": "RUNTIME",
+  "original_disabled_boot_result": "FAIL; preserved, manual start did not repair persistence",
+  "enable_control": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "enable",
+      "wazuh-agent.service"
+    ],
+    "completion": "COMPLETED",
+    "pid": 8446,
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "81caf2b5d9efe4f8356c8eb04192095ac16d3d4d4282acccb40d3d371edef73b"
+  },
+  "unit_enable_requests": 1,
+  "start_stop_restart_requests_by_enable_helper": 0,
+  "before_boot_id": "0d0a6622-151f-4f7d-93f0-28ffda170a8d",
+  "after_boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+  "service_before_enable": {
+    "Type": "forking",
+    "MainPID": "0",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "UnitFileState": "disabled",
+    "Job": "",
+    "native_processes": {
+      "wazuh-agentd": [
+        {
+          "pid": 6158,
+          "ppid": 1,
+          "start_ticks": "188052",
+          "exe": "/var/ossec/bin/wazuh-agentd",
+          "uid": 126,
+          "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ],
+      "wazuh-logcollector": [
+        {
+          "pid": 6184,
+          "ppid": 1,
+          "start_ticks": "188164",
+          "exe": "/var/ossec/bin/wazuh-logcollector",
+          "uid": 0,
+          "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ]
+    },
+    "native_processes_ready": true,
+    "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+  },
+  "service_after_enable": {
+    "Type": "forking",
+    "MainPID": "0",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "UnitFileState": "enabled",
+    "Job": "",
+    "native_processes": {
+      "wazuh-agentd": [
+        {
+          "pid": 6158,
+          "ppid": 1,
+          "start_ticks": "188052",
+          "exe": "/var/ossec/bin/wazuh-agentd",
+          "uid": 126,
+          "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ],
+      "wazuh-logcollector": [
+        {
+          "pid": 6184,
+          "ppid": 1,
+          "start_ticks": "188164",
+          "exe": "/var/ossec/bin/wazuh-logcollector",
+          "uid": 0,
+          "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ]
+    },
+    "native_processes_ready": true,
+    "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+  },
+  "actual_service_after_parent_reboot": {
+    "Type": "forking",
+    "MainPID": "0",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "UnitFileState": "enabled",
+    "Job": "",
+    "native_processes": {
+      "wazuh-agentd": [
+        {
+          "pid": 1469,
+          "ppid": 1,
+          "start_ticks": "2117",
+          "exe": "/var/ossec/bin/wazuh-agentd",
+          "uid": 126,
+          "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ],
+      "wazuh-logcollector": [
+        {
+          "pid": 1578,
+          "ppid": 1,
+          "start_ticks": "2254",
+          "exe": "/var/ossec/bin/wazuh-logcollector",
+          "uid": 0,
+          "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ]
+    },
+    "native_processes_ready": true,
+    "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+  },
+  "actual_config_after": {
+    "device": 64512,
+    "inode": 331529,
+    "uid": 0,
+    "gid": 126,
+    "mode": "0o660",
+    "link_count": 1,
+    "path": "/var/ossec/etc/ossec.conf",
+    "bytes": 6079,
+    "sha256": "108f97c44f16d9acb121d6224886e2ceb3d97bde50eb02ec6b130c5d1de188c4"
+  },
+  "actual_client_keys_after_metadata_only": {
+    "device": 64512,
+    "inode": 331547,
+    "uid": 0,
+    "gid": 126,
+    "mode": "0o640",
+    "link_count": 1,
+    "path": "/var/ossec/etc/client.keys",
+    "bytes": 84,
+    "sha256": "84b466c237c27f0d0b652ed8d7acd5a6aa444bfd8fd7db461c5140c956baaa5c"
+  },
+  "actual_public_ca_after_metadata_only": {
+    "device": 64512,
+    "inode": 332240,
+    "uid": 0,
+    "gid": 126,
+    "mode": "0o644",
+    "link_count": 1,
+    "path": "/var/ossec/etc/enrollment-root-ca.pem",
+    "bytes": 1651,
+    "sha256": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f"
+  },
+  "parent_normal_reboot_proof_sha256": "de85c4b5f4c9b6db2a46975a083af7f4181d83df76ef0f565c02aee37fff0d02",
+  "parent_normal_reboot_and_backup_chain_sha256": "18ae0c0d10a2d5903974c621243be33682902e4a810713c68142543eef555ac1",
+  "actual_normal_guest_reboot_requests": 1,
+  "VMware_power_actions": 0,
+  "selected_backup_scope": "Exact27critical and32persistent-network members only. Not full VM/OS/disk or systemd/init enablement-link tree; these new archives were member-verified on I, not separately restored.",
+  "startup_link_restoration_dependencies": [
+    {
+      "path": "/etc/systemd/system/multi-user.target.wants/wazuh-agent.service",
+      "literal_target": "/usr/lib/systemd/system/wazuh-agent.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o777",
+      "resolved_target": "/usr/lib/systemd/system/wazuh-agent.service",
+      "target_sha256": "8ca8e4da8c4289ccc8b9aa819ea39c577fb9de9fd47ab4ee70462d6151b2d17f",
+      "target_bytes": 371,
+      "target_uid": 0,
+      "target_gid": 0,
+      "target_mode": "0o644",
+      "included_in_selected_archives": false
+    }
+  ],
+  "reboot_proof_join_scope": "Parent owns and validates normal reboot/PRE/backup/POST. Publisher rehashes that PASS artifact, joins changed boot ID and exact current config/key/CA/native process proof; it performs no reboot or start.",
+  "victim_enablement": "Already enabled, preserved; no extra Victim enable/reboot by AgentCA helpers",
+  "overall_reboot_network_or_detection": "Separate parent gate; not inherited here"
+}

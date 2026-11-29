@@ -1,0 +1,483 @@
+{
+  "evidence_id": "EV-NET-011",
+  "data_provenance": "RUNTIME",
+  "artifact_type": "SANITIZED_METADATA_ONLY",
+  "result": "PASS",
+  "scope": "FOUR_VM_PUBLIC_HTTP_HTTPS_DNS_AND_SPECIFIED_PRIVATE_BOUNDARY_TESTS_ONLY",
+  "internet": [
+    {
+      "role": "gateway",
+      "result": "PASS",
+      "proof_sha256": "5b53a7852d3edb5fb32d89b8257d9821da40c961bac81ce6d3d2a0ddcf9c1e12",
+      "dns": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ],
+      "checks": [
+        {
+          "url": "https://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "172.66.147.243",
+          "stderr": ""
+        },
+        {
+          "url": "http://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "104.20.23.154",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "role": "sensor",
+      "result": "PASS",
+      "proof_sha256": "71bc5ab5d55d8ee0c7f1dd58261bef77ab6b80984d43950d0d3da66c895283cc",
+      "dns": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ],
+      "checks": [
+        {
+          "url": "https://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "172.66.147.243",
+          "stderr": ""
+        },
+        {
+          "url": "http://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "172.66.147.243",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "role": "attacker",
+      "result": "PASS",
+      "proof_sha256": "1d280735e9af2d180531d1b8d4a1c458291b0e37a429d40ef12bd0a398d34fef",
+      "dns": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ],
+      "checks": [
+        {
+          "url": "https://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "104.20.23.154",
+          "stderr": ""
+        },
+        {
+          "url": "http://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "104.20.23.154",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "role": "victim",
+      "result": "PASS",
+      "proof_sha256": "50a58fff0e8a8d22ab8c53dc2bc27e08fab2ab626c1eeb4aef5603cafa1134bd",
+      "dns": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ],
+      "checks": [
+        {
+          "url": "https://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "172.66.147.243",
+          "stderr": ""
+        },
+        {
+          "url": "http://example.com",
+          "exit_code": 0,
+          "http": 200,
+          "tls_verify": 0,
+          "remote_ip": "172.66.147.243",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "specified_boundary_tests": [
+    {
+      "role": "gateway",
+      "observed_probes": [
+        {
+          "target": [
+            "192.168.111.1",
+            443
+          ],
+          "result": "TimeoutError"
+        }
+      ]
+    },
+    {
+      "role": "sensor",
+      "observed_probes": [
+        {
+          "target": [
+            "192.168.111.1",
+            443
+          ],
+          "result": "TimeoutError"
+        }
+      ]
+    },
+    {
+      "role": "attacker",
+      "observed_probes": [
+        {
+          "target": [
+            "192.168.111.1",
+            443
+          ],
+          "result": "TimeoutError"
+        },
+        {
+          "target": [
+            "10.77.10.20",
+            443
+          ],
+          "result": "TimeoutError"
+        }
+      ]
+    },
+    {
+      "role": "victim",
+      "observed_probes": [
+        {
+          "target": [
+            "192.168.111.1",
+            443
+          ],
+          "result": "TimeoutError"
+        }
+      ]
+    }
+  ],
+  "counter_observations": {
+    "gateway": {
+      "web_allow_online": {
+        "before": 65,
+        "after": 65,
+        "delta": 0
+      },
+      "web_deny_validation": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "web_deny_private": {
+        "before": 0,
+        "after": 6,
+        "delta": 6
+      },
+      "web_deny_old": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "web_deny_unapproved": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "web_allow_dns": {
+        "before": 6,
+        "after": 6,
+        "delta": 0
+      },
+      "deny_attack_forward_mgmt": {
+        "before": 0,
+        "after": 2,
+        "delta": 2
+      }
+    },
+    "sensor": {
+      "web_allow_online": {
+        "before": 16,
+        "after": 16,
+        "delta": 0
+      },
+      "web_deny_validation": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "web_deny_private": {
+        "before": 0,
+        "after": 2,
+        "delta": 2
+      },
+      "web_deny_old": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "web_deny_unapproved": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "web_allow_dns": {
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      }
+    }
+  },
+  "policy_finalization": {
+    "gateway": {
+      "result": "PASS",
+      "observed_at_utc": "2026-11-24T05:34:36.077081+00:00",
+      "phase": "finalized",
+      "mode": "online",
+      "armed": false,
+      "policy_sha256": "0179a20b600a2489e30bbba8fbc76e66b610236a1a75335f1c1b9e0bf86a9412",
+      "baseline_policy_sha256": "894d80d4ad957defb3d8e227a87f6b23a56bb8cbe2dfe063f2c5900e8b9dd2ab",
+      "proof_sha256": "e268f62e732b7fec7f3df9612e6f23bad5f748674a2040c204e041b7dba6caf4",
+      "three_drop_hooks_verified": true,
+      "owned_timer_service_inactive": true,
+      "owned_jobs_absent": true,
+      "automatic_timer_expiry_tested": false
+    },
+    "sensor": {
+      "result": "PASS",
+      "observed_at_utc": "2026-11-24T05:35:00.128442+00:00",
+      "phase": "finalized",
+      "mode": "online",
+      "armed": false,
+      "policy_sha256": "a20d355e224209d4efdafe8e67842e3fa1b8f608d0101f8ec50ac347102f594e",
+      "baseline_policy_sha256": "4677f6faeca526919fe306113fd09732b9706670f8cb7c56c91d88083a8e9a89",
+      "proof_sha256": "e268f62e732b7fec7f3df9612e6f23bad5f748674a2040c204e041b7dba6caf4",
+      "three_drop_hooks_verified": true,
+      "owned_timer_service_inactive": true,
+      "owned_jobs_absent": true,
+      "automatic_timer_expiry_tested": false
+    }
+  },
+  "raw_sources": [
+    {
+      "path": "runtime/vmware-web-2026-11-24/online-proof.json",
+      "sha256": "e268f62e732b7fec7f3df9612e6f23bad5f748674a2040c204e041b7dba6caf4",
+      "bytes": 6392
+    },
+    {
+      "path": "runtime/vmware-web-2026-11-24/gateway-web-finalize.json",
+      "sha256": "649e58c03070a01bcf7c198b4292e2a06fec77b4ed2923294be47f88cc09635d",
+      "bytes": 349102
+    },
+    {
+      "path": "runtime/vmware-web-2026-11-24/sensor-web-finalize.json",
+      "sha256": "d701d2cab6ce98ba06c87d3a18dd6e2d6f340c549d6ba6bd45587c1cbb956100",
+      "bytes": 155250
+    }
+  ],
+  "limits": [
+    "One benign HTTP and HTTPS endpoint per role; not all Internet applications/domains",
+    "Timeouts alone are not denial proof; named counters correlate the specified test set collectively",
+    "No per-probe packet attribution or direct on-wire NAT translation capture in this aggregate",
+    "No passive third-party packet, IDS, SIEM or E2E acceptance",
+    "VALIDATION test is limited to four new HTTPS attempts and one pre-established HTTPS socket; no all-session/automatic-expiry/reboot claim"
+  ],
+  "global_gates": "BLOCKED",
+  "tested_mode": "ONLINE",
+  "latest_verified_mode": "ONLINE",
+  "latest_mode_statement": "Both policies finalized ONLINE/unarmed; four canonical-source HTTPS200/TLS verification successes were observed after restoration.",
+  "validation_mode": {
+    "result": "PASS",
+    "scope": "WEB_VALIDATION_NEW_AND_EXISTING_CONNECTION_DENY_ONLY",
+    "new_https_connections": [
+      {
+        "role": "gateway",
+        "curl_exit_code": 28,
+        "observed_at_utc": "2026-11-24T05:57:42.375538+00:00",
+        "outcome": "TIMEOUT"
+      },
+      {
+        "role": "sensor",
+        "curl_exit_code": 28,
+        "observed_at_utc": "2026-11-24T05:57:44.369422+00:00",
+        "outcome": "TIMEOUT"
+      },
+      {
+        "role": "attacker",
+        "curl_exit_code": 28,
+        "observed_at_utc": "2026-11-24T05:57:42.692003+00:00",
+        "outcome": "TIMEOUT"
+      },
+      {
+        "role": "victim",
+        "curl_exit_code": 28,
+        "observed_at_utc": "2026-11-24T05:57:43.653679+00:00",
+        "outcome": "TIMEOUT"
+      }
+    ],
+    "existing_cert_verified_https_socket_retest": {
+      "same_socket_before_test": true,
+      "initial_http": 200,
+      "local": [
+        "10.77.20.20",
+        35408
+      ],
+      "peer": [
+        "172.66.147.243",
+        443
+      ],
+      "outcome": "TimeoutError",
+      "observed_at_utc": "2026-11-24T05:56:50.349855+00:00"
+    },
+    "observed_validation_counter_totals": {
+      "gateway": 17,
+      "sensor": 2
+    },
+    "finalization": {
+      "gateway": {
+        "result": "PASS",
+        "mode": "VALIDATION",
+        "phase": "finalized",
+        "armed": false,
+        "observed_at_utc": "2026-11-24T05:59:03.602044+00:00",
+        "policy_sha256": "166dced0263af8ff4beb35861f29862250010fe06a99a1016037f6e93a0715a9",
+        "proof_sha256": "a029e3fa49f2eab0a83bc50b6a74b8490cfc53174f76df06a4d33ce02a29853f",
+        "owned_units_inactive_and_unfired": true
+      },
+      "sensor": {
+        "result": "PASS",
+        "mode": "VALIDATION",
+        "phase": "finalized",
+        "armed": false,
+        "observed_at_utc": "2026-11-24T05:59:28.020173+00:00",
+        "policy_sha256": "1b448a42719cbce90c093565b17c76bfa5da835e7e4d05e75f63fc88231d9947",
+        "proof_sha256": "a029e3fa49f2eab0a83bc50b6a74b8490cfc53174f76df06a4d33ce02a29853f",
+        "owned_units_inactive_and_unfired": true
+      }
+    },
+    "sources": [
+      {
+        "path": "runtime/vmware-web-2026-11-24/validation-proof.json",
+        "sha256": "a029e3fa49f2eab0a83bc50b6a74b8490cfc53174f76df06a4d33ce02a29853f",
+        "bytes": 5601
+      },
+      {
+        "path": "runtime/vmware-web-2026-11-24/gateway-web-validation-finalize.json",
+        "sha256": "d723799a53092f8376d9cacf1f32f8729b0bd6b50f793702c7b41d3497e4cf1e",
+        "bytes": 360254
+      },
+      {
+        "path": "runtime/vmware-web-2026-11-24/sensor-web-validation-finalize.json",
+        "sha256": "82c2f30fe2b7530ed831d6822f016edb2ba9de18802c117076c25cf18dec580c",
+        "bytes": 157127
+      }
+    ]
+  },
+  "online_restoration": {
+    "result": "PASS",
+    "scope": "RESTORED_ONLINE_FOUR_VM_VERIFIED_HTTPS_ONLY",
+    "https_after_restoration": [
+      {
+        "role": "gateway",
+        "exit_code": 0,
+        "https": {
+          "http": "200",
+          "tls": "0",
+          "source": "192.168.111.140",
+          "remote": "172.66.147.243"
+        },
+        "observed_at_utc": "2026-11-24T06:07:11.556959+00:00"
+      },
+      {
+        "role": "sensor",
+        "exit_code": 0,
+        "https": {
+          "http": "200",
+          "tls": "0",
+          "source": "10.77.10.20",
+          "remote": "104.20.23.154"
+        },
+        "observed_at_utc": "2026-11-24T06:07:14.007911+00:00"
+      },
+      {
+        "role": "attacker",
+        "exit_code": 0,
+        "https": {
+          "http": "200",
+          "tls": "0",
+          "source": "10.77.20.20",
+          "remote": "172.66.147.243"
+        },
+        "observed_at_utc": "2026-11-24T06:07:12.655163+00:00"
+      },
+      {
+        "role": "victim",
+        "exit_code": 0,
+        "https": {
+          "http": "200",
+          "tls": "0",
+          "source": "10.77.30.20",
+          "remote": "172.66.147.243"
+        },
+        "observed_at_utc": "2026-11-24T06:07:14.250151+00:00"
+      }
+    ],
+    "identical_previously_tested_policy_sha": true,
+    "private_negative_tests_repeated_after_restoration": false,
+    "prior_negative_proof_sha256": "e268f62e732b7fec7f3df9612e6f23bad5f748674a2040c204e041b7dba6caf4",
+    "finalization": {
+      "gateway": {
+        "result": "PASS",
+        "mode": "ONLINE",
+        "phase": "finalized",
+        "armed": false,
+        "observed_at_utc": "2026-11-24T06:08:04.772047+00:00",
+        "policy_sha256": "0179a20b600a2489e30bbba8fbc76e66b610236a1a75335f1c1b9e0bf86a9412",
+        "proof_sha256": "13a89c4d600ecb1e44541a0009f33d61e72278c60f49d33775c6263bcf97b186",
+        "owned_units_inactive_and_unfired": true
+      },
+      "sensor": {
+        "result": "PASS",
+        "mode": "ONLINE",
+        "phase": "finalized",
+        "armed": false,
+        "observed_at_utc": "2026-11-24T06:08:28.757363+00:00",
+        "policy_sha256": "a20d355e224209d4efdafe8e67842e3fa1b8f608d0101f8ec50ac347102f594e",
+        "proof_sha256": "13a89c4d600ecb1e44541a0009f33d61e72278c60f49d33775c6263bcf97b186",
+        "owned_units_inactive_and_unfired": true
+      }
+    },
+    "sources": [
+      {
+        "path": "runtime/vmware-web-2026-11-24/online-restoration-proof.json",
+        "sha256": "13a89c4d600ecb1e44541a0009f33d61e72278c60f49d33775c6263bcf97b186",
+        "bytes": 3989
+      },
+      {
+        "path": "runtime/vmware-web-2026-11-24/gateway-web-online-restore-finalized.json",
+        "sha256": "b30ae1d80392b86544c0d9ca8c675c95b36b664894a0f6b7049d8f6af16f967d",
+        "bytes": 349066
+      },
+      {
+        "path": "runtime/vmware-web-2026-11-24/sensor-web-online-restore-finalized.json",
+        "sha256": "3d03bf7b7afe3bc05c59851e4c532d92e32ac9a013f57b19f101d6398c069f63",
+        "bytes": 155046
+      }
+    ]
+  },
+  "latest_mode_verified_at_utc": "2026-11-24T06:08:28.757363+00:00"
+}

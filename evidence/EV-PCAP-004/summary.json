@@ -1,0 +1,435 @@
+{
+  "result": "PASS",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "scenarios": "POST_CA_REBOOT_FRESH_SYN2_SYN3_ICMP3",
+  "engine": {
+    "pid": 1312,
+    "process_start_ticks": 1872,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "same_original_pcap_byte_reconstruction": true,
+  "no_replay_or_remote_actions_by_publication": true,
+  "scope": "SIX_ORIGINAL_CAPTURE_INTEGRITY_AND_DIRECTIONAL_VISIBILITY_ONLY",
+  "cases": [
+    {
+      "case": "syn-negative",
+      "run_id": "recon-ops-syn-neg-20261124-01",
+      "scenario": {
+        "run_id": "recon-ops-syn-neg-20261124-01",
+        "kind": "syn",
+        "icmp_id": 49620,
+        "marker": "534f432d4f50532d4e45472d30303031",
+        "source_port_base": 45520,
+        "ip_id_base": 55520,
+        "tcp_count": 2,
+        "fw_proof_sha256": "9c481ac3d0569a7dc2a95be796c8e3b3cf1842c4dab393e9d510e2c5e1bb0f7e"
+      },
+      "captures": {
+        "sensor": {
+          "pcap": {
+            "path": "evidence/EV-PCAP-004/syn-negative-sensor.pcap",
+            "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+            "bytes": 480
+          },
+          "capture_direction": "bidirectional",
+          "interface": "ens38",
+          "argv": [
+            "tcpdump",
+            "-i",
+            "ens38",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45520 or port 45521 or port 45522)"
+          ],
+          "bpf": "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45520 or port 45521 or port 45522)",
+          "started_at_utc": "2026-11-24T14:54:03.578393+00:00",
+          "ended_at_utc": "2026-11-24T14:54:05.420186+00:00",
+          "record_count": 6,
+          "tcpdump_statistics": {
+            "captured": 6,
+            "received_by_filter": 6,
+            "dropped_by_kernel": 0
+          },
+          "first_packet_timestamp_ns": 1795532043870898000,
+          "last_packet_timestamp_ns": 1795532044173802000,
+          "whole_eof_and_all_record_checksums_verified": true,
+          "pcap_id": "EV-PCAP-004/syn-negative-sensor",
+          "scenario_id": "recon-ops-syn-neg-20261124-01",
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "endpoint_scope": "Bidirectional Sensor original; Victim original ingress only",
+          "related_alert": {
+            "correlation": "evidence/EV-SURI-004/syn-negative-correlation.json",
+            "selected_sid": 9000005,
+            "selected_revision": 1,
+            "actual_selected_count": 0,
+            "negative_scope": "Selected SID/new EVE window only"
+          },
+          "related_incident": null,
+          "incident_reason": "Authorized BENIGN bounded test; no incident ID assigned"
+        },
+        "victim": {
+          "pcap": {
+            "path": "evidence/EV-PCAP-004/syn-negative-victim.pcap",
+            "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+            "bytes": 328
+          },
+          "capture_direction": "ingress",
+          "interface": "ens33",
+          "argv": [
+            "tcpdump",
+            "-i",
+            "ens33",
+            "-p",
+            "-Q",
+            "in",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45520 or port 45521 or port 45522)"
+          ],
+          "bpf": "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45520 or port 45521 or port 45522)",
+          "started_at_utc": "2026-11-24T14:54:03.640929+00:00",
+          "ended_at_utc": "2026-11-24T14:54:05.518321+00:00",
+          "record_count": 4,
+          "tcpdump_statistics": {
+            "captured": 4,
+            "received_by_filter": 6,
+            "dropped_by_kernel": 0
+          },
+          "first_packet_timestamp_ns": 1795532043942176000,
+          "last_packet_timestamp_ns": 1795532044245107000,
+          "whole_eof_and_all_record_checksums_verified": true,
+          "pcap_id": "EV-PCAP-004/syn-negative-victim",
+          "scenario_id": "recon-ops-syn-neg-20261124-01",
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "endpoint_scope": "Ingress original only",
+          "related_alert": {
+            "correlation": "evidence/EV-SURI-004/syn-negative-correlation.json",
+            "selected_sid": 9000005,
+            "selected_revision": 1,
+            "actual_selected_count": 0,
+            "negative_scope": "Selected SID/new EVE window only"
+          },
+          "related_incident": null,
+          "incident_reason": "Authorized BENIGN bounded test; no incident ID assigned"
+        }
+      },
+      "directional_comparison": {
+        "victim": "ALL_INGRESS_RECORDS",
+        "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+        "victim_ingress_frames": 4,
+        "sensor_ingress_frames": 4,
+        "sensor_reverse_frames_preserved": 2,
+        "whole_frame_multiset_equal": true,
+        "all_records_both_original_pcaps_checksum_verified": true,
+        "total_network_packet_loss": "NOT VERIFIED"
+      },
+      "primary_probe_count": 2,
+      "selected_suricata_sid": 9000005,
+      "selected_suricata_revision": 1,
+      "selected_alert_count": 0
+    },
+    {
+      "case": "syn-positive",
+      "run_id": "recon-ops-syn-pos-20261124-01",
+      "scenario": {
+        "run_id": "recon-ops-syn-pos-20261124-01",
+        "kind": "syn",
+        "icmp_id": 49621,
+        "marker": "534f432d4f50532d504f532d30303031",
+        "source_port_base": 45530,
+        "ip_id_base": 55530,
+        "tcp_count": 3,
+        "fw_proof_sha256": "e3e2e426ddc250015eeca7cfe80383a9eea291e75d5ddb3fd340a6fdd820ff61"
+      },
+      "captures": {
+        "sensor": {
+          "pcap": {
+            "path": "evidence/EV-PCAP-004/syn-positive-sensor.pcap",
+            "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+            "bytes": 632
+          },
+          "capture_direction": "bidirectional",
+          "interface": "ens38",
+          "argv": [
+            "tcpdump",
+            "-i",
+            "ens38",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45530 or port 45531 or port 45532)"
+          ],
+          "bpf": "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45530 or port 45531 or port 45532)",
+          "started_at_utc": "2026-11-24T15:01:44.228602+00:00",
+          "ended_at_utc": "2026-11-24T15:01:46.304081+00:00",
+          "record_count": 8,
+          "tcpdump_statistics": {
+            "captured": 8,
+            "received_by_filter": 8,
+            "dropped_by_kernel": 0
+          },
+          "first_packet_timestamp_ns": 1795532504446502000,
+          "last_packet_timestamp_ns": 1795532505047307000,
+          "whole_eof_and_all_record_checksums_verified": true,
+          "pcap_id": "EV-PCAP-004/syn-positive-sensor",
+          "scenario_id": "recon-ops-syn-pos-20261124-01",
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "endpoint_scope": "Bidirectional Sensor original; Victim original ingress only",
+          "related_alert": {
+            "correlation": "evidence/EV-SURI-004/syn-positive-correlation.json",
+            "selected_sid": 9000005,
+            "selected_revision": 1,
+            "actual_selected_count": 1,
+            "negative_scope": null
+          },
+          "related_incident": null,
+          "incident_reason": "Authorized BENIGN bounded test; no incident ID assigned"
+        },
+        "victim": {
+          "pcap": {
+            "path": "evidence/EV-PCAP-004/syn-positive-victim.pcap",
+            "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1",
+            "bytes": 404
+          },
+          "capture_direction": "ingress",
+          "interface": "ens33",
+          "argv": [
+            "tcpdump",
+            "-i",
+            "ens33",
+            "-p",
+            "-Q",
+            "in",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45530 or port 45531 or port 45532)"
+          ],
+          "bpf": "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45530 or port 45531 or port 45532)",
+          "started_at_utc": "2026-11-24T15:01:44.290330+00:00",
+          "ended_at_utc": "2026-11-24T15:01:46.358062+00:00",
+          "record_count": 5,
+          "tcpdump_statistics": {
+            "captured": 5,
+            "received_by_filter": 8,
+            "dropped_by_kernel": 0
+          },
+          "first_packet_timestamp_ns": 1795532504516538000,
+          "last_packet_timestamp_ns": 1795532505117473000,
+          "whole_eof_and_all_record_checksums_verified": true,
+          "pcap_id": "EV-PCAP-004/syn-positive-victim",
+          "scenario_id": "recon-ops-syn-pos-20261124-01",
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "endpoint_scope": "Ingress original only",
+          "related_alert": {
+            "correlation": "evidence/EV-SURI-004/syn-positive-correlation.json",
+            "selected_sid": 9000005,
+            "selected_revision": 1,
+            "actual_selected_count": 1,
+            "negative_scope": null
+          },
+          "related_incident": null,
+          "incident_reason": "Authorized BENIGN bounded test; no incident ID assigned"
+        }
+      },
+      "directional_comparison": {
+        "victim": "ALL_INGRESS_RECORDS",
+        "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+        "victim_ingress_frames": 5,
+        "sensor_ingress_frames": 5,
+        "sensor_reverse_frames_preserved": 3,
+        "whole_frame_multiset_equal": true,
+        "all_records_both_original_pcaps_checksum_verified": true,
+        "total_network_packet_loss": "NOT VERIFIED"
+      },
+      "primary_probe_count": 3,
+      "selected_suricata_sid": 9000005,
+      "selected_suricata_revision": 1,
+      "selected_alert_count": 1
+    },
+    {
+      "case": "diagnostic",
+      "run_id": "recon-ops-diag-20261124-01",
+      "scenario": {
+        "run_id": "recon-ops-diag-20261124-01",
+        "kind": "icmp",
+        "icmp_id": 49622,
+        "marker": "534f432d4f50532d4449412d30303031",
+        "source_port_base": 45540,
+        "ip_id_base": 55540,
+        "tcp_count": 3,
+        "fw_proof_sha256": "e3e2e426ddc250015eeca7cfe80383a9eea291e75d5ddb3fd340a6fdd820ff61"
+      },
+      "captures": {
+        "sensor": {
+          "pcap": {
+            "path": "evidence/EV-PCAP-004/diagnostic-sensor.pcap",
+            "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+            "bytes": 756
+          },
+          "capture_direction": "bidirectional",
+          "interface": "ens38",
+          "argv": [
+            "tcpdump",
+            "-i",
+            "ens38",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49622"
+          ],
+          "bpf": "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49622",
+          "started_at_utc": "2026-11-24T15:05:37.774024+00:00",
+          "ended_at_utc": "2026-11-24T15:05:41.323884+00:00",
+          "record_count": 6,
+          "tcpdump_statistics": {
+            "captured": 6,
+            "received_by_filter": 7,
+            "dropped_by_kernel": 0
+          },
+          "first_packet_timestamp_ns": 1795532738067966000,
+          "last_packet_timestamp_ns": 1795532740071909000,
+          "whole_eof_and_all_record_checksums_verified": true,
+          "pcap_id": "EV-PCAP-004/diagnostic-sensor",
+          "scenario_id": "recon-ops-diag-20261124-01",
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "endpoint_scope": "Bidirectional Sensor original; Victim original ingress only",
+          "related_alert": {
+            "correlation": "evidence/EV-SURI-004/diagnostic-correlation.json",
+            "selected_sid": 9000020,
+            "selected_revision": 2,
+            "actual_selected_count": 3,
+            "negative_scope": null
+          },
+          "related_incident": null,
+          "incident_reason": "Authorized BENIGN bounded test; no incident ID assigned"
+        },
+        "victim": {
+          "pcap": {
+            "path": "evidence/EV-PCAP-004/diagnostic-victim.pcap",
+            "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819",
+            "bytes": 390
+          },
+          "capture_direction": "ingress",
+          "interface": "ens33",
+          "argv": [
+            "tcpdump",
+            "-i",
+            "ens33",
+            "-p",
+            "-Q",
+            "in",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49622"
+          ],
+          "bpf": "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49622",
+          "started_at_utc": "2026-11-24T15:05:37.851909+00:00",
+          "ended_at_utc": "2026-11-24T15:05:41.378294+00:00",
+          "record_count": 3,
+          "tcpdump_statistics": {
+            "captured": 3,
+            "received_by_filter": 6,
+            "dropped_by_kernel": 0
+          },
+          "first_packet_timestamp_ns": 1795532738137994000,
+          "last_packet_timestamp_ns": 1795532740141353000,
+          "whole_eof_and_all_record_checksums_verified": true,
+          "pcap_id": "EV-PCAP-004/diagnostic-victim",
+          "scenario_id": "recon-ops-diag-20261124-01",
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "endpoint_scope": "Ingress original only",
+          "related_alert": {
+            "correlation": "evidence/EV-SURI-004/diagnostic-correlation.json",
+            "selected_sid": 9000020,
+            "selected_revision": 2,
+            "actual_selected_count": 3,
+            "negative_scope": null
+          },
+          "related_incident": null,
+          "incident_reason": "Authorized BENIGN bounded test; no incident ID assigned"
+        }
+      },
+      "directional_comparison": {
+        "victim": "ALL_INGRESS_RECORDS",
+        "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+        "victim_ingress_frames": 3,
+        "sensor_ingress_frames": 3,
+        "sensor_reverse_frames_preserved": 3,
+        "whole_frame_multiset_equal": true,
+        "all_records_both_original_pcaps_checksum_verified": true,
+        "total_network_packet_loss": "NOT VERIFIED"
+      },
+      "primary_probe_count": 3,
+      "selected_suricata_sid": 9000020,
+      "selected_suricata_revision": 2,
+      "selected_alert_count": 3
+    }
+  ],
+  "original_pcap_count": 6,
+  "original_pcap_bytes": 2990,
+  "sensor_records": 20,
+  "victim_ingress_records": 12,
+  "total_network_packet_loss": "NOT VERIFIED",
+  "changes": "Local exact original-byte copies and selected metadata only"
+}

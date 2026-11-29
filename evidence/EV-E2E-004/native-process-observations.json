@@ -1,0 +1,125 @@
+{
+  "result": "PASS",
+  "scope": "FOUR_CURRENT_BOOT_GUESTS_SV_NATIVE_AGENT_LIVENESS_AND_TWO_MOMENT_NO_OBSERVED_TCPDUMP_SNORT_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "reports": [
+    {
+      "role": "gateway",
+      "result": "PASS",
+      "scope": "CURRENT_BOOT_AGENT_NATIVE_LIVENESS_AND_NO_OBSERVED_TCPDUMP_SNORT_RESIDUALS_ONLY",
+      "report": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-native-gateway-processes-01.json",
+      "sha256": "d99c6b14b90d14fc408026dc814c9c7ca6a50b3ec0eae9a381f29643371118fe",
+      "boot_id": "30400a86-364a-41ab-b782-9a994e8c2127",
+      "target_residuals_first": 0,
+      "target_residuals_second": 0,
+      "source_sha256": "4e0157b72e42746134250a0d507ff33b7d5f12c784ccd8b6868a780c853a533d",
+      "observed_at_utc": "2026-11-24T15:30:50.621173+00:00"
+    },
+    {
+      "role": "sensor",
+      "result": "PASS",
+      "scope": "CURRENT_BOOT_AGENT_NATIVE_LIVENESS_AND_NO_OBSERVED_TCPDUMP_SNORT_RESIDUALS_ONLY",
+      "report": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-native-sensor-processes-01.json",
+      "sha256": "6738f17da2d4f313cc7a089d30cad8a4423e57c1b9ae121f39eebda6f9288dfb",
+      "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+      "target_residuals_first": 0,
+      "target_residuals_second": 0,
+      "source_sha256": "4e0157b72e42746134250a0d507ff33b7d5f12c784ccd8b6868a780c853a533d",
+      "observed_at_utc": "2026-11-24T15:30:51.125862+00:00",
+      "agent_unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "MainPID": "0",
+        "Job": ""
+      },
+      "native_processes": {
+        "wazuh-agentd": [
+          {
+            "pid": 1469,
+            "ppid": 1,
+            "start_ticks": "2117",
+            "exe": "/var/ossec/bin/wazuh-agentd",
+            "uid": 126,
+            "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+            "in_wazuh_agent_service_cgroup": true
+          }
+        ],
+        "wazuh-logcollector": [
+          {
+            "pid": 1578,
+            "ppid": 1,
+            "start_ticks": "2254",
+            "exe": "/var/ossec/bin/wazuh-logcollector",
+            "uid": 0,
+            "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+            "in_wazuh_agent_service_cgroup": true
+          }
+        ]
+      }
+    },
+    {
+      "role": "victim",
+      "result": "PASS",
+      "scope": "CURRENT_BOOT_AGENT_NATIVE_LIVENESS_AND_NO_OBSERVED_TCPDUMP_SNORT_RESIDUALS_ONLY",
+      "report": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-native-victim-processes-01.json",
+      "sha256": "7181870a0c785452d5abaf55a75c57bc9b26d78f5b3eade119fd3a175198b5be",
+      "boot_id": "cd01fc4e-452d-491a-9817-75c04823c1d4",
+      "target_residuals_first": 0,
+      "target_residuals_second": 0,
+      "source_sha256": "4e0157b72e42746134250a0d507ff33b7d5f12c784ccd8b6868a780c853a533d",
+      "observed_at_utc": "2026-11-24T15:30:51.018233+00:00",
+      "agent_unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled",
+        "MainPID": "0",
+        "Job": ""
+      },
+      "native_processes": {
+        "wazuh-agentd": [
+          {
+            "pid": 3076,
+            "ppid": 1,
+            "start_ticks": "209386",
+            "exe": "/var/ossec/bin/wazuh-agentd",
+            "uid": 110,
+            "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+            "in_wazuh_agent_service_cgroup": true
+          }
+        ],
+        "wazuh-logcollector": [
+          {
+            "pid": 3104,
+            "ppid": 1,
+            "start_ticks": "209498",
+            "exe": "/var/ossec/bin/wazuh-logcollector",
+            "uid": 0,
+            "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+            "in_wazuh_agent_service_cgroup": true
+          }
+        ]
+      }
+    },
+    {
+      "role": "attacker",
+      "result": "PASS",
+      "scope": "CURRENT_BOOT_AGENT_NATIVE_LIVENESS_AND_NO_OBSERVED_TCPDUMP_SNORT_RESIDUALS_ONLY",
+      "report": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\closure-native-attacker-processes-01.json",
+      "sha256": "db7095aac13e6293bceafbc25e2a69d0f82c62a62eb107f199b0e41665c2522f",
+      "boot_id": "5b3755aa-a613-4445-8419-ca691e3736d2",
+      "target_residuals_first": 0,
+      "target_residuals_second": 0,
+      "source_sha256": "4e0157b72e42746134250a0d507ff33b7d5f12c784ccd8b6868a780c853a533d",
+      "observed_at_utc": "2026-11-24T15:30:50.951017+00:00"
+    }
+  ],
+  "guest_file_config_policy_service_or_process_changes": 0,
+  "ossec_contents_key_native_version_reads": 0,
+  "signals_sent_or_residual_cleanup": 0,
+  "raw_argv_returned": false,
+  "limits": "Exact named executable/process filter in two snapshots; not a continuous absence guarantee or claim about every process category. Existing parent tunnel unchanged."
+}

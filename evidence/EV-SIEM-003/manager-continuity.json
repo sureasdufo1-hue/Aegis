@@ -1,0 +1,172 @@
+{
+  "result": "PASS",
+  "scope": "DAEMON_PROCESS_CONTINUITY_ACROSS_FRESH_CP_AND_TRACE_WINDOWS_ONLY",
+  "data_provenance": "RUNTIME",
+  "before_report_sha256": "823425b7102b36e58717af17f4644744c379e63a18c3107ab57e0ae944368c1f",
+  "after_report_sha256": "639518a520d031e02833017268f520a999c487e800419af87b7025dcc50b357d",
+  "same_complete_identity_before_after": true,
+  "identity": {
+    "container": {
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "name": "/soc-wazuh-manager",
+      "image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "running": true,
+      "host_pid": 42576,
+      "started_at": "2026-11-24T13:00:45.643727214Z",
+      "selected_native_host_top": {
+        "wazuh-authd": {
+          "host_pid": 45560,
+          "host_ppid": 42576,
+          "uid": 0,
+          "comm": "wazuh-authd"
+        },
+        "wazuh-analysisd": {
+          "host_pid": 45625,
+          "host_ppid": 42576,
+          "uid": 999,
+          "comm": "wazuh-analysisd"
+        },
+        "wazuh-remoted": {
+          "host_pid": 45771,
+          "host_ppid": 42576,
+          "uid": 999,
+          "comm": "wazuh-remoted"
+        }
+      }
+    },
+    "native": {
+      "boot_id": "efe0666a-41a1-4b80-804f-f1533ae4c3cf",
+      "container_reader_pid_namespace": "pid:[4026532479]",
+      "pid1": {
+        "pid": 1,
+        "ppid": 0,
+        "start_ticks": "22058153",
+        "comm": "s6-svscan",
+        "argv0": "s6-svscan",
+        "uid": 0,
+        "cmdline_sha256": "782a3b065b761e3d63a3af4465d6ee8062f1d73ee55ffbc4d7c5f503c9f50e33",
+        "cgroup": [
+          "0::/"
+        ],
+        "kernel_exe_identity": "PASS",
+        "kernel_exe_path": "/usr/bin/s6-svscan"
+      },
+      "native_processes": {
+        "wazuh-authd": {
+          "pid": 2555,
+          "ppid": 1,
+          "start_ticks": "22065685",
+          "comm": "wazuh-authd",
+          "argv0": "/var/ossec/bin/wazuh-authd",
+          "uid": 0,
+          "cmdline_sha256": "2f9253d93ea7a6456738155cda919eed4bf9a41514a1166ecdef962c515c64e8",
+          "cgroup": [
+            "0::/"
+          ],
+          "kernel_exe_identity": "NOT VERIFIED",
+          "kernel_exe_read_error": {
+            "type": "PermissionError",
+            "errno": 13
+          },
+          "scope": "Kernel executable pointer is not inferred from argv0 or installed binary hash"
+        },
+        "wazuh-analysisd": {
+          "pid": 2619,
+          "ppid": 1,
+          "start_ticks": "22065890",
+          "comm": "wazuh-analysisd",
+          "argv0": "/var/ossec/bin/wazuh-analysisd",
+          "uid": 999,
+          "cmdline_sha256": "a03e55787a5c138ccca8e6220843c4d3dec1233824312eb69b0e06fbb945a093",
+          "cgroup": [
+            "0::/"
+          ],
+          "kernel_exe_identity": "NOT VERIFIED",
+          "kernel_exe_read_error": {
+            "type": "PermissionError",
+            "errno": 13
+          },
+          "scope": "Kernel executable pointer is not inferred from argv0 or installed binary hash"
+        },
+        "wazuh-remoted": {
+          "pid": 2765,
+          "ppid": 1,
+          "start_ticks": "22065994",
+          "comm": "wazuh-remoted",
+          "argv0": "/var/ossec/bin/wazuh-remoted",
+          "uid": 999,
+          "cmdline_sha256": "2e4c241e072c00b7f344a3055c31b8d9151f41543d0628ed35715e27a8fba42d",
+          "cgroup": [
+            "0::/"
+          ],
+          "kernel_exe_identity": "NOT VERIFIED",
+          "kernel_exe_read_error": {
+            "type": "PermissionError",
+            "errno": 13
+          },
+          "scope": "Kernel executable pointer is not inferred from argv0 or installed binary hash"
+        }
+      },
+      "source_files": {
+        "/var/ossec/etc/ossec.conf": {
+          "path": "/var/ossec/etc/ossec.conf",
+          "device": 2096,
+          "inode": 564697,
+          "uid": 0,
+          "gid": 999,
+          "mode": "0o660",
+          "bytes": 9619,
+          "sha256": "40e8e686a391e53588e31bd26b6c437108748c3dbd1f842bdd9a6717d1d19e98"
+        },
+        "/var/ossec/etc/rules/local_rules.xml": {
+          "path": "/var/ossec/etc/rules/local_rules.xml",
+          "device": 70,
+          "inode": 23643898043714472,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o777",
+          "bytes": 3908,
+          "sha256": "da0fb41f32441ada34d674b94db1765c08a074998a06f52d0857f95d3ec754f7"
+        }
+      },
+      "installed_binary_files": {
+        "/var/ossec/bin/wazuh-authd": {
+          "path": "/var/ossec/bin/wazuh-authd",
+          "device": 88,
+          "inode": 539568,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o750",
+          "bytes": 858248,
+          "sha256": "185c6cd80fa74a9f528acb663556d1343bcc7d48e7f6b8c49f83d9fc8643ddd0"
+        },
+        "/var/ossec/bin/wazuh-analysisd": {
+          "path": "/var/ossec/bin/wazuh-analysisd",
+          "device": 88,
+          "inode": 539566,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o750",
+          "bytes": 1227344,
+          "sha256": "9e4207079d1b480ea5f9779d5431ca9a07debc913c044a2b612e869fb0a6680c"
+        },
+        "/var/ossec/bin/wazuh-remoted": {
+          "path": "/var/ossec/bin/wazuh-remoted",
+          "device": 88,
+          "inode": 539583,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o750",
+          "bytes": 911752,
+          "sha256": "cceaef04d78ef0835d91eaf02360e2644cc783cdfd830ec4fc26a041e2b4447d"
+        }
+      },
+      "native_version": "4.14.7",
+      "version_output_sha256": "f87a44d67ffa8913d4f472cd59dc91d15ce5693fe3cb26578e2c591371701245"
+    }
+  },
+  "guest_uid_semantics": "Guest native uid is /proc directory ownership. Actual process UID is independently observed by Docker-top.",
+  "kernel_executable_pointer_attestation": "NOT VERIFIED (PermissionError13); argv0 and installed binary SHA are separate observations, not kernel exe attestation.",
+  "no_capabilities_security_profiles_namespaces_or_lifecycle_changed": true,
+  "global_gates": "BLOCKED"
+}

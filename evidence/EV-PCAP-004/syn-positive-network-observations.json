@@ -1,0 +1,1025 @@
+{
+  "result": "PASS",
+  "scope": "SELECTED_ACTUAL_PRE_POST_ROLE_ADDRESS_ROUTE_FORWARDING_OBSERVATIONS_ONLY",
+  "data_provenance": "RUNTIME",
+  "run_id": "recon-ops-syn-pos-20261124-01",
+  "roles": {
+    "sensor": {
+      "before": {
+        "addresses": [
+          {
+            "ifindex": 1,
+            "ifname": "lo",
+            "flags": [
+              "LOOPBACK",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 65536,
+            "qdisc": "noqueue",
+            "operstate": "UNKNOWN",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "loopback",
+            "address": "00:00:00:00:00:00",
+            "broadcast": "00:00:00:00:00:00",
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "127.0.0.1",
+                "prefixlen": 8,
+                "scope": "host",
+                "label": "lo",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "::1",
+                "prefixlen": 128,
+                "scope": "host",
+                "noprefixroute": true,
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          },
+          {
+            "ifindex": 2,
+            "ifname": "ens33",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 1500,
+            "qdisc": "fq_codel",
+            "operstate": "UP",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:20:2a:a3",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s1"
+            ],
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "10.77.10.20",
+                "prefixlen": 24,
+                "broadcast": "10.77.10.255",
+                "scope": "global",
+                "label": "ens33",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "fe80::20c:29ff:fe20:2aa3",
+                "prefixlen": 64,
+                "scope": "link",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          },
+          {
+            "ifindex": 3,
+            "ifname": "ens37",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST"
+            ],
+            "mtu": 1500,
+            "qdisc": "noop",
+            "operstate": "DOWN",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:20:2a:ad",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s5"
+            ],
+            "addr_info": []
+          },
+          {
+            "ifindex": 4,
+            "ifname": "ens38",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 1500,
+            "qdisc": "fq_codel",
+            "operstate": "UP",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:20:2a:b7",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s6"
+            ],
+            "addr_info": []
+          }
+        ],
+        "link": {
+          "ifindex": 4,
+          "ifname": "ens38",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "fq_codel",
+          "operstate": "UP",
+          "linkmode": "DEFAULT",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "00:0c:29:20:2a:b7",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "promiscuity": 2,
+          "allmulti": 0,
+          "min_mtu": 46,
+          "max_mtu": 16110,
+          "inet6_addr_gen_mode": "none",
+          "num_tx_queues": 1,
+          "num_rx_queues": 1,
+          "gso_max_size": 65536,
+          "gso_max_segs": 65535,
+          "tso_max_size": 65536,
+          "tso_max_segs": 65535,
+          "gro_max_size": 65536,
+          "parentbus": "pci",
+          "parentdev": "0000:02:06.0",
+          "altnames": [
+            "enp2s6"
+          ]
+        },
+        "routes4": [
+          {
+            "dst": "default",
+            "gateway": "10.77.10.1",
+            "dev": "ens33",
+            "protocol": "static",
+            "flags": []
+          },
+          {
+            "dst": "10.77.10.0/24",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.10.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "10.77.10.20",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "10.77.10.20",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "10.77.10.255",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.10.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.0/8",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "127.255.255.255",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          }
+        ],
+        "routes6": [
+          {
+            "dst": "fe80::/64",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "::1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "fe80::20c:29ff:fe20:2aa3",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "multicast",
+            "dst": "ff00::/8",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ],
+        "forwarding": [
+          "0",
+          "0"
+        ]
+      },
+      "after": {
+        "addresses": [
+          {
+            "ifindex": 1,
+            "ifname": "lo",
+            "flags": [
+              "LOOPBACK",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 65536,
+            "qdisc": "noqueue",
+            "operstate": "UNKNOWN",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "loopback",
+            "address": "00:00:00:00:00:00",
+            "broadcast": "00:00:00:00:00:00",
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "127.0.0.1",
+                "prefixlen": 8,
+                "scope": "host",
+                "label": "lo",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "::1",
+                "prefixlen": 128,
+                "scope": "host",
+                "noprefixroute": true,
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          },
+          {
+            "ifindex": 2,
+            "ifname": "ens33",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 1500,
+            "qdisc": "fq_codel",
+            "operstate": "UP",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:20:2a:a3",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s1"
+            ],
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "10.77.10.20",
+                "prefixlen": 24,
+                "broadcast": "10.77.10.255",
+                "scope": "global",
+                "label": "ens33",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "fe80::20c:29ff:fe20:2aa3",
+                "prefixlen": 64,
+                "scope": "link",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          },
+          {
+            "ifindex": 3,
+            "ifname": "ens37",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST"
+            ],
+            "mtu": 1500,
+            "qdisc": "noop",
+            "operstate": "DOWN",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:20:2a:ad",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s5"
+            ],
+            "addr_info": []
+          },
+          {
+            "ifindex": 4,
+            "ifname": "ens38",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 1500,
+            "qdisc": "fq_codel",
+            "operstate": "UP",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:20:2a:b7",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s6"
+            ],
+            "addr_info": []
+          }
+        ],
+        "link": {
+          "ifindex": 4,
+          "ifname": "ens38",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "fq_codel",
+          "operstate": "UP",
+          "linkmode": "DEFAULT",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "00:0c:29:20:2a:b7",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "promiscuity": 2,
+          "allmulti": 0,
+          "min_mtu": 46,
+          "max_mtu": 16110,
+          "inet6_addr_gen_mode": "none",
+          "num_tx_queues": 1,
+          "num_rx_queues": 1,
+          "gso_max_size": 65536,
+          "gso_max_segs": 65535,
+          "tso_max_size": 65536,
+          "tso_max_segs": 65535,
+          "gro_max_size": 65536,
+          "parentbus": "pci",
+          "parentdev": "0000:02:06.0",
+          "altnames": [
+            "enp2s6"
+          ]
+        },
+        "routes4": [
+          {
+            "dst": "default",
+            "gateway": "10.77.10.1",
+            "dev": "ens33",
+            "protocol": "static",
+            "flags": []
+          },
+          {
+            "dst": "10.77.10.0/24",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.10.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "10.77.10.20",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "10.77.10.20",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "10.77.10.255",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.10.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.0/8",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "127.255.255.255",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          }
+        ],
+        "routes6": [
+          {
+            "dst": "fe80::/64",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "::1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "fe80::20c:29ff:fe20:2aa3",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "multicast",
+            "dst": "ff00::/8",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ],
+        "forwarding": [
+          "0",
+          "0"
+        ]
+      },
+      "network_preserved": true,
+      "collector_source_reference": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-pos-20261124-01\\sensor.json",
+        "bytes": 39097,
+        "sha256": "7b1c51e3cff5cd2e3644ff5f0fdd8e1e06a2a18f654a4ff207e05f0f2be389c4"
+      }
+    },
+    "victim": {
+      "before": {
+        "addresses": [
+          {
+            "ifindex": 1,
+            "ifname": "lo",
+            "flags": [
+              "LOOPBACK",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 65536,
+            "qdisc": "noqueue",
+            "operstate": "UNKNOWN",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "loopback",
+            "address": "00:00:00:00:00:00",
+            "broadcast": "00:00:00:00:00:00",
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "127.0.0.1",
+                "prefixlen": 8,
+                "scope": "host",
+                "label": "lo",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "::1",
+                "prefixlen": 128,
+                "scope": "host",
+                "noprefixroute": true,
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          },
+          {
+            "ifindex": 2,
+            "ifname": "ens33",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 1500,
+            "qdisc": "fq_codel",
+            "operstate": "UP",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:92:fa:65",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s1"
+            ],
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "10.77.30.20",
+                "prefixlen": 24,
+                "broadcast": "10.77.30.255",
+                "scope": "global",
+                "label": "ens33",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "fe80::20c:29ff:fe92:fa65",
+                "prefixlen": 64,
+                "scope": "link",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          }
+        ],
+        "link": {
+          "ifindex": 2,
+          "ifname": "ens33",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "fq_codel",
+          "operstate": "UP",
+          "linkmode": "DEFAULT",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "00:0c:29:92:fa:65",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "promiscuity": 0,
+          "allmulti": 0,
+          "min_mtu": 46,
+          "max_mtu": 16110,
+          "inet6_addr_gen_mode": "eui64",
+          "num_tx_queues": 1,
+          "num_rx_queues": 1,
+          "gso_max_size": 65536,
+          "gso_max_segs": 65535,
+          "tso_max_size": 65536,
+          "tso_max_segs": 65535,
+          "gro_max_size": 65536,
+          "parentbus": "pci",
+          "parentdev": "0000:02:01.0",
+          "altnames": [
+            "enp2s1"
+          ]
+        },
+        "routes4": [
+          {
+            "dst": "default",
+            "gateway": "10.77.30.1",
+            "dev": "ens33",
+            "protocol": "static",
+            "flags": []
+          },
+          {
+            "dst": "10.77.30.0/24",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.30.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "10.77.30.20",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "10.77.30.20",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "10.77.30.255",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.30.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.0/8",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "127.255.255.255",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          }
+        ],
+        "routes6": [
+          {
+            "dst": "fe80::/64",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "::1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "fe80::20c:29ff:fe92:fa65",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "multicast",
+            "dst": "ff00::/8",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ],
+        "forwarding": [
+          "0",
+          "0"
+        ]
+      },
+      "after": {
+        "addresses": [
+          {
+            "ifindex": 1,
+            "ifname": "lo",
+            "flags": [
+              "LOOPBACK",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 65536,
+            "qdisc": "noqueue",
+            "operstate": "UNKNOWN",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "loopback",
+            "address": "00:00:00:00:00:00",
+            "broadcast": "00:00:00:00:00:00",
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "127.0.0.1",
+                "prefixlen": 8,
+                "scope": "host",
+                "label": "lo",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "::1",
+                "prefixlen": 128,
+                "scope": "host",
+                "noprefixroute": true,
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          },
+          {
+            "ifindex": 2,
+            "ifname": "ens33",
+            "flags": [
+              "BROADCAST",
+              "MULTICAST",
+              "UP",
+              "LOWER_UP"
+            ],
+            "mtu": 1500,
+            "qdisc": "fq_codel",
+            "operstate": "UP",
+            "group": "default",
+            "txqlen": 1000,
+            "link_type": "ether",
+            "address": "00:0c:29:92:fa:65",
+            "broadcast": "ff:ff:ff:ff:ff:ff",
+            "altnames": [
+              "enp2s1"
+            ],
+            "addr_info": [
+              {
+                "family": "inet",
+                "local": "10.77.30.20",
+                "prefixlen": 24,
+                "broadcast": "10.77.30.255",
+                "scope": "global",
+                "label": "ens33",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              },
+              {
+                "family": "inet6",
+                "local": "fe80::20c:29ff:fe92:fa65",
+                "prefixlen": 64,
+                "scope": "link",
+                "valid_life_time": 4294967295,
+                "preferred_life_time": 4294967295
+              }
+            ]
+          }
+        ],
+        "link": {
+          "ifindex": 2,
+          "ifname": "ens33",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "fq_codel",
+          "operstate": "UP",
+          "linkmode": "DEFAULT",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "00:0c:29:92:fa:65",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "promiscuity": 0,
+          "allmulti": 0,
+          "min_mtu": 46,
+          "max_mtu": 16110,
+          "inet6_addr_gen_mode": "eui64",
+          "num_tx_queues": 1,
+          "num_rx_queues": 1,
+          "gso_max_size": 65536,
+          "gso_max_segs": 65535,
+          "tso_max_size": 65536,
+          "tso_max_segs": 65535,
+          "gro_max_size": 65536,
+          "parentbus": "pci",
+          "parentdev": "0000:02:01.0",
+          "altnames": [
+            "enp2s1"
+          ]
+        },
+        "routes4": [
+          {
+            "dst": "default",
+            "gateway": "10.77.30.1",
+            "dev": "ens33",
+            "protocol": "static",
+            "flags": []
+          },
+          {
+            "dst": "10.77.30.0/24",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.30.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "10.77.30.20",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "10.77.30.20",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "10.77.30.255",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.77.30.20",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.0/8",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "local",
+            "dst": "127.0.0.1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "host",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          },
+          {
+            "type": "broadcast",
+            "dst": "127.255.255.255",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "127.0.0.1",
+            "flags": []
+          }
+        ],
+        "routes6": [
+          {
+            "dst": "fe80::/64",
+            "dev": "ens33",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "::1",
+            "dev": "lo",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "local",
+            "dst": "fe80::20c:29ff:fe92:fa65",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 0,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "type": "multicast",
+            "dst": "ff00::/8",
+            "dev": "ens33",
+            "table": "local",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ],
+        "forwarding": [
+          "0",
+          "0"
+        ]
+      },
+      "network_preserved": true,
+      "collector_source_reference": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-pos-20261124-01\\victim.json",
+        "bytes": 34731,
+        "sha256": "df8068ea3acd30eeea16723d855f43c608a698e8b23ba791672763c4bc59935c"
+      }
+    }
+  },
+  "global_gates": "BLOCKED"
+}

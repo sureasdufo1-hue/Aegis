@@ -1,0 +1,180 @@
+{
+  "result": "PASS",
+  "scope": "EXACT_CURRENT_SYN1_DIAGNOSTIC3_SELECTED_EVE_MANAGER_INDEXER_DASHBOARD_API_JOINS_ONLY",
+  "data_provenance": "RUNTIME",
+  "traffic_input_provenance": "AUTHORIZED_FIXED_LAB_PROBES; telemetry was measured from actual packets, not injected JSON",
+  "cases": [
+    {
+      "case": "syn-scan",
+      "result": "PASS",
+      "run_id": "recon-ops-syn-pos-20261124-01",
+      "selected_count": 1,
+      "suricata_sid": 9000005,
+      "suricata_rev": 1,
+      "wazuh_rule_id": "100101",
+      "wazuh_level": 6,
+      "documents": [
+        {
+          "manager_alert_id": "1795532506.1842138",
+          "eve_timestamp": "2026-11-24T15:01:45.047198+0000",
+          "manager_timestamp": "2026-11-24T15:01:46.950+0000",
+          "agent_id": "001",
+          "rule_id": "100101",
+          "rule_level": 6,
+          "suricata_sid": 9000005,
+          "suricata_rev": 1,
+          "flow_id": 484191221216108,
+          "indexed_flow_id_observed": "484191221216108.000000",
+          "flow_id_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+          "packet_sha256": "38fea3e4d9d3e2c67fb1e3e2c18da20ff231efe96a92e2e28b0b29d81b9df406",
+          "packet_bytes": 60,
+          "eve_line_sha256": "c587194dedb5956200c82a4fb2ec4596c04e1c3d305d1d437de8f2cccc76f4e6",
+          "manager_line_sha256": "91ac47db273b210142ddfff87bfa83f58ae062bc05010779486b35decf601428",
+          "full_log_utf8_sha256": "2464889d090a5711cf7d44706ca4bbe0d008c98f3b1cc8363adafe27b12eeb54",
+          "full_log_equals_original_eve_minus_exact_LF": true,
+          "eve_source_offsets": {
+            "start": 224004139,
+            "end": 224005065
+          },
+          "manager_source_offsets": {
+            "start": 1936973,
+            "end": 1939568
+          },
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "2mITDqIBdv-_rbnY2yEh",
+          "mitre_field_present": true,
+          "mitre": {
+            "technique": [
+              "Network Service Discovery"
+            ],
+            "id": [
+              "T1046"
+            ],
+            "tactic": [
+              "Discovery"
+            ]
+          }
+        }
+      ],
+      "raw_eve_file": "syn-eve.ndjson",
+      "raw_manager_file": "syn-manager.ndjson",
+      "actual_api_exact_documents_equal": true,
+      "explicit_stored_MITRE_from_both_APIs": true,
+      "upstream_PCAPEVE_correlation_sha256": "5e5f932471c6c2ce9d582f54bedc31b388398ccb4b775277ef783bff495e730e"
+    },
+    {
+      "case": "diagnostic-tuned",
+      "result": "PASS",
+      "run_id": "recon-ops-diag-20261124-01",
+      "selected_count": 3,
+      "suricata_sid": 9000020,
+      "suricata_rev": 2,
+      "wazuh_rule_id": "100121",
+      "wazuh_level": 3,
+      "documents": [
+        {
+          "manager_alert_id": "1795532739.1865854",
+          "eve_timestamp": "2026-11-24T15:05:38.067966+0000",
+          "manager_timestamp": "2026-11-24T15:05:39.049+0000",
+          "agent_id": "001",
+          "rule_id": "100121",
+          "rule_level": 3,
+          "suricata_sid": 9000020,
+          "suricata_rev": 2,
+          "flow_id": 573389052515816,
+          "indexed_flow_id_observed": "573389052515816.000000",
+          "flow_id_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+          "packet_sha256": "584c18449428eb0470d30ad2c9596b8106541bb56c76454376b1d73b86a75bcc",
+          "packet_bytes": 106,
+          "eve_line_sha256": "b9004cb22a5dd2b2fcad1e5ec9eb980d05119e794c0e2bc41461117b1aeb5355",
+          "manager_line_sha256": "7d767d58ecace3f4d36cad55b36502059ded15241778f4b37ebdc9eb23c76664",
+          "full_log_utf8_sha256": "d240f7ad53a3dbc67d47687f15859a6c81f8e3626e8efdfb0a8b587fa72668e9",
+          "full_log_equals_original_eve_minus_exact_LF": true,
+          "eve_source_offsets": {
+            "start": 224267567,
+            "end": 224268481
+          },
+          "manager_source_offsets": {
+            "start": 1977758,
+            "end": 1980212
+          },
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "AWIXDqIBdv-_rbnYXSKV",
+          "mitre_field_present": false,
+          "mitre": null
+        },
+        {
+          "manager_alert_id": "1795532741.1870227",
+          "eve_timestamp": "2026-11-24T15:05:39.069344+0000",
+          "manager_timestamp": "2026-11-24T15:05:41.000+0000",
+          "agent_id": "001",
+          "rule_id": "100121",
+          "rule_level": 3,
+          "suricata_sid": 9000020,
+          "suricata_rev": 2,
+          "flow_id": 573389052515816,
+          "indexed_flow_id_observed": "573389052515816.000000",
+          "flow_id_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+          "packet_sha256": "1ed76b989f16a0805bbaf05ca4381f87a5e9a40e61fb85553f123d451e856092",
+          "packet_bytes": 106,
+          "eve_line_sha256": "ab216ea2130a8e4102d76dc4035ec6ba9aaefbc855ab1b8ddab5077dd293f2c0",
+          "manager_line_sha256": "b6e6cc857ecea83b083e343f582a70a31a2c11bf6c0069398c8d65ccd9e690e9",
+          "full_log_utf8_sha256": "de393c20b891c62ba66ca14895b75cad6a268f8f901d1d646cffd402db697ba4",
+          "full_log_equals_original_eve_minus_exact_LF": true,
+          "eve_source_offsets": {
+            "start": 224268481,
+            "end": 224269397
+          },
+          "manager_source_offsets": {
+            "start": 1983545,
+            "end": 1986003
+          },
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "BGIXDqIBdv-_rbnYYSJy",
+          "mitre_field_present": false,
+          "mitre": null
+        },
+        {
+          "manager_alert_id": "1795532741.1872339",
+          "eve_timestamp": "2026-11-24T15:05:40.071319+0000",
+          "manager_timestamp": "2026-11-24T15:05:41.046+0000",
+          "agent_id": "001",
+          "rule_id": "100121",
+          "rule_level": 3,
+          "suricata_sid": 9000020,
+          "suricata_rev": 2,
+          "flow_id": 573389052515816,
+          "indexed_flow_id_observed": "573389052515816.000000",
+          "flow_id_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+          "packet_sha256": "b21407942c10f931d711d0e3c1186912608560c0f750159e2e5cbec567a0e554",
+          "packet_bytes": 106,
+          "eve_line_sha256": "753bb8e63aac30ebdf2105e349e2919ca152f4c70ef2d95c97ebb01cf1b493f4",
+          "manager_line_sha256": "51f0b0c576276e999fa30f322d379fff1546dbad44638a1741c2f1d5bde1de57",
+          "full_log_utf8_sha256": "e3662c316c988ff7fd1aa35ea90b24158e50fc686ab9f0bff76baa825d8f2f05",
+          "full_log_equals_original_eve_minus_exact_LF": true,
+          "eve_source_offsets": {
+            "start": 224278164,
+            "end": 224279080
+          },
+          "manager_source_offsets": {
+            "start": 1986003,
+            "end": 1988461
+          },
+          "index": "wazuh-alerts-4.x-2026.11.24",
+          "document_id": "BWIXDqIBdv-_rbnYYSJy",
+          "mitre_field_present": false,
+          "mitre": null
+        }
+      ],
+      "raw_eve_file": "diagnostic-eve.ndjson",
+      "raw_manager_file": "diagnostic-manager.ndjson",
+      "actual_api_exact_documents_equal": true,
+      "explicit_stored_MITRE_from_both_APIs": true,
+      "upstream_PCAPEVE_correlation_sha256": "b26de70f25ef6fa29cacef7c2d743d1cca0ca6ca1cb3d79b46f60226821f4178"
+    }
+  ],
+  "raw_dataset_bytes": 13637,
+  "new_browser_documents": "NOT VERIFIED",
+  "negative_SIEM_zero": "NOT VERIFIED; not tested or claimed",
+  "global_gates": "BLOCKED"
+}

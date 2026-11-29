@@ -1,0 +1,229 @@
+{
+  "result": "PASS",
+  "scope": "THREE_ACTUAL_ORIGINAL_PCAP_LIVE_EVE_AND_NATIVE_SNORT_EXACT_PACKET_JOINS_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "native_report": {
+    "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\formal-native-snort-exact-report-01.json",
+    "sha256": "cab78753c7c3d3eaefdb034acf9eaf557c259b0a0cdb3f05a8918942c4664b0f",
+    "bytes": 61913
+  },
+  "case_plan": {
+    "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\formal-snort-case-plan-01.json",
+    "sha256": "9ea382c8cd1cbc5ed7f2840f62eb070b6eeaccc224cc421838f2d6ff92d205c5",
+    "bytes": 1713
+  },
+  "native_configuration_test_exit": 0,
+  "native_version": "3.12.2.0",
+  "native_libdaq": "3.0.27",
+  "cases": [
+    {
+      "case": "syn-negative",
+      "run_id": "recon-ops-syn-neg-20261124-01",
+      "correlation": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\formal-syn-negative-correlation-01.json",
+        "sha256": "46f69b9f1310380870318864455089ba24fbf7532984fac6ef5423b99659ac7a",
+        "bytes": 5891
+      },
+      "sensor_input": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\sensor.json",
+        "sha256": "d46803bf1995f0123506d3fe80787e2da7b1ef18c8092af9fbb5186a5a4fd1ab",
+        "bytes": 38891
+      },
+      "comparison": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\comparison.json",
+        "sha256": "b3b7a39a9779589a8e569f69a87336ed48c889ffb75573cc30fac6241b9fb5c4",
+        "bytes": 15085
+      },
+      "pcap_path": "/var/lib/soc-lab-recon/recon-ops-syn-neg-20261124-01/capture.pcap",
+      "pcap_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+      "pcap_bytes": 480,
+      "original_record_count": 6,
+      "all_original_record_sha_and_integer_timestamps_equal": true,
+      "capture_comparison_freshly_reverified": true,
+      "suricata_alert_count": 0,
+      "snort_alert_count": 0,
+      "native_case_exit": 0,
+      "native_case_stdout_sha256": "3f5cb197c9bb507cfe30f9d0e425fc3bfb866be6fe913ab61d34229ba24be2d2",
+      "native_case_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selected_packet_joins": [],
+      "snort_events": []
+    },
+    {
+      "case": "syn-positive",
+      "run_id": "recon-ops-syn-pos-20261124-01",
+      "correlation": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\formal-syn-positive-correlation-01.json",
+        "sha256": "5e5f932471c6c2ce9d582f54bedc31b388398ccb4b775277ef783bff495e730e",
+        "bytes": 9574
+      },
+      "sensor_input": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-pos-20261124-01\\sensor.json",
+        "sha256": "7b1c51e3cff5cd2e3644ff5f0fdd8e1e06a2a18f654a4ff207e05f0f2be389c4",
+        "bytes": 39097
+      },
+      "comparison": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-pos-20261124-01\\comparison.json",
+        "sha256": "c737dcb67005c094205ae6d94459a9e809e8308bafea8fed191ec32e9b011755",
+        "bytes": 18869
+      },
+      "pcap_path": "/var/lib/soc-lab-recon/recon-ops-syn-pos-20261124-01/capture.pcap",
+      "pcap_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+      "pcap_bytes": 632,
+      "original_record_count": 8,
+      "all_original_record_sha_and_integer_timestamps_equal": true,
+      "capture_comparison_freshly_reverified": true,
+      "suricata_alert_count": 1,
+      "snort_alert_count": 1,
+      "native_case_exit": 0,
+      "native_case_stdout_sha256": "5f5e2a431982f48326b498ee7f090039d06325b835880cfade84a70dec2c6588",
+      "native_case_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selected_packet_joins": [
+        {
+          "sensor_record": 7,
+          "packet_sha256": "38fea3e4d9d3e2c67fb1e3e2c18da20ff231efe96a92e2e28b0b29d81b9df406",
+          "packet_timestamp_ns": 1795532505047198000,
+          "eve_line_sha256": "c587194dedb5956200c82a4fb2ec4596c04e1c3d305d1d437de8f2cccc76f4e6",
+          "eve_flow_id": 484191221216108
+        }
+      ],
+      "snort_events": [
+        {
+          "timestamp": "11/24-15:01:45.047198",
+          "seconds": 1795532505,
+          "pkt_num": 7,
+          "proto": "TCP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "src_port": 45532,
+          "dst_port": 443,
+          "ip_id": 55532,
+          "tcp_seq": 1397703426,
+          "tcp_ack": 0,
+          "tcp_flags": "******S*",
+          "tcp_len": 20,
+          "gid": 1,
+          "sid": 9100023,
+          "rev": 1,
+          "rule": "1:9100023:1",
+          "msg": "SNORT-RECON: TCP SYN Burst Pattern"
+        }
+      ]
+    },
+    {
+      "case": "diagnostic",
+      "run_id": "recon-ops-diag-20261124-01",
+      "correlation": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\formal-diagnostic-correlation-01.json",
+        "sha256": "b26de70f25ef6fa29cacef7c2d743d1cca0ca6ca1cb3d79b46f60226821f4178",
+        "bytes": 16639
+      },
+      "sensor_input": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-diag-20261124-01\\sensor.json",
+        "sha256": "ddee39cf44f7b521964df7ecb17014ad0dbe850d4d2d0d26cf71864dd7aea25b",
+        "bytes": 39282
+      },
+      "comparison": {
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-diag-20261124-01\\comparison.json",
+        "sha256": "ae50ba6e14c5391de8b545aca3f8720adab5bf8153aa06eca2fb38f56b53c647",
+        "bytes": 13801
+      },
+      "pcap_path": "/var/lib/soc-lab-recon/recon-ops-diag-20261124-01/capture.pcap",
+      "pcap_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+      "pcap_bytes": 756,
+      "original_record_count": 6,
+      "all_original_record_sha_and_integer_timestamps_equal": true,
+      "capture_comparison_freshly_reverified": true,
+      "suricata_alert_count": 3,
+      "snort_alert_count": 3,
+      "native_case_exit": 0,
+      "native_case_stdout_sha256": "bf122a586fbd6f43734e53658df82b434e483ff178d3100d9624f14999ac797c",
+      "native_case_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selected_packet_joins": [
+        {
+          "sensor_record": 1,
+          "packet_sha256": "584c18449428eb0470d30ad2c9596b8106541bb56c76454376b1d73b86a75bcc",
+          "packet_timestamp_ns": 1795532738067966000,
+          "eve_line_sha256": "b9004cb22a5dd2b2fcad1e5ec9eb980d05119e794c0e2bc41461117b1aeb5355",
+          "eve_flow_id": 573389052515816
+        },
+        {
+          "sensor_record": 3,
+          "packet_sha256": "1ed76b989f16a0805bbaf05ca4381f87a5e9a40e61fb85553f123d451e856092",
+          "packet_timestamp_ns": 1795532739069344000,
+          "eve_line_sha256": "ab216ea2130a8e4102d76dc4035ec6ba9aaefbc855ab1b8ddab5077dd293f2c0",
+          "eve_flow_id": 573389052515816
+        },
+        {
+          "sensor_record": 5,
+          "packet_sha256": "b21407942c10f931d711d0e3c1186912608560c0f750159e2e5cbec567a0e554",
+          "packet_timestamp_ns": 1795532740071319000,
+          "eve_line_sha256": "753bb8e63aac30ebdf2105e349e2919ca152f4c70ef2d95c97ebb01cf1b493f4",
+          "eve_flow_id": 573389052515816
+        }
+      ],
+      "snort_events": [
+        {
+          "timestamp": "11/24-15:05:38.067966",
+          "seconds": 1795532738,
+          "pkt_num": 1,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "ip_id": 64360,
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49622,
+          "icmp_seq": 1,
+          "b64_data": "wqcFawAAAACY5gUAAAAAAFNPQy1PUFMtRElBLTAwMDFTT0MtT1BTLURJQS0wMDAxU09DLU9QUy1ESUEtMDAwMQ==",
+          "gid": 1,
+          "sid": 9100001,
+          "rev": 2,
+          "rule": "1:9100001:2",
+          "msg": "SNORT-INFO: ICMP Ping Echo Diagnostic"
+        },
+        {
+          "timestamp": "11/24-15:05:39.069344",
+          "seconds": 1795532739,
+          "pkt_num": 3,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "ip_id": 64412,
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49622,
+          "icmp_seq": 2,
+          "b64_data": "w6cFawAAAADx7AUAAAAAAFNPQy1PUFMtRElBLTAwMDFTT0MtT1BTLURJQS0wMDAxU09DLU9QUy1ESUEtMDAwMQ==",
+          "gid": 1,
+          "sid": 9100001,
+          "rev": 2,
+          "rule": "1:9100001:2",
+          "msg": "SNORT-INFO: ICMP Ping Echo Diagnostic"
+        },
+        {
+          "timestamp": "11/24-15:05:40.071319",
+          "seconds": 1795532740,
+          "pkt_num": 5,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "ip_id": 64624,
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49622,
+          "icmp_seq": 3,
+          "b64_data": "xKcFawAAAACs8gUAAAAAAFNPQy1PUFMtRElBLTAwMDFTT0MtT1BTLURJQS0wMDAxU09DLU9QUy1ESUEtMDAwMQ==",
+          "gid": 1,
+          "sid": 9100001,
+          "rev": 2,
+          "rule": "1:9100001:2",
+          "msg": "SNORT-INFO: ICMP Ping Echo Diagnostic"
+        }
+      ]
+    }
+  ],
+  "guest_actions": 0,
+  "verified_at_utc": "2026-11-24T15:11:31.730746+00:00",
+  "limitation": "Only these original bounded SYN2/SYN3/ICMP3 cases and selected rules. Native helper verified received/analyzed counters equal every original record, including the zero-alert negative. Raw per-command output remains guest-private and is referenced by SHA here. No PCAP repair/replay/alternative source, general rule equivalence, tool identity, compromise, new SIEM or global gate claim."
+}

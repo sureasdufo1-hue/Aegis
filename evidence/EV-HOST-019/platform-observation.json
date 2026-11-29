@@ -1,0 +1,120 @@
+{
+  "result": "PASS",
+  "scope": "NATIVE_WINDOWS_VMWARE_WSL2_AND_EXPLICIT_LOCAL_DOCKER_PLATFORM_OBSERVATIONS_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "references": [
+    {
+      "name": "windows-products",
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\host-platform-20261125-01\\windows-products.stdout",
+      "bytes": 472,
+      "sha256": "6683a0d1f484b7d48233661fa6fb668b004c10a20b71456951734f5254ad0723",
+      "native_stdout_file_mtime_utc": "2026-11-24T15:57:17.320502+00:00"
+    },
+    {
+      "name": "wsl-version",
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\host-platform-20261125-01\\wsl-version.stdout",
+      "bytes": 370,
+      "sha256": "0f7de4dad8aed2616af2007b13ca58b053ba5307d0274230e4d0ba172e5dd011",
+      "native_stdout_file_mtime_utc": "2026-11-24T15:57:17.472102+00:00"
+    },
+    {
+      "name": "wsl-list",
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\host-platform-20261125-01\\wsl-list.stdout",
+      "bytes": 168,
+      "sha256": "4b6e9c514dbe1440dad384d7dde4649a8af4a5f6ebbc1ce2bbef96d1b0bf4ed2",
+      "native_stdout_file_mtime_utc": "2026-11-24T15:57:17.544791+00:00"
+    },
+    {
+      "name": "docker-version",
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\host-platform-20261125-01\\docker-version.stdout",
+      "bytes": 78,
+      "sha256": "fd7035cf0b7804f8ef3bf0d06fc0469e8e5577e34dd64af0d6799a429387062e",
+      "native_stdout_file_mtime_utc": "2026-11-24T15:57:17.688596+00:00"
+    }
+  ],
+  "prior_collector": {
+    "result": "BLOCKED",
+    "failure": "docker info exceeded20seconds; original successful stdout sources unchanged",
+    "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\host-platform-20261125-01",
+    "retry_of_mutation": false
+  },
+  "commands": [
+    {
+      "name": "docker-context",
+      "argv": [
+        "C:/Program Files/Docker/Docker/resources/bin/docker.exe",
+        "context",
+        "inspect",
+        "desktop-linux",
+        "--format",
+        "{{json .Endpoints.docker.Host}}"
+      ],
+      "started_at_utc": "2026-11-24T16:00:30.130306+00:00",
+      "ended_at_utc": "2026-11-24T16:00:30.211305+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "0d1284cdbf15f9de9be8524a923374e8dffede3d62a65a022b0c8f58bfaa26b7",
+      "stdout_bytes": 44,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "docker-info",
+      "argv": [
+        "C:/Program Files/Docker/Docker/resources/bin/docker.exe",
+        "--context",
+        "desktop-linux",
+        "info",
+        "--format",
+        "{\"server_version\":{{json .ServerVersion}},\"kernel_version\":{{json .KernelVersion}},\"operating_system\":{{json .OperatingSystem}},\"os_type\":{{json .OSType}},\"cpus\":{{json .NCPU}},\"memory_total\":{{json .MemTotal}},\"driver\":{{json .Driver}}}"
+      ],
+      "started_at_utc": "2026-11-24T16:00:30.211373+00:00",
+      "ended_at_utc": "2026-11-24T16:00:31.619810+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "b6a48fa0617097858dfea2cd73e9db31e72d0cbd00bedd3699afbc34b15876cc",
+      "stdout_bytes": 192,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    }
+  ],
+  "service_VM_container_changes": 0,
+  "docker-context": "npipe:////./pipe/dockerDesktopLinuxEngine",
+  "docker-info": {
+    "server_version": "29.9.2",
+    "kernel_version": "6.18.33.2-microsoft-standard-WSL2",
+    "operating_system": "Docker Desktop",
+    "os_type": "linux",
+    "cpus": 8,
+    "memory_total": 25201061888,
+    "driver": "overlayfs"
+  },
+  "products": {
+    "os": {
+      "caption": "Microsoft Windows 11 Education",
+      "version": "10.0.26100",
+      "build": "26100",
+      "architecture": "64비트",
+      "boot_utc": "2026-11-20T01:09:55.5000000Z"
+    },
+    "vmware": {
+      "path": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmware.exe",
+      "file_version": "17.5.2 build-23775571",
+      "product_version": "17.5.2 build-23775571"
+    },
+    "docker_desktop": {
+      "path": "C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe",
+      "file_version": "4.96.3.244472",
+      "product_version": "4.96.3.244472"
+    }
+  },
+  "canonical_wsl2_distribution_observed_line": "* docker-desktop    Running         2",
+  "wsl_version_text": "WSL 버전: 2.7.12.0\r\n커널 버전: 6.18.33.2-2\r\nWSLg 버전: 1.0.73.2\r\nMSRDC 버전: 1.2.7214\r\nDirect3D 버전: 1.611.1-81528511\r\nDXCore 버전: 10.0.26100.1-240331-1435.ge-release\r\nWindows 버전: 10.0.26100.9974\r\n",
+  "docker_version": {
+    "client": "29.9.2",
+    "server": "29.9.2",
+    "server_os": "linux",
+    "server_api": "1.56"
+  },
+  "interpretation": "Native versions and explicit local npipe/WSL2 metadata only; separate current hardware/resources/ports snapshot required. Localized source text may contain original replacement characters; numerical versions and raw source bytes are preserved.",
+  "observed_at_utc": "2026-11-24T16:00:31.620062+00:00"
+}

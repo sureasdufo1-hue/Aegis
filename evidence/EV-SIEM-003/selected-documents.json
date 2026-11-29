@@ -1,0 +1,169 @@
+{
+  "scope": "EXACT_FOUR_ACCEPTED_DOC_IDENTITIES_SOURCE_PROJECTIONS_AND_SEPARATE_MITRE_METADATA",
+  "data_provenance": "RUNTIME",
+  "documents": [
+    {
+      "case": "syn-scan",
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "2mITDqIBdv-_rbnY2yEh",
+      "_source_projection": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9000005"
+          },
+          "flow_id": "484191221216108.000000"
+        },
+        "rule": {
+          "level": 6,
+          "id": "100101"
+        },
+        "id": "1795532506.1842138",
+        "full_log": "{\"timestamp\":\"2026-11-24T15:01:45.047198+0000\",\"flow_id\":484191221216108,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"src_port\":45532,\"dest_ip\":\"10.77.30.20\",\"dest_port\":443,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:6b2ahBEIap9l4w194E4GX6bTa2I=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9000005,\"rev\":1,\"signature\":\"SOC-RECON: Bounded TCP SYN burst observed\",\"category\":\"Attempted Information Leak\",\"severity\":2,\"metadata\":{\"attack_technique\":[\"T1046\"],\"severity\":[\"Medium\"],\"stage\":[\"Discovery\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":60,\"bytes_toclient\":0,\"start\":\"2026-11-24T15:01:45.047198+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"src_port\":45532,\"dest_port\":443},\"packet\":\"AAwpkvplAAwpH99aCABFAAAo2OwAAD8GXCIKTRQUCk0eFLHcAbtTT0MCAAAAAFACBAAbOAAAAAAAAAAA\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T15:01:46.950+0000"
+      },
+      "source_projection_scope": "Exact selected accepted Indexer/Dashboard projection; not a raw HTTP response. Actual MITRE is separately queried on the same document.",
+      "explicit_mitre_metadata": {
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "2mITDqIBdv-_rbnY2yEh",
+        "manager_alert_id": "1795532506.1842138",
+        "rule_id": "100101",
+        "rule_level": 6,
+        "mitre": {
+          "technique": [
+            "Network Service Discovery"
+          ],
+          "id": [
+            "T1046"
+          ],
+          "tactic": [
+            "Discovery"
+          ]
+        },
+        "mitre_field_present": true,
+        "sid": "9000005",
+        "full_log_utf8_sha256": "2464889d090a5711cf7d44706ca4bbe0d008c98f3b1cc8363adafe27b12eeb54"
+      },
+      "packet_sha256": "38fea3e4d9d3e2c67fb1e3e2c18da20ff231efe96a92e2e28b0b29d81b9df406",
+      "full_log_utf8_sha256": "2464889d090a5711cf7d44706ca4bbe0d008c98f3b1cc8363adafe27b12eeb54"
+    },
+    {
+      "case": "diagnostic-tuned",
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "AWIXDqIBdv-_rbnYXSKV",
+      "_source_projection": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9000020"
+          },
+          "flow_id": "573389052515816.000000"
+        },
+        "rule": {
+          "level": 3,
+          "id": "100121"
+        },
+        "id": "1795532739.1865854",
+        "full_log": "{\"timestamp\":\"2026-11-24T15:05:38.067966+0000\",\"flow_id\":573389052515816,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"proto\":\"ICMP\",\"ip_v\":4,\"icmp_type\":8,\"icmp_code\":0,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:jqOZkaSGLwEMOUMQgesVUcybB3E=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9000020,\"rev\":2,\"signature\":\"SOC-INFO: ICMP Ping Echo Diagnostic Received\",\"category\":\"Misc activity\",\"severity\":3,\"metadata\":{\"severity\":[\"Info\"],\"stage\":[\"Diagnostic\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":106,\"bytes_toclient\":0,\"start\":\"2026-11-24T15:05:38.067966+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\"},\"packet\":\"AAwpkvplAAwpH99aCABFAABc+2hAAD8B+XYKTRQUCk0eFAgAc7jB1gABwqcFawAAAACY5gUAAAAAAFNPQy1PUFMtRElBLTAwMDFTT0MtT1BTLURJQS0wMDAxU09DLU9QUy1ESUEtMDAwMQ==\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T15:05:39.049+0000"
+      },
+      "source_projection_scope": "Exact selected accepted Indexer/Dashboard projection; not a raw HTTP response. Actual MITRE is separately queried on the same document.",
+      "explicit_mitre_metadata": {
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "AWIXDqIBdv-_rbnYXSKV",
+        "manager_alert_id": "1795532739.1865854",
+        "rule_id": "100121",
+        "rule_level": 3,
+        "mitre": null,
+        "mitre_field_present": false,
+        "sid": "9000020",
+        "full_log_utf8_sha256": "d240f7ad53a3dbc67d47687f15859a6c81f8e3626e8efdfb0a8b587fa72668e9"
+      },
+      "packet_sha256": "584c18449428eb0470d30ad2c9596b8106541bb56c76454376b1d73b86a75bcc",
+      "full_log_utf8_sha256": "d240f7ad53a3dbc67d47687f15859a6c81f8e3626e8efdfb0a8b587fa72668e9"
+    },
+    {
+      "case": "diagnostic-tuned",
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "BGIXDqIBdv-_rbnYYSJy",
+      "_source_projection": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9000020"
+          },
+          "flow_id": "573389052515816.000000"
+        },
+        "rule": {
+          "level": 3,
+          "id": "100121"
+        },
+        "id": "1795532741.1870227",
+        "full_log": "{\"timestamp\":\"2026-11-24T15:05:39.069344+0000\",\"flow_id\":573389052515816,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"proto\":\"ICMP\",\"ip_v\":4,\"icmp_type\":8,\"icmp_code\":0,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:jqOZkaSGLwEMOUMQgesVUcybB3E=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9000020,\"rev\":2,\"signature\":\"SOC-INFO: ICMP Ping Echo Diagnostic Received\",\"category\":\"Misc activity\",\"severity\":3,\"metadata\":{\"severity\":[\"Info\"],\"stage\":[\"Diagnostic\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":2,\"pkts_toclient\":1,\"bytes_toserver\":212,\"bytes_toclient\":106,\"start\":\"2026-11-24T15:05:38.067966+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\"},\"packet\":\"AAwpkvplAAwpH99aCABFAABc+5xAAD8B+UIKTRQUCk0eFAgAGbHB1gACw6cFawAAAADx7AUAAAAAAFNPQy1PUFMtRElBLTAwMDFTT0MtT1BTLURJQS0wMDAxU09DLU9QUy1ESUEtMDAwMQ==\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T15:05:41.000+0000"
+      },
+      "source_projection_scope": "Exact selected accepted Indexer/Dashboard projection; not a raw HTTP response. Actual MITRE is separately queried on the same document.",
+      "explicit_mitre_metadata": {
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "BGIXDqIBdv-_rbnYYSJy",
+        "manager_alert_id": "1795532741.1870227",
+        "rule_id": "100121",
+        "rule_level": 3,
+        "mitre": null,
+        "mitre_field_present": false,
+        "sid": "9000020",
+        "full_log_utf8_sha256": "de393c20b891c62ba66ca14895b75cad6a268f8f901d1d646cffd402db697ba4"
+      },
+      "packet_sha256": "1ed76b989f16a0805bbaf05ca4381f87a5e9a40e61fb85553f123d451e856092",
+      "full_log_utf8_sha256": "de393c20b891c62ba66ca14895b75cad6a268f8f901d1d646cffd402db697ba4"
+    },
+    {
+      "case": "diagnostic-tuned",
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "BWIXDqIBdv-_rbnYYSJy",
+      "_source_projection": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9000020"
+          },
+          "flow_id": "573389052515816.000000"
+        },
+        "rule": {
+          "level": 3,
+          "id": "100121"
+        },
+        "id": "1795532741.1872339",
+        "full_log": "{\"timestamp\":\"2026-11-24T15:05:40.071319+0000\",\"flow_id\":573389052515816,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"proto\":\"ICMP\",\"ip_v\":4,\"icmp_type\":8,\"icmp_code\":0,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:jqOZkaSGLwEMOUMQgesVUcybB3E=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9000020,\"rev\":2,\"signature\":\"SOC-INFO: ICMP Ping Echo Diagnostic Received\",\"category\":\"Misc activity\",\"severity\":3,\"metadata\":{\"severity\":[\"Info\"],\"stage\":[\"Diagnostic\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":3,\"pkts_toclient\":2,\"bytes_toserver\":318,\"bytes_toclient\":212,\"start\":\"2026-11-24T15:05:38.067966+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\"},\"packet\":\"AAwpkvplAAwpH99aCABFAABc/HBAAD8B+G4KTRQUCk0eFAgAXarB1gADxKcFawAAAACs8gUAAAAAAFNPQy1PUFMtRElBLTAwMDFTT0MtT1BTLURJQS0wMDAxU09DLU9QUy1ESUEtMDAwMQ==\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T15:05:41.046+0000"
+      },
+      "source_projection_scope": "Exact selected accepted Indexer/Dashboard projection; not a raw HTTP response. Actual MITRE is separately queried on the same document.",
+      "explicit_mitre_metadata": {
+        "index": "wazuh-alerts-4.x-2026.11.24",
+        "document_id": "BWIXDqIBdv-_rbnYYSJy",
+        "manager_alert_id": "1795532741.1872339",
+        "rule_id": "100121",
+        "rule_level": 3,
+        "mitre": null,
+        "mitre_field_present": false,
+        "sid": "9000020",
+        "full_log_utf8_sha256": "e3662c316c988ff7fd1aa35ea90b24158e50fc686ab9f0bff76baa825d8f2f05"
+      },
+      "packet_sha256": "b21407942c10f931d711d0e3c1186912608560c0f750159e2e5cbec567a0e554",
+      "full_log_utf8_sha256": "e3662c316c988ff7fd1aa35ea90b24158e50fc686ab9f0bff76baa825d8f2f05"
+    }
+  ],
+  "HTTP_body_wire_bytes_preserved": "NOT VERIFIED; selected JSON projections are provided, raw EVE/Manager line bytes are separate"
+}

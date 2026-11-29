@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-REPO-035",
+  "scope": "SELECTED_EXISTING_APPROVAL_AND_GATE_ARTIFACT_DELIVERY_ONLY",
+  "result": "PASS",
+  "existing_files": 88,
+  "existing_bytes": 1325031,
+  "canonical_gate": {
+    "path": "evidence/runtime-gates.json",
+    "bytes": 66613,
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "declared_status_counts": {
+      "PASS": 10,
+      "BLOCKED": 4
+    },
+    "direct_unique_artifacts": 67,
+    "exact_bytes_and_sha256_matches": 67,
+    "untracked_direct_artifacts": 66,
+    "evaluation_executed": false,
+    "new_acceptance_or_status_change": false
+  },
+  "approved_decisions": [
+    {
+      "path": "docs/02-architecture/ADR-014-CONTROLLED-WEB-EGRESS.md",
+      "approval": "EXISTING_USER_ACCEPTED_DECISION_NOT_NEW_AUTHORIZATION",
+      "decision_scope": "CONTROLLED_EXISTING_GATEWAY_WEB_EGRESS",
+      "bytes": 8818,
+      "sha256": "ab244633327149a6341754aa462f168295551542c0c559d93fe0776e71b7c9bc"
+    },
+    {
+      "path": "docs/02-architecture/ADR-015-RAW-EVENT-REFERENCE.md",
+      "approval": "EXISTING_USER_ACCEPTED_DECISION_NOT_NEW_AUTHORIZATION",
+      "decision_scope": "KEYWORD_SHA256_WITH_EXISTING_MANIFEST",
+      "bytes": 5344,
+      "sha256": "84873446c77b8ca1fd250683d8f76c3b006933e3bcf984de6859d12ce12a67e3"
+    },
+    {
+      "path": "docs/02-architecture/ADR-016-TIMESTAMP-AUTHORITY.md",
+      "approval": "EXISTING_USER_ACCEPTED_DECISION_NOT_NEW_AUTHORIZATION",
+      "decision_scope": "SOURCE_PRODUCER_RECEIVER_TIMES_SEPARATED",
+      "bytes": 6070,
+      "sha256": "4fdbd3a7af49c9a543b9e16e984efd7805d2f6fdd2659fe435bffc7564b28c62"
+    },
+    {
+      "path": "docs/02-architecture/ADR-017-UNIFIED-EVENT-CONTRACT.md",
+      "approval": "EXISTING_USER_ACCEPTED_DECISION_NOT_NEW_AUTHORIZATION",
+      "decision_scope": "EIGHT_DOMAINS_UUID4_NUMERIC_SEVERITY_STRICT_EVENT",
+      "bytes": 6382,
+      "sha256": "830d3f0a83522d482940d2d420f84eb665c36fadb9d7fc35330e11dfcbd4118e"
+    }
+  ],
+  "public_safety_review": {
+    "text_files": 78,
+    "secret_occurrences_detected": 0,
+    "credential_literal_findings": [],
+    "dlp_findings": [
+      {
+        "path": "evidence/EV-SURI-004/cooldown-proof.json",
+        "decision": "MASK",
+        "pii_count": 1,
+        "secret_count": 0,
+        "rule_ids": [
+          "PII-002"
+        ]
+      }
+    ],
+    "dlp_disposition": {
+      "path": "evidence/EV-SURI-004/cooldown-proof.json",
+      "field": "gaps[1].exact_gap_seconds_decimal",
+      "classification": "MEASURED_DECIMAL_SECONDS_METADATA_NOT_TELEPHONE_OR_PII",
+      "source_bytes_unchanged": true
+    },
+    "selected_raw_field_counts": {
+      "packet": 16,
+      "full_log": 8,
+      "b64_data": 6,
+      "payload_base64": 6
+    },
+    "raw_field_scope": "SELECTED_BOUNDED_AUTHORIZED_LAB_SYN_AND_ICMP_EVENTS_AND_FRAMES_NOT_AUTHENTICATION_BODIES_OR_UNRESTRICTED_DATASET",
+    "decoded_native_icmp_payloads": [
+      {
+        "bytes": 64,
+        "sha256": "159c8b1452fd64033c8863e8237f4c2cf90ac448aacac4b1419673e072e777b0",
+        "bounded_lab_diagnostic_marker_present": true
+      },
+      {
+        "bytes": 64,
+        "sha256": "159c8b1452fd64033c8863e8237f4c2cf90ac448aacac4b1419673e072e777b0",
+        "bounded_lab_diagnostic_marker_present": true
+      },
+      {
+        "bytes": 64,
+        "sha256": "0df3d224d40ebddbc9fb66502ceab7f36315fb605877f0f96356b3ccc71a1a7f",
+        "bounded_lab_diagnostic_marker_present": true
+      },
+      {
+        "bytes": 64,
+        "sha256": "0df3d224d40ebddbc9fb66502ceab7f36315fb605877f0f96356b3ccc71a1a7f",
+        "bounded_lab_diagnostic_marker_present": true
+      },
+      {
+        "bytes": 64,
+        "sha256": "f9327d83632d16a2329d791670369c7dc09c22086d2791ac53a10cad348e645e",
+        "bounded_lab_diagnostic_marker_present": true
+      },
+      {
+        "bytes": 64,
+        "sha256": "f9327d83632d16a2329d791670369c7dc09c22086d2791ac53a10cad348e645e",
+        "bounded_lab_diagnostic_marker_present": true
+      }
+    ],
+    "pcaps": {
+      "files": 6,
+      "total_bytes": 2990,
+      "source": "EXPLICIT_EXISTING_GITIGNORE_EXCEPTIONS_EV_PCAP_004",
+      "classification": "MEASURED_AUTHORIZED_BENIGN_LAB_SYN_AND_FIXED_DIAGNOSTIC_MARKER_NOT_MALWARE_OR_LARGE_CAPTURE"
+    },
+    "images": {
+      "paths": [
+        "evidence/EV-SIEM-005/diagnostic-1-native.jpg",
+        "evidence/EV-SIEM-005/diagnostic-2-native.jpg",
+        "evidence/EV-SIEM-005/diagnostic-3-native.jpg",
+        "evidence/EV-SIEM-005/syn-native.jpg"
+      ],
+      "review": "DIRECT_VISUAL_REVIEW_BY_ROOT_AND_AGENT",
+      "observed": "LAB_IP_AGENT001_SID_TIME_AND_EVENT_METADATA_ONLY",
+      "credential_or_personal_identity_display_found": false,
+      "old_syn_classification_preserved_as_historical_not_current_truth": true
+    },
+    "identity_context": "Generic local operator path segment user, Lab VM names, internal IP/MAC/process identities and source hashes are operational evidence; no actual personal identity or current credential was found. Existing approved history contains no new authenticated-human attestation.",
+    "public_delivery_recommendation": "DELIVER_THE_EXACT_LIST_AFTER_ROOT_FINAL_COMMIT_REVIEW",
+    "limits": [
+      "Deterministic text inspection and bounded human context review are not full NER or proof that every possible secret format is absent.",
+      "Selected full_log and packet fields are present; no claim of raw-content absence is made. They are bounded authorized benign Lab evidence.",
+      "Only direct registry artifacts and specified small approval/publication metadata are selected. No recursive full-evidence closure or clean-OS Release is claimed.",
+      "No unapproved ADR018/021/022/023 activation; no new gate PASS or approved-decision rewrite."
+    ]
+  },
+  "new_approvals": 0,
+  "new_gate_statuses": 0,
+  "new_models": 0,
+  "new_runtime_experiments": 0,
+  "not_accepted": [
+    "Full recursive documentation or optional implementation-source closure",
+    "Full repository or history secret review",
+    "Current infrastructure health",
+    "AI performance or human identity",
+    "Asset CVE applicability, compromise or operational approval",
+    "Full E2E or Release"
+  ],
+  "private_receipts": [
+    {
+      "artifact": "gate-delivery-paths.private.json",
+      "storage": "LOCAL_PRIVATE_NOT_DISTRIBUTED",
+      "bytes": 15092,
+      "sha256": "22606294ca5280a33f1f989c032ef906715ef9fbc55b0e549631ba4cb5844b1d"
+    },
+    {
+      "artifact": "gate-delivery-review.private.json",
+      "storage": "LOCAL_PRIVATE_NOT_DISTRIBUTED",
+      "bytes": 6313,
+      "sha256": "3c58cba283e5ec23848aa6e360dfa2a5244d6958e165bee490b191e60ddf09ba"
+    },
+    {
+      "artifact": "host-preservation.private.json",
+      "storage": "LOCAL_PRIVATE_NOT_DISTRIBUTED",
+      "bytes": 433,
+      "sha256": "7fba7f8f00db294f759222027eb717e448a1e402dfffe2b31ac38a2c5dd364d2"
+    },
+    {
+      "artifact": "gate-stage-whitespace.private.txt",
+      "storage": "LOCAL_PRIVATE_NOT_DISTRIBUTED",
+      "bytes": 69,
+      "sha256": "5e506256c07556298a5d8ad68a5c8114130ba0cb3f93851572fd97a27af1e784"
+    }
+  ],
+  "delivery_style_check": {
+    "exit_code": 2,
+    "status": "FAIL",
+    "finding": "Original EV-SNORT-004/version.stdout.txt ends in an existing blank line. Exact historical bytes and original SHA preserved; no normalization.",
+    "not_a_new_runtime_gate_test": true
+  }
+}

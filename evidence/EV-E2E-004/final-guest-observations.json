@@ -1,0 +1,566 @@
+{
+  "result": "PASS",
+  "scope": "SELECTED_ACTUAL_FOUR_GUEST_FINAL_STATE_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "guests": {
+    "gateway": {
+      "boot_id": "30400a86-364a-41ab-b782-9a994e8c2127",
+      "observed_at_utc": "2026-11-24T15:24:41.764964+00:00",
+      "services": {
+        "ssh.service": {
+          "MainPID": "1155",
+          "ExecMainStartTimestampMonotonic": "56726062",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "disabled"
+        },
+        "systemd-networkd.service": {
+          "MainPID": "769",
+          "ExecMainStartTimestampMonotonic": "15534131",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "NetworkManager.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": ""
+        },
+        "nftables.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "12065311",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "UnitFileState": "enabled"
+        },
+        "suricata.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": ""
+        },
+        "wazuh-agent.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": ""
+        },
+        "open-vm-tools.service": {
+          "MainPID": "889",
+          "ExecMainStartTimestampMonotonic": "16575330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "vmtoolsd.service": {
+          "MainPID": "889",
+          "ExecMainStartTimestampMonotonic": "16575330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "systemd-tmpfiles-setup.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "15412525",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "UnitFileState": "static"
+        },
+        "apt-daily.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        },
+        "apt-daily-upgrade.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        }
+      },
+      "holds": [],
+      "selected_package_versions": "open-vm-tools\t2:13.0.10-0ubuntu0.24.04.2\tinstalled\nopen-vm-tools-desktop\t2:13.0.10-0ubuntu0.24.04.2\tinstalled\n",
+      "package_audit": "",
+      "pending_jobs": "",
+      "web": {
+        "state": {
+          "role": "gateway",
+          "phase": "finalized",
+          "current": "online",
+          "armed": false,
+          "generation": 11,
+          "self_sha": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+          "generator_sha": "b278a1bcde97010e46592fa78ea64f2b2c61fe47e42f4dbff775d24d58ef86a4",
+          "hashes": {
+            "base": "894d80d4ad957defb3d8e227a87f6b23a56bb8cbe2dfe063f2c5900e8b9dd2ab",
+            "online": "0179a20b600a2489e30bbba8fbc76e66b610236a1a75335f1c1b9e0bf86a9412",
+            "validation": "166dced0263af8ff4beb35861f29862250010fe06a99a1016037f6e93a0715a9"
+          },
+          "semantics": {
+            "base": "e005c151a91af766214331f9b89b17192a5313a51a011d0a2859244217a3a698",
+            "online": "b1f67de4c8b57d6fcbba8daa5d6bdeae72b2ad95bf9f08ec171b3cc6a280449d",
+            "validation": "29d7f19de63f87c1b0f8c2ebd82a29a0ea3546367a62a9a37f4ba36c1a432171"
+          },
+          "other_semantic": "07dae16fc733f7ab066e08c5fea5f6154170c1cadef2c1df0dd6c73ee82bec8c",
+          "main_sha": "1b156880434c4be2ae9ec421f08d6bcbff6528499ccf55a5a9efff3292b6340f",
+          "netplan_sha": "e92024260fa87b12ea217aca1904c9dcbc313955617cabad4c6a29bdc6e6a1a1",
+          "include_meta": {
+            "gid": 0,
+            "mode": 384,
+            "uid": 0
+          }
+        },
+        "checks": {
+          "finalized": true,
+          "unarmed": true,
+          "known_mode": true,
+          "owned_semantic_equal": true,
+          "other_semantic_equal": true,
+          "recorded_network_equal": true
+        },
+        "frozen_guard": "PASS",
+        "quiescence": {
+          "before": {
+            "MainPID": "0",
+            "ExecMainStartTimestampMonotonic": "0",
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "SubState": "dead"
+          },
+          "after": {
+            ".timer": {
+              "LoadState": "not-found",
+              "ActiveState": "inactive",
+              "SubState": "dead"
+            },
+            ".service": {
+              "MainPID": "0",
+              "ExecMainStartTimestampMonotonic": "0",
+              "LoadState": "not-found",
+              "ActiveState": "inactive",
+              "SubState": "dead"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+      "observed_at_utc": "2026-11-24T15:24:41.961944+00:00",
+      "services": {
+        "ssh.service": {
+          "MainPID": "2108",
+          "ExecMainStartTimestampMonotonic": "32743171",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "disabled"
+        },
+        "systemd-networkd.service": {
+          "MainPID": "825",
+          "ExecMainStartTimestampMonotonic": "13227266",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "NetworkManager.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "loaded",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": "disabled"
+        },
+        "nftables.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "10323158",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "UnitFileState": "enabled"
+        },
+        "suricata.service": {
+          "MainPID": "1312",
+          "ExecMainStartTimestampMonotonic": "18735129",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "wazuh-agent.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "open-vm-tools.service": {
+          "MainPID": "964",
+          "ExecMainStartTimestampMonotonic": "14263416",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "vmtoolsd.service": {
+          "MainPID": "964",
+          "ExecMainStartTimestampMonotonic": "14263416",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "systemd-tmpfiles-setup.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "13076301",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "UnitFileState": "static"
+        },
+        "apt-daily.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        },
+        "apt-daily-upgrade.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        }
+      },
+      "holds": [
+        "suricata",
+        "wazuh-agent"
+      ],
+      "selected_package_versions": "open-vm-tools\t2:13.0.10-0ubuntu0.24.04.2\tinstalled\nopen-vm-tools-desktop\t2:13.0.10-0ubuntu0.24.04.2\tinstalled\nsuricata\t1:8.0.6-0ubuntu0\tinstalled\nwazuh-agent\t4.14.7-1\tinstalled\n",
+      "package_audit": "",
+      "pending_jobs": "",
+      "web": {
+        "state": {
+          "role": "sensor",
+          "phase": "finalized",
+          "current": "online",
+          "armed": false,
+          "generation": 11,
+          "self_sha": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+          "generator_sha": "b278a1bcde97010e46592fa78ea64f2b2c61fe47e42f4dbff775d24d58ef86a4",
+          "hashes": {
+            "base": "4677f6faeca526919fe306113fd09732b9706670f8cb7c56c91d88083a8e9a89",
+            "online": "a20d355e224209d4efdafe8e67842e3fa1b8f608d0101f8ec50ac347102f594e",
+            "validation": "1b448a42719cbce90c093565b17c76bfa5da835e7e4d05e75f63fc88231d9947"
+          },
+          "semantics": {
+            "base": "6f66d97cee390fc9d1b7a6a3916e7cf7f4609655e8ae0f27daf5e29bc2007dca",
+            "online": "488aa5720b9eb5547973d575c1b835e1abec680a48dc7fdc631381b2b6edb59d",
+            "validation": "da779a8685bb07ff1822776f87d9ab3207683cf372f0a29595ba7e844f843c9b"
+          },
+          "other_semantic": "3a8604b8ed3a3a1451547886f16320c56f07968f32b242f9a0519535f7588989",
+          "main_sha": "d016b3165875f553e54c2b0ae076438b5fcf8574125e7051ca43d22aff8c442f",
+          "netplan_sha": "249f681e6c397cc58a4f205c22cdbfd98510870ebd9a362b024cbec998bd2d9e",
+          "include_meta": {
+            "gid": 0,
+            "mode": 384,
+            "uid": 0
+          }
+        },
+        "checks": {
+          "finalized": true,
+          "unarmed": true,
+          "known_mode": true,
+          "owned_semantic_equal": true,
+          "other_semantic_equal": true,
+          "recorded_network_equal": true
+        },
+        "frozen_guard": "PASS",
+        "quiescence": {
+          "before": {
+            "MainPID": "0",
+            "ExecMainStartTimestampMonotonic": "0",
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "SubState": "dead"
+          },
+          "after": {
+            ".timer": {
+              "LoadState": "not-found",
+              "ActiveState": "inactive",
+              "SubState": "dead"
+            },
+            ".service": {
+              "MainPID": "0",
+              "ExecMainStartTimestampMonotonic": "0",
+              "LoadState": "not-found",
+              "ActiveState": "inactive",
+              "SubState": "dead"
+            }
+          }
+        }
+      },
+      "sensor_monitor": {
+        "ifindex": 4,
+        "ifname": "ens38",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "fq_codel",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "00:0c:29:20:2a:b7",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "altnames": [
+          "enp2s6"
+        ],
+        "addr_info": []
+      },
+      "unused_sensor_nic": {
+        "ifindex": 3,
+        "ifname": "ens37",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST"
+        ],
+        "mtu": 1500,
+        "qdisc": "noop",
+        "operstate": "DOWN",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "00:0c:29:20:2a:ad",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "altnames": [
+          "enp2s5"
+        ],
+        "addr_info": []
+      },
+      "forwarding": [
+        "0",
+        "0"
+      ],
+      "suricata_ifaces": {
+        "message": {
+          "count": 1,
+          "ifaces": [
+            "ens38"
+          ]
+        },
+        "return": "OK"
+      }
+    },
+    "attacker": {
+      "boot_id": "5b3755aa-a613-4445-8419-ca691e3736d2",
+      "observed_at_utc": "2026-11-24T15:24:42.460164+00:00",
+      "services": {
+        "ssh.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled",
+          "MainPID": "835",
+          "ExecMainStartTimestampMonotonic": "15456824"
+        },
+        "systemd-networkd.service": {
+          "LoadState": "loaded",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": "disabled",
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0"
+        },
+        "NetworkManager.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled",
+          "MainPID": "691",
+          "ExecMainStartTimestampMonotonic": "12366471"
+        },
+        "nftables.service": {
+          "LoadState": "loaded",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": "disabled",
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0"
+        },
+        "suricata.service": {
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": "",
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0"
+        },
+        "wazuh-agent.service": {
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": "",
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0"
+        },
+        "open-vm-tools.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled",
+          "MainPID": "594",
+          "ExecMainStartTimestampMonotonic": "11432074"
+        },
+        "vmtoolsd.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled",
+          "MainPID": "594",
+          "ExecMainStartTimestampMonotonic": "11432074"
+        },
+        "systemd-tmpfiles-setup.service": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "UnitFileState": "static",
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "10815649"
+        },
+        "apt-daily.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        },
+        "apt-daily-upgrade.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        }
+      },
+      "holds": [],
+      "selected_package_versions": "open-vm-tools\t2:13.0.10-1+b2\tinstalled\nopen-vm-tools-desktop\t2:13.0.10-1+b2\tinstalled\n",
+      "package_audit": "",
+      "pending_jobs": ""
+    },
+    "victim": {
+      "boot_id": "cd01fc4e-452d-491a-9817-75c04823c1d4",
+      "observed_at_utc": "2026-11-24T15:24:42.262260+00:00",
+      "services": {
+        "ssh.service": {
+          "MainPID": "1473",
+          "ExecMainStartTimestampMonotonic": "102384167",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "disabled"
+        },
+        "systemd-networkd.service": {
+          "MainPID": "787",
+          "ExecMainStartTimestampMonotonic": "19154268",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "NetworkManager.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": ""
+        },
+        "nftables.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "loaded",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": "disabled"
+        },
+        "suricata.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "not-found",
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "UnitFileState": ""
+        },
+        "wazuh-agent.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "open-vm-tools.service": {
+          "MainPID": "922",
+          "ExecMainStartTimestampMonotonic": "22795632",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "vmtoolsd.service": {
+          "MainPID": "922",
+          "ExecMainStartTimestampMonotonic": "22795632",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running",
+          "UnitFileState": "enabled"
+        },
+        "systemd-tmpfiles-setup.service": {
+          "MainPID": "0",
+          "ExecMainStartTimestampMonotonic": "18930182",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited",
+          "UnitFileState": "static"
+        },
+        "apt-daily.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        },
+        "apt-daily-upgrade.timer": {
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting",
+          "UnitFileState": "enabled"
+        }
+      },
+      "holds": [
+        "wazuh-agent"
+      ],
+      "selected_package_versions": "open-vm-tools\t2:13.0.10-0ubuntu0.24.04.2\tinstalled\nopen-vm-tools-desktop\t2:13.0.10-0ubuntu0.24.04.2\tinstalled\nwazuh-agent\t4.14.7-1\tinstalled\n",
+      "package_audit": "",
+      "pending_jobs": ""
+    }
+  }
+}

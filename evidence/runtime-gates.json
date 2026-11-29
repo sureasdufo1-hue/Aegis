@@ -1,0 +1,1500 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "hypervisor": "VMware Workstation Pro",
+    "platform_decision": "ADR-013",
+    "sensor_mode": "passive",
+    "monitor_has_l3": false,
+    "attacker_ip": "10.77.20.20",
+    "victim_ip": "10.77.30.20"
+  },
+  "candidate_only": false,
+  "assembled_at_utc": "2026-11-28T16:23:29.796416+00:00",
+  "new_runtime_execution_by_assembly": false,
+  "acceptance_policy": "Ten concrete Core minimums only: original nine accepted dictionaries unchanged plus exact existing SYN1/diagnostic3 EVE-Agent-Manager-Indexer/search-API/native-Wazuh-GUI closure. Not full SIEM, negative-zero, raw-event storage, auth catalogue, AI, current health, E2E or release acceptance.",
+  "semantic_review": "Canonical entry acceptance is limited to each acceptance_scope and not_accepted list. Offline verifier only checks declaration, hashes, PCAP structure and dependencies; semantic source review was separate.",
+  "gates": {
+    "GATE-HOST-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Minimum readiness of the existing approved four-VM/canonical-stack operating profile at the recorded observations.",
+      "test_id": "CORE-HOST-EXISTING-FOURVM-STACK-20261125-01",
+      "observed_at": "2026-11-24T16:04:05.1637944Z",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"C:/Program Files/Docker/Docker/resources/bin/docker.exe\", \"--context\", \"desktop-linux\", \"info\", \"--format\", \"{\\\"server_version\\\":{{json .ServerVersion}},\\\"kernel_version\\\":{{json .KernelVersion}},\\\"operating_system\\\":{{json .OperatingSystem}},\\\"os_type\\\":{{json .OSType}},\\\"cpus\\\":{{json .NCPU}},\\\"memory_total\\\":{{json .MemTotal}},\\\"driver\\\":{{json .Driver}}}\"]",
+      "expected": "Existing approved Windows/VMware+WSL2/local Docker; four approved VMs and canonical3 stack; measured current host resources and management bindings.",
+      "actual": {
+        "platform": {
+          "os": {
+            "caption": "Microsoft Windows 11 Education",
+            "version": "10.0.26100",
+            "build": "26100",
+            "architecture": "64비트",
+            "boot_utc": "2026-11-20T01:09:55.5000000Z"
+          },
+          "vmware": {
+            "path": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmware.exe",
+            "file_version": "17.5.2 build-23775571",
+            "product_version": "17.5.2 build-23775571"
+          },
+          "docker_desktop": {
+            "path": "C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe",
+            "file_version": "4.96.3.244472",
+            "product_version": "4.96.3.244472"
+          }
+        },
+        "wsl2": "* docker-desktop    Running         2",
+        "docker": {
+          "server_version": "29.9.2",
+          "kernel_version": "6.18.33.2-microsoft-standard-WSL2",
+          "operating_system": "Docker Desktop",
+          "os_type": "linux",
+          "cpus": 8,
+          "memory_total": 25201061888,
+          "driver": "overlayfs"
+        },
+        "approved_VMs_running": true,
+        "each_VM_MiB_vcpu": [
+          4096,
+          2
+        ],
+        "resource_samples": [
+          {
+            "storage": {
+              "at_utc": "2026-11-24T15:57:16.787889+00:00",
+              "monotonic_seconds": 398842.2020686,
+              "c_free_bytes": 29224476672,
+              "i_free_bytes": 65792487424,
+              "docker_vhd": {
+                "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+                "apparent_bytes": 133753208832,
+                "allocated_bytes": 133753208832
+              }
+            },
+            "host_memory": {
+              "total_bytes": 68552052736,
+              "available_bytes": 16281722880,
+              "load_percent": 76
+            }
+          },
+          {
+            "storage": {
+              "at_utc": "2026-11-24T15:57:18.038768+00:00",
+              "monotonic_seconds": 398843.4529591,
+              "c_free_bytes": 29224271872,
+              "i_free_bytes": 65792487424,
+              "docker_vhd": {
+                "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+                "apparent_bytes": 133753208832,
+                "allocated_bytes": 133753208832
+              }
+            },
+            "host_memory": {
+              "total_bytes": 68552052736,
+              "available_bytes": 16355799040,
+              "load_percent": 76
+            }
+          }
+        ],
+        "host_mgmt_IP": "10.77.10.10/24",
+        "two_stores_routes_via": "10.77.10.1",
+        "listeners": [
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 55000,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 9200,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "10.77.10.10",
+            "LocalPort": 1515,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "10.77.10.10",
+            "LocalPort": 1514,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "10.77.10.10",
+            "LocalPort": 443,
+            "OwningProcess": 18372
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-HOST-019/platform-observation.json",
+          "sha256": "d440023900f2a8622751fe8614a68c1d5aa207e5bf611f903b7def7bfb984b91",
+          "kind": "json_event",
+          "bytes": 5308
+        },
+        {
+          "path": "evidence/EV-HOST-019/host-snapshot.json",
+          "sha256": "e7f7ccea4c828ce519ce2ed10164533eed82a9cfd3211f42c01e04f271a58a16",
+          "kind": "json_event",
+          "bytes": 36073
+        },
+        {
+          "path": "evidence/EV-HOST-019/host-network.json",
+          "sha256": "4e94b0ae56e200cee1f689ce2d937ed98b7965e9656ebf85bf3ed8aaebd3d019",
+          "kind": "json_event",
+          "bytes": 1838
+        }
+      ],
+      "not_accepted": [
+        "No independent physical DR, full OS/VM recovery, capacity for future model/full-restore jobs, or extra fifth VM admission. Full-restore C29GiB guard is a different job contract."
+      ]
+    },
+    "GATE-FW-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Specified canonical management denials and permitted Lab flows; tested exact ADR-014 policy identities with latest gen11 full-guard restoration.",
+      "test_id": "CORE-FW-CANONICAL-DEFAULTDENY-ADR014-20261125-01",
+      "observed_at": "2026-11-24T15:24:41.961944+00:00",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"nft\", \"-c\", \"-f\", \"/var/lib/soc-lab-canonical/20261124-canonical-gw-01/to-final.nft\"]",
+      "expected": "Canonical DEFAULT DENY / management boundary with approved ADR-014 ONLINE/VALIDATION exceptions, syntax validation and retained rollback sources; monitor no L3.",
+      "actual": {
+        "canonical_negative_tests": [
+          {
+            "role": "attacker",
+            "target": "10.77.10.1",
+            "port": 22,
+            "observed": "TimeoutError",
+            "observed_at": "2026-11-24T14:28:46.435799+09:00"
+          },
+          {
+            "role": "attacker",
+            "target": "10.77.10.20",
+            "port": 22,
+            "observed": "TimeoutError",
+            "observed_at": "2026-11-24T14:28:46.435799+09:00"
+          },
+          {
+            "role": "attacker",
+            "target": "10.77.10.10",
+            "port": 1514,
+            "observed": "TimeoutError",
+            "observed_at": "2026-11-24T14:28:46.435799+09:00"
+          },
+          {
+            "role": "victim",
+            "target": "10.77.10.1",
+            "port": 22,
+            "observed": "TimeoutError",
+            "observed_at": "2026-11-24T14:28:49.185732+09:00"
+          },
+          {
+            "role": "victim",
+            "target": "10.77.10.20",
+            "port": 22,
+            "observed": "TimeoutError",
+            "observed_at": "2026-11-24T14:28:49.185732+09:00"
+          },
+          {
+            "role": "victim",
+            "target": "10.77.10.30",
+            "port": 1514,
+            "observed": "TimeoutError",
+            "observed_at": "2026-11-24T14:28:49.185732+09:00"
+          },
+          {
+            "role": "victim",
+            "target": "10.77.10.10",
+            "port": 22,
+            "observed": "TimeoutError",
+            "observed_at": "2026-11-24T14:28:49.185732+09:00"
+          }
+        ],
+        "canonical_counter_deltas_shared_window": {
+          "deny_attack_router_mgmt": 2,
+          "deny_victim_router_mgmt": 2,
+          "allow_canonical_admin_ssh": 1,
+          "deny_attack_forward_mgmt": 4,
+          "allow_baseline_agent": 0,
+          "deny_victim_forward_mgmt": 7,
+          "allow_lab_icmp": 0
+        },
+        "baseline_policy_sha256": "894d80d4ad957defb3d8e227a87f6b23a56bb8cbe2dfe063f2c5900e8b9dd2ab",
+        "historical_native_syntax_exit": 0,
+        "current_mode": "ONLINE",
+        "generation": 11,
+        "both_current_finalized_unarmed_and_full_guard": true,
+        "same_historical_tested_online_policy_SHA": {
+          "gateway": "0179a20b600a2489e30bbba8fbc76e66b610236a1a75335f1c1b9e0bf86a9412",
+          "sensor": "a20d355e224209d4efdafe8e67842e3fa1b8f608d0101f8ec50ac347102f594e"
+        },
+        "historical_validation_new_https_denials": 4,
+        "historical_validation_existing_socket_timeout": "TimeoutError"
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-NET-010/summary.json",
+          "sha256": "e2b3bd8c3c250071b963d841ca1ef45a51e40757a84c301d2fa788e45b6f22aa",
+          "kind": "json_event",
+          "bytes": 17073
+        },
+        {
+          "path": "evidence/EV-NET-011/summary.json",
+          "sha256": "e47ed740bd8c79b50d4e2798319037c3f5632ec5b00b9ff8f77f8a928a0457be",
+          "kind": "json_event",
+          "bytes": 13739
+        },
+        {
+          "path": "evidence/EV-REPO-011/firewall-native-syntax-selected.json",
+          "sha256": "68702c46b1f93b9de3453e0c7001597b8cd8a1eebc90026944602d70f3b64841",
+          "bytes": 2059,
+          "kind": "json_event"
+        },
+        {
+          "path": "evidence/EV-E2E-004/online-mode-proof.json",
+          "sha256": "8ab7d7d46510d383770c786d9435a6d79a6365fcce496d1d4e666f960445ffcd",
+          "kind": "json_event",
+          "bytes": 18028
+        },
+        {
+          "path": "evidence/EV-E2E-004/final-guest-observations.json",
+          "sha256": "bdbec88849f8fb4153566cc4d2fc5080d794a67aca340c7b1a89280887cb7ed7",
+          "kind": "json_event",
+          "bytes": 18705
+        }
+      ],
+      "not_accepted": [
+        "No claim every port/flow/session was retested in the latest window; historical negative sources remain historical. Shared counters are not per-probe attribution. Automatic-expiry/entire matrix remain NOT VERIFIED."
+      ]
+    },
+    "GATE-MIRROR-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "VMware measured passive victim-segment delivery for these three actual canonical cases.",
+      "test_id": "CORE-PASSIVE-THIRD-PARTY-THREECASE-20261124-01",
+      "observed_at": "2026-11-24T15:05:41.323884+00:00",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"tcpdump\", \"-i\", \"ens38\", \"-n\", \"-s\", \"256\", \"-U\", \"-c\", \"24\", \"-w\", \"-\", \"tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45530 or port 45531 or port 45532)\"]",
+      "expected": "Actual identical third-party victim unicast is received on passive monitor, which is not a traffic endpoint and has no L3.",
+      "actual": {
+        "capture_cases": [
+          "recon-ops-syn-neg-20261124-01",
+          "recon-ops-syn-pos-20261124-01",
+          "recon-ops-diag-20261124-01"
+        ],
+        "directional_full_frame_comparisons": [
+          {
+            "victim": "ALL_INGRESS_RECORDS",
+            "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+            "victim_ingress_frames": 4,
+            "sensor_ingress_frames": 4,
+            "sensor_reverse_frames_preserved": 2,
+            "whole_frame_multiset_equal": true,
+            "all_records_both_original_pcaps_checksum_verified": true,
+            "total_network_packet_loss": "NOT VERIFIED"
+          },
+          {
+            "victim": "ALL_INGRESS_RECORDS",
+            "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+            "victim_ingress_frames": 5,
+            "sensor_ingress_frames": 5,
+            "sensor_reverse_frames_preserved": 3,
+            "whole_frame_multiset_equal": true,
+            "all_records_both_original_pcaps_checksum_verified": true,
+            "total_network_packet_loss": "NOT VERIFIED"
+          },
+          {
+            "victim": "ALL_INGRESS_RECORDS",
+            "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+            "victim_ingress_frames": 3,
+            "sensor_ingress_frames": 3,
+            "sensor_reverse_frames_preserved": 3,
+            "whole_frame_multiset_equal": true,
+            "all_records_both_original_pcaps_checksum_verified": true,
+            "total_network_packet_loss": "NOT VERIFIED"
+          }
+        ],
+        "monitor": {
+          "name": "ens38",
+          "MAC": "00:0c:29:20:2a:b7",
+          "addr_info": [],
+          "forwarding": 0
+        },
+        "recorded_ethernet_endpoints": [
+          "00:0c:29:1f:df:5a",
+          "00:0c:29:92:fa:65"
+        ],
+        "sensor_records": 20,
+        "victim_ingress_records": 12
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-PCAP-004/summary.json",
+          "sha256": "e90fc223cfdda8365fb8fd595ee368688f9b2303b2ad6015ae9dc1e9cee3be82",
+          "kind": "json_event",
+          "bytes": 16362
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-network-observations.json",
+          "sha256": "624be5555e666a54feed7e4d271726de11de71a5283032790c136137510ec8af",
+          "kind": "json_event",
+          "bytes": 28200
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-capture-proof.json",
+          "sha256": "b3b7a39a9779589a8e569f69a87336ed48c889ffb75573cc30fac6241b9fb5c4",
+          "kind": "json_event",
+          "bytes": 15085
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-capture-proof.json",
+          "sha256": "c737dcb67005c094205ae6d94459a9e809e8308bafea8fed191ec32e9b011755",
+          "kind": "json_event",
+          "bytes": 18869
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-capture-proof.json",
+          "sha256": "ae50ba6e14c5391de8b545aca3f8720adab5bf8153aa06eca2fb38f56b53c647",
+          "kind": "json_event",
+          "bytes": 13801
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-sensor.pcap",
+          "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "kind": "pcap",
+          "bytes": 480
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-victim.pcap",
+          "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+          "kind": "pcap",
+          "bytes": 328
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-sensor.pcap",
+          "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "kind": "pcap",
+          "bytes": 632
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-victim.pcap",
+          "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1",
+          "kind": "pcap",
+          "bytes": 404
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-sensor.pcap",
+          "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "kind": "pcap",
+          "bytes": 756
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-victim.pcap",
+          "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819",
+          "kind": "pcap",
+          "bytes": 390
+        },
+        {
+          "path": "evidence/EV-REPO-011/sensor-preflight-exact.json",
+          "sha256": "0c608e91f2ab2868b9c85f691b7b09925a6ba268c364e38e608e43f491f71029",
+          "bytes": 14240,
+          "kind": "json_event"
+        }
+      ],
+      "not_accepted": [
+        "Not Hyper-V/vSphere SPAN API acceptance; promiscuous flag alone is not proof. No arbitrary-traffic/long-duration/full-network lossless or <=1ms guarantee."
+      ]
+    },
+    "GATE-NET-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "The concrete canonical same-traffic requirement for fresh SYN2/SYN3/ICMP3 only.",
+      "test_id": "CORE-CANONICAL-SAME-TRAFFIC-VISIBILITY-20261124-01",
+      "observed_at": "2026-11-24T15:05:41.323884+00:00",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"tcpdump\", \"-i\", \"ens38\", \"-n\", \"-s\", \"256\", \"-U\", \"-c\", \"24\", \"-w\", \"-\", \"tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45530 or port 45531 or port 45532)\"]",
+      "expected": "AGENTS explicit minimum: same 10.77.20.20 to 10.77.30.20 traffic visible in sensor tcpdump after HOST/FW/MIRROR.",
+      "actual": {
+        "source": "10.77.20.20",
+        "destination": "10.77.30.20",
+        "primary_packets_per_case": [
+          2,
+          3,
+          3
+        ],
+        "victim_ingress_to_sensor_request_subset_frames": [
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "capture_directions": {
+          "sensor": "bidirectional",
+          "victim": "ingress -p -Q in"
+        },
+        "all_exact_frame_multisets_equal": true,
+        "actual_case_windows": {
+          "syn-negative": {
+            "sensor": {
+              "started_at_utc": "2026-11-24T14:54:03.578393+00:00",
+              "ended_at_utc": "2026-11-24T14:54:05.420186+00:00"
+            },
+            "victim": {
+              "started_at_utc": "2026-11-24T14:54:03.640929+00:00",
+              "ended_at_utc": "2026-11-24T14:54:05.518321+00:00"
+            }
+          },
+          "syn-positive": {
+            "sensor": {
+              "started_at_utc": "2026-11-24T15:01:44.228602+00:00",
+              "ended_at_utc": "2026-11-24T15:01:46.304081+00:00"
+            },
+            "victim": {
+              "started_at_utc": "2026-11-24T15:01:44.290330+00:00",
+              "ended_at_utc": "2026-11-24T15:01:46.358062+00:00"
+            }
+          },
+          "diagnostic": {
+            "sensor": {
+              "started_at_utc": "2026-11-24T15:05:37.774024+00:00",
+              "ended_at_utc": "2026-11-24T15:05:41.323884+00:00"
+            },
+            "victim": {
+              "started_at_utc": "2026-11-24T15:05:37.851909+00:00",
+              "ended_at_utc": "2026-11-24T15:05:41.378294+00:00"
+            }
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-PCAP-004/summary.json",
+          "sha256": "e90fc223cfdda8365fb8fd595ee368688f9b2303b2ad6015ae9dc1e9cee3be82",
+          "kind": "json_event",
+          "bytes": 16362
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-network-observations.json",
+          "sha256": "624be5555e666a54feed7e4d271726de11de71a5283032790c136137510ec8af",
+          "kind": "json_event",
+          "bytes": 28200
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-capture-proof.json",
+          "sha256": "b3b7a39a9779589a8e569f69a87336ed48c889ffb75573cc30fac6241b9fb5c4",
+          "kind": "json_event",
+          "bytes": 15085
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-capture-proof.json",
+          "sha256": "c737dcb67005c094205ae6d94459a9e809e8308bafea8fed191ec32e9b011755",
+          "kind": "json_event",
+          "bytes": 18869
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-capture-proof.json",
+          "sha256": "ae50ba6e14c5391de8b545aca3f8720adab5bf8153aa06eca2fb38f56b53c647",
+          "kind": "json_event",
+          "bytes": 13801
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-sensor.pcap",
+          "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "kind": "pcap",
+          "bytes": 480
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-victim.pcap",
+          "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+          "kind": "pcap",
+          "bytes": 328
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-sensor.pcap",
+          "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "kind": "pcap",
+          "bytes": 632
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-victim.pcap",
+          "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1",
+          "kind": "pcap",
+          "bytes": 404
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-sensor.pcap",
+          "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "kind": "pcap",
+          "bytes": 756
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-victim.pcap",
+          "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819",
+          "kind": "pcap",
+          "bytes": 390
+        }
+      ],
+      "not_accepted": [
+        "FR-CORE-NET-001 full-workload 100%/<=1ms not accepted. Cross-guest clock offsets are not delivery latency. Different directional record counts are not loss estimates."
+      ]
+    },
+    "GATE-SURI-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Native fixed-version/config readiness and three measured live AF_PACKET cases for the unchanged reviewed config/rule sources.",
+      "test_id": "CORE-SURI-NATIVE-CONFIG-AFPACKET-20261125-01",
+      "observed_at": "2026-11-24T16:15:25.201658+00:00",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"/usr/bin/suricata\", \"-T\", \"--init-errors-fatal\", \"-c\", \"/etc/suricata/suricata.yaml\", \"-l\", \"/var/lib/soc-lab-recon/20261124-suricata-02/test-log-f6fd4a172ef1478e840dff12809bf804\"]",
+      "expected": "Native8.0.6 passive AF_PACKET/ens38; approved HOME/EXTERNAL; actual validated config/rule identities and live selected EVE.",
+      "actual": {
+        "version": "8.0.6",
+        "current_native_PID_start": [
+          1312,
+          1872
+        ],
+        "current_boot": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+        "parsed_current_config": {
+          "observation": "OBSERVED",
+          "rule_files": [
+            "/var/lib/suricata/rules/suricata.rules",
+            "/etc/suricata/rules/9039-lab-validation.rules",
+            "/etc/suricata/rules/9000-recon-validation.rules"
+          ],
+          "af_packet_interfaces": [
+            "ens38"
+          ],
+          "home_net": "[10.77.30.0/24]",
+          "external_net": "!$HOME_NET"
+        },
+        "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+        "current_rule_source_hashes": {
+          "/var/lib/suricata/rules/suricata.rules": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5",
+          "/etc/suricata/rules/9039-lab-validation.rules": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+          "/etc/suricata/rules/9000-recon-validation.rules": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+        },
+        "historical_native_T_exit": 0,
+        "historical_native_T_source_config_and_rule_hashes_equal": true,
+        "current_socket": {
+          "iface-list": {
+            "message": {
+              "count": 1,
+              "ifaces": [
+                "ens38"
+              ]
+            },
+            "return": "OK"
+          },
+          "ruleset-stats": {
+            "message": [
+              {
+                "id": 0,
+                "rules_loaded": 52593,
+                "rules_failed": 0,
+                "rules_skipped": 0
+              }
+            ],
+            "return": "OK"
+          }
+        },
+        "live_selected_counts": [
+          0,
+          1,
+          3
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-SURI-003/configuration-proof.json",
+          "sha256": "12f3a5eee5200c0808af976874604cc99f9e3f12fcba745ef86aaaf9d56fe9e4",
+          "kind": "json_event",
+          "bytes": 129565
+        },
+        {
+          "path": "evidence/EV-REPO-011/suricata-plan-exact.json",
+          "sha256": "bc23a7722c0cf97ba4fdd88501b2352530cc8e74a5dc2229fe9b27f235fb5606",
+          "bytes": 5064,
+          "kind": "json_event"
+        },
+        {
+          "path": "evidence/EV-REPO-011/suricata-apply-selected.json",
+          "sha256": "c0b98dfb88af732a6277ef88355f0f1eaf84608afb4a4033af18bbb2c855e382",
+          "bytes": 3650,
+          "kind": "json_event"
+        },
+        {
+          "path": "evidence/EV-SURI-004/summary.json",
+          "sha256": "8d7ad1db5037705103d661818f2dd6d28c3890140565e24769a0ad9dd1186258",
+          "kind": "json_event",
+          "bytes": 5865
+        },
+        {
+          "path": "evidence/EV-REPO-011/sensor-preflight-exact.json",
+          "sha256": "0c608e91f2ab2868b9c85f691b7b09925a6ba268c364e38e608e43f491f71029",
+          "bytes": 14240,
+          "kind": "json_event"
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-negative-correlation.json",
+          "sha256": "46f69b9f1310380870318864455089ba24fbf7532984fac6ef5423b99659ac7a",
+          "kind": "json_event",
+          "bytes": 5891
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-positive-correlation.json",
+          "sha256": "5e5f932471c6c2ce9d582f54bedc31b388398ccb4b775277ef783bff495e730e",
+          "kind": "json_event",
+          "bytes": 9574
+        },
+        {
+          "path": "evidence/EV-SURI-004/diagnostic-correlation.json",
+          "sha256": "b26de70f25ef6fa29cacef7c2d743d1cca0ca6ca1cb3d79b46f60226821f4178",
+          "kind": "json_event",
+          "bytes": 16639
+        }
+      ],
+      "not_accepted": [
+        "No new -T in this current window. File/count observations alone do not prove every SID/revision; selected fresh EVE supplies evidence only for 9000005rev1 and9000020rev2. No full-corpus detection claim."
+      ],
+      "historical_native_T_observed_at": "2026-11-24T10:11:35.681191+00:00"
+    },
+    "GATE-DETECT-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Three authorized BENIGN bounded cases and two selected SID/revisions only.",
+      "test_id": "CORE-DETECT-SYN2-SYN3-ICMP3-20261124-01",
+      "observed_at": "2026-11-24T15:06:31.815478+00:00",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"/usr/bin/suricata\", \"--af-packet\", \"-c\", \"/etc/suricata/suricata.yaml\", \"--pidfile\", \"/run/suricata.pid\", \"--user\", \"suricata\", \"--group\", \"suricata\"]",
+      "expected": "Same native engine/config/rules and exact original packets yield selected SYN-negative0 / SYN-positive1 / ICMP-diagnostic3.",
+      "actual": {
+        "selected_cases": [
+          {
+            "case": "syn-negative",
+            "selected_sid": 9000005,
+            "selected_revision": 1,
+            "expected_count": 0,
+            "actual_count": 0
+          },
+          {
+            "case": "syn-positive",
+            "selected_sid": 9000005,
+            "selected_revision": 1,
+            "expected_count": 1,
+            "actual_count": 1
+          },
+          {
+            "case": "diagnostic",
+            "selected_sid": 9000020,
+            "selected_revision": 2,
+            "expected_count": 3,
+            "actual_count": 3
+          }
+        ],
+        "engine_PID_start": [
+          1312,
+          1872
+        ],
+        "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+        "recon_rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+        "positive_and_diagnostic_exact_frame_to_EVE_joins": 4,
+        "cooldown": ">=11s actual original-primary timestamps, separate sealed proof"
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-SURI-004/summary.json",
+          "sha256": "8d7ad1db5037705103d661818f2dd6d28c3890140565e24769a0ad9dd1186258",
+          "kind": "json_event",
+          "bytes": 5865
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-negative-eve-observation.json",
+          "sha256": "e41445d271595f09cfc201fd5bb2759cf8a249c88dfb7d5e2849a204bc46d870",
+          "kind": "json_event",
+          "bytes": 9638
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-positive-eve-observation.json",
+          "sha256": "9e70fd98bcc060314cb762b5e22c2268a82d7e67bb51273e75a2ac66a7b41815",
+          "kind": "json_event",
+          "bytes": 12736
+        },
+        {
+          "path": "evidence/EV-SURI-004/diagnostic-eve-observation.json",
+          "sha256": "869f5b494eda6eacd65465b6587e30c9a335032671abc551ec76cfc9b62a9c58",
+          "kind": "json_event",
+          "bytes": 18633
+        },
+        {
+          "path": "evidence/EV-SURI-004/cooldown-proof.json",
+          "sha256": "ac3bc171c037257499c6460ecaf5b77d1c4330bf8508a693412910575e1788d4",
+          "kind": "json_event",
+          "bytes": 6331
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-negative-correlation.json",
+          "sha256": "46f69b9f1310380870318864455089ba24fbf7532984fac6ef5423b99659ac7a",
+          "kind": "json_event",
+          "bytes": 5891
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-positive-correlation.json",
+          "sha256": "5e5f932471c6c2ce9d582f54bedc31b388398ccb4b775277ef783bff495e730e",
+          "kind": "json_event",
+          "bytes": 9574
+        },
+        {
+          "path": "evidence/EV-SURI-004/diagnostic-correlation.json",
+          "sha256": "b26de70f25ef6fa29cacef7c2d743d1cca0ca6ca1cb3d79b46f60226821f4178",
+          "kind": "json_event",
+          "bytes": 16639
+        }
+      ],
+      "not_accepted": [
+        "Selected SID0 is not all-alert/SIEM0. No intrusion/tool identity, web/auth detection, general threshold equivalence, full catalogue precision/recall or live AI acceptance."
+      ]
+    },
+    "GATE-PCAP-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Six measured original captures and their exact selected event linkage.",
+      "test_id": "CORE-PCAP-SIX-ORIGINALS-STRICT-20261124-01",
+      "observed_at": "2026-11-24T15:05:41.378294+00:00",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\\\python.exe\", \"-B\", \"C:\\\\Users\\\\user\\\\Documents\\\\ChatGPT\\\\Suricata-Snort-SOC-Lab\\\\runtime\\\\recon-validation-2026-11-24\\\\verify-recon-r02.py\", \"--sensor\", \"C:\\\\Users\\\\user\\\\Documents\\\\ChatGPT\\\\Suricata-Snort-SOC-Lab\\\\runtime\\\\recon-validation-2026-11-24\\\\recon-ops-syn-pos-20261124-01\\\\sensor.json\", \"--victim\", \"C:\\\\Users\\\\user\\\\Documents\\\\ChatGPT\\\\Suricata-Snort-SOC-Lab\\\\runtime\\\\recon-validation-2026-11-24\\\\recon-ops-syn-pos-20261124-01\\\\victim.json\", \"--probe\", \"C:\\\\Users\\\\user\\\\Documents\\\\ChatGPT\\\\Suricata-Snort-SOC-Lab\\\\runtime\\\\recon-validation-2026-11-24\\\\recon-ops-syn-pos-20261124-01\\\\probe.json\", \"--output\", \"C:\\\\Users\\\\user\\\\Documents\\\\ChatGPT\\\\Suricata-Snort-SOC-Lab\\\\runtime\\\\recon-validation-2026-11-24\\\\recon-ops-syn-pos-20261124-01\\\\comparison.json\"]",
+      "expected": "Original byte SHA/EOF/all-record checksum integrity, scenario/time/endpoint/rule-alert linkage and honest directional comparisons.",
+      "actual": {
+        "original_files": 6,
+        "original_bytes": 2990,
+        "sensor_records": 20,
+        "victim_ingress_records": 12,
+        "all_original_SHA_and_EOF_and_record_checksums": true,
+        "exact_request_whole_frames_equal": true,
+        "scenario_time_endpoints_and_related_alerts": "Per-case summary and exact correlations",
+        "related_incident": "None: authorized BENIGN bounded tests; not an incident"
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-PCAP-004/summary.json",
+          "sha256": "e90fc223cfdda8365fb8fd595ee368688f9b2303b2ad6015ae9dc1e9cee3be82",
+          "kind": "json_event",
+          "bytes": 16362
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-capture-proof.json",
+          "sha256": "b3b7a39a9779589a8e569f69a87336ed48c889ffb75573cc30fac6241b9fb5c4",
+          "kind": "json_event",
+          "bytes": 15085
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-capture-proof.json",
+          "sha256": "c737dcb67005c094205ae6d94459a9e809e8308bafea8fed191ec32e9b011755",
+          "kind": "json_event",
+          "bytes": 18869
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-capture-proof.json",
+          "sha256": "ae50ba6e14c5391de8b545aca3f8720adab5bf8153aa06eca2fb38f56b53c647",
+          "kind": "json_event",
+          "bytes": 13801
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-sensor.pcap",
+          "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "kind": "pcap",
+          "bytes": 480
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-victim.pcap",
+          "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+          "kind": "pcap",
+          "bytes": 328
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-sensor.pcap",
+          "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "kind": "pcap",
+          "bytes": 632
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-victim.pcap",
+          "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1",
+          "kind": "pcap",
+          "bytes": 404
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-sensor.pcap",
+          "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "kind": "pcap",
+          "bytes": 756
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-victim.pcap",
+          "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819",
+          "kind": "pcap",
+          "bytes": 390
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-negative-correlation.json",
+          "sha256": "46f69b9f1310380870318864455089ba24fbf7532984fac6ef5423b99659ac7a",
+          "kind": "json_event",
+          "bytes": 5891
+        },
+        {
+          "path": "evidence/EV-SURI-004/syn-positive-correlation.json",
+          "sha256": "5e5f932471c6c2ce9d582f54bedc31b388398ccb4b775277ef783bff495e730e",
+          "kind": "json_event",
+          "bytes": 9574
+        },
+        {
+          "path": "evidence/EV-SURI-004/diagnostic-correlation.json",
+          "sha256": "b26de70f25ef6fa29cacef7c2d743d1cca0ca6ca1cb3d79b46f60226821f4178",
+          "kind": "json_event",
+          "bytes": 16639
+        }
+      ],
+      "not_accepted": [
+        "No packet repair/replacement/carve-as-original or fallback. No all-NIC traffic/total-network lossless guarantee, PCAPNG/general parser or API carving acceptance."
+      ]
+    },
+    "GATE-SNORT-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Pinned native secondary offline comparison of these three exact original Sensor PCAPs and selected rules.",
+      "test_id": "CORE-SNORT-NATIVE-SAMEPCAP-THREECASE-20261124-01",
+      "observed_at": "2026-11-24T15:09:05.030032+00:00",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"/opt/soc-lab/snort-3.12.2.0/run-snort\", \"-c\", \"/var/lib/soc-lab-recon-snort/recon-snort-20261124-03/snort-recon.lua\", \"-r\", \"/var/lib/soc-lab-recon/recon-ops-syn-pos-20261124-01/capture.pcap\", \"-l\", \"/var/lib/soc-lab-recon-snort/recon-snort-20261124-03/syn-positive\"]",
+      "expected": "Secondary offline native Snort3.12.2.0/libDAQ3.0.27 with actual native-T and same original Sensor PCAPs, separate custom SIDs.",
+      "actual": {
+        "native_version": "3.12.2.0",
+        "native_libdaq": "3.0.27",
+        "native_commands_all_exit0": 44,
+        "rules": {
+          "syn": {
+            "sid": 9100023,
+            "rev": 1,
+            "sha256": "ad3fe292607cee1fa8bad3602ffd7ae8129df92ee7f1bbaea47b4d4f4833c277"
+          },
+          "diagnostic": {
+            "sid": 9100001,
+            "rev": 2,
+            "sha256": "d286f3b71417730df2d30b10e5734612d12016de7b0385fcc2637bffbd582896"
+          }
+        },
+        "per_case_records": [
+          6,
+          8,
+          6
+        ],
+        "selected_alerts": [
+          0,
+          1,
+          3
+        ],
+        "all20_original_packets_processed": true,
+        "four_selected_event_exact_packet_EVE_Snort_joins": true
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-SNORT-004/native-validation.json",
+          "sha256": "cab78753c7c3d3eaefdb034acf9eaf557c259b0a0cdb3f05a8918942c4664b0f",
+          "kind": "json_event",
+          "bytes": 61913
+        },
+        {
+          "path": "evidence/EV-SNORT-004/pcap-eve-snort-join.json",
+          "sha256": "d8d833f13e6813ab3c42f940cdb85375bbf54398ddce0d8f3f977d24ec4196a7",
+          "kind": "json_event",
+          "bytes": 10330
+        },
+        {
+          "path": "evidence/EV-SNORT-004/version.stdout.txt",
+          "sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4",
+          "kind": "command_output",
+          "bytes": 591
+        },
+        {
+          "path": "evidence/EV-SNORT-004/daq-api.stdout.txt",
+          "sha256": "a50d6403fe8295f273a3df96d2c2f389adb3bf5dee5688c5dbf10e019ec8996d",
+          "kind": "command_output",
+          "bytes": 7
+        },
+        {
+          "path": "evidence/EV-SNORT-004/config-test.stdout.txt",
+          "sha256": "fb03c176ff1fd5106c893587c75b3bbe6e224e1a72795d4994ca1ccc979abe7a",
+          "kind": "command_output",
+          "bytes": 1317
+        },
+        {
+          "path": "evidence/EV-SNORT-004/syn-negative.stdout.txt",
+          "sha256": "3f5cb197c9bb507cfe30f9d0e425fc3bfb866be6fe913ab61d34229ba24be2d2",
+          "kind": "command_output",
+          "bytes": 2741
+        },
+        {
+          "path": "evidence/EV-SNORT-004/syn-positive.stdout.txt",
+          "sha256": "5f5e2a431982f48326b498ee7f090039d06325b835880cfade84a70dec2c6588",
+          "kind": "command_output",
+          "bytes": 2828
+        },
+        {
+          "path": "evidence/EV-SNORT-004/diagnostic.stdout.txt",
+          "sha256": "bf122a586fbd6f43734e53658df82b434e483ff178d3100d9624f14999ac797c",
+          "kind": "command_output",
+          "bytes": 2793
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-negative-sensor.pcap",
+          "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "kind": "pcap",
+          "bytes": 480
+        },
+        {
+          "path": "evidence/EV-PCAP-004/syn-positive-sensor.pcap",
+          "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "kind": "pcap",
+          "bytes": 632
+        },
+        {
+          "path": "evidence/EV-PCAP-004/diagnostic-sensor.pcap",
+          "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "kind": "pcap",
+          "bytes": 756
+        }
+      ],
+      "not_accepted": [
+        "No primary real-time Snort promotion; no whole-catalogue/other packet counts/sources/general-engine equivalence. No Wazuh/E2E inference from Snort alone."
+      ]
+    },
+    "GATE-WAZUH-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Existing registered001/002 canonical Wazuh readiness only; downstream four-event API tracing remains separate from new browser acceptance.",
+      "test_id": "CORE-WAZUH-EXISTING-TWOAGENT-READY-20261125-01",
+      "observed_at": "2026-11-24T16:04:05.1637944Z",
+      "observed_at_semantics": "Latest specified actual source observation for this bounded acceptance; earlier source windows are retained separately, not claimed simultaneous.",
+      "command": "Representative ALREADY EXECUTED command/request only; full command set and separate times are in referenced original artifacts: [\"HTTP POST\", \"https://localhost:9200/wazuh-alerts-*/_search\"]",
+      "expected": "Pinned4.14.7 canonical Docker single-node stack with exact MGMT/loopback exposure, existing two active native Agents, owned CA/config/key retention and nondefault authenticated full-TLS API readiness.",
+      "actual": {
+        "historical_Manager_API_version": {
+          "version": "v4.14.7",
+          "type": "server"
+        },
+        "current_canonical_images_and_ports": {
+          "soc-wazuh-dashboard": {
+            "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+            "image": "sha256:eeff857a664b3c09d3df4407b8749a351f321e4f366ca60ea1dffaa76f2146a7",
+            "running": true,
+            "ports": {
+              "5601/tcp": [
+                {
+                  "HostIp": "10.77.10.10",
+                  "HostPort": "443"
+                }
+              ]
+            }
+          },
+          "soc-wazuh-indexer": {
+            "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+            "image": "sha256:66b7640cce54f5f20a65e8320601b4570a1306d9f9b334d30bcaa324720a517c",
+            "running": true,
+            "ports": {
+              "9200/tcp": [
+                {
+                  "HostIp": "127.0.0.1",
+                  "HostPort": "9200"
+                }
+              ]
+            }
+          },
+          "soc-wazuh-manager": {
+            "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+            "image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+            "running": true,
+            "ports": {
+              "1514/tcp": [
+                {
+                  "HostIp": "10.77.10.10",
+                  "HostPort": "1514"
+                }
+              ],
+              "1515/tcp": [
+                {
+                  "HostIp": "10.77.10.10",
+                  "HostPort": "1515"
+                }
+              ],
+              "55000/tcp": [
+                {
+                  "HostIp": "127.0.0.1",
+                  "HostPort": "55000"
+                }
+              ]
+            }
+          }
+        },
+        "two_Agents_effective_postboot": [
+          {
+            "name": "soc-sensor",
+            "id": "001",
+            "status": "active",
+            "version": "Wazuh v4.14.7"
+          },
+          {
+            "name": "soc-victim",
+            "id": "002",
+            "status": "active",
+            "version": "Wazuh v4.14.7"
+          }
+        ],
+        "Agent_native_liveness": {
+          "sensor": {
+            "observed_at_utc": "2026-11-24T15:24:41.961944+00:00",
+            "unit": {
+              "MainPID": "0",
+              "ExecMainStartTimestampMonotonic": "0",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running",
+              "UnitFileState": "enabled"
+            }
+          },
+          "victim": {
+            "observed_at_utc": "2026-11-24T15:24:42.262260+00:00",
+            "unit": {
+              "MainPID": "0",
+              "ExecMainStartTimestampMonotonic": "0",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running",
+              "UnitFileState": "enabled"
+            }
+          }
+        },
+        "full_TLS_and_nondefault_password_actual_proof": true,
+        "same_document_Indexer_Dashboard_API_readiness": true,
+        "Sensor_autostart_actual_changed_boot_proof": true,
+        "current_Windows_listeners": [
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 55000,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 9200,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "10.77.10.10",
+            "LocalPort": 1515,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "10.77.10.10",
+            "LocalPort": 1514,
+            "OwningProcess": 18372
+          },
+          {
+            "LocalAddress": "10.77.10.10",
+            "LocalPort": 443,
+            "OwningProcess": 18372
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-HOST-019/host-snapshot.json",
+          "sha256": "e7f7ccea4c828ce519ce2ed10164533eed82a9cfd3211f42c01e04f271a58a16",
+          "kind": "json_event",
+          "bytes": 36073
+        },
+        {
+          "path": "evidence/EV-HOST-019/host-network.json",
+          "sha256": "4e94b0ae56e200cee1f689ce2d937ed98b7965e9656ebf85bf3ed8aaebd3d019",
+          "kind": "json_event",
+          "bytes": 1838
+        },
+        {
+          "path": "evidence/EV-WAZUH-004/post-change-health.json",
+          "sha256": "1ce6ac2fa41107c49314fd20c15d3f272938238e93597fd5c4de8470a84ad718",
+          "kind": "json_event",
+          "bytes": 5829
+        },
+        {
+          "path": "evidence/EV-WAZUH-005/agent-ca-applies.json",
+          "sha256": "eeea140b5c413ccb6db326728834b163618f0b5588232992219f27fe39490c36",
+          "kind": "json_event",
+          "bytes": 12740
+        },
+        {
+          "path": "evidence/EV-WAZUH-005/guest-tls-tests.json",
+          "sha256": "0f0f0ef860fce47b0590013cce33b27d6ff4ada07902fefc9dc918a83c8e2ec0",
+          "kind": "json_event",
+          "bytes": 5599
+        },
+        {
+          "path": "evidence/EV-WAZUH-005/effective-agent-config.json",
+          "sha256": "06d99079e2f0eabfba13e5f92cb91b809c2c0bb943976b8ea69e313d1c9accb0",
+          "kind": "json_event",
+          "bytes": 7835
+        },
+        {
+          "path": "evidence/EV-WAZUH-005/sensor-autostart.json",
+          "sha256": "a8792674a7a95c81da6d182c403ba84ee381239fd48dd0131c87ceca06faea2c",
+          "kind": "json_event",
+          "bytes": 6771
+        },
+        {
+          "path": "evidence/EV-E2E-004/native-process-observations.json",
+          "sha256": "104eb1773b239709c65bb82246232d718cd990594e4e16f860d8597092c7ec1c",
+          "kind": "json_event",
+          "bytes": 5208
+        },
+        {
+          "path": "evidence/EV-E2E-004/final-guest-observations.json",
+          "sha256": "bdbec88849f8fb4153566cc4d2fc5080d794a67aca340c7b1a89280887cb7ed7",
+          "kind": "json_event",
+          "bytes": 18705
+        },
+        {
+          "path": "evidence/EV-REPO-011/wazuh-authenticated-api-selected.json",
+          "sha256": "0f64b127632fbfc8b9a4bfc4a36fc6d1d27e404ef5e06cbebe1c2f392a2caebb",
+          "bytes": 2872,
+          "kind": "json_event"
+        }
+      ],
+      "not_accepted": [
+        "No new registration/re-registration, Victim post-CA extra reboot, full SIEM data recovery, least-privilege AI tool role/live tool query, new browser rendering or global SIEM/E2E acceptance. Earlier maintenance disconnected statuses remain historical and are not current readiness."
+      ],
+      "observation_windows": {
+        "historical_Manager_API_version": "2026-11-24T13:07:53.298798+00:00",
+        "effective_Agents_after_Sensor_reboot": "2026-11-24T14:49:22.968566+00:00",
+        "nondefault_full_TLS_API": "2026-11-24T15:03:48.369818+00:00",
+        "current_host_bindings": "2026-11-24T16:04:05.1637944Z"
+      }
+    },
+    "GATE-SIEM-01": {
+      "status": "PASS",
+      "provenance": "runtime",
+      "scope": "runtime",
+      "acceptance_scope": "Exactly the four existing EV-SIEM-003 SYN1/normal-ICMP-diagnostic3 events traced through Sensor Agent001, Manager, exact Indexer and Dashboard-search-API documents and the same native Wazuh Table/JSON views in EV-SIEM-005; retained source windows only.",
+      "test_id": "CORE-SIEM-EXISTING-SYN1-DIAGNOSTIC3-NATIVE-GUI-20261126-01",
+      "observed_at": "2026-11-26T09:52:16.575Z",
+      "observed_at_semantics": "Latest native JSON GUI capture among these four retained documents; earlier packet/EVE/Agent/Manager/API observation windows remain separate in EV-SIEM-003, not claimed simultaneous or current.",
+      "command": "Representative ALREADY EXECUTED native UI action only: opened the exact listed document Table and JSON views in user-authenticated Wazuh Discover at https://10.77.10.10. Original API/source commands remain in EV-SIEM-003/source-index.json; this assembly issued no browser/API/runtime request.",
+      "expected": "The same four source events have exact native identities, EVE/full_log byte and packet SHA joins, Agent001 and rule/SID/rev binding, stored MITRE presence/absence and native Table/JSON rendering; previous FAIL and excluded coverage remain unchanged.",
+      "actual": {
+        "required_documents": 4,
+        "matched_documents": 4,
+        "agent": {
+          "id": "001",
+          "name": "soc-sensor"
+        },
+        "documents": [
+          {
+            "case": "syn",
+            "index": "wazuh-alerts-4.x-2026.11.24",
+            "document_id": "2mITDqIBdv-_rbnY2yEh",
+            "manager_id": "1795532506.1842138",
+            "agent_id": "001",
+            "sid": "9000005",
+            "rev": "1",
+            "wazuh_rule_id": "100101",
+            "wazuh_rule_level": 6,
+            "rule_mitre_present": true,
+            "native_gui_observed_at_utc": "2026-11-26T09:51:11.303Z",
+            "full_log_utf8_sha256": "2464889d090a5711cf7d44706ca4bbe0d008c98f3b1cc8363adafe27b12eeb54",
+            "packet_sha256": "38fea3e4d9d3e2c67fb1e3e2c18da20ff231efe96a92e2e28b0b29d81b9df406",
+            "native_rendered_json_sha256": "f7cd91f1a9fa2533b0ff6a05158005541c16aced6a1b08bc40776cf218a7502f",
+            "same_native_source_and_api_document": true,
+            "full_log_and_packet_byte_equal": true
+          },
+          {
+            "case": "diagnostic-1",
+            "index": "wazuh-alerts-4.x-2026.11.24",
+            "document_id": "AWIXDqIBdv-_rbnYXSKV",
+            "manager_id": "1795532739.1865854",
+            "agent_id": "001",
+            "sid": "9000020",
+            "rev": "2",
+            "wazuh_rule_id": "100121",
+            "wazuh_rule_level": 3,
+            "rule_mitre_present": false,
+            "native_gui_observed_at_utc": "2026-11-26T09:51:41.671Z",
+            "full_log_utf8_sha256": "d240f7ad53a3dbc67d47687f15859a6c81f8e3626e8efdfb0a8b587fa72668e9",
+            "packet_sha256": "584c18449428eb0470d30ad2c9596b8106541bb56c76454376b1d73b86a75bcc",
+            "native_rendered_json_sha256": "d14a943801e4e4606314b55edecd1511bda15cdbce3268884fcc8722780f2dbf",
+            "same_native_source_and_api_document": true,
+            "full_log_and_packet_byte_equal": true
+          },
+          {
+            "case": "diagnostic-2",
+            "index": "wazuh-alerts-4.x-2026.11.24",
+            "document_id": "BGIXDqIBdv-_rbnYYSJy",
+            "manager_id": "1795532741.1870227",
+            "agent_id": "001",
+            "sid": "9000020",
+            "rev": "2",
+            "wazuh_rule_id": "100121",
+            "wazuh_rule_level": 3,
+            "rule_mitre_present": false,
+            "native_gui_observed_at_utc": "2026-11-26T09:52:04.302Z",
+            "full_log_utf8_sha256": "de393c20b891c62ba66ca14895b75cad6a268f8f901d1d646cffd402db697ba4",
+            "packet_sha256": "1ed76b989f16a0805bbaf05ca4381f87a5e9a40e61fb85553f123d451e856092",
+            "native_rendered_json_sha256": "f7c787cf04adf8bdb36076efac28dab0c7adb5b9dd628c656bcf1b24b2263348",
+            "same_native_source_and_api_document": true,
+            "full_log_and_packet_byte_equal": true
+          },
+          {
+            "case": "diagnostic-3",
+            "index": "wazuh-alerts-4.x-2026.11.24",
+            "document_id": "BWIXDqIBdv-_rbnYYSJy",
+            "manager_id": "1795532741.1872339",
+            "agent_id": "001",
+            "sid": "9000020",
+            "rev": "2",
+            "wazuh_rule_id": "100121",
+            "wazuh_rule_level": 3,
+            "rule_mitre_present": false,
+            "native_gui_observed_at_utc": "2026-11-26T09:52:16.575Z",
+            "full_log_utf8_sha256": "e3662c316c988ff7fd1aa35ea90b24158e50fc686ab9f0bff76baa825d8f2f05",
+            "packet_sha256": "b21407942c10f931d711d0e3c1186912608560c0f750159e2e5cbec567a0e554",
+            "native_rendered_json_sha256": "9885910b324592a5e5d475f72dc3264557935151bfb1c582e3ab030a3bed751b",
+            "same_native_source_and_api_document": true,
+            "full_log_and_packet_byte_equal": true
+          }
+        ],
+        "native_GUI_window": {
+          "first": "2026-11-26T09:51:11.303Z",
+          "last": "2026-11-26T09:52:16.575Z"
+        },
+        "EVE_minus_exact_one_LF_equals_Manager_full_log": true,
+        "Indexer_and_Dashboard_search_API_exact_documents_equal": true,
+        "native_GUI_decoded_full_log_and_packet_sha_equal": true,
+        "SYN_stored_mitre": "T1046",
+        "diagnostic_stored_mitre": "Actually absent in the selected three native rule objects; not inferred from an omitted projection.",
+        "manager_continuity": "Original measured before/after selected Manager identity remains equal; kernel /proc/PID/exe pointer was NOT VERIFIED and is not promoted.",
+        "existing_source_review": "evidence/EV-REPO-031/siem-source-review.json",
+        "offline_integrity_review": "evidence/EV-REPO-031/siem-candidate-integrity.json"
+      },
+      "artifacts": [
+        {
+          "path": "evidence/EV-SIEM-003/syn-eve.ndjson",
+          "sha256": "c587194dedb5956200c82a4fb2ec4596c04e1c3d305d1d437de8f2cccc76f4e6",
+          "kind": "command_output",
+          "bytes": 926
+        },
+        {
+          "path": "evidence/EV-SIEM-003/syn-manager.ndjson",
+          "sha256": "91ac47db273b210142ddfff87bfa83f58ae062bc05010779486b35decf601428",
+          "kind": "command_output",
+          "bytes": 2595
+        },
+        {
+          "path": "evidence/EV-SIEM-003/diagnostic-eve.ndjson",
+          "sha256": "c3c8deb27f25db61eca28678d5c3b7afa509decdaa0217b0bfdc282c0ac2e47a",
+          "kind": "command_output",
+          "bytes": 2746
+        },
+        {
+          "path": "evidence/EV-SIEM-003/diagnostic-manager.ndjson",
+          "sha256": "bfba1559e2a2e21d96d7c34a4c1b6daa00b012251eb6122b8190163b98d25441",
+          "kind": "command_output",
+          "bytes": 7370
+        },
+        {
+          "path": "evidence/EV-SIEM-003/correlation.json",
+          "sha256": "1dd682120ee707784a103500c70db2c8ec6e58ef2a4f8cac2c870f7e3cb16bdf",
+          "kind": "json_event",
+          "bytes": 7396
+        },
+        {
+          "path": "evidence/EV-SIEM-003/selected-documents.json",
+          "sha256": "efd1e30b36783b7706c4d184a4543472181c3b6ff3a5c6c967d2a94290d0f778",
+          "kind": "json_event",
+          "bytes": 10097
+        },
+        {
+          "path": "evidence/EV-SIEM-003/explicit-mitre.json",
+          "sha256": "3aadbe6ada9be626d85faf09bff3f21eea7fe225135f75a66de6437489c869cf",
+          "kind": "json_event",
+          "bytes": 7617
+        },
+        {
+          "path": "evidence/EV-SIEM-003/manager-continuity.json",
+          "sha256": "f6d760f4eb74a172711d424282ec205d4b1b08cc6986ef3a8cb8bd3928725ec3",
+          "kind": "json_event",
+          "bytes": 6022
+        },
+        {
+          "path": "evidence/EV-SIEM-003/source-windows.json",
+          "sha256": "151ca5c617ceb9e771af39c60898a37cb1d3578d65f190e76564f469a0f263c2",
+          "kind": "json_event",
+          "bytes": 6323
+        },
+        {
+          "path": "evidence/EV-SIEM-003/source-index.json",
+          "sha256": "e709f816d60f8fea7201f60fbd93c3c6b81aaae98a898fe97894d384eab72a99",
+          "kind": "json_event",
+          "bytes": 4997
+        },
+        {
+          "path": "evidence/EV-SIEM-003/artifact-manifest.json",
+          "sha256": "1da0bca573729a4e2b1baaaae55065edfd7c7967f21ffe244a21d46488cca4b3",
+          "kind": "json_event",
+          "bytes": 3004
+        },
+        {
+          "path": "evidence/EV-SIEM-005/selected-observations.json",
+          "sha256": "8220bebddd5f034a2cad037bcf728bec254a251f7a33cff3e16f354ebb22f6dc",
+          "kind": "json_event",
+          "bytes": 9755
+        },
+        {
+          "path": "evidence/EV-SIEM-005/artifact-manifest.json",
+          "sha256": "4ee8361c0f628dfe438a9b84a9e8381ae0fdc8065f52b2a29c4eb17d4ebd8fc9",
+          "kind": "json_event",
+          "bytes": 11232
+        },
+        {
+          "path": "evidence/EV-SIEM-005/syn-native.jpg",
+          "sha256": "4941eb61ca951705cb97dc746b66a0ada2431185717677df587c1a0e8e987a09",
+          "kind": "screenshot",
+          "bytes": 81098
+        },
+        {
+          "path": "evidence/EV-SIEM-005/diagnostic-1-native.jpg",
+          "sha256": "6c09c41561dbbc3ffcfa17e955318167a6f5e46b72827193da3e1fd3ca8e3fc6",
+          "kind": "screenshot",
+          "bytes": 81557
+        },
+        {
+          "path": "evidence/EV-SIEM-005/diagnostic-2-native.jpg",
+          "sha256": "8573dbccb047dc068f96f87c1d9d0aa1e38730bea12fcfb18b99a18ffcc32b7a",
+          "kind": "screenshot",
+          "bytes": 81553
+        },
+        {
+          "path": "evidence/EV-SIEM-005/diagnostic-3-native.jpg",
+          "sha256": "873e2949b0e541ac6d72d97d21d27e8210288f48e1ecfaaa1c4a9cf3d0aa7000",
+          "kind": "screenshot",
+          "bytes": 81583
+        },
+        {
+          "path": "evidence/EV-REPO-031/siem-source-review.json",
+          "sha256": "5ac7e70fc792ebb310540f1d4cb8b9150b75da61b95958c9da711cdc961a9397",
+          "kind": "json_event",
+          "bytes": 4079
+        },
+        {
+          "path": "evidence/EV-REPO-031/siem-source-pin-remap.json",
+          "sha256": "79a17ace3294706f212285ed3e8a11065f15ec71b8fb38f72784a68c431e5dcf",
+          "kind": "json_event",
+          "bytes": 998
+        },
+        {
+          "path": "evidence/EV-REPO-031/siem-candidate-integrity.json",
+          "sha256": "c105c694594f9d3d503e6bcc718140a2f12dd83b2790bd79950cd889e6ecfc5b",
+          "kind": "json_event",
+          "bytes": 20255
+        },
+        {
+          "path": "evidence/EV-REPO-031/runtime-gates-before.json",
+          "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+          "kind": "json_event",
+          "bytes": 54325
+        }
+      ],
+      "not_accepted": [
+        "No fifth web document acceptance from the five-document artifact; only these existing four are admitted here.",
+        "No negative Manager/Indexer zero-alert proof, new detection replay, current Agent/service/reader/clock health or full source coverage.",
+        "No E2E005 raw EVE UTF-8 FAIL resolution, full event.original/ECS storage/readback/FLS acceptance or ADR018 activation.",
+        "No full auth/attack catalogue, all investigations/tuning, task-purpose Git commit, AI or global SIEM/E2E/portfolio/release acceptance.",
+        "No new runtime or browser/API/model/VM activity; the offline verifier checks declarations, hashes, PCAP structure and dependencies, not native behavior."
+      ]
+    },
+    "GATE-ANALYSIS-01": {
+      "status": "BLOCKED",
+      "reason": "Selected four-event SIEM minimum is accepted, but full approved investigation/source reconciliation and web/auth coverage remain incomplete. Existing single reconnaissance investigation and subsequent bounded cases retain only their recorded scopes.",
+      "existing_scoped_success_not_promoted": {
+        "evidence": "EV-ANALYSIS-003",
+        "single_recon_minimum_investigation_chain": "Existing measured14-step case, T1046/Discovery ATT&CK19.2, overall authorized case BENIGN; diagnostic FALSE_POSITIVE separately reasoned. Do not recreate or relabel the old case as the new four documents."
+      }
+    },
+    "GATE-TUNE-01": {
+      "status": "BLOCKED",
+      "reason": "Depends on ANALYSIS; mandatory task-purpose Git commit is not created and full acceptance coverage is incomplete. Historical runtime improvement is preserved, not erased.",
+      "existing_scoped_success_not_promoted": {
+        "evidence": "EV-TUNE-002",
+        "normal_false_classification": "3 to0; informational3to3",
+        "positive_detection": "SYN1to1",
+        "fresh_reconfirmation": "EV-SIEM-003",
+        "commit": "NOT CREATED; oldHEAD is not a substitute"
+      }
+    },
+    "GATE-E2E-01": {
+      "status": "BLOCKED",
+      "reason": "Full approved scenario/investigation/tuning acceptance, required task-purpose commit and remaining source-application acceptance remain open. The exact existing four-event native GUI waiting condition is closed only in GATE-SIEM-01 minimum scope.",
+      "existing_scoped_success_not_promoted": {
+        "evidence": "EV-E2E-004",
+        "accepted_scope": "Maintenance closure: selected recovery/CA/Sensor normal reboot/fresh0-1-3 and4API docs/ONLINEgen11/4HTTPS/timers/owned tunnel closure only; not final E2E release",
+        "Victim_post_CA_reboot": "NOT IN THIS ACCEPTANCE"
+      }
+    },
+    "GATE-PORTFOLIO-01": {
+      "status": "BLOCKED",
+      "reason": "Depends on E2E; corpus/source-conflict/coverage/commit/final acceptance is incomplete. Legacy EV-PORTFOLIO-001 COMPLETE claims conflict with current actual evidence and cannot act as release proof.",
+      "existing_scoped_success_not_promoted": {
+        "historical_document": "EV-PORTFOLIO-001 retained unchanged; correction proposal is separate",
+        "global_release": "BLOCKED; IMPLEMENTATION IN PROGRESS"
+      }
+    }
+  },
+  "registry_kind": "SCOPED_RUNTIME_GATE_ACCEPTANCE",
+  "published_at_utc": "2026-11-28T21:22:43.447112+00:00",
+  "publication_basis": {
+    "status": "CANONICAL_PUBLISHED_BY_ROOT",
+    "source_review": "evidence/EV-REPO-031/siem-source-review.json",
+    "source_pin_remap": "evidence/EV-REPO-031/siem-source-pin-remap.json",
+    "integrity_review": "evidence/EV-REPO-031/siem-candidate-integrity.json",
+    "new_runtime_execution": false,
+    "original_runtime_observation_times_retained": true,
+    "candidate_path": "evidence/EV-REPO-031/runtime-gates-candidate.json",
+    "candidate_sha256": "1343f5261a54cd4c90b87345900cc522430ed148e90e0df5c3f7dd78abcef2d0",
+    "manual_meaning_review": "Root reviewed original source windows, exact four EVE lines minus one LF/Manager UTF8 and packet bytes, matching native GUI document identities and Table screenshots, immutable source pins and original nine PASS dictionaries. No new runtime, full catalogue or global release acceptance."
+  },
+  "previous_publication": {
+    "published_at_utc": "2026-11-24T16:50:20.630350+00:00",
+    "publication_basis": {
+      "candidate_declaration": "evidence/EV-REPO-011/candidate-declaration.json",
+      "candidate_sha256": "8ff2ba4836336deab4cd0fdd6a76ad1ee237ed5737304e88997a67589cea771d",
+      "artifact_remap": "evidence/EV-REPO-011/artifact-path-remap.json",
+      "artifact_remap_sha256": "86c56d7ffb405b0296069a2e6224b65aef6c0000447d2d68ac3a0032dc0ad76b",
+      "runtime_observations_retained_at_original_times": true,
+      "manual_meaning_review": "Root reviewed all nine gate actual/expected/scope/limits, original selected native commands and unchanged source identities. Independent reviewers checked candidate/packet joins and public projections. No full catalogue, performance, GUI, AI or release acceptance.",
+      "publication_did_not_execute_new_test_traffic": true
+    },
+    "canonical_preimage_path": "evidence/EV-REPO-031/runtime-gates-before.json",
+    "canonical_preimage_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  }
+}
