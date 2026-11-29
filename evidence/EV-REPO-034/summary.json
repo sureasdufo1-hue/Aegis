@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-REPO-034",
+  "scope": "SELECTED_SOURCE_DELIVERY_ONLY",
+  "source_commit": "9bbbbd1e8486cd92d1020a37da82595722848496",
+  "original_archive_files": 1022,
+  "before": {
+    "status": "FAIL",
+    "layer": "PYTEST_COLLECTION",
+    "errors": 2,
+    "reason": "Tracked comparison tests imported two untracked test helpers; a third untracked helper is their dependency.",
+    "preserved": true
+  },
+  "added_existing_test_sources": [
+    {
+      "path": "tests/test_assessment_impact_source.py",
+      "bytes": 8079,
+      "sha256": "4cd2e859cdae11b0f54841253a64ec479ea2681991279992e3e3c8da87644ccf"
+    },
+    {
+      "path": "tests/test_integrated_assets.py",
+      "bytes": 21996,
+      "sha256": "64008aaaf71b7b9a13be152372edd9ac90811921ae2a4c33c4fbedef19f4212a"
+    },
+    {
+      "path": "tests/test_asset_kev.py",
+      "bytes": 10526,
+      "sha256": "48f8161845befd1f4e1e47ac8fc9df58b8aa559495276097e97d6e6df897d974"
+    }
+  ],
+  "after": {
+    "status": "PASS",
+    "selected_test_files": 6,
+    "passed": 100,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warning_count": 1,
+    "warning": "Existing Starlette TestClient deprecation; no dependency upgrade."
+  },
+  "standard_cli": {
+    "status": "PASS",
+    "scope": "FRESH_HEAD_BASE_CONSOLE_ONLY",
+    "port": 8881,
+    "expected_http_matches": 9,
+    "requests": [
+      {
+        "path": "/",
+        "status": 200,
+        "expected": 200,
+        "matches": true,
+        "bytes": 21779
+      },
+      {
+        "path": "/static/console.css",
+        "status": 200,
+        "expected": 200,
+        "matches": true,
+        "bytes": 97722
+      },
+      {
+        "path": "/static/workspace.js",
+        "status": 200,
+        "expected": 200,
+        "matches": true,
+        "bytes": 35808
+      },
+      {
+        "path": "/static/investigation-work.js",
+        "status": 200,
+        "expected": 200,
+        "matches": true,
+        "bytes": 60696
+      },
+      {
+        "path": "/static/console.js",
+        "status": 200,
+        "expected": 200,
+        "matches": true,
+        "bytes": 605523
+      },
+      {
+        "path": "/api/console/overview",
+        "status": 200,
+        "expected": 200,
+        "matches": true,
+        "bytes": 13651
+      },
+      {
+        "path": "/api/console/cases/web-sql-20261124",
+        "status": 200,
+        "expected": 200,
+        "matches": true,
+        "bytes": 14863
+      },
+      {
+        "path": "/api/console/investigation-work",
+        "status": 503,
+        "expected": 503,
+        "matches": true,
+        "bytes": 46
+      },
+      {
+        "path": "/api/console/integrated-assets",
+        "status": 503,
+        "expected": 503,
+        "matches": true,
+        "bytes": 45
+      }
+    ],
+    "overview": {
+      "retained_alerts": 5,
+      "retained_cases": 3,
+      "live_connected": false,
+      "collection_status": "NOT VERIFIED",
+      "metrics": {
+        "alerts": null,
+        "eps": null,
+        "active_sensors": null,
+        "blocked": null
+      }
+    },
+    "owned_process_closed": true,
+    "owned_listener_closed": true,
+    "stop": "Owned Windows child deliberately terminated; exit code 1 is not claimed graceful application shutdown."
+  },
+  "preserved_attempts": [
+    "Existing runtime evidence directory refused before mutation; distinct directory chosen.",
+    "First smoke used guessed /static/css and /static/js paths and received 404. Corrected smoke read the actual static URLs from returned HTML; production source unchanged."
+  ],
+  "operational_pins_unchanged": 5,
+  "models_started": 0,
+  "operational_actions": 0,
+  "new_installations": 0,
+  "formal_gate_counts": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "not_accepted": [
+    "Fresh OS dependency installation",
+    "Private adapter, journal, credentials or source reproduction",
+    "Current live collection or infrastructure health",
+    "Asset CVE impact or compromise",
+    "Model quality, human identity or operation approval",
+    "Full test suite or release"
+  ]
+}
