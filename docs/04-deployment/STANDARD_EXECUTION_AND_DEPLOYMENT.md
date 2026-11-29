@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+2026-11-29 후행 [auth r3 운영 반영](AUTH_RULE_LIVE_RELOAD_EXECUTION_2026-11-29.md)에서는 기존 Sensor의 한 파일을 같은 PID에서 단회 재로드하고 실제 SYN4/5·POST9/10의 대상0/1과 Wazuh100103/8 두 metadata를 표준 콘솔·조사 업무로 연결했다. 원 적용 영수증의 로그 수집 BLOCKED와 전체 auth 상관·튜닝/E2E/Release 미인수는 보존하며 정식10/4를 유지한다.
+
 2026-11-29의 [운영일 전환·절차 게시·소스 전달](STANDARD_OPERATIONS_DELIVERY_EXECUTION_2026-11-29.md)에서는 정확한 `.28/.29` reader를 다음2026-11-30T00:00Z까지 수동 검토하고 새 정상 HEAD 관측1건을 업무·보고서로 연결했다. 기존 후보의 별도 수동 보충문서와 표준 소스 commit0d0449f를 전달했다. 원천/침해·규칙 적용·전체 Release 인수는 별도이며 이전 FAIL·정식10/4를 유지한다.
 
 2026-11-29의 [인증 빈도 분류 소스·배포](WAZUH_AUTH_SOURCE_DEPLOYMENT_2026-11-29.md)에서는 기존 Manager에 중립100103과 비활성100110/100111을 반영했다. 소스·보존·고정 native 합성7입력의 범위이며 새 실제 인증/Indexer 경로 인수는 아니다. 이 auth 묶음 당시100104 미수정 사항은 아래 후행 C2 기록에서 해결한 범위와 구분하며, 전체 인증 상관 인수는 남아 있다.

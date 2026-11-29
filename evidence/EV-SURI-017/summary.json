@@ -1,0 +1,2738 @@
+{
+  "acceptance_scope": "One auth source replacement, same-primary live reload, paired bounded benign traffic and two selected EVE-to-Wazuh console metadata observations only. Not auth failures, compromise, tuning, full E2E or release.",
+  "capture_comparison": {
+    "captures": {
+      "sensor": {
+        "bytes": 22217,
+        "duplicate_ssh_syn_count": 0,
+        "filename": "sensor-auth-live-01.pcap",
+        "first_timestamp_utc": "2026-11-29T01:10:15.152846+00:00",
+        "flow_count": 15,
+        "flows": [
+          {
+            "fin_frames": [
+              6,
+              11
+            ],
+            "frame_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              9,
+              11,
+              12
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46001,
+            "syn_frames": [
+              1
+            ],
+            "synack_frames": [
+              2
+            ]
+          },
+          {
+            "fin_frames": [
+              15,
+              19
+            ],
+            "frame_numbers": [
+              7,
+              8,
+              10,
+              13,
+              14,
+              15,
+              18,
+              19,
+              21
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46002,
+            "syn_frames": [
+              7
+            ],
+            "synack_frames": [
+              8
+            ]
+          },
+          {
+            "fin_frames": [
+              24,
+              29
+            ],
+            "frame_numbers": [
+              16,
+              17,
+              20,
+              22,
+              23,
+              24,
+              26,
+              29,
+              30
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46003,
+            "syn_frames": [
+              16
+            ],
+            "synack_frames": [
+              17
+            ]
+          },
+          {
+            "fin_frames": [
+              33,
+              35
+            ],
+            "frame_numbers": [
+              25,
+              27,
+              28,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46004,
+            "syn_frames": [
+              25
+            ],
+            "synack_frames": [
+              27
+            ]
+          },
+          {
+            "fin_frames": [
+              42,
+              43
+            ],
+            "frame_numbers": [
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46005,
+            "syn_frames": [
+              37
+            ],
+            "synack_frames": [
+              38
+            ]
+          },
+          {
+            "fin_frames": [
+              53,
+              55
+            ],
+            "frame_numbers": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              57
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47001,
+            "syn_frames": [
+              45
+            ],
+            "synack_frames": [
+              46
+            ]
+          },
+          {
+            "fin_frames": [
+              65,
+              67
+            ],
+            "frame_numbers": [
+              56,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47002,
+            "syn_frames": [
+              56
+            ],
+            "synack_frames": [
+              58
+            ]
+          },
+          {
+            "fin_frames": [
+              77,
+              79
+            ],
+            "frame_numbers": [
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              81
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47003,
+            "syn_frames": [
+              69
+            ],
+            "synack_frames": [
+              70
+            ]
+          },
+          {
+            "fin_frames": [
+              89,
+              91
+            ],
+            "frame_numbers": [
+              80,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47004,
+            "syn_frames": [
+              80
+            ],
+            "synack_frames": [
+              82
+            ]
+          },
+          {
+            "fin_frames": [
+              101,
+              103
+            ],
+            "frame_numbers": [
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47005,
+            "syn_frames": [
+              93
+            ],
+            "synack_frames": [
+              94
+            ]
+          },
+          {
+            "fin_frames": [
+              113,
+              115
+            ],
+            "frame_numbers": [
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47006,
+            "syn_frames": [
+              105
+            ],
+            "synack_frames": [
+              106
+            ]
+          },
+          {
+            "fin_frames": [
+              125,
+              127
+            ],
+            "frame_numbers": [
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47007,
+            "syn_frames": [
+              117
+            ],
+            "synack_frames": [
+              118
+            ]
+          },
+          {
+            "fin_frames": [
+              137,
+              139
+            ],
+            "frame_numbers": [
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47008,
+            "syn_frames": [
+              129
+            ],
+            "synack_frames": [
+              130
+            ]
+          },
+          {
+            "fin_frames": [
+              149,
+              151
+            ],
+            "frame_numbers": [
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47009,
+            "syn_frames": [
+              141
+            ],
+            "synack_frames": [
+              142
+            ]
+          },
+          {
+            "fin_frames": [
+              161,
+              163
+            ],
+            "frame_numbers": [
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "6e7e7b4db530b8dfd74f4c36df4b374b42517aeef5787be3ec4c70dff8dc677b",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47010,
+            "syn_frames": [
+              153
+            ],
+            "synack_frames": [
+              154
+            ]
+          }
+        ],
+        "full_structure_valid": true,
+        "header_hex": "d4c3b2a10200040000000000000000000000040001000000",
+        "ipv4_header_checksums_valid": 164,
+        "last_timestamp_utc": "2026-11-29T01:10:43.545873+00:00",
+        "payload_reassembly_clean": true,
+        "post_count": 10,
+        "post_frames": [
+          48,
+          60,
+          72,
+          84,
+          96,
+          108,
+          120,
+          132,
+          144,
+          156
+        ],
+        "post_window_seconds": 13.596954822540283,
+        "record_count": 164,
+        "response_status_lines": {
+          "HTTP/1.0 501 Unsupported method ('POST')": 10
+        },
+        "sha256": "6ffa69254bdd2ea0ecde053f78dbbf7c0b73bb436bf9ef2cdda446c609e52bad",
+        "ssh_syn_count": 5,
+        "ssh_syn_frames": [
+          1,
+          7,
+          16,
+          25,
+          37
+        ],
+        "ssh_syn_window_seconds": 13.04108190536499,
+        "tcp_checksum_invalid_by_direction": {},
+        "tcp_checksum_valid": 164,
+        "timestamp_regressions": 0,
+        "unknown_other_flow_frames": [],
+        "untruncated_records": 164
+      },
+      "victim": {
+        "bytes": 22217,
+        "duplicate_ssh_syn_count": 0,
+        "filename": "victim-auth-live-01.pcap",
+        "first_timestamp_utc": "2026-11-29T01:10:15.533767+00:00",
+        "flow_count": 15,
+        "flows": [
+          {
+            "fin_frames": [
+              6,
+              11
+            ],
+            "frame_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              9,
+              11,
+              12
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46001,
+            "syn_frames": [
+              1
+            ],
+            "synack_frames": [
+              2
+            ]
+          },
+          {
+            "fin_frames": [
+              15,
+              19
+            ],
+            "frame_numbers": [
+              7,
+              8,
+              10,
+              13,
+              14,
+              15,
+              18,
+              19,
+              21
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46002,
+            "syn_frames": [
+              7
+            ],
+            "synack_frames": [
+              8
+            ]
+          },
+          {
+            "fin_frames": [
+              24,
+              28
+            ],
+            "frame_numbers": [
+              16,
+              17,
+              20,
+              22,
+              23,
+              24,
+              25,
+              28,
+              30
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46003,
+            "syn_frames": [
+              16
+            ],
+            "synack_frames": [
+              17
+            ]
+          },
+          {
+            "fin_frames": [
+              33,
+              35
+            ],
+            "frame_numbers": [
+              26,
+              27,
+              29,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46004,
+            "syn_frames": [
+              26
+            ],
+            "synack_frames": [
+              27
+            ]
+          },
+          {
+            "fin_frames": [
+              42,
+              43
+            ],
+            "frame_numbers": [
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "request_first_line": null,
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 0,
+              "unique_bytes": 0
+            },
+            "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "response_first_line": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 1,
+              "unique_bytes": 43
+            },
+            "response_sha256": "be194ae2f6a3a5f3f568d35a71abfc8c4a31de0af96a2b713d3642bad62215da",
+            "rst_frames": [],
+            "service_port": 22,
+            "source_port": 46005,
+            "syn_frames": [
+              37
+            ],
+            "synack_frames": [
+              38
+            ]
+          },
+          {
+            "fin_frames": [
+              53,
+              55
+            ],
+            "frame_numbers": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47001,
+            "syn_frames": [
+              45
+            ],
+            "synack_frames": [
+              46
+            ]
+          },
+          {
+            "fin_frames": [
+              65,
+              67
+            ],
+            "frame_numbers": [
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47002,
+            "syn_frames": [
+              57
+            ],
+            "synack_frames": [
+              58
+            ]
+          },
+          {
+            "fin_frames": [
+              77,
+              79
+            ],
+            "frame_numbers": [
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47003,
+            "syn_frames": [
+              69
+            ],
+            "synack_frames": [
+              70
+            ]
+          },
+          {
+            "fin_frames": [
+              89,
+              91
+            ],
+            "frame_numbers": [
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47004,
+            "syn_frames": [
+              81
+            ],
+            "synack_frames": [
+              82
+            ]
+          },
+          {
+            "fin_frames": [
+              101,
+              103
+            ],
+            "frame_numbers": [
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47005,
+            "syn_frames": [
+              93
+            ],
+            "synack_frames": [
+              94
+            ]
+          },
+          {
+            "fin_frames": [
+              113,
+              115
+            ],
+            "frame_numbers": [
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47006,
+            "syn_frames": [
+              105
+            ],
+            "synack_frames": [
+              106
+            ]
+          },
+          {
+            "fin_frames": [
+              125,
+              127
+            ],
+            "frame_numbers": [
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47007,
+            "syn_frames": [
+              117
+            ],
+            "synack_frames": [
+              118
+            ]
+          },
+          {
+            "fin_frames": [
+              137,
+              139
+            ],
+            "frame_numbers": [
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47008,
+            "syn_frames": [
+              129
+            ],
+            "synack_frames": [
+              130
+            ]
+          },
+          {
+            "fin_frames": [
+              149,
+              151
+            ],
+            "frame_numbers": [
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "ee46da18f2f07f3eefdace5df102d765b6a0027229318c74078b4095adae2cab",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47009,
+            "syn_frames": [
+              141
+            ],
+            "synack_frames": [
+              142
+            ]
+          },
+          {
+            "fin_frames": [
+              161,
+              163
+            ],
+            "frame_numbers": [
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164
+            ],
+            "request_first_line": "POST /login?lab=auth-live-cece400e5cfc408c9561267b99c217b5 HTTP/1.1",
+            "request_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 274
+            },
+            "request_sha256": "1e06d82a2b96cc0245b9dfce49ccf6005d273de78e212e307726bea6caa5b83d",
+            "response_first_line": "HTTP/1.0 501 Unsupported method ('POST')",
+            "response_payload": {
+              "conflicting_bytes": 0,
+              "gap_bytes": 0,
+              "overlap_bytes": 0,
+              "segments": 2,
+              "unique_bytes": 555
+            },
+            "response_sha256": "6e7e7b4db530b8dfd74f4c36df4b374b42517aeef5787be3ec4c70dff8dc677b",
+            "rst_frames": [],
+            "service_port": 80,
+            "source_port": 47010,
+            "syn_frames": [
+              153
+            ],
+            "synack_frames": [
+              154
+            ]
+          }
+        ],
+        "full_structure_valid": true,
+        "header_hex": "d4c3b2a10200040000000000000000000000040001000000",
+        "ipv4_header_checksums_valid": 164,
+        "last_timestamp_utc": "2026-11-29T01:10:43.926856+00:00",
+        "payload_reassembly_clean": true,
+        "post_count": 10,
+        "post_frames": [
+          48,
+          60,
+          72,
+          84,
+          96,
+          108,
+          120,
+          132,
+          144,
+          156
+        ],
+        "post_window_seconds": 13.597020149230957,
+        "record_count": 164,
+        "response_status_lines": {
+          "HTTP/1.0 501 Unsupported method ('POST')": 10
+        },
+        "sha256": "92316e6e8efa3c971ba1f28433d61e3d28b6bd882c24ebfc8d15d6488b5868eb",
+        "ssh_syn_count": 5,
+        "ssh_syn_frames": [
+          1,
+          7,
+          16,
+          26,
+          37
+        ],
+        "ssh_syn_window_seconds": 13.041145086288452,
+        "tcp_checksum_invalid_by_direction": {
+          "VICTIM_TO_ATTACKER": 79
+        },
+        "tcp_checksum_valid": 85,
+        "timestamp_regressions": 0,
+        "unknown_other_flow_frames": [],
+        "untruncated_records": 164
+      }
+    },
+    "checks": {
+      "all164_normalized_packets_same_multiset": true,
+      "all_directional_flow_orders_equal": true,
+      "global_order_identical_after_checksum_normalization": false,
+      "raw_l3_byte_identical": false,
+      "sensor_bounded_probe_shape": true,
+      "victim_bounded_probe_shape": true
+    },
+    "comparison": {
+      "cross_capture_reordering": [
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 25,
+          "sensor_minus_victim_timestamp_seconds": -0.38101696968078613,
+          "source_port": 46004,
+          "victim_frame": 26
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 26,
+          "sensor_minus_victim_timestamp_seconds": -0.38092899322509766,
+          "source_port": 46003,
+          "victim_frame": 25
+        },
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 28,
+          "sensor_minus_victim_timestamp_seconds": -0.3809478282928467,
+          "source_port": 46004,
+          "victim_frame": 29
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 29,
+          "sensor_minus_victim_timestamp_seconds": -0.38083887100219727,
+          "source_port": 46003,
+          "victim_frame": 28
+        },
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 56,
+          "sensor_minus_victim_timestamp_seconds": -0.3809950351715088,
+          "source_port": 47002,
+          "victim_frame": 57
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 57,
+          "sensor_minus_victim_timestamp_seconds": -0.3807508945465088,
+          "source_port": 47001,
+          "victim_frame": 56
+        },
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 61,
+          "sensor_minus_victim_timestamp_seconds": -0.3809659481048584,
+          "source_port": 47002,
+          "victim_frame": 62
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 62,
+          "sensor_minus_victim_timestamp_seconds": -0.38089609146118164,
+          "source_port": 47002,
+          "victim_frame": 61
+        },
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 73,
+          "sensor_minus_victim_timestamp_seconds": -0.3809340000152588,
+          "source_port": 47003,
+          "victim_frame": 74
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 74,
+          "sensor_minus_victim_timestamp_seconds": -0.38083910942077637,
+          "source_port": 47003,
+          "victim_frame": 73
+        },
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 80,
+          "sensor_minus_victim_timestamp_seconds": -0.38118481636047363,
+          "source_port": 47004,
+          "victim_frame": 81
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 81,
+          "sensor_minus_victim_timestamp_seconds": -0.3808579444885254,
+          "source_port": 47003,
+          "victim_frame": 80
+        },
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 85,
+          "sensor_minus_victim_timestamp_seconds": -0.38097596168518066,
+          "source_port": 47004,
+          "victim_frame": 86
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 86,
+          "sensor_minus_victim_timestamp_seconds": -0.3809070587158203,
+          "source_port": 47004,
+          "victim_frame": 85
+        },
+        {
+          "different_byte_offsets": [],
+          "direction": "ATTACKER_TO_VICTIM",
+          "sensor_frame": 145,
+          "sensor_minus_victim_timestamp_seconds": -0.3811020851135254,
+          "source_port": 47009,
+          "victim_frame": 146
+        },
+        {
+          "different_byte_offsets": [
+            50,
+            51
+          ],
+          "direction": "VICTIM_TO_ATTACKER",
+          "sensor_frame": 146,
+          "sensor_minus_victim_timestamp_seconds": -0.3809809684753418,
+          "source_port": 47009,
+          "victim_frame": 145
+        }
+      ],
+      "fields": {
+        "frame_sha256": {
+          "multiset_equal": false,
+          "order_equal": false,
+          "same_position_equal_count": 77
+        },
+        "l3_sha256": {
+          "multiset_equal": false,
+          "order_equal": false,
+          "same_position_equal_count": 77
+        },
+        "normalized_frame_sha256": {
+          "multiset_equal": true,
+          "order_equal": false,
+          "same_position_equal_count": 148
+        },
+        "normalized_l3_sha256": {
+          "multiset_equal": true,
+          "order_equal": false,
+          "same_position_equal_count": 148
+        }
+      },
+      "matched_normalized_packets": 164,
+      "normalization_excludes_no_addresses_ports_sequence_payload_or_ip_headers": true,
+      "normalized_fields": "ONLY_TWO_TCP_CHECKSUM_BYTES_SET_TO_ZERO",
+      "paired_timestamp_offset_seconds": {
+        "maximum": -0.3800840377807617,
+        "minimum": -0.38118481636047363
+      },
+      "pairwise_different_byte_offsets": {
+        "50": 2,
+        "50,51": 77,
+        "NONE": 85
+      },
+      "per_direction_flow_order": [
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 46001
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 46001
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 46002
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 46002
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 46003
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 46003
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 46004
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 46004
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 46005
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 46005
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47001
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47001
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47002
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47002
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47003
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47003
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47004
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47004
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47005
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47005
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47006
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47006
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47007
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47007
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47008
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47008
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47009
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47009
+        },
+        {
+          "direction": "ATTACKER_TO_VICTIM",
+          "order_equal": true,
+          "source_port": 47010
+        },
+        {
+          "direction": "VICTIM_TO_ATTACKER",
+          "order_equal": true,
+          "source_port": 47010
+        }
+      ]
+    },
+    "eve_bindings": [
+      {
+        "exact_sensor_frame_matches": [
+          37
+        ],
+        "observed_packet_or_stream_scope": "EXACT_CAPTURED_FRAME",
+        "packet_bytes_provided": true,
+        "post_request_sensor_frames": [],
+        "raw_line_sha256": "c30a129e8d60af6e227b7229db49ced6a5f9e46bef38b11c6a856b1106c28bbb",
+        "rev": 3,
+        "same_tuple_sensor_frames": [
+          37,
+          39,
+          41,
+          42,
+          44
+        ],
+        "sid": 9020001,
+        "source_port": 46005,
+        "timestamp": "2026-11-29T01:10:28.193928+0000"
+      },
+      {
+        "exact_sensor_frame_matches": [
+          158
+        ],
+        "observed_packet_or_stream_scope": "EXACT_CAPTURED_FRAME",
+        "packet_bytes_provided": true,
+        "post_request_sensor_frames": [
+          156
+        ],
+        "raw_line_sha256": "f43339486d2240ea1d1fc34dafc140a6d60e934b9ab81d8ac8f38105361840e4",
+        "rev": 3,
+        "same_tuple_sensor_frames": [
+          153,
+          155,
+          156,
+          158,
+          162,
+          163
+        ],
+        "sid": 9020010,
+        "source_port": 47010,
+        "timestamp": "2026-11-29T01:10:43.543719+0000"
+      }
+    ],
+    "limitations": [
+      "These are filtered captures of the two approved hosts and TCP22/80 only; other traffic is not assessed.",
+      "Raw L3/TCP checksum bytes differ. Victim outbound checksum differences with valid sensor-side packets are consistent with transmit checksum offload; offload settings themselves were not queried.",
+      "Capture timestamps are guest-local observations. Cross-guest clock offset is not propagation latency and no clock synchronization guarantee is asserted.",
+      "Global frame order may differ because concurrent directions/flows are captured at different kernel points. Per-direction flow order is compared separately.",
+      "Five banner-only SSH connections submit no credentials; SYN volume does not establish authentication failure or password guessing.",
+      "Ten marker POSTs receive HTTP501 Unsupported method. Login URI volume does not establish a working login, failed authentication, exploitation or compromise.",
+      "PcapCarverEngine validates all classic PCAP record boundaries; use here does not register a trusted manifest or promote capture provenance.",
+      "This scoped analysis does not validate Wazuh/Indexer delivery, global traffic completeness, attack detection retention, tuning or E2E gates."
+    ],
+    "pass_scope": "COMPLETE_RECORDS_AND_SAME_FILTERED_PACKETS_EXCEPT_TCP_CHECKSUM_WITH_DIRECTIONAL_ORDER_AND_BENIGN_VOLUME_ONLY",
+    "reader": "dashboard.pcap_carver.PcapCarverEngine._read_records",
+    "reader_source_sha256": "93aa68d9dfe06b04546407acde1f259f946ad21d65ca75c5e22d3f6b8acb492a",
+    "result": "PASS",
+    "schema_version": 1,
+    "scope": "TWO_FILTERED_LAB_CAPTURES_ONLY_NOT_GLOBAL_TRAFFIC_OR_AUTHENTICATION_FAILURE",
+    "script_sha256": "c17ed22e45bfdc10dddad8a283844f3a84dcb96ffbcfebbdc7c8fe2324bfcd5d"
+  },
+  "console_received": {
+    "observed_at": "2026-11-29T01:13:10.555782Z",
+    "query": {
+      "end": "2026-11-29T01:13:10.497000Z",
+      "limit": 100,
+      "partial": false,
+      "returned_count": 15,
+      "start": "2026-11-29T00:58:10.497000Z",
+      "total_count": 15
+    },
+    "scope": "CURRENT_UNREVIEWED_METADATA_ONLY",
+    "selected_rows": [
+      {
+        "agent_id": "001",
+        "agent_name": "soc-sensor",
+        "counts_as_accepted_alert": false,
+        "document_id": "Ew7aJKIB88Lf9FBilfms",
+        "dst_ip": "10.77.30.20",
+        "dst_port": "22",
+        "id": "obs-938d94f2f5acabf6fac97677dca0abea8c6d15f87dd72a71c7600329741b6e54",
+        "index": "wazuh-alerts-4.x-2026.11.29",
+        "manager_alert_id": "1795914628.51187",
+        "manager_timestamp": "2026-11-29T01:10:28.832+0000",
+        "native_level": 8,
+        "protocol": "TCP",
+        "rev": "3",
+        "rule_id": "100103",
+        "sid": "9020001",
+        "signature": "SOC-ANOMALY: SSH-port TCP SYN packet volume threshold matched (5 packets in 30 seconds)",
+        "signature_withheld": false,
+        "source_review": "NOT_VERIFIED",
+        "src_ip": "10.77.20.20",
+        "src_port": "46005",
+        "synthetic_marker_present": false,
+        "timestamp": "2026-11-29T01:10:28.193928+0000",
+        "unknown_marker_present": false
+      },
+      {
+        "agent_id": "001",
+        "agent_name": "soc-sensor",
+        "counts_as_accepted_alert": false,
+        "document_id": "JA7aJKIB88Lf9FBi0PlF",
+        "dst_ip": "10.77.30.20",
+        "dst_port": "80",
+        "id": "obs-d02112122f2226f7a1f33d2d54e3c55f4bd55117a375d758558aee87bb1e1e0e",
+        "index": "wazuh-alerts-4.x-2026.11.29",
+        "manager_alert_id": "1795914644.89923",
+        "manager_timestamp": "2026-11-29T01:10:44.794+0000",
+        "native_level": 8,
+        "protocol": "TCP",
+        "rev": "3",
+        "rule_id": "100103",
+        "sid": "9020010",
+        "signature": "SOC-ANOMALY: HTTP POST request volume to login URI threshold matched (10 requests in 60 seconds)",
+        "signature_withheld": false,
+        "source_review": "NOT_VERIFIED",
+        "src_ip": "10.77.20.20",
+        "src_port": "47010",
+        "synthetic_marker_present": false,
+        "timestamp": "2026-11-29T01:10:43.543719+0000",
+        "unknown_marker_present": false
+      }
+    ],
+    "status": "CONNECTED"
+  },
+  "controller_measurement_refresh": {
+    "gateway": {
+      "checks": {
+        "finalized": true,
+        "known_mode": true,
+        "other_semantic_equal": true,
+        "owned_semantic_equal": true,
+        "recorded_network_equal": true,
+        "unarmed": true
+      },
+      "exact_differences": [
+        {
+          "actual": "15861207",
+          "path": ".services.nftables.service.ExecMainStartTimestampMonotonic",
+          "recorded": "12065311"
+        },
+        {
+          "actual": "136885660",
+          "path": ".services.ssh.service.ExecMainStartTimestampMonotonic",
+          "recorded": "56726062"
+        },
+        {
+          "actual": "1449",
+          "path": ".services.ssh.service.MainPID",
+          "recorded": "1155"
+        },
+        {
+          "actual": "37250179",
+          "path": ".services.systemd-networkd.service.ExecMainStartTimestampMonotonic",
+          "recorded": "15534131"
+        },
+        {
+          "actual": "791",
+          "path": ".services.systemd-networkd.service.MainPID",
+          "recorded": "769"
+        }
+      ],
+      "generation_changes": 0,
+      "nft_changes": 0,
+      "old_state_sha256": "d8e7d26590cf583411a08331ac43d430b9ac9501c5594c11e604dbeda8bb9ef7",
+      "result": "PASS",
+      "service_controls": 0,
+      "signals": 0,
+      "source_files": [],
+      "state_sha256": "c3c733a3c3a90197cc45b47e1f8701344362117aae1ddecfaa5ca6627d19b30e"
+    },
+    "sensor": {
+      "checks": {
+        "finalized": true,
+        "known_mode": true,
+        "other_semantic_equal": true,
+        "owned_semantic_equal": true,
+        "recorded_network_equal": true,
+        "unarmed": true
+      },
+      "exact_differences": [
+        {
+          "actual": "102886289",
+          "path": ".services.nftables.service.ExecMainStartTimestampMonotonic",
+          "recorded": "10323158"
+        },
+        {
+          "actual": "215554731",
+          "path": ".services.ssh.service.ExecMainStartTimestampMonotonic",
+          "recorded": "32743171"
+        },
+        {
+          "actual": "1663",
+          "path": ".services.ssh.service.MainPID",
+          "recorded": "2108"
+        },
+        {
+          "actual": "207517165",
+          "path": ".services.suricata.service.ExecMainStartTimestampMonotonic",
+          "recorded": "56080935307"
+        },
+        {
+          "actual": "1605",
+          "path": ".services.suricata.service.MainPID",
+          "recorded": "48708"
+        },
+        {
+          "actual": "124465257",
+          "path": ".services.systemd-networkd.service.ExecMainStartTimestampMonotonic",
+          "recorded": "55919616902"
+        },
+        {
+          "actual": "897",
+          "path": ".services.systemd-networkd.service.MainPID",
+          "recorded": "39564"
+        }
+      ],
+      "generation_changes": 0,
+      "nft_changes": 0,
+      "old_state_sha256": "fd7cb4a9600b3df12162588ebca6984ea0ba28013a0ce02ebeafe6fdc7d615a0",
+      "result": "PASS",
+      "service_controls": 0,
+      "signals": 0,
+      "source_files": [
+        {
+          "metadata": {
+            "bytes": 11935312,
+            "ctime_ns": 1787576694014424004,
+            "device": 64512,
+            "gid": 0,
+            "inode": 12739,
+            "mode": 493,
+            "mtime_ns": 1783452845000000000,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/usr/bin/suricata",
+          "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+        },
+        {
+          "metadata": {
+            "bytes": 11458,
+            "ctime_ns": 1795561524195181892,
+            "device": 64512,
+            "gid": 110,
+            "inode": 525736,
+            "mode": 420,
+            "mtime_ns": 1795561524193181901,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/etc/suricata/suricata.yaml",
+          "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+        },
+        {
+          "metadata": {
+            "bytes": 45352269,
+            "ctime_ns": 1787623009371845099,
+            "device": 64512,
+            "gid": 110,
+            "inode": 37160,
+            "mode": 420,
+            "mtime_ns": 1787623009370845167,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/var/lib/suricata/rules/suricata.rules",
+          "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+        },
+        {
+          "metadata": {
+            "bytes": 698,
+            "ctime_ns": 1795505158796989397,
+            "device": 64512,
+            "gid": 110,
+            "inode": 527203,
+            "mode": 420,
+            "mtime_ns": 1795505158796989397,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/etc/suricata/rules/9039-lab-validation.rules",
+          "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+        },
+        {
+          "metadata": {
+            "bytes": 741,
+            "ctime_ns": 1795514987538877919,
+            "device": 64512,
+            "gid": 110,
+            "inode": 527174,
+            "mode": 420,
+            "mtime_ns": 1795514987538877919,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/etc/suricata/rules/9000-recon-validation.rules",
+          "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+        },
+        {
+          "metadata": {
+            "bytes": 2998,
+            "ctime_ns": 1795555743172374938,
+            "device": 64512,
+            "gid": 110,
+            "inode": 526022,
+            "mode": 420,
+            "mtime_ns": 1795555743172374938,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/etc/suricata/rules/9010-web-validation.rules",
+          "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+        },
+        {
+          "metadata": {
+            "bytes": 374,
+            "ctime_ns": 1795555743298374205,
+            "device": 64512,
+            "gid": 110,
+            "inode": 526150,
+            "mode": 420,
+            "mtime_ns": 1795555743298374205,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/etc/suricata/rules/9020-auth-validation.rules",
+          "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+        },
+        {
+          "metadata": {
+            "bytes": 3327,
+            "ctime_ns": 1787576693772416691,
+            "device": 64512,
+            "gid": 110,
+            "inode": 524910,
+            "mode": 420,
+            "mtime_ns": 1783425790000000000,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/etc/suricata/classification.config",
+          "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+        },
+        {
+          "metadata": {
+            "bytes": 1701,
+            "ctime_ns": 1787576693772416691,
+            "device": 64512,
+            "gid": 110,
+            "inode": 524912,
+            "mode": 420,
+            "mtime_ns": 1783425790000000000,
+            "nlink": 1,
+            "uid": 0
+          },
+          "path": "/etc/suricata/reference.config",
+          "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+        }
+      ],
+      "state_sha256": "3dd3e24b5b7c59f24d30c761f564c31d56d13d9d57738425a0ce2247f333491d"
+    }
+  },
+  "eve_checkpoints": {
+    "post10": {
+      "observed_at_utc": "2026-11-29T01:10:44.980475+00:00",
+      "offset_end": 596747004,
+      "offset_start": 596663667,
+      "selected_other_alerts": [
+        {
+          "sid": 9000005,
+          "source_port": 46003,
+          "timestamp": "2026-11-29T01:10:15.204732+0000"
+        },
+        {
+          "sid": 2001219,
+          "source_port": 46005,
+          "timestamp": "2026-11-29T01:10:28.193928+0000"
+        },
+        {
+          "sid": 9000005,
+          "source_port": 47001,
+          "timestamp": "2026-11-29T01:10:29.945189+0000"
+        }
+      ],
+      "target_count": 2,
+      "targets": [
+        {
+          "category": "Misc activity",
+          "dest_port": 22,
+          "flow_id": 1395866720310770,
+          "raw_line_sha256": "c30a129e8d60af6e227b7229db49ced6a5f9e46bef38b11c6a856b1106c28bbb",
+          "rev": 3,
+          "sid": 9020001,
+          "signature": "SOC-ANOMALY: SSH-port TCP SYN packet volume threshold matched (5 packets in 30 seconds)",
+          "source_port": 46005,
+          "timestamp": "2026-11-29T01:10:28.193928+0000"
+        },
+        {
+          "category": "Misc activity",
+          "dest_port": 80,
+          "flow_id": 919685516296530,
+          "raw_line_sha256": "f43339486d2240ea1d1fc34dafc140a6d60e934b9ab81d8ac8f38105361840e4",
+          "rev": 3,
+          "sid": 9020010,
+          "signature": "SOC-ANOMALY: HTTP POST request volume to login URI threshold matched (10 requests in 60 seconds)",
+          "source_port": 47010,
+          "timestamp": "2026-11-29T01:10:43.543719+0000"
+        }
+      ]
+    },
+    "post9": {
+      "observed_at_utc": "2026-11-29T01:10:31.554465+00:00",
+      "offset_end": 596724638,
+      "offset_start": 596663667,
+      "selected_other_alerts": [
+        {
+          "sid": 9000005,
+          "source_port": 46003,
+          "timestamp": "2026-11-29T01:10:15.204732+0000"
+        },
+        {
+          "sid": 2001219,
+          "source_port": 46005,
+          "timestamp": "2026-11-29T01:10:28.193928+0000"
+        },
+        {
+          "sid": 9000005,
+          "source_port": 47001,
+          "timestamp": "2026-11-29T01:10:29.945189+0000"
+        }
+      ],
+      "target_count": 1,
+      "targets": [
+        {
+          "category": "Misc activity",
+          "dest_port": 22,
+          "flow_id": 1395866720310770,
+          "raw_line_sha256": "c30a129e8d60af6e227b7229db49ced6a5f9e46bef38b11c6a856b1106c28bbb",
+          "rev": 3,
+          "sid": 9020001,
+          "signature": "SOC-ANOMALY: SSH-port TCP SYN packet volume threshold matched (5 packets in 30 seconds)",
+          "source_port": 46005,
+          "timestamp": "2026-11-29T01:10:28.193928+0000"
+        }
+      ]
+    },
+    "syn4": {
+      "observed_at_utc": "2026-11-29T01:10:16.644931+00:00",
+      "offset_end": 596673434,
+      "offset_start": 596663667,
+      "selected_other_alerts": [
+        {
+          "sid": 9000005,
+          "source_port": 46003,
+          "timestamp": "2026-11-29T01:10:15.204732+0000"
+        }
+      ],
+      "target_count": 0,
+      "targets": []
+    },
+    "syn5": {
+      "observed_at_utc": "2026-11-29T01:10:29.669879+00:00",
+      "offset_end": 596693003,
+      "offset_start": 596663667,
+      "selected_other_alerts": [
+        {
+          "sid": 9000005,
+          "source_port": 46003,
+          "timestamp": "2026-11-29T01:10:15.204732+0000"
+        },
+        {
+          "sid": 2001219,
+          "source_port": 46005,
+          "timestamp": "2026-11-29T01:10:28.193928+0000"
+        }
+      ],
+      "target_count": 1,
+      "targets": [
+        {
+          "category": "Misc activity",
+          "dest_port": 22,
+          "flow_id": 1395866720310770,
+          "raw_line_sha256": "c30a129e8d60af6e227b7229db49ced6a5f9e46bef38b11c6a856b1106c28bbb",
+          "rev": 3,
+          "sid": 9020001,
+          "signature": "SOC-ANOMALY: SSH-port TCP SYN packet volume threshold matched (5 packets in 30 seconds)",
+          "source_port": 46005,
+          "timestamp": "2026-11-29T01:10:28.193928+0000"
+        }
+      ]
+    }
+  },
+  "evidence_id": "EV-SURI-017",
+  "invariants": {
+    "firewall_changes": 0,
+    "global_gate_ledger_changed": false,
+    "new_model_requests": 0,
+    "offload_configuration_observed": false,
+    "previous_fail_records_preserved": true,
+    "primary_pid_preserved": true,
+    "rule_files_replaced": 1,
+    "service_stop_start_calls": 0,
+    "signals_sent": 1,
+    "suricatasc_cli_calls": 0,
+    "version_changes": 0,
+    "vmware_topology_changes": 0
+  },
+  "native_config": {
+    "output_excerpts": [
+      "Info: detect: 5 rule files processed. 52602 rules successfully loaded, 0 rules failed, 0 rules skipped",
+      "Notice: suricata: Configuration provided was successfully loaded. Exiting."
+    ],
+    "selected": {
+      "candidate_sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+      "finished_at_utc": "2026-11-29T00:48:49.392934+00:00",
+      "guest_run_directory": "/var/lib/soc-lab-ops/auth-live-20261129-01",
+      "memory_available_after_bytes": 2244161536,
+      "native_exit_code": 0,
+      "original_cohort_preserved": true,
+      "primary_pid": 1605,
+      "primary_pid_preserved": true,
+      "primary_service_controls": 0,
+      "rule_files": 5,
+      "rules_failed": 0,
+      "rules_loaded": 52602,
+      "rules_skipped": 0,
+      "signals": 0,
+      "started_at_utc": "2026-11-29T00:47:32.852879+00:00"
+    }
+  },
+  "original_attempt": {
+    "auth_readback_verified": true,
+    "auth_replaced": true,
+    "auth_replaced_at_utc": "2026-11-29T01:07:59.359183+00:00",
+    "automatic_restore_attempted": false,
+    "control_retries": 0,
+    "error_code": "POST_RELOAD_LOG_TAIL_NOT_COLLECTED",
+    "log_tail_error_type": "RuntimeError",
+    "result": "BLOCKED",
+    "signal_attempted": true,
+    "signal_attempted_at_utc": "2026-11-29T01:07:59.677941+00:00",
+    "signal_sent": true,
+    "signal_sent_at_utc": "2026-11-29T01:07:59.677977+00:00"
+  },
+  "post_effect_read_only": {
+    "auth_bytes": 1161,
+    "auth_sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+    "checks": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "frozen_guard": "PASS",
+    "log_ancestor_metadata": [
+      {
+        "metadata": {
+          "bytes": 4096,
+          "ctime_ns": 1795509957524905649,
+          "device": 64512,
+          "gid": 0,
+          "inode": 32770,
+          "mode": 493,
+          "mtime_ns": 1795509957524905649,
+          "nlink": 15,
+          "uid": 0
+        },
+        "path": "/var"
+      },
+      {
+        "metadata": {
+          "bytes": 4096,
+          "ctime_ns": 1795910424931739839,
+          "device": 64512,
+          "gid": 104,
+          "inode": 37843,
+          "mode": 509,
+          "mtime_ns": 1795910424931739839,
+          "nlink": 19,
+          "uid": 0
+        },
+        "path": "/var/log"
+      },
+      {
+        "metadata": {
+          "bytes": 4096,
+          "ctime_ns": 1790737576651247623,
+          "device": 64512,
+          "gid": 110,
+          "inode": 12943,
+          "mode": 504,
+          "mtime_ns": 1790737576651247623,
+          "nlink": 5,
+          "uid": 110
+        },
+        "path": "/var/log/suricata"
+      }
+    ],
+    "log_metadata": {
+      "bytes": 911069,
+      "ctime_ns": 1795914560642316674,
+      "device": 64512,
+      "gid": 110,
+      "inode": 12738,
+      "mode": 420,
+      "mtime_ns": 1795914560642316674,
+      "nlink": 1,
+      "uid": 110
+    },
+    "log_tail_bytes": 65536,
+    "log_tail_sha256": "be21f01fc267cee2d8f6a35622badf21a451dd84df4e5392a36cf7444534d419",
+    "primary": {
+      "boot_id": "c5747480-9d6a-4ff5-a7e0-293865a7b9e6",
+      "pid": 1605,
+      "start_ticks": 20751,
+      "unit_start": "207517165"
+    },
+    "service_controls": 0,
+    "signals": 0,
+    "socket": {
+      "capture-mode": "AF_PACKET_DEV",
+      "iface-list": {
+        "count": 1,
+        "ifaces": [
+          "ens38"
+        ]
+      },
+      "ruleset-failed-rules": [],
+      "ruleset-reload-time": [
+        {
+          "id": 0,
+          "last_reload": "2026-11-29T01:09:19.187997+0000"
+        }
+      ],
+      "ruleset-stats": [
+        {
+          "id": 0,
+          "rules_failed": 0,
+          "rules_loaded": 52602,
+          "rules_skipped": 0
+        }
+      ],
+      "running-mode": "workers",
+      "version": "8.0.6 RELEASE"
+    }
+  },
+  "preserved_source_cohort": {
+    "/etc/suricata/classification.config": {
+      "metadata": {
+        "bytes": 3327,
+        "ctime_ns": 1787576693772416691,
+        "device": 64512,
+        "gid": 110,
+        "inode": 524910,
+        "mode": 420,
+        "mtime_ns": 1783425790000000000,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    "/etc/suricata/reference.config": {
+      "metadata": {
+        "bytes": 1701,
+        "ctime_ns": 1787576693772416691,
+        "device": 64512,
+        "gid": 110,
+        "inode": 524912,
+        "mode": 420,
+        "mtime_ns": 1783425790000000000,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    },
+    "/etc/suricata/rules/9000-recon-validation.rules": {
+      "metadata": {
+        "bytes": 741,
+        "ctime_ns": 1795514987538877919,
+        "device": 64512,
+        "gid": 110,
+        "inode": 527174,
+        "mode": 420,
+        "mtime_ns": 1795514987538877919,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    "/etc/suricata/rules/9010-web-validation.rules": {
+      "metadata": {
+        "bytes": 2998,
+        "ctime_ns": 1795555743172374938,
+        "device": 64512,
+        "gid": 110,
+        "inode": 526022,
+        "mode": 420,
+        "mtime_ns": 1795555743172374938,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    "/etc/suricata/rules/9020-auth-validation.rules": {
+      "metadata": {
+        "bytes": 1161,
+        "ctime_ns": 1795914479357529828,
+        "device": 64512,
+        "gid": 110,
+        "inode": 525718,
+        "mode": 420,
+        "mtime_ns": 1795914479348529849,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469"
+    },
+    "/etc/suricata/rules/9039-lab-validation.rules": {
+      "metadata": {
+        "bytes": 698,
+        "ctime_ns": 1795505158796989397,
+        "device": 64512,
+        "gid": 110,
+        "inode": 527203,
+        "mode": 420,
+        "mtime_ns": 1795505158796989397,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    "/etc/suricata/suricata.yaml": {
+      "metadata": {
+        "bytes": 11458,
+        "ctime_ns": 1795561524195181892,
+        "device": 64512,
+        "gid": 110,
+        "inode": 525736,
+        "mode": 420,
+        "mtime_ns": 1795561524193181901,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    "/usr/bin/suricata": {
+      "metadata": {
+        "bytes": 11935312,
+        "ctime_ns": 1787576694014424004,
+        "device": 64512,
+        "gid": 0,
+        "inode": 12739,
+        "mode": 493,
+        "mtime_ns": 1783452845000000000,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    "/var/lib/suricata/rules/suricata.rules": {
+      "metadata": {
+        "bytes": 45352269,
+        "ctime_ns": 1787623009371845099,
+        "device": 64512,
+        "gid": 110,
+        "inode": 37160,
+        "mode": 420,
+        "mtime_ns": 1787623009370845167,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    }
+  },
+  "private_receipt_references": [
+    {
+      "bytes": 7826,
+      "path": "runtime/auth-live-reload-2026-11-29/live-isolated-config-and-backup-01.json",
+      "sha256": "61ce12648c7d20cf6d797186a3dbf67035a2fdb26bcbf7ea8f892218d99bfd79"
+    },
+    {
+      "bytes": 402826,
+      "path": "runtime/auth-live-reload-2026-11-29/live-auth-source-reload-02.json",
+      "sha256": "053eafe23e15057d5ca39d58ecb02796ac7dba775a3355a8afa556e13e747ff8"
+    },
+    {
+      "bytes": 134492,
+      "path": "runtime/auth-live-reload-2026-11-29/live-auth-post-effect-reconciliation-01.json",
+      "sha256": "af08a92611f6581014b64808339e019de7664ca91004626e2fe8a64bfa0d1977"
+    },
+    {
+      "bytes": 1405,
+      "path": "runtime/auth-live-reload-2026-11-29/live-eve-after-syn4-01.json",
+      "sha256": "9a7f29227b01f0a1e2302070083139c66f6de4a5981663b3b75c51f0246866cf"
+    },
+    {
+      "bytes": 3465,
+      "path": "runtime/auth-live-reload-2026-11-29/live-eve-after-syn5-01.json",
+      "sha256": "08d79d2d7769e1ed071c127d07cf6aad8c612033b7b0fc837273192d8222d092"
+    },
+    {
+      "bytes": 3572,
+      "path": "runtime/auth-live-reload-2026-11-29/live-eve-after-post9-01.json",
+      "sha256": "fc3e16869f8fcab2e3be58e5cd58b2c1d688193ba27df2a3135c0b066930c768"
+    },
+    {
+      "bytes": 6043,
+      "path": "runtime/auth-live-reload-2026-11-29/live-eve-after-post10-01.json",
+      "sha256": "f7e98b06c45177e505021085f3d1cc9cc8595030f4405f0e819bd9e3ef933594"
+    },
+    {
+      "bytes": 33542,
+      "path": "runtime/auth-live-reload-2026-11-29/live-capture-sensor-stop-01.json",
+      "sha256": "2500bb76a2cdb1a7ee48a637b17b7b990675d9fc34d5809eb6a07a3426ac3265"
+    },
+    {
+      "bytes": 33536,
+      "path": "runtime/auth-live-reload-2026-11-29/live-capture-victim-stop-01.json",
+      "sha256": "610be035ae2cdb3becaef250b9d8d2ce877e9c21b036d2725affef6f464e9d75"
+    },
+    {
+      "bytes": 24781,
+      "path": "runtime/auth-live-reload-2026-11-29/manual-gateway-measurement-refresh-01.json",
+      "sha256": "88db6984895dcf264c93dba2ae29e8c9a49db52a18f139ca5bc5be0ceea8c8b2"
+    },
+    {
+      "bytes": 1326,
+      "path": "runtime/auth-live-reload-2026-11-29/manual-sensor-measurement-refresh-01.json",
+      "sha256": "948dcfb5cbb474c0be49b6dd996fc509a1b1df891edec0d5969dc5a7814626d5"
+    },
+    {
+      "bytes": 32761,
+      "path": "runtime/auth-live-reload-2026-11-29/manual-sensor-measurement-refresh-02.json",
+      "sha256": "920c9598e2388c2b79aa84417efe369e775b3b59c22df9722360709857e26dad"
+    },
+    {
+      "bytes": 2092,
+      "path": "runtime/auth-live-reload-2026-11-29/live-gateway-original-guard-after-probes-01.json",
+      "sha256": "d5f4a317aad8930758409b075e65ae1701144cffc882922b9e7e48c03a0ef7c2"
+    },
+    {
+      "bytes": 2392,
+      "path": "runtime/auth-live-reload-2026-11-29/live-sensor-original-guard-after-probes-01.json",
+      "sha256": "88f90ef9163503b0473cf2cd4028474270ec80e98a16c032f3d1e8e7bec70f9c"
+    },
+    {
+      "bytes": 52654,
+      "path": "runtime/auth-live-reload-2026-11-29/pcap-comparison-01.json",
+      "sha256": "055be35b53a99aefa0424c70c4a906b4c7f6ec4f968f42e3a6a6927394c36f00"
+    },
+    {
+      "bytes": 12012,
+      "path": "runtime/auth-live-reload-2026-11-29/ssh-lifetime-02.private.json",
+      "sha256": "1fc642cc6a478f70eeab7f494437d9d3311415f6b94a84a46f9428074e9bb6b1"
+    },
+    {
+      "bytes": 27151,
+      "path": "runtime/auth-live-reload-2026-11-29/console-auth-intake-source-01.private.json",
+      "sha256": "6d5954d5f98e930c2d4327d3a7254c4befbaeaf8503015d5362b3d6418f6fec9"
+    }
+  ],
+  "provenance": "ACTUAL_AUTHORIZED_LAB_BENIGN_TRAFFIC_NOT_SYNTHETIC_PCAP",
+  "reload_complete_log_excerpts": [
+    "[1605 - Suricata-Main] 2026-11-29 01:09:20 Notice: detect: rule reload complete"
+  ],
+  "resource_observations": {
+    "resources_after": {
+      "disk_available_bytes": 3224354816,
+      "full_memory_pressure": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "1095658"
+      },
+      "mem_available_kib": 2027568,
+      "observed_at_utc": "2026-11-29T01:09:21.307291+00:00",
+      "primary_rss_kib": 682680,
+      "swap_total_kib": 0
+    },
+    "resources_before": {
+      "disk_available_bytes": 3250569216,
+      "full_memory_pressure": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "1095658"
+      },
+      "mem_available_kib": 2212096,
+      "observed_at_utc": "2026-11-29T01:07:58.779642+00:00",
+      "primary_rss_kib": 551132,
+      "swap_total_kib": 0
+    }
+  },
+  "result": "PASS",
+  "schema_version": 1,
+  "source": {
+    "new_bytes": 1161,
+    "new_sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+    "old_bytes": 374,
+    "old_sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+    "target": "/etc/suricata/rules/9020-auth-validation.rules"
+  }
+}
