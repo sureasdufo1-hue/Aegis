@@ -2,6 +2,8 @@
 
 승인된 Windows host 콘솔과 Docker single-node Wazuh4.14.7을 사용한다. VMware·세 zone·무L3 센서·IDS/모델 버전은 변경하지 않는다. 이 문서는 구성·운영 진입점이며 자체로 runtime PASS가 아니다.
 
+후행 [다중 CVE 근거 대조 전달](ASSET_EVIDENCE_COMPARISON_EXECUTION_2026-11-29.md)은 같은 표준 실행의 통합 자산 카드·별도 AI 주석·보고서에서 원천/생산자 판정·KEV·수집 시점 정보를 구분한다. 실제332개 중16개 원천 결속과 생략316·82539B 동일 다운로드를 확인했다. Debian 현재 신원/실행 정보/영향은 미확인이며 기존 모델 입력/검토·원 context·다른 자산 보고서·22개 journal 기록과 정식10/4는 유지한다.
+
 후행 [조사 타임라인 전달](INVESTIGATION_TIMELINE_EXECUTION_2026-11-29.md)은 같은 표준 실행에서 등록 업무 최대8개 비교·별도 로컬 분석가 결론을 제공한다. 실제 두 빈도 관측의 화면 저장·재열기·12407B 동일 보고서를 확인했으며 source/원판정·AI/조치 승인과 정식10/4는 유지한다. 이미 timeline을 쓴 journal은 구 parser로 직접 원복하지 않고 compatible reader 또는 보존 사본의 별도 경로를 사용한다.
 
 2026-11-29 후행 [auth r3 운영 반영](AUTH_RULE_LIVE_RELOAD_EXECUTION_2026-11-29.md)에서는 기존 Sensor의 한 파일을 같은 PID에서 단회 재로드하고 실제 SYN4/5·POST9/10의 대상0/1과 Wazuh100103/8 두 metadata를 표준 콘솔·조사 업무로 연결했다. 원 적용 영수증의 로그 수집 BLOCKED와 전체 auth 상관·튜닝/E2E/Release 미인수는 보존하며 정식10/4를 유지한다.

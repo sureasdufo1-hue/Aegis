@@ -556,6 +556,18 @@ h3 { font-size: 16px; font-weight: 650; }
 .asset-impact-metadata > summary { min-height: 44px; padding-block: 10px; color: var(--text); font-size: 13px; line-height: 1.8; cursor: pointer; }
 .asset-impact-panel ul, .asset-impact-briefing ul { padding-left: 20px; }
 .asset-impact-briefing { min-width: 0; margin-block: 16px 20px; padding: 14px; border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 4px; background: var(--surface-alt, var(--surface)); }
+.asset-evidence-comparison { border-left-color: var(--accent); }
+.asset-evidence-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; margin: 18px 0 10px; }
+.asset-evidence-counts > div { min-width: 0; padding: 12px 0; border-block: 1px solid var(--soft-line); }
+.asset-evidence-counts dt { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.asset-evidence-counts dd { margin: 6px 0 0; color: var(--text); font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.asset-evidence-row { min-width: 0; padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--line); }
+.asset-evidence-row h5 { margin: 18px 0 8px; color: var(--text); font-size: 13px; font-weight: 650; line-height: 1.8; }
+.asset-evidence-row .asset-evidence-comparison-result { color: var(--text); font-weight: 600; }
+.asset-evidence-runtime { margin-top: 10px; }
+.asset-evidence-warning { padding-left: 12px; border-left: 2px solid var(--amber); }
+.asset-evidence-boundary { padding-top: 16px; margin-top: 20px; border-top: 1px solid var(--soft-line); }
+@media (max-width: 580px) { .asset-evidence-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 580px) { .asset-impact-panel { margin-inline: 18px; padding: 16px; } .asset-impact-facts { grid-template-columns: 1fr; } }
 @media (max-width: 580px) { .asset-kev-panel { margin-inline: 18px; padding: 16px; } .asset-kev-counts { align-items: start; } }
 .asset-ai-disclosure { min-width: 0; margin: 0 28px 24px; border: 1px solid #3D5780; border-left: 4px solid var(--accent); border-radius: 6px; background: var(--surface); }

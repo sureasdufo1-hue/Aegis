@@ -69,6 +69,9 @@ from dashboard.asset_runtime_observation import AssetRuntimeObservationSource, a
 from dashboard.asset_impact import (
     append_asset_impact_markdown, attach_asset_impact, build_asset_impact, load_impact_reference,
 )
+from dashboard.asset_evidence_comparison import (
+    append_asset_evidence_comparison_markdown, build_asset_evidence_comparison,
+)
 from analyzer.ai.asset_briefing import AssetBriefingUnavailable
 from dashboard.case_feedback import CaseFeedbackStore, FeedbackConflict, FeedbackUnavailable
 from dashboard.investigation_work import WorkStore as InvestigationWorkStore, WorkUnavailable
@@ -1879,6 +1882,14 @@ def _asset_impact_evidence(asset_id: str, origin: str) -> list:
         raise IntegratedAssetError("ASSET_IMPACT_SOURCE_UNAVAILABLE") from None
 
 
+def _asset_comparison_evidence(asset_id: str, origin: str, identities: list) -> list:
+    """Read only the server-selected identities from the existing registry."""
+    try:
+        return _integrated_registry().comparison_evidence(asset_id, identities, origin=origin)
+    except (HTTPException, IntegratedAssetError, OSError, ValueError, TypeError, AttributeError):
+        raise IntegratedAssetError("ASSET_EVIDENCE_COMPARISON_SOURCE_UNAVAILABLE") from None
+
+
 _ASSET_RUNTIME_SOURCES = {}
 _ASSET_RUNTIME_WORK_BINDINGS = {}
 
@@ -1949,8 +1960,34 @@ def _integrated_asset_with_briefing(asset_id: str, origin: str) -> dict:
         external["asset_runtime_observation"] = runtime
         external["asset_runtime_registry_context_sha256"] = runtime.get("registry_context_sha256")
         report = append_asset_runtime_report(report, [runtime])
+    try:
+        comparison = build_asset_evidence_comparison(
+            detail, kev, lambda identities: _asset_comparison_evidence(asset_id, origin, identities),
+            runtime_observation=runtime,
+            runtime_registry_context_sha256=(runtime.get("registry_context_sha256")
+                                            if runtime is not None else None))
+        if comparison is not None:
+            # This appendix is separate from original facts and model/review hashes.
+            report = append_asset_evidence_comparison_markdown(report, comparison)
+    except (IntegratedAssetError, OSError, ValueError, TypeError, KeyError, AttributeError):
+        comparison = {"schema_version": 1, "scope": "ASSET_EVIDENCE_STRING_COMPARISON_ONLY",
+                      "status": "UNAVAILABLE", "asset_id": asset_id,
+                      "source_context_sha256": detail["context_sha256"],
+                      "error": "ASSET_EVIDENCE_COMPARISON_UNAVAILABLE"}
+    if comparison is not None:
+        external["evidence_comparison"] = comparison
+        briefing["external_intelligence"] = {
+            **briefing.get("external_intelligence", {}), "evidence_comparison": comparison}
+        if "comparison_sha256" in comparison:
+            briefing["evidence_comparison_annotation"] = {
+                "origin": "APPLICATION_SOURCE_COMPARISON_ANNOTATION",
+                "comparison_sha256": comparison["comparison_sha256"],
+                "model_coverage": "NOT_INCLUDED_IN_MODEL_INPUT_OR_OUTPUT",
+                "ai_review_scope": "EXISTING_MODEL_DRAFT_ONLY"}
     return {**detail, "report_markdown": report,
             "external_intelligence": external, "ai_briefing": briefing,
+            **({"evidence_comparison_annotation": briefing["evidence_comparison_annotation"]}
+               if "evidence_comparison_annotation" in briefing else {}),
             **({"impact_annotation": briefing["impact_annotation"]} if review is not None else {})}
 
 

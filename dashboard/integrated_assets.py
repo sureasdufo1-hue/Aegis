@@ -737,6 +737,42 @@ class IntegratedAssetRegistry:
             _need(len(results) <= MAX_ROWS, "ASSET_IMPACT_SOURCE_UNAVAILABLE")
         return results
 
+    def comparison_evidence(self, asset_id: str, selected_finding_ids: list, origin: str = "measured") -> list[dict]:
+        """Server-selected exact identities; one source read per registered binding."""
+        from dashboard.assessment_impact_source import read_assessment_comparison
+
+        validate_asset_id(asset_id)
+        if asset_id not in self.asset_ids:
+            raise IntegratedAssetNotFound("ASSET_NOT_REGISTERED") from None
+        accepted = _filter(origin)
+        _need(type(selected_finding_ids) is list and len(selected_finding_ids) <= 16,
+              "ASSET_COMPARISON_SELECTION_INVALID")
+        if not selected_finding_ids:
+            return []
+        fields = {"finding_id", "source_asset_id", "run_id", "source_sha256", "cve_id"}
+        _need(all(type(item) is dict and set(item) == fields and all(type(value) is str and 0 < len(value) <= 160
+                  for value in item.values()) for item in selected_finding_ids),
+              "ASSET_COMPARISON_SELECTION_INVALID")
+        _need(len({tuple(item[key] for key in sorted(fields)) for item in selected_finding_ids}) == len(selected_finding_ids),
+              "ASSET_COMPARISON_SELECTION_INVALID")
+        pending, result = list(selected_finding_ids), []
+        for binding in self._bindings:
+            if binding["asset_id"] != asset_id or binding["producer"] != "assessment":
+                continue
+            selected = [item for item in pending if item["source_asset_id"] == binding["source_asset_id"] and
+                        item["source_sha256"] == binding["evidence_sha256"]]
+            if not selected:
+                continue
+            source = self._sources.get(("assessment", binding["source_asset_id"]))
+            _need(type(source) is AssessmentSQLiteSource and all(item["run_id"] == source.run_id for item in selected),
+                  "ASSET_COMPARISON_SOURCE_UNAVAILABLE")
+            rows = read_assessment_comparison(source, selected)
+            result.extend(row for row in rows if row["origin"] in accepted)
+            _need(len(result) <= MAX_ROWS, "ASSET_COMPARISON_SOURCE_UNAVAILABLE")
+            pending = [item for item in pending if item not in selected]
+        _need(not pending, "ASSET_COMPARISON_SOURCE_UNAVAILABLE")
+        return result
+
     def overview(self, origin: str = "measured") -> dict:
         _filter(origin)
         details = [self.detail(identity, origin) for identity in sorted(self.asset_ids)]

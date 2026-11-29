@@ -2630,6 +2630,175 @@
         }
         return panel;
     }
+    function validateAssetEvidenceComparison(value, detail) {
+        const optionalText = (item, maximum = 1024) => requireValue(item === null || isText(item, maximum));
+        const optionalTime = item => requireValue(item === null || isTime(item));
+        const comparison = item => requireValue(["SAME_STRING", "DIFFERENT_STRING", "NOT_COMPARABLE"].includes(item));
+        requireValue(isObject(value) && value.schema_version === 1 && value.scope === "ASSET_EVIDENCE_STRING_COMPARISON_ONLY" &&
+            ["AVAILABLE", "PARTIAL", "UNAVAILABLE"].includes(value.status) && value.asset_id === detail.asset.id &&
+            value.source_context_sha256 === detail.context_sha256 && value.origin_filter === detail.origin_filter && HASH.test(value.comparison_sha256) &&
+            value.asset_impact === "NOT_EVALUATED" && value.incident_verdict === "NOT_EVALUATED" && value.actions_created === 0 && value.model_calls === 0 &&
+            Array.isArray(value.approval_requests) && value.approval_requests.length === 0 &&
+            ["AVAILABLE", "UNAVAILABLE", "NOT_PROVIDED"].includes(value.runtime_status) &&
+            (value.runtime_registry_context_sha256 === null || HASH.test(value.runtime_registry_context_sha256)));
+        const counts = value.counts, explicitCve = finding => typeof finding.vulnerability_id === "string" && /^CVE-[0-9]{4}-[0-9]{4,19}$/.test(finding.vulnerability_id);
+        requireValue(isObject(counts) && ["total_findings", "eligible_cve_findings", "selected_findings", "omitted_findings"].every(key => isCount(counts[key])) &&
+            counts.total_findings === detail.vulnerability_findings.length && counts.eligible_cve_findings === detail.vulnerability_findings.filter(explicitCve).length &&
+            counts.eligible_cve_findings > 0 && counts.selected_findings === Math.min(16, counts.eligible_cve_findings) &&
+            counts.omitted_findings === counts.eligible_cve_findings - counts.selected_findings && Array.isArray(value.rows) && value.rows.length === counts.selected_findings);
+        requireValue(Array.isArray(value.limitations) && value.limitations.length <= 32 && value.limitations.every(item => isText(item, 4000)));
+        const annotation = detail.evidence_comparison_annotation;
+        if (annotation !== undefined && annotation !== null) requireValue(isObject(annotation) && annotation.origin === "APPLICATION_SOURCE_COMPARISON_ANNOTATION" &&
+            annotation.comparison_sha256 === value.comparison_sha256 && annotation.model_coverage === "NOT_INCLUDED_IN_MODEL_INPUT_OR_OUTPUT" && annotation.ai_review_scope === "EXISTING_MODEL_DRAFT_ONLY");
+        let runtime = null;
+        if (value.runtime_status === "AVAILABLE") {
+            const external = detail.external_intelligence;
+            requireValue(HASH.test(value.runtime_registry_context_sha256) && value.runtime_registry_context_sha256 === external.asset_runtime_registry_context_sha256);
+            runtime = validateAssetRuntimeObservation(external.asset_runtime_observation, detail.asset.id, value.runtime_registry_context_sha256);
+        }
+        const seen = new Set(), sourceKev = assetKevForDetail(detail);
+        for (const row of value.rows) {
+            requireValue(isObject(row) && isText(row.finding_id, 160) && isText(row.source_asset_id, 160) && /^CVE-[0-9]{4}-[0-9]{4,19}$/.test(row.cve_id) &&
+                integratedOriginAllowed(row.origin, detail.origin_filter) && ["AVAILABLE", "UNAVAILABLE", "AMBIGUOUS"].includes(row.source_status) && isCount(row.source_record_count));
+            const key = JSON.stringify([row.finding_id, row.source_asset_id, row.cve_id, row.origin]); requireValue(!seen.has(key)); seen.add(key);
+            const finding = detail.vulnerability_findings.find(item => item.finding_id === row.finding_id && item.source_asset_id === row.source_asset_id &&
+                item.vulnerability_id === row.cve_id && item.origin === row.origin);
+            requireValue(finding && Array.isArray(row.reference_ids) && row.reference_ids.length === finding.reference_ids.length &&
+                new Set(row.reference_ids).size === row.reference_ids.length && row.reference_ids.every(id => finding.reference_ids.includes(id)));
+            const producer = row.producer_assessment;
+            requireValue(isObject(producer));
+            for (const [key, original] of [["decision", finding.vulnerability_verdict], ["manual_verdict", finding.manual_verdict], ["severity", finding.severity], ["reason", finding.reason]]) {
+                optionalText(producer[key], key === "reason" ? 4000 : 1024); requireValue(producer[key] === null || producer[key] === original);
+            }
+            if (row.source_status === "AVAILABLE") {
+                const source = row.source_record;
+                requireValue(row.source_record_count === 1 && isObject(source) && source.finding_id === row.finding_id && source.source_asset_id === row.source_asset_id &&
+                    source.cve_id === row.cve_id && source.origin === row.origin && HASH.test(source.source_sha256) &&
+                    row.reference_ids.some(id => detail.references.some(ref => ref.id === id && ref.producer === "assessment" && ref.origin === row.origin && ref.sha256 === source.source_sha256)));
+                integratedText(source.run_id, 160); requireValue(isObject(source.package) && isObject(source.observation) && isObject(source.ingestion) && isObject(source.producer_assessment));
+                for (const name of ["binary_name", "binary_version", "source_name", "source_version", "architecture", "distribution"]) optionalText(source.package[name], 2048);
+                for (const name of ["binary_name", "source_name"]) requireValue(source.package[name] === null || !/[\\/\x00-\x1f\x7f]/.test(source.package[name]));
+                for (const name of ["observation_id", "record_locator", "observed_at_raw"]) optionalText(source.observation[name]);
+                optionalTime(source.observation.observed_at_utc);
+                for (const name of ["imported_at_utc", "run_started_at_utc", "run_finished_at_utc"]) optionalTime(source.ingestion[name]);
+                for (const name of ["decision", "reason", "rule_version", "comparator"]) optionalText(source.producer_assessment[name], name === "reason" ? 4000 : 1024);
+                optionalTime(source.producer_assessment.decided_at_utc);
+            } else requireValue(row.source_record === null && (row.source_status === "AMBIGUOUS" ? row.source_record_count > 1 : row.source_record_count <= 1));
+            const kev = row.kev;
+            requireValue(isObject(kev) && ["AVAILABLE", "UNAVAILABLE"].includes(kev.status) &&
+                [null, "IN_CATALOG", "NOT_LISTED_IN_THIS_SNAPSHOT"].includes(kev.catalog_membership) && (kev.reference_sha256 === null || HASH.test(kev.reference_sha256)));
+            if (kev.status === "AVAILABLE") {
+                requireValue(sourceKev && kev.reference_sha256 === sourceKev.reference_sha256 && sourceKev.rows.some(item => item.cve_id === row.cve_id && item.catalog_membership === kev.catalog_membership));
+            } else requireValue(kev.catalog_membership === null);
+            const current = row.runtime_comparison;
+            requireValue(isObject(current) && current.status === value.runtime_status && (current.asset_id === null || current.asset_id === detail.asset.id));
+            for (const name of ["registry_context_sha256", "context_sha256", "source_receipt_sha256"]) requireValue(current[name] === null || HASH.test(current[name]));
+            optionalTime(current.collected_at_utc); comparison(current.comparison);
+            requireValue(Array.isArray(current.package_matches) && current.package_matches.length <= 128 && Array.isArray(current.library_matches) && current.library_matches.length <= 128);
+            if (current.status === "AVAILABLE") requireValue(runtime && current.asset_id === detail.asset.id && current.registry_context_sha256 === runtime.registry_context_sha256 &&
+                current.context_sha256 === runtime.context_sha256 && current.source_receipt_sha256 === runtime.source_receipt_sha256 && current.collected_at_utc === runtime.collected_at_utc);
+            else requireValue(current.comparison === "NOT_COMPARABLE" && current.package_matches.length === 0 && current.library_matches.length === 0);
+            const packageFields = ["name", "status", "full_version", "architecture"];
+            current.package_matches.forEach(item => {
+                requireValue(isObject(item)); packageFields.forEach(name => optionalText(item[name], 128)); comparison(item.comparison);
+                requireValue(runtime && runtime.packages.some(original => packageFields.every(name => item[name] === original[name])));
+            });
+            current.library_matches.forEach(item => {
+                requireValue(isObject(item) && isText(item.file_name, 128) && item.file_name.length > 0 && !/[\\/]/.test(item.file_name) &&
+                    (item.sha256 === null || HASH.test(item.sha256)) && item.mapping_verified === true); comparison(item.comparison);
+                requireValue(isObject(item.package_owner)); packageFields.forEach(name => optionalText(item.package_owner[name], 128));
+                requireValue(runtime && runtime.loaded_libraries?.some(original => original.file_name === item.file_name && original.sha256 === item.sha256 && original.mapping_verified === true &&
+                    (item.package_owner === null ? original.package_owner === null : original.package_owner && packageFields.every(name => item.package_owner[name] === original.package_owner[name]))));
+            });
+            for (const name of ["gaps", "priority_reasons"]) requireValue(Array.isArray(row[name]) && row[name].length <= 32 && row[name].every(item => isText(item, 256)));
+        }
+        const available = value.rows.filter(row => row.source_status === "AVAILABLE").length;
+        requireValue(value.status === "AVAILABLE" ? available === value.rows.length : value.status === "PARTIAL" ? available > 0 && available < value.rows.length : available === 0);
+        return value;
+    }
+    const ASSET_EVIDENCE_COMPARISONS = {SAME_STRING: "보존 버전 문자열 일치", DIFFERENT_STRING: "보존 버전 문자열 다름", NOT_COMPARABLE: "자료 부족 · 버전 대조 불가"};
+    const ASSET_EVIDENCE_REASONS = {
+        SOURCE_BINDING_UNAVAILABLE: "이 결과와 등록된 원천의 연결을 확인해야 합니다.",
+        SOURCE_RECORD_UNAVAILABLE: "결과에 연결된 보존 패키지·관측 기록이 필요합니다.",
+        MULTIPLE_SOURCE_RECORDS: "여러 관측 기록 중 어떤 자료를 비교할지 구분해야 합니다.",
+        SOURCE_OBSERVATION_TIME_MISSING: "원천 패키지를 관측한 시각이 필요합니다. 자료 반입 시각으로 대신하지 않습니다.",
+        PACKAGE_IDENTITY_INCOMPLETE: "패키지 이름과 아키텍처를 정확히 확인해야 합니다.",
+        PACKAGE_VERSION_MISSING: "대조할 보존 패키지의 전체 버전이 필요합니다.",
+        VENDOR_ADVISORY_UNAVAILABLE: "해당 배포판과 패키지에 적용되는 권고 근거가 필요합니다.",
+        RUNTIME_NOT_PROVIDED: "같은 등록 자산의 수집 시점 실행 정보가 제공되지 않았습니다.",
+        RUNTIME_BINDING_UNAVAILABLE: "실행 정보와 같은 등록 자산의 연결을 확인해야 합니다.",
+        EXACT_RUNTIME_PACKAGE_NOT_FOUND: "실행 정보에서 이름·아키텍처가 일치하는 패키지를 확인하지 못했습니다.",
+        COLLECTION_TIME_NOT_EVENT_TIME: "실행 정보의 수집 시각과 사건 발생 시각은 별도로 확인해야 합니다.",
+        CURRENT_IMPACT_NOT_EVALUATED: "현재 자산의 CVE 영향은 아직 평가하지 않았습니다.",
+        KEV_LISTED_REVIEW_PRIORITY: "공개 KEV 목록에 등재된 CVE이므로 자산 영향 근거를 우선 검토합니다.",
+        PRODUCER_AFFECTED_REVIEW: "생산자가 영향 대상으로 판정한 보존 결과의 근거를 우선 확인합니다.",
+        PRODUCER_REVIEW_REQUIRED: "생산자 판정과 대조 자료를 함께 검토해야 합니다.",
+        SOURCE_EVIDENCE_GAP: "패키지·시각 등 부족한 원천 근거를 먼저 확인해야 합니다.",
+        RUNTIME_COMPARISON_GAP: "같은 자산의 실행 정보와 버전 대조에 필요한 근거가 부족합니다."
+    };
+    function renderAssetEvidenceComparison(detail) {
+        const value = detail?.external_intelligence?.evidence_comparison;
+        if (value == null) return null;
+        const panel = node("section", {className: "asset-impact-panel asset-evidence-comparison", "aria-label": "자산 영향 근거 대조"},
+            node("div", {className: "asset-record-heading"}, node("h3", {text: "자산 영향 근거 대조"}), node("span", {className: "asset-impact-status", text: "영향 판정 전"})),
+            node("p", {className: "asset-impact-boundary", text: "취약점 생산자의 보존 판정·패키지와 관측 시각·공개 KEV 등재·같은 등록 자산의 수집 시점 실행 정보를 구분해 봅니다."}));
+        let comparison;
+        try { comparison = validateAssetEvidenceComparison(value, detail); }
+        catch { panel.append(node("p", {text: "이 대조 주석은 미확인입니다. 기존 자산 자료·영향 검토·AI 원문과 보고서는 그대로 확인할 수 있습니다."})); return panel; }
+        const counts = comparison.counts, summary = node("dl", {className: "asset-evidence-counts"});
+        for (const [label, count] of [["전체 취약점 결과", counts.total_findings], ["명시 CVE 결과", counts.eligible_cve_findings], ["이번에 선택", counts.selected_findings], ["생략한 CVE 결과", counts.omitted_findings]])
+            summary.append(node("div", {}, node("dt", {text: label}), node("dd", {text: countFormat.format(count)})));
+        panel.append(summary, node("p", {className: "packet-note", text: "KEV 등재 결과를 먼저, 같은 순서 기준으로 최대 16개를 표시합니다. 생략된 결과와 목록 미등재는 안전 판정이 아닙니다."}));
+        panel.append(node("p", {className: "packet-note", text: `선택한 ${counts.selected_findings}건 중 원천 기록 연결 ${comparison.rows.filter(row => row.source_status === "AVAILABLE").length}건 · 생략된 결과를 읽거나 현재 영향을 평가한 수치가 아닙니다.`}));
+        if (comparison.status === "UNAVAILABLE") panel.append(node("p", {className: "asset-evidence-warning", text: "선택한 결과의 보존 원천 연결을 확인하지 못했습니다. 원 판정과 부족한 근거를 구분해 표시합니다."}));
+        if (!comparison.rows.length) panel.append(node("p", {text: "대조할 명시 CVE 결과를 확인하지 못했습니다. 취약점이 없다는 뜻은 아닙니다."}));
+        const missing = value => value === null || value === "" ? "미제공 · 미확인" : value;
+        for (const row of comparison.rows) {
+            const card = node("article", {className: "asset-evidence-row"}, node("div", {className: "asset-record-heading"}, node("h4", {text: row.cve_id}), integratedOriginBadge(row.origin)),
+                node("p", {className: "packet-note", text: `보존 결과 ${row.finding_id}`}));
+            const producer = row.producer_assessment;
+            card.append(node("dl", {className: "asset-result-facts asset-impact-facts"}, fact("생산자 원판정 · 보존 결과", missing(producer.decision)),
+                fact("생산자 수동 판정 · 별도", missing(producer.manual_verdict)), fact("원천 심각도", missing(producer.severity)),
+                fact("공개 KEV 사본", row.kev.status !== "AVAILABLE" ? "등재 여부 미확인" : row.kev.catalog_membership === "IN_CATALOG" ? "등재 · 자산 영향과 별도" : "이 사본에 미등재 · 안전 판정 아님")));
+            if (producer.reason) card.append(node("p", {text: producer.reason}));
+            const source = row.source_record;
+            if (source) {
+                const pkg = source.package, observation = source.observation;
+                card.append(node("h5", {text: "보존 패키지와 관측 시각"}), node("dl", {className: "asset-result-facts asset-impact-facts"},
+                    fact("바이너리 패키지", missing(pkg.binary_name), true), fact("보존 바이너리 버전", missing(pkg.binary_version), true),
+                    fact("소스 패키지", missing(pkg.source_name), true), fact("보존 소스 버전", missing(pkg.source_version), true),
+                    fact("배포판 / 아키텍처", `${missing(pkg.distribution)} / ${missing(pkg.architecture)}`),
+                    fact("원천 관측 시각 · UTC 정규화", missing(observation.observed_at_utc), true)));
+                card.append(node("details", {className: "asset-impact-metadata"}, node("summary", {text: "원천 기록의 시각과 판정 범위"}),
+                    node("dl", {className: "asset-result-facts"}, fact("원문 시각 표기 · 시간대 확인 별도", missing(observation.observed_at_raw), true),
+                        fact("자료 반입 시각 · 관측과 별도", missing(source.ingestion.imported_at_utc), true),
+                        fact("생산자 판정 시각", missing(source.producer_assessment.decided_at_utc), true),
+                        fact("원천 규칙 / 비교기", `${missing(source.producer_assessment.rule_version)} / ${missing(source.producer_assessment.comparator)}`),
+                        fact("결과 / 회차", `${row.finding_id} / ${source.run_id}`))));
+            } else card.append(node("p", {className: "asset-evidence-warning", text: row.source_status === "AMBIGUOUS" ?
+                `원천 기록 ${row.source_record_count}개를 구분하지 못해 한 기록을 임의 선택하지 않았습니다. 패키지·버전·시각은 미확인입니다.` :
+                "이 결과에 연결된 보존 패키지·버전·관측 시각을 확인하지 못했습니다."}));
+            const runtime = row.runtime_comparison;
+            card.append(node("h5", {text: "같은 등록 자산의 수집 시점 실행 정보"}), node("p", {className: "asset-evidence-comparison-result", text: ASSET_EVIDENCE_COMPARISONS[runtime.comparison]}));
+            if (runtime.status !== "AVAILABLE") card.append(node("p", {text: runtime.status === "NOT_PROVIDED" ? "이 등록 자산의 실행 정보 주석이 제공되지 않았습니다." : "이 등록 자산의 실행 정보 주석을 확인하지 못했습니다."}));
+            else {
+                card.append(node("p", {className: "packet-note", text: `수집 시각 ${runtime.collected_at_utc} · 이 시점의 자료이며 현재나 사건 발생 시점의 신원·영향 증명은 아닙니다.`}));
+                const packages = node("ul", {className: "asset-evidence-runtime"});
+                for (const pkg of runtime.package_matches) packages.append(node("li", {text: `${pkg.name} · 전체 버전 ${missing(pkg.full_version)} · 상태 ${missing(pkg.status)} · ${ASSET_EVIDENCE_COMPARISONS[pkg.comparison]}`}));
+                for (const library of runtime.library_matches) packages.append(node("li", {text: `${library.file_name} · 수집 시점 매핑 관측 · 소유 패키지 ${library.package_owner?.name || "미확인"} / ${missing(library.package_owner?.full_version ?? null)} · ${ASSET_EVIDENCE_COMPARISONS[library.comparison]}`}));
+                if (packages.children.length) card.append(packages);
+            }
+            for (const [label, codes] of [["우선 확인할 이유", row.priority_reasons], ["추가로 필요한 근거", row.gaps]]) {
+                if (!codes.length) continue;
+                const list = node("ul"); for (const code of codes) list.append(node("li", {text: ASSET_EVIDENCE_REASONS[code] || "이 결과의 원천·관측 시점·자산 연결을 추가로 확인해야 합니다."}));
+                card.append(node("h5", {text: label}), list);
+            }
+            card.append(integratedReferenceIds(row.reference_ids)); panel.append(card);
+        }
+        panel.append(node("p", {className: "asset-evidence-boundary", text: "버전 문자열 대조는 CVE 영향 평가가 아닙니다. 같은 등록 자산의 자료만 비교하며 다른 장비의 실행 정보를 이어 붙이지 않습니다. 원천 판정과 조치 승인은 바뀌지 않습니다."}),
+            node("p", {className: "packet-note", text: "앱의 별도 대조 주석입니다. 기존 AI 입력·초안·검토와 분리되어 있으며, 이전 모델이 이 주석을 읽었다고 표시하지 않습니다. 기존 보고서 경로에서 보존 자료와 별도 부록을 확인할 수 있습니다."}));
+        return panel;
+    }
     function renderAssetImpact(detail) {
         if (detail?.external_intelligence?.impact_review == null) return null;
         const review = assetImpactForDetail(detail);
@@ -3020,6 +3189,7 @@
             detail.external_intelligence?.asset_runtime_registry_context_sha256);
         if (runtimePanel) target.append(runtimePanel);
         const impactPanel = renderAssetImpact(detail); if (impactPanel) target.append(impactPanel);
+        const evidenceComparison = renderAssetEvidenceComparison(detail); if (evidenceComparison) target.append(evidenceComparison);
         target.append(renderAssetKev(detail), node("p", {className: "asset-authority-note", text: "자료 종류 선택은 화면만 좁힙니다. AI 브리핑·보고서는 선택 자산과 출처 전체의 문맥을 유지합니다."}), tabs);
         panels.forEach(panel => { panel.hidden = panel.assetSectionKey !== assets.section; target.append(panel); });
         const briefing = parts.find(part => part.assetBriefingPanel), report = parts.find(part => part.assetReportPanel);

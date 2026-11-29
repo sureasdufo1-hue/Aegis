@@ -236,3 +236,153 @@ def read_assessment_impact(source, cve_id):
         raise IntegratedAssetError(_ERROR) from None
     finally:
         db.close()
+
+
+def _comparison_advisory(db, schema, assessment, package, cve_id):
+    """Separate generic join; leave the sealed TARGET_CVE extraction unchanged."""
+    result = _empty_advisory()
+    if assessment["entry_id"] is None or not {"advisory_entry", "advisory_snapshot"} <= schema.keys():
+        return result
+    columns = schema["advisory_entry"]
+    _need({"entry_id", "snapshot_id", "vulnerability_key"} <= columns, _ERROR)
+    names = ("entry_id", "snapshot_id", "vulnerability_key", "release", "source_name", "fixed_version", "rule_json")
+    entries = db.execute("SELECT " + _select(columns, names) +
+                         " FROM advisory_entry WHERE entry_id=? LIMIT 2", (assessment["entry_id"],)).fetchall()
+    _need(len(entries) == 1, _ERROR)
+    entry = entries[0]
+    _need(entry["vulnerability_key"] == cve_id and
+          (assessment["snapshot_id"] is None or assessment["snapshot_id"] == entry["snapshot_id"]), _ERROR)
+    # A missing package identity cannot be joined by a plausible source name.
+    if package["distribution"] is None or package["source_name"] is None:
+        return result
+    _need(entry["release"] == package["distribution"] and entry["source_name"] == package["source_name"], _ERROR)
+    columns = schema["advisory_snapshot"]
+    _need("snapshot_id" in columns, _ERROR)
+    snapshots = db.execute("SELECT " + _select(columns, ("snapshot_id", "as_of_utc", "source_ref", "sha256")) +
+                          " FROM advisory_snapshot WHERE snapshot_id=? LIMIT 2", (entry["snapshot_id"],)).fetchall()
+    _need(len(snapshots) == 1, _ERROR)
+    snapshot = snapshots[0]
+    rules = _json(entry["rule_json"].encode()) if type(entry["rule_json"]) is str else {}
+    _need(type(rules) is dict, _ERROR)
+    digest = snapshot["sha256"]
+    return {"snapshot_id": _identity(entry["snapshot_id"]), "as_of": _timestamp(snapshot["as_of_utc"]),
+            "source_url": snapshot["source_ref"] if snapshot["source_ref"] ==
+                "https://security-tracker.debian.org/tracker/data/json" else None,
+            "source_sha256": digest if type(digest) is str and _SHA.fullmatch(digest) else None,
+            "release": _optional_text(entry["release"], 80), "source_package": _optional_text(entry["source_name"]),
+            "cve_id": cve_id, "fixed_version": _optional_text(entry["fixed_version"]),
+            "tracker_status": _optional_text(rules.get("tracker_status"), 80)}
+
+
+def read_assessment_comparison(source, selections):
+    """Read up to sixteen exact finding bindings in one pinned in-memory database."""
+    _need(type(source) is AssessmentSQLiteSource and type(selections) is list and 0 < len(selections) <= 16, _ERROR)
+    source.__post_init__()
+    expected = {}
+    for item in selections:
+        _need(type(item) is dict and set(item) ==
+              {"finding_id", "source_asset_id", "run_id", "source_sha256", "cve_id"}, _ERROR)
+        _need(item["source_asset_id"] == source.source_asset_id and item["run_id"] == source.run_id and
+              item["source_sha256"] == source.pin.sha256 and type(item["finding_id"]) is str and
+              re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:@+\-]{0,159}", item["finding_id"]) and
+              type(item["cve_id"]) is str and re.fullmatch(r"CVE-[0-9]{4}-[0-9]{4,19}", item["cve_id"]) and
+              item["finding_id"] not in expected, _ERROR)
+        expected[item["finding_id"]] = item["cve_id"]
+    try:
+        raw = _read(source.root, source.pin, maximum=MAX_DATABASE_BYTES)
+        _need(raw.startswith(b"SQLite format 3\0"), _ERROR)
+        path = source.root.joinpath(*source.pin.relative_path.split("/"))
+        _need(not path.with_name(PurePosixPath(source.pin.relative_path).name + "-wal").exists(), _ERROR)
+        db = sqlite3.connect(":memory:")
+        try:
+            db.deserialize(raw)
+            db.row_factory = sqlite3.Row
+            db.enable_load_extension(False)
+            db.execute("PRAGMA query_only=ON")
+            db.execute("PRAGMA trusted_schema=OFF")
+            _need(2 <= db.execute("PRAGMA user_version").fetchone()[0] <= 13, _ERROR)
+            schema = _schema(db)
+            _need("asset_id" in schema["asset"], _ERROR)
+            ticks = [0]
+            def progress():
+                ticks[0] += 1
+                return int(ticks[0] > 10000)
+            db.set_progress_handler(progress, 1000)
+            allowed = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION}
+            db.set_authorizer(lambda action, a, b, c, d: sqlite3.SQLITE_OK if action in allowed and
+                (action != sqlite3.SQLITE_FUNCTION or b in {"max", "count"}) else sqlite3.SQLITE_DENY)
+            _need(len(db.execute("SELECT asset_id FROM asset WHERE asset_id=? LIMIT 2",
+                                 (source.source_asset_id,)).fetchall()) == 1, _ERROR)
+            targets = db.execute("SELECT " + _select(schema["run_target"], ("run_target_id",)) +
+                " FROM run_target WHERE run_id=? AND asset_id=? LIMIT 2", (source.run_id, source.source_asset_id)).fetchall()
+            _need(len(targets) == 1, _ERROR)
+            target = targets[0]["run_target_id"]
+            runs = db.execute("SELECT " + _select(schema["run"], ("started_at_utc", "ended_at_utc")) +
+                              " FROM run WHERE run_id=? LIMIT 2", (source.run_id,)).fetchall()
+            _need(len(runs) == 1, _ERROR)
+            names = ("assessment_id", "decision", "reason", "rule_version", "comparator_version", "decided_at_utc",
+                     "snapshot_id", "entry_id", "run_target_id")
+            placeholders = ",".join("?" for _ in expected)
+            findings = db.execute("SELECT f.finding_id,f.location_key,f.vulnerability_key," +
+                _select(schema["assessment"], names, "a.") +
+                " FROM assessment a JOIN finding f ON f.finding_id=a.finding_id AND f.asset_id=a.asset_id"
+                " WHERE a.run_id=? AND a.asset_id=? AND f.finding_id IN (" + placeholders + ") AND a.revision_no=("
+                "SELECT MAX(n.revision_no) FROM assessment n WHERE n.run_id=a.run_id AND n.asset_id=a.asset_id"
+                " AND n.finding_id=a.finding_id) ORDER BY f.finding_id LIMIT 17",
+                (source.run_id, source.source_asset_id, *expected)).fetchall()
+            _need(len(findings) == len(expected) and len({str(row["finding_id"]) for row in findings}) == len(expected), _ERROR)
+            observation_names = ("observation_id", "record_ref", "run_target_id", "observed_at_raw", "observed_at_utc", "kind", "normalized_json")
+            observations = db.execute("SELECT " + _select(schema["observation"], observation_names, "o.") + "," +
+                _select(schema["import_file"], ("input_kind", "imported_at_utc"), "i.") + "," +
+                ("i.run_id AS import_run_id" if "run_id" in schema["import_file"] else "NULL AS import_run_id") +
+                " FROM observation o JOIN import_file i ON i.file_id=o.file_id"
+                " WHERE o.run_id=? AND o.asset_id=? AND o.binding_state='matched' LIMIT ?",
+                (source.run_id, source.source_asset_id, MAX_ROWS + 1)).fetchall()
+            _need(len(observations) <= MAX_ROWS, _ERROR)
+            parsed, synthetic, unknown = [], source.origin == "SYNTHETIC", False
+            for row in observations:
+                _need(row["input_kind"] in {"debian_inventory", "nmap_xml", "greenbone_xml"} and
+                      row["import_run_id"] in (None, source.run_id), _ERROR)
+                _need(target is None or row["run_target_id"] is None or target == row["run_target_id"], _ERROR)
+                value = _json(row["normalized_json"].encode())
+                synthetic = synthetic or _synthetic(value)
+                unknown = unknown or _unknown(value)
+                if row["input_kind"] == "debian_inventory" and row["kind"] == "package":
+                    _need(type(value) is dict, _ERROR)
+                    parsed.append((row, _package(value)))
+            origin = "SYNTHETIC" if synthetic else "NOT_VERIFIED" if unknown else source.origin
+            results = []
+            for finding in findings:
+                identity = str(finding["finding_id"])
+                cve = expected[identity]
+                _need(finding["vulnerability_key"] == cve and
+                      (target is None or finding["run_target_id"] is None or target == finding["run_target_id"]), _ERROR)
+                try:
+                    location = json.loads(finding["location_key"])
+                except (TypeError, ValueError):
+                    location = None
+                matches = [(row, package) for row, package in parsed if type(location) is list and len(location) == 2 and
+                           all(type(part) is str for part in location) and
+                           package["binary_name"] == location[0] and package["architecture"] == location[1]]
+                for observation, package in matches or [(None, _package({}))]:
+                    results.append({"finding_id": identity, "cve_id": cve, "source_asset_id": source.source_asset_id,
+                        "run_id": source.run_id, "source_sha256": source.pin.sha256, "origin": origin, "package": package,
+                        "observation": {"observation_id": _identity(observation["observation_id"]) if observation else None,
+                            "record_locator": _optional_text(observation["record_ref"]) if observation else None,
+                            "observed_at_raw": _optional_text(observation["observed_at_raw"], 80) if observation else None,
+                            "observed_at_utc": _timestamp(observation["observed_at_utc"]) if observation else None},
+                        "ingestion": {"imported_at_utc": _timestamp(observation["imported_at_utc"]) if observation else None,
+                            "run_started_at_utc": _timestamp(runs[0]["started_at_utc"]),
+                            "run_finished_at_utc": _timestamp(runs[0]["ended_at_utc"])},
+                        "producer_assessment": {"decision": _optional_text(finding["decision"], 80),
+                            "decided_at_utc": _timestamp(finding["decided_at_utc"]),
+                            "reason": _optional_text(finding["reason"], 1024),
+                            "rule_version": _optional_text(finding["rule_version"], 128),
+                            "comparator": _optional_text(finding["comparator_version"], 128)},
+                        "vendor_advisory": _comparison_advisory(db, schema, finding, package, cve)})
+                    _need(len(results) <= MAX_ROWS, _ERROR)
+            return results
+        finally:
+            db.close()
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, sqlite3.Error, AttributeError):
+        raise IntegratedAssetError("ASSET_COMPARISON_SOURCE_UNAVAILABLE") from None
