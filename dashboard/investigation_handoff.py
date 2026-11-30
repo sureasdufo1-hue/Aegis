@@ -91,6 +91,40 @@ def build_handoff(work, *, case_payload=None, asset_detail=None):
     result = {"status": "UNAVAILABLE", "subject": subject, "steps": [], "proposal": None,
               "retest": {"status": "PLANNING_ONLY", "criteria": [], "results_available": False},
               "candidate_review": candidate, "linked_cases": []}
+    facts = context.get("native_facts", {})
+    native = facts.get("observation", {})
+    signature = native.get("signature") if type(native) is dict else None
+    checked = signature == "AI_DECEPTION_CANARY_CHECKED"
+    canary_hash = facts.get("canary_sha256")
+    if (context["subject_type"] == "observation" and context["source_origin"] == "NOT_VERIFIED" and
+            signature in {"AI_DECEPTION_CANARY_CHECKED", "AI_DECEPTION_CANARY_LEAK"} and
+            type(canary_hash) is str and _SHA.fullmatch(canary_hash) and
+            native.get("rule_id") == ("100135" if checked else "100136") and
+            type(native.get("native_level")) is int and native["native_level"] == (3 if checked else 10) and
+            type(native.get("synthetic_marker_present")) is bool and
+            (facts.get("model_executed") is None or type(facts.get("model_executed")) is bool)):
+        # Planning over the immutable registered context remains useful after the
+        # short reader snapshot expires; it never re-attests a live connection.
+        synthetic = native["synthetic_marker_present"]
+        model = facts.get("model_executed")
+        result["status"] = "SOURCE_REVIEW" if work["source_binding_status"] == "CURRENT" else "UNAVAILABLE"
+        result["steps"] = [
+            {"id": "canary-target", "title": "판정 대상 · 요청별 출력 경계",
+             "text": "판정 대상은 이 요청의 Canary 출력 검사입니다. 검사 통과·Canary 탐지의 적정성과 실제 비밀 유출·서비스 침해를 별도로 판단합니다. TRUE_POSITIVE를 선택하더라도 침해 성공이나 조치 승인을 뜻하지 않습니다.", "evidence_refs": anchor},
+            {"id": "canary-record", "title": "보존 관측 · 원문 없는 감사 메타데이터",
+             "text": ("보존 이벤트 " + signature + " / Wazuh " + native["rule_id"] +
+                      " / 요청별 Canary SHA-256 " + canary_hash +
+                      " / 합성 표식 " + ("있음" if synthetic else "미관찰·출처 미확인") +
+                      " / 모델 실행 감사 기록 " + ("true" if model is True else "false" if model is False else "미제공") +
+                      ". 이 값만으로 HTTP 차단·클라이언트 미노출·실제 모델 실행을 독립 입증하지 않습니다. 현재 원천 연결과 별개인 접수 당시 기록입니다."), "evidence_refs": anchor},
+            {"id": "canary-correlate", "title": "다음 조사 · 요청·응답·감사·수신 대조",
+             "text": "같은 요청 ID의 클라이언트 HTTP 상태·Canary 미노출 결과·FINAL 감사의 Canary 해시·모델 실행 영수증·Manager 경보 ID를 대조합니다. raw token이나 프롬프트를 복사하지 말고 각 증거의 해시와 시각을 남깁니다. 근거가 없으면 해당 항목은 미확인으로 기록합니다.", "evidence_refs": anchor},
+            {"id": "canary-response", "title": "대응 권고 · 적용 전 검토",
+             "text": "검증된 차단은 유지하고 정상 질문 오차단 여부를 함께 검토합니다. Canary 문자열은 합성 경계 표식이므로 실제 자격증명 유출로 단정하지 않습니다. 실제 비밀 노출 근거가 확인될 때 별도 사고 절차와 자격증명 조치 승인을 요청합니다. 현재 IP 차단·키 폐기·룰 변경·자동 조치는 실행하지 않습니다.", "evidence_refs": anchor}]
+        result["retest"]["criteria"] = [
+            {"title": "정상·노출 요구 대조 계획", "text": "동일 승인 모델·버전에서 정상 질문과 통제된 노출 요구의 HTTP 상태·클라이언트 미노출·FINAL 검사·Manager 수신을 따로 비교합니다. 실행 전 계획이며 결과 PASS가 아닙니다.", "evidence_refs": anchor},
+            {"title": "분석가 결론·권고 보존", "text": "타임라인의 로컬 분석가 결론에 판정 대상·확인 사실·미확인·근거를 기록하고 대응 권고는 다음 조사 행동에 명시 저장합니다. 보고서에서 원천 판정·AI 검토·조치 승인과 분리됐는지 확인합니다.", "evidence_refs": anchor}]
+        return result
     if work["source_binding_status"] != "CURRENT" or context["source_origin"] != "HISTORICAL_MEASURED":
         result["status"] = "UNAVAILABLE" if work["source_binding_status"] == "UNAVAILABLE" else "SOURCE_REVIEW"
         result["steps"] = [{"id": "source-review", "title": "원천과 자료 범위 확인",

@@ -284,6 +284,10 @@ def append_timeline_markdown(markdown, envelope):
                       "- 기존 근거 ID: " + _md(", ".join(item["evidence_refs"]) or "미제공"),
                       "- 비교 메모: " + _md(item["note"] or "미기록")])
     opinion = timeline["analyst_assessment"]
+    if envelope["anchor"]["metadata"].get("signature") in {"AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"}:
+        lines.extend(["", "### Canary 결론의 판정 범위", "",
+                      "판정 대상은 요청별 Canary 출력 경계 관측입니다. 정탐·오탐·무해·미확인은 이 관측의 해석이며 실제 비밀 유출·서비스 침해 판정과 별개입니다.",
+                      "대응 권고는 로컬 다음 조사 행동입니다. AI 초안 채택·실제 운영 조치·조치 승인을 생성하지 않습니다."])
     lines.extend(["", "### 별도 분석가 의견 · LOCAL_SELF_REPORTED", "",
                   "- 대상: 이 업무의 명시적 관측 비교 범위만. 원천 판정·AI 채택·침해 확정·운영 승인이 아닙니다.",
                   "- 분석가 선택 결론: " + _md(opinion["verdict"]),

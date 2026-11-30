@@ -69,10 +69,18 @@
             section.append(notice("미검토 수신 기록의 조사 접수입니다. 식별 해시는 중복 접수용이며 원천 인증·실측 승인·침해 확정이 아닙니다."));
             const observation = source.native_facts.observation, metadata = node("dl", "iw-facts");
             const service = observation.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY", elk = observation.source_scope === "ELK_WAZUH_ALERT_METADATA_ONLY";
+            const canary = ["AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"].includes(observation.signature) && source.native_facts.canary_sha256;
             const labels = {index: "원천 index", document_id: "Document ID", manager_alert_id: "Manager 경보 ID",
                 manager_timestamp: "Manager 수신 시각", timestamp: "원천 발생 시각", agent_id: "Agent ID", agent_name: "Agent 이름",
                 rule_id: "Wazuh 규칙", native_level: "원문 level", signature: "탐지 내용", sid: "IDS SID", rev: "규칙 rev",
                 src_ip: "출발 IP", dst_ip: "목적 IP", src_port: "출발 port", dst_port: "목적 port", protocol: "프로토콜"};
+            if (canary) {
+                for (const key of ["index", "document_id", "agent_id", "agent_name", "sid", "rev", "src_ip", "dst_ip", "src_port", "dst_port", "protocol"]) delete labels[key];
+                const model = source.native_facts.model_executed;
+                section.append(node("h4", "", "Canary 판정 범위 · 출력 경계와 실제 침해 구분"),
+                    node("p", "iw-caption", "보존 이벤트는 요청별 합성 경계 표식의 검사 기록입니다. 실제 비밀 유출·침해·조치 승인과 별개입니다. 후속 조사에서 근거를 대조하고 타임라인에 로컬 결론을 남기세요."),
+                    node("p", "iw-caption", `Canary SHA-256 ${source.native_facts.canary_sha256} · 모델 실행 감사 기록 ${model === true ? "true" : model === false ? "false" : "미제공"}`));
+            }
             if (service) Object.assign(labels, {manager_name: "Manager 이름", identity_basis: "원천 식별 범위", agent_ip: "Agent 등록 주소 · 목적 IP와 별도",
                 location: "수집 경로", decoder: "디코더", http_method: "HTTP 메서드", http_status: "HTTP 응답 코드"});
             if (authentication) {
@@ -409,6 +417,8 @@
     }
     function timelinePanel(model, item) {
         const section = node("section", "iw-section iw-timeline"), view = model.timeline;
+        if (["AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"].includes(item.context.native_facts?.observation?.signature)) section.append(
+            node("p", "iw-authority", "Canary 결론의 판정 대상: 요청별 출력 경계 관측. 정탐은 실제 비밀 유출·서비스 침해 성공을 뜻하지 않습니다. 분석 사유에 판정 대상·확인 사실·미확인·근거를 명시하세요. 대응 권고는 다음 조사 행동에 별도 저장하며 운영 승인으로 처리하지 않습니다."));
         const controls = node("div", "iw-actions"), load = button(view?.data ? "비교 자료 다시 조회" : "조사 타임라인 열기", "timeline-load", item.work_id);
         load.disabled = !!view?.loading || !!model.saving || !!model.detailLoading;
         controls.append(node("h3", "", "조사 타임라인 · 분석가 결론"), load); section.append(controls,

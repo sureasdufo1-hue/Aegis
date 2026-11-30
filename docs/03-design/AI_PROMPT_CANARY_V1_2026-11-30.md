@@ -1,5 +1,7 @@
 # AI Prompt Canary V1 — 요청 경계와 조사 연결
 
+> 분석가 후속 연결: [결론·권고 구현 기록](../04-deployment/AI_CANARY_ANALYST_FOLLOWUP_2026-11-30.md)에서 기존 타임라인의 LOCAL_SELF_REPORTED 결론과 다음 조사 행동·보고서를 연결했다. 판정 대상은 요청별 출력 경계 관측이며 실제 비밀 유출·침해·조치 승인과 별도다. snapshot 만료 후 안내는 접수 당시 보존 맥락만 사용하고 현재 원천 연결을 승격하지 않는다.
+
 > 후속 적용: 아래 최초 구현 기록의 실제 Qwen 미실행·Gateway 미활성화는 최초 묶음에 한정한다. 이후 유한 실행에서 CLI 설정을 활성화하고 실제 모델 정상200·유출403을 확인했다. [실행 기록](../04-deployment/AI_CANARY_NATIVE_EXECUTION_2026-11-30.md)과 EV-AI-CANARY-002를 추가하며 이전 합성 증거는 보존한다.
 
 후속 schema5는 정상 출력 검사 완료를 `AI_DECEPTION_CANARY_CHECKED`·NONE·ALLOW/MASK·GATEWAY_OUTPUT_ALLOWED로 기록한다. 차단 schema4의 제약은 유지한다. relay와 UI는 CHECKED(100135/3)·TRIGGERED(100136/10)를 구분하고 원문 대신 요청별 해시만 전달한다. readyz의 활성 flag는 전체 readiness PASS가 아니다. 실제 검증 뒤 소유 서버를 종료하므로 활성 설정 보존과 현재 상시 실행은 별개다.
