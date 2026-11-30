@@ -6,6 +6,7 @@ from collections import Counter
 from datetime import UTC, datetime
 
 from analyzer.investigation import _md
+from dashboard.investigation_timeline import ASSESSMENT_SCOPE, VERDICTS
 
 ORDER = {"URGENT": 0, "HIGH": 1, "SOURCE_REVIEW": 2, "CONTEXT_REVIEW": 3, "NORMAL": 4, "ROUTINE": 5}
 LIMIT = 50
@@ -45,6 +46,19 @@ def _channel(row):
     return "OTHER"
 
 
+def _saved_assessment(row):
+    timeline = row.get("investigation_timeline")
+    value = timeline.get("analyst_assessment") if type(timeline) is dict else None
+    if (type(value) is not dict or value.get("scope") != ASSESSMENT_SCOPE or
+            value.get("principal_trust") != "LOCAL_SELF_REPORTED" or type(value.get("verdict")) is not str or
+            value["verdict"] not in VERDICTS or type(value.get("evidence_work_ids")) is not list or
+            not 1 <= len(value["evidence_work_ids"]) <= 9):
+        return None
+    return {"scope": ASSESSMENT_SCOPE, "principal_trust": "LOCAL_SELF_REPORTED",
+            "verdict": value["verdict"], "evidence_work_count": len(value["evidence_work_ids"]),
+            "reassessed": False}
+
+
 def build_handover(rows, *, include_synthetic=False, now=None):
     selected = [r for r in rows if include_synthetic or not _synthetic(r)]
     counts = Counter(r["status"] for r in selected)
@@ -66,6 +80,7 @@ def build_handover(rows, *, include_synthetic=False, now=None):
                           "UNKNOWN_DECLARED" if _observation(row).get("unknown_marker_present") is True else "NOT_PROVIDED"),
                       "status": row["status"], "assignee": row["assignee"], "next_action": row["next_action"],
                       "recorded_priority": row["priority"],
+                      "saved_analyst_assessment": _saved_assessment(row),
                       "evidence_refs": context["evidence_refs"][:8],
                       "evidence_refs_truncated": len(context["evidence_refs"]) > 8,
                       "questions_recorded": "investigation_checklist" in row,
@@ -75,7 +90,9 @@ def build_handover(rows, *, include_synthetic=False, now=None):
                            "new": counts["NEW"], "in_progress": counts["IN_PROGRESS"], "waiting": counts["WAITING"],
                            "unassigned": sum(r["assignee"] is None for r in pending),
                            "next_action_missing": sum(not r["next_action"] for r in pending),
-                           "questions_not_recorded": sum("investigation_checklist" not in r for r in pending)},
+                           "questions_not_recorded": sum("investigation_checklist" not in r for r in pending),
+                           "local_assessments_recorded": sum(_saved_assessment(r) is not None for r in pending),
+                           "local_assessments_missing": sum(_saved_assessment(r) is None for r in pending)},
                 "source_origin_counts": dict(Counter(r["context"]["source_origin"] for r in selected)),
                 "channel_counts": {key: sum(_channel(r) == key for r in pending) for key in CHANNELS},
                 "synthetic_excluded_count": sum(_synthetic(r) for r in rows) if not include_synthetic else 0,
@@ -104,6 +121,8 @@ def handover_markdown(view):
     lines += [f"기본 제외된 합성 선언 업무: {view['synthetic_excluded_count']}",
               "미종결 업무 채널: " + " / ".join(f"{label} {view['channel_counts'][key]}" for key, label in CHANNELS.items()),
               "채널은 보존 자료의 종류이며 고유 사건 수·현재 수집 상태·같은 공격의 증명이 아닙니다.", ""]
+    lines += [f"미종결 업무의 로컬 결론 기록 {c['local_assessments_recorded']} / 미기록 {c['local_assessments_missing']}",
+              "결론은 저장 당시 LOCAL_SELF_REPORTED 의견이며 판정 대상·근거·한계는 해당 업무에서 확인합니다. 원천/침해 판정·현재 재검토·AI 채택·조치 승인이 아닙니다.", ""]
     if view["truncated"]:
         lines += [f"미종결 {c['open']}건 중 앞 {view['displayed']}건만 표시합니다.", ""]
     if not view["works"]:
@@ -115,6 +134,11 @@ def handover_markdown(view):
                   f"- 업무 채널: {CHANNELS[row['channel']]} / 입력 선언: {row['input_origin']}",
                   f"- 업무 상태: {_md(row['status'])} / 기록 당시 우선순위: {_md(row['recorded_priority']['level'])}",
                   f"- 담당: {_md(row['assignee'] or '미배정')}", f"- 다음 작업: {_md(row['next_action'] or '미기록')}"]
+        assessment = row["saved_analyst_assessment"]
+        if assessment is not None:
+            lines.append(f"- 저장된 로컬 결론: {_md(assessment['verdict'])} / 근거 업무 {assessment['evidence_work_count']}개 / 현재 재검토 아님")
+        else:
+            lines.append("- 로컬 결론 미기록: 미기록은 무해·침해 없음·조사 완료가 아닙니다.")
         for reason in row["recorded_priority"]["reasons"]:
             lines.append(f"- 기록 당시 조사 이유: {_md(reason['text'])}")
         lines.append(f"- 기존 근거 참조: {_md(', '.join(row['evidence_refs']) or '미기록')}")

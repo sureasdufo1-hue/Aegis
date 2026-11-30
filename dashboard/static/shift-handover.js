@@ -9,6 +9,7 @@
     const channels = {AUTHENTICATION: "SSH 인증", WEB_ACCESS: "웹 서비스", AI_CANARY: "AI Canary · Gateway",
         ELK_METADATA: "ELK 수신 사본", CASE: "보존 사건", ASSET: "자산 조사", OTHER: "기타 관측"};
     const inputLabels = {SYNTHETIC_DECLARED: "합성 입력 선언", UNKNOWN_DECLARED: "입력 출처 미확인 선언", NOT_PROVIDED: "입력 선언 미제공"};
+    const assessmentLabels = {TRUE_POSITIVE: "정탐", FALSE_POSITIVE: "오탐", BENIGN: "무해", UNRESOLVED: "미확인"};
     function node(tag, text, className) {
         const item = document.createElement(tag); item.textContent = text;
         if (className) item.className = className; return item;
@@ -34,11 +35,15 @@
                 !data.channel_counts || Object.keys(data.channel_counts).length !== Object.keys(channels).length ||
                 Object.keys(channels).some(key => !Number.isSafeInteger(data.channel_counts[key]) || data.channel_counts[key] < 0) ||
                 Object.values(data.channel_counts).reduce((a, b) => a + b, 0) !== data.counts.open ||
+                !Number.isSafeInteger(data.counts.local_assessments_recorded) || data.counts.local_assessments_recorded < 0 ||
+                !Number.isSafeInteger(data.counts.local_assessments_missing) || data.counts.local_assessments_missing < 0 ||
+                data.counts.local_assessments_recorded + data.counts.local_assessments_missing !== data.counts.open ||
                 !Number.isSafeInteger(data.synthetic_excluded_count) || data.synthetic_excluded_count < 0 ||
                 !/^[a-f0-9]{64}$/.test(data.report_sha256) || typeof data.report_markdown !== "string") throw new Error("invalid");
             root.replaceChildren(node("p", data.notice, "method-note"));
             root.append(node("p", `조회 ${new Date(data.generated_at_utc).toLocaleString("ko-KR", {timeZone: "Asia/Seoul", hour12: false})} KST · 저장 업무 ${data.counts.total} · 미종결 ${data.counts.open} · 대기 ${data.counts.waiting} · 미배정 ${data.counts.unassigned}`));
             root.append(node("p", `다음 작업 미기록 ${data.counts.next_action_missing} · 질문 묶음 미등록 ${data.counts.questions_not_recorded} · 업무 종결은 조치 완료를 뜻하지 않습니다.`, "source-history"));
+            root.append(node("p", `미종결 업무의 로컬 결론 기록 ${data.counts.local_assessments_recorded} · 미기록 ${data.counts.local_assessments_missing} · 침해/원천 판정·AI 검토·조치 승인 집계가 아닙니다.`, "source-history"));
             root.append(node("p", `합성 선언 기본 제외 ${data.synthetic_excluded_count}건 · 아래 수치는 미종결 업무 채널이며 현재 경보·고유 사건·같은 공격의 집계가 아닙니다.`, "source-history"));
             const filters = node("div", "", "iw-toolbar"), cards = [], filterButtons = [], selection = node("p", "", "source-history");
             const choose = channel => {
@@ -68,6 +73,12 @@
                 card.append(node("p", `다음 작업: ${work.next_action || "미기록"}`));
                 if (!work.questions_recorded) card.append(node("p", "질문 묶음 미등록 · 미확인 질문 0건으로 해석하지 않습니다.", "source-history"));
                 const list = node("ul", "");
+                const assessment = work.saved_analyst_assessment;
+                if (assessment && assessment.scope === "LOCAL_TIMELINE_ASSESSMENT_ONLY" &&
+                    assessment.principal_trust === "LOCAL_SELF_REPORTED" && Object.hasOwn(assessmentLabels, assessment.verdict)) {
+                    card.append(node("p", `저장된 로컬 결론: ${assessmentLabels[assessment.verdict]} · 근거 업무 ${assessment.evidence_work_count}개 · 현재 재검토 아님`, "source-history"));
+                    card.append(node("p", "판정 대상·근거·남은 한계는 아래 업무에서 확인하세요. 원천 판정·AI 채택·조치 승인은 별도입니다.", "source-history"));
+                } else card.append(node("p", "로컬 결론 미기록 · 무해/침해 없음/조사 완료를 뜻하지 않습니다.", "source-history"));
                 for (const q of work.questions) list.append(node("li", `${labels[q.status] || q.status}: ${q.question}`));
                 card.append(list);
                 const open = node("button", "조사·개선 인계 열기", "iw-button");

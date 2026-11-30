@@ -140,3 +140,59 @@ def test_canary_channel_needs_rule_signature_and_digest_and_counts_only_open_wor
     row['status'] = 'CLOSED'
     view = build_handover([row])
     assert sum(view['channel_counts'].values()) == 0 and view['counts']['closed'] == 1
+
+
+
+def test_handover_keeps_local_opinion_separate_and_never_exports_assessment_reason(system):
+    client, console, _, _ = system
+    create(client)
+    row = deepcopy(console.store.list()[0])
+    row["investigation_timeline"] = {"analyst_assessment": {
+        "scope": "LOCAL_TIMELINE_ASSESSMENT_ONLY", "principal_trust": "LOCAL_SELF_REPORTED",
+        "verdict": "BENIGN", "reason": "SYNTHETIC_PRIVATE_REASON_NOT_FOR_HANDOVER",
+        "evidence_work_ids": [row["work_id"]]}}
+    before = deepcopy(row)
+    view = build_handover([row])
+    assert view["counts"]["local_assessments_recorded"] == 1
+    assert view["counts"]["local_assessments_missing"] == 0
+    opinion = view["works"][0]["saved_analyst_assessment"]
+    assert opinion["verdict"] == "BENIGN" and opinion["reassessed"] is False
+    assert opinion["evidence_work_count"] == 1 and "reason" not in opinion
+    assert "SYNTHETIC_PRIVATE_REASON" not in str(view)
+    assert view["source_binding_status"] == "NOT_CHECKED" and view["actions_created"] == 0
+    assert "현재 재검토 아님" in view["report_markdown"] and "판정 대상" in view["report_markdown"]
+    assert row == before
+    row["status"] = "CLOSED"
+    assert build_handover([row])["counts"]["local_assessments_recorded"] == 0
+
+
+def test_missing_opinion_never_inherits_source_verdict_or_ai_review(system):
+    client, console, _, _ = system
+    create(client)
+    row = deepcopy(console.store.list()[0])
+    row["context"]["native_facts"]["incident_verdict"] = "BENIGN"
+    row["ai_review"] = {"decision": "ACCEPT"}
+    view = build_handover([row])
+    assert view["counts"]["local_assessments_recorded"] == 0
+    assert view["counts"]["local_assessments_missing"] == 1
+    assert view["works"][0]["saved_analyst_assessment"] is None
+    assert "미기록은 무해" in view["report_markdown"]
+
+
+def test_assessment_counts_cover_all_open_works_before_display_limit_and_synthetic_filter(system):
+    client, console, _, _ = system
+    create(client)
+    base = console.store.list()[0]
+    rows = []
+    for index in range(55):
+        row = deepcopy(base)
+        row["work_id"] = f"00000000-0000-4000-8000-{index:012d}"
+        row["investigation_timeline"] = {"analyst_assessment": {
+            "scope": "LOCAL_TIMELINE_ASSESSMENT_ONLY", "principal_trust": "LOCAL_SELF_REPORTED",
+            "verdict": "UNRESOLVED", "evidence_work_ids": [row["work_id"]]}}
+        rows.append(row)
+    rows[0]["context"].update(origin="synthetic", source_origin="SYNTHETIC")
+    view = build_handover(rows)
+    assert view["displayed"] == 50 and view["counts"]["local_assessments_recorded"] == 54
+    assert view["counts"]["local_assessments_missing"] == 0
+    assert build_handover(rows, include_synthetic=True)["counts"]["local_assessments_recorded"] == 55
