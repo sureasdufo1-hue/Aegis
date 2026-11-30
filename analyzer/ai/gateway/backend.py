@@ -202,7 +202,7 @@ class OwnedOllamaBackend:
         self._keep_alive_seconds = keep_alive_seconds
         self._answer_profile = answer_profile
 
-    def generate(self, prompt, *, trace_id):
+    def generate(self, prompt, *, trace_id, canary_token=None):
         # The gateway authorizes/inspects before entering this method. The
         # underlying transport independently inspects before reserving budget.
         try:
@@ -234,6 +234,9 @@ class OwnedOllamaBackend:
                                                    separators=(",", ":"), allow_nan=False)
                 payload.update(system=system, format=(
                     _scoped_investigation_schema() if scoped else _investigation_schema()))
+            if canary_token is not None:
+                from analyzer.ai.deception_canary import system_boundary
+                payload["system"] += system_boundary(canary_token)
             result = self._provider._request_json("/api/generate", payload=payload,
                                                   timeout=self._provider.timeout)
             after = require_runtime_identity(self._provider)
@@ -242,6 +245,10 @@ class OwnedOllamaBackend:
                     result.get("done_reason") != "stop" or type(result.get("response")) is not str or
                     not 0 < len(result["response"].encode("utf-8")) <= 262144):
                 raise GatewayBackendUnavailable()
+            if canary_token is not None:
+                from analyzer.ai.dispatch_security import inspect_model_output
+                inspect_model_output(result["response"], canary_token=canary_token,
+                                     completed=True, identity_verified=True)
             content = (_render_investigation(result["response"], scoped=scoped) if self._answer_profile in {"investigation", "investigation_scoped"}
                        else result["response"])
             return GatewayCompletion(content, True)

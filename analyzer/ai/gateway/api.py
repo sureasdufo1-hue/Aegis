@@ -192,10 +192,11 @@ def _prepare_prompt(value):
 
 
 def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoration=None, hitl=None,
-                   allowed_chat_roles=frozenset(), clock=None,
+                   allowed_chat_roles=frozenset(), clock=None, prompt_canary_enabled=False,
                    allowed_hosts=("127.0.0.1", "localhost")):
     """Trusted local assembly. HTTP cannot choose keys, ACLs, models or sinks."""
-    if (trust is not None and type(trust) is not JwtTrust or
+    if (type(prompt_canary_enabled) is not bool or
+            trust is not None and type(trust) is not JwtTrust or
             restoration is not None and type(restoration) is not RestorationStore or
             hitl is not None and type(hitl) is not AuthenticatedApprovalService or
             type(allowed_chat_roles) is not frozenset or
@@ -223,6 +224,8 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
                  "model_executed": getattr(state, "model_executed", False)}
         if state.route_name in {"RESTORE", "HITL"}:
             event["related_request_id"] = getattr(state, "related_request_id", None)
+        if phase == "FINAL" and code == "AI_DECEPTION_CANARY_LEAK":
+            event.update(state.canary_event)
         try:
             if audit is None:
                 raise ValueError()
@@ -265,6 +268,11 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
     @application.exception_handler(SecurityInspectionRejected)
     async def inspection_rejected(request, error):
         code = error.audit["reason_codes"][0] if error.audit["reason_codes"] else "GATEWAY_INSPECTION_REJECTED"
+        if code == "AI_DECEPTION_CANARY_LEAK":
+            request.state.canary_event = {key: error.audit[key] for key in
+                                         ("event_type", "canary_id_sha256", "match_variant")}
+            request.state.content_sha256 = error.audit["content_sha256"]
+            request.state.content_bytes = error.audit["content_bytes"]
         try:
             record(request, "FINAL", "BLOCK", code)
         except GatewayRejected as unavailable:
@@ -423,9 +431,16 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
             backend_slot.release()
             raise
         request.state.backend_attempted, request.state.model_executed = True, None
+        canary_token = None
         started = time.perf_counter()
         try:
-            result = await run_in_threadpool(backend.generate, prepared.value, trace_id=request.state.request_id)
+            if prompt_canary_enabled:
+                from analyzer.ai.deception_canary import issue
+                canary_token = issue()
+            kwargs = {"trace_id": request.state.request_id}
+            if canary_token is not None:
+                kwargs["canary_token"] = canary_token
+            result = await run_in_threadpool(backend.generate, prepared.value, **kwargs)
         except SecurityInspectionRejected as error:
             request.state.backend_attempted = error.details["generate_request_dispatched"]
             request.state.backend_received = error.details["generate_response_received"]
@@ -449,7 +464,8 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
             raise GatewayRejected("GATEWAY_BACKEND_RESPONSE_INVALID", 503)
         request.state.content_sha256, request.state.content_bytes = _sha(raw_output), len(raw_output)
         inspect_model_output(result.content, completed=result.model_executed,
-                             identity_verified=result.model_executed, allowed_tokens=prepared.issued_tokens)
+                             identity_verified=result.model_executed, allowed_tokens=prepared.issued_tokens,
+                             canary_token=canary_token)
         try:
             verify_bearer(request.headers["authorization"], trust, now=now())
         except GatewayAuthenticationError:

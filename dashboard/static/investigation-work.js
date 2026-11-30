@@ -37,6 +37,10 @@
     }
     function sourceLinks(source) {
         const links = node("div", "iw-actions");
+        if (source.native_facts?.observation?.signature === "AI_DECEPTION_CANARY_LEAK" && source.native_facts.canary_sha256) {
+            links.append(node("p", "iw-caption", "같은 화면 위 Canary 수신 조회에서 현재 자료를 확인합니다. 보존된 합성 표식과 원천 미확인은 별도입니다."));
+            return links;
+        }
         if (source.subject_type === "observation") {
             const scope = source.native_facts.observation.source_scope;
             const service = scope === "MANAGER_WEB_ACCESS_METADATA_ONLY", authentication = scope === "MANAGER_SSH_AUTH_METADATA_ONLY", elk = scope === "ELK_WAZUH_ALERT_METADATA_ONLY";

@@ -1412,6 +1412,18 @@ def configure_collection_logs(reader: FixedDockerWazuhLogReader | None) -> None:
         _COLLECTION_AUTH_SNAPSHOT = None
 
 
+@app.get("/api/console/ai-canary")
+def api_canary_metadata(request: Request):
+    _local_collection_read_guard(request)
+    try:
+        from dashboard.gateway_canary import read
+        if _COLLECTION_LOG_READER is None:
+            raise ValueError()
+        return JSONResponse(read(_COLLECTION_LOG_READER), headers=CONSOLE_HEADERS)
+    except (ValueError, TypeError, OSError, KeyError):
+        raise HTTPException(503, "CANARY_METADATA_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+
 @app.get("/api/console/collection-logs")
 def console_collection_logs(request: Request):
     """Manual local collection view, separate from admitted security events."""
@@ -2942,6 +2954,10 @@ async def websocket_channel_endpoint(websocket: WebSocket, channel: str):
 # Separate analyst-work metadata; original source/AI report handlers stay intact.
 def _received_observation_source(subject_id: str):
     """Cache-only unreviewed intake; a work request cannot select an index or query."""
+    from dashboard.gateway_canary import context as canary_context
+    selected_canary = canary_context(subject_id)
+    if selected_canary is not None:
+        return selected_canary
     try:
         elk_context = get_elk_observation_context(subject_id)
     except ValueError:

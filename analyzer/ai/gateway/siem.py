@@ -32,7 +32,7 @@ def project(line: bytes, record: dict, provenance: str):
     detail = json.loads(record["detail"])
     if detail["phase"] != "FINAL":
         return None
-    return {"integration": "aegis_gateway_audit_v1", "gateway_schema": 1,
+    result = {"integration": "aegis_gateway_audit_v1", "gateway_schema": 1,
             "gateway_record_id": record["id"], "gateway_request_id": detail["request_id"],
             "gateway_source_timestamp": record["timestamp"],
             "gateway_source_sha256": hashlib.sha256(line).hexdigest(),
@@ -42,6 +42,11 @@ def project(line: bytes, record: dict, provenance: str):
             "gateway_backend_attempted": detail["backend_attempted"],
             "gateway_backend_response_received": detail["backend_response_received"],
             "gateway_model_executed": detail["model_executed"]}
+    if detail["schema_version"] == 4:
+        result.update(gateway_event_type=detail["event_type"],
+                      gateway_canary_id_sha256=detail["canary_id_sha256"],
+                      gateway_canary_match_variant=detail["match_variant"])
+    return result
 
 
 def relay_once(source: Path, state: Path, send, *, provenance="NOT_VERIFIED"):

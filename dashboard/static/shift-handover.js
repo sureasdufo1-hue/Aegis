@@ -132,3 +132,45 @@
         link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 })();
+(function () {
+  "use strict";
+  const load = document.getElementById("canary-load"), root = document.getElementById("canary-root");
+  if (!load || !root) return;
+  const text = (tag, value) => { const el = document.createElement(tag); el.textContent = value; return el; };
+  load.addEventListener("click", async () => {
+    load.disabled = true; root.replaceChildren(text("p", "조회 중…"));
+    try {
+      const response = await fetch("/api/console/ai-canary", {cache: "no-store", credentials: "same-origin", redirect: "error"});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (data.scope !== "MANAGER_CANARY_METADATA_ONLY" || !Array.isArray(data.rows) || data.rows.length > 20) throw new Error();
+      root.replaceChildren(text("p", `제한 조회 ${data.rows.length}건 · 전체 건수/침해 미확인 · 유효기한 ${data.expires_at}`));
+      for (const row of data.rows) {
+        const block = document.createElement("article");
+        block.append(text("h3", row.input_provenance === "SYNTHETIC" ? "합성 모델 응답 시험 · Canary 차단" : "미검토 Canary 출력 관측"));
+        block.append(text("p", `Manager ${row.manager_alert_id} · 규칙 ${row.rule_id} · 모델 실행 ${row.model_executed === true ? "관측 기록 true" : row.model_executed === false ? "없음" : "미확인"}`));
+        block.append(text("p", `토큰 SHA-256 ${row.canary_sha256} · 침해 UNRESOLVED · 자동 조치 없음`));
+        const button = text("button", "Canary 조사 접수"); button.className = "button button-secondary"; block.append(button);
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          try {
+            if (Date.now() >= Date.parse(data.expires_at)) throw new Error();
+            const saved = await fetch("/api/console/investigation-work", {method: "POST", credentials: "same-origin", redirect: "error",
+              headers: {"Content-Type": "application/json", "X-Aegis-Review": "local"},
+              body: JSON.stringify({subject_type: "observation", subject_id: row.id, origin: "unverified",
+                actor: "Canary 화면 로컬 접수", reason: "사용자의 명시적 Canary 조사 접수. 합성 표식·원천 미확인·침해 UNRESOLVED 유지.",
+                next_action: "Canary 차단의 요청/출력 해시·합성 여부와 Manager 수신을 대조한다. 출력 경계 관측은 침해·실제 비밀 유출·조치 승인이 아니다."})});
+            if (!saved.ok) throw new Error();
+            const value = await saved.json();
+            if (!value.work || !/^[a-f0-9-]{36}$/.test(value.work.work_id)) throw new Error();
+            const open = text("button", "연결 조사 열기"); open.className = "button button-secondary";
+            open.dataset.workAction = "open"; open.dataset.workId = value.work.work_id; block.append(open);
+            button.textContent = "접수됨 · 원천/침해 판정 유지";
+          } catch (_) { button.textContent = "접수 미확인 · 다시 조회하세요"; }
+        });
+        root.append(block);
+      }
+    } catch (_) { root.replaceChildren(text("p", "Canary 수신 미확인 · 0건/정상으로 판정하지 않습니다.")); }
+    finally { load.disabled = false; }
+  });
+})();

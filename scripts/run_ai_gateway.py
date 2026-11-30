@@ -72,7 +72,8 @@ def load_gateway(path):
 
     data = json.loads(_read_file(path, 65536).decode("utf-8-sig"), object_pairs_hook=unique)
     required = {"schema_version", "jwt", "audit_log", "tls", "rag", "allowed_chat_roles", "owned_model"}
-    need(type(data) is dict and required <= set(data) <= required | {"restoration", "hitl"})
+    need(type(data) is dict and required <= set(data) <= required | {"restoration", "hitl", "prompt_canary_enabled"})
+    need(type(data.get("prompt_canary_enabled", False)) is bool)
     need(type(data["schema_version"]) is int and data["schema_version"] == 1)
     jwt = data["jwt"]
     fields(jwt, {"issuer", "audience", "key_file", "key_sha256", "allowed_roles", "max_token_lifetime_seconds"})
@@ -156,7 +157,8 @@ def load_gateway(path):
     audit = GatewayAuditLog(_local_path(data["audit_log"]))
     return {"factory": create_gateway, "trust": trust, "audit": audit, "audit_path": _local_path(data["audit_log"]), "rag": rag,
             "allowed_chat_roles": chat_roles, "certificate": certificate, "private_key": private_key,
-            "owned_model": model, "restoration": restoration, "hitl": hitl}
+            "owned_model": model, "restoration": restoration, "hitl": hitl,
+            "prompt_canary_enabled": data.get("prompt_canary_enabled", False)}
 
 
 def _listen_port(value):
@@ -221,7 +223,8 @@ def main(argv=None):
                 stack.callback(selected["restoration"].close)
             application = selected["factory"](trust=selected["trust"], audit=audit, rag=selected["rag"],
                 backend=backend, allowed_chat_roles=selected["allowed_chat_roles"],
-                restoration=selected["restoration"], hitl=selected["hitl"])
+                restoration=selected["restoration"], hitl=selected["hitl"],
+                prompt_canary_enabled=selected.get("prompt_canary_enabled", False))
             import uvicorn
             cfg = uvicorn.Config(application, host="127.0.0.1", port=args.port, lifespan="off", workers=1,
                 access_log=False, log_level="warning", proxy_headers=False, server_header=False,

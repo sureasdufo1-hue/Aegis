@@ -204,7 +204,29 @@ def inspect_payload_input(payload, *, input_sha256=None):
 
 
 def inspect_model_output(text, *, input_sha256=None, completed=True, identity_verified=True,
-                         allowed_tokens=None):
+                         allowed_tokens=None, canary_token=None):
+    if canary_token is not None:
+        # Check before general DLP/format validation so the boundary event is
+        # retained even when the same output also violates another rule.
+        try:
+            audit = _audit(text, phase="OUTPUT", input_sha256=input_sha256,
+                           completed=completed, identity_verified=identity_verified)
+        except UnicodeError:
+            audit = _audit(None, phase="OUTPUT", input_sha256=input_sha256,
+                           completed=completed, identity_verified=identity_verified)
+            _deny(audit, "INSPECTION_DATA_INVALID")
+        try:
+            from analyzer.ai.deception_canary import match_output
+            if type(text) is not str or audit["content_bytes"] > MAX_BYTES:
+                _deny(audit, "INSPECTION_BOUNDS_EXCEEDED")
+            matched = match_output(text, canary_token)
+        except SecurityInspectionRejected:
+            raise
+        except Exception:  # noqa: BLE001 - Scanner failure must fail closed.
+            _deny(audit, "INSPECTION_UNAVAILABLE")
+        if matched:
+            audit.update(matched)
+            _deny(audit, "AI_DECEPTION_CANARY_LEAK")
     audit = _inspect(text, phase="OUTPUT", input_sha256=input_sha256,
                      completed=completed, identity_verified=identity_verified)
     # The digest-only transport has no prepared-context authority. Concrete

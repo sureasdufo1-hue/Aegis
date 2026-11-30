@@ -4583,6 +4583,16 @@
             } else if (observation.identity_basis === "MANAGER_EVENT_AND_SOURCE_IDENTITY") {
                 requireValue(c.signals.length === 0 && c.evidence_refs.length === 1 && c.evidence_refs[0] === c.subject_id);
                 validateServiceObservationRow(projected);
+            } else if (observation.signature === "AI_DECEPTION_CANARY_LEAK" && HASH.test(facts.canary_sha256)) {
+                const keys = ["manager_alert_id", "manager_timestamp", "rule_id", "native_level", "signature", "timestamp",
+                    "synthetic_marker_present", "unknown_marker_present", "source_review", "counts_as_accepted_alert"];
+                requireValue(Object.keys(observation).length === keys.length && keys.every(key => Object.hasOwn(observation, key)) &&
+                    /^\d{1,20}\.\d{1,20}$/.test(observation.manager_alert_id) && isTime(observation.manager_timestamp) &&
+                    observation.rule_id === "100136" && observation.native_level === 10 && observation.timestamp === null &&
+                    typeof observation.synthetic_marker_present === "boolean" && typeof observation.unknown_marker_present === "boolean" &&
+                    observation.source_review === "NOT_VERIFIED" && observation.counts_as_accepted_alert === false &&
+                    [true, false, null].includes(facts.model_executed) && c.signals.length === 0 &&
+                    c.evidence_refs.length === 1 && c.evidence_refs[0] === c.subject_id);
             } else {
                 delete projected.signature_withheld;
                 validateReceivedRow(projected);
