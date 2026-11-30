@@ -5,7 +5,7 @@
 # ==============================================================================
 
 # 1. SQL Injection (SQLi)
-alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"; flow:established,to_server; http.uri; content:"union"; nocase; http.uri; content:"select"; nocase; distance:1; pcre:"/\bunion\b(?:\s|\/\*.*?\*\/|\+)+(?:all\s+)?\bselect\b/i"; classtype:web-application-attack; sid:9010001; rev:3; metadata:attack_technique T1190, severity High, stage Initial_Access;)
+alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:1; pcre:"/\bunion\b(?:\s|\/\*.*?\*\/|\+)+(?:all\s+)?\bselect\b/i"; classtype:web-application-attack; sid:9010001; rev:4; metadata:attack_technique T1190, severity High, stage Initial_Access;)
 alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - Boolean or Time-Based Injection Attempt"; flow:established,to_server; http.uri; pcre:"/(?:'|%27)\s*\b(or|and)\b\s*(?:\d+=\d+|sleep\s*\(\s*\d+\s*\))/i"; classtype:web-application-attack; sid:9010002; rev:2; metadata:attack_technique T1190, severity High, stage Initial_Access;)
 
 # 2. Cross-Site Scripting (XSS)
