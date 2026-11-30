@@ -32,6 +32,9 @@ def test_only_fixed_model_loopback_transport_options_and_completed_result_are_us
     assert len(calls) == 1 and calls[0][0] == "/api/generate"
     assert calls[0][1]["model"] == MODEL and calls[0][1]["options"]["num_ctx"] == 8192
     assert calls[0][1]["stream"] is False and calls[0][1]["prompt"] == "untrusted fixture data"
+    assert calls[0][1]["keep_alive"] == 60
+    assert calls[0][1]["options"]["num_predict"] == 1024
+    assert "one to three short sentences" in calls[0][1]["system"]
 
 
 @pytest.mark.parametrize("result", [{}, {"model": "not-approved", "done": True, "done_reason": "stop", "response": "x"},

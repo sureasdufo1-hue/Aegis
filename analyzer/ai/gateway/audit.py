@@ -159,8 +159,18 @@ class GatewayAuditLog:
         raise GatewayAuditError()
 
     def append(self, event: dict) -> None:
+        self.append_many([event])
+
+    def append_many(self, events: list[dict]) -> None:
+        """Commit one bounded request batch, retaining every phase and fsync.
+
+        No dispatch or successful HTTP response may precede this call's return.
+        Partial writes/fsync errors remain failures; never truncate or repair.
+        """
         try:
-            event = _event(event)
+            _need(type(events) is list and 1 <= len(events) <= 8)
+            events = [_event(event) for event in events]
+            _need(len({event["request_id"] for event in events}) == 1)
             store = self._store
             with store._mutex:
                 _need(not self._closed)
@@ -168,23 +178,29 @@ class GatewayAuditLog:
                     flags = os.O_RDWR | os.O_APPEND | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
                     with os.fdopen(os.open(store.path, flags), "r+b", buffering=0) as stream:
                         prior, records, prior_identity = store._read(stream)
-                        _need(len(records) < MAX_RECORDS)
-                        detail = {"schema_version": {"RESTORE": 2, "HITL": 3}.get(event["route"], 1),
-                            "scope": SCOPE, "event_domain": "AI_SECURITY", **event}
-                        outer = AuditLogRecord(id=str(uuid.uuid4()), timestamp=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-                            type="AI_ACTION", actor="authenticated-ai-gateway", action="gateway." + event["route"],
-                            result=event["decision"], detail=_encode(detail).decode("ascii"))
-                        line = _encode(outer.model_dump()) + b"\n"
-                        _need(len(line) <= MAX_LINE and len(prior) + len(line) <= MAX_BYTES)
+                        _need(len(records) + len(events) <= MAX_RECORDS)
+                        rows, lines = [], []
+                        for event in events:
+                            detail = {"schema_version": {"RESTORE": 2, "HITL": 3}.get(event["route"], 1),
+                                "scope": SCOPE, "event_domain": "AI_SECURITY", **event}
+                            outer = AuditLogRecord(id=str(uuid.uuid4()), timestamp=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+                                type="AI_ACTION", actor="authenticated-ai-gateway", action="gateway." + event["route"],
+                                result=event["decision"], detail=_encode(detail).decode("ascii"))
+                            line = _encode(outer.model_dump()) + b"\n"
+                            _need(len(line) <= MAX_LINE)
+                            rows.append(outer.model_dump())
+                            lines.append(line)
+                        batch = b"".join(lines)
+                        _need(len(prior) + len(batch) <= MAX_BYTES)
                         store._check_lock(lock_fd)
                         named, descriptor = store.path.lstat(), os.fstat(stream.fileno())
                         store._file(named); store._file(descriptor)
                         _need(_inspection_identity(descriptor) == prior_identity and _same_named_fd(descriptor, named))
-                        _need(stream.write(line) == len(line))
+                        _need(stream.write(batch) == len(batch))
                         stream.flush()
                         os.fsync(stream.fileno())
                         actual, after, _ = store._read(stream)
-                        _need(actual == prior + line and after[-1] == outer.model_dump())
+                        _need(actual == prior + batch and after[-len(rows):] == rows)
             return
         except Exception:  # noqa: BLE001, S110 - Do not log private I/O exceptions; fail closed.
             pass

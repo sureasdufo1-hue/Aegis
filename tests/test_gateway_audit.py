@@ -144,6 +144,33 @@ def test_deleted_storage_is_not_recreated_by_request_append(tmp_path):
     assert not path.exists()
 
 
+def test_request_batch_preserves_all_phases_with_one_fsync_and_readback(tmp_path, monkeypatch):
+    path = tmp_path / "batch.jsonl"
+    sink = GatewayAuditLog(path)
+    real_fsync, calls = gateway_audit.os.fsync, []
+    def sync(fd):
+        calls.append(True)
+        return real_fsync(fd)
+    monkeypatch.setattr(gateway_audit.os, "fsync", sync)
+    events = [event(phase="RECEIVED"), event(phase="INPUT"), event(phase="FINAL")]
+    sink.append_many(events)
+    assert len(calls) == 1
+    assert [json.loads(row["detail"])["phase"] for row in read(path)] == ["RECEIVED", "INPUT", "FINAL"]
+    GatewayAuditLog(path).close()
+
+
+@pytest.mark.parametrize("kind", ["empty", "too-many", "mixed-request", "invalid-event"])
+def test_invalid_batch_never_partially_appends(tmp_path, kind):
+    path = tmp_path / "batch.jsonl"
+    sink = GatewayAuditLog(path)
+    rows = {"empty": [], "too-many": [event()] * 9,
+            "mixed-request": [event(), event(request_id=str(uuid.uuid4()))],
+            "invalid-event": [event(), event(content_bytes=True)]}[kind]
+    with pytest.raises(GatewayAuditError):
+        sink.append_many(rows)
+    assert path.read_bytes() == b""
+
+
 def test_two_processes_have_no_successful_lost_append_and_reopen_releases_lock(tmp_path):
     path = tmp_path / "gateway.jsonl";GatewayAuditLog(path).close()
     context = multiprocessing.get_context("spawn")

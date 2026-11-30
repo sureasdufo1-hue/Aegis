@@ -12,6 +12,7 @@ import hmac
 import json
 import re
 import threading
+import time
 import unicodedata
 import uuid
 from contextlib import contextmanager
@@ -225,7 +226,22 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
         try:
             if audit is None:
                 raise ValueError()
-            audit.append(event)
+            started = time.perf_counter()
+            try:
+                # CHAT has no side effects before dispatch. Keep its metadata
+                # phases together and durably commit before dispatch/final reply.
+                # Other routes and legacy sinks retain immediate append behavior.
+                if state.route_name == "CHAT" and callable(getattr(audit, "append_many", None)):
+                    pending = getattr(state, "audit_pending", [])
+                    pending.append(event)
+                    state.audit_pending = pending
+                    if phase in {"DISPATCH", "FINAL"}:
+                        audit.append_many(pending)
+                        state.audit_pending = []
+                else:
+                    audit.append(event)
+            finally:
+                state.audit_ms = getattr(state, "audit_ms", 0.0) + (time.perf_counter() - started) * 1000
         except Exception:  # noqa: BLE001 - Audit failures never permit dispatch or reflect paths.
             raise GatewayRejected("GATEWAY_AUDIT_UNAVAILABLE", 503) from None
 
@@ -274,14 +290,25 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
 
     @application.middleware("http")
     async def safe_failure_boundary(request, call_next):
+        started = time.perf_counter()
         try:
-            return await call_next(request)
+            result = await call_next(request)
         except Exception:  # noqa: BLE001 - Keep sensitive exceptions out of server error logging.
             # Do not let server error logging render a sensitive exception.
             if hasattr(request.state, "request_id"):
-                return await rejected(request, GatewayRejected("GATEWAY_REQUEST_UNAVAILABLE", 503))
-            return JSONResponse({"error": "GATEWAY_REQUEST_UNAVAILABLE"}, status_code=503,
+                result = await rejected(request, GatewayRejected("GATEWAY_REQUEST_UNAVAILABLE", 503))
+            else:
+                result = JSONResponse({"error": "GATEWAY_REQUEST_UNAVAILABLE"}, status_code=503,
                                 headers={"Cache-Control": "no-store"})
+        if getattr(request.state, "route_name", None) == "CHAT":
+            # Fixed numeric counters only; no text, identifiers, paths or keys.
+            metrics = {"gateway": (time.perf_counter() - started) * 1000}
+            for key in ("audit", "inspection", "backend"):
+                value = getattr(request.state, key + "_ms", None)
+                if value is not None:
+                    metrics[key] = value
+            result.headers["Server-Timing"] = ", ".join(f"{key};dur={value:.3f}" for key, value in metrics.items())
+        return result
 
     async def authenticate(request: Request):
         request.state.request_id = str(uuid.uuid4())
@@ -359,15 +386,20 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
         record(request, "INPUT", "ATTEMPT", "GATEWAY_BODY_PARSED")
         original = _encode({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
                             "messages": [item.model_dump() for item in body.messages]}).decode()
+        started = time.perf_counter()
         try:
             with _chat_preparation(restoration, request.state.principal,
                                    request.state.request_id, original) as prepared:
+                request.state.inspection_ms = (time.perf_counter() - started) * 1000
                 return await complete_chat(request, prepared)
         except (SecurityInspectionRejected, GatewayRejected, GatewayRestorationError,
                 GatewayAuthenticationError):
             raise
         except Exception:  # noqa: BLE001 - Scanner unavailability must fail closed.
             raise GatewayRejected("GATEWAY_INSPECTION_UNAVAILABLE", 503) from None
+        finally:
+            if not hasattr(request.state, "inspection_ms"):
+                request.state.inspection_ms = (time.perf_counter() - started) * 1000
 
     async def complete_chat(request, prepared):
         request.state.content_sha256 = prepared.input_sha256
@@ -391,6 +423,7 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
             backend_slot.release()
             raise
         request.state.backend_attempted, request.state.model_executed = True, None
+        started = time.perf_counter()
         try:
             result = await run_in_threadpool(backend.generate, prepared.value, trace_id=request.state.request_id)
         except SecurityInspectionRejected as error:
@@ -401,6 +434,7 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
         except Exception:  # noqa: BLE001 - Native/model exceptions may contain response data.
             raise GatewayRejected("GATEWAY_BACKEND_UNAVAILABLE", 503) from None
         finally:
+            request.state.backend_ms = (time.perf_counter() - started) * 1000
             backend_slot.release()
         request.state.backend_received = True
         if (type(result) is not GatewayCompletion or type(result.model_executed) is not bool or
