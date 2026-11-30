@@ -184,7 +184,7 @@ def _safe(value, maximum=2048, *, multiline=False):
 def _choices(references):
     aliases = [row["id"] for row in references]
     first = next((x for x in aliases if x.startswith("A")), None)
-    second = next((x for prefix in ("H", "D", "R", "K") for x in aliases if x.startswith(prefix)), None)
+    second = next((x for prefix in ("T", "H", "D", "R", "K") for x in aliases if x.startswith(prefix)), None)
     return ["O1", first] if first else ["O1"], ["O1", second] if second else ["O1"]
 
 
@@ -510,6 +510,7 @@ def _observation_grounding(context, references, *, policy=OBS_SOURCE_GROUNDING_V
     roles = {"SELECTED_OBSERVATION": "UNREVIEWED_OBSERVATION_NOT_COMPROMISE_PROOF",
              "REGISTERED_ASSET_CONTEXT": "REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY",
              "RELATED_HISTORICAL_CASE": "HISTORICAL_REFERENCE_NOT_CURRENT_EVENT",
+             "RELATED_REGISTERED_OBSERVATIONS": "RETAINED_OBSERVATIONS_NOT_SAME_INCIDENT_OR_CURRENT_SOURCE_PROOF",
              "REVIEWED_KNOWLEDGE": "REVIEWED_PAST_REFERENCE_NOT_CURRENT_EVENT",
              "EXTERNAL_KEV_REFERENCE": "PUBLIC_CATALOG_NOT_ASSET_IMPACT",
              "COLLECTION_TIME_HOST_OBSERVATION": "COLLECTION_TIME_NOT_EVENT_OR_CURRENT_IDENTITY"}
@@ -545,7 +546,7 @@ def evidence_question_pattern_v2(references):
     alias = next((value for value in second if value != "O1"), None)
     if alias is None:
         return QUESTION_PATTERN_V2
-    prefixes = {"R": f"과거 {alias}과 선택 O1", "H": f"수집 시점 {alias}과 사건 시점 O1",
+    prefixes = {"T": f"보존 별도 관측 {alias}과 선택 O1", "R": f"과거 {alias}과 선택 O1", "H": f"수집 시점 {alias}과 사건 시점 O1",
                 "D": f"교훈 {alias}과 선택 O1", "K": f"공개 {alias}과 O1 자산 영향"}
     _need(alias[0] in prefixes, "OBSERVATION_GROUNDING_POLICY_INVALID")
     prefix = prefixes[alias[0]]
@@ -728,10 +729,19 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
     _need(not canary or grounding_policy == OBS_SOURCE_GROUNDING_V2, "CANARY_BRIEFING_REQUIRES_COMPACT_V2")
     _need(selected["source_review"] == "NOT_VERIFIED" and selected["counts_as_accepted_alert"] is False)
     references = deepcopy(intelligence["references"])
-    _need(1 <= len(references) <= 16 and references[0]["id"] == "O1" and
+    has_retained = any(row.get("id") == "T1" and row.get("kind") == "RELATED_REGISTERED_OBSERVATIONS" for row in references)
+    if has_retained:
+        retained = intelligence.get("retained_observation_comparison")
+        _need(type(retained) is dict and retained.get("scope") == "RETAINED_REGISTERED_OBSERVATIONS_ONLY" and
+              retained.get("analyst_assessment_included") is False and retained.get("current_sources_requeried") is False and
+              next(row for row in references if row["id"] == "T1")["sha256"] == _sha(retained),
+              "RETAINED_OBSERVATION_COMPARISON_BINDING_INVALID")
+    _need(all(row.get("id") != "T1" or row.get("kind") == "RELATED_REGISTERED_OBSERVATIONS" for row in references),
+          "RETAINED_OBSERVATION_COMPARISON_BINDING_INVALID")
+    _need(1 <= len(references) <= (17 if has_retained else 16) and references[0]["id"] == "O1" and
           len({row["id"] for row in references}) == len(references))
     for ref in references:
-        _need(re.fullmatch(r"(?:O1|[ARKD][1-9][0-9]?)", ref["id"]) and
+        _need(re.fullmatch(r"(?:O1|T1|[ARKD][1-9][0-9]?)", ref["id"]) and
               re.fullmatch(r"[a-f0-9]{64}", ref["sha256"]))
         _safe(ref["label"], 1024)
     observation = {key: selected.get(key) for key in (
@@ -774,6 +784,9 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
                "reviewed_knowledge": [{key: ref[key] for key in ("id", "text", "use")} for ref in knowledge],
                "unknowns": unknowns, "reference_aliases": [{key: ref[key] for key in ("id", "kind", "label", "hash_scope")}
                                                           for ref in references]}
+    if has_retained:
+        _need(elk_source and references[[row["id"] for row in references].index("T1")]["kind"] == "RELATED_REGISTERED_OBSERVATIONS")
+        context["retained_observation_limits"] = "T1은 별도 등록 관측의 보존 선택이며 현재 원천·같은 사건·인과·침해·분석가 결론을 입증하지 않습니다."
     if elk_source:
         guidance = []
         for question in intelligence.get("next_questions", [])[:3]:

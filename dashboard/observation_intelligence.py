@@ -17,6 +17,7 @@ from dashboard.elk_observations import SCOPE as ELK_SCOPE
 from dashboard.elk_observations import validate_elk_native
 from dashboard.integrated_assets import IntegratedAssetError, canonical_sha256
 from dashboard.investigation_handoff import elk_observation_guidance
+from dashboard.investigation_timeline import retained_observation_references
 from dashboard.investigation_work import WorkUnavailable, _context, _work_id
 
 SCOPE = "OBSERVATION_INVESTIGATION_INTELLIGENCE_ONLY"
@@ -427,10 +428,26 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
                     "text": text, "reference_ids": ["O1"]} for number, text in enumerate(guidance["questions"], 1)]
                 unknowns.append({"id": "elk-rule-guidance-scope", "reference_ids": ["O1"],
                     "text": "다음 질문은 로컬 규칙 ID·Agent·level에 맞춘 조사 안내입니다. 수집 사본이 제공하지 않는 동작·서명·인증 결과·실제 영향을 확정한 분류가 아닙니다."})
+        retained = retained_observation_references(work) if elk_source else None
+        if retained is not None:
+            _need(len(references) < 17)
+            text = "별도 등록 관측의 보존 선택입니다. 현재 원천·같은 사건·인과·침해는 미확인이고 분석가 결론은 포함하지 않습니다. " + "; ".join(
+                "업무 " + row["work_id"] + " 개정 " + str(row["work_revision"]) + ", 출처 " + row["source_origin"] +
+                ", 원천 시각 " + (row["source_timestamp"] or "미제공") + ", SID/rev " +
+                str(row["metadata"].get("sid", "미제공")) + "/" + str(row["metadata"].get("rev", "미제공"))
+                for row in retained["members"])
+            _need(len(text) <= 2048)
+            references.append({"id": "T1", "kind": "RELATED_REGISTERED_OBSERVATIONS",
+                "label": "명시 저장한 관련 관측 · 현재 원천 미재조회", "sha256": canonical_sha256(retained),
+                "hash_scope": "WORK_RETAINED_OBSERVATION_COMPARISON", "text": text})
+            unknowns.append({"id": "retained-comparison-scope", "reference_ids": ["O1", "T1"],
+                "text": "T1은 저장된 선택 개정의 별도 관측입니다. 현재 원천·같은 사건·인과·침해·분석가 결론을 입증하지 않습니다."})
         binding = {"scope": SCOPE, "observation_id": context["subject_id"],
                    "observation_context_sha256": context["source_context_sha256"],
                    "observation": observation, "assets": assets, "related_cases": historical[:3],
                    "source_status": statuses, "unknowns": unknowns, "next_questions": questions, "references": references}
+        if retained is not None:
+            binding["retained_observation_comparison"] = retained
         return {"schema_version": 1, **binding, "status": "AVAILABLE" if assets else "PARTIAL",
                 "generated_at_utc": now.astimezone(UTC).isoformat().replace("+00:00", "Z"),
                 "work_id": work["work_id"], "work_revision": work["revision"],

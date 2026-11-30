@@ -227,6 +227,38 @@ def validate_stored(value, context, work_id, history):
     return json.loads(_encode(value))
 
 
+def retained_observation_references(work):
+    """Only frozen selected observations from an already validated journal row.
+
+    No current work lookup, source query, analyst prose or verdict propagation.
+    The full comparison remains in the existing journal/report, not a new store.
+    """
+    timeline = work.get("investigation_timeline")
+    if timeline is None:
+        return None
+    _need(timeline["scope"] == SCOPE and timeline["anchor_work_id"] == work["work_id"] and
+          timeline["anchor_source_context_sha256"] == work["context"]["source_context_sha256"] and
+          timeline["selection_sha256"] == _digest({k: v for k, v in timeline.items() if k != "selection_sha256"}))
+    _need(type(timeline["selected"]) is list and len(timeline["selected"]) <= MAX_SELECTED)
+    members = []
+    for row in timeline["selected"]:
+        if row["subject_type"] != "observation":
+            continue
+        _id(row["work_id"]); _sha(row["source_context_sha256"]); _sha(row["entry_sha256"])
+        _need(type(row["work_revision"]) is int and row["work_revision"] >= 1 and
+              row["origin"] in {"measured", "unverified", "synthetic"} and
+              row["source_origin"] in {"HISTORICAL_MEASURED", "NOT_VERIFIED", "SYNTHETIC", "MIXED"})
+        members.append({**{k: row[k] for k in ("work_id", "work_revision", "entry_sha256", "source_context_sha256",
+            "subject_id", "origin", "source_origin", "source_timestamp", "manager_timestamp")},
+            "metadata": {k: v for k, v in row["metadata"].items() if k in {
+                "source_scope", "agent_id", "rule_id", "sid", "rev", "src_ip", "dst_ip", "src_port", "dst_port", "protocol"}},
+            "current_source_status": "NOT_RECHECKED", "same_incident": "NOT_ESTABLISHED"})
+    if not members:
+        return None
+    return {"scope": "RETAINED_REGISTERED_OBSERVATIONS_ONLY", "selection_sha256": timeline["selection_sha256"],
+            "members": members, "analyst_assessment_included": False, "current_sources_requeried": False}
+
+
 def _view_item(item, latest, source_bindings, *, rechecked):
     current = latest.get(item["work_id"])
     revision_status = ("UNAVAILABLE" if current is None else "CURRENT" if

@@ -4552,6 +4552,13 @@
                 node("p", {text: `${row.timestamp} · SID ${row.sid} / rev ${row.rev ?? "미제공"} · ${row.src_port ?? "?"} → ${row.dst_port ?? "?"}`}),
                 node("p", {text: `원 레코드 SHA-256: ${row.source_record_sha256}`}),
                 node("button", {type: "button", className: "ed-button", "data-work-register-observation": id, text: "이 원관측 조사 접수"})));});
+            const status = state.elkLogs.workStatus, view = state.elkLogs;
+            if (elkSelectionFresh() && status?.summary && !status.loading && !status.error && status.selectionEpoch === view.epoch && status.expiryEpoch === view.expiryEpoch && status.workListEpoch === state.work.listEpoch) {
+                const matched = status.summary.matches.filter(match => group.member_observation_ids.includes(match.subject_id));
+                matched.forEach(match => card.append(node("button", {type: "button", className: "ed-button", "data-work-action": "open", "data-work-id": match.work_id,
+                    text: `등록 업무·비교 열기 · ${match.work_id} · 개정 ${match.revision}`})));
+            }
+            card.append(node("p", {text: "각 원관측을 명시 등록한 뒤 조사 타임라인에서 비교 업무를 선택·저장하세요. 저장한 개정만 보고서와 AI 준비 근거에 연결하며 자동 접수·같은 사건 확정은 없습니다."}));
             panel.append(card);
         });
         if (value.excluded.length) panel.append(node("details", {}, node("summary", {text: "묶음 제외 사유"}), ...value.excluded.map(row => node("p", {text: `${row.observation_id} · ${row.reason_code}`}))));
@@ -5142,12 +5149,13 @@
             Array.isArray(data.references) && data.references.length > 0 && data.references.length <= 32 &&
             Array.isArray(data.source_status) && data.source_status.length <= 64 && Array.isArray(data.unknowns) && data.unknowns.length <= 16 &&
             Array.isArray(data.next_questions) && data.next_questions.length <= 8);
-        const references = new Map(), kinds = ["SELECTED_OBSERVATION", "REGISTERED_ASSET_CONTEXT", "RELATED_HISTORICAL_CASE", "EXTERNAL_KEV_REFERENCE"];
+        const references = new Map(), kinds = ["SELECTED_OBSERVATION", "REGISTERED_ASSET_CONTEXT", "RELATED_HISTORICAL_CASE", "EXTERNAL_KEV_REFERENCE", "RELATED_REGISTERED_OBSERVATIONS"];
         data.references.forEach(ref => {
-            requireValue(isObject(ref) && /^(?:O1|[ARK][1-9][0-9]?)$/.test(ref.id) && !references.has(ref.id) &&
+            requireValue(isObject(ref) && /^(?:O1|T1|[ARK][1-9][0-9]?)$/.test(ref.id) && !references.has(ref.id) &&
                 kinds.includes(ref.kind) && isText(ref.label, 256) && ref.label.length > 0 && HASH.test(ref.sha256) &&
                 isText(ref.hash_scope, 128) && ref.hash_scope.length > 0 && isText(ref.text, 2048));
             if (ref.kind === "SELECTED_OBSERVATION") requireValue(ref.id === "O1");
+            if (ref.id === "T1" || ref.kind === "RELATED_REGISTERED_OBSERVATIONS") requireValue(ref.id === "T1" && ref.kind === "RELATED_REGISTERED_OBSERVATIONS");
             references.set(ref.id, ref);
         });
         requireValue(references.get("O1")?.kind === "SELECTED_OBSERVATION");
@@ -5172,7 +5180,7 @@
                     [true, false, null].includes(observation.model_executed) &&
                     Date.parse(observation.manager_timestamp) === Date.parse(native.manager_timestamp) :
                 ["index", "document_id", "manager_alert_id"].every(key => isText(observation[key], 512) && observation[key].length > 0 && observation[key] === native[key])) &&
-            (observation.timestamp === null || isTime(observation.timestamp)) && (observation.manager_timestamp === null || (elk ? isElkTime(observation.manager_timestamp) : isTime(observation.manager_timestamp))) &&
+            (observation.timestamp === null || (elk ? isElkTime(observation.timestamp) : isTime(observation.timestamp))) && (observation.manager_timestamp === null || (elk ? isElkTime(observation.manager_timestamp) : isTime(observation.manager_timestamp))) &&
             isTime(observation.received_at_utc) && observation.source_review === "NOT_VERIFIED" && observation.counts_as_accepted_alert === false &&
             observation.incident_verdict === "UNRESOLVED" && typeof observation.signature_withheld === "boolean" &&
             (!observation.signature_withheld || observation.signature === null) && nullable(observation.signature, 2048) &&
@@ -5207,6 +5215,18 @@
                 item.scope === "HISTORICAL_REFERENCE_NOT_CURRENT_ATTRIBUTION" && Array.isArray(item.asset_ids) && item.asset_ids.length <= 8 && item.asset_ids.every(id => ASSET_ID.test(id)));
             refs(item.reference_ids);
         });
+        if (data.retained_observation_comparison !== undefined) {
+            const comparison = data.retained_observation_comparison, stored = row.investigation_timeline;
+            requireValue(isObject(comparison) && comparison.scope === "RETAINED_REGISTERED_OBSERVATIONS_ONLY" && references.get("T1")?.kind === "RELATED_REGISTERED_OBSERVATIONS" &&
+                isObject(stored) && comparison.selection_sha256 === stored.selection_sha256 && HASH.test(comparison.selection_sha256) &&
+                comparison.analyst_assessment_included === false && comparison.current_sources_requeried === false && Array.isArray(comparison.members) && comparison.members.length >= 1 && comparison.members.length <= 8);
+            const seen = new Set(); comparison.members.forEach(member => {
+                const source = stored.selected.find(item => item.work_id === member.work_id);
+                requireValue(source && source.subject_type === "observation" && !seen.has(member.work_id) && member.current_source_status === "NOT_RECHECKED" && member.same_incident === "NOT_ESTABLISHED" &&
+                    ["work_id", "work_revision", "entry_sha256", "source_context_sha256", "subject_id", "origin", "source_origin", "source_timestamp", "manager_timestamp"].every(key => source[key] === member[key]) &&
+                    isObject(member.metadata) && Object.entries(member.metadata).every(([key, value]) => ["source_scope", "agent_id", "rule_id", "sid", "rev", "src_ip", "dst_ip", "src_port", "dst_port", "protocol"].includes(key) && value === source.metadata[key]));seen.add(member.work_id);
+            });
+        } else requireValue(!references.has("T1"));
         data.source_status.forEach(item => requireValue(isObject(item) && ["OBSERVATION", "ASSET_BINDING", "VULNERABILITY", "KEV", "RELATED_CASES"].includes(item.source) &&
             (item.asset_id === null || ASSET_ID.test(item.asset_id)) && ["AVAILABLE", "SOURCE_NOT_PROVIDED", "UNAVAILABLE"].includes(item.status) && isText(item.reason, 256)));
         [...data.unknowns, ...data.next_questions].forEach(item => { requireValue(isObject(item) && isText(item.id, 64) && isText(item.text, 1024)); refs(item.reference_ids, false); });
@@ -5343,7 +5363,7 @@
             isObject(briefing) && isText(briefing.summary, 1000) && briefing.summary.trim().length >= 12 && Array.isArray(draft.references) &&
             draft.references.length > 0 && draft.references.length <= 34 && typeof draft.review_writable === "boolean" && draft.review_writable === data.review_writable);
         draft.references.forEach(ref => {
-            requireValue(isObject(ref) && /^(?:O1|[ARK][1-9][0-9]?|D[12]|H1)$/.test(ref.id) && !references.has(ref.id) && isText(ref.label, 1024) &&
+            requireValue(isObject(ref) && /^(?:O1|T1|[ARK][1-9][0-9]?|D[12]|H1)$/.test(ref.id) && !references.has(ref.id) && isText(ref.label, 1024) &&
                 HASH.test(ref.sha256) && isText(ref.hash_scope, 128) && (ref.text === undefined || isText(ref.text, 2400)));
             const original = intelligence.referenceMap.get(ref.id);
             if (original) requireValue(Object.keys(ref).length === Object.keys(original).length && Object.entries(original).every(([key, value]) => ref[key] === value));
@@ -5385,7 +5405,7 @@
         if (v2Grounding) {
             const aliases = draft.references.map(ref => ref.id);
             const first = aliases.find(id => id.startsWith("A"));
-            const second = ["H", "D", "R", "K"].map(prefix => aliases.find(id => id.startsWith(prefix))).find(Boolean);
+            const second = ["T", "H", "D", "R", "K"].map(prefix => aliases.find(id => id.startsWith(prefix))).find(Boolean);
             const included = new Set(["O1", first, second, ...aliases.filter(id => /^D[12]$/.test(id))].filter(Boolean));
             const expectedIncluded = aliases.filter(id => included.has(id)), expectedOmitted = aliases.filter(id => !included.has(id));
             for (const scope of [draft.context_summary.input_reference_scope, draft.model_info.input_reference_scope]) requireValue(
@@ -5571,6 +5591,13 @@
         target.append(node("p", {className: "iw-caption", text: `${data.status === "PARTIAL" ? "일부 맥락 미확인" : "제공된 맥락 조회됨"} · 개정 ${data.work_revision} · 조회 ${formattedTime(data.generated_at_utc)} KST · 원천 NOT_VERIFIED / 판정 UNRESOLVED`}),
             node("p", {className: "iw-caption", text: `${data.observation.synthetic_marker_present === true ? "합성 표식 있음" : data.observation.synthetic_marker_present === false ? "합성 표식 미관찰 · 실측 미확인" : "합성 표식 관측 미제공"} · ${data.observation.unknown_marker_present === true ? "미확인 표식 있음" : "원천 미검토"}`}),
             node("p", {className: "artifact-hash", text: `보존 맥락 ${data.observation_context_sha256} · 인텔리전스 맥락 ${data.context_sha256}`}));
+        if (data.retained_observation_comparison) {
+            const comparison = data.retained_observation_comparison;
+            target.append(node("h4", {text: "명시 저장한 관련 관측"}), node("p", {text: "T1 · 선택 당시 개정과 원천 해시입니다. 현재 재조회·같은 사건·인과·침해·분석가 결론은 포함하지 않습니다."}));
+            comparison.members.forEach(member => target.append(node("p", {text: `업무 ${member.work_id} · 보존 개정 ${member.work_revision} · ${member.source_timestamp ?? "원천 시각 미제공"} · ${member.source_origin}`}),
+                node("p", {className: "artifact-hash", text: `보존 원천 맥락 ${member.source_context_sha256}`}),
+                node("button", {type: "button", className: "iw-button", "data-work-action": "open", "data-work-id": member.work_id, text: "관련 업무 현재 기록 열기"})));
+        }
         if (data.observation.source_scope === "RETAINED_GATEWAY_CANARY_METADATA_ONLY") target.append(node("p", {className: "iw-caption", text:
             `Canary 출력 경계 · ${data.observation.signature} · SHA-256 ${data.observation.canary_sha256}. 모델 실행 감사 기록 ${data.observation.model_executed === true ? "true" : data.observation.model_executed === false ? "false" : "미제공"}. Agent·주소를 추정하지 않았으며 실제 비밀 유출·침해·현재 모델 상태·조치 승인과 별개입니다.`}));
         if (data.observation.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY") target.append(node("p", {className: "iw-caption", text:
@@ -5767,7 +5794,7 @@
             ["CURRENT", "REVISION_CHANGED", "UNAVAILABLE"].includes(item.selection_revision_status) &&
             (item.current_work_revision === null || Number.isSafeInteger(item.current_work_revision) && item.current_work_revision > 0) &&
             typeof item.evidence_refs_truncated === "boolean" && (item.note === null || isText(item.note, 1000)) && isObject(item.metadata));
-        for (const key of ["observed_at", "source_timestamp", "manager_timestamp", "received_at_utc"]) requireValue(item[key] === null || isTime(item[key]));
+        for (const key of ["observed_at", "source_timestamp", "manager_timestamp", "received_at_utc"]) requireValue(item[key] === null || (item.metadata.source_scope === ELK_SCOPE ? isElkTime(item[key]) : isTime(item[key])));
         for (const key of ["source_verdict", "classification_verdict"]) requireValue(item[key] === null || isText(item[key], 256));
         workRefs(item.evidence_refs); requireValue(item.evidence_refs.length <= 16);
         requireValue(Object.keys(item.metadata).length <= TIMELINE_METADATA.size);

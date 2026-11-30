@@ -14,6 +14,17 @@ def append_observation_intelligence(markdown, intelligence):
                       "- 현재 신원·영향: 미확인", ""])
     if not intelligence["assets"]:
         lines.extend(["명시적으로 연결된 자산 후보를 확인하지 못했습니다.", ""])
+    if intelligence.get("retained_observation_comparison") is not None:
+        comparison = intelligence["retained_observation_comparison"]
+        lines.extend(["### 명시 저장한 관련 관측 · T1", "",
+            "선택 당시 개정입니다. 현재 원천·같은 사건·인과·침해·분석가 결론·AI 채택을 입증하지 않습니다.",
+            "보존 선택 SHA-256: " + comparison["selection_sha256"], ""])
+        for member in comparison["members"]:
+            lines.extend(["- 업무 " + member["work_id"] + " / 보존 개정 " + str(member["work_revision"]) +
+                " / 출처 " + _md(member["source_origin"]) + " / 원천 시각 " + _md(member["source_timestamp"] or "미제공"),
+                "  - 보존 원천 맥락 SHA-256: " + member["source_context_sha256"],
+                "  - 보존 업무 entry SHA-256: " + member["entry_sha256"]])
+        lines.append("")
     lines.extend(["### 관련 보존 사례", ""])
     for case in intelligence["related_cases"]:
         lines.append("- " + _md(case["case_id"] + " · " + case["title"] + " · " + case["observed_at"]) +
