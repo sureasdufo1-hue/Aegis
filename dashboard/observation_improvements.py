@@ -360,6 +360,13 @@ class ObservationImprovementService:
                                           "부족한 항목은 미확인으로 남긴다. 이는 향후 기준이며 개선 성공이나 운영 적용의 실측 결과가 아니다.",
                        "actions_created": 0, "approval_requests": [], "case_verdict_changed": False,
                        "knowledge_promoted": False, "counts_as_accepted_alert": False, "incident_verdict": "UNRESOLVED"}
+            if work["context"]["native_facts"].get("canary_sha256") is not None:
+                payload.update(
+                    lesson="요청별 합성 Canary 출력 경계의 검사 분류와 실제 비밀 유출·서비스 침해의 근거를 구분한다.",
+                    proposed_change="고정 조사 보충 절차에 이 업무의 채택 질문·저장 답·O1 인용을 연결한다. "
+                        "Canary 해시·Manager 기록·모델 실행 감사 주장의 범위를 설명하고, 별도 HTTP 응답·실행 영수증·실제 영향 근거가 없으면 미확인으로 남긴다.",
+                    expected_result="후속 조사에서 같은 요청의 출력 경계 검사와 실제 비밀 노출 여부를 별도로 판단한다. "
+                        "자산·주소·제품/버전을 추정하지 않는다. 문서 개선 제안이며 탐지 변경·지식 승격·운영 적용·재시험 성공이 아니다.")
             self.store.create(payload)
             after = self.get(work_id)
             if (after["work_revision"] != expected_revision or after["basis_sha256"] != basis_sha256 or

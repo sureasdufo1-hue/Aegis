@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "scope": "RETAINED_CANARY_ANSWERS_PROPOSAL_REPORT_ONLY",
+  "result": "PASS",
+  "acceptance_scope": "ANSWER_PERSISTENCE_CURRENT_PROPOSAL_AND_REPORT_NOT_REAL_SECRET_OR_COMPROMISE_PROOF",
+  "work_id": "4530f2e9-048a-41b8-9db6-fddf3fb061f5",
+  "work_revision": 2,
+  "work_status": "NEW",
+  "source_origin": "NOT_VERIFIED",
+  "incident_verdict": "UNRESOLVED",
+  "source_context_sha256": "a562061d577edc2c08f3bb7ff4597b23322e6b1f48a0394722928bbd1cebe906",
+  "question_basis_sha256": "fe110f0f778a31f4582e7bf792e6db4695ac109a6df1a2724e999eb83ca2093b",
+  "briefing_draft_sha256": "ba07461068f4c990aa64b672edc7d01c1a0336cc401fca91b5eb82706cd8f99a",
+  "review_id": "ce85bb46-230b-45f3-9520-8178b2cec24e",
+  "principal_trust": "LOCAL_SELF_REPORTED",
+  "answers": [
+    {
+      "answer": "보존 O1에는 AI_DECEPTION_CANARY_LEAK 분류, Wazuh 규칙 100136과 level10, Manager 경보 1796044330.145955 및 수신 시각 2026-11-30T13:12:10.488+0000, 요청별 합성 경계 표식 SHA-256과 모델 실행 감사 기록 true가 있습니다. 이는 보존된 미검토 감사 metadata의 내용입니다. 원천 발생 시각·Agent·주소·HTTP 결과는 제공되지 않았으며 현재 모델 실행·실제 비밀 유출·침해를 증명하지 않습니다. 원천 NOT_VERIFIED와 침해 UNRESOLVED를 유지합니다.",
+      "answer_evidence_refs": [
+        "O1"
+      ],
+      "evidence_refs": [
+        "O1"
+      ],
+      "question": "보존된 Canary 출력 경계와 감사 메타데이터는 어떤 정보를 제공하고 있습니까?",
+      "question_id": "f9ac276a5f926748656e058e5568e5ab311948708c41ac2946ed44028787ebff",
+      "reason": "Canary 출력 경계와 감사 메타데이터의 내용을 확인합니다.",
+      "status": "EVIDENCE_RECORDED"
+    },
+    {
+      "answer": "이 O1 metadata만으로 실제 비밀 유출이나 서비스 침해를 입증할 수 없습니다. Canary는 합성 경계 표식이며 LEAK는 출력 검사 분류입니다. 실제 비밀의 존재·노출 범위·클라이언트 수신·서비스 영향은 미확인입니다. 같은 요청의 HTTP 응답·클라이언트 미노출 기록·실행 영수증 및 실제 영향 자료가 별도로 필요합니다. 보존 실행 감사 true를 현재 실행 증명으로 옮기지 않으며 자산·주소를 추정하지 않습니다.",
+      "answer_evidence_refs": [
+        "O1"
+      ],
+      "evidence_refs": [
+        "O1"
+      ],
+      "question": "보존된 Canary 출력 경계 metadata는 실제 비밀 유출이나 서비스 침해를 증명할 수 있습니까?",
+      "question_id": "96f5b4bb3185940dca967b805cd28cce033918259dc3fed688111cd5b97e1b9f",
+      "reason": "실제 비밀 유출과 서비스 침해 여부를 확인합니다.",
+      "status": "UNKNOWN"
+    }
+  ],
+  "candidate": {
+    "candidate_id": "6a3367fb1fac0c3fb506d4b54868022b33baa0e68656e806a2fcef1c7e743f6e",
+    "basis_sha256": "e0c53b1fa33020a6fd4d05c73fa623c0ff01c6f912fa350e7e20c2ca361c3b91",
+    "answers_sha256": "29c6292c15222cdaa942125636f8fa3fd07eef65867b5a3957ac7b2d96660456",
+    "kind": "PLAYBOOK_UPDATE",
+    "status": "PROPOSAL_ONLY",
+    "applied": false,
+    "lesson": "요청별 합성 Canary 출력 경계의 검사 분류와 실제 비밀 유출·서비스 침해의 근거를 구분한다.",
+    "proposed_change": "고정 조사 보충 절차에 이 업무의 채택 질문·저장 답·O1 인용을 연결한다. Canary 해시·Manager 기록·모델 실행 감사 주장의 범위를 설명하고, 별도 HTTP 응답·실행 영수증·실제 영향 근거가 없으면 미확인으로 남긴다.",
+    "expected_result": "후속 조사에서 같은 요청의 출력 경계 검사와 실제 비밀 노출 여부를 별도로 판단한다. 자산·주소·제품/버전을 추정하지 않는다. 문서 개선 제안이며 탐지 변경·지식 승격·운영 적용·재시험 성공이 아니다.",
+    "playbook": {
+      "path": "playbooks/supplements/04_observation_reviewed_followup_2026-11-28.md",
+      "route_id": "04-observation-reviewed-followup",
+      "sha256": "6a892e30af61ac9a54caffd229cc888b4bb17df09132e927a321752ec30a9ba6"
+    },
+    "actions_created": 0,
+    "approval_requests": [],
+    "knowledge_promoted": false,
+    "case_verdict_changed": false
+  },
+  "candidate_binding_status": "CURRENT",
+  "report": {
+    "bytes": 19437,
+    "sha256": "1ecfc4859faee865149c26378219ccc0e95c94024f83ff0f35d6ffdac9a72f7d",
+    "candidate_present": true,
+    "unknown_present": true,
+    "applied_false_present": true
+  },
+  "local_tests": {
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "ruff": "PASS"
+  },
+  "journal": {
+    "prior_records": 55,
+    "current_records": 56,
+    "previous_prefix_unchanged": true,
+    "appended_work_id": "4530f2e9-048a-41b8-9db6-fddf3fb061f5",
+    "baseline_source": "PREVIOUS_VERIFIED_55_RECORD_BACKUP_MATCHED_TO_CURRENT_PREFIX"
+  },
+  "prior_draft_and_review_files_byte_unchanged": true,
+  "prior_candidates_byte_unchanged": true,
+  "registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "model_generate_requests": 0,
+  "model_requested": false,
+  "elk_running": false,
+  "actions_created": 0,
+  "approval_requests": [],
+  "limitations": [
+    "SOURCE_NOT_VERIFIED_IMPACT_UNKNOWN",
+    "EVIDENCE_RECORDED_IS_NOT_TEST_PASS",
+    "PROPOSAL_NOT_PLAYBOOK_APPLICATION_OR_TUNING_PASS",
+    "PREVIOUS_NATIVE_FAILURES_AND_REJECTION_PRESERVED",
+    "NO_NEW_MODEL_INFERENCE",
+    "NO_ELK_LOAD_OR_LIVE_PIPELINE_ACCEPTANCE",
+    "NO_TRACK_A_DEPLOYMENT"
+  ]
+}
