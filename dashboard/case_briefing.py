@@ -443,6 +443,8 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
             lines.extend(["- 조사 대상: " + _md(target_description(row["target"]))])
         lines.extend(["- " + _md(row["question"]), "  - 이유: " + _md(row["reason"]),
                       "  - 근거: " + _md(", ".join(row["evidence_refs"]))])
+    if info.get("question_input_scope") == "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT":
+        lines.extend(["", "질문 작성에는 대상 역할을 전송했고 실제 주소·과거 사건 고유 ID 텍스트는 생략했습니다. 표시 주소와 요약은 원천에서 정리한 정보이며 모델이 직접 확인한 값이 아닙니다."])
     if info.get("input_masking") is not None:
         masking = validate_masking_metadata({"ai_input_masking": info["input_masking"]})
         masking_scope = (f"전송 준비의 개인정보 {masking['request_pii_count']}개 위치를 토큰으로 가렸습니다. "

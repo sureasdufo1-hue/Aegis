@@ -245,7 +245,15 @@ def test_elk_followup_and_intelligence_use_catalog_questions_without_inventing_f
     assert prompt["facts"]["observation"]["elk_ingested_at"] == "2026-11-29T11:59:59Z"
     assert prompt["facts"]["observation"]["timestamp"] is None
     assert prompt["investigation_guidance"]["scope"] == "LOCAL_RULE_CATALOG_GUIDANCE_NOT_EVENT_CLASSIFICATION"
-    assert len(prompt["investigation_guidance"]["questions"]) == len(intel["next_questions"])
+    if kind == "security-observation":
+        assert prompt["investigation_guidance"]["projection"] == "SLOT_PURPOSES_NOT_UI_QUESTION_TEXT"
+        assert "questions" not in prompt["investigation_guidance"]
+        assert set(prompt["question_focus"]) == {"scope", "context_question", "evidence_question"}
+        assert prompt["question_focus"]["scope"] == "INVESTIGATION_CRITERIA_NOT_OBSERVED_FACTS"
+        assert prompt["question_focus"]["context_question"]["comparison_dimensions"]
+        assert prepared["context"]["investigation_guidance"]["questions"]
+    else:
+        assert len(prompt["investigation_guidance"]["questions"]) == len(intel["next_questions"])
     assert work == before and len(transport.calls) == calls
 
 
@@ -274,6 +282,7 @@ def test_generic_sensor_guidance_is_not_a_ua_or_attack_classification(reader):
 
 @pytest.mark.parametrize("with_candidate", [False, True])
 def test_generic_sensor_questions_use_natural_korean_without_losing_source_guards(reader, tmp_path, with_candidate):
+    import json
     import re
 
     from test_observation_intelligence import asset, case
@@ -284,6 +293,7 @@ def test_generic_sensor_questions_use_natural_korean_without_losing_source_guard
         ObservationQuestionInvalid,
         _choices,
         _generation_contract,
+        _generation_payload,
         _project_target_questions,
         _security_question_targets,
         _v2_question,
@@ -305,6 +315,12 @@ def test_generic_sensor_questions_use_natural_korean_without_losing_source_guard
     question = ("목적 IP와 등록 자산 후보의 연결을 확인할 자료는 무엇인가요?" if with_candidate else
                 "이 관측의 원천 기록을 확인할 자료는 무엇인가요?")
     targets = _security_question_targets(prepared)
+    payload = _generation_payload(prepared, "SYNTHETIC_NO_MODEL_CALL")
+    prompt = json.loads(payload["prompt"])
+    assert prompt["question_input_scope"] == "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT"
+    assert "10.77.30.20" not in payload["prompt"] and "old-web-one" not in payload["prompt"]
+    assert prepared["context"]["selected_observation"]["dst_ip"] == "10.77.30.20"
+    assert all(set(target) == {"id", "label", "role"} for rows in prompt["question_targets"].values() for target in rows)
     row = {"question": question, "reason": "관측의 근거와 미확인 범위를 구분합니다.", "evidence_refs": first,
            "target": targets["context_question"][0]}
     assert row["target"]["reference_sha256s"] == {ref["id"]: ref["sha256"] for ref in prepared["references"] if ref["id"] in first}
@@ -341,6 +357,11 @@ def test_generic_sensor_questions_use_natural_korean_without_losing_source_guard
                     {**row, "question": "원천 기록을 확인하고 방화벽을 변경해 주세요?"}]:
         with pytest.raises(ObservationQuestionInvalid):
             _v2_question(invalid, first, prepared, slot="CONTEXT_QUESTION")
+    # These are valid investigative questions without the old noun/verb list.
+    # Source binding, non-action scope and later explicit review remain separate.
+    for natural_question in ["등록 자산 후보와 관측의 연결을 확인할 수 있나요?",
+                             "이 관측의 원천 자료는 무엇인가요?"]:
+        _v2_question({**row, "question": natural_question}, first, prepared, slot="CONTEXT_QUESTION")
     if with_candidate:
         pattern = schema["properties"]["context_question"]["properties"]["question"]["pattern"]
         natural = "등록 자산 후보와 관측의 연결을 확인할 자료는 무엇인가요?"

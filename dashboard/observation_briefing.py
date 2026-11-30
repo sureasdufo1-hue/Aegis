@@ -56,6 +56,9 @@ from dashboard.case_briefing import (
 )
 
 MAX_CACHE_BYTES = 256 * 1024
+# Durable ordering is not a lifetime model budget. Explicit CLI-owned request
+# budgets remain authoritative across regenerations of changed inputs.
+MAX_CACHE_SEQUENCE = 2**53 - 1
 _UNSET = object()
 KNOWLEDGE_SCOPE = "EXPLICIT_OBSERVATION_KNOWLEDGE_SELECTION_ONLY"
 
@@ -134,7 +137,7 @@ class _DraftCache:
             return None
         _need(type(state) is dict and set(state) == {"schema_version", "work_id", "sequence", "status", "draft_sha256"} and
               type(state["schema_version"]) is int and state["schema_version"] == 1 and state["work_id"] == self.work_id and
-              type(state["sequence"]) is int and 1 <= state["sequence"] <= 8 and
+              type(state["sequence"]) is int and 1 <= state["sequence"] <= MAX_CACHE_SEQUENCE and
               state["status"] in {"GENERATING", "FAILED", "DRAFT"} and
               (state["status"] == "DRAFT" or state["draft_sha256"] is None), "OBSERVATION_CACHE_STATE_INVALID")
         return state
@@ -142,7 +145,7 @@ class _DraftCache:
     def begin(self):
         state = self._state()
         sequence = state["sequence"] + 1 if state is not None else 1
-        _need(type(sequence) is int and 1 <= sequence <= 8, "OBSERVATION_CACHE_ATTEMPT_LIMIT")
+        _need(type(sequence) is int and 1 <= sequence <= MAX_CACHE_SEQUENCE, "OBSERVATION_CACHE_SEQUENCE_LIMIT")
         value = {"schema_version": 1, "work_id": self.work_id, "sequence": sequence, "status": "GENERATING", "draft_sha256": None}
         self._write(self.state, value)
         return value
@@ -263,6 +266,8 @@ class ObservationBriefingService(CaseBriefingService):
                            questions_method="MODEL_GENERATED_READ_ONLY_QUESTIONS")
         if policy == OBS_SOURCE_GROUNDING_V2:
             summary["input_reference_scope"] = v2_input_reference_scope(prepared["references"])
+        if result.get("model_info", {}).get("question_input_scope") == "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT":
+            summary["question_input_scope"] = "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT"
         return {"kind": "AI_OBSERVATION_INVESTIGATION_BRIEFING", "source_origin": "NOT_VERIFIED",
                 "work_id": self.work_id, "source_context_sha256": prepared["source_context_sha256"],
                 "intelligence_context_sha256": prepared["intelligence_context_sha256"],

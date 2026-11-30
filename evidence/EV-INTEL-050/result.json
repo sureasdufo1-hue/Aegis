@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-050",
+  "scope": "QUESTION_INPUT_AND_CACHE_FIX_WITH_NATIVE_REJECTIONS_NOT_RELEASE_ACCEPTANCE",
+  "result": "FAIL",
+  "regression": {
+    "result": "PASS",
+    "unique_tests": 164,
+    "synthetic_only": true,
+    "existing_deprecation_warnings": 1,
+    "output_sha256": "3693f0d0bcefcccd3bb262fa7291516f5c9d1ec7c6733681b4d0583033c291e7"
+  },
+  "native_attempts": [
+    {
+      "label": "FOCUS_WITH_LEXICAL_CHECK",
+      "http_status": 503,
+      "elapsed_seconds": 136.821,
+      "requests": 1,
+      "diagnostic": {
+        "schema_version": 1,
+        "scope": "OBSERVATION_QUESTION_VALIDATION_ONLY",
+        "question_slot": "EVIDENCE_QUESTION",
+        "reason_code": "READ_MATERIAL_MISSING"
+      },
+      "lifetime_result": "PASS",
+      "lifetime_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "started_at_utc": "2026-11-30T20:18:18.417194+00:00",
+      "finished_at_utc": "2026-11-30T20:21:59.532121+00:00",
+      "runner_exit_code": 0,
+      "model_process_exit_code": 1,
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "receipt_sha256": "0c5c6062b1a38b11d8c5ecf398aa39c909767cd1f401983fe0153234901ae968"
+    },
+    {
+      "label": "SEMANTIC_ACCEPTANCE",
+      "http_status": 200,
+      "elapsed_seconds": 121.228,
+      "requests": 1,
+      "diagnostic": null,
+      "lifetime_result": "PASS",
+      "lifetime_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "started_at_utc": "2026-11-30T20:23:12.880423+00:00",
+      "finished_at_utc": "2026-11-30T20:26:43.725718+00:00",
+      "runner_exit_code": 0,
+      "model_process_exit_code": 1,
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "receipt_sha256": "823b02cd793a1ae5398802d1383928c3c62851bc4fc19cbb3a4a537e89ff687d",
+      "draft_sha256": "d2a1836e01e788e9cf0eac46b4bf270a0ae75a356c080a9b300777650e041341",
+      "input_sha256": "9f53d8c94a5aa02828fec742be95a7c0b748fcbe601e5023f482bf227aea5024",
+      "review_status": "REJECTED",
+      "principal_trust": "LOCAL_SELF_REPORTED"
+    },
+    {
+      "label": "CACHE_LIMIT_PRE_DISPATCH",
+      "http_status": 503,
+      "elapsed_seconds": 0.978,
+      "requests": 0,
+      "diagnostic": null,
+      "lifetime_result": "PASS",
+      "lifetime_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "started_at_utc": "2026-11-30T20:28:42.346814+00:00",
+      "finished_at_utc": "2026-11-30T20:30:23.613030+00:00",
+      "runner_exit_code": 0,
+      "model_process_exit_code": 1,
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "receipt_sha256": "fdb7cccb0b33e05514216fe9b63037ccb2b3c13cd084259d3f38412439406185"
+    },
+    {
+      "label": "ROLE_ONLY_INPUT",
+      "http_status": 200,
+      "elapsed_seconds": 105.597,
+      "requests": 1,
+      "diagnostic": null,
+      "lifetime_result": "PASS",
+      "lifetime_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "started_at_utc": "2026-11-30T20:31:42.867637+00:00",
+      "finished_at_utc": "2026-11-30T20:35:19.660161+00:00",
+      "runner_exit_code": 0,
+      "model_process_exit_code": 1,
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "receipt_sha256": "2a6e36e7346561bb49b2012017169831807ff3d74ca102ae0815cad71f0d0b8f",
+      "draft_sha256": "10e00d217de8798b1a2cdb421939e6daf60f1e4db217a7413ade4f6d54d9a185",
+      "input_sha256": "7510a6552c72f5572d0cdabc79f567147c00e84ab54450e8fc3d9ae0d48c16f9",
+      "review_status": "REJECTED",
+      "principal_trust": "LOCAL_SELF_REPORTED"
+    },
+    {
+      "label": "COMPARISON_DIMENSIONS",
+      "http_status": 200,
+      "elapsed_seconds": 118.281,
+      "requests": 1,
+      "diagnostic": null,
+      "lifetime_result": "PASS",
+      "lifetime_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "started_at_utc": "2026-11-30T20:36:25.321010+00:00",
+      "finished_at_utc": "2026-11-30T20:40:04.235978+00:00",
+      "runner_exit_code": 0,
+      "model_process_exit_code": 1,
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "receipt_sha256": "fa067cce40a948c85cf97249eba1ac4b13205dd36aea3b67fd18dd4e7f6233d3",
+      "draft_sha256": "6a27d2ebc24c12128f8d3f193e143de40cd5ae5d86af89b32b808e3848b352df",
+      "input_sha256": "a0736cdea807ffe119608ac0bd8e072df7461886341ae73c887d573f73d19ba7",
+      "review_status": "REJECTED",
+      "principal_trust": "LOCAL_SELF_REPORTED"
+    }
+  ],
+  "prior_failures_preserved": [
+    "EV-INTEL-047",
+    "EV-INTEL-048",
+    "EV-INTEL-049"
+  ],
+  "new_local_reviews": 3,
+  "review_decisions": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "new_source_or_action_approvals": 0,
+  "work_journal": {
+    "before_sha256": "3bad49b4a830fff458de53599df99d423a8665157cd3e9b16bdf6aa7f728aec6",
+    "after_sha256": "3bad49b4a830fff458de53599df99d423a8665157cd3e9b16bdf6aa7f728aec6",
+    "byte_identical": true,
+    "records": 77
+  },
+  "ui_report": {
+    "method": "CUA_DOM_AND_REAL_BROWSER_DOWNLOAD",
+    "screenshot_saved": false,
+    "sha256": "ad6c75f1062f6236ca80612d5be7144ff15398ba967ddd0f60965de8e8d163c6",
+    "bytes": 19348,
+    "checks": {
+      "reject": true,
+      "draft": true,
+      "source_scope": true,
+      "targets": true,
+      "questions": true
+    },
+    "same_as_api_report_sha256": true
+  },
+  "last_checklist_status": "NOT_SUPPORTED",
+  "preservation": {
+    "recovery_files": 5,
+    "immutable_prior_drafts_byte_identical": true,
+    "prior_review_records_unchanged": 3,
+    "added_review_records_after_recovery": 2,
+    "cache_sequence_before": 8,
+    "cache_sequence_after": 10
+  },
+  "default_console": {
+    "model_enabled": false,
+    "elk_reader_enabled": false,
+    "port": 8878
+  },
+  "native_quality": "FAIL_UNPROVIDED_CONNECTION_HISTORY_PRESUPPOSITION"
+}

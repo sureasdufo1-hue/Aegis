@@ -163,3 +163,28 @@ def test_cached_draft_modification_is_rejected_without_model_call(tmp_path, monk
     reopened = ObservationBriefingController(work_loader=lambda _id: selected, intelligence_loader=lambda _id: intel, review_directory=tmp_path)
     with pytest.raises(CaseBriefingError):
         reopened.get(selected["work_id"])
+
+
+def test_durable_cache_sequence_does_not_replace_explicit_provider_budget(tmp_path, monkeypatch, no_knowledge):
+    selected = work(); intel = build(selected); calls = []
+
+    def generate(_self, _provider, prepared):
+        calls.append(prepared["input_sha256"])
+        return synthetic_result(prepared)
+
+    monkeypatch.setattr(ObservationBriefingService, "_generate_prepared", generate)
+    provider = lambda: nullcontext(object())
+    provider.remaining_generate_requests = lambda: max(0, 9 - len(calls))
+    controller = ObservationBriefingController(work_loader=lambda _id: selected, intelligence_loader=lambda _id: intel,
+                                               review_directory=tmp_path, provider_session=provider)
+    for _ in range(9):
+        controller.generate(selected["work_id"])
+    state = tmp_path / (selected["work_id"] + "-state.json")
+    assert json.loads(state.read_text(encoding="utf-8"))["sequence"] == 9
+    preserved = {path.name: path.read_bytes() for path in tmp_path.glob("*.draft.json")}
+    assert len(preserved) == 9 and len(calls) == 9
+    before = state.read_bytes()
+    with pytest.raises(CaseBriefingError):
+        controller.generate(selected["work_id"])
+    assert len(calls) == 9 and state.read_bytes() == before
+    assert {path.name: path.read_bytes() for path in tmp_path.glob("*.draft.json")} == preserved

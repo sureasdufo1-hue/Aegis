@@ -5642,6 +5642,7 @@
         const v2Scope = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2" ? draft.context_summary.input_reference_scope : null;
         const metadata = node("details", {className: "ai-draft-metadata"}, node("summary", {text: v2Scope ? "보존 근거·실제 전송 범위·모델 실행 확인" : "입력 근거·모델 실행·초안 해시 확인"}),
             node("p", {className: "iw-caption", text: "이 초안을 생성했을 당시의 기록입니다. 현재 모델 서버의 가동 증명이 아닙니다."}));
+        if (draft.context_summary?.question_input_scope === "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT") metadata.append(node("p", {className: "iw-caption", text: "질문 작성에는 대상 역할을 전송했고 실제 주소·과거 사건 고유 ID 텍스트는 생략했습니다. 표시 주소와 요약은 원천에서 정리한 정보이며 모델이 직접 확인한 값이 아닙니다."}));
         if (v2Scope) metadata.append(node("p", {className: "iw-caption", text:
             `이번 전송 포함: ${v2Scope.included_reference_ids.join(" · ")} / 준비본에만 보존: ${v2Scope.omitted_reference_ids.join(" · ") || "없음"}. 전송 포함은 모델의 인용·기여·원천 승인과 별도입니다.`}));
         draft.references.forEach(ref => metadata.append(node("article", {className: "briefing-reference"}, node("h5", {text: `${ref.id} · ${ref.label}`}), node("p", {text: ref.text || ""}),
