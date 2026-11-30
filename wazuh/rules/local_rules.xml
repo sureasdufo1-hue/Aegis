@@ -77,3 +77,24 @@
 
 </group>
 
+<!-- Digest-only final AI gateway receipts. No automatic containment or MITRE attribution. -->
+<group name="aegis_gateway,ai_security,">
+  <rule id="100135" level="3">
+    <decoded_as>json</decoded_as>
+    <location type="pcre2">^ai-gateway-audit$</location>
+    <field name="integration" type="pcre2">^aegis_gateway_audit_v1$</field>
+    <field name="gateway_phase" type="pcre2">^FINAL$</field>
+    <description>AI Gateway final receipt: $(gateway_decision) / $(gateway_reason_code)</description>
+  </rule>
+  <rule id="100136" level="10">
+    <if_sid>100135</if_sid>
+    <field name="gateway_decision" type="pcre2">^(BLOCK|REJECT)$</field>
+    <description>AI Gateway rejected input or output: $(gateway_reason_code)</description>
+  </rule>
+  <rule id="100137" level="5">
+    <if_sid>100135</if_sid>
+    <field name="gateway_decision" type="pcre2">^UNAVAILABLE$</field>
+    <description>AI Gateway unavailable: $(gateway_reason_code)</description>
+  </rule>
+</group>
+
