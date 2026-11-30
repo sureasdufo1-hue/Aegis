@@ -305,7 +305,8 @@ def _window(reader, start, end, provenance, time_field):
     return start, end, selected, selected_field
 
 
-def _query(reader, *, limit, start, end, provenance, time_field, module=None, severity=None, ip=None, stats=False):
+def _query(reader, *, limit, start, end, provenance, time_field, module=None, severity=None,
+           agent_id=None, rule_id=None, ip=None, stats=False):
     _need(type(limit) is int and 1 <= limit <= 100)
     start, end, provenance, time_field = _window(reader, start, end, provenance, time_field)
     filters = [{"term": {"aegis.source_id": SOURCE_ID}}, {"term": {"aegis.provenance": provenance}},
@@ -316,6 +317,10 @@ def _query(reader, *, limit, start, end, provenance, time_field, module=None, se
     if severity is not None:
         _need(type(severity) is int and 0 <= severity <= 16)
         filters.append({"term": {"wazuh.rule.level": severity}})
+    for value, name, maximum in ((agent_id, "wazuh.agent.id", 8), (rule_id, "rule.id", 10)):
+        if value is not None:
+            _need(type(value) is str and re.fullmatch(r"[0-9]{1," + str(maximum) + r"}", value) is not None)
+            filters.append({"term": {name: value}})
     if ip is not None:
         _need(type(ip) is str and str(ipaddress.ip_address(ip)) == ip)
         filters.append({"bool": {"should": [{"term": {"source.ip": ip}}, {"term": {"destination.ip": ip}}],
@@ -326,8 +331,12 @@ def _query(reader, *, limit, start, end, provenance, time_field, module=None, se
     if stats:
         query["aggs"] = {"by_module": {"terms": {"field": "event.module", "size": 8}},
                          "by_severity": {"terms": {"field": "wazuh.rule.level", "size": 17}}}
-    return query, {"start": _stamp(start), "end": _stamp(end), "time_field": time_field,
-                   "indices": list(reader.config.indices), "limit": limit, "provenance": provenance}
+    metadata = {"start": _stamp(start), "end": _stamp(end), "time_field": time_field,
+                "indices": list(reader.config.indices), "limit": limit, "provenance": provenance}
+    for name, value in (("agent_id", agent_id), ("rule_id", rule_id)):
+        if value is not None:
+            metadata[name] = value
+    return query, metadata
 
 
 def _project(hit):
@@ -366,11 +375,12 @@ def _project(hit):
             "counts_as_accepted_alert": False, "incident_verdict": "UNRESOLVED"}
 
 
-def _search_current(reader, *, limit=50, module=None, severity=None, ip=None, stats=False,
+def _search_current(reader, *, limit=50, module=None, severity=None, agent_id=None, rule_id=None, ip=None, stats=False,
                     start=None, end=None, provenance=None, time_field=None):
     with reader.lock:
         query, metadata = _query(reader, limit=limit, start=start, end=end, provenance=provenance,
-            time_field=time_field, module=module, severity=severity, ip=ip, stats=stats)
+            time_field=time_field, module=module, severity=severity, agent_id=agent_id, rule_id=rule_id,
+            ip=ip, stats=stats)
         reader.authenticate()
         value = reader.request("POST", "/" + ",".join(reader.config.indices) + "/_search", query)
         _current(reader)
@@ -396,6 +406,8 @@ def _search_current(reader, *, limit=50, module=None, severity=None, ip=None, st
             _need(_leaf(source, "aegis.source_id") == SOURCE_ID and
                   _leaf(source, "aegis.provenance") == metadata["provenance"] and
                   _utc(metadata["start"]) <= _utc(_leaf(source, metadata["time_field"])) <= _utc(metadata["end"]))
+            _need((agent_id is None or _leaf(source, "wazuh.agent.id") == agent_id) and
+                  (rule_id is None or _leaf(source, "rule.id") == rule_id))
             rows.append(_project(hit))
         _need(total["value"] >= len(rows) and (stats or len(rows) == min(total["value"], limit)))
         finished = reader.now()
@@ -418,10 +430,11 @@ def _search(**kwargs):
         raise
 
 
-def get_elk_events(limit=50, module=None, severity=None, *, start=None, end=None, provenance=None, time_field=None):
+def get_elk_events(limit=50, module=None, severity=None, *, start=None, end=None, provenance=None, time_field=None,
+                   agent_id=None, rule_id=None):
     try:
         result, _ = _search(limit=limit, module=module, severity=severity, start=start, end=end,
-                            provenance=provenance, time_field=time_field)
+                            provenance=provenance, time_field=time_field, agent_id=agent_id, rule_id=rule_id)
         result["events"] = result.pop("rows")
         result["count"] = len(result["events"])
         return result

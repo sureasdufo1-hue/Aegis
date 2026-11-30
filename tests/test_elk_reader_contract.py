@@ -120,6 +120,64 @@ def test_search_has_exact_backing_source_provenance_received_window_and_no_raw(c
     assert event["severity"] is event["host"] is event["rule_name"] is None
     assert event["native_level"] == 3 and event["incident_verdict"] == "UNRESOLVED"
     assert event["counts_as_accepted_alert"] is value["runtime_verified"] is False
+    assert "agent_id" not in value["query"] and "rule_id" not in value["query"]
+
+
+@pytest.mark.parametrize("agent_id,rule_id", [("002", "100130"), ("00000002", "0000100130"),
+                                               ("0", None), (None, "0")])
+def test_optional_native_id_filters_are_exact_terms_and_preserve_leading_zeroes(configured, agent_id, rule_id):
+    _, transport, _ = configured
+    source = transport.value["hits"]["hits"][0]["_source"]
+    if agent_id is not None:
+        source["wazuh"]["agent"]["id"] = agent_id
+    if rule_id is not None:
+        source["rule"]["id"] = rule_id
+    result = elk.get_elk_events(agent_id=agent_id, rule_id=rule_id)
+    assert result["status"] == "CONNECTED" and result["total"] == 1
+    filters = transport.calls[-1][2]["query"]["bool"]["filter"]
+    for name, field, value in (("agent_id", "wazuh.agent.id", agent_id), ("rule_id", "rule.id", rule_id)):
+        if value is not None:
+            assert {"term": {field: value}} in filters
+            assert result["query"][name] == result["events"][0][name] == value
+        else:
+            assert name not in result["query"]
+            assert all(field not in part.get("term", {}) for part in filters)
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"agent_id": ""}, {"agent_id": "000000001"}, {"agent_id": "001 OR *"},
+    {"agent_id": "١"}, {"agent_id": 1}, {"agent_id": True},
+    {"rule_id": ""}, {"rule_id": "00000100130"}, {"rule_id": "100130 "},
+    {"rule_id": "rule.id:*"}, {"rule_id": "５７１５"}, {"rule_id": 5715},
+])
+def test_invalid_native_id_filter_revokes_old_intake_without_backend_dispatch(configured, kwargs):
+    _, transport, _ = configured
+    selected = row()
+    selected["_source"]["event"]["id"] = selected["_id"]
+    selected["_source"]["aegis"].update(source_binding_id="synthetic-source-binding",
+        profile_sha256="e" * 64, ingest_mode="ONLINE")
+    selected["_source"]["wazuh"]["manager"] = {"name": "synthetic-manager"}
+    transport.value = response([selected])
+    initial = elk.get_elk_events(agent_id="002", rule_id="100130")
+    identity = initial["investigation_observations"]["rows"][0]["id"]
+    assert elk.get_elk_observation_context(identity)["subject_id"] == identity
+    calls = len(transport.calls)
+    rejected = elk.get_elk_events(**kwargs)
+    assert rejected["status"] == "UNAVAILABLE" and rejected["error"] == "ELK_READER_UNAVAILABLE"
+    assert rejected["total"] is rejected["count"] is rejected["query"] is None
+    assert rejected["events"] == [] and len(transport.calls) == calls
+    with pytest.raises(ValueError):
+        elk.get_elk_observation_context(identity)
+    assert len(transport.calls) == calls
+
+
+@pytest.mark.parametrize("kwargs", [{"agent_id": "001"}, {"rule_id": "5715"}])
+def test_backend_rows_outside_selected_native_id_filter_are_unavailable(configured, kwargs):
+    _, transport, _ = configured
+    rejected = elk.get_elk_events(**kwargs)
+    assert rejected["status"] == "UNAVAILABLE" and rejected["total"] is rejected["count"] is None
+    assert rejected["events"] == []
+    assert transport.calls[-1][0] == "POST"
 
 
 @pytest.mark.parametrize("kwargs", [{"limit": 0}, {"limit": 101}, {"limit": True}, {"severity": True},

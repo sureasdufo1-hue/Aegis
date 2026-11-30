@@ -2864,11 +2864,13 @@ def api_elk_collector_runtime(request: Request):
 @app.get("/api/elk/events")
 def api_elk_events(request: Request, limit: int = 50, module: str | None = None,
                    severity: int | None = None, start: str | None = None, end: str | None = None,
-                   provenance: str | None = None, time_field: str | None = None):
+                   provenance: str | None = None, time_field: str | None = None,
+                   agent_id: str | None = None, rule_id: str | None = None):
     """Read bounded selected metadata; native Wazuh level is not a threat verdict."""
-    _local_collection_read_guard(request, ("limit", "module", "severity", "start", "end", "provenance", "time_field"))
+    _local_collection_read_guard(request, ("limit", "module", "severity", "start", "end", "provenance", "time_field",
+                                           "agent_id", "rule_id"))
     value = get_elk_events(limit=limit, module=module, severity=severity, start=start, end=end,
-                           provenance=provenance, time_field=time_field)
+                           provenance=provenance, time_field=time_field, agent_id=agent_id, rule_id=rule_id)
     return JSONResponse(value, status_code=503 if value.get("status") == "UNAVAILABLE" else 200,
                         headers=CONSOLE_HEADERS)
 

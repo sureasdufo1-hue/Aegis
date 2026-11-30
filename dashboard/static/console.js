@@ -47,7 +47,7 @@
             controller: null, epoch: 0, aiChecked: null, aiTotal: null},
         collectionLogs: {data: null, loading: false, error: null, expired: false, filter: "ALL", controller: null, epoch: 0, expiryTimer: null, expiryEpoch: 0, expiryDeadline: null},
         elkRuntime: {data: null, loading: false, error: null, expired: false, controller: null, epoch: 0, expiryEpoch: 0, expiryTimer: null, expiryDeadline: null},
-        elkLogs: {data: null, loading: false, error: null, expired: false, provenance: "NOT_VERIFIED", start: "", end: "", controller: null, epoch: 0, expiryEpoch: 0, expiryTimer: null, expiryDeadline: null,
+        elkLogs: {data: null, loading: false, error: null, expired: false, provenance: "NOT_VERIFIED", start: "", end: "", agentId: "", ruleId: "", controller: null, epoch: 0, expiryEpoch: 0, expiryTimer: null, expiryDeadline: null,
             workStatus: null, workStatusController: null, workStatusEpoch: 0},
         work: {list: null, detail: null, context: null, subject: null, selected: null, loading: false, detailLoading: false, contextLoading: false,
             listError: null, error: null, notice: null, writable: false, saving: false, needsRefresh: false, createForm: null, editForm: null,
@@ -4349,17 +4349,55 @@
         return {start: from.value, end: to.value};
     }
     function setElkLogSelection(field, value) {
-        if (!["start", "end"].includes(field) || !isText(value, 128) || state.elkLogs[field] === value) return;
+        if (!["start", "end", "agentId", "ruleId"].includes(field) || !isText(value, 128) || state.elkLogs[field] === value) return;
         cancelElkLogsRead(); clearElkLogs(); state.elkLogs[field] = value;
         state.elkLogs.error = null; renderElkLogs();
     }
-    function kibanaElkLink(data) {
+    function elkSelectedIdentifiers(agentId, ruleId) {
+        if (typeof agentId !== "string" || typeof ruleId !== "string" ||
+            agentId !== "" && !/^[0-9]{1,8}$/.test(agentId) || ruleId !== "" && !/^[0-9]{1,10}$/.test(ruleId)) {
+            throw new ViewError("Agent ID는 숫자1~8자리, 규칙 ID는 숫자1~10자리만 입력하세요.");
+        }
+        return {agent_id: agentId || null, rule_id: ruleId || null};
+    }
+    function parseElkCollectionLink(hash) {
+        requireValue(typeof hash === "string" && hash.startsWith("#collection?") && hash.length <= 1024);
+        const params = new URLSearchParams(hash.slice("#collection?".length)),
+            allowed = ["start", "end", "provenance", "agent_id", "rule_id"];
+        requireValue([...params.keys()].every(key => allowed.includes(key) && params.getAll(key).length === 1) &&
+            ["start", "end", "provenance"].every(key => params.has(key)) && Object.hasOwn(ELK_PROVENANCE, params.get("provenance")));
+        const window = elkSelectedWindow(params.get("start"), params.get("end"));
+        requireValue(window !== null);
+        const agentId = params.get("agent_id") ?? "", ruleId = params.get("rule_id") ?? "";
+        requireValue((!params.has("agent_id") || agentId !== "") && (!params.has("rule_id") || ruleId !== ""));
+        elkSelectedIdentifiers(agentId, ruleId);
+        return {start: window.start, end: window.end, provenance: params.get("provenance"), agentId, ruleId};
+    }
+    function applyElkCollectionLink(hash) {
+        cancelElkLogsRead(); clearElkLogs();
+        try {
+            Object.assign(state.elkLogs, parseElkCollectionLink(hash));
+            state.elkLogs.error = "조사 링크의 기간·출처·필터를 입력했습니다. 내용을 확인한 뒤 ELK 자료 조회를 명시 실행하세요.";
+            for (const [id, field] of [["elk-start-utc", "start"], ["elk-end-utc", "end"], ["elk-provenance", "provenance"], ["elk-agent-id", "agentId"], ["elk-rule-id", "ruleId"]]) byId(id).value = state.elkLogs[field];
+        } catch (_) {
+            state.elkLogs.error = "조사 링크의 기간·출처·필터를 확인하지 못했습니다. 기존 입력을 유지했고 조회·접수는 실행하지 않았습니다.";
+        }
+        renderElkLogs();
+    }
+    function kibanaElkLink(data, discover = false) {
         requireValue(Object.hasOwn(ELK_PROVENANCE, data.provenance) && data.query?.time_field === "event.ingested" &&
             isElkTime(data.query.start) && isElkTime(data.query.end));
-        // Kibana 8.19 URL state uses Rison; only the fixed UTC grammar enters its quoted values.
+        const selected = elkSelectedIdentifiers(data.query.agent_id ?? "", data.query.rule_id ?? ""),
+            prefix = `soc-wazuh-received-${data.provenance.toLowerCase().replaceAll("_", "-")}`,
+            phrases = [["wazuh.agent.id", selected.agent_id], ["rule.id", selected.rule_id]].filter(([, value]) => value !== null)
+                .map(([field, value]) => `(meta:(disabled:!f,index:'${prefix}-view',key:'${field}',negate:!f,params:(query:'${value}'),type:phrase),query:(match_phrase:('${field}':'${value}')))`);
+        // Only fixed field names, typed digit strings and the strict UTC grammar enter Rison.
         // https://www.elastic.co/blog/how-to-embed-kibana-dashboards
-        const globalState = `(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'${data.query.start}',to:'${data.query.end}'))`;
-        return `https://localhost:5602/s/soc-lab-live/app/dashboards#/view/soc-wazuh-received-${data.provenance.toLowerCase().replaceAll("_", "-")}?_g=${encodeURIComponent(globalState)}`;
+        const globalState = `(filters:!(${phrases.join(",")}),refreshInterval:(pause:!t,value:0),time:(from:'${data.query.start}',to:'${data.query.end}'))`;
+        // Explicit app state prevents a prior Discover/dashboard KQL or local
+        // filter from silently narrowing this source/time selection.
+        const applicationState = `(filters:!(),query:(language:kuery,query:'aegis.provenance : "${data.provenance}"')${discover ? `,dataSource:(dataViewId:'${prefix}-view',type:dataView),sort:!(!(event.ingested,desc))` : ""})`;
+        return `https://localhost:5602/s/soc-lab-live/app/${discover ? "discover" : "dashboards"}#/view/${prefix}${discover ? "-recent" : ""}?_g=${encodeURIComponent(globalState)}&_a=${encodeURIComponent(applicationState)}`;
     }
     function validateElkObservationRow(row) {
         requireValue(isObject(row) && Object.keys(row).length === ELK_NATIVE_KEYS.length + 1 &&
@@ -4387,6 +4425,8 @@
             Date.parse(query.end) > Date.parse(query.start) && Date.parse(query.end) - Date.parse(query.start) <= 900000 &&
             Number.isInteger(query.limit) && query.limit >= 1 && query.limit <= 100 && data.count <= query.limit &&
             Array.isArray(query.indices) && query.indices.length > 0 && query.indices.length <= 8 && new Set(query.indices).size === query.indices.length && query.indices.every(elkIndex));
+        const identifiers = elkSelectedIdentifiers(query.agent_id ?? "", query.rule_id ?? "");
+        requireValue((!Object.hasOwn(query, "agent_id") || identifiers.agent_id !== null) && (!Object.hasOwn(query, "rule_id") || identifiers.rule_id !== null));
         const events = new Map();
         data.events.forEach(event => {
             requireValue(isObject(event) && Object.keys(event).length === ELK_EVENT_KEYS.length && ELK_EVENT_KEYS.every(key => Object.hasOwn(event, key)) &&
@@ -4396,6 +4436,8 @@
                 (event.native_level === null || Number.isInteger(event.native_level) && event.native_level >= 0 && event.native_level <= 16) &&
                 event.severity === null && event.rule_name === null && event.mitre_technique === null && event.host === null &&
                 [event.source_ip, event.destination_ip].every(elkIP) && [event.source_port, event.destination_port].every(port => port === null || Number.isInteger(port) && port >= 0 && port <= 65535));
+            requireValue((identifiers.agent_id === null || event.agent_id === identifiers.agent_id) &&
+                (identifiers.rule_id === null || event.rule_id === identifiers.rule_id));
             ["agent_id", "agent_name", "manager_name", "rule_id", "protocol", "event_id", "source_record_sha256", "source_binding_id", "profile_sha256", "ingest_mode", "module", "dataset", "action"].forEach(key => requireValue(event[key] === null || isText(event[key], 128)));
             events.set(`${event.index}/${event.id}`, event);
         });
@@ -4504,9 +4546,11 @@
         const data = view.data, query = data.query;
         root.append(node("p", {className: "panel-placeholder", text: `${ELK_PROVENANCE[data.provenance]} · 수신 metadata 문서 ${data.total}개 중 ${data.count}행. 실측 승인 경보·고유 사건·침해 집계가 아닙니다.`}),
             node("p", {text: `ELK 수신 시각 기준 · ${query.start} ~ ${query.end} · 최대 ${query.limit}행 · 자동 갱신 없음`}),
+            node("p", {text: `정확한 선택 필터: Agent ID ${query.agent_id ?? "전체"} · 규칙 ID ${query.rule_id ?? "전체"} · Agent ID는 현재 자산 신원 증명이 아닙니다.`}),
             node("p", {text: `정확한 조회 대상: ${query.indices.join(", ")}`}),
             node("p", {}, node("a", {href: kibanaElkLink(data), target: "_blank", rel: "noopener noreferrer", text: "같은 기간·출처의 Kibana 6패널 열기"}),
-                node("span", {text: " · 선택한 수신 기간을 전달합니다. Kibana 기동·접속 성공을 확인한 것은 아닙니다."})),
+                node("span", {text: " · "}), node("a", {href: kibanaElkLink(data, true), target: "_blank", rel: "noopener noreferrer", text: "같은 기간·필터의 Discover 열기"}),
+                node("span", {text: " · 선택한 수신 기간·Agent/규칙 필터를 전달합니다. Kibana 기동·접속 성공을 확인한 것은 아닙니다."})),
             node("p", {text: "Manager 경보 기록 시각은 네트워크 발생시각이 아닙니다. 원문·원 Manager ID·서명·SID·PCAP는 이 사본에 없습니다. AI·조치 승인과 별개입니다."}));
         renderElkWorkStatus(root);
         const table = node("table", {className: "data-table"}), head = node("tr");
@@ -4526,18 +4570,21 @@
     }
     async function loadElkLogs() {
         const view = state.elkLogs; if (state.view !== "collection" || view.loading) return;
-        let window;
-        try { window = elkSelectedWindow(view.start, view.end); }
+        let window, identifiers;
+        try { window = elkSelectedWindow(view.start, view.end); identifiers = elkSelectedIdentifiers(view.agentId, view.ruleId); }
         catch (error) { cancelElkLogsRead(); clearElkLogs(); view.error = error instanceof ViewError ? error.message : "UTC 조회 기간을 확인하세요."; renderElkLogs(); return; }
         cancelElkLogsRead(); clearElkLogs(); const controller = new AbortController(), epoch = ++view.epoch, expiryEpoch = ++view.expiryEpoch;
-        const selected = view.provenance, selectedStart = view.start, selectedEnd = view.end, requestedAt = performance.now(),
-            current = () => epoch === view.epoch && state.view === "collection" && selected === view.provenance && selectedStart === view.start && selectedEnd === view.end;
+        const selected = view.provenance, selectedStart = view.start, selectedEnd = view.end, selectedAgent = view.agentId, selectedRule = view.ruleId, requestedAt = performance.now(),
+            current = () => epoch === view.epoch && state.view === "collection" && selected === view.provenance && selectedStart === view.start && selectedEnd === view.end && selectedAgent === view.agentId && selectedRule === view.ruleId;
         view.controller = controller; view.loading = true; view.error = null; renderElkLogs();
         try {
             const params = new URLSearchParams({limit: "50", provenance: selected, time_field: "event.ingested"});
             if (window) { params.set("start", window.start); params.set("end", window.end); }
+            if (identifiers.agent_id !== null) params.set("agent_id", identifiers.agent_id);
+            if (identifiers.rule_id !== null) params.set("rule_id", identifiers.rule_id);
             const data = validateElkLogs(await fetchJSON(`/api/elk/events?${params}`, controller), selected);
             if (window) requireValue(elkTimeEqual(data.query.start, window.start) && elkTimeEqual(data.query.end, window.end));
+            requireValue((data.query.agent_id ?? null) === identifiers.agent_id && (data.query.rule_id ?? null) === identifiers.rule_id);
             if (!current() || controller.signal.aborted) return;
             const remaining = Math.min(60000, Date.parse(data.investigation_observations.expires_at) - Date.parse(data.observed_at_utc)) - Math.max(0, performance.now() - requestedAt);
             if (remaining <= 0) { expireElkLogs(expiryEpoch); return; }
@@ -6353,6 +6400,9 @@
         if (event.target?.id === "elk-start-utc" || event.target?.id === "elk-end-utc") {
             setElkLogSelection(event.target.id === "elk-start-utc" ? "start" : "end", event.target.value); return;
         }
+        if (event.target?.id === "elk-agent-id" || event.target?.id === "elk-rule-id") {
+            setElkLogSelection(event.target.id === "elk-agent-id" ? "agentId" : "ruleId", event.target.value); return;
+        }
         const timelineField = event.target?.dataset?.workTimelineField;
         if (["note", "assessment_reason"].includes(timelineField)) { updateWorkTimeline(timelineField, event.target.value, event.target.dataset.timelineWorkId); return; }
         const observationField = event.target?.dataset?.observationBriefingField;
@@ -6445,8 +6495,13 @@
         else if (!event.shiftKey && document.activeElement === controls[controls.length - 1]) { event.preventDefault(); controls[0].focus(); }
     });
     window.addEventListener("resize", () => { if (window.innerWidth > 800) closeNavigation(); });
-    const initialView = location.hash.slice(1);
+    window.addEventListener("hashchange", () => {
+        const hash = location.hash;
+        if (hash.startsWith("#collection?")) { changeView("collection"); applyElkCollectionLink(hash); }
+    });
+    const initialHash = location.hash, initialView = initialHash.slice(1).split("?")[0];
     changeView(Object.hasOwn(PAGES, initialView) ? initialView : "overview");
+    if (initialHash.startsWith("#collection?")) applyElkCollectionLink(initialHash);
     void loadOverview();
     if (state.view === "assets") void loadIntegratedAssets();
 })();

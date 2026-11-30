@@ -1,0 +1,161 @@
+{
+  "scope": "SINGLE_AUTH_WEB_CANONICAL_SOURCE_AND_ELK_INVESTIGATION_ONLY",
+  "recorded_at_utc": "2026-11-30T16:08:30.176274+00:00",
+  "result": "PASS",
+  "synthetic_tests": {
+    "passed": 133,
+    "failed": 0,
+    "skipped": 0,
+    "not_additive_with_prior_runs": true
+  },
+  "native_config_checks": {
+    "candidate_exit_code": 0,
+    "installed_exit_code": 0,
+    "wazuh_version": "4.14.7"
+  },
+  "actual_inputs": {
+    "auth_none": 1,
+    "password_calls": 0,
+    "automatic_retries": 0,
+    "web_head": 1,
+    "http_status": 200
+  },
+  "bounded_source_comparison": {
+    "local_ssh_journal_matches": 1,
+    "manager_authlog_matches": 1,
+    "manager_ssh_journald_matches": 0,
+    "manager_web_journald_matches": 1
+  },
+  "same_record_links": [
+    {
+      "manager_id": "1796053261.245114",
+      "rule_id": "5710",
+      "level": 5,
+      "agent_id": "002",
+      "indexer_id": "_Q8dLaIB88Lf9FBi6gEq",
+      "record_sha256": "f1f5656077ec11180fbacac7fe4121d77d62b458d0024849f9db48b9d09824cc",
+      "elk_id": "8c4eeb87bdee0618c3b3df288932eaa244164de73b2ab84c793e7fe9c3b5a040"
+    },
+    {
+      "manager_id": "1796053262.245669",
+      "rule_id": "100130",
+      "level": 3,
+      "agent_id": "002",
+      "indexer_id": "_g8dLaIB88Lf9FBi6gEq",
+      "record_sha256": "f9fad4306318f6892b918323d8b2e4bf2dc984c1627c6f0f03fa7ea9a7f030cc",
+      "elk_id": "8d9242cdd8139316275bc51fff64809ccd1312216e06af04c4b267045eccaba5"
+    }
+  ],
+  "actual_ui_observations": {
+    "discover_documents": 2,
+    "dashboard_panels_present": 6,
+    "dashboard_recent_documents": 2,
+    "stale_kql_zero_result_preserved": true,
+    "new_link_replaces_negative_kql": true,
+    "screenshot_visual_acceptance": false
+  },
+  "investigation": {
+    "id": "75fce098-5f43-42fd-8797-c27da3d623d4",
+    "revision": 2,
+    "status": "WAITING",
+    "principal": "LOCAL_SELF_REPORTED",
+    "source_provenance": "NOT_VERIFIED",
+    "verdict": "UNRESOLVED",
+    "prior_journal_records": 61,
+    "current_journal_records": 63,
+    "prior_prefix_preserved": true,
+    "report_bytes": 10162,
+    "report_sha256": "065278211988b2cbd7465f456b1fa5c3fb443ac9efc5dbc1091f446adcfb1c77"
+  },
+  "preserved_failures": [
+    "PRIVATE_RECEIPT_DIRECTORY_REQUIRED",
+    "future_end_window_query_503",
+    "stale_kql_initial_zero_documents",
+    "prior_FAIL_history"
+  ],
+  "backlog_errors": {
+    "count": 124,
+    "code": "ONLINE_SOURCE_TIME_OUTSIDE_600_SECONDS",
+    "offset_or_queue_reset": false
+  },
+  "elk_session": {
+    "owned": true,
+    "reason": "DEADLINE_REACHED",
+    "recorded_at_utc": "2026-11-30T16:08:03.134319+00:00",
+    "step": "ENDED",
+    "stops": [
+      {
+        "failure_code": null,
+        "name": "soc-logstash-81920",
+        "observed_stopped": true
+      },
+      {
+        "failure_code": null,
+        "name": "soc-kibana-81920",
+        "observed_stopped": true
+      },
+      {
+        "failure_code": null,
+        "name": "soc-elasticsearch-81920",
+        "observed_stopped": true
+      }
+    ]
+  },
+  "console_restoration": {
+    "schema_version": 1,
+    "scope": "HOST_CONSOLE_CONFIGURATION_ONLY",
+    "host": "127.0.0.1",
+    "port": 8878,
+    "capabilities": {
+      "registered_sources": "CONFIGURED",
+      "investigation_work": "CONFIGURED",
+      "improvement_candidates": "CONFIGURED",
+      "collection_logs": "CONFIGURED",
+      "indexer_reader": "UNAVAILABLE",
+      "observation_briefings": "CONFIGURED",
+      "observation_improvements": "CONFIGURED",
+      "inspection_audit": "CONFIGURED",
+      "asset_runtime_observations": "CONFIGURED"
+    },
+    "errors": {
+      "indexer_reader": "OPTIONAL_INDEXER_READER_UNAVAILABLE"
+    },
+    "registered_cases_configured": true,
+    "integrated_assets_configured": true,
+    "indexer_reader_configured": false,
+    "indexer_reader_review_expires_at": null,
+    "indexer_reader_indices": [],
+    "elk_reader_configured": false,
+    "ai_generation_enabled": false,
+    "model_started": false,
+    "runtime_verified": false,
+    "private_directory_scope": "OPERATOR_SELECTED_NOT_AN_ACL_ATTESTATION",
+    "model_requested": false,
+    "model_status": "NOT_REQUESTED",
+    "model_error": null
+  },
+  "changes": {
+    "victim_agent_restarted": true,
+    "ssh_and_web_pids_unchanged": true,
+    "version_or_topology_changes": false
+  },
+  "model_calls": 0,
+  "response_actions": 0,
+  "action_approvals": 0,
+  "not_accepted": [
+    "global_losslessness",
+    "all_journal_services",
+    "fresh_repeated_failure_threshold",
+    "clock_precision",
+    "backup_restore_test",
+    "PCAP_Suricata_Snort",
+    "AI_generation",
+    "full_Core_E2E_release"
+  ],
+  "gate_registry": {
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "limited_pass": 10,
+    "blocked": 4,
+    "changed": false
+  }
+}

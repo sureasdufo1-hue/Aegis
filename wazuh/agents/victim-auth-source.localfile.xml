@@ -1,0 +1,10 @@
+<!-- Wazuh 4.14.7 Victim fragment: replace the existing unfiltered journald
+     localfile; do not append a second auth.log collector. Keep the existing
+     /var/log/auth.log syslog localfile as the canonical authentication source.
+     Requires a measured sshd SYSLOG_IDENTIFIER and native -t before restart.
+     Missing identifiers remain collected; other journal services are retained. -->
+<localfile>
+  <log_format>journald</log_format>
+  <location>journald</location>
+  <filter field="SYSLOG_IDENTIFIER" ignore_if_missing="yes">^(?!sshd(?:-session|-auth)?$).*$</filter>
+</localfile>
