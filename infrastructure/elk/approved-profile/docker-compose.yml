@@ -26,7 +26,7 @@ services:
     tmpfs:
       - /run/aegis-bootstrap:rw,noexec,nosuid,nodev,uid=1000,gid=0,mode=0700,size=1048576
     environment:
-      ES_JAVA_OPTS: "-Xms4g -Xmx4g"
+      ES_JAVA_OPTS: "-Xms2g -Xmx2g"
       ELASTIC_PASSWORD_FILE: /run/secrets/es_bootstrap_password
     ports: ["127.0.0.1:9201:9200"]
     ulimits:

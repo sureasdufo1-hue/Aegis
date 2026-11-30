@@ -120,17 +120,20 @@ def test_plain_http_restore_is_denied_without_consuming_https_capability(prepare
 
 
 def test_audit_failure_after_model_result_destroys_uncommitted_map(prepared, monkeypatch):
-    original = prepared.audit.append
+    original = prepared.audit.append_many
+    failed_batches = []
 
-    def failing(event):
-        if event["reason_code"] == "GATEWAY_OUTPUT_ALLOWED":
+    def failing(events):
+        if any(event["reason_code"] == "GATEWAY_OUTPUT_ALLOWED" for event in events):
+            failed_batches.append(True)
             raise OSError("SYNTHETIC_PRIVATE_ERROR")
-        return original(event)
+        return original(events)
 
-    monkeypatch.setattr(prepared.audit, "append", failing)
+    monkeypatch.setattr(prepared.audit, "append_many", failing)
     response = prepared.client.post("/v1/chat/completions", json=chat_body(SYNTHETIC_EMAIL), headers=headers())
     assert response.status_code == 503 and prepared.store._sessions == {}
     assert SYNTHETIC_EMAIL not in response.text and len(prepared.backend.calls) == 1
+    assert failed_batches  # Failure injection reached the active batch boundary.
 
 
 def test_audit_failure_withholds_already_consumed_plaintext(prepared, monkeypatch):

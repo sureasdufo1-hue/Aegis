@@ -224,3 +224,19 @@ def test_residency_is_bounded_operator_config_before_audit_effects(tmp_path, sec
         with pytest.raises(ValueError):
             load(tmp_path, data)
         assert not (tmp_path / "audit.private.jsonl").exists()
+
+
+@pytest.mark.parametrize("profile", ["omitted", "concise_chat", "investigation", None, True, {}, "unknown"])
+def test_answer_profile_is_trusted_configuration_before_audit_effects(tmp_path, profile):
+    data = configured(tmp_path, enabled=False)
+    data["owned_model"] = {"output_directory": str(tmp_path), "max_generate_requests": 4}
+    if profile != "omitted":
+        data["owned_model"]["answer_profile"] = profile
+    if type(profile) is str and profile in {"omitted", "concise_chat", "investigation"}:
+        selected = load(tmp_path, data)
+        assert selected["owned_model"]["answer_profile"] == ("concise_chat" if profile == "omitted" else profile)
+        selected["audit"].close()
+    else:
+        with pytest.raises(ValueError):
+            load(tmp_path, data)
+        assert not (tmp_path / "audit.private.jsonl").exists()

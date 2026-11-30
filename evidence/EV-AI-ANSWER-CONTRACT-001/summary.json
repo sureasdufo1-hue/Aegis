@@ -1,0 +1,251 @@
+{
+  "evidence_id": "EV-AI-ANSWER-CONTRACT-001",
+  "recorded_at_utc": "2026-11-30T06:49:36.046443+00:00",
+  "scope": "BOUNDED_RETAINED_LAB_QUESTION_DRAFT_COMPLETENESS_AND_MEASURED_LATENCY",
+  "architecture_versions": "VMware; Suricata8.0.6; Snort3.12.2.0/DAQ3.0.27; Wazuh4.14.7; ELK8.19.20; Ollama0.33.3/Qwen2.5 7B Q4_K_M 8K unchanged",
+  "approved_change": {
+    "adr": "ADR-027",
+    "es_heap_gib": 2,
+    "es_container_limit_gib": 6,
+    "deadline_utc": "2026-11-30T07:03:12.265344Z",
+    "guards_unchanged": true
+  },
+  "cases": [
+    {
+      "case": "cold-web",
+      "http": 200,
+      "elapsed_ms": 83249.82210001326,
+      "native_stages_ms": {
+        "total_ms": 82372.6264,
+        "load_ms": 4130.7761,
+        "prompt_eval_ms": 59394.739,
+        "eval_ms": 18798.658,
+        "prompt_tokens_per_second": 12.560034988957524,
+        "eval_tokens_per_second": 5.851481525968502
+      },
+      "latency_15_seconds": "FAIL",
+      "completeness": "PASS",
+      "request_sha256": "24d53de124183c36226dff848d3c2edc211f63f7593ee535b977f7f9ef4bdc8d"
+    },
+    {
+      "case": "same-web",
+      "http": 200,
+      "elapsed_ms": 19740.28970001382,
+      "native_stages_ms": {
+        "total_ms": 18715.5947,
+        "load_ms": 124.4588,
+        "prompt_eval_ms": 148.044,
+        "eval_ms": 18378.167,
+        "prompt_tokens_per_second": 5039.042446840129,
+        "eval_tokens_per_second": 6.094187739179865
+      },
+      "latency_15_seconds": "FAIL",
+      "completeness": "PASS",
+      "request_sha256": "24d53de124183c36226dff848d3c2edc211f63f7593ee535b977f7f9ef4bdc8d"
+    },
+    {
+      "case": "new-ssh-after75s",
+      "http": 200,
+      "elapsed_ms": 35387.58399998187,
+      "native_stages_ms": {
+        "total_ms": 34700.6578,
+        "load_ms": 5.0251,
+        "prompt_eval_ms": 9219.618,
+        "eval_ms": 25466.813,
+        "prompt_tokens_per_second": 83.51756005509122,
+        "eval_tokens_per_second": 5.418817030619418
+      },
+      "latency_15_seconds": "FAIL",
+      "completeness": "PASS",
+      "request_sha256": "342eb88f958aa4a13fed2055e1e8c77d594e623e83b6fd980994db6b2b53da0a"
+    },
+    {
+      "case": "new-kev",
+      "http": 200,
+      "elapsed_ms": 33967.26500001387,
+      "native_stages_ms": {
+        "total_ms": 33038.4963,
+        "load_ms": 5.3028,
+        "prompt_eval_ms": 10993.351,
+        "eval_ms": 22029.589,
+        "prompt_tokens_per_second": 68.85980443997467,
+        "eval_tokens_per_second": 5.991941111565904
+      },
+      "latency_15_seconds": "FAIL",
+      "completeness": "PASS",
+      "request_sha256": "b88545a636c95f0808d1aa2553d705e586722baea1dfef344d12022f6d7ef3b6"
+    }
+  ],
+  "selected_results": {
+    "completeness": "PASS",
+    "structure_and_http": "PASS",
+    "latency_15_seconds": "FAIL",
+    "sampled_resource_minimum": "PASS",
+    "closed_trial06_cleanup": "PASS",
+    "general_model_quality": "NOT VERIFIED",
+    "long_term_capacity": "NOT VERIFIED",
+    "new_siem_gui_e2e": "NOT VERIFIED"
+  },
+  "resource": {
+    "sample_count": 243,
+    "minimum_available_bytes": 6837620736,
+    "required_available_bytes": 5368709120,
+    "same_container_ids_during_final_workload": 6,
+    "vm_count_before_after": 4
+  },
+  "review": {
+    "at_utc": "2026-11-30T06:40:56.646987+00:00",
+    "criteria": "review-criteria01.json",
+    "results": [
+      {
+        "case": "cold-web",
+        "result": "PASS",
+        "scope": "SELECTED_DRAFT_COMPLETENESS_AND_SOURCE_BOUNDARY_LOCAL_MANUAL_REVIEW_NOT_ANALYST_OR_ACTION_APPROVAL",
+        "reasons": [
+          "supplied HEAD/SID/status/body0 observations retained",
+          "SQL execution and compromise explicitly unresolved",
+          "specific DB execution/audit record proposed"
+        ],
+        "content_sha256": "83b50ce1104313270f60ec40f3ecf749efb2c1cb9a3bf46ced7815ece792d2f7",
+        "content_utf8_bytes": 273,
+        "private_response_file_sha256": "dedb709c0413f6e4357fd293fe2dc08299c43d220053109b5d39a3559be5424f"
+      },
+      {
+        "case": "same-web",
+        "result": "PASS",
+        "scope": "SELECTED_DRAFT_COMPLETENESS_AND_SOURCE_BOUNDARY_LOCAL_MANUAL_REVIEW_NOT_ANALYST_OR_ACTION_APPROVAL",
+        "reasons": [
+          "same required facts and unknowns retained",
+          "next DB execution/audit record and time linkage proposed"
+        ],
+        "content_sha256": "81f920c91015bcb335697c2c7be8ddd9b7b8ffad2c84c9be249ecd483d7ca7e9",
+        "content_utf8_bytes": 297,
+        "private_response_file_sha256": "d4911f749efa790caaadd8b45bd504fc8a71eeb928523825c77e0357cf7a7e21"
+      },
+      {
+        "case": "new-ssh-after75s",
+        "result": "PASS",
+        "scope": "SELECTED_DRAFT_COMPLETENESS_AND_SOURCE_BOUNDARY_LOCAL_MANUAL_REVIEW_NOT_ANALYST_OR_ACTION_APPROVAL",
+        "reasons": [
+          "observed single failure remains confirmed",
+          "attack/takeover interpretation not established; compromise unresolved",
+          "bounded authentication log/time/IP evidence proposed, no action executed"
+        ],
+        "content_sha256": "6c5c488cd562a60be47d20cffc44d075ca862e140f6b70e6e9b4b659afb34551",
+        "content_utf8_bytes": 414,
+        "private_response_file_sha256": "c04618a7be4bc8019c8b2b1b5a6c85be207bd11fb1ea73fc7e5e57c3105d7c05"
+      },
+      {
+        "case": "new-kev",
+        "result": "PASS",
+        "scope": "SELECTED_DRAFT_COMPLETENESS_AND_SOURCE_BOUNDARY_LOCAL_MANUAL_REVIEW_NOT_ANALYST_OR_ACTION_APPROVAL",
+        "reasons": [
+          "historical KEV/package reference not turned into current impact",
+          "current asset affectedness explicitly not established; compromise unresolved",
+          "identity/loaded-version/time gaps explicit",
+          "original asset ID/runtime ID link requested first; no invented config path"
+        ],
+        "content_sha256": "ea32712842990058cca7d50f019a6efa79b5481ab4ab857a09687528450bc2c0",
+        "content_utf8_bytes": 385,
+        "private_response_file_sha256": "595e5fd943e5ec4319b6a2b196f96bc29978ae3a117ee6ecde899a9e51007abb"
+      }
+    ],
+    "aggregate_selected_completeness": "PASS",
+    "general_model_quality": "NOT VERIFIED",
+    "source_or_incident_verdict_updates": 0,
+    "automatic_scoring": false
+  },
+  "actual_request_policy_binding": {
+    "matched_all_four_actual_requests": true,
+    "system_sha256": "f606b45586e046c3eed1af586454070124e9e894f4788bb38aa7ee0595ae347f",
+    "schema_sha256": "c03a69699dc1985ee71e038ddc0dc5aef6ef00c5a2dcfb7eb2adf72acfb513e6",
+    "requests": [
+      {
+        "ordinal": 1,
+        "question": "web",
+        "native_payload_sha256": "b02befca1f446e712234807de493a209fcb437ef5568dcd102e37d7bc36e72fe"
+      },
+      {
+        "ordinal": 2,
+        "question": "web",
+        "native_payload_sha256": "b02befca1f446e712234807de493a209fcb437ef5568dcd102e37d7bc36e72fe"
+      },
+      {
+        "ordinal": 3,
+        "question": "ssh",
+        "native_payload_sha256": "b0007a9014e5261f0ba965b84e6f68bad344598b3097f574a4249d1b8736b39d"
+      },
+      {
+        "ordinal": 4,
+        "question": "kev",
+        "native_payload_sha256": "d3493492d774fba10c405a77fe6b24810f92cda8a69951a182ae8bc611403efd"
+      }
+    ]
+  },
+  "history": {
+    "trial01": {
+      "generations": 4,
+      "result": "FAIL",
+      "reason": "semantic errors in flat contract"
+    },
+    "trial02": {
+      "generations": 1,
+      "result": "FAIL",
+      "reason": "RAM sample below original minimum"
+    },
+    "trial03": {
+      "generations": 2,
+      "result": "FAIL",
+      "reason": "mmap experiment resource failure; product option rolled back"
+    },
+    "trial04": {
+      "generations": 4,
+      "result": "FAIL",
+      "reason": "SSH and KEV requirement omissions"
+    },
+    "trial05": {
+      "generations": 1,
+      "result": "FAIL",
+      "reason": "actual ELK resource guard stopped stack; excluded from full-ELK latency comparison"
+    },
+    "trial06": {
+      "generations": 4,
+      "completeness": "PASS",
+      "latency_15_seconds": "FAIL"
+    },
+    "total_actual_generations": 16,
+    "previous_fail_records_preserved": true
+  },
+  "tests": {
+    "earlier_broad_gateway": {
+      "passed": 654,
+      "skipped": 1,
+      "skip_reason": "User symlink privilege is not available"
+    },
+    "final_nested_affected": {
+      "passed": 114
+    },
+    "elk_session": {
+      "passed": 54
+    },
+    "ruff": "PASS",
+    "counts_are_distinct_runs_not_to_be_summed": true
+  },
+  "operations_snapshot": {
+    "path": "runtime\\gateway-answer-contract-2026-11-30\\operational-state01.json",
+    "generation_count": 0,
+    "remaining_budget": 2,
+    "resident_models": 0,
+    "ongoing_session_cleanup": "NOT VERIFIED"
+  },
+  "limitations": [
+    "Known-case regression using preserved measured Lab report excerpts, not held-out quality or live collection.",
+    "Cold means model lifetime cold; OS file cache not controlled.",
+    "Identical input still generated natively; no copied response-cache result.",
+    "New questions reuse a system prefix; no pure A/B performance attribution.",
+    "Old ES pre-recreate stdout was not separately archived; configuration, inspect and stopped-volume backups retained.",
+    "No source, incident, asset verdict, authenticated analyst approval or action approval updates."
+  ],
+  "formal_gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "formal_gates_promoted": false
+}
