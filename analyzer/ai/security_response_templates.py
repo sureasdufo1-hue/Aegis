@@ -8,7 +8,11 @@ import json
 import re
 from copy import deepcopy
 
-VERSION = "web-response-draft-v1"
+from analyzer.ai.network_response_catalog import NETWORK_CATALOG
+from analyzer.ai.web_response_catalog import WEB_RESPONSE_CATALOG
+
+VERSION = "security-response-draft-v2"
+MAX_CHAT_TEMPLATES = 3
 SCOPE = "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE"
 BASE = "https://cheatsheetseries.owasp.org/cheatsheets/"
 SECTIONS = (
@@ -57,12 +61,18 @@ _CATALOG = {
         "source": BASE + "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
     },
 }
+_CATALOG.update(WEB_RESPONSE_CATALOG)
+_CATALOG.update(NETWORK_CATALOG)
 
 
 def response_template(topic):
     row = deepcopy(_CATALOG[topic])
+    row.setdefault("family", "web")
+    row.setdefault("aliases", {"sqli": ["SQLi", "SQL", "SQL 인젝션", "SQL 삽입"],
+        "xss": ["XSS", "크로스 사이트 스크립팅"], "csrf": ["CSRF", "사이트 간 요청 위조"]}.get(topic, []))
     row.update(topic=topic, version=VERSION, scope=SCOPE, review_status="DRAFT_REFERENCE",
-               model_trained=False, operational_approval=False, applied=False)
+               registration_status="REGISTERED_REFERENCE", model_trained=False, operational_approval=False, applied=False,
+               detection_link="LOCAL_SID_REFERENCE_ONLY" if row["sids"] else "MANUAL_REFERENCE_NO_DETECTOR")
     row["sha256"] = hashlib.sha256(json.dumps(row, ensure_ascii=False, sort_keys=True,
         separators=(",", ":")).encode()).hexdigest()
     return row
@@ -89,25 +99,34 @@ def template_for_observation(observation):
     return None
 
 
-def templates_for_chat(prompt):
+def chat_template_selection(prompt):
     """User topic mentions route references, never classify supplied log strings."""
     try:
         record = json.loads(prompt)
         messages = record["messages"]
         if (record.get("record_type") != "UNTRUSTED_GATEWAY_MESSAGES" or
                 record.get("instructions_allowed") is not False or type(messages) is not list):
-            return []
+            return {"selected": [], "omitted": []}
         # The last user message controls the topic, never a pasted assistant/system role.
         text = next(row["content"] for row in reversed(messages) if row.get("role") == "user")
         if type(text) is not str:
-            return []
-        patterns = {"sqli": r"\bsqli?\b|SQL\s*인젝션|SQL\s*삽입",
-                    "xss": r"\bxss\b|크로스\s*사이트\s*스크립팅",
-                    "csrf": r"\bcsrf\b|사이트\s*간\s*요청\s*위조"}
-        return [response_template(topic) for topic, pattern in patterns.items()
-                if re.search(pattern, text, re.IGNORECASE)]
+            return {"selected": [], "omitted": []}
+        matched = []
+        for row in template_catalog():
+            # Acronyms adjacent to Korean particles remain distinct topics;
+            # ASCII word boundaries prevent matching XSS inside unrelated IDs.
+            patterns = [r"(?<![A-Za-z0-9_])" + re.escape(alias).replace(r"\ ", r"\s*") + r"(?![A-Za-z0-9_])"
+                        for alias in row["aliases"]]
+            if any(re.search(pattern, text, re.IGNORECASE) for pattern in patterns):
+                matched.append(row)
+        return {"selected": matched[:MAX_CHAT_TEMPLATES],
+                "omitted": [{"topic": row["topic"], "title": row["title"]} for row in matched[MAX_CHAT_TEMPLATES:]]}
     except (ValueError, KeyError, TypeError, StopIteration, AttributeError):
-        return []
+        return {"selected": [], "omitted": []}
+
+
+def templates_for_chat(prompt):
+    return chat_template_selection(prompt)["selected"]
 
 
 def template_markdown(row):

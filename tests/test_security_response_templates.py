@@ -39,7 +39,8 @@ def test_sid_selection_needs_exact_sensor_identity_and_never_infers_csrf_from_we
               "rule_id": "100102", "sid": 9010001}
     assert template_for_observation(sensor)["topic"] == "sqli"
     assert template_for_observation({**sensor, "sid": "9010010"})["topic"] == "xss"
-    for changes in ({"sid": None}, {"sid": True}, {"sid": 9010020}, {"sid": "9010001<script>"},
+    assert template_for_observation({**sensor, "sid": 9010020})["topic"] == "path_traversal"
+    for changes in ({"sid": None}, {"sid": True}, {"sid": 9010999}, {"sid": "9010001<script>"},
                     {"agent_id": "002"}, {"manager_name": "unknown"}):
         assert template_for_observation({**sensor, **changes}) is None
     assert response_template("csrf")["sids"] == []
@@ -94,3 +95,46 @@ def test_browser_renderer_shows_templates_as_text_and_keeps_workflow_readonly():
     output = text(render(data)["root"])
     assert "기본 대응 초안" in output and "파라미터 바인딩" in output and "CSRF" in output
     assert "조치 승인이 아닙니다" in output
+
+
+def test_browser_renderer_keeps_complete_web_network_catalog_and_only_sid_suggestion_open():
+    from tests.test_investigation_handoff_renderer import model, nodes, render, text
+    catalog = template_catalog()
+    assert 19 <= len(catalog) <= 32
+    assert {"ssrf", "cc_attack", "slowloris"} <= {row["topic"] for row in catalog}
+    data = deepcopy(model.__wrapped__())
+    data["handoff"]["handoff"].update(response_templates=catalog, suggested_response_template="sqli")
+    result = render(data)["root"]
+    output = text(result)
+    assert "웹 공격 대응" in output and "네트워크 공격 대응" in output
+    assert all(row["title"] in output for row in catalog)
+    final_network = next(row for row in reversed(catalog) if row["family"] == "network")
+    assert final_network["title"] in output
+    details = [row for row in nodes(result) if row.get("tagName") == "DETAILS" and row.get("className") == "iw-handoff-step"]
+    assert len(details) == len(catalog)
+    opened = [row for row in details if row.get("open") is True]
+    assert len(opened) == 1 and "SQL 인젝션" in text(opened[0])
+    # A manual-only reference never auto-opens as if a detector had selected it.
+    manual = next(row for row in catalog if not row["sids"])
+    data["handoff"]["handoff"]["suggested_response_template"] = manual["topic"]
+    assert not any(row.get("open") is True for row in nodes(render(data)["root"]) if row.get("tagName") == "DETAILS")
+
+
+def test_browser_catalog_bounds_ids_families_and_literal_text_without_transport():
+    from tests.test_investigation_handoff_renderer import model, nodes, render, text
+    base = response_template("sqli")
+    rows = [{**deepcopy(base), "topic": f"synthetic-{index}", "family": "network",
+             "title": f"합성 참고 {index}"} for index in range(33)]
+    rows[0]["title"] = "<img src=x onerror=alert(1)> 합성 참고"
+    rows[1]["family"] = "unknown"
+    rows[2]["topic"] = "<script>"
+    rows[3]["topic"] = rows[0]["topic"]
+    data = deepcopy(model.__wrapped__())
+    data["handoff"]["handoff"].update(response_templates=rows, suggested_response_template=None)
+    result = render(data)["root"]
+    output = text(result)
+    assert rows[0]["title"] in output and "합성 참고 1 " not in output
+    assert "합성 참고 2 " not in output and "합성 참고 3 " not in output
+    assert "합성 참고 31" in output and "합성 참고 32" not in output
+    details = [row for row in nodes(result) if row.get("tagName") == "DETAILS" and row.get("className") == "iw-handoff-step"]
+    assert len(details) == 29

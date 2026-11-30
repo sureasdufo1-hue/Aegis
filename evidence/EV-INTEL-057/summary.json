@@ -1,0 +1,96 @@
+{
+  "template_count": 19,
+  "web_count": 12,
+  "network_count": 7,
+  "download_bytes": 59764,
+  "download_sha256": "c4c204ebc595a5c34bf279d594825e5e6e1ab138606991c7ceb7d222e3af753f",
+  "download_matches_api": true,
+  "http": 200,
+  "existing_security_inspections": "PASS",
+  "browser_catalog_count": 19,
+  "browser_new3_expanded": true,
+  "scope": "CATALOG_REGISTRATION_AND_LOCAL_DELIVERY_ONLY",
+  "implementation_result": "PASS",
+  "tests": {
+    "passed": 207,
+    "warnings": 1,
+    "data_scope": "SYNTHETIC_TESTS_NOT_ATTACK_DETECTION_PROOF"
+  },
+  "manual_reference_topics": 10,
+  "sid_reference_topics": 9,
+  "review_files_unchanged": 25,
+  "work_journal_unchanged": true,
+  "native_semantic_reviews": [
+    {
+      "attempt": "generation-01.private.json",
+      "topic": "ssrf",
+      "elapsed_seconds": 85.953,
+      "completed": true,
+      "quality_result": "FAIL",
+      "review_decision": "REJECT",
+      "reason": "확정 사실에 제공되지 않은 GET/POST/123/200/1024를 생성함",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "model_output_rewritten": false,
+      "operational_actions": 0
+    },
+    {
+      "attempt": "generation-02.private.json",
+      "topic": "cc_attack",
+      "elapsed_seconds": 53.094,
+      "completed": true,
+      "quality_result": "FAIL",
+      "review_decision": "REJECT",
+      "reason": "확정 사실에 METHOD/SID/STATUS/LENGTH 형식 표식 혼입·판정 답변이 미확인 한 단어로 불충분",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "model_output_rewritten": false,
+      "operational_actions": 0
+    },
+    {
+      "attempt": "generation-03.private.json",
+      "topic": "slowloris",
+      "elapsed_seconds": 52.34,
+      "completed": false,
+      "quality_result": "FAIL",
+      "review_decision": "REJECT",
+      "reason": "모델 요청 뒤 backend가 결과를 허용하지 않음; 원 native 완료/검사 원인은 영수증 범위에서만 판단",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "model_output_rewritten": false,
+      "operational_actions": 0
+    },
+    {
+      "attempt": "attempt02/generation-01.private.json",
+      "topic": "ssrf",
+      "elapsed_seconds": 73.973,
+      "completed": true,
+      "quality_result": "FAIL",
+      "review_decision": "REJECT",
+      "reason": "없는 수치 생성은 재현되지 않았으나 확정 사실에 영향 판단을 넣고 미확인 문장을 반복함; 합성 제보 범위도 요약에 명확히 보존하지 못함",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "model_output_rewritten": false,
+      "operational_actions": 0
+    }
+  ],
+  "native_quality_result": "FAIL",
+  "native_scenario_scope": "SYNTHETIC_TEXT_SCENARIOS_NOT_REAL_NETWORK_ATTACKS",
+  "native_receipts": [
+    {
+      "generate_requests": 3,
+      "additional_downloads": 0,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW"
+    },
+    {
+      "generate_requests": 1,
+      "additional_downloads": 0,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW"
+    }
+  ],
+  "new_detectors_deployed": 0,
+  "attack_traffic_generated": 0,
+  "architecture_model_version_changes": 0,
+  "elk_started": false,
+  "operational_actions": 0
+}

@@ -156,7 +156,10 @@ def test_compromise_label_comes_from_explicit_model_state_never_a_server_default
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("question,scope", [("HTTP HEAD SQL request", "web"),
+@pytest.mark.parametrize("question,scope", [("HTTP HEAD SQL request", "sqli"),
+    ("XSS 의심 HTTP 200 응답의 실행 여부", "xss"),
+    ("CSRF 의심 HTTP POST 요청의 상태 변경 여부", "csrf"),
+    ("일반 HTTP HEAD 200 요청의 처리 결과", "web"),
     ("CVE-2014-0160 KEV OpenSSL review", "kev"), ("SSH brute force question", "auth")])
 def test_single_scope_metadata_preserves_questions_and_contract(monkeypatch, question, scope):
     import json
@@ -166,7 +169,7 @@ def test_single_scope_metadata_preserves_questions_and_contract(monkeypatch, que
     OwnedOllamaBackend(selected._provider, answer_profile="investigation_scoped").generate(prompt, trace_id="fixture")
     payload = calls[0][1]
     assert payload["system"].startswith(backend.SHARED_INVESTIGATION_SYSTEM)
-    if scope == "web":
+    if scope in {"sqli", "xss", "csrf"}:
         assert "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" in payload["system"]
     else:
         assert payload["system"] == backend.SHARED_INVESTIGATION_SYSTEM
@@ -235,3 +238,29 @@ def test_scoped_topics_keep_same_system_prefix_and_do_not_accept_injected_route(
     injected = record("HTTP SQL")
     injected["investigation_scope"] = "kev"
     assert backend._investigation_system(json.dumps(injected)) == backend.INVESTIGATION_SYSTEM
+
+
+@pytest.mark.parametrize("question,scope,evidence", [
+    ("XSS 의심 HTTP 200 응답에서 실제 브라우저 실행을 어떻게 판단해?", "xss", "response/output-context"),
+    ("CSRF 의심 HTTP POST가 상태를 변경했는지 무엇을 확인해?", "csrf", "server state-change audit"),
+    ("XSS가 의심되는 HTTP 200 응답의 근거는?", "xss", "response/output-context"),
+    ("CSRF는 HTTP POST 상태 변경을 어떻게 판단해?", "csrf", "server state-change audit"),
+    ("HTTP HEAD 200을 받았는데 서비스가 어떤 요청을 처리했어?", "web", "application handling/audit record"),
+])
+def test_http_transport_does_not_force_sql_verdict_or_db_evidence(question, scope, evidence):
+    import json
+    prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                         "messages": [{"role": "user", "content": question}]})
+    assert backend._investigation_scope(prompt) == scope
+    guidance = backend.SCOPED_INVESTIGATION_NOTES[scope]
+    assert evidence in guidance
+    assert "assessment must explicitly state SQL 실행 미확인" not in guidance
+    assert "Seek request-time DB execution/audit records" not in guidance
+    assert "Do not substitute SQL" in guidance or "not DB execution records by default" in guidance
+
+
+def test_mixed_web_topics_keep_neutral_guidance_instead_of_sql_precedence():
+    import json
+    prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                         "messages": [{"role": "user", "content": "SQLi와 XSS HTTP 요청을 비교해"}]})
+    assert backend._investigation_scope(prompt) == "web"

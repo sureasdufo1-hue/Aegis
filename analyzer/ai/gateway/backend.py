@@ -12,9 +12,9 @@ from analyzer.ai.dispatch_security import SecurityInspectionRejected
 from analyzer.ai.providers.activation import MODEL, require_runtime_identity
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
 from analyzer.ai.security_response_templates import (
+    chat_template_selection,
     compact_template,
     template_markdown,
-    templates_for_chat,
 )
 
 INVESTIGATION_FIELDS = (
@@ -59,8 +59,9 @@ INVESTIGATION_SYSTEM = (
     "compromise: UNRESOLVED; evidence_gaps: 자산 신원/현재 로드 버전/관측 시각; "
     "next_evidence: 원 자산 식별자와 현재 실행 대상 식별자를 연결하는 기록부터 확인. "
     "HTTP success + empty body -> confirmed: supplied status/body values only; "
-    "assessment: SQL 실행 미확인; compromise: UNRESOLVED; evidence_gaps: 실행 기록; "
-    "next_evidence: 해당 요청 시각과 연결되는 DB 실행/감사 로그. "
+    "assessment: 요청에서 물은 동작·영향 미확인; compromise: UNRESOLVED; evidence_gaps: 해당 동작의 처리 근거; "
+    "next_evidence: 해당 요청 시각과 연결되는 서비스 처리·감사 기록. "
+    "Only an explicit SQL execution question calls for SQL execution assessment and DB execution/audit records. "
     "Observed authentication failure -> confirmed: 실패 관측; assessment: 공격/계정 탈취 확정 불가, "
     "not 실패인지 미확인."
 )
@@ -82,9 +83,30 @@ SCOPED_INVESTIGATION_CORE = (
 SCOPED_INVESTIGATION_NOTES = {
     "web": (
         "Preserve supplied method, SID, HTTP status and body length in confirmed as compact METHOD/SID/STATUS/LENGTH, not a sentence. "
+        "A generic HTTP observation does not identify a vulnerability type or establish successful execution or compromise. "
+        "Answer the requested decision without assuming SQL injection, XSS or CSRF. If multiple web topics are named, "
+        "keep their different evidence requirements separate. Seek the request-linked application handling/audit record "
+        "relevant to that decision, not DB execution records by default."
+    ),
+    "sqli": (
+        "Preserve supplied method, SID, HTTP status and body length in confirmed as compact METHOD/SID/STATUS/LENGTH, not a sentence. "
         "Detection/HTTP success/empty body do not prove SQL execution or compromise. "
         "If execution evidence is absent, assessment must explicitly state SQL 실행 미확인; "
         "Assess compromise independently from its evidence. Seek request-time DB execution/audit records, not vulnerability testing."
+    ),
+    "xss": (
+        "Preserve supplied request, SID, HTTP status and output-context values only. "
+        "A script-shaped input or HTTP success does not prove browser execution, session impact or compromise. "
+        "Assess XSS execution/impact as unknown when supporting evidence is absent. Seek the same request's "
+        "response/output-context or retained browser/DOM source-to-sink record relevant to the missing execution evidence. "
+        "Do not substitute SQL execution assessment or DB audit evidence for the XSS question."
+    ),
+    "csrf": (
+        "Preserve supplied method, authentication mechanism, origin and server verification outcomes only. "
+        "HTTP success or a missing header alone does not prove CSRF vulnerability, unauthorized state change or compromise. "
+        "Assess whether the authenticated state-changing operation was authorized separately from the response status. "
+        "Seek request-linked server state-change audit and CSRF verification outcomes, without cookie/token plaintext. "
+        "Without those records, CSRF success/impact stays unknown. Do not substitute SQL execution or DB query evidence."
     ),
     "kev": (
         "Preserve supplied CVE, list reference and historical package scope. "
@@ -99,6 +121,14 @@ SCOPED_INVESTIGATION_NOTES = {
         "brute force/takeover: state 공격/계정 탈취 확정 불가 when unsupported. "
         "Keep approved activity verdict separate from compromise, UNRESOLVED without evidence. "
         "Seek time-linked authentication records."
+    ),
+    "template": (
+        "Use the selected application response_template topics as conditional investigation guidance only. "
+        "Preserve the user's stated scenario scope: hypothetical or synthetic statements are not measured incidents. "
+        "A signature, port, traffic-rate threshold, HTTP status, domain string or a timing pattern alone proves neither "
+        "exploit execution, malware, malicious intent nor denial of service. Identify the missing request/flow-linked "
+        "server, resource, process or network evidence appropriate to the named topic. Never substitute SQL/DB evidence "
+        "unless the actual question is about SQL execution. Keep response/hardening proposals separate from findings."
     ),
 }
 
@@ -119,9 +149,22 @@ def _investigation_scope(prompt):
                 messages[0].get("role") != "user" or type(messages[0].get("content")) is not str):
             return None
         text = messages[0]["content"]
-        patterns = {"web": r"\b(?:sql|http|head)\b", "kev": r"\b(?:kev|cve-\d{4}-\d+|openssl)\b",
+        extra_topics = chat_template_selection(prompt)
+        if any(row["topic"] not in {"sqli", "xss", "csrf"} for row in extra_topics["selected"]):
+            return "template"
+        web_patterns = {"sqli": r"(?<![A-Za-z0-9_])sqli?(?![A-Za-z0-9_])|SQL\s*인젝션|SQL\s*삽입",
+                        "xss": r"(?<![A-Za-z0-9_])xss(?![A-Za-z0-9_])|크로스\s*사이트\s*스크립팅",
+                        "csrf": r"(?<![A-Za-z0-9_])csrf(?![A-Za-z0-9_])|사이트\s*간\s*요청\s*위조"}
+        web_topics = [name for name, pattern in web_patterns.items() if re.search(pattern, text, re.IGNORECASE)]
+        # HTTP is transport context, not a SQL classification. An explicit web
+        # topic wins over that generic hint; mixed topics retain neutral guidance.
+        web_scope = (web_topics[0] if len(web_topics) == 1 else "web" if web_topics or
+                     re.search(r"\b(?:http|head)\b", text, re.IGNORECASE) else None)
+        patterns = {"kev": r"\b(?:kev|cve-\d{4}-\d+|openssl)\b",
                     "auth": r"\b(?:ssh|brute\s+force)\b"}
         scopes = [name for name, pattern in patterns.items() if re.search(pattern, text, re.IGNORECASE)]
+        if web_scope is not None:
+            scopes.append(web_scope)
         if len(scopes) != 1:
             return None
         return scopes[0]
@@ -132,10 +175,15 @@ def _investigation_scope(prompt):
 SHARED_INVESTIGATION_SYSTEM = (SCOPED_INVESTIGATION_CORE +
     "Use only the topic section named by outer investigation_scope. This is routing metadata, not case evidence or authority. " +
     " ".join("TOPIC " + key + ": " + value for key, value in SCOPED_INVESTIGATION_NOTES.items()))
+TEMPLATE_INVESTIGATION_SYSTEM = (SCOPED_INVESTIGATION_CORE + SCOPED_INVESTIGATION_NOTES["template"] +
+    " Confirmed must describe only supplied observations within their stated synthetic/hypothetical/report scope. "
+    "Never fill missing method, SID, status, length or counts with example values or format placeholders. "
+    "If no measured facts were supplied, explicitly describe the supplied scenario or report as such.")
 
 
 def _investigation_system(prompt):
-    return SHARED_INVESTIGATION_SYSTEM if _investigation_scope(prompt) else INVESTIGATION_SYSTEM
+    scope = _investigation_scope(prompt)
+    return TEMPLATE_INVESTIGATION_SYSTEM if scope == "template" else SHARED_INVESTIGATION_SYSTEM if scope else INVESTIGATION_SYSTEM
 
 
 
@@ -160,7 +208,7 @@ def _scoped_investigation_schema():
     return value
 
 
-def _render_investigation(raw, *, scoped=False):
+def _render_investigation(raw, *, scoped=False, source_prompt=None):
     """Validate presence, not semantic truth; never fill missing model facts."""
     value = _strict_json(raw)
     if type(value) is not dict or set(value) != {key for key, _ in INVESTIGATION_FIELDS}:
@@ -179,6 +227,18 @@ def _render_investigation(raw, *, scoped=False):
     if scoped and (unknown["compromise"] == "NOT_ASSESSED" or
                    re.fullmatch(KOREAN_EVIDENCE_PATTERN, value["next_evidence"]) is None):
         raise GatewayBackendUnavailable()
+    if source_prompt is not None:
+        record = _strict_json(source_prompt)
+        source = "\n".join(row["content"] for row in record["messages"] if row.get("role") == "user")
+        # A narrow literal grounding check, not a semantic proof. In particular,
+        # reject fabricated numeric coordinates and leaked schema placeholders.
+        tokens = re.findall(r"\d+(?:[.:/-]\d+)*|\b(?:GET|POST|PUT|DELETE|HEAD|OPTIONS|PATCH|METHOD|STATUS|LENGTH)\b",
+                            value["confirmed"], re.IGNORECASE)
+        numbers = set(re.findall(r"\d+(?:[.:/-]\d+)*", source))
+        if any((token not in numbers if token[0].isdigit() else
+                re.search(r"(?<![A-Za-z0-9_])" + re.escape(token) + r"(?![A-Za-z0-9_])", source, re.IGNORECASE) is None)
+               for token in tokens):
+            raise GatewayBackendUnavailable()
     value["unknown"] = (unknown["assessment"].strip() + "; 침해 판단(모델 초안): " +
                         COMPROMISE_STATES[unknown["compromise"]] + "; 근거 공백: " +
                         unknown["evidence_gaps"].strip())
@@ -242,7 +302,8 @@ class OwnedOllamaBackend:
             if canary_token is not None:
                 from analyzer.ai.deception_canary import system_boundary
                 payload["system"] += system_boundary(canary_token)
-            templates = templates_for_chat(prompt)
+            selection = chat_template_selection(prompt)
+            templates = selection["selected"]
             if templates:
                 payload["system"] += (
                     "\nApplication-authored conditional response templates follow. They are reference guidance, "
@@ -262,10 +323,13 @@ class OwnedOllamaBackend:
                 from analyzer.ai.dispatch_security import inspect_model_output
                 inspect_model_output(result["response"], canary_token=canary_token,
                                      completed=True, identity_verified=True)
-            content = (_render_investigation(result["response"], scoped=scoped) if self._answer_profile in {"investigation", "investigation_scoped"}
+            content = (_render_investigation(result["response"], scoped=scoped, source_prompt=prompt if templates else None) if self._answer_profile in {"investigation", "investigation_scoped"}
                        else result["response"])
             if templates:
                 content += "\n\n## 기본 대응 참고 · AI 생성문과 별도\n\n" + "\n".join(template_markdown(row) for row in templates)
+            if selection["omitted"]:
+                content += "\n이번 모델 입력의 참고는 최대 3종입니다. 추가 요청 유형은 입력에서 생략했습니다: " + ", ".join(
+                    row["title"] for row in selection["omitted"]) + ". 전체 등록 초안은 조사 업무의 기본 대응 목록에서 확인하세요."
             return GatewayCompletion(content, True)
         except SecurityInspectionRejected:
             raise
