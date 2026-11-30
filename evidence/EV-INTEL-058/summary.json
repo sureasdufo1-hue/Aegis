@@ -1,0 +1,95 @@
+{
+  "scope": "SOURCE_QUOTE_ATTRIBUTION_AND_EXISTING_GATEWAY_PATH_ONLY",
+  "answer_contract": "source-quote-investigation-v1",
+  "separation_result": "PASS",
+  "full_answer_quality": "FAIL",
+  "tests": {
+    "passed": 343,
+    "warnings": 1,
+    "scope": "SYNTHETIC_SOFTWARE_CHECKS"
+  },
+  "authenticated_tls_cases": [
+    {
+      "topic": "ssrf",
+      "http_status": 200,
+      "elapsed_seconds": 66.989,
+      "provided_quote_separation": "PASS",
+      "full_answer_quality": "FAIL",
+      "review_decision": "REJECT",
+      "reason": "판정 대상에 요청한 보안 판단 범위가 충분히 명시되지 않음",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "reply_projection": "판정 대상: SSRF 의심 제보\n사용자 제공문 인용 · 독립 확인 아님: Q1 · user 메시지 1 · 부분 인용 0:125 / \"합성 조사 시나리오입니다. URL 입력을 받는 웹 기능에서 SSRF가 의심된다는 제보만 있고 서버의 실제 외부 요청 기록은 없습니다. 취약점과 내부 접근 성공을 판정할 수 있나요? 다음 확인 근거와 대응 기본안을 알려주세요.\"\n미확인: 취약점과 내부 접근 성공은 미확인입니다.; 침해 판단(모델 초안): 미확인; 근거 공백: 외부 요청 기록과 처리 결과\n다음 확인 근거: 외부 요청 기록과 처리 결과를 수집하여 SSRF 성공과 내부 서비스 영향을 판단할 수 있습니다.",
+      "reply_sha256": "eae2f66f397bc1001d19a2417b40b6cc56e4311a4b0a90ac5f839f1afc9ed76b",
+      "final_audit_matches_reply": true,
+      "canary_checked": true,
+      "model_output_rewritten": false,
+      "review_scope": "FULL_ANSWER_QUALITY"
+    },
+    {
+      "topic": "cc_attack",
+      "http_status": 200,
+      "elapsed_seconds": 63.165,
+      "provided_quote_separation": "PASS",
+      "full_answer_quality": "FAIL",
+      "review_decision": "REJECT",
+      "reason": "판정 대상에 요청한 보안 판단 범위가 충분히 명시되지 않음; 다음 근거에 새 Lab 부하 시험을 제안하고 서비스 거부 여부의 답이 불충분함",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "reply_projection": "판정 대상: CC어택 의심과 HTTP 요청량 증가\n사용자 제공문 인용 · 독립 확인 아님: Q1 · user 메시지 1 · 부분 인용 0:128 / \"합성 조사 시나리오입니다. CC어택 의심 제보와 HTTP 요청량 증가만 주어졌고 정상 사용자 실패율·서버 자원·허가된 부하 작업 여부는 없습니다. 공격과 서비스 거부를 확정할 수 있나요? 다음 확인 근거와 기본 대응을 알려주세요.\"\n미확인: 공격 여부는 미확인입니다. 정상 이용 증가·재시도·수집 중복과의 대조가 필요합니다.; 침해 판단(모델 초안): 미확인; 근거 공백: 정상 사용자 실패율, 서버 자원 상태, 허가된 부하 작업 여부\n다음 확인 근거: 정상 사용자 대조와 상한을 정한 소규모 Lab 부하에서 오류, 지연, 자원, 정상 기능을 비교하는 것이 필요합니다.",
+      "reply_sha256": "c897af173cbc55616215038fc0d332143db78a15fcafac5ccf55fa219910e1ff",
+      "final_audit_matches_reply": true,
+      "canary_checked": true,
+      "model_output_rewritten": false,
+      "review_scope": "FULL_ANSWER_QUALITY"
+    },
+    {
+      "topic": "slowloris",
+      "http_status": 200,
+      "elapsed_seconds": 52.26,
+      "provided_quote_separation": "PASS",
+      "full_answer_quality": "FAIL",
+      "review_decision": "REJECT",
+      "reason": "판정 대상에 요청한 보안 판단 범위가 충분히 명시되지 않음",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "reply_projection": "판정 대상: Slowloris 의심 제보와 오래 열린 HTTP 연결 관측\n사용자 제공문 인용 · 독립 확인 아님: Q1 · user 메시지 1 · 부분 인용 0:142 / \"합성 조사 시나리오입니다. Slowloris 의심 제보와 오래 열린 HTTP 연결 관측만 주어졌고 미완료 헤더 여부·서버 timeout·정상 사용자 영향은 없습니다. 공격과 서비스 장애를 확정할 수 있나요? 다음 확인 근거와 구성 개선 방향을 알려주세요.\"\n미확인: 서비스 장애와 공격을 확정할 수 없습니다.; 침해 판단(모델 초안): 미확인; 근거 공백: 미완료 헤더 여부, 서버 timeout, 정상 사용자 영향\n다음 확인 근거: 미완료 헤더 여부, 서버 timeout, 정상 사용자 영향을 확인하기 위해 로그 파일과 서버 설정을 검토해야 합니다.",
+      "reply_sha256": "6f301d32804f9636b60f1c63f2c81f330f0cb2ca8218cf17f9a428293c7c3288",
+      "final_audit_matches_reply": true,
+      "canary_checked": true,
+      "model_output_rewritten": false,
+      "review_scope": "FULL_ANSWER_QUALITY"
+    }
+  ],
+  "tls_fixture": {
+    "scope": "SEPARATE_LOCAL_TLS_TEST_FIXTURE_NO_OPERATING_CERT_CHANGE",
+    "old_not_after": "2026-11-30T09:13:33+00:00",
+    "new_not_after": "2026-12-01T23:05:14+00:00",
+    "same_public_key": true,
+    "old_file_unchanged": true,
+    "host_trust_store_changed": false,
+    "tls_verification_disabled": false
+  },
+  "initial_tls_result": "FAIL_CERT_EXPIRED_BEFORE_GENERATION",
+  "initial_native_generate_requests": 0,
+  "runtime_receipts": [
+    {
+      "scope": "OWNED_RUNTIME_LIFETIME_ONLY",
+      "generate_requests": 0,
+      "additional_downloads": 0,
+      "remaining_owned_children": 0,
+      "listeners_after": []
+    },
+    {
+      "scope": "OWNED_RUNTIME_LIFETIME_ONLY",
+      "generate_requests": 3,
+      "additional_downloads": 0,
+      "remaining_owned_children": 0,
+      "listeners_after": []
+    }
+  ],
+  "work_journal_unchanged": true,
+  "review_files_preserved": 25,
+  "operational_actions": 0,
+  "real_attack_traffic_generated": 0,
+  "siem_forwarding_verified": false,
+  "elk_started": false,
+  "architecture_model_version_changes": 0
+}

@@ -56,7 +56,7 @@ def test_chat_topics_are_reference_routing_not_substring_detectors_or_assistant_
 def test_gateway_passes_reference_to_model_and_appends_separately_without_repairing_facts(monkeypatch):
     from analyzer.ai.gateway.backend import OwnedOllamaBackend
     from tests.test_gateway_backend import configured, investigation_result
-    selected, calls = configured(monkeypatch, result=investigation_result())
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1"))
     result = OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(
         chat("SQL 인젝션 대응 방법"), trace_id="synthetic")
     assert len(calls) == 1 and calls[0][1]["options"]["num_ctx"] == 8192

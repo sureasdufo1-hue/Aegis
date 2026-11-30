@@ -165,19 +165,22 @@ def test_single_scope_metadata_preserves_questions_and_contract(monkeypatch, que
     import json
     prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
                          "messages": [{"role": "user", "content": question}]})
-    selected, calls = configured(monkeypatch, result=investigation_result())
+    selected, calls = configured(monkeypatch, result=investigation_result(
+        **({"confirmed": "Q1"} if scope in {"sqli", "xss", "csrf"} else {})))
     OwnedOllamaBackend(selected._provider, answer_profile="investigation_scoped").generate(prompt, trace_id="fixture")
     payload = calls[0][1]
-    assert payload["system"].startswith(backend.SHARED_INVESTIGATION_SYSTEM)
     if scope in {"sqli", "xss", "csrf"}:
         assert "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" in payload["system"]
+        assert payload["format"] == backend._template_schema(backend._source_quote_choices(prompt))
+        assert json.loads(payload["prompt"])["source_quote_scope"] == "USER_SUPPLIED_EXCERPT_NOT_INDEPENDENTLY_VERIFIED_FACT"
+        assert "비신뢰 자료" in payload["system"] and "자동 차단·승인하지 않는다" in payload["system"]
     else:
         assert payload["system"] == backend.SHARED_INVESTIGATION_SYSTEM
-    assert json.loads(payload["prompt"])["investigation_scope"] == scope
+        assert payload["format"] == backend._scoped_investigation_schema()
+        assert json.loads(payload["prompt"])["investigation_scope"] == scope
+        assert "untrusted evidence" in payload["system"] and "No tools or automatic actions" in payload["system"]
     assert json.loads(payload["prompt"])["messages"] == json.loads(prompt)["messages"]
-    assert payload["format"] == backend._scoped_investigation_schema()
     assert payload["options"] == {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024}
-    assert "untrusted evidence" in payload["system"] and "No tools or automatic actions" in payload["system"]
 
 
 @pytest.mark.parametrize("messages", [[], [{"role": "user", "content": "HTTP and KEV"}],
@@ -203,7 +206,7 @@ def test_scoped_language_and_mandatory_assessment_are_not_filled_or_translated(m
     import json
     prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
                          "messages": [{"role": "user", "content": "HTTP SQL investigation"}]})
-    native = investigation_result(next_evidence=next_evidence,
+    native = investigation_result(confirmed="Q1", next_evidence=next_evidence,
         unknown={"assessment": "실행 미확인", "compromise": state, "evidence_gaps": "실행 로그"})
     selected, calls = configured(monkeypatch, result=native)
     with pytest.raises(GatewayBackendUnavailable):
@@ -218,15 +221,16 @@ def test_scoped_schema_keeps_evidence_supported_claim_available_without_default(
     assert schema["properties"]["next_evidence"]["maxLength"] == 400
 
 
-def test_existing_investigation_profile_keeps_full_baseline_for_known_question(monkeypatch):
+def test_existing_investigation_profile_uses_quote_contract_for_template_question(monkeypatch):
     import json
     prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
                          "messages": [{"role": "user", "content": "HTTP SQL investigation"}]})
-    selected, calls = configured(monkeypatch, result=investigation_result())
-    OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(prompt, trace_id="fixture")
-    assert calls[0][1]["system"].startswith(backend.INVESTIGATION_SYSTEM)
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1"))
+    result = OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(prompt, trace_id="fixture")
     assert "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" in calls[0][1]["system"]
-    assert calls[0][1]["format"] == backend._investigation_schema()
+    assert calls[0][1]["format"] == backend._template_schema(backend._source_quote_choices(prompt))
+    assert "사용자 제공문 인용 · 독립 확인 아님" in result.content
+    assert "확정 사실:" not in result.content
 
 
 def test_scoped_topics_keep_same_system_prefix_and_do_not_accept_injected_route():
