@@ -7,7 +7,6 @@ import pytest
 import test_observation_briefing as shared
 from test_auth_observation_briefing import output as auth_output
 from test_observation_intelligence import build, work
-from test_service_observation_work_api import service_row
 
 from dashboard.investigation_checklist import admit_basis, apply_responses, checklist_view
 from dashboard.investigation_work_api import WorkConsole
@@ -22,7 +21,14 @@ from dashboard.observation_improvements import (
 def test_reviewed_host_answers_create_specific_proposal_without_reclassifying_or_applying(tmp_path, monkeypatch, kind):
     selected = work()
     selected.update(revision=5, status="WAITING", source_binding_status="UNAVAILABLE")
-    native = service_row()
+    native = {"source_scope": "MANAGER_WEB_ACCESS_METADATA_ONLY",
+        "identity_basis": "MANAGER_EVENT_AND_SOURCE_IDENTITY", "manager_name": "soc-wazuh-manager",
+        "manager_alert_id": "1795913999.1234", "agent_id": "002", "agent_name": "soc-victim",
+        "agent_ip": "10.77.30.20", "rule_id": "100130", "native_level": 3,
+        "location": "journald", "decoder": "soc-lab-python-http", "index": None, "document_id": None,
+        "http_method": "HEAD", "http_status": 200, "src_ip": "10.77.20.20",
+        "timestamp": None, "manager_timestamp": "2026-11-29T00:59:59Z",
+        "source_review": "NOT_VERIFIED", "counts_as_accepted_alert": False, "incident_verdict": "UNRESOLVED"}
     if kind == "auth":
         native.update(source_scope="MANAGER_SSH_AUTH_METADATA_ONLY", rule_id="5760", native_level=5,
                       location="/var/log/auth.log", decoder="sshd", auth_outcome="FAILURE", user_ref=None,
