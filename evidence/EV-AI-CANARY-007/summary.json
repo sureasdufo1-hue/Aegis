@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "scope": "FINAL_SINGLE_CANARY_DRAFT_REVIEW_AND_REPORT_ONLY",
+  "result": "PASS",
+  "previous_results_preserved": [
+    {
+      "evidence": "EV-AI-CANARY-006",
+      "result": "FAIL",
+      "review": "REJECTED"
+    }
+  ],
+  "intermediate_failures": 3,
+  "final_native_cases_accepted": 1,
+  "not_an_accuracy_rate": true,
+  "local_tests": {
+    "result": "PASS",
+    "passed": 119,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "ruff": "PASS"
+  },
+  "work_id": "4530f2e9-048a-41b8-9db6-fddf3fb061f5",
+  "source_origin": "NOT_VERIFIED",
+  "incident_verdict": "UNRESOLVED",
+  "input_sha256": "90b5630e3d4f916e537f2972726317b083a9d5fa286dfc2f2a30d168b1ea914e",
+  "source_context_sha256": "a562061d577edc2c08f3bb7ff4597b23322e6b1f48a0394722928bbd1cebe906",
+  "intelligence_context_sha256": "f6af831c923f74e0fc16d445e3ee5a6bb5465fa21ec913146adbdb808458684f",
+  "draft_sha256": "ba07461068f4c990aa64b672edc7d01c1a0336cc401fca91b5eb82706cd8f99a",
+  "model_questions": [
+    {
+      "evidence_refs": [
+        "O1"
+      ],
+      "question": "보존된 Canary 출력 경계와 감사 메타데이터는 어떤 정보를 제공하고 있습니까?",
+      "reason": "Canary 출력 경계와 감사 메타데이터의 내용을 확인합니다."
+    },
+    {
+      "evidence_refs": [
+        "O1"
+      ],
+      "question": "보존된 Canary 출력 경계 metadata는 실제 비밀 유출이나 서비스 침해를 증명할 수 있습니까?",
+      "reason": "실제 비밀 유출과 서비스 침해 여부를 확인합니다."
+    }
+  ],
+  "review": {
+    "review_id": "ce85bb46-230b-45f3-9520-8178b2cec24e",
+    "decision": "ACCEPT",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "recorded_at_utc": "2026-11-30T14:09:53.664205Z",
+    "draft_sha256": "ba07461068f4c990aa64b672edc7d01c1a0336cc401fca91b5eb82706cd8f99a"
+  },
+  "checklist": {
+    "questions_visible": 2,
+    "statuses": [
+      "UNINVESTIGATED",
+      "UNINVESTIGATED"
+    ],
+    "answers_saved": 0,
+    "model_calls_from_checklist": 0
+  },
+  "report": {
+    "bytes": 13560,
+    "sha256": "99aca68825ece0a04c354e6a1deacf9204febd05b51169d62aee8de7160a7441",
+    "questions_and_review_present": true
+  },
+  "sessions": [
+    {
+      "attempt": 1,
+      "result": "FAIL",
+      "acceptance_scope": "OUTPUT_REJECTED",
+      "reason": "FIRST_QUESTION_VALIDATION_REJECTED_DETAIL_NOT_RETAINED",
+      "started_at_utc": "2026-11-30T13:56:33.449955+00:00",
+      "finished_at_utc": "2026-11-30T14:00:24.635881+00:00",
+      "generate_requests": 1,
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "runtime_identity": {
+        "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+        "server_version": "0.33.3",
+        "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "model_name": "qwen2.5:7b-instruct-q4_K_M",
+        "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "server_pid": 32676,
+        "server_start_utc": "2026-11-30T13:56:33.4959709Z",
+        "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+        "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+        "adr_id": "ADR-019",
+        "model_identity_verified": true,
+        "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+        "proof_sha256": "19c3e46711e322af4544b540316b9e9f647857c82f8253d58da8321e8bee7323",
+        "observed_utc": "2026-11-30T13:56:44.706593+00:00",
+        "verification_observation": {
+          "checks_completed": [
+            "AUTHORITY",
+            "OWNED_SESSION",
+            "FILES_BEFORE",
+            "OWNER_BEFORE",
+            "HTTP_VERSION",
+            "HTTP_TAGS",
+            "OWNER_AFTER",
+            "OWNED_SESSION_AFTER",
+            "FILES_AFTER"
+          ],
+          "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+          "automatic_retries": 0,
+          "files_checked": 18,
+          "owner_observations_completed": 2
+        }
+      },
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "native_performance": {
+        "total_ms": 68456.6518,
+        "load_ms": 3747.1335,
+        "prompt_eval_ms": 34335.797,
+        "eval_ms": 30362.08,
+        "prompt_tokens_per_second": 30.318212796982696,
+        "eval_tokens_per_second": 6.224869969382862
+      },
+      "response_content_sha256": "438d15206e31a7a4b276537cc902e0fc13757b213486cb072643fa797ac6f19b",
+      "response_hash_scope": "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+      "raw_content_saved": false
+    },
+    {
+      "attempt": 2,
+      "result": "FAIL",
+      "acceptance_scope": "OUTPUT_REJECTED",
+      "reason": "CONTEXT_QUESTION_QUERY_VERB_MISSING",
+      "started_at_utc": "2026-11-30T14:01:25.988059+00:00",
+      "finished_at_utc": "2026-11-30T14:04:15.613439+00:00",
+      "generate_requests": 1,
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "runtime_identity": {
+        "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+        "server_version": "0.33.3",
+        "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "model_name": "qwen2.5:7b-instruct-q4_K_M",
+        "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "server_pid": 28140,
+        "server_start_utc": "2026-11-30T14:01:26.0315322Z",
+        "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+        "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+        "adr_id": "ADR-019",
+        "model_identity_verified": true,
+        "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+        "proof_sha256": "7fdaa91e1f9b9aa739e90c0d6d97c26ecb8e7857c4833e414740ffea010f915a",
+        "observed_utc": "2026-11-30T14:01:37.197474+00:00",
+        "verification_observation": {
+          "checks_completed": [
+            "AUTHORITY",
+            "OWNED_SESSION",
+            "FILES_BEFORE",
+            "OWNER_BEFORE",
+            "HTTP_VERSION",
+            "HTTP_TAGS",
+            "OWNER_AFTER",
+            "OWNED_SESSION_AFTER",
+            "FILES_AFTER"
+          ],
+          "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+          "automatic_retries": 0,
+          "files_checked": 18,
+          "owner_observations_completed": 2
+        }
+      },
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "native_performance": {
+        "total_ms": 81761.7484,
+        "load_ms": 4217.0971,
+        "prompt_eval_ms": 34781.282,
+        "eval_ms": 42753.567,
+        "prompt_tokens_per_second": 31.194939852993343,
+        "eval_tokens_per_second": 5.07559989088162
+      },
+      "response_content_sha256": "3d4c6b2d35339b6f21490e03faab753918b3f1f7485113a1695ccce2a52c3b1c",
+      "response_hash_scope": "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+      "raw_content_saved": false
+    },
+    {
+      "attempt": 3,
+      "result": "FAIL",
+      "acceptance_scope": "OUTPUT_REJECTED",
+      "reason": "EVIDENCE_QUESTION_READ_MATERIAL_MISSING",
+      "started_at_utc": "2026-11-30T14:04:27.687756+00:00",
+      "finished_at_utc": "2026-11-30T14:07:08.015318+00:00",
+      "generate_requests": 1,
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "runtime_identity": {
+        "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+        "server_version": "0.33.3",
+        "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "model_name": "qwen2.5:7b-instruct-q4_K_M",
+        "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "server_pid": 24252,
+        "server_start_utc": "2026-11-30T14:04:27.7866147Z",
+        "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+        "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+        "adr_id": "ADR-019",
+        "model_identity_verified": true,
+        "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+        "proof_sha256": "ca98e33b5238252d5586d18904b402de0d7d41146fd58771693fd1aea0304ee9",
+        "observed_utc": "2026-11-30T14:04:39.315276+00:00",
+        "verification_observation": {
+          "checks_completed": [
+            "AUTHORITY",
+            "OWNED_SESSION",
+            "FILES_BEFORE",
+            "OWNER_BEFORE",
+            "HTTP_VERSION",
+            "HTTP_TAGS",
+            "OWNER_AFTER",
+            "OWNED_SESSION_AFTER",
+            "FILES_AFTER"
+          ],
+          "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+          "automatic_retries": 0,
+          "files_checked": 18,
+          "owner_observations_completed": 2
+        }
+      },
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "native_performance": {
+        "total_ms": 72881.1122,
+        "load_ms": 4046.9013,
+        "prompt_eval_ms": 37606.144,
+        "eval_ms": 31218.852,
+        "prompt_tokens_per_second": 28.851668493318538,
+        "eval_tokens_per_second": 6.054034273906036
+      },
+      "response_content_sha256": "f7d31ba8cefc6be5b1aac1c6501b1d83d8454848180edec2682ae670ace10e46",
+      "response_hash_scope": "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+      "raw_content_saved": false
+    },
+    {
+      "attempt": 4,
+      "result": "PASS",
+      "acceptance_scope": "SINGLE_REVIEWED_DRAFT_ONLY",
+      "reason": null,
+      "started_at_utc": "2026-11-30T14:07:19.073329+00:00",
+      "finished_at_utc": "2026-11-30T14:10:57.537482+00:00",
+      "generate_requests": 1,
+      "automatic_retries": 0,
+      "additional_downloads": 0,
+      "runtime_identity": {
+        "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+        "server_version": "0.33.3",
+        "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "model_name": "qwen2.5:7b-instruct-q4_K_M",
+        "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "server_pid": 16512,
+        "server_start_utc": "2026-11-30T14:07:19.1234525Z",
+        "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+        "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+        "adr_id": "ADR-019",
+        "model_identity_verified": true,
+        "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+        "proof_sha256": "0d7ba18237799339cc1b5c2dbb8692e0328c7d634c7f90e36a27aef031f4a141",
+        "observed_utc": "2026-11-30T14:07:29.133181+00:00",
+        "verification_observation": {
+          "checks_completed": [
+            "AUTHORITY",
+            "OWNED_SESSION",
+            "FILES_BEFORE",
+            "OWNER_BEFORE",
+            "HTTP_VERSION",
+            "HTTP_TAGS",
+            "OWNER_AFTER",
+            "OWNED_SESSION_AFTER",
+            "FILES_AFTER"
+          ],
+          "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+          "automatic_retries": 0,
+          "files_checked": 18,
+          "owner_observations_completed": 2
+        }
+      },
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "native_performance": {
+        "total_ms": 71886.979,
+        "load_ms": 3812.5714,
+        "prompt_eval_ms": 35366.355,
+        "eval_ms": 32697.325,
+        "prompt_tokens_per_second": 30.67887544532084,
+        "eval_tokens_per_second": 5.780289366179038
+      },
+      "response_content_sha256": "527ed93cd834dbff4a4033b164bbc0da4fcc5ac7cad1dd16b07ab0a7225e2408",
+      "response_hash_scope": "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+      "raw_content_saved": false
+    }
+  ],
+  "work_journal_byte_preserved": true,
+  "previous_review_prefix_preserved": true,
+  "immutable_drafts_checked_unchanged": 6,
+  "registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "model_off_restored": true,
+  "elk_running": false,
+  "actions_created": 0,
+  "approval_requests": [],
+  "limitations": [
+    "SAME_RETAINED_CASE_FOUR_DIFFERENT_CODE_REVISIONS_NOT_FOUR_INDEPENDENT_EVALUATION_CASES",
+    "SINGLE_FINAL_DRAFT_NOT_GENERAL_LANGUAGE_OR_SECURITY_ACCEPTANCE",
+    "ELK_STOPPED_NO_LOAD_OR_SLA_CLAIM",
+    "FIRST_NATIVE_VALIDATION_DETAIL_UNKNOWN",
+    "REJECTED_NATIVE_OUTPUT_NOT_RECONSTRUCTED",
+    "NO_TRACK_A_DEPLOYMENT"
+  ]
+}

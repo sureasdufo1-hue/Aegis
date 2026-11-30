@@ -159,7 +159,7 @@ def test_completed_output_rejection_is_a_generation_validation_failure_without_r
     result = BASE["run"]("generate", record=record,
         responses=[BASE["ok"](intelligence), BASE["ok"](BASE["briefing"](record, intelligence, draft=False)), rejected_output()])
     content = BASE["text"](result["panel"])
-    assert "모델 응답의 근거 검증에 실패해 새 초안을 저장하지 않았습니다. 원문·실패 기록은 보존됩니다." in content
+    assert "모델 응답의 근거 검증에 실패해 새 초안을 저장하지 않았습니다. 응답 해시·실행 기록과 이전 초안·검토는 보존됩니다. 거부된 출력 원문은 저장하지 않습니다." in content
     assert "관측 인텔리전스 경로를 확인하지 못했습니다" not in content
     assert "PRIVATE_PAYLOAD_MUST_NOT_RENDER" not in content and "OBSERVATION_AUTH_QUESTION_ROLE_VALUE_MISMATCH" not in content
     assert result["view"]["ai"]["data"] is None and result["pending"] == []
