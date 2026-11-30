@@ -78,6 +78,42 @@ def test_receipt_is_cache_only_stable_and_does_not_invent_source_identity_or_tim
     assert refreshed["native_facts"]["observed_at_utc"] != original["native_facts"]["observed_at_utc"]
 
 
+def test_explicit_coordinate_fragment_reaches_work_intelligence_and_report_without_promoting_source(reader, tmp_path):
+    _, transport, _ = reader
+    value = bound_row()
+    value["_source"]["wazuh"]["suricata"] = {"contract": module.COORDINATE_CONTRACT,
+        "timestamp": "2026-11-29T11:59:58.123456000Z", "signature_id": 9000011, "rev": 3}
+    value["_source"]["network"] = {"transport": "tcp"}
+    transport.value = response([value])
+    identity = selected(); context = elk.get_elk_observation_context(identity)
+    native = context["native_facts"]["observation"]
+    assert native["sid"] == 9000011 and native["rev"] == 3 and native["protocol"] == "tcp"
+    assert context["observed_at"] == native["timestamp"] == "2026-11-29T11:59:58.123456000Z"
+    assert native["manager_timestamp"] != native["timestamp"] and native["signature"] is None
+    work = WorkStore(tmp_path / "work.json").create(context, actor="Fixture", reason="Synthetic coordinate fragment intake")
+    intel = build_observation_intelligence(work, asset_details=[], related_cases=[], now=NOW)
+    assert intel["observation"]["timestamp"] == native["timestamp"] and intel["observation"]["sid"] == 9000011
+    assert intel["source_review"] == "NOT_VERIFIED" and intel["incident_verdict"] == "UNRESOLVED"
+    assert intel["model_calls"] == intel["actions_created"] == 0
+    report = append_elk_observation_markdown("ORIGINAL", work)
+    assert "9000011" in report and _md(native["timestamp"]) in report and "원천 검토·침해" in report
+    legacy = deepcopy(native); legacy.pop("detection_coordinates_contract")
+    with pytest.raises(ElkObservationUnavailable): module.validate_elk_native(legacy)
+
+
+@pytest.mark.parametrize("field,value", [("contract", "UNREVIEWED"), ("signature_id", "9000011"),
+    ("signature_id", True), ("signature_id", 0), ("rev", -1), ("timestamp", "not-a-time")])
+def test_invalid_coordinate_fragment_fails_closed_and_clears_previous_selection(reader, field, value):
+    _, transport, _ = reader
+    identity = selected()
+    event = bound_row()
+    coordinates = {"contract": module.COORDINATE_CONTRACT, "timestamp": "2026-11-29T11:59:58Z", "signature_id": 9000011, "rev": 3}
+    coordinates[field] = value; event["_source"]["wazuh"]["suricata"] = coordinates
+    transport.value = response([event])
+    assert elk.get_elk_events()["status"] == "UNAVAILABLE"
+    with pytest.raises(ValueError): elk.get_elk_observation_context(identity)
+
+
 def test_failed_refresh_and_reader_replacement_revoke_intake_without_network_retry(reader):
     config, transport, clock = reader
     identity = selected()

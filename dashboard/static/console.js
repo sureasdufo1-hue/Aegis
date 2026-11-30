@@ -4421,19 +4421,30 @@
         const applicationState = `(filters:!(),query:(language:kuery,query:'aegis.provenance : "${data.provenance}"')${discover ? `,dataSource:(dataViewId:'${prefix}-view',type:dataView),sort:!(!(event.ingested,desc))` : ""})`;
         return `https://localhost:5602/s/soc-lab-live/app/${discover ? "discover" : "dashboards"}#/view/${prefix}${discover ? "-recent" : ""}?_g=${encodeURIComponent(globalState)}&_a=${encodeURIComponent(applicationState)}`;
     }
+    function validateElkCoordinates(value) {
+        requireValue(isObject(value) && Object.keys(value).length === 4 && value.contract === "SURICATA_ALERT_COORDINATES_V1" &&
+            ["contract", "timestamp", "sid", "rev"].every(key => Object.hasOwn(value, key)) &&
+            (value.timestamp === null || isElkTime(value.timestamp)) &&
+            [value.sid, value.rev].every(number => number === null || Number.isSafeInteger(number) && number >= 1 && number <= 4294967295) &&
+            [value.timestamp, value.sid, value.rev].some(item => item !== null));
+        return value;
+    }
     function validateElkObservationRow(row) {
-        requireValue(isObject(row) && Object.keys(row).length === ELK_NATIVE_KEYS.length + 1 &&
+        const coordinates = isObject(row) && Object.hasOwn(row, "detection_coordinates_contract");
+        requireValue(isObject(row) && Object.keys(row).length === ELK_NATIVE_KEYS.length + 1 + (coordinates ? 1 : 0) &&
             [...ELK_NATIVE_KEYS, "id"].every(key => Object.hasOwn(row, key)) && OBSERVATION_ID.test(row.id) && row.source_scope === ELK_SCOPE &&
             row.identity_basis === "ELASTICSEARCH_DOCUMENT_AND_SOURCE_RECORD_HASH" && elkIndex(row.index) &&
             HASH.test(row.document_id) && row.document_id === row.event_id && HASH.test(row.source_record_sha256) && HASH.test(row.profile_sha256) &&
             isText(row.source_binding_id, 128) && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(row.source_binding_id) &&
             Object.hasOwn(ELK_PROVENANCE, row.source_declared_provenance) && ["ONLINE", "OFFLINE_REPLAY"].includes(row.ingest_mode) &&
-            row.timestamp === null && row.manager_alert_id === null && row.sid === null && row.rev === null && row.signature === null && row.signature_withheld === false &&
+            row.manager_alert_id === null && row.signature === null && row.signature_withheld === false &&
             isElkTime(row.manager_timestamp) && isElkTime(row.elk_ingested_at) && /^\d{1,8}$/.test(row.agent_id) &&
             (row.agent_name === null || isText(row.agent_name, 128)) && isText(row.manager_name, 128) && row.manager_name.length > 0 &&
             /^\d{1,10}$/.test(row.rule_id) && Number.isInteger(row.native_level) && row.native_level >= 0 && row.native_level <= 16 &&
             elkIP(row.src_ip) && elkIP(row.dst_ip) && [row.src_port, row.dst_port].every(port => port === null || Number.isInteger(port) && port >= 0 && port <= 65535) &&
             (row.protocol === null || isText(row.protocol, 16)) && row.source_review === "NOT_VERIFIED" && row.counts_as_accepted_alert === false && row.incident_verdict === "UNRESOLVED");
+        if (coordinates) validateElkCoordinates({contract: row.detection_coordinates_contract, timestamp: row.timestamp, sid: row.sid, rev: row.rev});
+        else requireValue(row.timestamp === null && row.sid === null && row.rev === null);
         return row;
     }
     function validateElkLogs(data, provenance) {
@@ -4451,7 +4462,8 @@
         requireValue((!Object.hasOwn(query, "agent_id") || identifiers.agent_id !== null) && (!Object.hasOwn(query, "rule_id") || identifiers.rule_id !== null));
         const events = new Map();
         data.events.forEach(event => {
-            requireValue(isObject(event) && Object.keys(event).length === ELK_EVENT_KEYS.length && ELK_EVENT_KEYS.every(key => Object.hasOwn(event, key)) &&
+            const coordinates = isObject(event) && Object.hasOwn(event, "suricata");
+            requireValue(isObject(event) && Object.keys(event).length === ELK_EVENT_KEYS.length + (coordinates ? 1 : 0) && ELK_EVENT_KEYS.every(key => Object.hasOwn(event, key)) &&
                 isText(event.id, 128) && event.id.length > 0 && query.indices.includes(event.index) && !events.has(`${event.index}/${event.id}`) &&
                 event.provenance === provenance && event.source_review === "NOT_VERIFIED" && event.counts_as_accepted_alert === false && event.incident_verdict === "UNRESOLVED" &&
                 (event.timestamp === null || isElkTime(event.timestamp)) && isElkTime(event.received_at) && Date.parse(event.received_at) >= Date.parse(query.start) && Date.parse(event.received_at) <= Date.parse(query.end) &&
@@ -4461,6 +4473,7 @@
             requireValue((identifiers.agent_id === null || event.agent_id === identifiers.agent_id) &&
                 (identifiers.rule_id === null || event.rule_id === identifiers.rule_id));
             ["agent_id", "agent_name", "manager_name", "rule_id", "protocol", "event_id", "source_record_sha256", "source_binding_id", "profile_sha256", "ingest_mode", "module", "dataset", "action"].forEach(key => requireValue(event[key] === null || isText(event[key], 128)));
+            if (coordinates) validateElkCoordinates(event.suricata);
             events.set(`${event.index}/${event.id}`, event);
         });
         const intake = data.investigation_observations;
@@ -4473,6 +4486,8 @@
             validateElkObservationRow(row); const event = events.get(`${row.index}/${row.document_id}`); requireValue(event && row.source_declared_provenance === provenance);
             const mappings = {event_id: "event_id", source_binding_id: "source_binding_id", profile_sha256: "profile_sha256", source_record_sha256: "source_record_sha256", ingest_mode: "ingest_mode", manager_timestamp: "timestamp", elk_ingested_at: "received_at", agent_id: "agent_id", agent_name: "agent_name", manager_name: "manager_name", rule_id: "rule_id", native_level: "native_level", src_ip: "source_ip", dst_ip: "destination_ip", src_port: "source_port", dst_port: "destination_port", protocol: "protocol"};
             requireValue(Object.entries(mappings).every(([key, field]) => row[key] === event[field]));
+            requireValue((row.detection_coordinates_contract ?? null) === (event.suricata?.contract ?? null));
+            if (event.suricata) requireValue(["timestamp", "sid", "rev"].every(key => row[key] === event.suricata[key]));
         });
         return data;
     }
@@ -4573,7 +4588,7 @@
             node("p", {}, node("a", {href: kibanaElkLink(data), target: "_blank", rel: "noopener noreferrer", text: "같은 기간·출처의 Kibana 6패널 열기"}),
                 node("span", {text: " · "}), node("a", {href: kibanaElkLink(data, true), target: "_blank", rel: "noopener noreferrer", text: "같은 기간·필터의 Discover 열기"}),
                 node("span", {text: " · 선택한 수신 기간·Agent/규칙 필터를 전달합니다. Kibana 기동·접속 성공을 확인한 것은 아닙니다."})),
-            node("p", {text: "Manager 경보 기록 시각은 네트워크 발생시각이 아닙니다. 원문·원 Manager ID·서명·SID·PCAP는 이 사본에 없습니다. AI·조치 승인과 별개입니다."}));
+            node("p", {text: "Manager 기록 시각과 EVE 원천 기록 시각을 구분합니다. 선택 좌표가 있는 문서에만 SID/rev를 표시합니다. 원문·원 Manager ID·자유 서명·PCAP·실측 승인·침해 판정은 별도입니다."}));
         renderElkWorkStatus(root);
         const table = node("table", {className: "data-table"}), head = node("tr");
         ["Manager 기록 / ELK 수신", "Agent", "Wazuh 규칙 / 원 level", "주소", "문서·해시", "조사"].forEach(label => head.append(node("th", {scope: "col", text: label})));
@@ -4581,6 +4596,8 @@
         data.events.forEach(event => {
             const received = data.investigation_observations.rows.find(row => row.document_id === event.id && row.index === event.index);
             const metadata = node("details", {}, node("summary", {text: "선택 metadata 보기"}), node("p", {text: `문서 ID: ${event.id}`}), node("p", {text: `원 레코드 SHA-256: ${event.source_record_sha256 || "미제공"}`}), node("p", {text: `선언 출처: ${ELK_PROVENANCE[event.provenance]}`}));
+            if (event.suricata) metadata.append(node("p", {text: `EVE 원천 기록 시각: ${event.suricata.timestamp ?? "미제공"} · SID ${event.suricata.sid ?? "미제공"} / rev ${event.suricata.rev ?? "미제공"} · 프로토콜 ${event.protocol ?? "미제공"}`}),
+                node("p", {text: "원천 metadata 좌표이며 실제 원 패킷·자산 신원·침해를 인증하지 않습니다."}));
             const action = received ? node("button", {type: "button", className: "ed-button", "data-work-register-observation": received.id, text: "ELK 자료 조사 접수"}) : node("span", {text: "결속 근거 미확인 · 접수 불가"});
             body.append(node("tr", {}, node("td", {}, node("p", {text: event.timestamp || "Manager 기록 시각 미제공"}), node("p", {text: event.received_at})),
                 node("td", {text: `${event.agent_id || "ID 미제공"} · ${event.agent_name || "이름 미제공"}`}),
@@ -4645,7 +4662,7 @@
                 (observation.signature_withheld === undefined || typeof observation.signature_withheld === "boolean" && (!observation.signature_withheld || observation.signature === null)));
             const projected = {...observation, id: c.subject_id};
             if (observation.source_scope === ELK_SCOPE) {
-                requireValue(c.signals.length === 0 && c.evidence_refs.length === 1 && c.evidence_refs[0] === c.subject_id && c.observed_at === null);
+                requireValue(c.signals.length === 0 && c.evidence_refs.length === 1 && c.evidence_refs[0] === c.subject_id && c.observed_at === observation.timestamp);
                 validateElkObservationRow(projected);
             } else if (observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") {
                 requireValue(c.signals.length === 0 && c.evidence_refs.length === 1 && c.evidence_refs[0] === c.subject_id);

@@ -165,6 +165,8 @@ def _observation(context):
                      src_port=_port(native.get("src_port")), dst_port=_port(native.get("dst_port")),
                      source_review="NOT_VERIFIED", counts_as_accepted_alert=False,
                      incident_verdict="UNRESOLVED", reference_ids=["O1"])
+    if native.get("source_scope") == ELK_SCOPE and "detection_coordinates_contract" in native:
+        projected.update({key: native[key] for key in ("timestamp", "sid", "rev", "detection_coordinates_contract")})
     return projected
 
 
@@ -282,11 +284,17 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
                 ". Agent·주소·자산·HTTP 상태·현재 모델 실행은 이 보존 맥락에서 입증하지 않습니다. 실제 비밀 유출·침해·조치 승인이 아닙니다.")
         if elk_source:
             references[0]["label"] = "ELK metadata 사본 · 접수 당시 미검토 관측"
+            coordinates = context["native_facts"]["observation"].get("detection_coordinates_contract")
+            coordinate_text = ("; EVE 원천 기록 시각 " + (observation["timestamp"] or "미제공") +
+                "; 원천 SID/rev " + (str(observation["sid"]) if observation["sid"] is not None else "미제공") + "/" +
+                (str(observation["rev"]) if observation["rev"] is not None else "미제공") +
+                ". 좌표는 원천 기록 metadata이며 패킷·신원·실측 승인을 인증하지 않습니다. 원문·원 Manager ID·서명·PCAP는 미제공입니다. "
+                if coordinates else ". 실제 네트워크 발생시각·Manager alert ID·원문·SID/rev·서명·PCAP는 미제공입니다. ")
             references[0]["text"] = ("Elasticsearch 선택 사본의 Wazuh 규칙 " + observation["rule_id"] +
                 "; Manager 경보 기록 시각 " + observation["manager_timestamp"] +
                 "; ELK 수신 시각 " + observation["elk_ingested_at"] +
                 "; 선언 출처 " + observation["source_declared_provenance"] +
-                ". 실제 네트워크 발생시각·Manager alert ID·원문·SID/rev·서명·PCAP는 미제공입니다. "
+                coordinate_text +
                 "Wazuh Indexer 문서·원천 실측 승인·현재 신원·침해 판정으로 승격하지 않습니다.")
         if authentication:
             references[0]["text"] = ("Wazuh 인증 분류 규칙 " + observation["rule_id"] +
@@ -409,7 +417,9 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
             questions[0]["text"] = "같은 호스트·요청자·계정 가명의 정상/실패 기록과 해당 Wazuh 분류가 일치하나요? 허가된 시험과 실제 침해를 구분할 근거가 있나요?"
         if elk_source:
             unknowns.append({"id": "elk-source-scope", "reference_ids": ["O1"],
-                "text": "ELK 수신 metadata 사본입니다. Manager 기록·ELK 수신·조회 시각은 별개이며 네트워크 발생시각은 미제공입니다. 원문·원 Manager ID·SID·PCAP·원천 승인·침해는 미확인입니다."})
+                "text": ("ELK 수신 metadata 사본의 EVE 좌표는 원천 기록값입니다. Manager 기록·ELK 수신·조회 시각과 구분하며 원문·원 Manager ID·서명·PCAP·원천 승인·침해는 미확인입니다."
+                         if context["native_facts"]["observation"].get("detection_coordinates_contract") else
+                         "ELK 수신 metadata 사본입니다. Manager 기록·ELK 수신·조회 시각은 별개이며 네트워크 발생시각은 미제공입니다. 원문·원 Manager ID·SID·PCAP·원천 승인·침해는 미확인입니다.")})
             questions[0]["text"] = "이 source binding·원 레코드 해시·Agent·Wazuh 규칙은 어떤 자료를 가리키나요? Manager 기록 시각과 ELK 수신 시각 및 미제공 근거를 구분해 확인합니다."
             guidance = elk_observation_guidance(context, context["native_facts"]["observation"])
             if guidance is not None:

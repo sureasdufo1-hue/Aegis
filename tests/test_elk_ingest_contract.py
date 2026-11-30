@@ -207,12 +207,36 @@ def test_whitelisted_metadata_omits_free_text_users_payload_source_roots_and_gue
     assert "source" not in missing and "destination" not in missing and "host" not in missing
 
 
-def test_ports_are_not_invented_for_the_other_side_or_coerced_from_native_strings():
+def test_ports_accept_exact_wazuh_decimal_strings_without_inventing_the_other_side():
     value = source()
     value["data"]["dest_port"] = "80"
     event = project(raw(value))["event"]
-    assert event["source"]["port"] == 45172 and "port" not in event["destination"]
-    assert event["aegis"]["omitted_fields"] == ["destination.port"]
+    assert event["source"]["port"] == 45172 and event["destination"]["port"] == 80
+    for invalid in ["080", "80.0", "+80", " 80", "65536", True, 80.0]:
+        value["data"]["dest_port"] = invalid
+        rejected = project(raw(value))["event"]
+        assert "port" not in rejected["destination"] and rejected["aegis"]["omitted_fields"] == ["destination.port"]
+
+
+def test_suricata_coordinates_are_optional_typed_and_separate_from_manager_time():
+    value = source()
+    value["decoder"] = {"name": "json"}; value["rule"]["groups"] = ["suricata", "ids"]
+    value["data"].update(event_type="alert", timestamp="2026-11-29T11:59:59.987654+0000", proto="TCP",
+                          src_port="45172", dest_port="80", alert={"signature_id": "9000011", "rev": "3", "severity": "3",
+                                                                  "signature": "PRIVATE_SYNTHETIC_FREE_SIGNATURE"})
+    event = project(raw(value))["event"]
+    assert event["wazuh"]["suricata"] == {"contract": "SURICATA_ALERT_COORDINATES_V1",
+        "timestamp": "2026-11-29T11:59:59.987654000Z", "signature_id": 9000011, "rev": 3}
+    assert event["network"] == {"transport": "tcp"} and event["source"]["port"] == 45172
+    assert event["@timestamp"] == "2026-11-29T12:00:00.123000000Z"
+    assert "PRIVATE_SYNTHETIC" not in json.dumps(event)
+    value["data"]["alert"]["signature_id"] = "09000011"
+    value["data"]["timestamp"] = "2020-01-01T00:00:00Z"
+    partial = project(raw(value))["event"]
+    assert partial["wazuh"]["suricata"] == {"contract": "SURICATA_ALERT_COORDINATES_V1", "rev": 3}
+    assert set(partial["aegis"]["omitted_fields"]) == {"wazuh.suricata.timestamp", "wazuh.suricata.signature_id"}
+    value["rule"]["groups"] = ["other"]
+    assert "suricata" not in project(raw(value))["event"]["wazuh"]
 
 
 @pytest.mark.parametrize("change", ["rule_level", "agent", "manager", "ip", "timestamp", "old_online"])

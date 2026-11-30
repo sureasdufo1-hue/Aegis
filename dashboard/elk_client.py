@@ -38,6 +38,7 @@ _NAME = re.compile(r"[a-z][a-z0-9_-]{2,63}\Z")
 FIELDS = ("@timestamp", "event.id", "event.module", "event.dataset", "event.action", "event.ingested",
           "rule.id", "source.ip", "source.port", "destination.ip", "destination.port", "network.transport",
           "wazuh.rule.level", "wazuh.agent.id", "wazuh.agent.name", "wazuh.manager.name",
+          "wazuh.suricata.contract", "wazuh.suricata.timestamp", "wazuh.suricata.signature_id", "wazuh.suricata.rev",
           "aegis.source_id", "aegis.provenance", "aegis.source_record_sha256", "aegis.source_record_bytes",
           "aegis.source_binding_id", "aegis.profile_sha256", "aegis.ingest_mode")
 _reader = None
@@ -359,7 +360,7 @@ def _project(hit):
         value = _leaf(source, path)
         if value is not None:
             _utc(value)
-    return {"id": hit["_id"], "index": hit["_index"], "timestamp": text("@timestamp", 40),
+    row = {"id": hit["_id"], "index": hit["_index"], "timestamp": text("@timestamp", 40),
             "received_at": text("event.ingested", 40), "event_id": text("event.id", 128),
             "module": text("event.module"), "dataset": text("event.dataset"), "action": text("event.action"),
             "severity": None, "native_level": number("wazuh.rule.level", 16), "rule_name": None, "rule_id": text("rule.id"),
@@ -373,6 +374,16 @@ def _project(hit):
             "ingest_mode": text("aegis.ingest_mode", 32),
             "provenance": text("aegis.provenance"), "source_review": "NOT_VERIFIED",
             "counts_as_accepted_alert": False, "incident_verdict": "UNRESOLVED"}
+    coordinates = _leaf(source, "wazuh.suricata")
+    if coordinates is not None:
+        _need(type(coordinates) is dict and coordinates.get("contract") == "SURICATA_ALERT_COORDINATES_V1")
+        stamp = text("wazuh.suricata.timestamp", 40)
+        if stamp is not None:
+            _utc(stamp)
+        sid, rev = number("wazuh.suricata.signature_id", 2**32 - 1), number("wazuh.suricata.rev", 2**32 - 1)
+        _need((sid is None or sid >= 1) and (rev is None or rev >= 1) and any(value is not None for value in (stamp, sid, rev)))
+        row["suricata"] = {"contract": coordinates["contract"], "timestamp": stamp, "sid": sid, "rev": rev}
+    return row
 
 
 def _search_current(reader, *, limit=50, module=None, severity=None, agent_id=None, rule_id=None, ip=None, stats=False,

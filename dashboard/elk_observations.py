@@ -19,6 +19,7 @@ from dashboard.collection_logs import _safe
 
 SCOPE = "ELK_WAZUH_ALERT_METADATA_ONLY"
 IDENTITY = "ELASTICSEARCH_DOCUMENT_AND_SOURCE_RECORD_HASH"
+COORDINATE_CONTRACT = "SURICATA_ALERT_COORDINATES_V1"
 _PROVENANCE = {"LIVE_MEASURED", "HISTORICAL_MEASURED", "SYNTHETIC", "NOT_VERIFIED"}
 _HASH = re.compile(r"[a-f0-9]{64}\Z")
 _INDEX = re.compile(r"\.ds-logs-wazuh\.alert-default-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]{6}\Z")
@@ -82,7 +83,7 @@ def _port(value):
 
 def validate_elk_native(value):
     """Validate only the explicit ELK branch; old observation hashes stay intact."""
-    _need(type(value) is dict and set(value) == _NATIVE_KEYS and value.get("source_scope") == SCOPE and
+    _need(type(value) is dict and set(value) in (_NATIVE_KEYS, _NATIVE_KEYS | {"detection_coordinates_contract"}) and value.get("source_scope") == SCOPE and
           value.get("identity_basis") == IDENTITY and value.get("source_review") == "NOT_VERIFIED" and
           value.get("counts_as_accepted_alert") is False and value.get("incident_verdict") == "UNRESOLVED")
     _need(type(value.get("index")) is str and _INDEX.fullmatch(value["index"]) is not None)
@@ -93,9 +94,16 @@ def validate_elk_native(value):
     _text(value["source_binding_id"])
     _need(value.get("source_declared_provenance") in _PROVENANCE and value.get("ingest_mode") in {"ONLINE", "OFFLINE_REPLAY"})
     _time(value.get("manager_timestamp")); _time(value.get("elk_ingested_at"))
-    _need(value.get("timestamp") is None and value.get("manager_alert_id") is None and
-          value.get("sid") is None and value.get("rev") is None and value.get("signature") is None and
-          value.get("signature_withheld") is False)
+    _need(value.get("manager_alert_id") is None and value.get("signature") is None and value.get("signature_withheld") is False)
+    if "detection_coordinates_contract" in value:
+        _need(value["detection_coordinates_contract"] == COORDINATE_CONTRACT and
+              any(value.get(key) is not None for key in ("timestamp", "sid", "rev")))
+        if value.get("timestamp") is not None:
+            _time(value["timestamp"])
+        for key in ("sid", "rev"):
+            _need(value.get(key) is None or type(value[key]) is int and 1 <= value[key] <= 2**32 - 1)
+    else:
+        _need(all(value.get(key) is None for key in ("timestamp", "sid", "rev")))
     _need(type(value.get("agent_id")) is str and re.fullmatch(r"[0-9]{1,8}", value["agent_id"]) is not None and
           type(value.get("rule_id")) is str and re.fullmatch(r"[0-9]{1,10}", value["rule_id"]) is not None and
           type(value.get("native_level")) is int and 0 <= value["native_level"] <= 16)
@@ -121,6 +129,12 @@ def _project(row):
         "src_port": row.get("source_port"), "dst_port": row.get("destination_port"), "protocol": row.get("protocol"),
         "sid": None, "rev": None, "signature": None, "signature_withheld": False,
         "source_review": "NOT_VERIFIED", "counts_as_accepted_alert": False, "incident_verdict": "UNRESOLVED"}
+    coordinates = row.get("suricata")
+    if coordinates is not None:
+        _need(type(coordinates) is dict and set(coordinates) == {"contract", "timestamp", "sid", "rev"} and
+              coordinates["contract"] == COORDINATE_CONTRACT)
+        native.update(detection_coordinates_contract=coordinates["contract"], timestamp=coordinates["timestamp"],
+                      sid=coordinates["sid"], rev=coordinates["rev"])
     validate_elk_native(native)
     # Query clocks/profile expiry do not create a different subject on refresh.
     identity = {key: native[key] for key in ("source_scope", "index", "document_id", "event_id",
@@ -182,7 +196,7 @@ class ElkObservationCache:
                 "source_context_sha256": _digest({"scope": SCOPE, "row": row}), "evidence_refs": [subject_id],
                 "native_facts": {"source_review": "NOT_VERIFIED", "counts_as_accepted_alert": False,
                     "incident_verdict": "UNRESOLVED", "observed_at_utc": snapshot["observed_at"], "observation": native},
-                "signals": [], "observed_at": None}
+                "signals": [], "observed_at": native["timestamp"]}
 
 
 def append_elk_observation_markdown(markdown, work):
@@ -200,6 +214,11 @@ def append_elk_observation_markdown(markdown, work):
         "- backing index / 문서 ID: " + _md(native["index"] + " / " + native["document_id"]),
         "- 원 레코드 SHA-256: " + native["source_record_sha256"],
         "- source binding: " + _md(native["source_binding_id"]),
-        "- 실제 네트워크 발생시각·Manager alert ID·원문·탐지 SID/rev·서명·PCAP: 미제공",
+        *( ["- EVE 원천 기록 시각: " + _md(native["timestamp"] or "미제공"),
+             "- 원천 탐지 SID/rev: " + _md(str(native["sid"]) if native["sid"] is not None else "미제공") + " / " +
+             _md(str(native["rev"]) if native["rev"] is not None else "미제공"),
+             "- 좌표는 선택 metadata이며 원 패킷·현재 신원·실측 승인을 인증하지 않습니다.",
+             "- Manager alert ID·원문·서명·PCAP: 미제공"] if "detection_coordinates_contract" in native else
+           ["- 실제 네트워크 발생시각·Manager alert ID·원문·탐지 SID/rev·서명·PCAP: 미제공"]),
         "- 원천 검토·침해: NOT_VERIFIED / UNRESOLVED. AI 검토·조치 승인·실제 조치를 생성하지 않았습니다.", ""]
     return "\n".join(lines) + "\n"

@@ -112,6 +112,51 @@ class WazuhAlertsFragment
      'reason_code' => data['gateway_reason_code'], 'model_executed' => [true, 'true'].include?(data['gateway_model_executed'])}
   end
 
+  def coordinate_integer(value, low, high)
+    number = if value.instance_of?(Integer)
+               value
+             elsif value.is_a?(String) && value.length <= 10 && /\A(?:0|[1-9][0-9]*)\z/.match?(value)
+               value.to_i
+             end
+    number if number && number.between?(low, high)
+  end
+
+  def detection_coordinates(source, data, rule, body, received)
+    decoder = source['decoder']
+    return unless decoder.is_a?(Hash) && decoder['name'] == 'json' && rule['groups'].is_a?(Array) &&
+      rule['groups'].include?('suricata') && data['event_type'] == 'alert' && data['alert'].is_a?(Hash)
+    coordinates = {'contract' => 'SURICATA_ALERT_COORDINATES_V1'}
+    omit = lambda do |name|
+      body['aegis']['omitted_fields'] ||= []
+      body['aegis']['omitted_fields'] << name
+    end
+    unless data['timestamp'].nil?
+      begin
+        occurred = timestamp(data['timestamp'])
+        raise ArgumentError if !occurred.year.between?(1, 9999) ||
+          (@profile['ingest_mode'] == 'ONLINE' && (received - occurred).abs > 600)
+        coordinates['timestamp'] = occurred.utc.iso8601(9)
+      rescue ArgumentError
+        omit.call('wazuh.suricata.timestamp')
+      end
+    end
+    %w[signature_id rev].each do |name|
+      value = data['alert'][name]
+      next if value.nil?
+      number = coordinate_integer(value, 1, 2**32 - 1)
+      number.nil? ? omit.call("wazuh.suricata.#{name}") : coordinates[name] = number
+    end
+    if coordinates.length > 1
+      body['wazuh']['suricata'] = coordinates
+      protocol = data['proto']
+      if protocol.is_a?(String) && %w[TCP UDP ICMP ICMPV6 SCTP].include?(protocol.upcase)
+        body['network'] = {'transport' => protocol.downcase}
+      elsif !protocol.nil?
+        omit.call('network.transport')
+      end
+    end
+  end
+
   def project(raw, received_at)
     received = timestamp(received_at)
     body = base(raw, received)
@@ -154,8 +199,9 @@ class WazuhAlertsFragment
         values = ports.map { |key| data[key] }.reject(&:nil?).uniq
         raise ArgumentError, 'SOURCE_PORT_CONFLICT' if values.length > 1
         value = values.first
-        # Non-integer source ports are omitted, never coerced into source facts.
-        port = value.instance_of?(Integer) && value.between?(0, 65535) ? value : nil
+        # Wazuh decodes EVE integers as canonical decimal strings. Parse only
+        # that exact representation; floats, booleans and junk remain omitted.
+        port = coordinate_integer(value, 0, 65535)
         body['aegis']['omitted_fields'] ||= [] unless value.nil? || !port.nil?
         body['aegis']['omitted_fields'] << "#{side}.port" unless value.nil? || !port.nil?
         network[side] = {}
@@ -165,6 +211,7 @@ class WazuhAlertsFragment
       body['@timestamp'] = time.utc.iso8601(9)
       body['wazuh'] = native
       body['rule'] = {'id' => rule['id']}
+      detection_coordinates(source, data, rule, body, received)
       gateway = canary(data, rule)
       body['aegis']['gateway'] = gateway unless gateway.nil?
       network.each { |key, value| body[key] = value unless value.empty? }
