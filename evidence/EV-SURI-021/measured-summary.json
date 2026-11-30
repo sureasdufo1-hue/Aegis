@@ -1,0 +1,115 @@
+{
+  "scope": "SELECTED_NEW_CONTROLLED_LAB_UA_SQL_EVE_INPUTS_THROUGH_EXISTING_CORRELATION_ENGINE_NOT_FULL_STREAM_ACCEPTANCE",
+  "requests": [
+    {
+      "kind": "normal",
+      "source_port": 56935,
+      "status": 200,
+      "scanner_executed": false
+    },
+    {
+      "kind": "nikto-only",
+      "source_port": 59957,
+      "status": 200,
+      "scanner_executed": false
+    },
+    {
+      "kind": "nikto-sql",
+      "source_port": 47149,
+      "status": 200,
+      "scanner_executed": false
+    },
+    {
+      "kind": "scanner-only",
+      "source_port": 54849,
+      "status": 200,
+      "scanner_executed": false
+    },
+    {
+      "kind": "scanner-sql",
+      "source_port": 59685,
+      "status": 200,
+      "scanner_executed": false
+    }
+  ],
+  "captures": {
+    "sensor": {
+      "bytes": 6038,
+      "records": 50,
+      "sha256": "24d7b2efb9134f4b8c5ec0af69627d28deadc46d9efb94895875f7695d62e571",
+      "tcpdump_exit": 0,
+      "capture_status": "tcpdump: listening on ens38, link-type EN10MB (Ethernet), snapshot length 2048 bytes\n50 packets captured\n50 packets received by filter\n0 packets dropped by kernel\n",
+      "request_frames": 25
+    },
+    "victim": {
+      "bytes": 6038,
+      "records": 50,
+      "sha256": "2d5e69b9e3c9380b401b99df2bf09ae5759b50e4abdccdb161b4cc282d49bac6",
+      "tcpdump_exit": 0,
+      "capture_status": "tcpdump: listening on ens33, link-type EN10MB (Ethernet), snapshot length 2048 bytes\n50 packets captured\n50 packets received by filter\n0 packets dropped by kernel\n",
+      "request_frames": 25
+    }
+  },
+  "matching_request_frames": 25,
+  "alerts": [
+    {
+      "sid": 9000010,
+      "rev": 3,
+      "source_port": 59957,
+      "stage": "Generic Security Activity",
+      "source_record_sha256": "1936ffd7b617c44e541d6c210099249949773402431f9dae4019afd7bffdadb5",
+      "data_provenance": "UNKNOWN"
+    },
+    {
+      "sid": 9010001,
+      "rev": 4,
+      "source_port": 47149,
+      "stage": "2. Initial Access / Exploitation",
+      "source_record_sha256": "b718e6fc87141fc922f9328d2697e77bdbd34a5a6a602f24f490c19bfdf71aef",
+      "data_provenance": "UNKNOWN"
+    },
+    {
+      "sid": 9000010,
+      "rev": 3,
+      "source_port": 47149,
+      "stage": "Generic Security Activity",
+      "source_record_sha256": "03494101bbe8a54133c7f70a96415c8c04d62ba2688eddf6d1398a7b840830d9",
+      "data_provenance": "UNKNOWN"
+    },
+    {
+      "sid": 9000011,
+      "rev": 3,
+      "source_port": 54849,
+      "stage": "Generic Security Activity",
+      "source_record_sha256": "e334e3d76b16f5a76a0622014a16f13141e63d53d61dac13e34d491dccf201e5",
+      "data_provenance": "UNKNOWN"
+    },
+    {
+      "sid": 9010001,
+      "rev": 4,
+      "source_port": 59685,
+      "stage": "2. Initial Access / Exploitation",
+      "source_record_sha256": "59dc71f3b30a9e2cbe3ebd6c78432fe3b18f0e12c9cde1fc31253eda9e38178f",
+      "data_provenance": "UNKNOWN"
+    },
+    {
+      "sid": 9000011,
+      "rev": 3,
+      "source_port": 59685,
+      "stage": "Generic Security Activity",
+      "source_record_sha256": "94e9628144e9000e7e9ec0ab82ffda08d9968186cb13a07a81ec49809d715f90",
+      "data_provenance": "UNKNOWN"
+    }
+  ],
+  "candidate_count": 0,
+  "alerts_retained_in_window": 6,
+  "changed_rule_files": [
+    "/etc/suricata/rules/9000-recon-validation.rules"
+  ],
+  "other_rule_files_unchanged": 5,
+  "source_review": "NOT_VERIFIED",
+  "incident_verdict": "UNRESOLVED",
+  "production_rule_deployed": true,
+  "model_calls": 0,
+  "response_actions": 0
+}
