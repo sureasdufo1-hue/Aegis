@@ -63,7 +63,7 @@ def run(**kwargs):
     return json.loads(result.stdout)
 
 
-@pytest.mark.parametrize("rule", ["5715", "5716", "5760"])
+@pytest.mark.parametrize("rule", ["5710", "5715", "5716", "5760"])
 def test_exact_authentication_rule_metadata_renders_a_separate_explicit_intake(rule):
     result = run(collection=collection(rule), subject=subject())
     assert not result.get("rejected"), result

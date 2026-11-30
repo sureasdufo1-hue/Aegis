@@ -29,7 +29,8 @@ INSPECT_FORMAT = "|".join("{{json " + field + "}}" for field in (
 TAIL_PROGRAM = r'''
 import hashlib,json,os,re,stat
 sources=[];rows=[];services=[];auths=[];auth_ok=True
-AUTH_RULES={"5715":(3,"SUCCESS",r"^Accepted|authenticated\.$"),
+AUTH_RULES={"5710":(5,"FAILURE",r"(?i)(?:illegal|invalid) user"),
+            "5715":(3,"SUCCESS",r"^Accepted|authenticated\.$"),
             "5716":(5,"FAILURE",r"^Failed|^error: PAM: Authentication"),
             "5760":(5,"FAILURE",r"Failed password|Failed keyboard|authentication error")}
 def user_reference(username):

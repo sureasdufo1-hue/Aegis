@@ -15,7 +15,7 @@ SCOPE = "MANAGER_SSH_AUTH_METADATA_ONLY"
 IDENTITY_BASIS = "MANAGER_EVENT_AND_SOURCE_IDENTITY"
 OUTCOME_AUTHORITY = "WAZUH_SSHD_RULE_CLASSIFICATION_NOT_COMPROMISE_VERDICT"
 RULES_SOURCE_SHA256 = "4c360a2693ded4dc272ff91d83e411a674bb185b52b7b6b480f81afe71b3b430"
-RULE_OUTCOMES = {"5715": (3, "SUCCESS"), "5716": (5, "FAILURE"), "5760": (5, "FAILURE")}
+RULE_OUTCOMES = {"5710": (5, "FAILURE"), "5715": (3, "SUCCESS"), "5716": (5, "FAILURE"), "5760": (5, "FAILURE")}
 RAW_KEYS = frozenset({"manager_name", "manager_alert_id", "agent_id", "agent_name", "agent_ip", "location",
                       "decoder", "rule_id", "native_level", "auth_outcome", "user_ref", "src_ip", "src_port", "manager_timestamp"})
 PUBLIC_KEYS = RAW_KEYS | {"id", "source_scope", "identity_basis", "outcome_authority", "timestamp", "index", "document_id",
@@ -24,6 +24,7 @@ _LIMITATIONS = [
     "Manager alerts.json의 마지막64KiB 안에서 완결된 마지막20행 중 고정 Victim auth.log/sshd 자료만 선택합니다.",
     "조회 전15분의 Manager 수신 시각이며 원 인증 발생 시각·PCAP·Indexer 문서 연결은 제공되지 않았습니다.",
     "SUCCESS/FAILURE는 고정 Wazuh sshd 규칙과 메시지 형식의 분류입니다. 단일 실패가 brute force·침해라는 판정은 아닙니다.",
+    "5710은 존재하지 않는 사용자 로그인 시도의 분류입니다. 반복 실패 상관 규칙5712/5720이나 실제 시도 횟수와 구분합니다.",
     "계정 원문은 제공하지 않습니다. user_ref는 원천별 SHA 가명이며 인증된 신원·계정 안전·완전 익명성을 증명하지 않습니다.",
 ]
 

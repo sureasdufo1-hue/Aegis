@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "scope": "5710_AUTH_METADATA_IMPLEMENTATION_AND_SYNTHETIC_NATIVE_CLASSIFICATION_ONLY",
+  "result": "PASS",
+  "recorded_at_utc": "2026-11-30T14:53:34.936899+00:00",
+  "rule_source": {
+    "path": "/var/ossec/ruleset/rules/0095-sshd_rules.xml",
+    "version": "4.14.7",
+    "sha256": "4c360a2693ded4dc272ff91d83e411a674bb185b52b7b6b480f81afe71b3b430",
+    "modified": false
+  },
+  "supported_single_event_rules": {
+    "5710": [
+      5,
+      "FAILURE"
+    ],
+    "5715": [
+      3,
+      "SUCCESS"
+    ],
+    "5716": [
+      5,
+      "FAILURE"
+    ],
+    "5760": [
+      5,
+      "FAILURE"
+    ]
+  },
+  "local_tests": {
+    "passed": 137,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "ruff": "PASS",
+    "node_syntax": "PASS"
+  },
+  "native_cases": [
+    {
+      "case": "normal-control",
+      "scope": "SYNTHETIC_TEXT_NATIVE_LOGTEST_NOT_SSH_OR_LIVE_COLLECTION",
+      "started_at_utc": "2026-11-30T14:47:31.724507+00:00",
+      "finished_at_utc": "2026-11-30T14:47:33.307490+00:00",
+      "command": [
+        "docker",
+        "exec",
+        "-i",
+        "soc-wazuh-manager",
+        "/var/ossec/bin/wazuh-logtest",
+        "-U",
+        "5715:3:sshd"
+      ],
+      "exit_code": 0,
+      "observed_ids": [
+        "5715"
+      ],
+      "expected_ids": [
+        "5715"
+      ],
+      "result": "PASS",
+      "stdout_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "stderr_sha256": "11ae1a893e2e1754d893fccfd6affae08f85c0b5eb632e2f718394364da74db2",
+      "observed_levels": [
+        "3"
+      ],
+      "observed_decoders": [
+        "sshd"
+      ],
+      "unit_test_ok_count": 1,
+      "output_source": "ORIGINAL_STDERR_NO_NATIVE_RERUN",
+      "initial_stdout_only_result_preserved": "FAIL"
+    },
+    {
+      "case": "invalid-user-five-control",
+      "scope": "SYNTHETIC_TEXT_NATIVE_LOGTEST_NOT_SSH_OR_LIVE_COLLECTION",
+      "started_at_utc": "2026-11-30T14:47:33.307548+00:00",
+      "finished_at_utc": "2026-11-30T14:47:34.383873+00:00",
+      "command": [
+        "docker",
+        "exec",
+        "-i",
+        "soc-wazuh-manager",
+        "/var/ossec/bin/wazuh-logtest",
+        "-U",
+        "5710:5:sshd"
+      ],
+      "exit_code": 0,
+      "observed_ids": [
+        "5710",
+        "5710",
+        "5710",
+        "5710",
+        "5710"
+      ],
+      "expected_ids": [
+        "5710",
+        "5710",
+        "5710",
+        "5710",
+        "5710"
+      ],
+      "result": "PASS",
+      "stdout_sha256": "d088784b7ecb87f1ea17e6f982fa968ffefcc07b79de6ecc548fc00242868da6",
+      "stderr_sha256": "8ce94d3bcd644d51bb166cedfe9f3078b151b4084742113fd2d363f6137e8027",
+      "observed_levels": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "observed_decoders": [
+        "sshd",
+        "sshd",
+        "sshd",
+        "sshd",
+        "sshd"
+      ],
+      "unit_test_ok_count": 5,
+      "output_source": "ORIGINAL_STDERR_NO_NATIVE_RERUN",
+      "initial_stdout_only_result_preserved": "FAIL"
+    }
+  ],
+  "native_processes": 2,
+  "synthetic_native_log_lines": 6,
+  "native_reruns": 0,
+  "initial_stdout_only_results_preserved": [
+    {
+      "case": "normal-control",
+      "result": "FAIL",
+      "cause": "STDOUT_ONLY_SELECTION_WHILE_DIAGNOSTICS_WERE_IN_STDERR"
+    },
+    {
+      "case": "invalid-user-five-control",
+      "result": "FAIL",
+      "cause": "STDOUT_ONLY_SELECTION_WHILE_DIAGNOSTICS_WERE_IN_STDERR"
+    }
+  ],
+  "live_collection": {
+    "http_status": 200,
+    "source_status": "CONNECTED",
+    "selected_auth_rows": 0,
+    "scope": "BOUNDED_LAST_TAIL_NOT_ALL_AUTHENTICATIONS",
+    "actual_new_5710_event_acceptance": "NOT_VERIFIED"
+  },
+  "journal_byte_unchanged": true,
+  "journal_records": 56,
+  "journal_sha256": "e76f68243e4bea811993a2f8f4b7d1d3f20530f52b916be3def468249ef8634a",
+  "registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "formal_gate_changes": 0,
+  "formal_status": {
+    "limited_pass": 10,
+    "blocked": 4
+  },
+  "new_model_calls": 0,
+  "new_real_ssh_attempts": 0,
+  "new_attack_traffic": 0,
+  "operational_actions": 0,
+  "limitations": [
+    "NATIVE_LOGTEST_INPUT_IS_SYNTHETIC_NOT_REAL_SSH_OR_AGENT_INGESTION",
+    "FIVE_5710_LOGS_NOT_FIVE_AUTHENTICATION_ATTEMPTS_OR_BRUTE_FORCE_PROOF",
+    "REPEATED_FAILURE_POSITIVE_CORRELATION_AND_FULL_AUTH_CATALOGUE_REMAIN_OPEN",
+    "NO_NEW_INDEXER_OR_GUI_ACCEPTANCE_FOR_SAME_5710_EVENT",
+    "OLD_ICMP_TUNING_COMMIT_REQUIREMENT_NOT_REPLACED_BY_LATER_SYN_COMMIT",
+    "NO_VERSION_TOPOLOGY_FIREWALL_OR_IDS_CHANGE",
+    "PREVIOUS_FAILURES_AND_GATES_PRESERVED"
+  ]
+}

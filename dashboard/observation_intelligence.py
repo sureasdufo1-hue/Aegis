@@ -102,7 +102,7 @@ def _observation(context):
                      "http_method": native["http_method"], "http_status": native["http_status"],
                      "agent_ip": _address(native.get("agent_ip"))}
     elif native.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY":
-        outcomes = {"5715": (3, "SUCCESS"), "5716": (5, "FAILURE"), "5760": (5, "FAILURE")}
+        outcomes = {"5710": (5, "FAILURE"), "5715": (3, "SUCCESS"), "5716": (5, "FAILURE"), "5760": (5, "FAILURE")}
         _need(native.get("index") is None and native.get("document_id") is None and
               native.get("timestamp") is None and native.get("agent_id") == "002" and
               native.get("agent_name") == "soc-victim" and native.get("location") == "/var/log/auth.log" and

@@ -3974,7 +3974,7 @@
             Date.parse(item.timestamp_utc) === Date.parse(row.manager_timestamp)).length === 1));
         return data;
     }
-    const AUTHENTICATION_RULES = Object.freeze({"5715": {level: 3, outcome: "SUCCESS"}, "5716": {level: 5, outcome: "FAILURE"}, "5760": {level: 5, outcome: "FAILURE"}});
+    const AUTHENTICATION_RULES = Object.freeze({"5710": {level: 5, outcome: "FAILURE"}, "5715": {level: 3, outcome: "SUCCESS"}, "5716": {level: 5, outcome: "FAILURE"}, "5760": {level: 5, outcome: "FAILURE"}});
     function unavailableAuthenticationObservations() {
         return {schema_version: 1, scope: "MANAGER_SSH_AUTH_METADATA_ONLY", status: "UNAVAILABLE", observed_at: null, expires_at: null, rows: [], limitations: []};
     }
