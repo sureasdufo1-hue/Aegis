@@ -1,0 +1,97 @@
+{
+  "evidence_id": "EV-AUTH-002",
+  "result": "PASS",
+  "acceptance_scope": "ONE_REAL_AUTH_NONE_INVALID_USER_OBSERVATION_SOURCE_MANAGER_INDEXER_EXISTING_UI_INVESTIGATION_REPORT_ONLY",
+  "recorded_at_utc": "2026-11-30T15:11:03.250691+00:00",
+  "execution": {
+    "scope": "ONE_AUTHORIZED_LAB_INVALID_USER_AUTH_NONE_QUERY_NOT_PASSWORD_GUESSING",
+    "source": "10.77.20.20",
+    "destination": "10.77.30.20",
+    "port": 22,
+    "auth_none_invocations": 1,
+    "failed_password_requests": 0,
+    "automatic_retries": 0,
+    "started_at_utc": "2026-11-30T14:59:08.656917+00:00",
+    "server_key_sha256": "a239a78e8491ef34d433dec898b80d3461af3127092b127c35e0f183d6ec8633",
+    "authentication_exception": "BadAuthenticationType",
+    "authentication_granted": false,
+    "finished_at_utc": "2026-11-30T14:59:08.734580+00:00"
+  },
+  "primary": {
+    "manager_id": "1796050748.153102",
+    "manager_timestamp": "2026-11-30T14:59:08.895+0000",
+    "agent_id": "002",
+    "rule_id": "5710",
+    "level": 5,
+    "decoder": "sshd",
+    "location": "/var/log/auth.log",
+    "source_ip": "10.77.20.20",
+    "source_port": 58438,
+    "source_exact_matches": 1,
+    "line_sha256": "eda117d9091aa20590f6a794f053099b4dc563cdd3706c8f6b19b0a3e4c4b91d",
+    "observed_at_utc": "2026-11-30T15:03:09.441288+00:00",
+    "boot_id": "509f1f72-75ea-43f4-8e06-f69afdb5e762"
+  },
+  "duplicate": {
+    "manager_id": "1796050749.153658",
+    "location": "journald",
+    "same_normalized_message": true,
+    "counted_as_additional_attempt": false,
+    "intake_created": false
+  },
+  "indexer": {
+    "http_status": 200,
+    "observed_at_utc": "2026-11-30T15:06:45.721188+00:00",
+    "index": "wazuh-alerts-4.x-2026.11.30",
+    "document_id": "QQ_3LKIB88Lf9FBikQHv",
+    "total": 1,
+    "verified_ca_hostname_leaf_pin": true,
+    "app_reader_or_role_changes": 0
+  },
+  "investigation": {
+    "work_id": "ab1f1b9f-dc58-4df2-903d-73a4a4617fcf",
+    "source_context_sha256": "b8175c5f5cde425a61d46a8e4cdbf7fe1b887184fb836b9fbcde262c35672689",
+    "revision": 3,
+    "status": "WAITING",
+    "source_origin": "NOT_VERIFIED",
+    "source_verdict": "UNRESOLVED",
+    "local_analyst_verdict": "BENIGN",
+    "verdict_scope": "THIS_AUTHORIZED_SINGLE_LAB_QUERY_ONLY",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "journal_before_records": 56,
+    "journal_after_records": 59,
+    "prior_records_preserved": true,
+    "new_records_for_this_work_only": 3,
+    "report_sha256": "35ba3c15de1ca6badce416f85501ba9795993b021f0585b8f08d0ac8749f2a63",
+    "report_bytes": 13194,
+    "model_generations": 0,
+    "actions_created": 0,
+    "approval_requests": 0
+  },
+  "runtime_states": {
+    "soc-wazuh-manager": "running",
+    "soc-wazuh-indexer": "running",
+    "soc-wazuh-dashboard": "running",
+    "soc-elasticsearch-81920": "exited",
+    "soc-logstash-81920": "exited",
+    "soc-kibana-81920": "exited"
+  },
+  "gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "not_accepted": [
+    "password_failure_test",
+    "repeated_failure_correlation_5712_5720",
+    "brute_force",
+    "compromise_or_no_compromise_verdict",
+    "source_admission_promotion",
+    "time_synchronization_or_pipeline_latency",
+    "PCAP_packet_visibility_for_this_trial",
+    "ELK_delivery_or_Kibana",
+    "AI_model_generation",
+    "full_SIEM_or_E2E_or_release"
+  ],
+  "time_limit": "Source log 14:59:09.574729Z is later than Manager 14:59:08.895Z. Source/controller/Manager clocks are not attested synchronized; do not derive latency or forced ordering.",
+  "prior_publication_check": {
+    "result": "FAIL",
+    "reason": "Publication assertion incorrectly expected actions_created list; actual schema is integer 0. No auth replay or journal rewrite; corrected schema assertion only."
+  }
+}
