@@ -12,7 +12,13 @@ from test_investigation_timeline_shell import run as run_timeline
 from analyzer.ai.investigation_briefing import BriefingUnavailable
 from analyzer.ai.observation_briefing import (
     OBS_SOURCE_GROUNDING_V2,
+    SECURITY_QUESTION_PATTERN,
+    ObservationQuestionInvalid,
+    _choices,
+    _generation_contract,
     _generation_payload,
+    _security_question_targets,
+    _v2_question,
     prepare_observation_briefing,
 )
 from dashboard.elk_observations import ElkObservationCache
@@ -25,8 +31,10 @@ from dashboard.observation_intelligence import (
 from dashboard.observation_report import append_observation_intelligence
 
 
-def setup(tmp_path):
+def setup(tmp_path, *, sql_native=False):
     data = snapshot((9000011, 9010001), changes=lambda event, index: event["suricata"].update(timestamp="2026-11-29T11:59:30.743298000Z"))
+    if sql_native:
+        data["events"][1].update(rule_id="100102", native_level=10)
     cache = ElkObservationCache()
     receipt = cache.publish(data["events"], observed_at=NOW, review_expires_at=NOW + timedelta(minutes=5))
     store = WorkStore(tmp_path / "work.json")
@@ -123,3 +131,31 @@ def test_registered_timeline_dom_preserves_nine_digit_elk_source_times(tmp_path)
     value = run_timeline({"detail": detail, "other": selected["work_id"], "action": "read",
                           "responses": [{"status": 200, "body": timeline}]})
     assert len(value["requests"]) == 1 and value["requests"][0]["method"] == "GET"
+
+
+def test_sql_coordinates_use_existing_natural_question_targets_with_honest_source_scope(tmp_path):
+    _, store, (related, anchor) = setup(tmp_path, sql_native=True)
+    saved = save(store, anchor, related)
+    prepared = prepare_observation_briefing(intelligence(saved), reviewed_knowledge=[], grounding_policy=OBS_SOURCE_GROUNDING_V2)
+    system, schema = _generation_contract(prepared)
+    assert schema["properties"]["context_question"]["properties"]["question"]["pattern"] == SECURITY_QUESTION_PATTERN
+    assert "target_id" in schema["properties"]["evidence_question"]["required"]
+    assert "SID·서명·발생 시각은 미제공" not in system
+    payload = _generation_payload(prepared, "SYNTHETIC_NO_MODEL")
+    assert "별도로 제공된 EVE 원천 기재 시각" in payload["system"]
+    assert "미제공 네트워크 발생시각" not in payload["system"]
+    assert prepared["context"]["retained_question_policy"] == "T1_SINGLE_DIMENSION_CODES_V1"
+    prompt = json.loads(payload["prompt"])
+    assert prompt["question_focus"]["evidence_question"] == {
+        "task": "COMPARE_DISTINCT_RETAINED_OBSERVATIONS", "choose_exactly": 1,
+        "evidence_dimension_codes": ["SOURCE_RECORD_TIME_VS_RECEIVE_TIME", "FLOW_OR_SESSION_IDENTIFIER_IF_AVAILABLE"]}
+    assert "보조 근거의 적용 범위 검토" not in payload["prompt"]
+    targets = _security_question_targets(prepared)
+    _, required = _choices(prepared["references"])
+    row = {"target": targets["evidence_question"][0], "question": "두 관측의 시각과 세션 정보는 같은 흐름을 가리키나요?",
+           "reason": "근접한 시각만으로 같은 흐름을 확정하지 않도록 대조합니다.", "evidence_refs": required}
+    _v2_question(row, required, prepared, slot="EVIDENCE_QUESTION")
+    for question in ("두 관측의 시각을 확인하나요? 같은 흐름을 가리키나요?",
+                     "두 관측을 serter serter serter 기록으로 비교하나요?"):
+        with pytest.raises(ObservationQuestionInvalid):
+            _v2_question({**row, "question": question}, required, prepared, slot="EVIDENCE_QUESTION")

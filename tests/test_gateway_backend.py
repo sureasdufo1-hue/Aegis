@@ -165,7 +165,11 @@ def test_single_scope_metadata_preserves_questions_and_contract(monkeypatch, que
     selected, calls = configured(monkeypatch, result=investigation_result())
     OwnedOllamaBackend(selected._provider, answer_profile="investigation_scoped").generate(prompt, trace_id="fixture")
     payload = calls[0][1]
-    assert payload["system"] == backend.SHARED_INVESTIGATION_SYSTEM
+    assert payload["system"].startswith(backend.SHARED_INVESTIGATION_SYSTEM)
+    if scope == "web":
+        assert "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" in payload["system"]
+    else:
+        assert payload["system"] == backend.SHARED_INVESTIGATION_SYSTEM
     assert json.loads(payload["prompt"])["investigation_scope"] == scope
     assert json.loads(payload["prompt"])["messages"] == json.loads(prompt)["messages"]
     assert payload["format"] == backend._scoped_investigation_schema()
@@ -217,7 +221,8 @@ def test_existing_investigation_profile_keeps_full_baseline_for_known_question(m
                          "messages": [{"role": "user", "content": "HTTP SQL investigation"}]})
     selected, calls = configured(monkeypatch, result=investigation_result())
     OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(prompt, trace_id="fixture")
-    assert calls[0][1]["system"] == backend.INVESTIGATION_SYSTEM
+    assert calls[0][1]["system"].startswith(backend.INVESTIGATION_SYSTEM)
+    assert "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" in calls[0][1]["system"]
     assert calls[0][1]["format"] == backend._investigation_schema()
 
 

@@ -144,6 +144,32 @@
             return section;
         }
         section.append(node("p", "iw-caption", `조회 기준: 개정 ${data.work_revision} · ${subject.title}`));
+        if (Array.isArray(handoff.response_templates)) {
+            const library = node("section", "iw-response-templates");
+            library.append(node("h4", "", "기본 대응 초안 · SQLi / XSS / CSRF"),
+                node("p", "iw-caption", "앱 작성 참고 틀입니다. AI 생성·학습이나 사건 판정·분석가 채택·조치 승인이 아닙니다. 사건 근거와 적용 조건을 검토하세요."));
+            const fields = [["decision", "판정 대상"], ["confirmed", "확인 사실 작성 기준"], ["unknown", "미확인"],
+                ["priority", "우선 조치 제안"], ["response", "대응 방안"], ["secure_coding", "시큐어코딩"],
+                ["example", "코딩 참고 예시"], ["retest", "재검증"]];
+            for (const template of handoff.response_templates.slice(0, 3)) {
+                if (!template || !["sqli", "xss", "csrf"].includes(template.topic) ||
+                    template.scope !== "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" ||
+                    template.review_status !== "DRAFT_REFERENCE" || template.applied !== false ||
+                    template.operational_approval !== false || template.model_trained !== false ||
+                    typeof template.title !== "string" || typeof template.version !== "string" ||
+                    !/^[a-f0-9]{64}$/.test(template.sha256) ||
+                    fields.some(([key]) => typeof template[key] !== "string" || template[key].length > 2000)) continue;
+                const detail = node("details", "iw-handoff-step"), title = node("summary", "", template.title);
+                if (template.topic === handoff.suggested_response_template) {
+                    detail.open = true; title.append(node("span", "iw-caption", " · 등록 SID 연결 참고 · 취약/침해 판정 아님"));
+                }
+                detail.append(title, node("p", "iw-caption", `${template.version} · 초안 / 미적용 · ${template.sha256}`));
+                for (const [key, label] of fields) detail.append(node("h5", "", label), node("p", "", template[key]));
+                if (typeof template.source === "string") detail.append(node("p", "iw-caption", `공식 참고: ${template.source}`));
+                library.append(detail);
+            }
+            section.append(library);
+        }
         if (handoff.status === "SOURCE_REVIEW") section.append(notice("원천과 자료 범위를 먼저 확인해야 합니다. 이 제안으로 실측성이나 개선 효과를 확정하지 않습니다."));
         else if (handoff.status === "UNAVAILABLE") section.append(notice("후속 조사 근거를 현재 확인하지 못했습니다. 기존 업무 기록과 원 판정은 그대로 보존됩니다."));
         const steps = node("div", "iw-handoff-steps");

@@ -11,6 +11,11 @@ from dataclasses import dataclass
 from analyzer.ai.dispatch_security import SecurityInspectionRejected
 from analyzer.ai.providers.activation import MODEL, require_runtime_identity
 from analyzer.ai.providers.ollama_provider import OllamaProvider, _strict_json
+from analyzer.ai.security_response_templates import (
+    compact_template,
+    template_markdown,
+    templates_for_chat,
+)
 
 INVESTIGATION_FIELDS = (
     ("subject", "판정 대상"), ("confirmed", "확정 사실"),
@@ -237,6 +242,14 @@ class OwnedOllamaBackend:
             if canary_token is not None:
                 from analyzer.ai.deception_canary import system_boundary
                 payload["system"] += system_boundary(canary_token)
+            templates = templates_for_chat(prompt)
+            if templates:
+                payload["system"] += (
+                    "\nApplication-authored conditional response templates follow. They are reference guidance, "
+                    "not facts about this case, approved actions or trained model weights. Preserve the output schema. "
+                    "Do not copy guidance into confirmed facts. Make the requested analysis specific to supplied evidence; "
+                    "the application separately appends the complete baseline response draft.\n" +
+                    json.dumps([compact_template(row) for row in templates], ensure_ascii=False, sort_keys=True))
             result = self._provider._request_json("/api/generate", payload=payload,
                                                   timeout=self._provider.timeout)
             after = require_runtime_identity(self._provider)
@@ -251,6 +264,8 @@ class OwnedOllamaBackend:
                                      completed=True, identity_verified=True)
             content = (_render_investigation(result["response"], scoped=scoped) if self._answer_profile in {"investigation", "investigation_scoped"}
                        else result["response"])
+            if templates:
+                content += "\n\n## 기본 대응 참고 · AI 생성문과 별도\n\n" + "\n".join(template_markdown(row) for row in templates)
             return GatewayCompletion(content, True)
         except SecurityInspectionRejected:
             raise

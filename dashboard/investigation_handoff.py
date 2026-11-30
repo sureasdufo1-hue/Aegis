@@ -7,6 +7,11 @@ from __future__ import annotations
 
 import re
 
+from analyzer.ai.security_response_templates import (
+    template_catalog,
+    template_for_observation,
+    template_markdown,
+)
 from analyzer.investigation import _md
 from dashboard.auth_observations import CORRELATION_RULES, OUTCOME_AUTHORITY, RULE_OUTCOMES
 from dashboard.case_ai_review import ReviewUnavailable, _text
@@ -79,10 +84,10 @@ def elk_observation_guidance(context, native):
     elif agent == ("001", "soc-sensor") and rule == "100102" and level == 10:
         kind = "web-detection"
         steps = [
-            ("elk-web-target", "판정 대상 · 웹 탐지와 실행 영향", "로컬 규칙100102에 맞춘 조사 안내입니다. 이 사본은 IDS SID·서명·URI·PCAP를 제공하지 않으므로 SQL 인젝션 발생·실행·침해를 확정하지 않습니다. 패턴 탐지의 적정성과 허가된 시험 여부, 실제 영향은 따로 판단합니다."),
+            ("elk-web-target", "판정 대상 · 웹 탐지와 실행 영향", "로컬 규칙100102에 맞춘 조사 안내입니다. 제공된 IDS SID·rev·원천 기재 시각은 관측값으로 보존하되 미제공 서명·URI·PCAP는 채우지 않습니다. 패턴 탐지의 적정성과 허가된 시험 여부, 실제 SQL 실행·침해는 따로 판단합니다."),
             ("elk-web-impact", "다음 조사 · 같은 요청의 처리 결과", "이미 연결한 요청의 실행 기록과 서버·애플리케이션·DB 처리 근거를 검토합니다. HTTP200은 요청 응답이며 SQL 실행 증거가 아닙니다. 다른 요청의 PCAP·Snort·서버 기록을 이 요청의 성공 근거로 승계하지 않습니다."),
             ("elk-web-tuning", "개선 검토 · 필요한 탐지는 유지", "무해 표식 시험과 실제 오분류를 구분합니다. 정확한 패턴 탐지는 유지하고 운영 맥락·심각도·설명 개선을 먼저 검토합니다. 정상 트래픽의 오탐 근거 없이 규칙을 끄거나 IP 차단을 제안하지 않습니다.")]
-        questions = ["이 웹 탐지의 판정 대상은 패턴 반응인가요, 실제 SQL 실행인가요? 미제공 SID·서명·URI를 추정하지 않고 어떤 근거로 구분할 수 있나요?",
+        questions = ["이 웹 탐지의 판정 대상은 패턴 반응인가요, 실제 SQL 실행인가요? 제공된 SID와 별도 요청 근거를 어떻게 대조하며 미제공 서명·URI는 어떻게 구분하나요?",
                      "같은 요청의 실행 기록과 서비스·DB 처리 근거는 무엇이며, HTTP200 외에 실제 영향을 판단할 자료가 있나요?",
                      "허가된 시험과 정상 트래픽 오분류를 어떻게 구분하며, 필요한 탐지를 유지한 채 어떤 설명·분류 개선을 검토할 수 있나요?"]
     elif agent == ("002", "soc-victim") and rule == "100130" and level == 3:
@@ -182,8 +187,11 @@ def build_handoff(work, *, case_payload=None, asset_detail=None):
     result = {"status": "UNAVAILABLE", "subject": subject, "steps": [], "proposal": None,
               "retest": {"status": "PLANNING_ONLY", "criteria": [], "results_available": False},
               "candidate_review": candidate, "linked_cases": []}
+    result["response_templates"] = template_catalog()
     facts = context.get("native_facts", {})
     native = facts.get("observation", {})
+    selected_template = template_for_observation(native)
+    result["suggested_response_template"] = selected_template["topic"] if selected_template else None
     signature = native.get("signature") if type(native) is dict else None
     checked = signature == "AI_DECEPTION_CANARY_CHECKED"
     canary_hash = facts.get("canary_sha256")
@@ -305,6 +313,11 @@ def handoff_markdown(handoff):
     """A separate workflow appendix; never rewrites the original report."""
     lines = ["## 후속 조사·개선 인계", "", "읽기 전용 계획이며 후보 적용·재시험 실행·원 판정·AI 검토·운영 승인을 변경하지 않습니다.",
              "", "자료 상태: " + _md(handoff["status"]), ""]
+    if handoff.get("response_templates"):
+        suggested = handoff.get("suggested_response_template")
+        lines.extend(["### 기본 대응 참고 목록", "",
+            "SID 연결 참고: " + (suggested or "없음 · 직접 선택한 참고도 사건 분류가 아님"), ""])
+        lines.extend(template_markdown(row) for row in handoff["response_templates"])
     for row in handoff["steps"]:
         lines.extend(["- " + _md(row["title"]) + ": " + _md(row["text"]),
                       "  - 근거: " + _md(", ".join(row["evidence_refs"]))])
