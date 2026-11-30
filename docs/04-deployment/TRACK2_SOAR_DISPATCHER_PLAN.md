@@ -1,3 +1,5 @@
+> **2026-12-01 운영 정정:** 아래는 과거 설계·모의 예시다. 현재 알림은 기본 `auto_dispatch=false`, `dry_run=true`이며 미제공 ATT&CK·플레이북·차단 명령을 생성하지 않는다. 전송 실패·부분 실패·모의·미구성을 완료와 구분한다. 아래 GATE-SOAR-01 PASS·CONFIRMED_COMPROMISE 예시·실제 발송 기본값은 현재 운영 인수 근거가 아니다. [수정 실행 기록](NOTIFICATION_TRUTH_EXECUTION_2026-12-01.md). 외부 수신·운영 조치·전체 E2E는 미검증이다.
+
 # [Architecture & Deployment] Track 2: SOAR 실시간 침해사고 알림 디스패처
 
 > **문서 ID:** `DEP-SOAR-001`  

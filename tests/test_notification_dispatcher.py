@@ -82,7 +82,8 @@ def test_slack_block_kit_formatting(sample_incident: Incident):
         " ".join(f.get("text", "") for f in b.get("fields", []))
         for b in blocks
     )
-    assert "nft add element inet filter blocklist { 10.77.20.20 }" in flattened_text
+    assert "nft add element" not in flattened_text
+    assert "차단·격리 승인" in flattened_text
     assert "INC-10.77.20.20-1773098400" in flattened_text
     assert "T1046" in flattened_text
     assert "T1190" in flattened_text
@@ -98,12 +99,11 @@ def test_discord_embed_formatting(sample_incident: Incident):
     assert "INC-10.77.20.20-1773098400" in embed["title"]
 
     field_names = [f["name"] for f in embed["fields"]]
-    assert "공격자 IP" in field_names
-    assert "피해 대상 자산" in field_names
-    assert "🛡️ 초동 격리 명령 (NFTables)" in field_names
+    assert "출발 IP" in field_names
+    assert "관측 대상" in field_names
+    assert "후속 조사" in field_names
 
-    nft_field = next(f for f in embed["fields"] if "NFTables" in f["name"])
-    assert "10.77.20.20" in nft_field["value"]
+    assert "nft add element" not in str(embed)
 
 
 def test_generic_webhook_formatting(sample_incident: Incident):
@@ -134,6 +134,7 @@ async def test_mock_webhook_delivery_success(sample_incident: Incident):
             discord_webhook_url="https://discord.com/api/webhooks/TEST/DISCORD",
             generic_webhook_url="https://siem.corp.internal/webhook",
             cooldown_minutes=10,
+            dry_run=False,
         )
         dispatcher = NotificationDispatcher(config=config, http_client=client)
 
@@ -155,6 +156,7 @@ async def test_cooldown_deduplication(sample_incident: Incident):
         config = NotificationConfig(
             slack_webhook_url="https://hooks.slack.com/services/TEST/SLACK",
             cooldown_minutes=10,
+            dry_run=False,
         )
         dispatcher = NotificationDispatcher(config=config, http_client=client)
 
@@ -216,11 +218,12 @@ async def test_webhook_failure_resilience(sample_incident: Incident):
         config = NotificationConfig(
             slack_webhook_url="https://hooks.slack.com/services/FAIL/SLACK",
             cooldown_minutes=10,
+            dry_run=False,
         )
         dispatcher = NotificationDispatcher(config=config, http_client=client)
 
         res = await dispatcher.dispatch_incident(sample_incident)
-        assert res["status"] == "completed"
+        assert res["status"] == "failed"
         assert res["dispatched_channels"][0]["status"] == "failed"
 
         # Verify history captures error
@@ -234,7 +237,7 @@ async def test_webhook_failure_resilience(sample_incident: Incident):
 async def test_send_test_notification():
     dispatcher = NotificationDispatcher(config=NotificationConfig(dry_run=True))
     res = await dispatcher.send_test_notification()
-    assert res["status"] == "completed"
+    assert res["status"] == "dry_run"
     assert len(res["dispatched_channels"]) == 3
     assert all(c["status"] == "dry_run" for c in res["dispatched_channels"])
 

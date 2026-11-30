@@ -11,7 +11,7 @@ import httpx
 from pydantic import BaseModel, Field
 
 from analyzer.detection.correlation_engine import Incident
-from analyzer.models import Severity
+from analyzer.models import DataProvenance, Severity
 
 logger = logging.getLogger("soc.alerting.dispatcher")
 
@@ -47,8 +47,8 @@ class NotificationConfig(BaseModel):
     generic_webhook_url: str | None = None
     cooldown_minutes: int = 10
     dashboard_base_url: str = "http://10.77.10.10:8501"
-    auto_dispatch: bool = True
-    dry_run: bool = False
+    auto_dispatch: bool = False
+    dry_run: bool = True
 
     @classmethod
     def from_env(cls) -> NotificationConfig:
@@ -58,8 +58,8 @@ class NotificationConfig(BaseModel):
             generic_webhook_url=os.getenv("AEGIS_ALERT_WEBHOOK_URL") or os.getenv("WEBHOOK_URL"),
             cooldown_minutes=int(os.getenv("AEGIS_ALERT_COOLDOWN_MINUTES", "10")),
             dashboard_base_url=os.getenv("AEGIS_DASHBOARD_URL", "http://10.77.10.10:8501"),
-            auto_dispatch=os.getenv("AEGIS_AUTO_DISPATCH", "true").lower() in ("true", "1", "yes"),
-            dry_run=os.getenv("AEGIS_ALERT_DRY_RUN", "false").lower() in ("true", "1", "yes"),
+            auto_dispatch=os.getenv("AEGIS_AUTO_DISPATCH", "false").lower() in ("true", "1", "yes"),
+            dry_run=os.getenv("AEGIS_ALERT_DRY_RUN", "true").lower() in ("true", "1", "yes"),
         )
 
 
@@ -67,7 +67,7 @@ class NotificationDispatcher:
     """
     SOAR Tier-1 Real-Time Incident Notification Dispatcher.
     Supports Slack Block Kit, Discord Rich Embeds, and Generic JSON Webhook.
-    Includes sliding-window throttling, anti-flood deduplication, and firewall command recommendations.
+    Includes cooldown and delivery history; notifications do not approve operational actions.
     """
 
     def __init__(
@@ -89,7 +89,7 @@ class NotificationDispatcher:
             return None
         if len(url) <= 20:
             return "******"
-        return f"{url[:12]}...{url[-6:]}"
+        return "...configured..."
 
     def get_masked_config(self) -> dict[str, Any]:
         return {
@@ -130,21 +130,20 @@ class NotificationDispatcher:
 
     def format_slack_payload(self, incident: Incident) -> dict[str, Any]:
         """Formats an Incident into Slack Block Kit specification."""
-        sev_color = "🚨 *CRITICAL INCIDENT*" if incident.highest_severity == Severity.CRITICAL else "⚠️ *HIGH SEVERITY ALERT*"
+        sev_color = f"*규칙 심각도: {incident.highest_severity.value}*"
         targets_str = ", ".join(incident.target_ips) if incident.target_ips else "Unknown"
         stages_str = " ➔ ".join(incident.attack_stages) if incident.attack_stages else "Undetermined"
-        isolation_cmd = f"nft add element inet filter blocklist {{ {incident.src_ip} }}"
         dashboard_url = f"{self.config.dashboard_base_url}/"
 
-        mitre_list = sorted(list(set(a.mitre_technique for a in incident.alerts if a.mitre_technique)))
-        mitre_str = ", ".join(mitre_list) if mitre_list else "T1046, T1190"
+        mitre_list = sorted({a.mitre_technique for a in incident.alerts if a.mitre_technique})
+        mitre_str = ", ".join(mitre_list) if mitre_list else "NOT VERIFIED"
 
         blocks = [
             {
                 "type": "header",
                 "text": {
                     "type": "plain_text",
-                    "text": f"🚨 [AEGIS SOC] 침해사고 긴급 경보 ({incident.highest_severity.value})",
+                    "text": f"🚨 [AEGIS SOC] 보안 관측 알림 ({incident.highest_severity.value})",
                     "emoji": True,
                 },
             },
@@ -161,8 +160,8 @@ class NotificationDispatcher:
                 "fields": [
                     {"type": "mrkdwn", "text": f"*Incident ID:*\n`{incident.incident_id}`"},
                     {"type": "mrkdwn", "text": f"*Activity Status:*\n`{incident.activity_status}`"},
-                    {"type": "mrkdwn", "text": f"*Attacker IP:*\n`{incident.src_ip}` (Threat Zone)"},
-                    {"type": "mrkdwn", "text": f"*Victim Assets:*\n`{targets_str}`"},
+                    {"type": "mrkdwn", "text": f"*Source IP:*\n`{incident.src_ip}`"},
+                    {"type": "mrkdwn", "text": f"*Observed Targets:*\n`{targets_str}`"},
                 ],
             },
             {
@@ -170,6 +169,7 @@ class NotificationDispatcher:
                 "fields": [
                     {"type": "mrkdwn", "text": f"*MITRE ATT&CK:*\n`{mitre_str}`"},
                     {"type": "mrkdwn", "text": f"*Total Alerts:*\n`{len(incident.alerts)} events`"},
+                    {"type": "mrkdwn", "text": "*Declared Data Provenance:*\n" + ", ".join(sorted({a.data_provenance.value for a in incident.alerts}))},
                 ],
             },
             {
@@ -183,7 +183,7 @@ class NotificationDispatcher:
                 "type": "section",
                 "text": {
                     "type": "mrkdwn",
-                    "text": f"*권고 초동 조치 (Gateway Firewall 차단):*\n```{isolation_cmd}```",
+                    "text": "*후속 조사:* 원천 근거와 판정을 검토하세요. 알림은 차단·격리 승인이 아닙니다.",
                 },
             },
             {
@@ -191,7 +191,7 @@ class NotificationDispatcher:
                 "elements": [
                     {
                         "type": "button",
-                        "text": {"type": "plain_text", "text": "3D 관제 대시보드 바로가기", "emoji": True},
+                        "text": {"type": "plain_text", "text": "관제 대시보드 바로가기", "emoji": True},
                         "url": dashboard_url,
                         "style": "danger" if incident.highest_severity == Severity.CRITICAL else "primary",
                     }
@@ -205,26 +205,26 @@ class NotificationDispatcher:
         color = 0xE02424 if incident.highest_severity == Severity.CRITICAL else 0xF59E0B
         targets_str = ", ".join(incident.target_ips) if incident.target_ips else "Unknown"
         stages_str = " ➔ ".join(incident.attack_stages) if incident.attack_stages else "Undetermined"
-        isolation_cmd = f"nft add element inet filter blocklist {{ {incident.src_ip} }}"
         dashboard_url = f"{self.config.dashboard_base_url}/"
 
-        mitre_list = sorted(list(set(a.mitre_technique for a in incident.alerts if a.mitre_technique)))
-        mitre_str = ", ".join(mitre_list) if mitre_list else "T1046, T1190"
+        mitre_list = sorted({a.mitre_technique for a in incident.alerts if a.mitre_technique})
+        mitre_str = ", ".join(mitre_list) if mitre_list else "NOT VERIFIED"
 
         embed = {
-            "title": f"🚨 [AEGIS SOC] 침해사고 긴급 경보 - {incident.incident_id}",
+            "title": f"🚨 [AEGIS SOC] 보안 관측 알림 - {incident.incident_id}",
             "description": f"**{incident.verdict}**",
             "url": dashboard_url,
             "color": color,
             "fields": [
-                {"name": "공격자 IP", "value": f"`{incident.src_ip}`", "inline": True},
-                {"name": "피해 대상 자산", "value": f"`{targets_str}`", "inline": True},
+                {"name": "출발 IP", "value": f"`{incident.src_ip}`", "inline": True},
+                {"name": "관측 대상", "value": f"`{targets_str}`", "inline": True},
                 {"name": "심각도 / 상태", "value": f"**{incident.highest_severity.value}** ({incident.activity_status})", "inline": True},
                 {"name": "MITRE ATT&CK", "value": f"`{mitre_str}`", "inline": True},
                 {"name": "연관 탐지 건수", "value": f"{len(incident.alerts)} 건", "inline": True},
-                {"name": "플레이북", "value": f"`{incident.playbook_ref or 'playbooks/01_triage.md'}`", "inline": True},
+                {"name": "선언된 자료 출처", "value": ", ".join(sorted({a.data_provenance.value for a in incident.alerts})) or "NOT VERIFIED", "inline": True},
+                {"name": "플레이북", "value": f"`{incident.playbook_ref or 'NOT VERIFIED'}`", "inline": True},
                 {"name": "킬체인 전개 단계", "value": f"`{stages_str}`", "inline": False},
-                {"name": "🛡️ 초동 격리 명령 (NFTables)", "value": f"```{isolation_cmd}```", "inline": False},
+                {"name": "후속 조사", "value": "원천 근거와 판정을 검토하세요. 알림은 차단·격리 승인이 아닙니다.", "inline": False},
             ],
             "footer": {"text": "Aegis SOC Lab • Dual IDS Evidence Pipeline"},
             "timestamp": incident.last_seen.isoformat(),
@@ -233,11 +233,11 @@ class NotificationDispatcher:
 
     def format_generic_payload(self, incident: Incident) -> dict[str, Any]:
         """Formats an Incident into standardized JSON Webhook specification."""
-        mitre_list = sorted(list(set(a.mitre_technique for a in incident.alerts if a.mitre_technique)))
+        mitre_list = sorted({a.mitre_technique for a in incident.alerts if a.mitre_technique})
         return {
             "source": "Aegis-SOC-CorrelationEngine",
             "version": "1.0",
-            "event_type": "security_incident",
+            "event_type": "security_incident" if incident.activity_status == "CONFIRMED_COMPROMISE" else "security_observation",
             "incident": {
                 "incident_id": incident.incident_id,
                 "src_ip": incident.src_ip,
@@ -249,7 +249,9 @@ class NotificationDispatcher:
                 "total_alerts": len(incident.alerts),
                 "mitre_techniques": mitre_list,
                 "playbook": incident.playbook_ref,
-                "recommended_action": f"nft add element inet filter blocklist {{ {incident.src_ip} }}",
+                "recommended_action": None,
+                "action_approval": "NOT_ASSESSED",
+                "data_provenances": sorted({a.data_provenance.value for a in incident.alerts}),
                 "first_seen": incident.start_time.isoformat(),
                 "last_seen": incident.last_seen.isoformat(),
             },
@@ -266,15 +268,15 @@ class NotificationDispatcher:
                 resp = await self._custom_client.post(url, json=payload, timeout=5.0)
                 if resp.status_code in (200, 204):
                     return True, None
-                return False, f"HTTP {resp.status_code}: {resp.text[:100]}"
+                return False, f"HTTP {resp.status_code}"
             else:
                 async with httpx.AsyncClient(timeout=5.0) as client:
                     resp = await client.post(url, json=payload)
                     if resp.status_code in (200, 204):
                         return True, None
-                    return False, f"HTTP {resp.status_code}: {resp.text[:100]}"
-        except Exception as e:
-            return False, str(e)
+                    return False, f"HTTP {resp.status_code}"
+        except Exception:  # noqa: BLE001 - Never expose webhook secrets or response content.
+            return False, "NOTIFICATION_TRANSPORT_FAILED"
 
     async def dispatch_incident(
         self, incident: Incident, force: bool = False
@@ -388,8 +390,20 @@ class NotificationDispatcher:
             self._history.append(rec)
             results["dispatched_channels"].append({"channel": "webhook", "status": rec.status.value})
 
-        # Record dispatch cooldown
-        self.record_dispatch(incident.src_ip)
+        statuses = {row["status"] for row in results["dispatched_channels"]}
+        if not statuses:
+            results["status"] = "not_configured"
+        elif statuses == {DispatchStatus.DRY_RUN.value}:
+            results["status"] = "dry_run"
+        elif statuses == {DispatchStatus.FAILED.value}:
+            results["status"] = "failed"
+        elif DispatchStatus.FAILED.value in statuses:
+            results["status"] = "partial_failure"
+        else:
+            results["status"] = "completed"
+        # A failed/simulated attempt must not suppress a later actual delivery.
+        if DispatchStatus.SUCCESS.value in statuses:
+            self.record_dispatch(incident.src_ip)
         # Cap history at 100 items
         if len(self._history) > 100:
             self._history = self._history[-100:]
@@ -416,20 +430,21 @@ class NotificationDispatcher:
             dst_port=80,
             protocol="TCP",
             mitre_technique="T1190",
+            data_provenance=DataProvenance.SYNTHETIC,
         )
 
         mock_incident = Incident(
             incident_id=f"INC-TEST-{int(now_utc.timestamp())}",
             src_ip="10.77.20.20",
             target_ips=["10.77.30.20"],
-            attack_stages=["1. Reconnaissance", "2. Initial Access / Exploitation"],
+            attack_stages=["2. Initial Access / Exploitation"],
             alerts=[test_alert],
             start_time=now_utc,
             last_seen=now_utc,
-            highest_severity=Severity.CRITICAL,
+            highest_severity=Severity.HIGH,
             verdict="Test Simulation: Multi-stage SQL Injection and Exploit Activity",
             playbook_ref="playbooks/03_web_attack_investigation.md",
-            activity_status="CONFIRMED_COMPROMISE",
+            activity_status="SUSPICIOUS_ATTEMPT",
         )
 
         # Force bypass cooldown for manual test
