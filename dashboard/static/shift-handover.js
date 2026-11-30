@@ -6,6 +6,9 @@
     let snapshot = null;
     const labels = {NEW: "미착수", IN_PROGRESS: "조사 중", WAITING: "대기", CLOSED: "업무 종결",
         NOT_STARTED: "미착수", UNKNOWN: "미확인", EVIDENCE_RECORDED: "근거 기록 · 검증 별도"};
+    const channels = {AUTHENTICATION: "SSH 인증", WEB_ACCESS: "웹 서비스", AI_CANARY: "AI Canary · Gateway",
+        ELK_METADATA: "ELK 수신 사본", CASE: "보존 사건", ASSET: "자산 조사", OTHER: "기타 관측"};
+    const inputLabels = {SYNTHETIC_DECLARED: "합성 입력 선언", UNKNOWN_DECLARED: "입력 출처 미확인 선언", NOT_PROVIDED: "입력 선언 미제공"};
     function node(tag, text, className) {
         const item = document.createElement(tag); item.textContent = text;
         if (className) item.className = className; return item;
@@ -28,17 +31,37 @@
             if (data.scope !== "STORED_WORK_HANDOVER_ONLY" || data.source_binding_status !== "NOT_CHECKED" ||
                 data.writable !== false || data.model_calls !== 0 || data.actions_created !== 0 ||
                 data.include_synthetic !== toggle.checked || !Array.isArray(data.works) || data.works.length > 50 ||
+                !data.channel_counts || Object.keys(data.channel_counts).length !== Object.keys(channels).length ||
+                Object.keys(channels).some(key => !Number.isSafeInteger(data.channel_counts[key]) || data.channel_counts[key] < 0) ||
+                Object.values(data.channel_counts).reduce((a, b) => a + b, 0) !== data.counts.open ||
+                !Number.isSafeInteger(data.synthetic_excluded_count) || data.synthetic_excluded_count < 0 ||
                 !/^[a-f0-9]{64}$/.test(data.report_sha256) || typeof data.report_markdown !== "string") throw new Error("invalid");
             root.replaceChildren(node("p", data.notice, "method-note"));
             root.append(node("p", `조회 ${new Date(data.generated_at_utc).toLocaleString("ko-KR", {timeZone: "Asia/Seoul", hour12: false})} KST · 저장 업무 ${data.counts.total} · 미종결 ${data.counts.open} · 대기 ${data.counts.waiting} · 미배정 ${data.counts.unassigned}`));
             root.append(node("p", `다음 작업 미기록 ${data.counts.next_action_missing} · 질문 묶음 미등록 ${data.counts.questions_not_recorded} · 업무 종결은 조치 완료를 뜻하지 않습니다.`, "source-history"));
+            root.append(node("p", `합성 선언 기본 제외 ${data.synthetic_excluded_count}건 · 아래 수치는 미종결 업무 채널이며 현재 경보·고유 사건·같은 공격의 집계가 아닙니다.`, "source-history"));
+            const filters = node("div", "", "iw-toolbar"), cards = [], filterButtons = [], selection = node("p", "", "source-history");
+            const choose = channel => {
+                let shown = 0;
+                for (const item of cards) {item.card.hidden = channel !== "ALL" && item.channel !== channel; if (!item.card.hidden) shown++;}
+                for (const item of filterButtons) item.button.setAttribute("aria-pressed", String(item.channel === channel));
+                selection.textContent = `선택 채널 ${channel === "ALL" ? "전체" : channels[channel]} · 반환 목록 ${shown}건 / 전체 미종결 ${channel === "ALL" ? data.counts.open : data.channel_counts[channel]}건. 최대50개 반환 범위에서만 필터하며 추가 조회·자동 상관은 없습니다.`;
+            };
+            filters.setAttribute("aria-label", "교대 요약 업무 채널");
+            for (const [channel, label] of Object.entries({ALL: "전체", ...channels})) {
+                const button = node("button", `${label} ${channel === "ALL" ? data.counts.open : data.channel_counts[channel]}`, "iw-button");
+                button.type = "button"; button.setAttribute("aria-pressed", "false"); button.addEventListener("click", () => choose(channel));
+                filterButtons.push({channel, button}); filters.append(button);
+            }
+            root.append(filters, selection);
             if (data.truncated) root.append(node("p", `미종결 ${data.counts.open}건 중 ${data.displayed}건만 표시합니다.`, "source-history"));
             if (!data.works.length) root.append(node("p", "선택한 저장 범위에 미종결 업무가 없습니다. 현재 경보 0건은 아닙니다.", "panel-placeholder"));
             for (const work of data.works) {
-                if (!/^[a-f0-9-]{36}$/.test(work.work_id)) throw new Error("invalid");
+                if (!/^[a-f0-9-]{36}$/.test(work.work_id) || !Object.hasOwn(channels, work.channel) ||
+                    !Object.hasOwn(inputLabels, work.input_origin) || !toggle.checked && work.input_origin === "SYNTHETIC_DECLARED") throw new Error("invalid");
                 const origin = {NOT_VERIFIED: "미확인", HISTORICAL_MEASURED: "보존 실측", LIVE_MEASURED: "실측 선언 · 현재 확인 별도", SYNTHETIC: "합성"}[work.source_origin] || work.source_origin;
                 const card = node("details", "", "method-note");
-                card.append(node("summary", `${work.title} · ${origin} · ${labels[work.status] || work.status} · ${work.assignee || "미배정"}`));
+                card.append(node("summary", `${channels[work.channel]} · ${work.title} · ${origin} · ${inputLabels[work.input_origin]} · ${labels[work.status] || work.status} · ${work.assignee || "미배정"}`));
                 card.append(node("h3", work.title), node("p", `${labels[work.status] || work.status} · ${work.source_origin} · 개정 ${work.revision} · 담당 ${work.assignee || "미배정"}`));
                 card.append(node("p", `기록 당시 권고 ${work.recorded_priority.level} · 원천 현재 일치 미확인`, "source-history"));
                 for (const reason of work.recorded_priority.reasons) card.append(node("p", reason.text));
@@ -49,8 +72,9 @@
                 card.append(list);
                 const open = node("button", "조사·개선 인계 열기", "iw-button");
                 open.type = "button"; open.dataset.workAction = "open"; open.dataset.workId = work.work_id;
-                card.append(open); root.append(card);
+                card.append(open); cards.push({channel: work.channel, card}); root.append(card);
             }
+            choose("ALL");
             const fingerprint = node("p", `보고서 SHA-256: ${data.report_sha256}`, "source-history");
             fingerprint.id = "handover-report-sha"; root.append(fingerprint);
             // Download the exact report from this response, never a second query.

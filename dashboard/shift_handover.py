@@ -1,6 +1,7 @@
 """Read-only handover from one validated journal snapshot; no source/model calls."""
 import hashlib
 import json
+import re
 from collections import Counter
 from datetime import UTC, datetime
 
@@ -9,11 +10,43 @@ from analyzer.investigation import _md
 ORDER = {"URGENT": 0, "HIGH": 1, "SOURCE_REVIEW": 2, "CONTEXT_REVIEW": 3, "NORMAL": 4, "ROUTINE": 5}
 LIMIT = 50
 NOTICE = "저장된 조사 업무의 교대 요약입니다. 현재 수집·원천 일치·침해·AI 검토·조치 승인을 확인한 결과가 아닙니다."
+CHANNELS = {"AUTHENTICATION": "SSH 인증", "WEB_ACCESS": "웹 서비스", "AI_CANARY": "AI Canary · Gateway",
+            "ELK_METADATA": "ELK 수신 사본", "CASE": "보존 사건", "ASSET": "자산 조사", "OTHER": "기타 관측"}
+
+
+def _observation(row):
+    value = row["context"]["native_facts"].get("observation")
+    return value if type(value) is dict else {}
+
+
+def _synthetic(row):
+    context = row["context"]
+    return (context["origin"] == "synthetic" or context["source_origin"] == "SYNTHETIC" or
+            _observation(row).get("synthetic_marker_present") is True)
+
+
+def _channel(row):
+    context, observation = row["context"], _observation(row)
+    if context["subject_type"] == "case":
+        return "CASE"
+    if context["subject_type"] == "asset":
+        return "ASSET"
+    scope = observation.get("source_scope")
+    known = {"MANAGER_SSH_AUTH_METADATA_ONLY": "AUTHENTICATION", "MANAGER_WEB_ACCESS_METADATA_ONLY": "WEB_ACCESS",
+             "ELK_WAZUH_ALERT_METADATA_ONLY": "ELK_METADATA"}
+    if type(scope) is str and scope in known:
+        return known[scope]
+    signature, rule = observation.get("signature"), observation.get("rule_id")
+    canary = context["native_facts"].get("canary_sha256")
+    if (type(signature) is str and type(rule) is str and (signature, rule) in
+            {("AI_DECEPTION_CANARY_LEAK", "100136"), ("AI_DECEPTION_CANARY_CHECKED", "100135")} and
+            type(canary) is str and re.fullmatch(r"[a-f0-9]{64}", canary)):
+        return "AI_CANARY"
+    return "OTHER"
 
 
 def build_handover(rows, *, include_synthetic=False, now=None):
-    selected = [r for r in rows if include_synthetic or not (
-        r["context"]["origin"] == "synthetic" or r["context"]["source_origin"] == "SYNTHETIC")]
+    selected = [r for r in rows if include_synthetic or not _synthetic(r)]
     counts = Counter(r["status"] for r in selected)
     pending = [r for r in selected if r["status"] != "CLOSED"]
     pending.sort(key=lambda r: (r["recorded_at_utc"], r["work_id"]), reverse=True)
@@ -29,6 +62,8 @@ def build_handover(rows, *, include_synthetic=False, now=None):
                       "title": context["title"], "subject_type": context["subject_type"],
                       "subject_id": context["subject_id"], "origin": context["origin"],
                       "source_origin": context["source_origin"], "source_binding_status": "NOT_CHECKED",
+                      "channel": _channel(row), "input_origin": ("SYNTHETIC_DECLARED" if _synthetic(row) else
+                          "UNKNOWN_DECLARED" if _observation(row).get("unknown_marker_present") is True else "NOT_PROVIDED"),
                       "status": row["status"], "assignee": row["assignee"], "next_action": row["next_action"],
                       "recorded_priority": row["priority"],
                       "evidence_refs": context["evidence_refs"][:8],
@@ -42,6 +77,8 @@ def build_handover(rows, *, include_synthetic=False, now=None):
                            "next_action_missing": sum(not r["next_action"] for r in pending),
                            "questions_not_recorded": sum("investigation_checklist" not in r for r in pending)},
                 "source_origin_counts": dict(Counter(r["context"]["source_origin"] for r in selected)),
+                "channel_counts": {key: sum(_channel(r) == key for r in pending) for key in CHANNELS},
+                "synthetic_excluded_count": sum(_synthetic(r) for r in rows) if not include_synthetic else 0,
                 "recorded_priority_counts": dict(priorities), "registered_question_counts": dict(questions),
                 "works": works, "displayed": len(works), "truncated": len(pending) > LIMIT}
     digest = hashlib.sha256(json.dumps(snapshot, ensure_ascii=False, sort_keys=True,
@@ -64,6 +101,9 @@ def handover_markdown(view):
              f"미배정 {c['unassigned']} / 다음 작업 미기록 {c['next_action_missing']} / 질문 묶음 미등록 {c['questions_not_recorded']}",
              "종결은 업무 상태이며 침해 해결/조치 완료의 증명이 아닙니다. 우선순위는 기록 당시 권고입니다.",
              "질문 근거 기록은 검증 PASS가 아니며, 질문 묶음 미등록을 미확인 질문 0건으로 해석하지 않습니다.", ""]
+    lines += [f"기본 제외된 합성 선언 업무: {view['synthetic_excluded_count']}",
+              "미종결 업무 채널: " + " / ".join(f"{label} {view['channel_counts'][key]}" for key, label in CHANNELS.items()),
+              "채널은 보존 자료의 종류이며 고유 사건 수·현재 수집 상태·같은 공격의 증명이 아닙니다.", ""]
     if view["truncated"]:
         lines += [f"미종결 {c['open']}건 중 앞 {view['displayed']}건만 표시합니다.", ""]
     if not view["works"]:
@@ -72,6 +112,7 @@ def handover_markdown(view):
         lines += [f"## {_md(row['title'])}", f"- 업무: {row['work_id']} / 개정 {row['revision']}",
                   f"- 기록 SHA-256: {row['entry_sha256']}",
                   f"- 자료 구분: {_md(row['source_origin'])} / 원천 현재 일치 미확인",
+                  f"- 업무 채널: {CHANNELS[row['channel']]} / 입력 선언: {row['input_origin']}",
                   f"- 업무 상태: {_md(row['status'])} / 기록 당시 우선순위: {_md(row['recorded_priority']['level'])}",
                   f"- 담당: {_md(row['assignee'] or '미배정')}", f"- 다음 작업: {_md(row['next_action'] or '미기록')}"]
         for reason in row["recorded_priority"]["reasons"]:

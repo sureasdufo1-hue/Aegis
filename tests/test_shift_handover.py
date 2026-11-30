@@ -86,3 +86,57 @@ def test_named_client_asset_is_published_without_opening_other_static_files():
     assert response.status_code == 200 and response.headers["x-content-type-options"] == "nosniff"
     with pytest.raises(HTTPException):
         asyncio.run(static.get_response("../../AGENTS.md", scope))
+
+
+def test_synthetic_input_marker_is_excluded_even_when_source_is_unverified(system):
+    client, console, _, _ = system
+    create(client)
+    row = deepcopy(console.store.list()[0])
+    row['context'].update(origin='unverified', source_origin='NOT_VERIFIED', subject_type='observation')
+    row['context']['native_facts'] = {'observation': {'synthetic_marker_present': True}}
+    assert build_handover([row])['synthetic_excluded_count'] == 1
+    assert build_handover([row])['counts']['open'] == 0
+    included = build_handover([row], include_synthetic=True)
+    assert included['works'][0]['input_origin'] == 'SYNTHETIC_DECLARED'
+    assert included['works'][0]['source_origin'] == 'NOT_VERIFIED'
+    assert included['synthetic_excluded_count'] == 0
+
+
+def test_channels_require_explicit_source_metadata_and_never_infer_from_title(system):
+    client, console, _, _ = system
+    create(client)
+    base = console.store.list()[0]
+    fixtures = [('MANAGER_SSH_AUTH_METADATA_ONLY', 'AUTHENTICATION'),
+                ('MANAGER_WEB_ACCESS_METADATA_ONLY', 'WEB_ACCESS'), ('ELK_WAZUH_ALERT_METADATA_ONLY', 'ELK_METADATA')]
+    for scope, channel in fixtures:
+        row = deepcopy(base)
+        row['context']['subject_type'] = 'observation'
+        row['context']['native_facts'] = {'observation': {'source_scope': scope}}
+        view = build_handover([row])
+        assert view['works'][0]['channel'] == channel and view['channel_counts'][channel] == 1
+        assert sum(view['channel_counts'].values()) == view['counts']['open']
+    row['context']['title'] = 'SSH AI_DECEPTION_CANARY_LEAK web service'
+    row['context']['native_facts'] = {'model_executed': False, 'observation': {'unknown_marker_present': True}}
+    unknown = build_handover([row])
+    assert unknown['works'][0]['channel'] == 'OTHER'
+    assert unknown['works'][0]['input_origin'] == 'UNKNOWN_DECLARED'
+    assert unknown['counts']['open'] == 1
+    row['context']['native_facts']['observation'].update(source_scope=[], signature={}, rule_id=[])
+    assert build_handover([row])['works'][0]['channel'] == 'OTHER'
+
+
+def test_canary_channel_needs_rule_signature_and_digest_and_counts_only_open_work(system):
+    client, console, _, _ = system
+    create(client)
+    row = deepcopy(console.store.list()[0])
+    row['context'].update(subject_type='observation', origin='unverified', source_origin='NOT_VERIFIED')
+    row['context']['native_facts'] = {'canary_sha256': 'a' * 64, 'observation': {
+        'signature': 'AI_DECEPTION_CANARY_LEAK', 'rule_id': '100136', 'synthetic_marker_present': False}}
+    view = build_handover([row])
+    assert view['channel_counts']['AI_CANARY'] == 1
+    assert view['works'][0]['input_origin'] == 'NOT_PROVIDED'
+    row['context']['native_facts']['observation']['rule_id'] = '100135'
+    assert build_handover([row])['works'][0]['channel'] == 'OTHER'
+    row['status'] = 'CLOSED'
+    view = build_handover([row])
+    assert sum(view['channel_counts'].values()) == 0 and view['counts']['closed'] == 1
