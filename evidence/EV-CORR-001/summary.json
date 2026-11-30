@@ -1,0 +1,114 @@
+{
+  "scope": "SYNTHETIC_CORRELATION_IDENTITY_AND_LEGACY_RETAINED_LOOPBACK_READS_ONLY",
+  "result": "PASS",
+  "recorded_at_utc": "2026-11-30T16:42:06.950191+00:00",
+  "reproduction": {
+    "scope": "SYNTHETIC_BEFORE_AFTER_IN_MEMORY_NO_NATIVE_EVENTS",
+    "source_commit": "a323402",
+    "results": {
+      "before": {
+        "low_source_derived_severity": "MEDIUM",
+        "mixed_provenance_incident_created": true,
+        "mixed_provenance_batch_count": 1,
+        "future_stage_batch_count": 1,
+        "all_info_batch_severity": "LOW"
+      },
+      "after": {
+        "low_source_derived_severity": "INFO",
+        "mixed_provenance_incident_created": false,
+        "mixed_provenance_batch_count": 0,
+        "future_stage_batch_count": 0,
+        "all_info_batch_severity": "INFO"
+      }
+    },
+    "actual_model_calls": 0,
+    "native_traffic": 0
+  },
+  "tests": {
+    "passed": 236,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "scope": "SYNTHETIC_IMPACT_NOT_NATIVE_ATTACK_OR_MODEL"
+  },
+  "lint_baseline": {
+    "dashboard/app.py": {
+      "before": 9,
+      "staged": 9,
+      "same_diagnostic_multiset": true
+    },
+    "analyzer/detection/correlation_engine.py": {
+      "before": 1,
+      "staged": 1,
+      "same_diagnostic_multiset": true
+    }
+  },
+  "native_console": {
+    "scope": "ACTUAL_LOOPBACK_CONSOLE_READS_NOT_TRAFFIC_OR_MODEL_ACCEPTANCE",
+    "bootstrap": 200,
+    "incident_rows": 86,
+    "checks": [
+      {
+        "kind": "exact_existing",
+        "status": 200,
+        "id": "INC-10.77.20.50-unknown-1790738766"
+      },
+      {
+        "kind": "missing_same_prefix",
+        "status": 404,
+        "body": {
+          "detail": "INCIDENT_NOT_FOUND"
+        }
+      }
+    ],
+    "handover_open": 19,
+    "synthetic_excluded": 1,
+    "work_journal_byte_identical": true,
+    "journal_sha256": "d1bb65ec45a068d30fd640abd1d6f3b7f97e7a6dd934f64dcd883600e8944916",
+    "model_calls": 0
+  },
+  "retained_input_scope": {
+    "earliest": "2026-09-30T03:26:03.190731+00:00",
+    "latest": "2026-10-05T01:23:04.765604+00:00",
+    "provenance": [
+      "UNKNOWN"
+    ],
+    "current_attack_count": null
+  },
+  "source_delivery": {
+    "scope": "FIVE_OWNED_FUNCTIONS_AST_IDENTICAL_TO_TESTED_WORKTREE",
+    "blob": "fd68abc22aa840cc1fde9fa519684f54a6fcf771",
+    "function_count": 5,
+    "unrelated_app_edits_staged": false,
+    "new_lines_LF_only": true
+  },
+  "journal": {
+    "records": 66,
+    "sha256": "d1bb65ec45a068d30fd640abd1d6f3b7f97e7a6dd934f64dcd883600e8944916",
+    "bytes_identical": true
+  },
+  "console_model_off": true,
+  "console_ELK_off": true,
+  "actual_model_calls": 0,
+  "new_traffic": 0,
+  "SSH_sessions": 0,
+  "response_actions": 0,
+  "action_approvals": 0,
+  "preserved_failures": [
+    "tests01_timestamp_suffix_expectation",
+    "prior_FAIL_history"
+  ],
+  "not_accepted": [
+    "source_runtime_attestation",
+    "compromise",
+    "fresh_packet_IDS_detection",
+    "actual_new_AI_quality",
+    "full_Core_Analysis_Tune_E2E_release"
+  ],
+  "gate_registry": {
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "limited_pass": 10,
+    "blocked": 4,
+    "changed": false
+  }
+}

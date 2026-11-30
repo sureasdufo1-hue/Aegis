@@ -827,12 +827,7 @@ def get_mitre_technique_detail(technique_id: str):
 def interpret_event(req: InterpretRequest):
     if req.target_type == "incident" and req.incident_id:
         incidents = get_current_incidents()
-        matched = next(
-            (i for i in incidents if i.incident_id == req.incident_id or req.incident_id.startswith(f"INC-{i.src_ip}")),
-            None
-        )
-        if not matched:
-            return JSONResponse(status_code=404, content={"error": f"Incident '{req.incident_id}' not found."})
+        matched = _unique_incident(incidents, req.incident_id)
         return interpreter.interpret_incident(matched.model_dump())
     elif req.signature:
         return interpreter.interpret_alert(
@@ -950,13 +945,11 @@ def get_ai_protected_assets():
 @app.post("/api/incidents/{incident_id}/ai-investigate")
 def ai_investigate_incident(incident_id: str):
     incidents = get_current_incidents()
-    matched_incident = next(
-        (i for i in incidents if i.incident_id == incident_id),
-        None
-    )
-
-    if not matched_incident:
-        return JSONResponse(status_code=404, content={"error": f"Incident '{incident_id}' not found."})
+    try:
+        matched_incident = _unique_incident(incidents, incident_id)
+    except HTTPException as error:
+        return JSONResponse(status_code=error.status_code, content={"error":
+            "Incident not found." if error.status_code == 404 else error.detail})
 
     incident_ai_analyses.pop(incident_id, None)
     incident_ai_sources.pop(incident_id, None)
@@ -964,9 +957,12 @@ def ai_investigate_incident(incident_id: str):
         binding = _ai_incident_binding(matched_incident)
         analysis, _ = orchestrator.investigate_incident(matched_incident)
         analysis_dict = analysis.model_dump(mode="json")
-        current = next((i for i in get_current_incidents() if i.incident_id == incident_id), None)
+        current = _unique_incident(get_current_incidents(), incident_id)
         if current is None or binding != _ai_incident_binding(current):
             raise AIAnalysisUnavailable("AI_INPUT_OR_PROVIDER_CHANGED")
+    except HTTPException:
+        return JSONResponse(status_code=409, content={"status": "BLOCKED", "error": "AI_INPUT_OR_PROVIDER_CHANGED",
+            "model_result_available": False, "approval_requests": []})
     except AIAnalysisUnavailable as exc:
         return JSONResponse(status_code=503, content={
             "status": "BLOCKED", "error": str(exc), "model_result_available": False,
@@ -993,10 +989,10 @@ def ai_investigate_incident(incident_id: str):
 def get_incident_ai_analysis(incident_id: str):
     if incident_id in incident_ai_analyses:
         try:
-            current = next((i for i in get_current_incidents() if i.incident_id == incident_id), None)
+            current = _unique_incident(get_current_incidents(), incident_id)
             if current is not None and incident_ai_sources.get(incident_id) == _ai_incident_binding(current):
                 return incident_ai_analyses[incident_id]
-        except (ValueError, TypeError, OSError):
+        except (HTTPException, ValueError, TypeError, OSError):
             pass  # Invalid current input invalidates the previous draft.
         incident_ai_analyses.pop(incident_id, None)
         incident_ai_sources.pop(incident_id, None)
@@ -1023,6 +1019,18 @@ def _ai_incident_binding(incident) -> tuple[int, str]:
 # =============================================================================
 # Observed investigation reports; scenario templates require explicit selection.
 # =============================================================================
+def _unique_incident(incidents, incident_id):
+    """An IP prefix is not an incident identity; collisions are not resolvable by order."""
+    if type(incident_id) is not str or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,159}", incident_id) is None:
+        raise HTTPException(status_code=422, detail="INVALID_INCIDENT_ID")
+    matches = [item for item in incidents if item.incident_id == incident_id]
+    if not matches:
+        raise HTTPException(status_code=404, detail="INCIDENT_NOT_FOUND")
+    if len(matches) != 1:
+        raise HTTPException(status_code=409, detail="AMBIGUOUS_INCIDENT_ID")
+    return matches[0]
+
+
 def _select_incident_report(
     incident_id: str, *, source: str, scenario: str, include_synthetic: bool,
 ):
@@ -2580,9 +2588,7 @@ def get_single_event(event_id: str, include_synthetic: bool = False):
 @app.get("/api/incidents/{incident_id}")
 def get_single_incident(incident_id: str, include_synthetic: bool = False):
     incidents = get_current_incidents(include_synthetic=include_synthetic)
-    target = next((i for i in incidents if i.incident_id == incident_id or incident_id.startswith(f"INC-{i.src_ip}")), None)
-    if not target:
-        raise HTTPException(status_code=404, detail=f"Incident '{incident_id}' not found")
+    target = _unique_incident(incidents, incident_id)
     return target.model_dump()
 
 

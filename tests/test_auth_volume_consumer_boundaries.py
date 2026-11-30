@@ -146,7 +146,7 @@ def test_reverse_arrival_keeps_actionable_event_time_scope_and_identity():
     assert before.start_time == after.start_time == recon.timestamp
     assert before.last_seen == after.last_seen == web.timestamp
     assert before.start_time <= before.last_seen
-    assert before.incident_id == after.incident_id == f'INC-{web.src_ip}-{int(web.timestamp.timestamp())}'
+    assert before.incident_id == after.incident_id == f'INC-{web.src_ip}-synthetic-{int(web.timestamp.timestamp())}'
     assert after.highest_severity == Severity.HIGH and neutral in after.alerts
 
 

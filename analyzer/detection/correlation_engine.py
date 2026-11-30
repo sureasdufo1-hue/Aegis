@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from analyzer.models import DataProvenance, EngineType, NormalizedAlert, Severity
 
 DEFAULT_WINDOW_MINUTES = 15
+SEVERITY_RANK = {Severity.INFO: 0, Severity.LOW: 1, Severity.MEDIUM: 2, Severity.HIGH: 3, Severity.CRITICAL: 4}
 
 
 class Incident(BaseModel):
@@ -124,12 +125,15 @@ class CorrelationEngine:
         self.ip_sessions[src].append(alert)
         # Anchor the event-time window to the latest retained source event.
         # Late arrival must neither widen the window nor revive expired stages.
-        window_end = max(item.timestamp for item in self.ip_sessions[src])
+        def same_scope(item):
+            return type(item) is type(alert) and item.data_provenance == alert.data_provenance
+
+        window_end = max(item.timestamp for item in self.ip_sessions[src] if same_scope(item))
         self.ip_sessions[src] = [
-            a for a in self.ip_sessions[src] if window_end - a.timestamp <= self.window
+            a for a in self.ip_sessions[src] if not same_scope(a) or window_end - a.timestamp <= self.window
         ]
 
-        alerts = self.ip_sessions[src]
+        alerts = [item for item in self.ip_sessions[src] if same_scope(item)]
         
         # Classify stages, filtering out non-attack diagnostic events
         classified_stages = [self.classify_stage(a) for a in alerts]
@@ -150,14 +154,8 @@ class CorrelationEngine:
             first_actionable_time = min(a.timestamp for a, _ in actionable)
             last_actionable_time = max(a.timestamp for a, _ in actionable)
             severities = [a.severity for a, _ in actionable]
-            highest = Severity.CRITICAL if Severity.CRITICAL in severities else (
-                Severity.HIGH if Severity.HIGH in severities else Severity.MEDIUM
-            )
-            if isinstance(alert, MetadataCorrelationAlert):
-                ranks = {Severity.INFO: 0, Severity.LOW: 1, Severity.MEDIUM: 2,
-                         Severity.HIGH: 3, Severity.CRITICAL: 4}
-                provided = [value for value in severities if value is not None]
-                highest = max(provided, key=ranks.__getitem__) if provided else None
+            provided = [value for value in severities if value is not None]
+            highest = max(provided, key=SEVERITY_RANK.__getitem__) if provided else None
             
             targets = list({a.dst_ip for a, _ in actionable})
             
@@ -184,7 +182,7 @@ class CorrelationEngine:
             )
 
             return dict(
-                incident_id=f"INC-{src}-{int(last_actionable_time.timestamp())}",
+                incident_id=f"INC-{src}-{alert.data_provenance.value.lower()}-{int(last_actionable_time.timestamp())}",
                 src_ip=src,
                 target_ips=targets,
                 attack_stages=actionable_stages,

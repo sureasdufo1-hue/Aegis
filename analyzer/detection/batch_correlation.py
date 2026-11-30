@@ -5,12 +5,13 @@ Low-and-Slow, multi-hour advanced persistent campaigns across up to 24 hours.
 """
 
 from collections import defaultdict
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from enum import StrEnum
+
 from pydantic import BaseModel, Field
 
-from analyzer.models import NormalizedAlert, Severity
-from analyzer.detection.correlation_engine import CorrelationEngine
+from analyzer.detection.correlation_engine import SEVERITY_RANK, CorrelationEngine
+from analyzer.models import DataProvenance, NormalizedAlert, Severity
 
 
 class AttackPatternType(StrEnum):
@@ -71,25 +72,21 @@ class BatchCorrelationEngine:
         cutoff_time = ref_time - self.lookback
 
         # 1. Filter alerts within the lookback window
-        window_alerts = [a for a in alerts if a.timestamp >= cutoff_time]
+        window_alerts = [a for a in alerts if cutoff_time <= a.timestamp <= ref_time]
         if not window_alerts:
             return []
 
         # 2. Group alerts by attacker IP
-        ip_groups: dict[str, list[NormalizedAlert]] = defaultdict(list)
+        ip_groups: dict[tuple[str, DataProvenance], list[NormalizedAlert]] = defaultdict(list)
         for a in window_alerts:
-            ip_groups[a.src_ip].append(a)
+            ip_groups[(a.src_ip, a.data_provenance)].append(a)
 
         campaigns: list[BatchCorrelatedCampaign] = []
 
         # 3. Analyze each attacker session
-        for attacker_ip, group in ip_groups.items():
+        for (attacker_ip, provenance), group in ip_groups.items():
             # Sort chronologically
             group.sort(key=lambda x: x.timestamp)
-            first_time = group[0].timestamp
-            last_time = group[-1].timestamp
-            dwell_seconds = max(0.0, (last_time - first_time).total_seconds())
-            dwell_hours = round(dwell_seconds / 3600.0, 2)
 
             # Classify distinct actionable stages
             stage_map: dict[str, list[NormalizedAlert]] = defaultdict(list)
@@ -99,12 +96,21 @@ class BatchCorrelationEngine:
                     stage_map[st].append(a)
 
             unique_stages = sorted(stage_map.keys())
+            actionable = [a for a in group if self.classify_stage(a) in stage_map]
+            if not actionable:
+                continue
+            # Generic volume observations remain in the source alert list, but
+            # cannot supply attack dwell, priority, techniques or playbooks.
+            first_time = actionable[0].timestamp
+            last_time = actionable[-1].timestamp
+            dwell_seconds = max(0.0, (last_time - first_time).total_seconds())
+            dwell_hours = round(dwell_seconds / 3600.0, 2)
 
             # Check if alert qualifies as campaign:
             # - At least 2 actionable kill chain stages OR
             # - Dwell time > 1 hour with multiple distinct target ports or techniques
             has_multi_stage = len(unique_stages) >= self.min_stage_count
-            has_long_dwell = dwell_hours >= 1.0 and len(group) >= 3
+            has_long_dwell = dwell_hours >= 1.0 and len(actionable) >= 3
 
             if not (has_multi_stage or has_long_dwell):
                 continue
@@ -113,14 +119,14 @@ class BatchCorrelationEngine:
             # Low-and-Slow: Intervals between alerts average >= low_and_slow_threshold_minutes
             # OR total dwell time >= 2 hours with low alert frequency (< 10 alerts per hour)
             intervals_min = []
-            for i in range(1, len(group)):
-                diff_m = (group[i].timestamp - group[i - 1].timestamp).total_seconds() / 60.0
+            for i in range(1, len(actionable)):
+                diff_m = (actionable[i].timestamp - actionable[i - 1].timestamp).total_seconds() / 60.0
                 intervals_min.append(diff_m)
 
             avg_interval = sum(intervals_min) / len(intervals_min) if intervals_min else 0.0
             is_low_and_slow = (
                 avg_interval >= self.low_and_slow_threshold_minutes or
-                (dwell_hours >= 2.0 and (len(group) / max(dwell_hours, 1.0)) <= 10.0)
+                (dwell_hours >= 2.0 and (len(actionable) / max(dwell_hours, 1.0)) <= 10.0)
             )
 
             # Assign Pattern Type
@@ -134,44 +140,36 @@ class BatchCorrelationEngine:
                 pattern = AttackPatternType.DISTRIBUTED_PERSISTENT
 
             # Extract distinct MITRE techniques
-            mitre_set = sorted(set(a.mitre_technique for a in group if a.mitre_technique))
+            mitre_set = sorted({a.mitre_technique for a in actionable if a.mitre_technique})
 
             # Highest severity
-            severities = [a.severity for a in group]
-            if Severity.CRITICAL in severities:
-                highest_sev = Severity.CRITICAL
-                priority = "P0-CRITICAL"
-            elif Severity.HIGH in severities:
-                highest_sev = Severity.HIGH
-                priority = "P1-HIGH"
-            elif Severity.MEDIUM in severities:
-                highest_sev = Severity.MEDIUM
-                priority = "P2-MEDIUM"
-            else:
-                highest_sev = Severity.LOW
-                priority = "P3-LOW"
+            severities = [a.severity for a in actionable]
+            highest_sev = max(severities, key=SEVERITY_RANK.__getitem__)
+            priority = {Severity.CRITICAL: "P0-CRITICAL", Severity.HIGH: "P1-HIGH",
+                        Severity.MEDIUM: "P2-MEDIUM", Severity.LOW: "P3-LOW", Severity.INFO: "P3-LOW"}[highest_sev]
 
-            targeted_ips = sorted(set(a.dst_ip for a in group))
+            targeted_ips = sorted({a.dst_ip for a in actionable})
 
             # Recommended Playbook
             if any("3. Command & Control" in s for s in unique_stages) or any("4. Exfiltration" in s for s in unique_stages):
                 playbook = "playbooks/04_malware_c2_investigation.md"
             elif any("2. Initial Access" in s for s in unique_stages):
-                if any("SSH" in a.signature.upper() or "BRUTE" in a.signature.upper() for a in group):
+                if any("SSH" in a.signature.upper() or "BRUTE" in a.signature.upper()
+                       for stage, items in stage_map.items() if "2. Initial Access" in stage for a in items):
                     playbook = "playbooks/05_ssh_brute_force_investigation.md"
                 else:
                     playbook = "playbooks/03_web_attack_investigation.md"
             else:
                 playbook = "playbooks/01_port_scan_investigation.md"
 
-            speed_desc = "Low-and-Slow Stealth Attack" if is_low_and_slow else "Multi-Stage Attack Progression"
+            speed_desc = "Low-and-Slow Correlation Candidate" if is_low_and_slow else "Multi-Stage Correlation Candidate"
             verdict = (
-                f"{speed_desc} identified over {dwell_hours:.1f}h dwell time. "
-                f"Stages: {' -> '.join(unique_stages) if unique_stages else 'Persistent Probing'} "
-                f"across {len(targeted_ips)} target host(s) ({len(group)} alerts correlated)."
+                f"UNRESOLVED: {speed_desc} over {dwell_hours:.1f}h dwell time. "
+                f"Classified stages: {' -> '.join(unique_stages) if unique_stages else 'Persistent Probing'} "
+                f"across {len(targeted_ips)} target host(s) ({len(group)} alerts correlated); compromise not established."
             )
 
-            campaign_id = f"CMP-{attacker_ip}-{int(first_time.timestamp())}"
+            campaign_id = f"CMP-{attacker_ip}-{provenance.value.lower()}-{int(first_time.timestamp())}"
             campaign = BatchCorrelatedCampaign(
                 campaign_id=campaign_id,
                 attacker_ip=attacker_ip,
