@@ -324,6 +324,26 @@ def test_cold_start_readiness_is_bounded_at_120_seconds(prepared):
     assert clock.tick == 120 and runner.stops == [module.NAMES[0]]
 
 
+def test_cold_kibana_can_finish_after_120_seconds_without_extending_session(prepared):
+    prepared[0]["deadline_utc"] = (NOW + timedelta(minutes=5)).isoformat()
+    owned, runner, clock = session(prepared)
+    owned.readiness = lambda name, _deadline: name != module.NAMES[1] or clock.tick >= 210
+    result = owned.run()
+    assert result["reason"] == "DEADLINE_REACHED"
+    assert runner.starts == list(module.NAMES) and clock.tick == 300
+
+
+def test_cold_kibana_has_finite_240_second_limit_and_still_stops_owners(prepared):
+    prepared[0]["deadline_utc"] = (NOW + timedelta(minutes=10)).isoformat()
+    owned, runner, clock = session(prepared)
+    owned.readiness = lambda name, _deadline: name != module.NAMES[1]
+    result = owned.run()
+    assert result["reason"] == "STARTUP_READINESS_UNAVAILABLE"
+    assert clock.tick == 300  # ES barrier 60s, then Kibana at most 240s.
+    assert runner.starts == list(module.NAMES[:2])
+    assert runner.stops == list(reversed(module.NAMES[:2]))
+
+
 def test_es_authentication_starts_only_after_sixty_seconds_and_same_healthy_lifetime(prepared):
     owned, runner, clock = session(prepared)
     calls = []

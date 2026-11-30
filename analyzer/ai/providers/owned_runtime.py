@@ -7,9 +7,11 @@ No install, pull, version change, foreign-server adoption or automatic retry.
 """
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import threading
 import time
@@ -150,14 +152,23 @@ def _powershell(command):
     return json.loads(result.stdout.decode("utf-8-sig"))
 
 
+def _resource_values():
+    """Same host bytes as the ELK guard, without slow CIM/Storage startup."""
+    if os.name != "nt":
+        raise RuntimeError("WINDOWS_HOST_RESOURCE_OBSERVATION_REQUIRED")
+    class Memory(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong),
+                    *[(key, ctypes.c_ulonglong) for key in ("total", "available", "page_total", "page_available",
+                                                           "virtual_total", "virtual_available", "extended")]]
+    memory = Memory()
+    memory.length = ctypes.sizeof(memory)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)):
+        raise RuntimeError("HOST_RESOURCE_OBSERVATION_UNAVAILABLE")
+    return {"free_memory_bytes": memory.available, "free_drive_bytes": shutil.disk_usage("C:/").free}
+
+
 def _resources(directory, name):
-    row = _powershell(
-        "$ErrorActionPreference='Stop';"
-        "$briefingMemory=Get-CimInstance Win32_OperatingSystem -ErrorAction Stop;"
-        "$briefingVolume=Get-Volume -DriveLetter C -ErrorAction Stop;"
-        "@{free_memory_bytes=[int64]$briefingMemory.FreePhysicalMemory*1024;"
-        "free_drive_bytes=[int64]$briefingVolume.SizeRemaining}|ConvertTo-Json -Compress"
-    )
+    row = _resource_values()
     row["observed_at_utc"] = datetime.now(UTC).isoformat()
     _save(directory, name, row)
     if (type(row.get("free_memory_bytes")) is not int or

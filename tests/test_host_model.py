@@ -12,6 +12,32 @@ from analyzer.ai.providers.owned_runtime import _GenerateBudget
 from dashboard import bootstrap, host_model
 
 
+@pytest.mark.parametrize("memory,drive,allowed", [(8 * 1024**3, 8 * 1024**3, True),
+    (8 * 1024**3 - 1, 8 * 1024**3, False), (8 * 1024**3, 8 * 1024**3 - 1, False),
+    (True, 8 * 1024**3, False), (None, 8 * 1024**3, False)])
+def test_direct_resource_observation_preserves_eight_gib_bounds_without_cim(tmp_path, monkeypatch,
+                                                                         memory, drive, allowed):
+    from analyzer.ai.providers import owned_runtime
+    monkeypatch.setattr(owned_runtime, "_resource_values", lambda: {
+        "free_memory_bytes": memory, "free_drive_bytes": drive})
+    monkeypatch.setattr(owned_runtime, "_powershell", lambda *_: pytest.fail("CIM_MUST_NOT_BE_CALLED"))
+    if allowed:
+        assert owned_runtime._resources(tmp_path, "resources.json")["free_memory_bytes"] == memory
+    else:
+        with pytest.raises(RuntimeError, match="RESOURCE_HEADROOM_BELOW_BOUND"):
+            owned_runtime._resources(tmp_path, "resources.json")
+
+
+def test_failed_direct_resource_read_is_never_a_zero_or_cached_success(tmp_path, monkeypatch):
+    from analyzer.ai.providers import owned_runtime
+    def fail():
+        raise OSError("SYNTHETIC_OBSERVATION_FAILURE")
+    monkeypatch.setattr(owned_runtime, "_resource_values", fail)
+    with pytest.raises(OSError):
+        owned_runtime._resources(tmp_path, "resources.json")
+    assert not (tmp_path / "resources.json").exists()
+
+
 @pytest.fixture
 def host(tmp_path, monkeypatch):
     application = SimpleNamespace(state=SimpleNamespace(host_console_bootstrap={

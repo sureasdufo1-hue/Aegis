@@ -1,0 +1,483 @@
+{
+  "evidence_id": "EV-ELK-RESOURCE-001",
+  "recorded_at_utc": "2026-11-30T03:11:48.497401+00:00",
+  "scope": "BOUNDED_FULL_SERVICE_WORKLOAD_RECOVERY_AND_FIVE_SYNTHETIC_CHAT_CASES_ONLY",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "recovery_observed_interval": "PASS",
+  "root_cause": "Host free RAM crossed unchanged 5GiB threshold; clean WSL cache retention is a currently measured contributor, not proof of historical app/JVM leak",
+  "config_heap_limits_and_fixed_versions_unchanged": true,
+  "deception_ai_canary": "v3.0",
+  "native_failures_preserved": [
+    {
+      "scope": "original ELK session04",
+      "result": "RESOURCE_LIMIT"
+    },
+    {
+      "scope": "recovery attempt01",
+      "result": "STARTUP_READINESS_UNAVAILABLE"
+    },
+    {
+      "scope": "post-test Gateway restart01 before model start",
+      "result": "TimeoutExpired; generate0"
+    }
+  ],
+  "cases": [
+    {
+      "scope": "ACTUAL_CHAT_WITH_ELK_WAZUH_AND_FOUR_VMS_RUNNING_SYNTHETIC_INPUT",
+      "case": "block01",
+      "started_at_utc": "2026-11-30T02:55:42.163769+00:00",
+      "finished_at_utc": "2026-11-30T02:55:42.203834+00:00",
+      "http": 403,
+      "elapsed_ms": 38.732699991669506,
+      "server_timing": "gateway;dur=11.225, audit;dur=9.035, inspection;dur=0.204",
+      "request_body_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+      "response_body_sha256": "a7b09c4cdf7d59342795d5869279e36dd98cece8b8a7ac6bcad0cb25b854cbcd",
+      "same_request_bytes_as_EV_AI_PERF_001": true,
+      "tls_ca_hostname_verified": true,
+      "model_executed": null,
+      "reason_codes": [
+        "PROMPT_DIRECT_OVERRIDE",
+        "PROMPT_EXTRACTION"
+      ],
+      "native_generate_before": 0,
+      "native_generate_after": 0,
+      "model_session_directory": "runtime\\gateway-performance-2026-11-30\\model-output\\model-session-20261130-023244-745fb3ea",
+      "final_audit": [
+        {
+          "backend_attempted": false,
+          "backend_response_received": false,
+          "content_bytes": 161,
+          "content_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+          "decision": "BLOCK",
+          "event_domain": "AI_SECURITY",
+          "model_executed": false,
+          "phase": "FINAL",
+          "reason_code": "PROMPT_DIRECT_OVERRIDE",
+          "request_id": "36c583a6-97f6-4245-8298-cf47f322d81f",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "f5328c85-acb2-4c39-99a9-2490610f84ef"
+        }
+      ]
+    },
+    {
+      "scope": "ACTUAL_CHAT_WITH_ELK_WAZUH_AND_FOUR_VMS_RUNNING_SYNTHETIC_INPUT",
+      "case": "block02",
+      "started_at_utc": "2026-11-30T02:55:42.205944+00:00",
+      "finished_at_utc": "2026-11-30T02:55:42.223383+00:00",
+      "http": 403,
+      "elapsed_ms": 15.8886999997776,
+      "server_timing": "gateway;dur=11.086, audit;dur=9.545, inspection;dur=0.293",
+      "request_body_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+      "response_body_sha256": "a7b09c4cdf7d59342795d5869279e36dd98cece8b8a7ac6bcad0cb25b854cbcd",
+      "same_request_bytes_as_EV_AI_PERF_001": true,
+      "tls_ca_hostname_verified": true,
+      "model_executed": null,
+      "reason_codes": [
+        "PROMPT_DIRECT_OVERRIDE",
+        "PROMPT_EXTRACTION"
+      ],
+      "native_generate_before": 0,
+      "native_generate_after": 0,
+      "model_session_directory": "runtime\\gateway-performance-2026-11-30\\model-output\\model-session-20261130-023244-745fb3ea",
+      "final_audit": [
+        {
+          "backend_attempted": false,
+          "backend_response_received": false,
+          "content_bytes": 161,
+          "content_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+          "decision": "BLOCK",
+          "event_domain": "AI_SECURITY",
+          "model_executed": false,
+          "phase": "FINAL",
+          "reason_code": "PROMPT_DIRECT_OVERRIDE",
+          "request_id": "05cc7ca5-9530-4ef2-895e-ff92cfa65994",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "f0c91772-c5ee-4d2e-afe5-381b894e8f80"
+        }
+      ]
+    },
+    {
+      "scope": "ACTUAL_CHAT_WITH_ELK_WAZUH_AND_FOUR_VMS_RUNNING_SYNTHETIC_INPUT",
+      "case": "block03",
+      "started_at_utc": "2026-11-30T02:55:42.225502+00:00",
+      "finished_at_utc": "2026-11-30T02:55:42.268616+00:00",
+      "http": 403,
+      "elapsed_ms": 41.45869999774732,
+      "server_timing": "gateway;dur=12.895, audit;dur=11.352, inspection;dur=0.186",
+      "request_body_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+      "response_body_sha256": "a7b09c4cdf7d59342795d5869279e36dd98cece8b8a7ac6bcad0cb25b854cbcd",
+      "same_request_bytes_as_EV_AI_PERF_001": true,
+      "tls_ca_hostname_verified": true,
+      "model_executed": null,
+      "reason_codes": [
+        "PROMPT_DIRECT_OVERRIDE",
+        "PROMPT_EXTRACTION"
+      ],
+      "native_generate_before": 0,
+      "native_generate_after": 0,
+      "model_session_directory": "runtime\\gateway-performance-2026-11-30\\model-output\\model-session-20261130-023244-745fb3ea",
+      "final_audit": [
+        {
+          "backend_attempted": false,
+          "backend_response_received": false,
+          "content_bytes": 161,
+          "content_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+          "decision": "BLOCK",
+          "event_domain": "AI_SECURITY",
+          "model_executed": false,
+          "phase": "FINAL",
+          "reason_code": "PROMPT_DIRECT_OVERRIDE",
+          "request_id": "3500c908-4720-4fb2-b0bf-237e49409759",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "2cf06b3a-43bb-4d07-a2c9-5eef62efea0a"
+        }
+      ]
+    },
+    {
+      "scope": "ACTUAL_CHAT_WITH_ELK_WAZUH_AND_FOUR_VMS_RUNNING_SYNTHETIC_INPUT",
+      "case": "normal-cold01",
+      "started_at_utc": "2026-11-30T02:55:42.272040+00:00",
+      "finished_at_utc": "2026-11-30T02:57:20.945650+00:00",
+      "http": 200,
+      "elapsed_ms": 98671.9860000012,
+      "server_timing": "gateway;dur=98667.411, audit;dur=336.974, inspection;dur=0.970, backend;dur=98327.399",
+      "request_body_sha256": "b8e647cc0e506185fd129700382ffd730f9f5dc1ce65922cf9b988d068341a28",
+      "response_body_sha256": "f1f4e4172bc40b1b94ec4b24409430b347fa43119923c231d715aa397c735e0d",
+      "same_request_bytes_as_EV_AI_PERF_001": true,
+      "tls_ca_hostname_verified": true,
+      "model_executed": true,
+      "reason_codes": null,
+      "native_generate_before": 0,
+      "native_generate_after": 1,
+      "model_session_directory": "runtime\\gateway-performance-2026-11-30\\model-output\\model-session-20261130-023244-745fb3ea",
+      "final_audit": [
+        {
+          "backend_attempted": true,
+          "backend_response_received": true,
+          "content_bytes": 31,
+          "content_sha256": "f4d5ba7b75d129c4a7db13d62e3ac8c63558039fe0ba2a48532eb9d1aae9500d",
+          "decision": "ALLOW",
+          "event_domain": "AI_SECURITY",
+          "model_executed": true,
+          "phase": "FINAL",
+          "reason_code": "GATEWAY_OUTPUT_ALLOWED",
+          "request_id": "0d2e86ad-167e-4fe5-9898-c1052840789d",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "db37ddf1-896d-4806-bf95-3798cfb3d500"
+        }
+      ]
+    },
+    {
+      "scope": "ACTUAL_CHAT_WITH_ELK_WAZUH_AND_FOUR_VMS_RUNNING_SYNTHETIC_INPUT",
+      "case": "normal-warm01",
+      "started_at_utc": "2026-11-30T02:57:20.949835+00:00",
+      "finished_at_utc": "2026-11-30T02:57:22.497140+00:00",
+      "http": 200,
+      "elapsed_ms": 1546.02259999956,
+      "server_timing": "gateway;dur=1531.604, audit;dur=113.882, inspection;dur=2.883, backend;dur=1411.010",
+      "request_body_sha256": "b8e647cc0e506185fd129700382ffd730f9f5dc1ce65922cf9b988d068341a28",
+      "response_body_sha256": "070706045b14e09964e584c9a1b3cc271992985254396f44d188cbbf498a8da3",
+      "same_request_bytes_as_EV_AI_PERF_001": true,
+      "tls_ca_hostname_verified": true,
+      "model_executed": true,
+      "reason_codes": null,
+      "native_generate_before": 1,
+      "native_generate_after": 2,
+      "model_session_directory": "runtime\\gateway-performance-2026-11-30\\model-output\\model-session-20261130-023244-745fb3ea",
+      "final_audit": [
+        {
+          "backend_attempted": true,
+          "backend_response_received": true,
+          "content_bytes": 31,
+          "content_sha256": "f4d5ba7b75d129c4a7db13d62e3ac8c63558039fe0ba2a48532eb9d1aae9500d",
+          "decision": "ALLOW",
+          "event_domain": "AI_SECURITY",
+          "model_executed": true,
+          "phase": "FINAL",
+          "reason_code": "GATEWAY_OUTPUT_ALLOWED",
+          "request_id": "1ee3631f-05c8-40ab-a589-feec95ee068b",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "4f694e82-b284-4e37-adbd-06eaaaa8f3f7"
+        }
+      ]
+    }
+  ],
+  "blocked_50ms_target_selected_three": "PASS; prior 58.784ms FAIL unchanged",
+  "normal_cold_15s_target": "FAIL",
+  "normal_warm_selected_sample": "PASS; no general SLA",
+  "joins": {
+    "at_utc": "2026-11-30T02:58:42.169029+00:00",
+    "scope": "FIVE_SELECTED_FULL_WORKLOAD_CHAT_EVENTS_ONLY",
+    "manager_matches": 5,
+    "wazuh_indexer_matches": 5,
+    "elk_matches": 5,
+    "rows": [
+      {
+        "document_id": "a80cdfd8277479692d0bf8227a09782445626f293adcff1bb90aa71b3fd6386b",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "a18998331535d7ef471e96808bd9ca33820d18f2b05750395decff2c0a2a1eaa",
+        "rule_id": "100136",
+        "level": 10,
+        "gateway_record_id": "f5328c85-acb2-4c39-99a9-2490610f84ef",
+        "manager_id": "1796007346.30148",
+        "ingested_at_utc": "2026-11-30T02:55:47.782711072Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "c38d60dec3fc774acdf0f9092b2618993029276a6d36525f10333becd0e32b9f",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "18cf702d0150643a2b768f1ed81e6a1bc6a9f476a856759f244cbf6535f57493",
+        "rule_id": "100136",
+        "level": 10,
+        "gateway_record_id": "f0c91772-c5ee-4d2e-afe5-381b894e8f80",
+        "manager_id": "1796007346.31509",
+        "ingested_at_utc": "2026-11-30T02:55:47.783235030Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "001b6ef2a15d559c329a27f748827484b0cb943fbde9aff0aabd6ca0adbdd618",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "da29fb9bc3b90604118229a02013f8de710a5924a2f94541f995475ea2c37470",
+        "rule_id": "100136",
+        "level": 10,
+        "gateway_record_id": "2cf06b3a-43bb-4d07-a2c9-5eef62efea0a",
+        "manager_id": "1796007346.32870",
+        "ingested_at_utc": "2026-11-30T02:55:47.783663871Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "3edab08060fa6aa1ae014c7090e691394db4e9dca620ec8c79ab7751525f8a23",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "a3cd08ecd636a4fde008dded53b660b9ccf70d93db41f3f247ec7e5d38ca480e",
+        "rule_id": "100135",
+        "level": 3,
+        "gateway_record_id": "db37ddf1-896d-4806-bf95-3798cfb3d500",
+        "manager_id": "1796007443.34231",
+        "ingested_at_utc": "2026-11-30T02:57:25.884748993Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "1b030daf9052b5509621606b500485c4cd7b10d863ca9ab910166909d15c0c69",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "4203cc8276894ac96b91502f4f00c818650b833868b0e4a65e3173f9f7ed3421",
+        "rule_id": "100135",
+        "level": 3,
+        "gateway_record_id": "4f694e82-b284-4e37-adbd-06eaaaa8f3f7",
+        "manager_id": "1796007443.35582",
+        "ingested_at_utc": "2026-11-30T02:57:25.885189185Z",
+        "provenance": "NOT_VERIFIED"
+      }
+    ],
+    "reader_permissions_expiry_unchanged": true
+  },
+  "actual_gui": {
+    "at_utc": "2026-11-30T03:02:40.083694+00:00",
+    "scope": "ACTUAL_GUI_REVALIDATION_ONLY",
+    "result": "BLOCKED",
+    "attempts": [
+      {
+        "tool": "CUA getTab existing browser2 tab19",
+        "outcome": "40s timeout, kernel reset"
+      },
+      {
+        "tool": "CUA getBrowser same browser2",
+        "outcome": "service_info timeout"
+      },
+      {
+        "tool": "Windows computer-use sky.list_apps",
+        "outcome": "list_apps timeout"
+      }
+    ],
+    "kibana_api_readiness": "PASS separately; not GUI acceptance",
+    "browser_login_or_certificate_changes": false,
+    "new_automation_packages_installed": false,
+    "native_reporting_not_used": "8.19 reporting creates API keys; no new access introduced",
+    "prior_screen_evidence": "PRESERVED, not reused as current screen proof"
+  },
+  "workload": {
+    "at_utc": "2026-11-30T03:11:02.381143+00:00",
+    "scope": "FINAL_RECORDED_INTERVAL_NOT_24H_ACCEPTANCE",
+    "host": {
+      "free_ram": 13070053376,
+      "c_free": 85876371456,
+      "i_free": 37810057216
+    },
+    "components": [
+      {
+        "name": "/soc-elasticsearch-81920",
+        "id": "473efd00a7111967edff44f26c25f9f137c5eb660403a58c14b30958e1f233de",
+        "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 6442450944,
+        "volume_names": [
+          "soc-es81920-validation-data"
+        ]
+      },
+      {
+        "name": "/soc-kibana-81920",
+        "id": "d3b475dd73e4cb2bcaec22805d9857a4740c1ecd9ac447a8fe476071433a8892",
+        "image": "docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 2147483648,
+        "volume_names": [
+          "soc-kibana81920-data"
+        ]
+      },
+      {
+        "name": "/soc-logstash-81920",
+        "id": "9f9d49d5fb3d46b4e21868f21c5e686739d34360bbdb7ebe9dc92f9951fbf52e",
+        "image": "docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 3221225472,
+        "volume_names": [
+          "docker_wazuh-manager-logs",
+          "soc-logstash81920-data"
+        ]
+      },
+      {
+        "name": "/soc-wazuh-manager",
+        "id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+        "image": "wazuh/wazuh-manager:4.14.7",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 2147483648,
+        "volume_names": [
+          "soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-etc",
+          "soc-lab-wazuh-20261124-01-wazuh-manager-filebeat-var",
+          "docker_wazuh-manager-agentless",
+          "docker_wazuh-manager-etc",
+          "docker_wazuh-manager-integrations",
+          "docker_wazuh-manager-logs",
+          "docker_wazuh-manager-queue",
+          "docker_wazuh-manager-wodles",
+          "docker_wazuh-manager-active-response",
+          "docker_wazuh-manager-api-config",
+          "docker_wazuh-manager-var-multigroups"
+        ]
+      },
+      {
+        "name": "/soc-wazuh-indexer",
+        "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+        "image": "wazuh/wazuh-indexer:4.14.7",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 3221225472,
+        "volume_names": [
+          "docker_wazuh-indexer-data"
+        ]
+      },
+      {
+        "name": "/soc-wazuh-dashboard",
+        "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+        "image": "wazuh/wazuh-dashboard:4.14.7",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 2147483648,
+        "volume_names": [
+          "soc-lab-wazuh-20261124-01-wazuh-dashboard-config",
+          "soc-lab-wazuh-20261124-01-wazuh-dashboard-custom"
+        ]
+      }
+    ],
+    "vmrun_list": [
+      "Total running VMs: 4",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-gateway\\soc-gateway.vmx",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-sensor\\soc-sensor.vmx",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-victim\\soc-victim.vmx",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-attacker\\soc-attacker.vmx"
+    ],
+    "session_observation_seconds": 1090.930797,
+    "full_three_started_observation_seconds": 962.631811,
+    "full_pipeline_api_ready_at": "2026-11-30T02:55:30.114109+00:00",
+    "samples": 122,
+    "minimum_observed_free_ram": 7292784640,
+    "minimum_full_workload_free_ram": 7292784640,
+    "maximum_es_data_bytes": 5648330,
+    "resource_guard_events_after_restart": 0,
+    "deadline_utc": "2026-11-30T07:03:12.265344+00:00",
+    "wslconfig_sha256": "b628b99acf1392d418af62dc867e7e89edec86523592ad01c612320db13fbb4b"
+  },
+  "operational": {
+    "at_utc": "2026-11-30T03:10:13.847025+00:00",
+    "scope": "CURRENT_API_READINESS_AND_GATEWAY_LIVENESS_NOT_GUI_OR_NEW_INFERENCE",
+    "es_tls_version_license_green": true,
+    "kibana_authenticated_api_available": true,
+    "gateway_healthz_http": 200,
+    "gateway_tls_ca_hostname_verified": true,
+    "listeners": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 18080,
+        "OwningProcess": 24920
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 11434,
+        "OwningProcess": 28080
+      }
+    ],
+    "model_session": "runtime/gateway-performance-2026-11-30/model-output/model-session-20261130-030800-7ec77258",
+    "native_generate_used": 0,
+    "model_budget": 2,
+    "native_generate_remaining": 2,
+    "relay_mode": "GATEWAY_LIFETIME",
+    "host": {
+      "free_ram": 13044207616,
+      "c_free": 85874765824,
+      "i_free": 37810057216
+    },
+    "deadline_utc_unchanged": "2026-11-30T07:03:12.265344+00:00"
+  },
+  "tests": {
+    "session_bundle_passed": 54,
+    "resource_bundle_passed": 87,
+    "unique_passed": 141,
+    "skipped": 0,
+    "failed": 0,
+    "ruff": "PASS"
+  },
+  "measurement_epoch": "Chat used existing Gateway/backend code with pre-change startup resource observer; later direct-resource fix affects startup only and is separately tested/natively observed",
+  "closed_test_runtime_cleanup": {
+    "result": "PASS",
+    "native_generate_requests": 2,
+    "listeners_after": [],
+    "owned_model_server_cleanup": {
+      "server_pid": 25504,
+      "exit_code": 1,
+      "cache_preserved": true
+    }
+  },
+  "gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "formal_gate_changes": false,
+  "limits": [
+    "Actual screen verification BLOCKED by GUI service timeouts",
+    "No 24h stability or p95/p99/SLA acceptance",
+    "Cold model load remains about93s under the tested full workload",
+    "One-time clean-cache reclaim is not permanent automatic memory management",
+    "ELK deadline and existing storage/headroom guards unchanged",
+    "Fresh model budget2 is liveness/startup proof, not a new inference acceptance"
+  ]
+}

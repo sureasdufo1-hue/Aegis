@@ -456,7 +456,10 @@ class Session:
                     started_tick = self.monotonic()
                     self.started.add(name)
                     self.emit("STARTED", name=name)
-                    until = started_tick + 120
+                    # Native cold Kibana plugin setup can exceed two minutes.
+                    # This remains bounded by the overall deadline and every
+                    # unchanged resource/TLS/authentication guard observation.
+                    until = started_tick + (240 if name == NAMES[1] else 120)
                     barrier_reported = False
                     while True:
                         need(self.time_reason() is None and self.monotonic() < until, "STARTUP_READINESS_UNAVAILABLE")
