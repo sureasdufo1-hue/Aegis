@@ -671,6 +671,11 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
             "auth_outcome", "outcome_authority", "user_ref")})
         # Use an explicit fixed label, not a raw path in the model context.
         observation["source_location_kind"] = "AUTH_LOG"
+    elk_source = selected.get("source_scope") == "ELK_WAZUH_ALERT_METADATA_ONLY"
+    if elk_source:
+        observation.update({key: selected.get(key) for key in (
+            "source_scope", "identity_basis", "manager_name", "elk_ingested_at",
+            "source_declared_provenance", "source_record_sha256", "source_binding_id", "ingest_mode")})
     if canary:
         observation.update({key: selected.get(key) for key in ("source_scope", "canary_sha256", "model_executed")})
         _need(reviewed_knowledge is None or reviewed_knowledge == [], "CANARY_UNRELATED_KNOWLEDGE_NOT_ALLOWED")
@@ -692,6 +697,16 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
                "reviewed_knowledge": [{key: ref[key] for key in ("id", "text", "use")} for ref in knowledge],
                "unknowns": unknowns, "reference_aliases": [{key: ref[key] for key in ("id", "kind", "label", "hash_scope")}
                                                           for ref in references]}
+    if elk_source:
+        guidance = []
+        for question in intelligence.get("next_questions", [])[:3]:
+            if (type(question) is dict and type(question.get("id")) is str and
+                    re.fullmatch(r"elk-(?:web-detection|web-access|authentication)-[1-3]", question["id"]) and
+                    question.get("reference_ids") == ["O1"]):
+                guidance.append({"question": _safe(question["text"], 400), "reference_ids": ["O1"]})
+        if guidance:
+            context["investigation_guidance"] = {"scope": "LOCAL_RULE_CATALOG_GUIDANCE_NOT_EVENT_CLASSIFICATION",
+                "questions": guidance}
     runtime = _runtime_observation(intelligence)
     if runtime is not None:
         _need(not any(ref["id"] == "H1" for ref in references), "OBSERVATION_RUNTIME_REFERENCE_INVALID")
@@ -943,6 +958,8 @@ def _generation_payload(prepared, model_name):
             fields = {"rule_id", "native_level", "signature", "signature_withheld", "sid", "rev", "protocol", "src_ip", "dst_ip", "src_port", "dst_port",
                 "timestamp", "manager_timestamp", "source_scope", "source_review", "counts_as_accepted_alert", "synthetic_marker_present", "unknown_marker_present",
                 "agent_ip", "http_method", "http_status", "decoder"}
+            if context["selected_observation"].get("source_scope") == "ELK_WAZUH_ALERT_METADATA_ONLY":
+                fields.update({"elk_ingested_at", "source_declared_provenance", "ingest_mode"})
             if context["selected_observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
                 fields.update({"canary_sha256", "model_executed"})
             prompt = {"facts": {"observation": {key: value for key, value in context["selected_observation"].items() if key in fields},
@@ -956,6 +973,10 @@ def _generation_payload(prepared, model_name):
                 "unknowns": grounding["unknown_choices"]}
     else:
         prompt = context
+    if context["selected_observation"].get("source_scope") == "ELK_WAZUH_ALERT_METADATA_ONLY":
+        system += "\nO1은 ELK metadata 사본이다. Manager 기록·ELK 수신 시각과 미제공 네트워크 발생시각을 구분한다. investigation_guidance는 규칙 목록에 맞춘 참고 질문이며 관측 사실·인증 결과·침해 판정이 아니다. 기존 인용·질문 계약을 유지한다."
+        if "investigation_guidance" in context:
+            prompt = {**prompt, "investigation_guidance": context["investigation_guidance"]}
     return {"model": model_name, "system": system, "prompt": _json(prompt),
             "format": schema,
             "stream": False, "think": False, "keep_alive": 0,

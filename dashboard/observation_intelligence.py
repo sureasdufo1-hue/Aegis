@@ -16,6 +16,7 @@ from dashboard.collection_logs import _safe
 from dashboard.elk_observations import SCOPE as ELK_SCOPE
 from dashboard.elk_observations import validate_elk_native
 from dashboard.integrated_assets import IntegratedAssetError, canonical_sha256
+from dashboard.investigation_handoff import elk_observation_guidance
 from dashboard.investigation_work import WorkUnavailable, _context, _work_id
 
 SCOPE = "OBSERVATION_INVESTIGATION_INTELLIGENCE_ONLY"
@@ -410,6 +411,12 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
             unknowns.append({"id": "elk-source-scope", "reference_ids": ["O1"],
                 "text": "ELK 수신 metadata 사본입니다. Manager 기록·ELK 수신·조회 시각은 별개이며 네트워크 발생시각은 미제공입니다. 원문·원 Manager ID·SID·PCAP·원천 승인·침해는 미확인입니다."})
             questions[0]["text"] = "이 source binding·원 레코드 해시·Agent·Wazuh 규칙은 어떤 자료를 가리키나요? Manager 기록 시각과 ELK 수신 시각 및 미제공 근거를 구분해 확인합니다."
+            guidance = elk_observation_guidance(context, context["native_facts"]["observation"])
+            if guidance is not None:
+                questions = [{"id": "elk-" + guidance["kind"] + "-" + str(number),
+                    "text": text, "reference_ids": ["O1"]} for number, text in enumerate(guidance["questions"], 1)]
+                unknowns.append({"id": "elk-rule-guidance-scope", "reference_ids": ["O1"],
+                    "text": "다음 질문은 로컬 규칙 ID·Agent·level에 맞춘 조사 안내입니다. 수집 사본이 제공하지 않는 동작·서명·인증 결과·실제 영향을 확정한 분류가 아닙니다."})
         binding = {"scope": SCOPE, "observation_id": context["subject_id"],
                    "observation_context_sha256": context["source_context_sha256"],
                    "observation": observation, "assets": assets, "related_cases": historical[:3],

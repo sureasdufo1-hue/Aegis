@@ -198,3 +198,63 @@ def test_app_callback_uses_same_cache_only_context_and_old_report_is_unchanged(r
     native["manager_alert_id"] = native["document_id"]
     with pytest.raises(ValueError):
         module.validate_elk_native(native)
+
+
+@pytest.mark.parametrize("binding", ["CURRENT", "STALE", "UNAVAILABLE"])
+@pytest.mark.parametrize("kind,agent,name,rule,level,step", [
+    ("web-detection", "001", "soc-sensor", "100102", 10, "elk-web-impact"),
+    ("web-access", "002", "soc-victim", "100130", 3, "elk-access-target"),
+    ("authentication", "002", "soc-victim", "5712", 10, "elk-auth-frequency"),
+])
+def test_elk_followup_and_intelligence_use_catalog_questions_without_inventing_facts(
+        reader, tmp_path, binding, kind, agent, name, rule, level, step):
+    from dashboard.investigation_handoff import build_handoff, handoff_markdown
+    _, transport, _ = reader
+    source = bound_row()
+    source["_source"]["wazuh"]["agent"].update(id=agent, name=name)
+    source["_source"]["wazuh"]["rule"]["level"] = level
+    source["_source"]["rule"]["id"] = rule
+    transport.value = response([source])
+    identity = selected()
+    context = elk.get_elk_observation_context(identity)
+    work = WorkStore(tmp_path / "work.json").create(context, actor="Fixture", reason="Synthetic explicit intake")
+    work["source_binding_status"] = binding
+    before, calls = deepcopy(work), len(transport.calls)
+    plan = build_handoff(work)
+    intel = build_observation_intelligence(work, asset_details=[], related_cases=[], now=NOW)
+    assert step in {value["id"] for value in plan["steps"]}
+    assert plan["status"] == ("SOURCE_REVIEW" if binding == "CURRENT" else "UNAVAILABLE")
+    assert plan["proposal"] is None and plan["retest"]["results_available"] is False
+    assert all(value["id"].startswith("elk-" + kind) for value in intel["next_questions"])
+    assert all(value["reference_ids"] == ["O1"] for value in intel["next_questions"])
+    assert "규칙" in handoff_markdown(plan) and "조사 안내" in handoff_markdown(plan)
+    assert intel["observation"]["sid"] is None and intel["observation"]["signature"] is None
+    assert intel["observation"]["timestamp"] is None and intel["incident_verdict"] == "UNRESOLVED"
+    assert intel["actions_created"] == 0 and intel["approval_requests"] == []
+    import json
+
+    from analyzer.ai.observation_briefing import (
+        OBS_SOURCE_GROUNDING_V2,
+        _generation_payload,
+        prepare_observation_briefing,
+    )
+    prepared = prepare_observation_briefing(intel, reviewed_knowledge=[], grounding_policy=OBS_SOURCE_GROUNDING_V2)
+    prompt = json.loads(_generation_payload(prepared, "SYNTHETIC_NO_MODEL_CALL")["prompt"])
+    assert prompt["facts"]["observation"]["source_scope"] == module.SCOPE
+    assert prompt["facts"]["observation"]["elk_ingested_at"] == "2026-11-29T11:59:59Z"
+    assert prompt["facts"]["observation"]["timestamp"] is None
+    assert prompt["investigation_guidance"]["scope"] == "LOCAL_RULE_CATALOG_GUIDANCE_NOT_EVENT_CLASSIFICATION"
+    assert len(prompt["investigation_guidance"]["questions"]) == len(intel["next_questions"])
+    assert work == before and len(transport.calls) == calls
+
+
+@pytest.mark.parametrize("field,value", [("agent_name", "other"), ("agent_id", "001"),
+    ("native_level", 10), ("rule_id", "0100130"), ("manager_name", "other"),
+    ("sid", "9010001"), ("timestamp", "2026-11-29T11:59:59Z")])
+def test_elk_guidance_never_borrows_missing_identity_or_ids(reader, field, value):
+    from dashboard.investigation_handoff import elk_observation_guidance
+    identity = selected()
+    context = elk.get_elk_observation_context(identity)
+    native = deepcopy(context["native_facts"]["observation"])
+    native[field] = value
+    assert elk_observation_guidance(context, native) is None

@@ -10,6 +10,7 @@ import re
 from analyzer.investigation import _md
 from dashboard.auth_observations import CORRELATION_RULES, OUTCOME_AUTHORITY, RULE_OUTCOMES
 from dashboard.case_ai_review import ReviewUnavailable, _text
+from dashboard.elk_observations import ElkObservationUnavailable, validate_elk_native
 
 _CASE_KINDS = {"web-sql-20261125": {"PLAYBOOK_UPDATE"},
                "web-sql-20261126-01": {"PLAYBOOK_UPDATE"},
@@ -51,6 +52,52 @@ def _host_observation_plan(context, native):
             ("동일 요청의 수집 대조 계획", "변경했다면 같은 method·응답 코드·서비스 설정의 무해 대조와 필요한 탐지 사례를 각각 비교합니다. 원천/수집 시각·고정 버전·source/Manager/Indexer 또는 ELK의 실제 연결 범위를 기록하며 미수집 PCAP/SID를 채우지 않습니다."),
             ("영향 근거의 한계 기록", "기존 서버/DB 로그가 없는 과거 사례는 실행·침해 미확인을 유지합니다. 새 입력의 성공을 과거 요청의 실행 증거로 소급하지 않으며 재시험 계획은 실제 결과와 구분합니다.")]
     return None
+
+
+
+def elk_observation_guidance(context, native):
+    """Catalog-based investigation questions; never fill missing event fields."""
+    if (context.get("subject_type") != "observation" or context.get("source_origin") != "NOT_VERIFIED"):
+        return None
+    try:
+        value = validate_elk_native(native)
+    except (ElkObservationUnavailable, TypeError, ValueError):
+        return None
+    if value["manager_name"] != "soc-wazuh-manager":
+        return None
+    agent = (value["agent_id"], value["agent_name"])
+    rule, level = value["rule_id"], value["native_level"]
+    if agent == ("001", "soc-sensor") and rule == "100102" and level == 10:
+        kind = "web-detection"
+        steps = [
+            ("elk-web-target", "판정 대상 · 웹 탐지와 실행 영향", "로컬 규칙100102에 맞춘 조사 안내입니다. 이 사본은 IDS SID·서명·URI·PCAP를 제공하지 않으므로 SQL 인젝션 발생·실행·침해를 확정하지 않습니다. 패턴 탐지의 적정성과 허가된 시험 여부, 실제 영향은 따로 판단합니다."),
+            ("elk-web-impact", "다음 조사 · 같은 요청의 처리 결과", "이미 연결한 요청의 실행 기록과 서버·애플리케이션·DB 처리 근거를 검토합니다. HTTP200은 요청 응답이며 SQL 실행 증거가 아닙니다. 다른 요청의 PCAP·Snort·서버 기록을 이 요청의 성공 근거로 승계하지 않습니다."),
+            ("elk-web-tuning", "개선 검토 · 필요한 탐지는 유지", "무해 표식 시험과 실제 오분류를 구분합니다. 정확한 패턴 탐지는 유지하고 운영 맥락·심각도·설명 개선을 먼저 검토합니다. 정상 트래픽의 오탐 근거 없이 규칙을 끄거나 IP 차단을 제안하지 않습니다.")]
+        questions = ["이 웹 탐지의 판정 대상은 패턴 반응인가요, 실제 SQL 실행인가요? 미제공 SID·서명·URI를 추정하지 않고 어떤 근거로 구분할 수 있나요?",
+                     "같은 요청의 실행 기록과 서비스·DB 처리 근거는 무엇이며, HTTP200 외에 실제 영향을 판단할 자료가 있나요?",
+                     "허가된 시험과 정상 트래픽 오분류를 어떻게 구분하며, 필요한 탐지를 유지한 채 어떤 설명·분류 개선을 검토할 수 있나요?"]
+    elif agent == ("002", "soc-victim") and rule == "100130" and level == 3:
+        kind = "web-access"
+        steps = [
+            ("elk-access-target", "판정 대상 · 웹 접근 기록", "로컬 규칙100130에 맞춘 조사 안내입니다. ELK 사본에는 메서드·상태 코드·URL·수집 경로가 없으므로 HEAD/GET·HTTP200을 사실로 채우지 않습니다. 접근 기록과 IDS 탐지·실행 영향은 별개입니다."),
+            ("elk-access-impact", "다음 조사 · 서비스 동작과 영향", "이미 확보한 같은 요청의 실행·서비스 근거에서 메서드·응답·처리 결과를 검토합니다. 정확한 접근 관측은 정보성 자료로 유지하며 단독 접근이나 응답 코드로 침해·차단 성공을 판정하지 않습니다.")]
+        questions = ["이 규칙의 웹 접근 사본과 별도 요청 기록은 어떤 서비스 동작을 가리키며, 미제공 메서드·응답 코드를 확인할 근거가 있나요?",
+                     "같은 요청에 연결된 서비스 처리 결과가 실제 영향을 뒷받침하나요, 아니면 접근 사실만 확인할 수 있나요?"]
+    elif agent == ("002", "soc-victim") and rule in RULE_OUTCOMES and level == RULE_OUTCOMES[rule][0]:
+        kind = "authentication"
+        steps = [
+            ("elk-auth-target", "판정 대상 · 인증 분류와 활동 의도", "등록된 인증 규칙 ID에 맞춘 조사 안내입니다. 이 사본은 auth.log·sshd·계정·인증 결과를 직접 제공하지 않습니다. 규칙 목록의 분류를 검증된 성공·실패 사실로 승격하지 않고 행위 의도·계정 탈취와 분리합니다."),
+            ("elk-auth-frequency", "다음 조사 · 요청 수와 로그 수 구분", "이미 확보한 같은 호스트의 인증 실행·결과 근거를 검토합니다. 원천 메시지·중복 수집 사본·상관 경보·비밀번호 호출 수는 다릅니다. 5712/5720/5763만으로 실제 인증 시도 횟수나 무차별 대입을 확정하지 않습니다."),
+            ("elk-auth-tuning", "개선 검토 · 분류와 중복 원인", "정상 허용과 유효한 실패 거부를 유지합니다. 실제 오분류·중복 원인이 입증될 때만 파서·규칙 개선을 검토하고, 합법 시험이라는 이유로 유효 실패 이벤트를 오탐으로 바꾸지 않습니다.")]
+        questions = ["별도 인증 근거에서 확인한 결과와 이 규칙 ID의 분류는 일치하나요? 허가된 활동·실패 이벤트·침해를 어떻게 구분하나요?",
+                     "관측한 메시지·수집 사본·상관 경보와 실제 인증 요청 수는 각각 얼마이며, 독립 실행 근거가 있나요?",
+                     "정확한 인증 거부를 유지하면서 실제 오분류나 중복의 원인을 줄일 개선 근거가 있나요?"]
+    else:
+        return None
+    criteria = [("정상 대조와 필요한 탐지의 별도 비교", "실제 변경을 선택한 뒤 동일 버전·설정에서 정상 대조와 필요한 탐지 사례를 비교합니다. 계획은 결과가 아니며 이전 FAIL과 미확인을 유지합니다."),
+                ("서로 다른 판정의 보존", "원천 수집·분석가 결론·AI 초안 검토·조치 승인을 구분해 보고서에 남깁니다. 모르는 사건 시각·신원·영향을 규칙 ID로 대신 채우지 않습니다.")]
+    return {"kind": kind, "basis": "LOCAL_RULE_CATALOG_GUIDANCE_NOT_EVENT_CLASSIFICATION",
+            "steps": steps, "criteria": criteria, "questions": questions}
 
 
 def _safe(value, maximum=1000):
@@ -161,6 +208,9 @@ def build_handoff(work, *, case_payload=None, asset_detail=None):
             {"title": "분석가 결론·권고 보존", "text": "타임라인의 로컬 분석가 결론에 판정 대상·확인 사실·미확인·근거를 기록하고 대응 권고는 다음 조사 행동에 명시 저장합니다. 보고서에서 원천 판정·AI 검토·조치 승인과 분리됐는지 확인합니다.", "evidence_refs": anchor}]
         return result
     retained_plan = _host_observation_plan(context, native)
+    elk_plan = elk_observation_guidance(context, native)
+    if retained_plan is None and elk_plan is not None:
+        retained_plan = elk_plan["steps"], elk_plan["criteria"]
     if retained_plan is not None:
         steps, criteria = retained_plan
         result["status"] = "SOURCE_REVIEW" if work["source_binding_status"] == "CURRENT" else "UNAVAILABLE"
