@@ -1,5 +1,7 @@
 # Canary 감사→ELK→Kibana→조사 연결 — 2026-11-30
 
+> 최종 종료 확인: 이 문서 아래의 PENDING은 최초 체크포인트의 이력이다. 실제 실행은22:36:31 KST에 DEADLINE_REACHED로 종료됐고 동일3컨테이너 정지·볼륨/55개 조사 기록 보존·만료 후 수치 미확인 표시를 확인했다. [종료 기록](../../evidence/EV-AI-CANARY-004/closure.md)과 closure.json을 추가하며 최초 summary·manifest는 보존한다.
+
 ## Phase Result
 
 Phase: 실제 모델 Canary의 기존 ELK 수집과 Kibana 조회·조사 연결

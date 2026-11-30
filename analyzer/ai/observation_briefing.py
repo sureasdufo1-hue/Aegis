@@ -600,6 +600,8 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
     _need(type(intelligence) is dict and intelligence.get("scope") == "OBSERVATION_INVESTIGATION_INTELLIGENCE_ONLY" and
           intelligence.get("incident_verdict") == "UNRESOLVED" and intelligence.get("actions_created") == 0)
     selected = intelligence["observation"]
+    _need(selected.get("source_scope") != "RETAINED_GATEWAY_CANARY_METADATA_ONLY",
+          "CANARY_BRIEFING_CONTRACT_NOT_IMPLEMENTED")
     _need(selected["source_review"] == "NOT_VERIFIED" and selected["counts_as_accepted_alert"] is False)
     references = deepcopy(intelligence["references"])
     _need(1 <= len(references) <= 16 and references[0]["id"] == "O1" and

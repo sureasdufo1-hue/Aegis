@@ -1,0 +1,101 @@
+{
+  "at_utc": "2026-11-30T13:37:22.121456+00:00",
+  "scope": "OWNED_BOUNDED_ELK_DEADLINE_STOP_AND_PRESERVATION_ONLY",
+  "result": "PASS",
+  "terminal_event": {
+    "owned": true,
+    "reason": "DEADLINE_REACHED",
+    "recorded_at_utc": "2026-11-30T13:36:31.659023+00:00",
+    "step": "ENDED",
+    "stops": [
+      {
+        "failure_code": null,
+        "name": "soc-logstash-81920",
+        "observed_stopped": true
+      },
+      {
+        "failure_code": null,
+        "name": "soc-kibana-81920",
+        "observed_stopped": true
+      },
+      {
+        "failure_code": null,
+        "name": "soc-elasticsearch-81920",
+        "observed_stopped": true
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "soc-elasticsearch-81920",
+      "id": "c722562abd1248168062d6e5809955b934c385b3fcdf505ff3970481b7c693ae",
+      "running": false,
+      "exit_code": 143,
+      "finished_at": "2026-11-30T13:36:30.689321796Z",
+      "volume": "soc-es81920-validation-data",
+      "archive_bytes": 5942272,
+      "archive_sha256": "c1a3ac80ebc16958151fb5cf0d628bcd41ce5930a1b1999546e5910e5501c2d2"
+    },
+    {
+      "name": "soc-kibana-81920",
+      "id": "d3b475dd73e4cb2bcaec22805d9857a4740c1ecd9ac447a8fe476071433a8892",
+      "running": false,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T13:36:23.199588001Z",
+      "volume": "soc-kibana81920-data",
+      "archive_bytes": 10752,
+      "archive_sha256": "91acdd2c103f99a753b7074ae1b0f67730b8379648c14231ae9ec35f141e6781"
+    },
+    {
+      "name": "soc-logstash-81920",
+      "id": "9f9d49d5fb3d46b4e21868f21c5e686739d34360bbdb7ebe9dc92f9951fbf52e",
+      "running": false,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T13:36:21.45428356Z",
+      "volume": "soc-logstash81920-data",
+      "archive_bytes": 67118080,
+      "archive_sha256": "91a67170f074c9304ef8d3e4a667ec069bd72169f8561830a9322d58456ca51c"
+    }
+  ],
+  "wazuh": [
+    {
+      "name": "soc-wazuh-manager",
+      "id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+      "running": true
+    },
+    {
+      "name": "soc-wazuh-indexer",
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "running": true
+    },
+    {
+      "name": "soc-wazuh-dashboard",
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "running": true
+    }
+  ],
+  "volume_recreated_or_deleted": false,
+  "poststop_archive_scope": "FILES_PRESERVED_NOT_COLD_RESTART_DOCUMENT_QUERY_PROOF",
+  "journal_unchanged": true,
+  "journal_records": 55,
+  "endpoints_after_deadline": {
+    "events": {
+      "http": 503,
+      "status": "UNAVAILABLE",
+      "count": null
+    },
+    "runtime": {
+      "http": 503,
+      "status": "UNAVAILABLE",
+      "count": null
+    },
+    "intelligence": {
+      "http": 200,
+      "status": "PARTIAL",
+      "count": null
+    }
+  },
+  "restarted": false,
+  "deadline_extended": false,
+  "formal_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+}

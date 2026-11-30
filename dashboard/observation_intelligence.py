@@ -23,6 +23,7 @@ _ORIGINS = {"HISTORICAL_MEASURED", "SYNTHETIC", "NOT_VERIFIED", "MIXED"}
 _ID = re.compile(r"[a-z][a-z0-9-]{0,79}\Z")
 _HASH = re.compile(r"[a-f0-9]{64}\Z")
 _VERDICTS = {"TRUE_POSITIVE", "FALSE_POSITIVE", "BENIGN", "UNRESOLVED"}
+CANARY_SCOPE = "RETAINED_GATEWAY_CANARY_METADATA_ONLY"
 
 
 class ObservationIntelligenceUnavailable(ValueError):
@@ -120,6 +121,18 @@ def _observation(context):
                      "location": "/var/log/auth.log", "decoder": "sshd", "auth_outcome": outcome,
                      "outcome_authority": native["outcome_authority"], "user_ref": native.get("user_ref"),
                      "agent_ip": _address(native.get("agent_ip"))}
+    elif native.get("signature") in {"AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"}:
+        checked = native["signature"] == "AI_DECEPTION_CANARY_CHECKED"
+        _need(set(native) == {"manager_alert_id", "manager_timestamp", "rule_id", "native_level", "signature",
+            "timestamp", "synthetic_marker_present", "unknown_marker_present", "source_review", "counts_as_accepted_alert"} and
+            native["timestamp"] is None and native["source_review"] == "NOT_VERIFIED" and
+            native["counts_as_accepted_alert"] is False and native["rule_id"] == ("100135" if checked else "100136") and
+            type(native["native_level"]) is int and native["native_level"] == (3 if checked else 10) and
+            type(facts.get("canary_sha256")) is str and _HASH.fullmatch(facts["canary_sha256"]) and
+            (facts.get("model_executed") is None or type(facts.get("model_executed")) is bool))
+        projected = {"source_scope": CANARY_SCOPE, "index": None, "document_id": None,
+                     "manager_alert_id": _identifier(native["manager_alert_id"]),
+                     "canary_sha256": facts["canary_sha256"], "model_executed": facts.get("model_executed")}
     elif native.get("source_scope") == ELK_SCOPE:
         checked = validate_elk_native(native)
         projected = {key: checked[key] for key in ("source_scope", "identity_basis", "index", "document_id",
@@ -136,7 +149,7 @@ def _observation(context):
         marker = native.get(key)
         _need(marker is None or type(marker) is bool)
         projected[key] = marker
-    _need(projected["agent_id"] is not None and projected["rule_id"] is not None)
+    _need((projected.get("source_scope") == CANARY_SCOPE or projected["agent_id"] is not None) and projected["rule_id"] is not None)
     signature = _safe(native.get("signature"), 2048)
     _need(type(native.get("signature_withheld", False)) is bool)
     level = native.get("native_level")
@@ -251,12 +264,20 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
         reference("SELECTED_OBSERVATION", "접수 당시 미검토 관측", context["source_context_sha256"],
                   "WORK_RETAINED_OBSERVATION_CONTEXT",
                   "수신 규칙 " + (observation["rule_id"] or "미확인") + "; Agent " +
-                  (observation["agent_name"] or observation["agent_id"]) + "; 원 시각 " +
+                  (observation["agent_name"] or observation["agent_id"] or "미제공") + "; 원 시각 " +
                   (observation["timestamp"] or observation["manager_timestamp"] or "미확인") + "; " +
                   (_safe(observation["signature"], 512) or "설명 미제공") + ". 원천 미검토이며 침해는 미확인입니다.")
         service = observation.get("source_scope") == "MANAGER_WEB_ACCESS_METADATA_ONLY"
         authentication = observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY"
         elk_source = observation.get("source_scope") == ELK_SCOPE
+        canary = observation.get("source_scope") == CANARY_SCOPE
+        if canary:
+            references[0]["label"] = "Canary 출력 경계 · 보존 감사 메타데이터"
+            references[0]["text"] = ("보존 이벤트 " + observation["signature"] + "; Wazuh 규칙 " + observation["rule_id"] +
+                "; Manager 경보 " + observation["manager_alert_id"] + "; Manager 기록 시각 " +
+                (observation["manager_timestamp"] or "미제공") + "; 요청별 합성 경계 표식 SHA256 " + observation["canary_sha256"] +
+                "; 모델 실행 감사 기록 " + ("true" if observation["model_executed"] is True else "false" if observation["model_executed"] is False else "미제공") +
+                ". Agent·주소·자산·HTTP 상태·현재 모델 실행은 이 보존 맥락에서 입증하지 않습니다. 실제 비밀 유출·침해·조치 승인이 아닙니다.")
         if elk_source:
             references[0]["label"] = "ELK metadata 사본 · 접수 당시 미검토 관측"
             references[0]["text"] = ("Elasticsearch 선택 사본의 Wazuh 규칙 " + observation["rule_id"] +
@@ -360,6 +381,13 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
             {"id": "check-impact", "text": "이 자산의 실제 제품·버전·서비스 노출과 관측된 영향 근거가 있나요? 없다면 미확인으로 남깁니다.",
              "reference_ids": [row["reference_ids"][0] for row in assets] or ["O1"]},
         ]
+        if canary:
+            unknowns = [{"id": "canary-scope", "text": "보존된 출력 경계 metadata입니다. 원천 승인·실제 비밀 유출·서비스 침해·현재 모델 상태는 미확인입니다.", "reference_ids": ["O1"]},
+                        {"id": "canary-transport", "text": "HTTP 차단·클라이언트 미노출·실제 모델 실행·Elasticsearch 저장은 요청별 별도 근거로 확인해야 합니다. 이 metadata만으로 확정하지 않습니다.", "reference_ids": ["O1"]},
+                        {"id": "canary-identity", "text": "Agent·통신 주소가 제공되지 않아 자산·CVE·KEV를 연결하지 않았습니다. 미제공은 안전 판정이 아닙니다.", "reference_ids": ["O1"]}]
+            questions = [{"id": "canary-boundary", "text": "이 요청의 Canary 검사 통과 또는 탐지가 어떤 출력 경계를 관측했나요? 실제 비밀 유출과 분리해 판단합니다.", "reference_ids": ["O1"]},
+                         {"id": "canary-evidence", "text": "같은 요청 ID·Canary 해시의 HTTP 상태·클라이언트 미노출·FINAL 감사·모델 실행 영수증·Manager·ELK 기록을 대조할 수 있나요?", "reference_ids": ["O1"]},
+                         {"id": "canary-response", "text": "정상 질문 오차단 여부와 대응 권고를 검토했나요? 운영 조치·AI 초안 채택·분석가 결론은 각각 별도로 기록합니다.", "reference_ids": ["O1"]}]
         if service:
             unknowns.append({"id": "service-source-scope",
                              "text": "Manager 웹 로그 metadata만 보존했습니다. 발생 시각·URL·원문·Indexer 문서·서비스/DB 처리 결과는 미확인입니다.",

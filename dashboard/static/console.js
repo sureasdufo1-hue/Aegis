@@ -5003,6 +5003,7 @@
         const nullable = (value, max = 128) => value === null || isText(value, max), observation = data.observation;
         const native = row.context.native_facts.observation, service = native.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY",
             authentication = native.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY", elk = native.source_scope === ELK_SCOPE;
+        const canary = ["AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"].includes(native.signature) && HASH.test(row.context.native_facts.canary_sha256);
         requireValue(isObject(observation) && observation.subject_id === row.context.subject_id &&
             (elk ? ELK_NATIVE_KEYS.filter(key => key !== "manager_timestamp").every(key => observation[key] === native[key]) && elkTimeEqual(observation.manager_timestamp, native.manager_timestamp) :
             authentication ? ["source_scope", "identity_basis", "manager_name", "manager_alert_id", "agent_id", "agent_name", "agent_ip", "location", "decoder",
@@ -5011,6 +5012,12 @@
                 service ? ["source_scope", "identity_basis", "manager_name", "manager_alert_id", "agent_id", "agent_name", "agent_ip", "location", "decoder",
                 "rule_id", "native_level", "http_method", "http_status", "src_ip", "timestamp", "manager_timestamp", "index", "document_id",
                 "source_review", "counts_as_accepted_alert", "incident_verdict"].every(key => observation[key] === native[key]) :
+                canary ? observation.source_scope === "RETAINED_GATEWAY_CANARY_METADATA_ONLY" && observation.index === null && observation.document_id === null &&
+                    observation.agent_id === null && observation.agent_name === null && observation.manager_alert_id === native.manager_alert_id &&
+                    observation.rule_id === native.rule_id && observation.native_level === native.native_level && observation.signature === native.signature &&
+                    observation.canary_sha256 === row.context.native_facts.canary_sha256 && observation.model_executed === row.context.native_facts.model_executed &&
+                    [true, false, null].includes(observation.model_executed) &&
+                    Date.parse(observation.manager_timestamp) === Date.parse(native.manager_timestamp) :
                 ["index", "document_id", "manager_alert_id"].every(key => isText(observation[key], 512) && observation[key].length > 0 && observation[key] === native[key])) &&
             (observation.timestamp === null || isTime(observation.timestamp)) && (observation.manager_timestamp === null || (elk ? isElkTime(observation.manager_timestamp) : isTime(observation.manager_timestamp))) &&
             isTime(observation.received_at_utc) && observation.source_review === "NOT_VERIFIED" && observation.counts_as_accepted_alert === false &&
@@ -5397,6 +5404,8 @@
         target.append(node("p", {className: "iw-caption", text: `${data.status === "PARTIAL" ? "일부 맥락 미확인" : "제공된 맥락 조회됨"} · 개정 ${data.work_revision} · 조회 ${formattedTime(data.generated_at_utc)} KST · 원천 NOT_VERIFIED / 판정 UNRESOLVED`}),
             node("p", {className: "iw-caption", text: `${data.observation.synthetic_marker_present === true ? "합성 표식 있음" : data.observation.synthetic_marker_present === false ? "합성 표식 미관찰 · 실측 미확인" : "합성 표식 관측 미제공"} · ${data.observation.unknown_marker_present === true ? "미확인 표식 있음" : "원천 미검토"}`}),
             node("p", {className: "artifact-hash", text: `보존 맥락 ${data.observation_context_sha256} · 인텔리전스 맥락 ${data.context_sha256}`}));
+        if (data.observation.source_scope === "RETAINED_GATEWAY_CANARY_METADATA_ONLY") target.append(node("p", {className: "iw-caption", text:
+            `Canary 출력 경계 · ${data.observation.signature} · SHA-256 ${data.observation.canary_sha256}. 모델 실행 감사 기록 ${data.observation.model_executed === true ? "true" : data.observation.model_executed === false ? "false" : "미제공"}. Agent·주소를 추정하지 않았으며 실제 비밀 유출·침해·현재 모델 상태·조치 승인과 별개입니다.`}));
         if (data.observation.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY") target.append(node("p", {className: "iw-caption", text:
             `웹 서비스 metadata ${data.observation.http_method} · HTTP ${data.observation.http_status} · Agent 등록 주소 ${data.observation.agent_ip || "미제공"}. 등록 주소는 통신 목적 IP나 현재 자산 신원의 증명이 아닙니다. Indexer 문서·PCAP·원천 발생 시각은 제공되지 않았습니다.`}));
         if (data.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") target.append(node("p", {className: "iw-caption", text:
