@@ -4489,7 +4489,72 @@
             requireValue((row.detection_coordinates_contract ?? null) === (event.suricata?.contract ?? null));
             if (event.suricata) requireValue(["timestamp", "sid", "rev"].every(key => row[key] === event.suricata[key]));
         });
+        if (data.current_correlation) validateElkCorrelation(data.current_correlation, data);
         return data;
+    }
+    function validateElkCorrelation(value, data) {
+        requireValue(isObject(value) && value.schema_version === 1 && value.scope === "CURRENT_ELK_OBSERVATION_GROUPS_AND_CORRELATION_CANDIDATES" &&
+            ["CONNECTED", "UNAVAILABLE"].includes(value.status) && value.window_seconds === 900 && value.source_time_basis === "SOURCE_EVENT_TIMESTAMP_ONLY" &&
+            value.model_calls === 0 && value.actions_created === 0 && value.runtime_verified === false && value.source_review === "NOT_VERIFIED" &&
+            value.counts_as_accepted_alert === false && value.incident_verdict === "UNRESOLVED" &&
+            [value.activity_groups, value.candidates, value.excluded].every(rows => Array.isArray(rows) && rows.length <= 100) &&
+            Array.isArray(value.limitations) && value.limitations.every(item => isText(item, 1000)));
+        if (value.status !== "CONNECTED") {
+            requireValue(value.activity_groups.length === 0 && value.candidates.length === 0 && value.excluded.length === 0 && isText(value.reason_code, 80));
+            return value;
+        }
+        const receipt = data.investigation_observations, rows = new Map(receipt.rows.map(row => [row.id, row])), seen = new Set(), groups = new Map(), candidates = new Map();
+        requireValue(value.reason_code === null && HASH.test(value.snapshot_sha256) && value.observed_at === receipt.observed_at && value.expires_at === receipt.expires_at && data.total === data.count && receipt.omitted_unbound_rows === 0);
+        value.activity_groups.forEach(group => {
+            requireValue(isObject(group) && /^elk-group-[a-f0-9]{64}$/.test(group.group_id) && !groups.has(group.group_id) &&
+                group.source_review === "NOT_VERIFIED" && group.counts_as_accepted_alert === false && group.incident_verdict === "UNRESOLVED" &&
+                ["UNKNOWN", "SYNTHETIC"].includes(group.data_provenance) && Array.isArray(group.member_observation_ids) && group.member_observation_ids.length > 0 &&
+                Array.isArray(group.candidate_ids) && group.candidate_ids.length <= 1 && isElkTime(group.source_time_start) && isElkTime(group.source_time_end));
+            group.member_observation_ids.forEach(id => {
+                const row = rows.get(id); requireValue(row && !seen.has(id) && row.detection_coordinates_contract === "SURICATA_ALERT_COORDINATES_V1" && row.timestamp !== null && row.sid !== null &&
+                    row.src_ip === group.src_ip && row.dst_ip === group.dst_ip && row.src_ip !== null && row.dst_ip !== null &&
+                    ["source_binding_id", "profile_sha256", "agent_id", "manager_name", "source_declared_provenance"].every(key => row[key] === group[key]) &&
+                    group.data_provenance === (row.source_declared_provenance === "SYNTHETIC" ? "SYNTHETIC" : "UNKNOWN") &&
+                    Date.parse(row.timestamp) <= Date.parse(value.observed_at) && Date.parse(value.observed_at) - Date.parse(row.timestamp) <= 900000);
+                seen.add(id);
+            }); groups.set(group.group_id, group);
+        });
+        value.candidates.forEach(candidate => {
+            const group = groups.get(candidate.group_id);
+            requireValue(group && /^elk-corr-[a-f0-9]{64}$/.test(candidate.candidate_id) && !candidates.has(candidate.candidate_id) && group.candidate_ids.includes(candidate.candidate_id) &&
+                candidate.src_ip === group.src_ip && candidate.dst_ip === group.dst_ip && candidate.data_provenance === group.data_provenance &&
+                candidate.source_review === "NOT_VERIFIED" && candidate.counts_as_accepted_alert === false && candidate.incident_verdict === "UNRESOLVED" &&
+                candidate.activity_status === "SUSPICIOUS_ATTEMPT" && candidate.highest_severity === null && Array.isArray(candidate.stages) && candidate.stages.length >= 2 &&
+                new Set(candidate.stages).size === candidate.stages.length && candidate.stages.every(stage => ["1. Reconnaissance", "2. Initial Access / Exploitation", "3. Command & Control / Execution", "4. Exfiltration"].includes(stage)) &&
+                Array.isArray(candidate.member_observation_ids) && candidate.member_observation_ids.length >= 2 && new Set(candidate.member_observation_ids).size === candidate.member_observation_ids.length && candidate.member_observation_ids.every(id => group.member_observation_ids.includes(id)));
+            candidates.set(candidate.candidate_id, candidate);
+        });
+        groups.forEach(group => requireValue(group.candidate_ids.every(id => candidates.has(id))));
+        value.excluded.forEach(row => {
+            requireValue(rows.has(row.observation_id) && !seen.has(row.observation_id) && ["SOURCE_COORDINATES_MISSING", "SOURCE_TIMESTAMP_MISSING", "SOURCE_TIMESTAMP_INVALID", "SOURCE_TIMESTAMP_PRECISION_UNSUPPORTED", "SOURCE_TIMESTAMP_OUTSIDE_CURRENT_WINDOW", "SOURCE_ADDRESS_MISSING", "SOURCE_SID_MISSING"].includes(row.reason_code));seen.add(row.observation_id);
+        });requireValue(seen.size === rows.size);return value;
+    }
+    function renderElkCorrelation(root, data) {
+        const value = data.current_correlation;
+        if (!value) return;
+        const panel = node("section", {className: "ed-panel", "aria-label": "ELK 관측 묶음"}, node("h3", {text: "함께 살펴볼 ELK 관측"}),
+            node("p", {text: "같은 주소·수집 범위의 묶음입니다. 같은 사건·현재 자산 신원·침해로 확정하지 않습니다."}));
+        root.append(panel);
+        if (value.status !== "CONNECTED") {panel.append(node("p", {text: `현재 묶음 미제공 · ${value.reason_code}. 원 문서는 아래에서 확인할 수 있습니다.`}));return;}
+        panel.append(node("p", {text: `관측 묶음 ${value.activity_groups.length}개 · 다단계 상관 후보 ${value.candidates.length}개 · 좌표/시간 조건 제외 ${value.excluded.length}건`}),
+            node("p", {text: "원천 시각 기준 최근 15분 · 심각도 미제공 · 원천 미검토 · 침해 미판정"}));
+        const rows = new Map(data.investigation_observations.rows.map(row => [row.id, row]));
+        value.activity_groups.forEach(group => {
+            const card = node("details", {className: "correlation-candidate"}, node("summary", {text: `${group.src_ip} → ${group.dst_ip} · ${group.member_observation_ids.length}건 · ${group.candidate_ids.length ? "규칙 기반 상관 후보 있음" : "다단계 조건 미충족"}`}),
+                node("p", {text: `${group.source_time_start} ~ ${group.source_time_end} · Agent ${group.agent_id} · 선언 ${ELK_PROVENANCE[group.source_declared_provenance]} / 분석 ${group.data_provenance}`}));
+            group.candidate_ids.forEach(id => card.append(node("p", {text: `규칙 분류: ${value.candidates.find(item => item.candidate_id === id).stages.join(" → ")} · 성공·침해 미확인`})));
+            group.member_observation_ids.forEach(id => {const row = rows.get(id);card.append(node("div", {className: "correlation-member"},
+                node("p", {text: `${row.timestamp} · SID ${row.sid} / rev ${row.rev ?? "미제공"} · ${row.src_port ?? "?"} → ${row.dst_port ?? "?"}`}),
+                node("p", {text: `원 레코드 SHA-256: ${row.source_record_sha256}`}),
+                node("button", {type: "button", className: "ed-button", "data-work-register-observation": id, text: "이 원관측 조사 접수"})));});
+            panel.append(card);
+        });
+        if (value.excluded.length) panel.append(node("details", {}, node("summary", {text: "묶음 제외 사유"}), ...value.excluded.map(row => node("p", {text: `${row.observation_id} · ${row.reason_code}`}))));
     }
     function elkRegistrationAvailable(subject) {
         const view = state.elkLogs;
@@ -4590,6 +4655,7 @@
                 node("span", {text: " · 선택한 수신 기간·Agent/규칙 필터를 전달합니다. Kibana 기동·접속 성공을 확인한 것은 아닙니다."})),
             node("p", {text: "Manager 기록 시각과 EVE 원천 기록 시각을 구분합니다. 선택 좌표가 있는 문서에만 SID/rev를 표시합니다. 원문·원 Manager ID·자유 서명·PCAP·실측 승인·침해 판정은 별도입니다."}));
         renderElkWorkStatus(root);
+        renderElkCorrelation(root, data);
         const table = node("table", {className: "data-table"}), head = node("tr");
         ["Manager 기록 / ELK 수신", "Agent", "Wazuh 규칙 / 원 level", "주소", "문서·해시", "조사"].forEach(label => head.append(node("th", {scope: "col", text: label})));
         table.append(node("thead", {}, head)); const body = node("tbody");
@@ -4652,7 +4718,7 @@
             ["measured", "unverified", "synthetic"].includes(c.origin) && (c.subject_type !== "case" || c.origin === "measured") &&
             [HISTORY, "NOT_VERIFIED", "SYNTHETIC", "MIXED"].includes(c.source_origin) && isText(c.title, 256) && c.title.length > 0 &&
             HASH.test(c.source_context_sha256) && isObject(c.native_facts) && Array.isArray(c.signals) && c.signals.length <= 128 &&
-            (c.observed_at === null || isTime(c.observed_at)));
+            (c.observed_at === null || (c.subject_type === "observation" && c.native_facts.observation?.source_scope === ELK_SCOPE ? isElkTime(c.observed_at) : isTime(c.observed_at))));
         workRefs(c.evidence_refs); c.signals.forEach(signal => { requireValue(isObject(signal) && isText(signal.kind, 80)); workRefs(signal.refs); });
         if (c.subject_type === "observation") {
             const facts = c.native_facts, observation = facts.observation;

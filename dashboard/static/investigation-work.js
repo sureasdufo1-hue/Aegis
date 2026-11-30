@@ -97,7 +97,9 @@
                     authentication && key === "auth_outcome" ? `${value === "SUCCESS" ? "성공" : "실패"} 분류 · Wazuh` : String(value).slice(0, 2048)));
             }
             section.append(metadata, node("p", "iw-caption", elk ?
-                "ELK metadata 사본입니다. Wazuh Indexer 원 문서·원 Manager ID·네트워크 발생시각·탐지 SID·PCAP는 미제공입니다. 선언 출처는 원천 실측 승인·침해 판정·AI 검토·조치 승인이 아닙니다." : authentication ?
+                (observation.detection_coordinates_contract === "SURICATA_ALERT_COORDINATES_V1" ?
+                    "ELK metadata 사본의 EVE 원천 기록 시각·SID/rev입니다. 원 패킷·현재 자산 신원·침해를 인증하지 않습니다. Wazuh Indexer 원 문서·원 Manager ID·원문·서명·PCAP는 미제공이며 원천 승인·AI 검토·조치 승인과 별개입니다." :
+                    "ELK metadata 사본입니다. Wazuh Indexer 원 문서·원 Manager ID·네트워크 발생시각·탐지 SID·PCAP는 미제공입니다. 선언 출처는 원천 실측 승인·침해 판정·AI 검토·조치 승인이 아닙니다.") : authentication ?
                 "Agent002의 sshd 인증 분류 metadata입니다. 성공·실패는 Wazuh 규칙의 분류이며 침해·정탐·브루트포스 판정이 아닙니다. 계정 원문 대신 원천 범위의 SHA 참조만 보존하며 다른 원천의 같은 사람을 뜻하지 않습니다. Indexer 문서·원천 발생 시각·패킷·현재 자산 신원은 미확인입니다." : service ?
                 "Agent002의 정보성 웹 서비스 수집 metadata입니다. Manager 식별자만 보존하며 Indexer 문서·원천 발생 시각·패킷·자산 신원·침해는 미확인입니다." :
                 `${observation.synthetic_marker_present ? "합성 표식 있음" : "합성 표식 미관찰 · 실측 미확인"} · ${observation.unknown_marker_present ? "미확인 표식 있음" : "원천 미검토"}`));

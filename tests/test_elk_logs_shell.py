@@ -105,7 +105,7 @@ def test_manual_read_displays_original_level_nine_digit_received_time_and_no_mut
     url = result["requests"][0]["url"]
     assert "limit=50" in url and "provenance=NOT_VERIFIED" in url and "time_field=event.ingested" in url
     content = text(result["root"])
-    for label in ("NOT_VERIFIED", "Wazuh level 3", "11:59:59.123456789Z", "네트워크 발생시각이 아닙니다", "침해 집계가 아닙니다"):
+    for label in ("NOT_VERIFIED", "Wazuh level 3", "11:59:59.123456789Z", "Manager 기록 시각과 EVE 원천 기록 시각을 구분", "침해 집계가 아닙니다"):
         assert label in content
     assert result["available"] is True
 
@@ -173,7 +173,7 @@ def test_late_read_or_context_cannot_restore_expired_or_abandoned_selection():
 
 
 def test_existing_intelligence_flow_accepts_explicit_elk_metadata_and_rejects_rebinding():
-    data, work, _ = fixture()
+    _data, work, _ = fixture()
     intel = build_observation_intelligence({**work["detail"]["work"], "actions_created": 0, "approval_requests": [],
         "verdict_changed": False, "case_verdict_changed": False, "knowledge_promoted": False}, asset_details=[], related_cases=[],
         now=datetime(2026, 11, 29, 12, tzinfo=UTC))

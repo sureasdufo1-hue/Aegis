@@ -443,14 +443,18 @@ def _search(**kwargs):
 
 def get_elk_events(limit=50, module=None, severity=None, *, start=None, end=None, provenance=None, time_field=None,
                    agent_id=None, rule_id=None):
+    from dashboard.elk_correlation import build_elk_correlation, empty_elk_correlation
+
     try:
         result, _ = _search(limit=limit, module=module, severity=severity, start=start, end=end,
                             provenance=provenance, time_field=time_field, agent_id=agent_id, rule_id=rule_id)
+        result["current_correlation"] = build_elk_correlation(result, now=_active().now())
         result["events"] = result.pop("rows")
         result["count"] = len(result["events"])
         return result
     except Exception:  # noqa: BLE001 - Failed coverage is unknown, never a fabricated zero event total.
-        return {**_base(), "total": None, "count": None, "events": [], "query": None}
+        return {**_base(), "total": None, "count": None, "events": [], "query": None,
+                "current_correlation": empty_elk_correlation()}
 
 
 def get_elk_timeline(ip, limit=50, *, start=None, end=None, provenance=None, time_field=None):
