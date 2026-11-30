@@ -249,6 +249,8 @@ def test_native_correlation_reaches_intelligence_and_briefing_without_request_co
     assert intelligence['incident_verdict'] == 'UNRESOLVED' and intelligence['counts_as_accepted_alert'] is False
     assert intelligence['actions_created'] == intelligence['model_calls'] == 0
     assert any(item['id'] == 'authentication-correlation-scope' for item in intelligence['unknowns'])
+    assert '한 요청이 여러 SSH 로그' in summary
+    assert '한 요청이 서로 다른 SSH 로그' in next(item['text'] for item in intelligence['unknowns'] if item['id'] == 'authentication-correlation-scope')
     assert 'journald' in next(item['text'] for item in intelligence['unknowns'] if item['id'] == 'authentication-correlation-scope')
 
 

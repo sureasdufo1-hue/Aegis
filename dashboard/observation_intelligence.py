@@ -403,7 +403,7 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
                              "reference_ids": ["O1"]})
             if observation["rule_id"] in CORRELATION_RULES:
                 unknowns.append({"id": "authentication-correlation-scope",
-                    "text": "5712/5720/5763의 빈도는 실제 인증 요청 횟수가 아닙니다. auth.log와 journald 중복·상관 시간창·같은 소스·별도 실행 기록을 대조해야 합니다.",
+                    "text": "5712/5720/5763의 빈도는 실제 인증 요청 횟수가 아닙니다. 중복 제거 후에도 한 요청이 서로 다른 SSH 로그를 남길 수 있습니다. auth.log와 journald 중복·상관 시간창·같은 소스·별도 실행 기록을 대조해야 합니다.",
                     "reference_ids": ["O1"]})
             questions[0]["text"] = "같은 호스트·요청자·계정 가명의 정상/실패 기록과 해당 Wazuh 분류가 일치하나요? 허가된 시험과 실제 침해를 구분할 근거가 있나요?"
         if elk_source:

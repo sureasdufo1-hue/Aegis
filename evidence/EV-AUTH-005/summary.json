@@ -1,0 +1,148 @@
+{
+  "scope": "CANONICAL_AUTH_FIXED_TRIAL_AND_INVESTIGATION_ONLY",
+  "result": "PASS",
+  "timestamp_utc": "2026-11-30T16:19:28.967786+00:00",
+  "inputs": {
+    "password_calls": 10,
+    "auth_none": 0,
+    "automatic_retries": 0,
+    "allowed": 1,
+    "denied": 9,
+    "fixed_batch_executions": 1
+  },
+  "manager": {
+    "authlog_records": 18,
+    "journald_copies_in_window": 0,
+    "unique_full_logs": 18,
+    "rule_counts": {
+      "5715": 1,
+      "5760": 1,
+      "5710": 15,
+      "5712": 1
+    },
+    "source_exact_matches": 18,
+    "native_rule_sha256": "4c360a2693ded4dc272ff91d83e411a674bb185b52b7b6b480f81afe71b3b430"
+  },
+  "source_messages": {
+    "accepted_password": 1,
+    "known_user_failed_password": 1,
+    "invalid_user": 8,
+    "invalid_user_failed_password": 8,
+    "log_count_is_not_request_count": true
+  },
+  "indexer": {
+    "http_status": 200,
+    "exact_projected_matches": 18,
+    "additional_queries_after_assertion_failure": 0,
+    "unrequested_agent_ip_not_compared": true
+  },
+  "correlation": {
+    "manager_id": "1796055108.271782",
+    "manager_timestamp": "2026-11-30T16:11:48.154+0000",
+    "rule_id": "5712",
+    "native_level": 10,
+    "record_sha256": "237bdfb53c1133f1a78fac490b2d08aef1f18e0e9be8598cc170b5d9e3668417",
+    "record_hash_scope": "ACTUAL_MANAGER_JSON_LF_FRAMED_BYTES",
+    "source_line_sha256": "34cdc53b81ae9ebc1b95aad392da63aecbcd992eaca577649736a374837db759",
+    "source_hash_scope": "UTF8_LINE_WITHOUT_LF",
+    "indexer_document_id": "Og86LaIB88Lf9FBiEAL0"
+  },
+  "investigation": {
+    "work_id": "0f4a0574-d2e1-4e45-aefd-a2b9cdf0e93b",
+    "revision": 2,
+    "status": "WAITING",
+    "observation_id": "obs-35966b118692394f54181886562a64cac2a5a65516ca5d9ece03094f5b9f7220",
+    "context_sha256": "6a10b8a3304a1d53509794a042b12f8373fccfd9f8850b82fc6e7e42d4f6a992",
+    "source": "NOT_VERIFIED",
+    "verdict": "UNRESOLVED",
+    "actor_authority": "LOCAL_SELF_REPORTED",
+    "prior_journal_records": 63,
+    "current_records": 65,
+    "prior_prefix_preserved": true,
+    "actual_ui_report_bytes": 10353,
+    "report_sha256": "51d0f32d6a3786b8a5af0442f36fab6d3e0beb2675a78e5960142f3e2fdafa62"
+  },
+  "implementation": {
+    "single_request_multiple_messages_boundary": [
+      "collection_limitations",
+      "intelligence_unknowns",
+      "source_derived_AI_summary"
+    ],
+    "actual_preserved_intelligence_input_prepared": true,
+    "actual_model_generation": false
+  },
+  "tests": {
+    "passed": 144,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "scope": "SYNTHETIC_IMPACT_CONTRACT_TESTS_NOT_NATIVE_ATTEMPTS"
+  },
+  "preserved_failures": [
+    "local_PowerShell_quoting_before_SSH",
+    "direct_script_import_before_network",
+    "unrequested_Agent_IP_dict_comparison_on_first_response",
+    "prior_FAIL_history"
+  ],
+  "terminal_components": [
+    {
+      "name": "soc-elasticsearch-81920",
+      "id": "c722562abd1248168062d6e5809955b934c385b3fcdf505ff3970481b7c693ae",
+      "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52",
+      "running": false
+    },
+    {
+      "name": "soc-kibana-81920",
+      "id": "d3b475dd73e4cb2bcaec22805d9857a4740c1ecd9ac447a8fe476071433a8892",
+      "image": "docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b",
+      "running": false
+    },
+    {
+      "name": "soc-logstash-81920",
+      "id": "9f9d49d5fb3d46b4e21868f21c5e686739d34360bbdb7ebe9dc92f9951fbf52e",
+      "image": "docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa",
+      "running": false
+    },
+    {
+      "name": "soc-wazuh-manager",
+      "id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+      "image": "wazuh/wazuh-manager:4.14.7",
+      "running": true
+    },
+    {
+      "name": "soc-wazuh-indexer",
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "image": "wazuh/wazuh-indexer:4.14.7",
+      "running": true
+    },
+    {
+      "name": "soc-wazuh-dashboard",
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "image": "wazuh/wazuh-dashboard:4.14.7",
+      "running": true
+    }
+  ],
+  "console_model_off": true,
+  "console_ELK_off": true,
+  "all_owned_SSH_closed": true,
+  "not_accepted": [
+    "password_attempt_threshold",
+    "global_losslessness",
+    "actual_5720_5763_positive",
+    "ELK_new_event_delivery",
+    "new_model_quality",
+    "PCAP_IDS",
+    "clock_precision",
+    "full_Core_Tune_E2E_release"
+  ],
+  "model_calls": 0,
+  "response_actions": 0,
+  "action_approvals": 0,
+  "version_topology_rule_changes": false,
+  "gate_registry": {
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "limited_pass": 10,
+    "blocked": 4,
+    "changed": false
+  }
+}
