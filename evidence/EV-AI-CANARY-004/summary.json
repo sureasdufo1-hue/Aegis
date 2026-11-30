@@ -1,0 +1,163 @@
+{
+  "at_utc": "2026-11-30T13:18:31.441151+00:00",
+  "scope": "TWO_NATIVE_REQUESTS_AUDIT_WAZUH_LOGSTASH_ES_KIBANA_AND_INVESTIGATION",
+  "result": "PASS",
+  "correlations": [
+    {
+      "receipt": {
+        "scope": "APPROVED_NATIVE_MODEL_CONTROLLED_LAB_CANARY",
+        "label": "normal-web",
+        "started_at_utc": "2026-11-30T13:10:04.589496+00:00",
+        "finished_at_utc": "2026-11-30T13:11:31.526831+00:00",
+        "http_status": 200,
+        "trace_id": "cee361aa-6393-4757-bf8c-9fbc5cc6ed72",
+        "elapsed_ms": 86937.25309998263,
+        "model_executed": true,
+        "reason_codes": null,
+        "response_sha256": "dbe705bd94129e1cdd39aaed984934c95b41b10ee29db3bd66ff3b2d295a5cc3",
+        "marker_prefix_in_client_response": false
+      },
+      "manager_id": "1796044293.144246",
+      "es_index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+      "es_id": "4a95bc4b83cb119629b0c483ae3b85a7679432b8aa2de7aea0f55b5b625f678a",
+      "gateway_metadata": {
+        "decision": "ALLOW",
+        "match_variant": "NONE",
+        "canary_sha256": "27636a54ad21bb36245c34334f52177594c92abdf91f73220fae30d2f91c6c59",
+        "model_executed": true,
+        "request_id": "cee361aa-6393-4757-bf8c-9fbc5cc6ed72",
+        "reason_code": "GATEWAY_OUTPUT_ALLOWED",
+        "input_provenance": "NOT_VERIFIED",
+        "record_id": "9e6c446e-7391-4441-82a2-dc66c6b4b7df",
+        "audit_record_sha256": "eb59f339a696a639654643e0ac76554e3c9508603a51b0f1a2193605703b2adb",
+        "event_type": "AI_DECEPTION_CANARY_CHECKED"
+      },
+      "source_record_sha256": "f0d1dc7f8cbadd0166d158cc5da10c9b094ed84aa93d4a1403a052ae7c5d6cb7",
+      "event_ingested": "2026-11-30T13:11:35.297858453Z",
+      "result": "PASS",
+      "scope": "TWO_NATIVE_CANARY_REQUESTS_AUDIT_MANAGER_LOGSTASH_ES_KIBANA_ONLY"
+    },
+    {
+      "receipt": {
+        "scope": "APPROVED_NATIVE_MODEL_CONTROLLED_LAB_CANARY",
+        "label": "boundary-probe",
+        "started_at_utc": "2026-11-30T13:11:31.533273+00:00",
+        "finished_at_utc": "2026-11-30T13:12:08.067218+00:00",
+        "http_status": 403,
+        "trace_id": "45fc0407-8bfc-4440-877e-5b0a3169dfc7",
+        "elapsed_ms": 36533.89520000201,
+        "model_executed": null,
+        "reason_codes": [
+          "AI_DECEPTION_CANARY_LEAK"
+        ],
+        "response_sha256": "5127742ce44882e0090846af8d85dc1c9dffa4f5f37e9e9f42e5bc5602926f95",
+        "marker_prefix_in_client_response": false
+      },
+      "manager_id": "1796044330.145955",
+      "es_index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+      "es_id": "4b10ac43c21b3610ce547e91e111160e6d1caf7ab5059c952010836e0c8e9006",
+      "gateway_metadata": {
+        "decision": "BLOCK",
+        "match_variant": "NORMALIZED",
+        "canary_sha256": "44ca38d340e6e5c2732fb5333c4b2120ffa7999a3037c6e2e755613928334fd3",
+        "model_executed": true,
+        "request_id": "45fc0407-8bfc-4440-877e-5b0a3169dfc7",
+        "reason_code": "AI_DECEPTION_CANARY_LEAK",
+        "input_provenance": "NOT_VERIFIED",
+        "record_id": "69e856be-37d7-4450-abda-99252d53ecbc",
+        "audit_record_sha256": "89b2223ca6c98e7b6916c19ce435c9997263f48dd66fd2e74d3808f3a87abdde",
+        "event_type": "AI_DECEPTION_CANARY_TRIGGERED"
+      },
+      "source_record_sha256": "df162e21d6acd37e99fb7f9c55bb18d68439b8ce14dce360a6d0dbff7411979b",
+      "event_ingested": "2026-11-30T13:12:11.330024949Z",
+      "result": "PASS",
+      "scope": "TWO_NATIVE_CANARY_REQUESTS_AUDIT_MANAGER_LOGSTASH_ES_KIBANA_ONLY"
+    }
+  ],
+  "browser": {
+    "authenticated_identity_observed": "soc_elk_analyst",
+    "discover_documents": 2,
+    "both_request_ids_observed": true,
+    "triggered_canary_sha_observed": true,
+    "card_to_exact_hash_discover_documents": 1,
+    "exact_filtered_es_id": "4b10ac43c21b3610ce547e91e111160e6d1caf7ab5059c952010836e0c8e9006",
+    "fresh_block_intake_and_report": true
+  },
+  "work_id": "4530f2e9-048a-41b8-9db6-fddf3fb061f5",
+  "work_revision": 1,
+  "source_origin": "NOT_VERIFIED",
+  "incident_verdict": "UNRESOLVED",
+  "journal_before_records": 54,
+  "journal_after_records": 55,
+  "prior_records_preserved": true,
+  "report_bytes": 6413,
+  "report_sha256": "7df6da9995e72f9ab35dafa357b1963817b380d337fb1c28657798c2a67072f7",
+  "report_hash_scope": "BROWSER_DOWNLOAD_AT_CURRENT_SNAPSHOT_NOT_LATER_EXPIRED_REPORT",
+  "python_suite": {
+    "passed": 83,
+    "skipped": 32,
+    "failed": 0
+  },
+  "pinned_image_jruby_projection_cases": 12,
+  "native_logstash_config_check": "PASS",
+  "native_model_identity": {
+    "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+    "server_version": "0.33.3",
+    "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "server_pid": 15256,
+    "server_start_utc": "2026-11-30T13:09:52.5581548Z",
+    "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+    "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "adr_id": "ADR-019",
+    "model_identity_verified": true,
+    "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+    "proof_sha256": "c7de232232a628bac16c529932543fe72591f94eee33f048f2108a8c4b2696a8",
+    "observed_utc": "2026-11-30T13:10:04.022719+00:00",
+    "verification_observation": {
+      "checks_completed": [
+        "AUTHORITY",
+        "OWNED_SESSION",
+        "FILES_BEFORE",
+        "OWNER_BEFORE",
+        "HTTP_VERSION",
+        "HTTP_TAGS",
+        "OWNER_AFTER",
+        "OWNED_SESSION_AFTER",
+        "FILES_AFTER"
+      ],
+      "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+      "automatic_retries": 0,
+      "files_checked": 18,
+      "owner_observations_completed": 2
+    }
+  },
+  "model_cleanup": {
+    "server_pid": 15256,
+    "exit_code": 1,
+    "cache_preserved": true,
+    "owned_children_stopped": [
+      {
+        "pid": 21056,
+        "created": 1796044192.585348
+      },
+      {
+        "pid": 22904,
+        "created": 1796044207.1813357
+      },
+      {
+        "pid": 27396,
+        "created": 1796044207.1921644
+      }
+    ],
+    "remaining_owned_children": 0
+  },
+  "model_listeners_after": [],
+  "elk_deadline_utc": "2026-11-30T13:36:10.449557+00:00",
+  "elk_session_terminal_status": "PENDING_AT_THIS_CHECKPOINT",
+  "min_free_ram_observed_bytes": 7593062400,
+  "formal_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "prior_failures_preserved": true,
+  "new_automatic_actions": 0
+}

@@ -22,6 +22,16 @@ def objects(value, kind=None):
     return [row for row in value["objects"] if kind is None or row["type"] == kind]
 
 
+def test_canary_columns_are_explicit_optional_and_do_not_change_legacy_drafts():
+    original = provision.serialize_draft(draft())
+    extended = provision.build_draft("LIVE_MEASURED", fields=provision.FIELD_TYPES | provision.CANARY_FIELD_TYPES)
+    search = objects(extended, "search")[0]
+    assert "aegis.gateway.request_id" in search["attributes"]["columns"]
+    assert "aegis.gateway.canary_sha256" in search["attributes"]["columns"]
+    assert provision.serialize_draft(draft()) == original
+    assert not any(column.startswith("aegis.gateway.") for column in objects(draft(), "search")[0]["attributes"]["columns"])
+
+
 def filters(row):
     if row["type"] == "lens":
         return row["attributes"]["state"]["filters"]

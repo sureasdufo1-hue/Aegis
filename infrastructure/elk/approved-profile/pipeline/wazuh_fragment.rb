@@ -84,6 +84,34 @@ class WazuhAlertsFragment
     value
   end
 
+  def canary(data, rule)
+    # Wazuh flattens decoded booleans/numbers into strings. Accept only the
+    # exact typed or decoder representations, never Ruby truthiness/coercion.
+    event_type = data['gateway_event_type']
+    return nil unless data['integration'] == 'aegis_gateway_audit_v1' && event_type
+    triggered = event_type == 'AI_DECEPTION_CANARY_TRIGGERED'
+    checked = event_type == 'AI_DECEPTION_CANARY_CHECKED'
+    uuid = /\A[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\z/
+    valid = (triggered || checked) && [1, '1'].include?(data['gateway_schema']) &&
+      data['gateway_route'] == 'CHAT' && data['gateway_phase'] == 'FINAL' &&
+      rule['id'] == (checked ? '100135' : '100136') && rule['level'] == (checked ? 3 : 10) &&
+      (checked ? %w[ALLOW MASK].include?(data['gateway_decision']) : data['gateway_decision'] == 'BLOCK') &&
+      data['gateway_reason_code'] == (checked ? 'GATEWAY_OUTPUT_ALLOWED' : 'AI_DECEPTION_CANARY_LEAK') &&
+      (checked ? data['gateway_canary_match_variant'] == 'NONE' : %w[NORMALIZED DECODED].include?(data['gateway_canary_match_variant'])) &&
+      ORIGINS.include?(data['gateway_input_provenance']) &&
+      %w[gateway_request_id gateway_record_id].all? { |key| data[key].is_a?(String) && uuid.match?(data[key]) } &&
+      %w[gateway_source_sha256 gateway_canary_id_sha256].all? { |key| data[key].is_a?(String) && HASH.match?(data[key]) } &&
+      [true, 'true'].include?(data['gateway_backend_attempted']) &&
+      [true, 'true'].include?(data['gateway_backend_response_received']) &&
+      [true, false, 'true', 'false'].include?(data['gateway_model_executed'])
+    raise ArgumentError, 'SOURCE_CANARY_METADATA_INVALID' unless valid
+    {'event_type' => event_type, 'request_id' => data['gateway_request_id'],
+     'record_id' => data['gateway_record_id'], 'audit_record_sha256' => data['gateway_source_sha256'],
+     'canary_sha256' => data['gateway_canary_id_sha256'], 'match_variant' => data['gateway_canary_match_variant'],
+     'input_provenance' => data['gateway_input_provenance'], 'decision' => data['gateway_decision'],
+     'reason_code' => data['gateway_reason_code'], 'model_executed' => [true, 'true'].include?(data['gateway_model_executed'])}
+  end
+
   def project(raw, received_at)
     received = timestamp(received_at)
     body = base(raw, received)
@@ -137,12 +165,14 @@ class WazuhAlertsFragment
       body['@timestamp'] = time.utc.iso8601(9)
       body['wazuh'] = native
       body['rule'] = {'id' => rule['id']}
+      gateway = canary(data, rule)
+      body['aegis']['gateway'] = gateway unless gateway.nil?
       network.each { |key, value| body[key] = value unless value.empty? }
       body['aegis']['timestamp_role'] = 'WAZUH_MANAGER_ALERT_TIMESTAMP'
       body['@metadata'] = {'wazuh_route' => 'ALERT_METADATA'}
       body
     rescue ArgumentError => failure
-      allowed = %w[SOURCE_TIMESTAMP_INVALID SOURCE_RULE_INVALID SOURCE_AGENT_BINDING_UNAVAILABLE SOURCE_MANAGER_BINDING_UNAVAILABLE SOURCE_ADDRESS_CONFLICT SOURCE_ADDRESS_INVALID SOURCE_PORT_CONFLICT]
+      allowed = %w[SOURCE_TIMESTAMP_INVALID SOURCE_RULE_INVALID SOURCE_AGENT_BINDING_UNAVAILABLE SOURCE_MANAGER_BINDING_UNAVAILABLE SOURCE_ADDRESS_CONFLICT SOURCE_ADDRESS_INVALID SOURCE_PORT_CONFLICT SOURCE_CANARY_METADATA_INVALID]
       error(body, allowed.include?(failure.message) ? failure.message : 'SOURCE_METADATA_INVALID')
     end
   rescue StandardError

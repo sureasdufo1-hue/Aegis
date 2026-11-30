@@ -26,6 +26,49 @@ def source():
             "event": {"severity": 10, "outcome": "success"}, "@timestamp": "2000-01-01T00:00:00Z"}
 
 
+def canary_source(checked=False, native_strings=True):
+    value = source()
+    value['rule'] = {'id': '100135' if checked else '100136', 'level': 3 if checked else 10}
+    value['data'] = {'integration': 'aegis_gateway_audit_v1', 'gateway_schema': '1' if native_strings else 1,
+        'gateway_route': 'CHAT', 'gateway_phase': 'FINAL', 'gateway_decision': 'ALLOW' if checked else 'BLOCK',
+        'gateway_reason_code': 'GATEWAY_OUTPUT_ALLOWED' if checked else 'AI_DECEPTION_CANARY_LEAK',
+        'gateway_event_type': 'AI_DECEPTION_CANARY_CHECKED' if checked else 'AI_DECEPTION_CANARY_TRIGGERED',
+        'gateway_canary_match_variant': 'NONE' if checked else 'DECODED',
+        'gateway_request_id': '11111111-1111-4111-8111-111111111111',
+        'gateway_record_id': '22222222-2222-4222-8222-222222222222',
+        'gateway_source_sha256': 'a' * 64, 'gateway_canary_id_sha256': 'b' * 64,
+        'gateway_input_provenance': 'SYNTHETIC', 'gateway_backend_attempted': 'true' if native_strings else True,
+        'gateway_backend_response_received': 'true' if native_strings else True,
+        'gateway_model_executed': 'false' if native_strings else False,
+        'payload': 'PRIVATE_SYNTHETIC_CANARY_OR_PROMPT_MUST_NOT_EXPORT'}
+    return value
+
+
+@pytest.mark.parametrize('checked', [False, True])
+@pytest.mark.parametrize('native_strings', [False, True])
+def test_canary_identifiers_are_typed_and_do_not_promote_synthetic_or_compromise(checked, native_strings):
+    event = project(raw(canary_source(checked, native_strings)))['event']
+    gateway = event['aegis']['gateway']
+    assert gateway['request_id'] == '11111111-1111-4111-8111-111111111111'
+    assert gateway['model_executed'] is False and gateway['input_provenance'] == 'SYNTHETIC'
+    assert gateway['event_type'] == ('AI_DECEPTION_CANARY_CHECKED' if checked else 'AI_DECEPTION_CANARY_TRIGGERED')
+    assert event['aegis']['provenance'] == 'NOT_VERIFIED' and event['aegis']['incident_verdict'] == 'UNRESOLVED'
+    assert event['aegis']['counts_as_accepted_alert'] is False
+    assert 'PRIVATE_SYNTHETIC' not in json.dumps(event)
+
+
+@pytest.mark.parametrize('key,value', [('gateway_model_executed', 'yes'), ('gateway_source_sha256', 'raw token'),
+    ('gateway_request_id', 'not-a-uuid'), ('gateway_decision', 'ALLOW'), ('gateway_backend_attempted', 'false'),
+    ('gateway_canary_match_variant', 'NONE'), ('gateway_schema', True)])
+def test_invalid_canary_becomes_hash_only_ingest_error(key, value):
+    record = canary_source()
+    record['data'][key] = value
+    event = project(raw(record))['event']
+    assert event['event']['dataset'] == 'wazuh.ingest_error'
+    assert event['aegis']['error_codes'] == ['SOURCE_CANARY_METADATA_INVALID']
+    assert 'gateway' not in event['aegis'] and 'raw token' not in json.dumps(event)
+
+
 def profile():
     return {"schema_version": 1, "source_id": "wazuh-manager-alerts", "source_binding_id": "synthetic-manager-instance",
             "provenance": "NOT_VERIFIED", "ingest_mode": "ONLINE", "manager_names": ["soc-wazuh-manager"],

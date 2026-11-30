@@ -152,6 +152,16 @@
           row.input_provenance === "SYNTHETIC" ? "합성 모델 응답 시험 · Canary 차단" : "미검토 Canary 출력 관측"));
         block.append(text("p", `Manager ${row.manager_alert_id} · 규칙 ${row.rule_id} · 모델 실행 ${row.model_executed === true ? "관측 기록 true" : row.model_executed === false ? "없음" : "미확인"}`));
         block.append(text("p", `토큰 SHA-256 ${row.canary_sha256} · 침해 UNRESOLVED · 자동 조치 없음`));
+        const stamp = Date.parse(row.manager_timestamp);
+        if (/^[a-f0-9]{64}$/.test(row.canary_sha256) && Number.isFinite(stamp)) {
+          const from = new Date(stamp - 60000).toISOString(), to = new Date(stamp + 660000).toISOString();
+          const global = `(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:'${from}',to:'${to}'))`;
+          const query = `(query:(language:kuery,query:'aegis.gateway.canary_sha256 : "${row.canary_sha256}"'))`;
+          const link = text("a", "동일 Canary의 Kibana 메타데이터 조회");
+          link.href = `https://localhost:5602/s/soc-lab-live/app/discover#/view/soc-ai-canary-not-verified-v1-recent?_g=${encodeURIComponent(global)}&_a=${encodeURIComponent(query)}`;
+          link.target = "_blank"; link.rel = "noopener noreferrer"; block.append(link);
+          block.append(text("p", "ELK 실행·로그인이 필요합니다. Manager 시각 −1분~+11분의 수신 기간 제안이며 저장 성공·현재 수집·침해 판정이 아닙니다. 재생·지연 수신은 기간을 직접 확인하세요."));
+        }
         const button = text("button", "Canary 조사 접수"); button.className = "button button-secondary"; block.append(button);
         button.addEventListener("click", async () => {
           button.disabled = true;

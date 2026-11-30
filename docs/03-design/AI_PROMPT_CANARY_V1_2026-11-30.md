@@ -1,5 +1,7 @@
 # AI Prompt Canary V1 — 요청 경계와 조사 연결
 
+> ELK 후속: [실제 ELK 실행 기록](../04-deployment/AI_CANARY_ELK_EXECUTION_2026-11-30.md)에서 기존 원문 없는 fragment에 strict `aegis.gateway` metadata10필드를 추가하고 전용 Kibana Discover·동일 Canary 해시 링크를 연결했다. 정상/차단·입력 선언 출처·모델 감사 기록을 분리하며 통합 스키마/침해 판정·상시 운영 완료로 확대하지 않는다. 기존 매핑·화면·기본 draft는 보존한다.
+
 > 분석가 후속 연결: [결론·권고 구현 기록](../04-deployment/AI_CANARY_ANALYST_FOLLOWUP_2026-11-30.md)에서 기존 타임라인의 LOCAL_SELF_REPORTED 결론과 다음 조사 행동·보고서를 연결했다. 판정 대상은 요청별 출력 경계 관측이며 실제 비밀 유출·침해·조치 승인과 별도다. snapshot 만료 후 안내는 접수 당시 보존 맥락만 사용하고 현재 원천 연결을 승격하지 않는다.
 
 > 후속 적용: 아래 최초 구현 기록의 실제 Qwen 미실행·Gateway 미활성화는 최초 묶음에 한정한다. 이후 유한 실행에서 CLI 설정을 활성화하고 실제 모델 정상200·유출403을 확인했다. [실행 기록](../04-deployment/AI_CANARY_NATIVE_EXECUTION_2026-11-30.md)과 EV-AI-CANARY-002를 추가하며 이전 합성 증거는 보존한다.

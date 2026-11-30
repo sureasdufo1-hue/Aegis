@@ -204,6 +204,51 @@
             },
             "counts_as_accepted_alert": {
               "type": "boolean"
+            },
+            "gateway": {
+              "type": "object",
+              "dynamic": "strict",
+              "properties": {
+                "event_type": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "request_id": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "record_id": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "audit_record_sha256": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "canary_sha256": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "match_variant": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "input_provenance": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "decision": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "reason_code": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                },
+                "model_executed": {
+                  "type": "boolean"
+                }
+              }
             }
           }
         }

@@ -39,6 +39,11 @@ FIELD_TYPES = {
     "event.id": "keyword", "wazuh.agent.id": "keyword", "wazuh.agent.name": "keyword",
     "wazuh.manager.name": "keyword", "wazuh.rule.level": "integer", "rule.id": "keyword",
 }
+CANARY_FIELD_TYPES = {
+    **{"aegis.gateway." + key: "keyword" for key in ("event_type", "request_id", "record_id",
+        "audit_record_sha256", "canary_sha256", "match_variant", "input_provenance", "decision", "reason_code")},
+    "aegis.gateway.model_executed": "boolean",
+}
 REQUIRED_FIELDS = {TIME_FIELD, "aegis.source_id", "aegis.provenance"}
 PROFILE = "CLIENT_CREATE_ONLY_IMPORT"
 
@@ -103,7 +108,8 @@ def _lens(identity, title, field, view, origin, *, timeline=False):
 def _search(identity, title, view, origin, fields, limit):
     columns = [field for field in (TIME_FIELD, "@timestamp", "aegis.provenance", "wazuh.manager.name",
                "wazuh.agent.id", "wazuh.agent.name", "rule.id", "wazuh.rule.level", "event.id",
-               "aegis.source_record_sha256") if field in fields]
+               "aegis.source_record_sha256", "aegis.gateway.event_type", "aegis.gateway.request_id",
+               "aegis.gateway.canary_sha256", "aegis.gateway.model_executed") if field in fields]
     return {"type": "search", "id": identity, "attributes": {"title": title,
             "description": "수신 시각 기준입니다. @timestamp는 Manager 경보 기록 시각이며 네트워크 발생시각이 아닙니다. native Discover에서 문서 ID/hash를 확인합니다. 원문/본문은 제공하지 않습니다.",
             "columns": columns, "sort": [[TIME_FIELD, "desc"]], "rowsPerPage": limit, "sampleSize": limit,
@@ -128,11 +134,12 @@ def build_draft(provenance, *, fields=None):
     """
     _need(type(provenance) is str and provenance in ORIGINS)
     fields = {} if fields is None else fields
-    _need(type(fields) is dict and len(fields) <= len(FIELD_TYPES) and
-          all(type(key) is str and key in FIELD_TYPES and type(value) is str and
+    allowed_types = FIELD_TYPES | CANARY_FIELD_TYPES
+    _need(type(fields) is dict and len(fields) <= len(allowed_types) and
+          all(type(key) is str and key in allowed_types and type(value) is str and
               value in {"date", "keyword", "long", "text", "integer", "ip", "boolean", "float"}
               for key, value in fields.items()))
-    known = {key for key, value in fields.items() if value == FIELD_TYPES[key]}
+    known = {key for key, value in fields.items() if value == allowed_types[key]}
     query_ready = REQUIRED_FIELDS <= known
     prefix = "soc-wazuh-received-" + provenance.lower().replace("_", "-")
     view = prefix + "-view"
