@@ -1,0 +1,47 @@
+{
+  "captures": {
+    "sensor": {
+      "pcap_sha256": "1d64d4d91d5d25c6b8a0905cd386135cd80f31d1e84ad7bd301e859233990327",
+      "pcap_bytes": 2415,
+      "record_count": 20,
+      "tcpdump_exit": 0,
+      "stderr": "tcpdump: listening on ens38, link-type EN10MB (Ethernet), snapshot length 2048 bytes\n20 packets captured\n20 packets received by filter\n0 packets dropped by kernel\n",
+      "request_frame_count": 10
+    },
+    "victim": {
+      "pcap_sha256": "40994d2df98cb884751cb02497312005e01691a542c5d9c733b38d427cae3f81",
+      "pcap_bytes": 2415,
+      "record_count": 20,
+      "tcpdump_exit": 0,
+      "stderr": "tcpdump: listening on ens33, link-type EN10MB (Ethernet), snapshot length 2048 bytes\n20 packets captured\n20 packets received by filter\n0 packets dropped by kernel\n",
+      "request_frame_count": 10
+    }
+  },
+  "matching_request_frames": 10,
+  "source_eve_target_revisions": {
+    "44743": [
+      4
+    ],
+    "48815": []
+  },
+  "manager_alert_id": "1796064641.455996",
+  "manager_rule_id": "100102",
+  "manager_level": 10,
+  "manager_source_sha256": "ae5a4d3b7e045a522cc7453e7b6d64e08e55cfe586aaa65776ed85b959063af3",
+  "manager_source_bytes": 3424,
+  "manager_total_selected_records": 5,
+  "same_source_fields": [
+    "src_ip",
+    "dest_ip",
+    "src_port",
+    "dest_port",
+    "timestamp",
+    "signature_id",
+    "rev"
+  ],
+  "manager_container_unchanged": true,
+  "source_review": "NOT_VERIFIED",
+  "incident_verdict": "UNRESOLVED",
+  "full_raw_byte_equality": "NOT ASSERTED",
+  "production_rule_deployed": true
+}
