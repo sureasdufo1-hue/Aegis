@@ -65,6 +65,10 @@ _REASONS = frozenset({
     "RUNTIME_OBSERVATION_INVALID", "RUNTIME_OBSERVATION_TIMEOUT", "RUNTIME_UNEXPECTED_FAILURE",
     "HTTP_VERSION_REQUEST_FAILED", "HTTP_VERSION_RESPONSE_INVALID", "HTTP_TAGS_REQUEST_FAILED",
     "HTTP_TAGS_RESPONSE_INVALID", "HTTP_MODEL_IDENTITY_CHANGED", "UNCLASSIFIED_RUNTIME_FAILURE",
+    "OWNED_PARENT_PATH_DIFFERS", "OWNED_CHILD_BOUND_EXCEEDED", "OWNED_CHILD_IDENTITY_NOT_VERIFIED",
+    "OWNED_CHILD_TERMINAL_NOT_VERIFIED", "OWNED_CHILD_SNAPSHOT_RACE_NOT_VERIFIED",
+    "OWNED_CHILD_ANCESTRY_NOT_OBSERVED",
+    "WINDOWS_SYSTEM_DIRECTORY_NOT_VERIFIED",
 })
 
 
@@ -575,12 +579,59 @@ def start_locked_server(*, executable: Path, cache_root: Path, stdout_path: Path
     return _OWNED_SERVER
 
 
+def _owned_child_processes(session):
+    """Capture identity-bearing descendants while the owned parent is alive."""
+    import psutil
+
+    parent = psutil.Process(session.process.pid)
+    _need(Path(parent.exe()) == session.executable, "OWNED_PARENT_PATH_DIFFERS")
+    created = parent.create_time()
+    children = parent.children(recursive=True)
+    _need(len(children) <= 16, "OWNED_CHILD_BOUND_EXCEEDED")
+    allowed = {session.executable, session.executable.parent / "lib/ollama/llama-server.exe"}
+    if os.name == "nt":
+        system = ctypes.create_unicode_buffer(32768)
+        size = ctypes.windll.kernel32.GetSystemDirectoryW(system, len(system))
+        _need(0 < size < len(system), "WINDOWS_SYSTEM_DIRECTORY_NOT_VERIFIED")
+        allowed.add(Path(system.value) / "conhost.exe")
+    for child in children:
+        # psutil caches create_time and checks PID reuse on terminate/kill.
+        _need(child.create_time() >= created and Path(child.exe()) in allowed,
+              "OWNED_CHILD_IDENTITY_NOT_VERIFIED")
+    return children, created
+
+
+def _stop_owned_children(children, parent_pid, parent_created):
+    import psutil
+
+    captured = [{"pid": p.pid, "created": p.create_time()} for p in children]
+    for child in reversed(children):
+        try:
+            child.terminate()
+        except psutil.NoSuchProcess:
+            pass
+    _, alive = psutil.wait_procs(children, timeout=5)
+    for child in alive:
+        child.kill()
+    _, alive = psutil.wait_procs(alive, timeout=5)
+    _need(not alive, "OWNED_CHILD_TERMINAL_NOT_VERIFIED")
+    # A child spawned between snapshot and parent termination must invalidate
+    # cleanup, rather than silently becoming an orphan or being name-killed.
+    parents = {parent_pid, *(p.pid for p in children)}
+    for p in psutil.process_iter(["ppid", "create_time"]):
+        _need(not (p.info["ppid"] in parents and p.info["create_time"] >= parent_created),
+              "OWNED_CHILD_SNAPSHOT_RACE_NOT_VERIFIED")
+    return captured
+
+
 def stop_owned_server():
-    """Only this Popen handle; no process-name kills and no cache deletion."""
+    """Stop the Popen-owned parent and verified descendants; retain the cache."""
     global _OWNED_SERVER
     session = _OWNED_SERVER
     _need(type(session) is OwnedServerSession and session._issuer is _ISSUER, "OWNED_MODEL_SERVER_REQUIRED")
+    children, parent_created = [], None
     if session.process.poll() is None:
+        children, parent_created = _owned_child_processes(session)
         session.process.terminate()
         try:
             session.process.wait(timeout=10)
@@ -589,8 +640,13 @@ def stop_owned_server():
             session.process.wait(timeout=5)
     code = session.process.poll()
     _need(type(code) is int, "OWNED_MODEL_SERVER_TERMINAL_NOT_VERIFIED")
+    # If an unexpected parent exit prevents ancestry capture, parent/listener
+    # absence alone cannot prove descendants released their model memory.
+    _need(parent_created is not None, "OWNED_CHILD_ANCESTRY_NOT_OBSERVED")
+    stopped = _stop_owned_children(children, session.process.pid, parent_created)
     _OWNED_SERVER = None
-    return {"server_pid": session.process.pid, "exit_code": code, "cache_preserved": True}
+    return {"server_pid": session.process.pid, "exit_code": code, "cache_preserved": True,
+            "owned_children_stopped": stopped, "remaining_owned_children": 0}
 
 
 def activate_locked_provider(model: str, timeout_seconds: float = 180) -> OllamaProvider:

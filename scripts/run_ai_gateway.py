@@ -11,11 +11,37 @@ import json
 import re
 import ssl
 import sys
-from contextlib import ExitStack
+import threading
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+
+@contextmanager
+def local_stop_signal(server, path):
+    """An operator-created local file stops only this server's CLI lifetime."""
+    if path is None:
+        yield
+        return
+    stopped = threading.Event()
+
+    def watch():
+        while not stopped.wait(0.25):
+            if path.exists():
+                server.should_exit = True
+                return
+
+    worker = threading.Thread(target=watch, name="gateway-local-stop", daemon=True)
+    worker.start()
+    try:
+        yield
+    finally:
+        stopped.set()
+        worker.join(timeout=2)
+        if worker.is_alive():
+            raise RuntimeError("GATEWAY_STOP_WATCHER_NOT_JOINED")
 
 
 def load_gateway(path):
@@ -162,7 +188,12 @@ def main(argv=None):
                         help="Explicit loopback TLS port (default: 8080); never changes the bind address")
     parser.add_argument("--siem-config", type=Path,
                         help="Explicit private relay settings; follow audit for this gateway's lifetime")
+    parser.add_argument("--stop-file", type=Path,
+                        help="Optional absolute, initially absent local operator stop signal")
     args = parser.parse_args(argv)
+    if args.stop_file is not None and (not args.stop_file.is_absolute() or
+            not args.stop_file.parent.is_dir() or args.stop_file.exists()):
+        parser.error("stop-file requires an absolute absent path in an existing directory")
     audit = None
     try:
         relay_config = None if args.siem_config is None else load_relay_config(args.siem_config)
@@ -194,6 +225,7 @@ def main(argv=None):
             cfg.load()
             cfg.ssl.minimum_version = ssl.TLSVersion.TLSv1_3
             server = uvicorn.Server(cfg)
+            stack.enter_context(local_stop_signal(server, args.stop_file))
             if relay_config is not None:
                 from scripts.run_gateway_audit_relay import running_relay
                 stack.enter_context(running_relay(selected["audit_path"], relay_config,

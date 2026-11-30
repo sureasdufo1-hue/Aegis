@@ -269,3 +269,67 @@ def test_standard_cli_sigint_leaves_owned_context_normally_for_cleanup(host, mon
     entrypoint = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/run_soc_console.py"))["main"]
     assert entrypoint(["--config", "SYNTHETIC", "--model-config", str(publish())]) == 0
     assert events[-2:] == ["DISABLE", "STOP"] and app.state.host_console_bootstrap["model_status"] == "STOPPED"
+
+
+@pytest.mark.parametrize("foreign", [True, False])
+def test_owned_children_require_observed_ancestry_and_installation_path(tmp_path, monkeypatch, foreign):
+    import psutil
+
+    from analyzer.ai.providers import activation
+    exe = tmp_path / "ollama.exe"
+    child = SimpleNamespace(pid=222, create_time=lambda: 20,
+        exe=lambda: str(tmp_path / ("unrelated.exe" if foreign else "lib/ollama/llama-server.exe")))
+    parent = SimpleNamespace(exe=lambda: str(exe), create_time=lambda: 10,
+                             children=lambda recursive: [child])
+    monkeypatch.setattr(psutil, "Process", lambda pid: parent)
+    session = SimpleNamespace(process=SimpleNamespace(pid=111), executable=exe)
+    if foreign:
+        with pytest.raises(activation.RuntimeActivationUnavailable, match="OWNED_CHILD_IDENTITY_NOT_VERIFIED"):
+            activation._owned_child_processes(session)
+    else:
+        assert activation._owned_child_processes(session) == ([child], 10)
+
+
+def test_owned_cleanup_includes_captured_children_before_success(tmp_path, monkeypatch):
+    from analyzer.ai.providers import activation
+    events = []
+    class Parent:
+        pid = 111
+        done = False
+        def poll(self): return 0 if self.done else None
+        def terminate(self):
+            events.append("parent_stop")
+            self.done = True
+        def wait(self, timeout): return 0
+    session = activation.OwnedServerSession(activation._ISSUER, Parent(), tmp_path, tmp_path / "ollama.exe")
+    monkeypatch.setattr(activation, "_OWNED_SERVER", session)
+    monkeypatch.setattr(activation, "_owned_child_processes", lambda s: (["identity-bearing child"], 10))
+    def stop(children, pid, created):
+        assert events == ["parent_stop"] and children == ["identity-bearing child"]
+        assert (pid, created) == (111, 10)
+        return [{"pid": 222, "created": 20}]
+    monkeypatch.setattr(activation, "_stop_owned_children", stop)
+    result = activation.stop_owned_server()
+    assert result["remaining_owned_children"] == 0
+    assert result["owned_children_stopped"] == [{"pid": 222, "created": 20}]
+    assert activation._OWNED_SERVER is None
+
+
+def test_unobserved_parent_exit_cannot_be_a_child_cleanup_pass(tmp_path, monkeypatch):
+    from analyzer.ai.providers import activation
+    parent = SimpleNamespace(pid=111, poll=lambda: 1)
+    session = activation.OwnedServerSession(activation._ISSUER, parent, tmp_path, tmp_path / "ollama.exe")
+    monkeypatch.setattr(activation, "_OWNED_SERVER", session)
+    with pytest.raises(activation.RuntimeActivationUnavailable, match="OWNED_CHILD_ANCESTRY_NOT_OBSERVED"):
+        activation.stop_owned_server()
+    assert activation._OWNED_SERVER is session
+
+
+def test_late_owned_child_discovery_is_not_silent_cleanup_success(monkeypatch):
+    import psutil
+
+    from analyzer.ai.providers import activation
+    monkeypatch.setattr(psutil, "wait_procs", lambda processes, timeout: (processes, []))
+    monkeypatch.setattr(psutil, "process_iter", lambda attrs: [SimpleNamespace(info={"ppid": 111, "create_time": 20})])
+    with pytest.raises(activation.RuntimeActivationUnavailable, match="OWNED_CHILD_SNAPSHOT_RACE_NOT_VERIFIED"):
+        activation._stop_owned_children([], 111, 10)

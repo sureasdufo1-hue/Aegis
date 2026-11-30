@@ -1,0 +1,314 @@
+{
+  "evidence_id": "EV-AI-COLDSTART-002",
+  "recorded_at_utc": "2026-11-30T04:43:36.041275+00:00",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "scope": "SELECTED_SYNTHETIC_RUNTIME_COLD_CHAT_AND_OWNED_PROCESS_CLEANUP_ONLY",
+  "approved_architecture_model_versions_unchanged": true,
+  "deception_ai_canary": "v3.0",
+  "results": {
+    "normal_chat_functional": "PASS",
+    "loaded_owned_tree_cleanup": "PASS",
+    "cold_15_second_target": "FAIL",
+    "statistically_stable_variance_reduction": "NOT VERIFIED",
+    "mmap_candidate_adopted": false,
+    "formal_gate_promoted": false
+  },
+  "baseline": [
+    {
+      "case": "baseline01",
+      "native": {
+        "total_ms": 101064.4325,
+        "load_ms": 87096.5,
+        "prompt_eval_ms": 12017.914,
+        "eval_ms": 1547.69,
+        "prompt_tokens_per_second": 9.735466570987278,
+        "eval_tokens_per_second": 5.1689937907462085
+      },
+      "system_disk_read_bytes": 4879697408,
+      "min_available": 6704603136,
+      "http_receipt_present": false,
+      "concurrent_pytest": true
+    },
+    {
+      "case": "baseline02",
+      "native": {
+        "total_ms": 74550.5753,
+        "load_ms": 66474.9742,
+        "prompt_eval_ms": 7178.428,
+        "eval_ms": 888.61,
+        "prompt_tokens_per_second": 16.29883311499398,
+        "eval_tokens_per_second": 9.002824636229617
+      },
+      "system_disk_read_bytes": 3279419904,
+      "min_available": 6896476160,
+      "http_receipt_present": true,
+      "concurrent_pytest": false
+    }
+  ],
+  "mmap_candidate": {
+    "selected_for_deployment": false,
+    "reason": "No reduction demonstrated versus clean current-profile sample; two observations do not establish stable variance",
+    "cases": [
+      {
+        "http_ms": 79377.90069999755,
+        "native": {
+          "total_ms": 78312.0497,
+          "load_ms": 69986.6774,
+          "prompt_eval_ms": 7505.449,
+          "eval_ms": 814.543,
+          "prompt_tokens_per_second": 15.588674308492402,
+          "eval_tokens_per_second": 7.366093625505345
+        },
+        "min_available": 7475077120,
+        "physical_read_bytes": 4695546880
+      },
+      {
+        "http_ms": 78276.31539999857,
+        "native": {
+          "total_ms": 77743.8176,
+          "load_ms": 67354.5515,
+          "prompt_eval_ms": 9317.715,
+          "eval_ms": 1062.398999,
+          "prompt_tokens_per_second": 12.556726622353228,
+          "eval_tokens_per_second": 7.530127576861544
+        },
+        "min_available": 7509942272,
+        "physical_read_bytes": 4706918912
+      }
+    ]
+  },
+  "final_current_profile_case": {
+    "started_at": "2026-11-30T04:38:22.221863+00:00",
+    "finished_at": "2026-11-30T04:39:14.541098+00:00",
+    "case": 1,
+    "http": 200,
+    "elapsed_ms": 52319.358299981104,
+    "server_timing": "gateway;dur=51941.129, audit;dur=73.574, inspection;dur=0.698, backend;dur=51857.914",
+    "request_body_sha256": "b8e647cc0e506185fd129700382ffd730f9f5dc1ce65922cf9b988d068341a28",
+    "response_sha256": "252851e3fd596cda0d96c36817bf94a8fd86e78956e639a288c90688f4d1c91a",
+    "resident_before": 0,
+    "native_before": 0,
+    "native_after": 1,
+    "runtime_cold_not_os_cache_cold": true,
+    "idle_wait_seconds": 0.05449800001224503,
+    "low_memory_observed": false,
+    "model_session": "runtime\\gateway-loading-variance-2026-11-30\\cleanup-validation01\\model-output\\model-session-20261130-043727-4be82f18"
+  },
+  "final_native_timing": {
+    "schema_version": 1,
+    "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+    "status": "AVAILABLE",
+    "native": {
+      "total_duration": 51513445400,
+      "load_duration": 40226142500,
+      "prompt_eval_count": 117,
+      "prompt_eval_duration": 8876300000,
+      "eval_count": 8,
+      "eval_duration": 1223062000
+    },
+    "derived": {
+      "total_ms": 51513.4454,
+      "load_ms": 40226.1425,
+      "prompt_eval_ms": 8876.3,
+      "eval_ms": 1223.062,
+      "prompt_tokens_per_second": 13.181167828937733,
+      "eval_tokens_per_second": 6.540960311088073
+    },
+    "client": {
+      "client_request_ms": 51584.94120000978,
+      "identity_before_ms": null,
+      "identity_after_ms": null
+    },
+    "units": {
+      "native_duration": "nanoseconds",
+      "native_count": "tokens",
+      "derived_duration": "milliseconds",
+      "client_duration": "milliseconds",
+      "rate": "tokens_per_second"
+    },
+    "measurement_boundaries": {
+      "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+      "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+      "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+      "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+    },
+    "limitations": [
+      "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+      "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+      "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+    ]
+  },
+  "final_native_completion": {
+    "schema_version": 1,
+    "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+    "done": true,
+    "done_reason": "stop",
+    "response_utf8_bytes": 31
+  },
+  "cleanup": {
+    "server_pid": 23892,
+    "exit_code": 1,
+    "cache_preserved": true,
+    "owned_children_stopped": [
+      {
+        "pid": 8284,
+        "created": 1796013447.6299727
+      },
+      {
+        "pid": 31440,
+        "created": 1796013503.0254292
+      },
+      {
+        "pid": 14544,
+        "created": 1796013503.0361073
+      }
+    ],
+    "remaining_owned_children": 0
+  },
+  "cleanup_listeners_after": [],
+  "final_min_available_bytes": 6900764672,
+  "final_system_physical_read_bytes": 2411648512,
+  "source_storage": {
+    "observed_at_utc": "2026-11-30T04:32:27.8089055Z",
+    "disks": [
+      {
+        "DeviceId": "0",
+        "FriendlyName": "HGST HUS722T2TALA604",
+        "MediaType": "HDD",
+        "BusType": "SATA",
+        "Size": 2000398934016
+      }
+    ],
+    "partitions": [
+      {
+        "DriveLetter": "C",
+        "DiskNumber": 0,
+        "PartitionNumber": 3,
+        "Size": 1891237888000
+      },
+      {
+        "DriveLetter": "I",
+        "DiskNumber": 0,
+        "PartitionNumber": 5,
+        "Size": 107373133824
+      }
+    ]
+  },
+  "old_parent_only_cleanup_not_full_tree_proof": true,
+  "failed_measurement_receipt": {
+    "status": "FAIL",
+    "scope": "TEMPORARY_MEASUREMENT_RECEIPT_ONLY",
+    "error_type": "ValueError",
+    "cause": "relative model directory passed to relative_to absolute ROOT after response; no HTTP wall receipt persisted",
+    "native_response_preserved": true,
+    "automatic_retry": false
+  },
+  "wrapper_ctrl_c_failure_and_manual_recovery": {
+    "scope": "EXACT_OBSERVED_OWNED_RECOVERY_NOT_NORMAL_CLI_CLEANUP",
+    "cli_shutdown": "FAIL_WRAPPER_SIGINT_DID_NOT_STOP_GATEWAY",
+    "gateway_pid": 30744,
+    "model_pid": 13132,
+    "children_snapshot": [
+      27320
+    ],
+    "free_before": 12578414592,
+    "native_session_receipt_present": false,
+    "child_recovery": [
+      {
+        "pid": 27320,
+        "created": 1796012957.6413386
+      }
+    ],
+    "alive_after": {
+      "30744": false,
+      "13132": false,
+      "27320": false
+    },
+    "free_after": 12732067840
+  },
+  "operational_state": {
+    "at": "2026-11-30T04:41:08.211130+00:00",
+    "gateway_tls_health_http": 200,
+    "model_resident_count": 0,
+    "remaining_generation_budget": 2,
+    "generated_in_this_operational_epoch": 0,
+    "cpu_repack": false,
+    "use_mmap": "RUNTIME_DEFAULT",
+    "loopback_native_listeners": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 11434,
+        "OwningProcess": 31708
+      }
+    ],
+    "containers": [
+      {
+        "name": "/soc-elasticsearch-81920",
+        "id": "473efd00a7111967edff44f26c25f9f137c5eb660403a58c14b30958e1f233de",
+        "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-kibana-81920",
+        "id": "d3b475dd73e4cb2bcaec22805d9857a4740c1ecd9ac447a8fe476071433a8892",
+        "image": "docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-logstash-81920",
+        "id": "9f9d49d5fb3d46b4e21868f21c5e686739d34360bbdb7ebe9dc92f9951fbf52e",
+        "image": "docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-wazuh-manager",
+        "id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+        "image": "wazuh/wazuh-manager:4.14.7",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-wazuh-indexer",
+        "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+        "image": "wazuh/wazuh-indexer:4.14.7",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-wazuh-dashboard",
+        "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+        "image": "wazuh/wazuh-dashboard:4.14.7",
+        "running": true,
+        "oom": false
+      }
+    ],
+    "vms": [
+      "soc-attacker",
+      "soc-gateway",
+      "soc-sensor",
+      "soc-victim"
+    ],
+    "native_session": "runtime\\gateway-loading-variance-2026-11-30\\operation01\\model-output\\model-session-20261130-043955-b5040199",
+    "local_stop_signal": "runtime\\gateway-loading-variance-2026-11-30\\operation01\\operator.stop",
+    "free_memory": 12010434560
+  },
+  "final_regression": {
+    "passed": 177,
+    "failed": 0,
+    "skipped": 0,
+    "ruff": "PASS",
+    "scope": "LOCAL_TESTS_NOT_NATIVE_PERFORMANCE_SLA"
+  },
+  "gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "limits": [
+    "Runtime cold; OS cache not controlled",
+    "Baseline first sample overlaps pytest and has no HTTP wall receipt",
+    "Physical disk counters include all host activity",
+    "Small uncontrolled sample; latency reduction cannot be attributed to cleanup alone",
+    "Previous failures preserved; new operational epoch cleanup not observed",
+    "No hidden preload, warm response counted as cold, new model, or resource guard relaxation"
+  ]
+}

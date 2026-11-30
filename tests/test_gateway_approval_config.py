@@ -181,3 +181,30 @@ def test_launcher_owns_relay_lifetime_and_keeps_loopback_tls(tmp_path, monkeypat
     monkeypatch.setattr(relay, "running_relay", running)
     assert cli.main(["--config", str(tmp_path / "not-read"), "--siem-config", str(tmp_path / "relay"), "--port", "18080"]) == 0
     assert steps == ["relay-start", "serve", "relay-stop", "audit-close"]
+
+
+def test_local_stop_file_stops_only_current_cli_without_reading_contents(tmp_path):
+    import time
+    from types import SimpleNamespace
+
+    from scripts.run_ai_gateway import local_stop_signal
+    server = SimpleNamespace(should_exit=False)
+    path = tmp_path / "operator.stop"
+    with local_stop_signal(server, path):
+        assert server.should_exit is False
+        path.touch()
+        until = time.monotonic() + 3
+        while not server.should_exit and time.monotonic() < until:
+            time.sleep(0.01)
+        assert server.should_exit is True
+    assert path.is_file()
+
+
+def test_missing_optional_stop_file_creates_no_signal_or_server_change():
+    from types import SimpleNamespace
+
+    from scripts.run_ai_gateway import local_stop_signal
+    server = SimpleNamespace(should_exit=False)
+    with local_stop_signal(server, None):
+        assert server.should_exit is False
+    assert server.should_exit is False
