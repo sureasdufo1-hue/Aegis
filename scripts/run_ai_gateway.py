@@ -108,12 +108,14 @@ def load_gateway(path):
     model = data["owned_model"]
     if model is not None:
         need(type(model) is dict and {"output_directory", "max_generate_requests"} <= set(model) <=
-             {"output_directory", "max_generate_requests", "cpu_repack"})
+             {"output_directory", "max_generate_requests", "cpu_repack", "keep_alive_seconds"})
         need(type(model.get("cpu_repack", True)) is bool)
+        keep_alive = model.get("keep_alive_seconds", 60)
+        need(type(keep_alive) is int and 60 <= keep_alive <= 300)
         need(type(model["max_generate_requests"]) is int and 1 <= model["max_generate_requests"] <= 32)
         model = {"output_directory": _local_path(model["output_directory"]),
                  "max_generate_requests": model["max_generate_requests"],
-                 "cpu_repack": model.get("cpu_repack", True)}
+                 "cpu_repack": model.get("cpu_repack", True), "keep_alive_seconds": keep_alive}
         need(model["output_directory"].is_dir())
     restoration = None
     if data.get("restoration") is not None:
@@ -209,7 +211,7 @@ def main(argv=None):
                 cfg = selected["owned_model"]
                 provider = stack.enter_context(make_provider_session(cfg["output_directory"],
                     max_generate_requests=cfg["max_generate_requests"], cpu_repack=cfg["cpu_repack"])())
-                backend = OwnedOllamaBackend(provider)
+                backend = OwnedOllamaBackend(provider, keep_alive_seconds=cfg["keep_alive_seconds"])
             if selected["restoration"] is not None:
                 # Destroy memory keys before the potentially slower model cleanup.
                 stack.callback(selected["restoration"].close)

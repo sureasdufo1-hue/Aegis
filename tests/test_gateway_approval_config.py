@@ -208,3 +208,19 @@ def test_missing_optional_stop_file_creates_no_signal_or_server_change():
     with local_stop_signal(server, None):
         assert server.should_exit is False
     assert server.should_exit is False
+
+
+@pytest.mark.parametrize("seconds", ["omitted", 60, 180, 300, None, True, -1, 0, 59, 301, 180.0, "180"])
+def test_residency_is_bounded_operator_config_before_audit_effects(tmp_path, seconds):
+    data = configured(tmp_path, enabled=False)
+    data["owned_model"] = {"output_directory": str(tmp_path), "max_generate_requests": 4}
+    if seconds != "omitted":
+        data["owned_model"]["keep_alive_seconds"] = seconds
+    if seconds == "omitted" or (type(seconds) is int and 60 <= seconds <= 300):
+        selected = load(tmp_path, data)
+        assert selected["owned_model"]["keep_alive_seconds"] == (60 if seconds == "omitted" else seconds)
+        selected["audit"].close()
+    else:
+        with pytest.raises(ValueError):
+            load(tmp_path, data)
+        assert not (tmp_path / "audit.private.jsonl").exists()

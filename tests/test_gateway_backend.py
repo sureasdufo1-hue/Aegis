@@ -56,3 +56,21 @@ def test_budget_zero_prevents_generation_and_epoch_change_rejects_completed_resp
     with pytest.raises(GatewayBackendUnavailable):
         selected.generate("fixture", trace_id="fixture")
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("seconds", [60, 180, 300])
+def test_operator_residency_changes_only_keep_alive(monkeypatch, seconds):
+    selected, calls = configured(monkeypatch)
+    chosen = OwnedOllamaBackend(selected._provider, keep_alive_seconds=seconds)
+    chosen.generate("fixture untrusted chat", trace_id="fixture")
+    assert calls[0][1]["keep_alive"] == seconds
+    assert calls[0][1]["model"] == MODEL
+    assert calls[0][1]["options"] == {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024}
+
+
+@pytest.mark.parametrize("seconds", [None, True, False, -1, 0, 59, 301, 180.0, "180"])
+def test_unbounded_or_untyped_residency_cannot_enter_transport(monkeypatch, seconds):
+    selected, calls = configured(monkeypatch)
+    with pytest.raises(GatewayBackendUnavailable):
+        OwnedOllamaBackend(selected._provider, keep_alive_seconds=seconds)
+    assert calls == []

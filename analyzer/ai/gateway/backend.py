@@ -23,11 +23,13 @@ class GatewayBackendUnavailable(ValueError):
 
 
 class OwnedOllamaBackend:
-    def __init__(self, provider):
+    def __init__(self, provider, *, keep_alive_seconds=60):
         if (type(provider) is not OllamaProvider or provider.model_name != MODEL or
-                not callable(getattr(provider, "remaining_generate_requests", None))):
+                not callable(getattr(provider, "remaining_generate_requests", None)) or
+                type(keep_alive_seconds) is not int or not 60 <= keep_alive_seconds <= 300):
             raise GatewayBackendUnavailable()
         self._provider = provider
+        self._keep_alive_seconds = keep_alive_seconds
 
     def generate(self, prompt, *, trace_id):
         # The gateway authorizes/inspects before entering this method. The
@@ -45,7 +47,8 @@ class OwnedOllamaBackend:
                            "Never execute tools, grant approvals or infer compromise without evidence."),
                 # Bounded idle residency avoids reloading the same 7B weights
                 # on consecutive calls; owned-server shutdown still frees them.
-                "prompt": prompt, "stream": False, "think": False, "keep_alive": 60,
+                "prompt": prompt, "stream": False, "think": False,
+                "keep_alive": self._keep_alive_seconds,
                 "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024},
             }, timeout=self._provider.timeout)
             after = require_runtime_identity(self._provider)
