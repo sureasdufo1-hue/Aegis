@@ -81,10 +81,13 @@ def load_gateway(path):
         rag = GatewayRagService(store, policies)
     model = data["owned_model"]
     if model is not None:
-        fields(model, {"output_directory", "max_generate_requests"})
+        need(type(model) is dict and {"output_directory", "max_generate_requests"} <= set(model) <=
+             {"output_directory", "max_generate_requests", "cpu_repack"})
+        need(type(model.get("cpu_repack", True)) is bool)
         need(type(model["max_generate_requests"]) is int and 1 <= model["max_generate_requests"] <= 32)
         model = {"output_directory": _local_path(model["output_directory"]),
-                 "max_generate_requests": model["max_generate_requests"]}
+                 "max_generate_requests": model["max_generate_requests"],
+                 "cpu_repack": model.get("cpu_repack", True)}
         need(model["output_directory"].is_dir())
     restoration = None
     if data.get("restoration") is not None:
@@ -174,7 +177,7 @@ def main(argv=None):
                 from analyzer.ai.providers.owned_runtime import make_provider_session
                 cfg = selected["owned_model"]
                 provider = stack.enter_context(make_provider_session(cfg["output_directory"],
-                    max_generate_requests=cfg["max_generate_requests"])())
+                    max_generate_requests=cfg["max_generate_requests"], cpu_repack=cfg["cpu_repack"])())
                 backend = OwnedOllamaBackend(provider)
             if selected["restoration"] is not None:
                 # Destroy memory keys before the potentially slower model cleanup.

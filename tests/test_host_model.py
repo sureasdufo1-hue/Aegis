@@ -12,6 +12,14 @@ from analyzer.ai.providers.owned_runtime import _GenerateBudget
 from dashboard import bootstrap, host_model
 
 
+@pytest.mark.parametrize("value", [None, 0, 1, "false"])
+def test_repack_selection_requires_explicit_boolean_without_startup(tmp_path, value):
+    from analyzer.ai.providers.owned_runtime import make_provider_session
+    with pytest.raises(ValueError, match="EXPLICIT_BOUNDED_CLI_SESSION_REQUIRED"):
+        make_provider_session(tmp_path, cpu_repack=value)
+    assert list(tmp_path.iterdir()) == []
+
+
 @pytest.mark.parametrize("memory,drive,allowed", [(8 * 1024**3, 8 * 1024**3, True),
     (8 * 1024**3 - 1, 8 * 1024**3, False), (8 * 1024**3, 8 * 1024**3 - 1, False),
     (True, 8 * 1024**3, False), (None, 8 * 1024**3, False)])
@@ -36,6 +44,53 @@ def test_failed_direct_resource_read_is_never_a_zero_or_cached_success(tmp_path,
     with pytest.raises(OSError):
         owned_runtime._resources(tmp_path, "resources.json")
     assert not (tmp_path / "resources.json").exists()
+
+
+def test_lifetime_listener_reader_preserves_both_address_families_without_shell(monkeypatch):
+    from analyzer.ai.providers import activation, owned_runtime
+    rows = ((2, b"\x7f\x00\x00\x01", 11434, 123), (23, b"\x00" * 15 + b"\x01", 11434, 456))
+    monkeypatch.setattr(activation, "_Win32OwnerAPI", lambda: SimpleNamespace(listeners=lambda: rows))
+    monkeypatch.setattr(owned_runtime, "_powershell", lambda *_: pytest.fail("SHELL_MUST_NOT_BE_CALLED"))
+    assert owned_runtime._listeners() == [
+        {"LocalAddress": "127.0.0.1", "LocalPort": 11434, "OwningProcess": 123},
+        {"LocalAddress": "::1", "LocalPort": 11434, "OwningProcess": 456}]
+
+
+def test_failed_native_listener_read_never_becomes_empty_success(monkeypatch):
+    from analyzer.ai.providers import activation, owned_runtime
+    def fail():
+        raise RuntimeError("NATIVE_TABLE_QUERY_FAILED")
+    monkeypatch.setattr(activation, "_Win32OwnerAPI", lambda: SimpleNamespace(listeners=fail))
+    with pytest.raises(RuntimeError, match="NATIVE_TABLE_QUERY_FAILED"):
+        owned_runtime._listeners()
+
+
+@pytest.mark.parametrize("repack", [True, False])
+def test_owned_server_scopes_repack_to_child_and_preserves_host_environment(tmp_path, monkeypatch, repack):
+    from analyzer.ai.providers import activation
+    monkeypatch.setattr(activation, "_approved_sources", list)
+    monkeypatch.setattr(activation, "_OWNED_SERVER", None)
+    monkeypatch.setattr(activation.os, "name", "nt")
+    monkeypatch.setattr(activation, "_read_pinned", lambda *_args, **_kwargs: (b"", ()))
+    monkeypatch.setenv("LLAMA_ARG_NO_REPACK", "HOST_FIXTURE")
+    monkeypatch.setenv("LLAMA_ARG_REPACK", "HOST_FIXTURE")
+    exe, cache = tmp_path / "ollama.exe", tmp_path / "models"
+    exe.write_bytes(b"SYNTHETIC_NOT_EXECUTABLE")
+    cache.mkdir()
+    captured = []
+    process = SimpleNamespace(pid=1234)
+    def popen(argv, **kwargs):
+        assert argv == [str(exe), "serve"]
+        captured.append(kwargs["env"])
+        return process
+    monkeypatch.setattr(activation.subprocess, "Popen", popen)
+    active = activation.start_locked_server(executable=exe, cache_root=cache,
+        stdout_path=tmp_path / "out", stderr_path=tmp_path / "err", cpu_repack=repack)
+    assert active.process is process
+    assert captured[0]["LLAMA_ARG_REPACK"] == ("1" if repack else "0")
+    assert "LLAMA_ARG_NO_REPACK" not in captured[0]
+    assert activation.os.environ["LLAMA_ARG_REPACK"] == "HOST_FIXTURE"
+    assert activation.os.environ["LLAMA_ARG_NO_REPACK"] == "HOST_FIXTURE"
 
 
 @pytest.fixture

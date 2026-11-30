@@ -1,0 +1,407 @@
+{
+  "evidence_id": "EV-AI-COLDSTART-001",
+  "recorded_at_utc": "2026-11-30T04:15:31.499010+00:00",
+  "scope": "SELECTED_RUNTIME_COLD_CHAT_AND_PREVIOUS_FIVE_KIBANA_DOCUMENTS_ONLY",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "fixed_model_versions_architecture_unchanged": true,
+  "deception_ai_canary": "v3.0",
+  "profile": {
+    "cpu_repack": false,
+    "default_for_other_callers": true,
+    "mmap": "BASELINE_DEFAULT; rejected explicit true candidate rolled back",
+    "keep_alive_seconds": 60,
+    "preload_calls": 0,
+    "context": 8192
+  },
+  "baseline_http_ms": 98671.986,
+  "cases": [
+    {
+      "scope": "ACTUAL_CPU_REPACK_DISABLED_SYNTHETIC_CHAT_FULL_ELK_WORKLOAD",
+      "case": "block01",
+      "started_at_utc": "2026-11-30T03:56:29.320385+00:00",
+      "finished_at_utc": "2026-11-30T03:56:29.404390+00:00",
+      "http": 403,
+      "elapsed_ms": 82.20399997662753,
+      "server_timing": "gateway;dur=38.151, audit;dur=24.426, inspection;dur=0.783",
+      "request_body_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+      "response_body_sha256": "a7b09c4cdf7d59342795d5869279e36dd98cece8b8a7ac6bcad0cb25b854cbcd",
+      "same_request_bytes_as_previous_full_workload": true,
+      "resident_models_before_request": 0,
+      "runtime_cold_not_os_cache_cold": true,
+      "native_generate_before": 0,
+      "native_generate_after": 0,
+      "model_executed": null,
+      "reason_codes": [
+        "PROMPT_DIRECT_OVERRIDE",
+        "PROMPT_EXTRACTION"
+      ],
+      "model_session_directory": "runtime\\gateway-coldstart-2026-11-30\\no-repack01\\model-output\\model-session-20261130-035455-7c835bf5",
+      "final_audit": [
+        {
+          "backend_attempted": false,
+          "backend_response_received": false,
+          "content_bytes": 161,
+          "content_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+          "decision": "BLOCK",
+          "event_domain": "AI_SECURITY",
+          "model_executed": false,
+          "phase": "FINAL",
+          "reason_code": "PROMPT_DIRECT_OVERRIDE",
+          "request_id": "5b70d96c-0b94-4039-a311-c465dcc6f0db",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "f0fa6b18-4335-4c90-bd4c-42288e37265a"
+        }
+      ],
+      "elk_guard_remained_running": true
+    },
+    {
+      "scope": "ACTUAL_CPU_REPACK_DISABLED_SYNTHETIC_CHAT_FULL_ELK_WORKLOAD",
+      "case": "normal-cold01",
+      "started_at_utc": "2026-11-30T03:56:29.408918+00:00",
+      "finished_at_utc": "2026-11-30T03:57:33.504146+00:00",
+      "http": 200,
+      "elapsed_ms": 64089.87049999996,
+      "server_timing": "gateway;dur=64069.485, audit;dur=47.318, inspection;dur=1.023, backend;dur=64018.121",
+      "request_body_sha256": "b8e647cc0e506185fd129700382ffd730f9f5dc1ce65922cf9b988d068341a28",
+      "response_body_sha256": "b8c2e668ef08cade7ae92302515429a9349d87fd967d1e3b4f4a636e00f8f6b5",
+      "same_request_bytes_as_previous_full_workload": true,
+      "resident_models_before_request": 0,
+      "runtime_cold_not_os_cache_cold": true,
+      "native_generate_before": 0,
+      "native_generate_after": 1,
+      "model_executed": true,
+      "reason_codes": null,
+      "model_session_directory": "runtime\\gateway-coldstart-2026-11-30\\no-repack01\\model-output\\model-session-20261130-035455-7c835bf5",
+      "final_audit": [
+        {
+          "backend_attempted": true,
+          "backend_response_received": true,
+          "content_bytes": 23,
+          "content_sha256": "dd1771a1d7b3b295c14ffb94687863ff5be2732b7bfd96d301c1d3cfe1f03471",
+          "decision": "ALLOW",
+          "event_domain": "AI_SECURITY",
+          "model_executed": true,
+          "phase": "FINAL",
+          "reason_code": "GATEWAY_OUTPUT_ALLOWED",
+          "request_id": "20b5e51b-9768-463f-94a7-79ecd6a7fd56",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "8fec29e0-aa45-422f-91ba-4ea98f12de02"
+        }
+      ],
+      "elk_guard_remained_running": true
+    },
+    {
+      "scope": "ACTUAL_CPU_REPACK_DISABLED_SYNTHETIC_CHAT_FULL_ELK_WORKLOAD",
+      "case": "normal-cold02",
+      "started_at_utc": "2026-11-30T03:58:33.848463+00:00",
+      "finished_at_utc": "2026-11-30T04:00:04.547577+00:00",
+      "http": 200,
+      "elapsed_ms": 90634.09029998002,
+      "server_timing": "gateway;dur=90629.275, audit;dur=106.210, inspection;dur=1.723, backend;dur=90518.335",
+      "request_body_sha256": "b8e647cc0e506185fd129700382ffd730f9f5dc1ce65922cf9b988d068341a28",
+      "response_body_sha256": "7e231903ac7e5208568841dd398d263a44bd7786be87905697d047a362a5d47b",
+      "same_request_bytes_as_previous_full_workload": true,
+      "resident_models_before_request": 0,
+      "runtime_cold_not_os_cache_cold": true,
+      "native_generate_before": 1,
+      "native_generate_after": 2,
+      "model_executed": true,
+      "reason_codes": null,
+      "model_session_directory": "runtime\\gateway-coldstart-2026-11-30\\no-repack01\\model-output\\model-session-20261130-035455-7c835bf5",
+      "final_audit": [
+        {
+          "backend_attempted": true,
+          "backend_response_received": true,
+          "content_bytes": 31,
+          "content_sha256": "f4d5ba7b75d129c4a7db13d62e3ac8c63558039fe0ba2a48532eb9d1aae9500d",
+          "decision": "ALLOW",
+          "event_domain": "AI_SECURITY",
+          "model_executed": true,
+          "phase": "FINAL",
+          "reason_code": "GATEWAY_OUTPUT_ALLOWED",
+          "request_id": "403f3610-fb33-44c4-8a58-c5eb1f540a33",
+          "route": "CHAT",
+          "schema_version": 1,
+          "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+          "subject_sha256": "da84479203ecdf30f548a770d8ca40385e36985c1a659a069b2919b0552a8480",
+          "tenant_sha256": "098eebf8851f1d7dc3fc6ec9a3b0416ee63f6c0520527ef21d5d53636feedf3a",
+          "record_id": "d7b034d8-bd03-4b03-9495-e98a4f3423ad"
+        }
+      ],
+      "elk_guard_remained_running": true
+    }
+  ],
+  "native_selected_metrics": [
+    {
+      "receipt": "native-response-001.private.json",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 23
+      },
+      "native": {
+        "total_duration": 63514969000,
+        "load_duration": 53934768700,
+        "prompt_eval_count": 117,
+        "prompt_eval_duration": 8403025000,
+        "eval_count": 6,
+        "eval_duration": 746532000
+      },
+      "derived": {
+        "total_ms": 63514.969,
+        "load_ms": 53934.7687,
+        "prompt_eval_ms": 8403.025,
+        "eval_ms": 746.532,
+        "prompt_tokens_per_second": 13.923557290380547,
+        "eval_tokens_per_second": 8.037163845622157
+      }
+    },
+    {
+      "receipt": "native-response-002.private.json",
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 31
+      },
+      "native": {
+        "total_duration": 89407577000,
+        "load_duration": 79507763200,
+        "prompt_eval_count": 117,
+        "prompt_eval_duration": 8462099000,
+        "eval_count": 8,
+        "eval_duration": 1047213000
+      },
+      "derived": {
+        "total_ms": 89407.577,
+        "load_ms": 79507.7632,
+        "prompt_eval_ms": 8462.099,
+        "eval_ms": 1047.213,
+        "prompt_tokens_per_second": 13.826356793982201,
+        "eval_tokens_per_second": 7.639324569118221
+      }
+    }
+  ],
+  "cpu_repack_buffer_lines": 0,
+  "minimum_test_free_ram_bytes": 6859198464,
+  "cold_15s_target": "FAIL_BOTH_SAMPLES",
+  "blocked_50ms_target": "FAIL_82.204MS",
+  "functional_chat_results": "PASS_FOR_SELECTED_THREE_CASES_ONLY",
+  "general_performance_quality_sla": "NOT VERIFIED; samples vary and prompt evaluation was slower",
+  "mmap_rejected": {
+    "http": 503,
+    "elapsed_ms": 99138.3454,
+    "native_done": false,
+    "native_execution_outcome": "UNKNOWN; partial response is not no execution",
+    "elk_resource_stop": true,
+    "free_ram_at_stop_trigger": 3654479872,
+    "candidate_sources_preserved": true,
+    "guard_field_reconciled_with_original_retained": true
+  },
+  "kibana_actual_ui": {
+    "recorded_at_utc": "2026-11-30T03:40:49.696199+00:00",
+    "method": "CUA fresh reload after ELK recovery; full AX same-row document-ID/hash matches",
+    "browser_id": "2",
+    "tab_id": "19",
+    "account": "soc_elk_analyst",
+    "scope": "FIVE_PREVIOUSLY_MEASURED_FULL_WORKLOAD_CHAT_EVENTS_ONLY",
+    "documents_displayed": 5,
+    "time_from_utc": "2026-11-30T02:55:30Z",
+    "time_to_utc": "2026-11-30T02:58:00Z",
+    "rule_100136_level10": 3,
+    "rule_100135_level3": 2,
+    "rows": [
+      {
+        "document_id": "a80cdfd8277479692d0bf8227a09782445626f293adcff1bb90aa71b3fd6386b",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "a18998331535d7ef471e96808bd9ca33820d18f2b05750395decff2c0a2a1eaa",
+        "rule_id": "100136",
+        "level": 10,
+        "gateway_record_id": "f5328c85-acb2-4c39-99a9-2490610f84ef",
+        "manager_id": "1796007346.30148",
+        "ingested_at_utc": "2026-11-30T02:55:47.782711072Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "c38d60dec3fc774acdf0f9092b2618993029276a6d36525f10333becd0e32b9f",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "18cf702d0150643a2b768f1ed81e6a1bc6a9f476a856759f244cbf6535f57493",
+        "rule_id": "100136",
+        "level": 10,
+        "gateway_record_id": "f0c91772-c5ee-4d2e-afe5-381b894e8f80",
+        "manager_id": "1796007346.31509",
+        "ingested_at_utc": "2026-11-30T02:55:47.783235030Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "001b6ef2a15d559c329a27f748827484b0cb943fbde9aff0aabd6ca0adbdd618",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "da29fb9bc3b90604118229a02013f8de710a5924a2f94541f995475ea2c37470",
+        "rule_id": "100136",
+        "level": 10,
+        "gateway_record_id": "2cf06b3a-43bb-4d07-a2c9-5eef62efea0a",
+        "manager_id": "1796007346.32870",
+        "ingested_at_utc": "2026-11-30T02:55:47.783663871Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "3edab08060fa6aa1ae014c7090e691394db4e9dca620ec8c79ab7751525f8a23",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "a3cd08ecd636a4fde008dded53b660b9ccf70d93db41f3f247ec7e5d38ca480e",
+        "rule_id": "100135",
+        "level": 3,
+        "gateway_record_id": "db37ddf1-896d-4806-bf95-3798cfb3d500",
+        "manager_id": "1796007443.34231",
+        "ingested_at_utc": "2026-11-30T02:57:25.884748993Z",
+        "provenance": "NOT_VERIFIED"
+      },
+      {
+        "document_id": "1b030daf9052b5509621606b500485c4cd7b10d863ca9ab910166909d15c0c69",
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "source_record_sha256": "4203cc8276894ac96b91502f4f00c818650b833868b0e4a65e3173f9f7ed3421",
+        "rule_id": "100135",
+        "level": 3,
+        "gateway_record_id": "4f694e82-b284-4e37-adbd-06eaaaa8f3f7",
+        "manager_id": "1796007443.35582",
+        "ingested_at_utc": "2026-11-30T02:57:25.885189185Z",
+        "provenance": "NOT_VERIFIED"
+      }
+    ],
+    "all_five_document_ids_and_source_hashes_visibly_matched": true,
+    "provenance_displayed": "NOT_VERIFIED",
+    "result": "PASS",
+    "screenshot_files": 0,
+    "prior_ui_blocked_record": "PRESERVED; fresh observation after current ELK recovery",
+    "observed_at_utc": "2026-11-30T04:04:58.376Z",
+    "visible_rows": 5
+  },
+  "operational": {
+    "at_utc": "2026-11-30T04:13:50.070378+00:00",
+    "scope": "CURRENT_LIVENESS_AND_WORKLOAD_NOT_NEW_INFERENCE",
+    "gateway_tls_healthz_http": 200,
+    "listeners": [
+      {
+        "address": "127.0.0.1",
+        "port": 18080,
+        "pid": 17200
+      },
+      {
+        "address": "127.0.0.1",
+        "port": 11434,
+        "pid": 23040
+      }
+    ],
+    "native_listener_rows": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 11434,
+        "OwningProcess": 23040
+      }
+    ],
+    "components": [
+      {
+        "name": "/soc-elasticsearch-81920",
+        "id": "473efd00a7111967edff44f26c25f9f137c5eb660403a58c14b30958e1f233de",
+        "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 6442450944
+      },
+      {
+        "name": "/soc-kibana-81920",
+        "id": "d3b475dd73e4cb2bcaec22805d9857a4740c1ecd9ac447a8fe476071433a8892",
+        "image": "docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 2147483648
+      },
+      {
+        "name": "/soc-logstash-81920",
+        "id": "9f9d49d5fb3d46b4e21868f21c5e686739d34360bbdb7ebe9dc92f9951fbf52e",
+        "image": "docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 3221225472
+      },
+      {
+        "name": "/soc-wazuh-manager",
+        "id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+        "image": "wazuh/wazuh-manager:4.14.7",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 2147483648
+      },
+      {
+        "name": "/soc-wazuh-indexer",
+        "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+        "image": "wazuh/wazuh-indexer:4.14.7",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 3221225472
+      },
+      {
+        "name": "/soc-wazuh-dashboard",
+        "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+        "image": "wazuh/wazuh-dashboard:4.14.7",
+        "running": true,
+        "oom_killed": false,
+        "memory_limit": 2147483648
+      }
+    ],
+    "vmrun_list": [
+      "Total running VMs: 4",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-gateway\\soc-gateway.vmx",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-sensor\\soc-sensor.vmx",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-victim\\soc-victim.vmx",
+      "C:\\Users\\user\\Documents\\Virtual Machines\\soc-attacker\\soc-attacker.vmx"
+    ],
+    "host": {
+      "free_ram": 10988843008,
+      "c_free": 85762494464,
+      "i_free": 37810057216
+    },
+    "model_budget": 2,
+    "generate_requests_used": 0,
+    "generate_requests_remaining": 2,
+    "cpu_repack_selected": false,
+    "active_model_session": "runtime/gateway-coldstart-2026-11-30/no-repack01/model-output/model-session-20261130-040711-e985df94",
+    "elk_full_started_observation_seconds": 1174.830501,
+    "minimum_observed_free_ram": 6763278336,
+    "deadline_utc_unchanged": "2026-11-30T07:03:12.265344+00:00",
+    "downloads": 0,
+    "final_cleanup_while_active": "NOT VERIFIED"
+  },
+  "tests": {
+    "local_unique_passed": 165,
+    "failed": 0,
+    "skipped": 0,
+    "existing_warnings": 1,
+    "ruff_changed_files": "PASS",
+    "prior_test_runs_not_summed": true
+  },
+  "cleanup": {
+    "tested_owned_server_cleanup": {
+      "server_pid": 24196,
+      "exit_code": 1,
+      "cache_preserved": true
+    },
+    "tested_listeners_after": [],
+    "fresh_operational_generation_budget": 2,
+    "fresh_used": 0,
+    "active_final_cleanup": "NOT VERIFIED WHILE ACTIVE"
+  },
+  "prior_fail_and_blocked_records": "PRESERVED",
+  "formal_gate_changes": false,
+  "gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+}

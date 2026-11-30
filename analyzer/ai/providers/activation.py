@@ -542,11 +542,13 @@ def _owned_server():
     return session
 
 
-def start_locked_server(*, executable: Path, cache_root: Path, stdout_path: Path, stderr_path: Path):
+def start_locked_server(*, executable: Path, cache_root: Path, stdout_path: Path, stderr_path: Path,
+                        cpu_repack: bool = True):
     """Trusted local operator only; never exposed as a request-driven endpoint."""
     global _OWNED_SERVER
     _approved_sources()  # Approval before any startup or output-file effects.
     _need(_OWNED_SERVER is None, "OWNED_MODEL_SERVER_ALREADY_EXISTS")
+    _need(type(cpu_repack) is bool, "EXPLICIT_CPU_REPACK_BOOLEAN_REQUIRED")
     _need(os.name == "nt", "WINDOWS_HOST_ACTIVATION_REQUIRED")
     executable, cache = Path(executable), _canonical_cache(cache_root)
     _need(executable.is_absolute())
@@ -560,6 +562,10 @@ def start_locked_server(*, executable: Path, cache_root: Path, stdout_path: Path
     env = {**os.environ, "OLLAMA_MODELS": str(cache), "OLLAMA_HOST": "127.0.0.1:11434",
            "OLLAMA_NO_CLOUD": "1", "OLLAMA_NOPRUNE": "1",
            "OLLAMA_NUM_PARALLEL": "1", "OLLAMA_KEEP_ALIVE": "0"}
+    # Supported by this distribution's llama-server --help. Scope to the owned
+    # child tree only; no host environment mutation or alternate runtime.
+    env.pop("LLAMA_ARG_NO_REPACK", None)
+    env["LLAMA_ARG_REPACK"] = "1" if cpu_repack else "0"
     # Create-only logs inherit the trusted operator's protected parent directory.
     with stdout_path.open("xb") as out, stderr_path.open("xb") as err:
         process = subprocess.Popen([str(executable), "serve"], stdin=subprocess.DEVNULL,

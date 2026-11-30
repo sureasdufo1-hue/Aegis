@@ -79,6 +79,22 @@ def load(tmp_path, data):
     return load_gateway(path)
 
 
+@pytest.mark.parametrize("selection", ["omitted", True, False, None, 0, "false"])
+def test_model_repacking_is_operator_only_and_strict_boolean(tmp_path, selection):
+    data = configured(tmp_path, enabled=False)
+    data["owned_model"] = {"output_directory": str(tmp_path), "max_generate_requests": 2}
+    if selection != "omitted":
+        data["owned_model"]["cpu_repack"] = selection
+    if selection == "omitted" or type(selection) is bool:
+        selected = load(tmp_path, data)
+        assert selected["owned_model"]["cpu_repack"] is (True if selection == "omitted" else selection)
+        selected["audit"].close()
+    else:
+        with pytest.raises(ValueError):
+            load(tmp_path, data)
+        assert not (tmp_path / "audit.private.jsonl").exists()
+
+
 @pytest.mark.parametrize("off", ["omitted", "null"])
 def test_legacy_config_stays_model_and_hitl_disabled_without_creating_approval_file(tmp_path, off):
     data = configured(tmp_path, enabled=False)

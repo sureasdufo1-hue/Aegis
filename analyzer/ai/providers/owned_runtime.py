@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import shutil
+import socket
 import subprocess
 import threading
 import time
@@ -179,15 +180,15 @@ def _resources(directory, name):
 
 
 def _listeners():
-    rows = _powershell(
-        "$ErrorActionPreference='Stop';"
-        "$briefingRows=@(Get-NetTCPConnection -State Listen -LocalPort 11434 "
-        "-ErrorAction SilentlyContinue|Select-Object LocalAddress,LocalPort,OwningProcess);"
-        "[Console]::Write((ConvertTo-Json -InputObject $briefingRows -Compress))"
-    )
-    if type(rows) is not list or len(rows) > 16:
+    # Reuse the attestation's bounded IPv4+IPv6 IP Helper reader. Slow WMI/
+    # PowerShell startup must not make an already-stopped owned PID look alive.
+    from analyzer.ai.providers.activation import _Win32OwnerAPI
+
+    rows = _Win32OwnerAPI().listeners()
+    if type(rows) is not tuple or len(rows) > 16:
         raise RuntimeError("BOUNDED_LISTENER_OBSERVATION_REQUIRED")
-    return rows
+    return [{"LocalAddress": socket.inet_ntop(socket.AF_INET if family == 2 else socket.AF_INET6, address),
+             "LocalPort": port, "OwningProcess": pid} for family, address, port, pid in rows]
 
 
 def _locations():
@@ -201,7 +202,7 @@ def _locations():
             Path(values["cache-path-discovery-01.private.json"]["resolved_cache"]))
 
 
-def make_provider_session(output_dir: Path, *, max_generate_requests: int = 16):
+def make_provider_session(output_dir: Path, *, max_generate_requests: int = 16, cpu_repack: bool = True):
     """Return a CLI lifetime factory; construction performs no native action.
 
     Use max_generate_requests=1 for the single root-run validation. An explicit
@@ -209,7 +210,8 @@ def make_provider_session(output_dir: Path, *, max_generate_requests: int = 16):
     Do not install this factory itself as a request-time application callback.
     """
     if (not isinstance(output_dir, Path) or not output_dir.is_absolute() or
-            type(max_generate_requests) is not int or not 1 <= max_generate_requests <= 32):
+            type(max_generate_requests) is not int or not 1 <= max_generate_requests <= 32 or
+            type(cpu_repack) is not bool):
         raise ValueError("EXPLICIT_BOUNDED_CLI_SESSION_REQUIRED")
 
     @contextmanager
@@ -230,6 +232,7 @@ def make_provider_session(output_dir: Path, *, max_generate_requests: int = 16):
             "started_at_utc": datetime.now(UTC).isoformat(), "result": "BLOCKED",
             "generate_requests": 0, "additional_downloads": 0,
             "automatic_retries": 0, "max_generate_requests": max_generate_requests,
+            "cpu_repack_requested": cpu_repack,
         }
         budget = _GenerateBudget(max_generate_requests)
         pins = []
@@ -260,6 +263,7 @@ def make_provider_session(output_dir: Path, *, max_generate_requests: int = 16):
                     executable=executable, cache_root=cache,
                     stdout_path=directory / "owned-model-server.private.stdout.log",
                     stderr_path=directory / "owned-model-server.private.stderr.log",
+                    cpu_repack=cpu_repack,
                 )
             except BaseException:
                 # Existing activation records its Popen handle before closing
