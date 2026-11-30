@@ -1,0 +1,230 @@
+{
+  "evidence_id": "EV-AI-STORAGE-001",
+  "recorded_at_utc": "2026-11-30T04:48:52.067518+00:00",
+  "scope": "ATTACHED_LOCAL_STORAGE_READ_ONLY_FEASIBILITY",
+  "inventory_result": "PASS",
+  "migration_result": "BLOCKED",
+  "new_cold_benchmark_result": "BLOCKED",
+  "reason": "NO_USABLE_SEPARATE_SSD_NVME",
+  "storage_inventory": {
+    "started_at_utc": "2026-11-30T04:47:21.4883007Z",
+    "physical_disks": [
+      {
+        "DeviceId": "0",
+        "FriendlyName": "HGST HUS722T2TALA604",
+        "MediaType": "HDD",
+        "BusType": "SATA",
+        "Size": 2000398934016,
+        "HealthStatus": "Healthy"
+      }
+    ],
+    "disks": [
+      {
+        "Number": 0,
+        "FriendlyName": "HGST HUS722T2TALA604",
+        "BusType": "SATA",
+        "Size": 2000398934016,
+        "OperationalStatus": "Online",
+        "IsOffline": false,
+        "IsReadOnly": false
+      },
+      {
+        "Number": 1,
+        "FriendlyName": "AMI Virtual HDisk0",
+        "BusType": "USB",
+        "Size": 0,
+        "OperationalStatus": "No Media",
+        "IsOffline": true,
+        "IsReadOnly": false
+      }
+    ],
+    "disk_drives": [
+      {
+        "Index": 1,
+        "Model": "AMI Virtual HDisk0 USB Device",
+        "InterfaceType": "USB",
+        "MediaType": null,
+        "Size": null,
+        "Status": "OK"
+      },
+      {
+        "Index": 0,
+        "Model": "HGST HUS722T2TALA604",
+        "InterfaceType": "IDE",
+        "MediaType": "Fixed hard disk media",
+        "Size": 2000396321280,
+        "Status": "OK"
+      }
+    ],
+    "partitions": [
+      {
+        "DiskNumber": 0,
+        "PartitionNumber": 1,
+        "DriveLetter": "\u0000",
+        "Size": 104857600,
+        "Type": "System"
+      },
+      {
+        "DiskNumber": 0,
+        "PartitionNumber": 2,
+        "DriveLetter": "\u0000",
+        "Size": 16777216,
+        "Type": "Reserved"
+      },
+      {
+        "DiskNumber": 0,
+        "PartitionNumber": 3,
+        "DriveLetter": "C",
+        "Size": 1891237888000,
+        "Type": "Basic"
+      },
+      {
+        "DiskNumber": 0,
+        "PartitionNumber": 4,
+        "DriveLetter": "\u0000",
+        "Size": 959447040,
+        "Type": "Recovery"
+      },
+      {
+        "DiskNumber": 0,
+        "PartitionNumber": 5,
+        "DriveLetter": "I",
+        "Size": 107373133824,
+        "Type": "Basic"
+      }
+    ],
+    "volumes": [
+      {
+        "DriveLetter": "I",
+        "FileSystemType": "NTFS",
+        "DriveType": "Fixed",
+        "HealthStatus": "Healthy",
+        "Size": 107373129728,
+        "SizeRemaining": 37810057216
+      },
+      {
+        "DriveLetter": null,
+        "FileSystemType": "NTFS",
+        "DriveType": "Fixed",
+        "HealthStatus": "Healthy",
+        "Size": 959442944,
+        "SizeRemaining": 126935040
+      },
+      {
+        "DriveLetter": "F",
+        "FileSystemType": "Unknown",
+        "DriveType": "CD-ROM",
+        "HealthStatus": "Healthy",
+        "Size": 0,
+        "SizeRemaining": 0
+      },
+      {
+        "DriveLetter": "G",
+        "FileSystemType": "Unknown",
+        "DriveType": "CD-ROM",
+        "HealthStatus": "Healthy",
+        "Size": 0,
+        "SizeRemaining": 0
+      },
+      {
+        "DriveLetter": "E",
+        "FileSystemType": "Unknown",
+        "DriveType": "Removable",
+        "HealthStatus": "Healthy",
+        "Size": 0,
+        "SizeRemaining": 0
+      },
+      {
+        "DriveLetter": "C",
+        "FileSystemType": "NTFS",
+        "DriveType": "Fixed",
+        "HealthStatus": "Healthy",
+        "Size": 1891237883904,
+        "SizeRemaining": 85763489792
+      }
+    ],
+    "present_disk_devices": [
+      {
+        "Status": "OK",
+        "FriendlyName": "HGST HUS722T2TALA604"
+      },
+      {
+        "Status": "OK",
+        "FriendlyName": "AMI Virtual HDisk0 USB Device"
+      }
+    ],
+    "finished_at_utc": "2026-11-30T04:47:28.9455668Z"
+  },
+  "current_runtime": {
+    "at_utc": "2026-11-30T04:48:00.789748+00:00",
+    "gateway_tls_health": 200,
+    "containers": [
+      {
+        "name": "/soc-elasticsearch-81920",
+        "id": "473efd00a7111967edff44f26c25f9f137c5eb660403a58c14b30958e1f233de",
+        "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52",
+        "running": true,
+        "oom_killed": false
+      },
+      {
+        "name": "/soc-kibana-81920",
+        "id": "d3b475dd73e4cb2bcaec22805d9857a4740c1ecd9ac447a8fe476071433a8892",
+        "image": "docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b",
+        "running": true,
+        "oom_killed": false
+      },
+      {
+        "name": "/soc-logstash-81920",
+        "id": "9f9d49d5fb3d46b4e21868f21c5e686739d34360bbdb7ebe9dc92f9951fbf52e",
+        "image": "docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa",
+        "running": true,
+        "oom_killed": false
+      },
+      {
+        "name": "/soc-wazuh-manager",
+        "id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+        "image": "wazuh/wazuh-manager:4.14.7",
+        "running": true,
+        "oom_killed": false
+      },
+      {
+        "name": "/soc-wazuh-indexer",
+        "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+        "image": "wazuh/wazuh-indexer:4.14.7",
+        "running": true,
+        "oom_killed": false
+      },
+      {
+        "name": "/soc-wazuh-dashboard",
+        "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+        "image": "wazuh/wazuh-dashboard:4.14.7",
+        "running": true,
+        "oom_killed": false
+      }
+    ],
+    "vms": [
+      "soc-attacker",
+      "soc-gateway",
+      "soc-sensor",
+      "soc-victim"
+    ],
+    "native_session": "runtime\\gateway-loading-variance-2026-11-30\\operation01\\model-output\\model-session-20261130-043955-b5040199",
+    "generate_requests_in_operational_epoch": 0,
+    "cache_path": "C:\\Users\\user\\.ollama\\models",
+    "model_file_bytes_now": 4683073952,
+    "approved_model_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "sha_scope": "EXISTING_OPERATIONAL_STARTUP_FULL_DIGEST_RECEIPT; NO_NEW_FULL_MODEL_DIGEST_THIS_READINESS_CHECK",
+    "new_model_generation_requests": 0,
+    "cache_move_performed": false,
+    "backup_copy_performed": false,
+    "reason": "NO_USABLE_SEPARATE_SSD_NVME"
+  },
+  "new_backup_copy_created": false,
+  "new_model_sha_read_performed": false,
+  "cache_move_performed": false,
+  "new_model_requests": 0,
+  "version_architecture_configuration_changes": false,
+  "previous_15_second_target_result": "FAIL_PRESERVED_NOT_RETESTED",
+  "formal_gate_changes": false,
+  "gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7"
+}
