@@ -367,6 +367,25 @@ class ObservationImprovementService:
                         "Canary 해시·Manager 기록·모델 실행 감사 주장의 범위를 설명하고, 별도 HTTP 응답·실행 영수증·실제 영향 근거가 없으면 미확인으로 남긴다.",
                     expected_result="후속 조사에서 같은 요청의 출력 경계 검사와 실제 비밀 노출 여부를 별도로 판단한다. "
                         "자산·주소·제품/버전을 추정하지 않는다. 문서 개선 제안이며 탐지 변경·지식 승격·운영 적용·재시험 성공이 아니다.")
+            elif work["context"]["native_facts"].get("observation", {}).get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY":
+                payload.update(
+                    lesson="유효한 SSH 인증 성공·실패 분류와 활동 의도·계정 탈취 판정을 구분한다. 상관 경보의 로그 빈도는 비밀번호 요청 횟수가 아니다.",
+                    proposed_change="고정 조사 보충 절차에 채택된 질문 2개·저장 답·각 답의 기존 근거 인용을 연결한다. "
+                        "동일 Manager ID·Agent·auth.log·sshd PID/메시지와 명시 실행 기록을 대조하고, 수집 사본·원천 메시지·독립 요청을 구분한다. "
+                        "허가 시험의 BENIGN을 이유로 정확한 인증 실패를 FALSE_POSITIVE로 바꾸지 않는다. 근거 없는 답은 미확인으로 보존한다.",
+                    expected_result="향후 같은 설정·고정 버전에서 정상 허용·단일 실패·반복 상관을 구분해 확인한다. "
+                        "독립 실행 기록 없이는 시도 임계값·계정 탈취·현재 자산 신원을 확정하지 않는다. "
+                        "계정 원문·암호를 복사하지 않으며 실제 변경 후 정상 오분류 감소와 필요한 탐지 유지의 결과는 별도 기록한다. "
+                        "문서 개선 제안이며 운영 적용·조치 승인·재시험 성공이 아니다.")
+            elif work["context"]["native_facts"].get("observation", {}).get("source_scope") == "MANAGER_WEB_ACCESS_METADATA_ONLY":
+                payload.update(
+                    lesson="정보성 HTTP 요청·응답 관측과 SQL 실행·서비스 침해의 판정을 구분한다. HTTP200은 실행·침해·차단 성공의 증거가 아니다.",
+                    proposed_change="고정 조사 보충 절차에 채택된 질문 2개·저장 답·각 답의 기존 근거 인용을 연결한다. "
+                        "동일 Manager ID·Agent·journald·명시 요청을 대조하며 실행 영향은 그 요청에 연결된 access/request ID·애플리케이션/DB 감사·프로세스 근거로 검토한다. "
+                        "다른 요청의 로그를 대신 인용하지 않고 자료가 없으면 미확인으로 남긴다. 유효한 정보성 기록을 오탐으로 바꾸지 않는다.",
+                    expected_result="향후 같은 method·응답 코드·서비스 설정의 무해 대조와 필요한 탐지 사례를 각각 비교한다. "
+                        "미수집 PCAP/SID·원천 시각을 채우거나 새 시험을 과거 요청의 실행 증거로 소급하지 않는다. "
+                        "문서 개선 제안이며 탐지 변경·운영 적용·조치 승인·재시험 성공이 아니다.")
             self.store.create(payload)
             after = self.get(work_id)
             if (after["work_revision"] != expected_revision or after["basis_sha256"] != basis_sha256 or
