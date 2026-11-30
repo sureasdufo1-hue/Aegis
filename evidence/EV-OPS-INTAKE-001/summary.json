@@ -1,0 +1,92 @@
+{
+  "at_utc": "2026-11-30T10:08:19.312935+00:00",
+  "records": [
+    {
+      "case": "web",
+      "work_id": "2ec03aeb-2dfa-448b-9a6d-8d6ee8e726ae",
+      "revision": 2,
+      "manager_alert_id": "1796033270.119128",
+      "rule_id": "100130",
+      "source_origin": "NOT_VERIFIED",
+      "incident_verdict": "UNRESOLVED",
+      "analyst_assessment": "UNRESOLVED",
+      "report_sha256": "71831e5d570dc011583f3127f4b9aea6b463b3cb136724898e87eb57443259b4",
+      "report_bytes": 12322,
+      "browser_export": {
+        "sha256": "71831e5d570dc011583f3127f4b9aea6b463b3cb136724898e87eb57443259b4",
+        "bytes": 12322,
+        "api_exact_match": true,
+        "source_binding_status": "UNAVAILABLE",
+        "prior_report_preserved": true
+      }
+    },
+    {
+      "case": "auth",
+      "work_id": "6f139e8d-99fd-4486-887a-edf134651ca0",
+      "revision": 2,
+      "manager_alert_id": "1796033269.115958",
+      "rule_id": "5715",
+      "source_origin": "NOT_VERIFIED",
+      "incident_verdict": "UNRESOLVED",
+      "analyst_assessment": "UNRESOLVED",
+      "report_sha256": "4333e894ac3e7d223d2b09ebd272cbd4faa8f20d1b3167874fa8d4a7649f98c4",
+      "report_bytes": 12850,
+      "browser_export": {
+        "sha256": "4333e894ac3e7d223d2b09ebd272cbd4faa8f20d1b3167874fa8d4a7649f98c4",
+        "bytes": 12850,
+        "api_exact_match": true,
+        "source_binding_status": "UNAVAILABLE",
+        "prior_report_preserved": true
+      }
+    }
+  ],
+  "manager_source": {
+    "source": "MANAGER_ALERTS_LAST_128KIB",
+    "tail_bytes": 131072,
+    "selected": [
+      {
+        "manager_alert_id": "1796033269.115958",
+        "manager_timestamp": "2026-11-30T10:07:49.430+0000",
+        "rule_id": "5715",
+        "rule_level": 3,
+        "agent_id": "002",
+        "manager_line_sha256": "08a334cc2dbb4179665003741761fea4dec24f385af59ed5435b62a7c7d15e12",
+        "message_sha256": "c57630055ea1620c28d65399861e13a0925c1597d24e2393c86cf56f0052dfe9",
+        "exact_head_marker_present": false,
+        "auth_success_message_present": true
+      },
+      {
+        "manager_alert_id": "1796033270.119128",
+        "manager_timestamp": "2026-11-30T10:07:50.606+0000",
+        "rule_id": "100130",
+        "rule_level": 3,
+        "agent_id": "002",
+        "manager_line_sha256": "f96ec0fa80a7f55d2e7d723c938be327001de7b464a659dc87a295bee3ba4208",
+        "message_sha256": "929cedd6d42eb5944597affa6fa859f604f2843b18691877e230522dc2d4c90d",
+        "exact_head_marker_present": true,
+        "auth_success_message_present": false
+      }
+    ]
+  },
+  "scope": "TWO_CURRENT_MANAGER_EVENTS_TO_LOCAL_INVESTIGATION_ONLY",
+  "elk_status": "BLOCKED_STOPPED_AND_REVIEW_EXPIRED",
+  "current_indexer_same_document": "NOT_VERIFIED",
+  "journal": {
+    "before_records": 40,
+    "after_records": 44,
+    "prior_records_preserved": true,
+    "new_work_count": 2,
+    "new_timeline_count": 2
+  },
+  "model_calls": 0,
+  "security_response_actions": 0,
+  "rule_changes": 0,
+  "formal_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "verified_at_utc": "2026-11-30T10:10:29.865807+00:00",
+  "results": {
+    "wazuh_selected_current_receipt_to_work_report": "PASS",
+    "elk_indexing_and_kibana": "BLOCKED",
+    "host_compromise": "NOT_VERIFIED",
+    "full_collection_health": "NOT_VERIFIED"
+  }
+}
