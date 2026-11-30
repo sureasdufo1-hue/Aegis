@@ -12,6 +12,7 @@ import time
 from copy import deepcopy
 from datetime import datetime, timedelta
 from ipaddress import ip_address
+from itertools import permutations
 
 from analyzer.ai.context import WITHHELD_TEXT, bounded_analysis_text
 from analyzer.ai.dispatch_security import (
@@ -562,6 +563,43 @@ def _security_observation_questions(context):
             type(source.get("native_level")) is int and source["native_level"] == 3)
 
 
+def _bounded_security_question_pattern(anchors):
+    """Required semantic anchors in any order, within the existing length cap."""
+    budget = QUESTION_MAX_CHARS_V2 - sum(max(map(len, anchor.split("|"))) for anchor in anchors) - len("무엇인가요?")
+    gap, remainder = divmod(budget, len(anchors) + 1)
+    characters = r"[가-힣A-Za-z0-9 .,:/_()+-]"
+    branches = []
+    for order in permutations(anchors):
+        pieces = [rf"{characters}{{0,{gap}}}({anchor})" for anchor in order]
+        branches.append("".join(pieces) + rf"{characters}{{0,{gap + remainder}}}")
+    return "^(" + "|".join(branches) + r")(나요|까요|습니까|무엇인가요|어디인가요)\?$"
+
+
+def _security_context_question_pattern(context, references):
+    """Constrain the cited address role and reading purpose, not a sentence."""
+    first, _ = _choices(references)
+    fields = {row["observation_field"] for row in context["observation_grounding"]["candidate_link_targets"]
+              if row["reference_id"] in first}
+    anchors = [r"자료|기록|로그|정보|메타데이터", r"확인|대조|구분|구별|검토|결속|연결"]
+    if not fields:
+        return _bounded_security_question_pattern(anchors)
+    labels = {"src_ip": r"소스 IP|출발지 IP|source IP|src_ip",
+              "dst_ip": r"목적 IP|목적지 IP|대상 IP|destination IP|dst_ip",
+              "agent_ip": r"Agent 주소|에이전트 주소|agent_ip"}
+    _need(fields.issubset(labels), "OBSERVATION_GROUNDING_POLICY_INVALID")
+    roles = "|".join(labels[field] for field in sorted(fields))
+    return _bounded_security_question_pattern([roles, *anchors])
+
+
+def _security_evidence_question_pattern(references):
+    _, second = _choices(references)
+    anchors = [r"자료|기록|로그|정보|메타데이터", r"확인|대조|구분|구별|검토|결속|연결|비교"]
+    if any(ref.startswith("R") for ref in second):
+        # Historical/current separation is already mandatory after generation.
+        anchors = [r"과거|보존|이전|관련", r"현재|이번|O1|관측", r"차이|구분|구별|대조|비교", anchors[0]]
+    return _bounded_security_question_pattern(anchors)
+
+
 def _generation_contract(prepared):
     context, references = prepared["context"], prepared["references"]
     schema = _schema(references, context["unknowns"])
@@ -587,6 +625,8 @@ def _generation_contract(prepared):
             system = SECURITY_OBSERVATION_SYSTEM
             for key in ("context_question", "evidence_question"):
                 schema["properties"][key]["properties"]["question"]["pattern"] = SECURITY_QUESTION_PATTERN
+            schema["properties"]["context_question"]["properties"]["question"]["pattern"] = _security_context_question_pattern(context, references)
+            schema["properties"]["evidence_question"]["properties"]["question"]["pattern"] = _security_evidence_question_pattern(references)
         if context["selected_observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
             system = CANARY_BRIEFING_SYSTEM
             for key in ("context_question", "evidence_question"):

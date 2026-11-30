@@ -316,6 +316,13 @@ def test_generic_sensor_questions_use_natural_korean_without_losing_source_guard
         with pytest.raises(ObservationQuestionInvalid):
             _v2_question(invalid, first, prepared, slot="CONTEXT_QUESTION")
     if with_candidate:
+        pattern = schema["properties"]["context_question"]["properties"]["question"]["pattern"]
+        assert not re.fullmatch(pattern, "등록 자산 후보와 관측의 연결을 확인할 자료는 무엇인가요?")
+        assert not re.fullmatch(pattern, question.replace("목적 IP", "소스 IP"))
+        assert not re.fullmatch(pattern, "목적 IP와 등록 자산 후보의 연결을 확인하나요?")
+        assert not re.fullmatch(pattern, "목적 IP와 등록 자산 후보의 자료는 무엇인가요?")
+        assert not re.fullmatch(pattern, "확인할 자료 " * 12 + "목적 IP와 연결되나요?")
+        assert re.fullmatch(pattern, "등록 자산 후보를 확인할 자료는 이 관측의 목적 IP와 어떻게 연결되나요?")
         with pytest.raises(ObservationQuestionInvalid):
             _v2_question({**row, "question": question.replace("목적 IP", "소스 IP")}, first, prepared, slot="CONTEXT_QUESTION")
 

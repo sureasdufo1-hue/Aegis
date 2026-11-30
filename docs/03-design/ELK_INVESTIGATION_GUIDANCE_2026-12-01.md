@@ -8,6 +8,8 @@ validate_elk_native 계약을 만족하는 미검토 관측과 soc-wazuh-manager
 
 일반 관측의 한국어 질문 계약: 위의 정확한100100 조합과 기존 grounding V2에서만 자연스러운 단일 의문문을 허용한다. 질문 본문에 고정 근거 접두문이나 raw 필드 이름을 강제하지 않는다. 실제 참조 배열·등록 후보의 주소/필드 역할·허용 시각·원천 주장·조치 금지 검사는 그대로 수행한다. 복수 물음표와 설명문 뒤 질문을 붙이는 출력은 거부한다. 일반 규칙 안내를 관측 사실로 전이하지 않으며, schema 통과만으로 한국어 품질 PASS를 주지 않는다. system/schema는 기존 input SHA에 결속되므로 수정 전 초안과 검토를 새 입력의 채택으로 승계하지 않는다. 다른 웹·인증·Canary 계약은 변경하지 않는다.
 
+후속 역할 누락 수정: 같은 trusted `candidate_link_targets` 중 해당 질문이 인용하는 후보만 골라, 생성 schema의 context_question에도 실제 주소 필드의 자연어 역할을 요구한다. 목적 IP 후보라면 목적 IP/목적지 IP/대상 IP 등 기존 후행 검사가 인정하는 표현을 허용하며 문장 내 위치는 자유다. 후보가 없으면 역할을 새로 만들지 않는다. 다른 주소 역할·허위 주소·시각·명령을 거부하는 후행 검사는 그대로 유지한다. 참조·질문·모델·출력 필드는 추가하지 않고 schema와 검사 사이의 누락 기준만 정합화한다.
+
 안내의 근거 역할은 LOCAL_RULE_CATALOG_GUIDANCE_NOT_EVENT_CLASSIFICATION이다. 규칙 목록은 동작·서명·SID·인증 결과·실제 영향의 관측 증거가 아니다. 과거 판정/PCAP/Snort와 다른 요청을 합치지 않는다. 보존 metadata는 현재 reader가 만료돼도 조사에 쓸 수 있으며 source UNAVAILABLE·원천 NOT_VERIFIED·UNRESOLVED를 유지한다.
 
 후속 조사는 판정 대상→같은 요청의 실제 영향 근거→필요한 탐지를 유지하는 개선 검토로 이어진다. 질문은 O1 참고이며 새 실측 결과나 개선 후보 등록이 아니다. 재시험 기준은 PLANNING_ONLY/results_available=false다.
