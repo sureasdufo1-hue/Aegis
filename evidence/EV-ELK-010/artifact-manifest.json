@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-ELK-010",
+  "scope": "ONE_SELECTED_EXISTING_ES_ID_CREATE_DUPLICATE_BOUNDARY_ONLY",
+  "generated_at_utc": "2026-11-29T23:41:30.259828+00:00",
+  "result": "PASS",
+  "first_preflight_failure_preserved": true,
+  "first_document_exact_prefix_preserved": true,
+  "actual_http_requests": 3,
+  "reader_gets": 2,
+  "writer_create_attempts": 1,
+  "create_http_status": 409,
+  "error_type": "version_conflict_engine_exception",
+  "projected_source_and_es_versions_unchanged": true,
+  "allowed_leaf_fields": 23,
+  "returned_leaf_fields": 18,
+  "source_projection_canonical_sha256": "709dbc843ac70c03b59effd9f5fee748cd0497205eb5f08f368f5e6846f8e005",
+  "automatic_retries": 0,
+  "deletes": 0,
+  "role_or_credential_changes": 0,
+  "model_calls": 0,
+  "ssh_logins": 0,
+  "service_controls": 0,
+  "work_writes": 0,
+  "raw_content_included": false,
+  "credential_values_included": false,
+  "full_source_or_raw_payload_replay": false,
+  "process_memory_attestation": false,
+  "logstash_raw_reingestion_verified": false,
+  "logstash_bulk_409_verified": false,
+  "pq_or_offset_preservation_verified": false,
+  "global_zero_duplicates_verified": false,
+  "formal_gates_unchanged": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "artifacts": [
+    {
+      "path": "evidence/EV-ELK-010/metadata.md",
+      "visibility": "PUBLIC_METADATA",
+      "bytes": 7903,
+      "sha256": "b7b31e3f4763651a35eb1e915763c444c5cdaa8d02143f0a8567a99a93619099"
+    },
+    {
+      "name": "duplicate-create-boundary-01.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 1031,
+      "sha256": "0a38e0d493667c2d179cf56e6ac65a235856191c6b1f71cf83260cb9f3e9e4b6"
+    },
+    {
+      "name": "guard-byte-pin-reconciliation02.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 1000,
+      "sha256": "62ed0351b0eff47dda285a25d8c530935816d06c88f2c105ff85295013d98eca"
+    },
+    {
+      "name": "duplicate-create-boundary-02.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 3991,
+      "sha256": "0b40e1f8c69f76997b8a02704367d840760bb065d7e92c6cb3dfbc8ebc017d07"
+    },
+    {
+      "name": "duplicate-create-ev010-before-reconciliation.md",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 3051,
+      "sha256": "4608a435e9bc41adbca9dc6a1575a64cc95a2087f29419991c21223c7223c533"
+    }
+  ]
+}

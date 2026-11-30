@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-ELK-012",
+  "scope": "ONE_ARCHIVED_AS_OBSERVED_MANAGER_EVE_ELK_METADATA_LINK_ONLY",
+  "generated_at_utc": "2026-11-30T00:10:52.492166+00:00",
+  "current_result": "PASS",
+  "result_scope": "ATTEMPT03_SINGLE_SAME_HASH_RETAINED_RECORD_LINK_ONLY",
+  "attempts": [
+    {
+      "attempt": "01",
+      "result": "FAIL",
+      "native_commands": 3,
+      "reason": "GENERIC_INTERNAL_SELECTED_READ_UNAVAILABLE"
+    },
+    {
+      "attempt": "02",
+      "result": "FAIL",
+      "native_commands": 0,
+      "reason": "OLD_OPERATION_STOP_GUARD_TRUE"
+    },
+    {
+      "attempt": "03",
+      "result": "PASS",
+      "native_commands": 3,
+      "reason": "POST_HANDOFF_STANDALONE_RETAINED_LINK"
+    }
+  ],
+  "prior_failure_receipts_and_document_backups_preserved": true,
+  "old_session_resumed": false,
+  "elk_or_guard_started": false,
+  "original_network_run_status": "BLOCKED",
+  "recovered_mode": "ONLINE26",
+  "current_new_alert_claimed": false,
+  "archive": {
+    "name": "ossec-alerts-29.json.gz",
+    "compressed_bytes": 60634,
+    "read_scope": "GZIP_DECOMPRESSED_AT_MOST_ONE_MIB",
+    "decompressed_bytes": 925411,
+    "decompressed_eof_observed": true,
+    "selected_complete_lf_records": 1,
+    "whole_archive_sha256": null,
+    "hash_scope": "SELECTED_COMPLETE_LF_ONLY_NOT_ARCHIVE_FILE_HASH"
+  },
+  "selected_record": {
+    "manager_alert_id": "1795995717.492670",
+    "bytes": 3430,
+    "source_record_sha256": "6bb01718b37753e38edbad2dd129b8feecb1b7b4634d0b0bc2bb7cd320a2d834",
+    "derived_event_id": "fdae3f52898d08f731ce49620a89cd261e9788679e71257cc0cf1bb9a07d67eb",
+    "source_eve_lf_bytes": 1301,
+    "source_eve_lf_sha256": "bb83b546c70c8bcfea87e74d8219fd325f5c82419e137cece844f14e7809ca16",
+    "full_log_json_canonical_match": true,
+    "full_log_plus_lf_matches_source_eve": true,
+    "selected_typed_metadata_match": true
+  },
+  "collector_diagnostic": {
+    "native_python": [
+      3,
+      10,
+      20
+    ],
+    "original_native_iso_timestamp_guard_passed": false,
+    "reason_code": "NATIVE_ISO_TIMESTAMP_PARSE_REJECTED",
+    "exclusive_historical_cause_proven": false,
+    "source_timestamp_changed": false
+  },
+  "retained_elk_selection": {
+    "returned": 100,
+    "total": 104,
+    "complete_population_verified": false
+  },
+  "source_review": "NOT_VERIFIED",
+  "counts_as_accepted_alert": false,
+  "incident_verdict": "UNRESOLVED",
+  "es_or_console_api_queries": 0,
+  "ssh_logins": 0,
+  "service_controls": 0,
+  "role_or_credential_changes": 0,
+  "model_calls": 0,
+  "work_writes": 0,
+  "raw_content_exported": false,
+  "credential_values_included": false,
+  "formal_gates_unchanged": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "artifacts": [
+    {
+      "name": "metadata.md",
+      "visibility": "PUBLIC_METADATA",
+      "bytes": 13608,
+      "sha256": "0942de1cfa42441d7760012fd658216b760cc33b04600fb84a22a8e0b0c79c4b"
+    },
+    {
+      "name": "manager-event-link01.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 4342,
+      "sha256": "cb90f60e64779b51ebc17343c143ef4eabd073e692e7f9de120090d54b10e2d2"
+    },
+    {
+      "name": "manager-event-link02.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 865,
+      "sha256": "7afb060c6a1088d0679997f7642b19111170be145aaa783acaffafc4178a6f6b"
+    },
+    {
+      "name": "manager-event-link03.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 10615,
+      "sha256": "c3638e41c6e7df4ce538baf51c584e5dafa23fe66edc88a03441764cc9ed8714"
+    },
+    {
+      "name": "manager-event-link01-program.before.private.py",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 4454,
+      "sha256": "bf6a197a92bcdaa141e4047406f7651db2ada86da571cbbf9fea97694d8498c6"
+    },
+    {
+      "name": "manager-event-link03-program.private.py",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 6603,
+      "sha256": "c96fdd0293d989aa8e0b2cd1dc2b11727600c24dac28cce20c849ec64abb5c01"
+    },
+    {
+      "name": "ev012-before-cause-revision.private.md",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 5745,
+      "sha256": "67e02948c3e92bd42722694329481c1ae6983ed16055f0eaf7c6ebb5191835b4"
+    },
+    {
+      "name": "ev012-before-link03.private.md",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 8200,
+      "sha256": "d726ce73d6ab0368cd584f940fd1fc0222adf2093853975c6e1a04ef1ada1a86"
+    },
+    {
+      "name": "execution-result.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 15866,
+      "sha256": "99e4af800ab15f6a23b82c8e7c3ed43326ca80bc20edd4f1169a217a8f773b94"
+    },
+    {
+      "name": "elk-received-events01.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 311967,
+      "sha256": "cbcaa36dff6673a60d3e14449c92a7e89eff95b45e5bc65b4f2d8b6b6cd11b1d"
+    },
+    {
+      "name": "eve-append.bin",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 16065,
+      "sha256": "2fec0e110f8bc4bfb7521816cc37a90c8d3e201679c1114709ec6b46f990f1b5"
+    },
+    {
+      "name": "source-admission.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 10676,
+      "sha256": "50aa2e08d35bf8afb3b98afc44eb789b7236b038287afd2f9d8aff3b843752e2"
+    },
+    {
+      "name": "old-session-handoff.private.json",
+      "visibility": "PRIVATE_HASH_ONLY",
+      "bytes": 1042,
+      "sha256": "8f185d17833d7dd4975b85a92d7d06fcaa4aad431f7273eb9e529e4f9ab05e48"
+    }
+  ]
+}
