@@ -520,6 +520,27 @@
         if (data.status !== "CONNECTED" || !candidate || observationId !== null && !candidate.member_observation_ids.includes(observationId)) return;
         state.currentCorrelation = {candidate: candidateId, observation: observationId}; renderCurrentCorrelation();
     }
+    async function openCorrelationWorkRegistration(candidateId, observationId) {
+        if (state.view !== "overview" || state.scope !== "current" || assetImpactGuideHasUnsavedInput()) return;
+        const data = currentCorrelationInfo(), candidate = data.candidates.find(row => row.candidate_id === candidateId);
+        if (data.status !== "CONNECTED" || !candidate || !candidate.member_observation_ids.includes(observationId)) return;
+        const epoch = state.snapshotEpoch, subject = {subject_type: "observation", subject_id: observationId, origin: "unverified"};
+        await openWorkRegistration(subject);
+        const work = state.work, current = currentCorrelationInfo();
+        if (epoch !== state.snapshotEpoch || current.status !== "CONNECTED" ||
+            !current.candidates.some(row => row.candidate_id === candidateId && row.member_observation_ids.includes(observationId)) ||
+            work.error || !work.writable || work.context?.existing_work_id !== null ||
+            work.subject?.subject_id !== observationId || work.context?.source?.subject_id !== observationId || !work.createForm ||
+            assetImpactGuideHasUnsavedInput()) return;
+        const ids = [observationId, ...candidate.member_observation_ids.filter(id => id !== observationId)].slice(0, 8);
+        work.createForm.reason = `화면에서 선택한 미검토 상관 후보 ${candidateId}의 구성원 관측 한 건을 접수합니다. ` +
+            `원천 시각 ${candidate.source_time_start} ~ ${candidate.source_time_end}, 선언 출처 ${candidate.data_provenance}. ` +
+            "후보 선택에 대한 로컬 접수 메모이며 같은 공격·침해·원천 실측 승인을 뜻하지 않습니다.";
+        work.createForm.next_action = `비교 후보 ${candidateId}. 구성원 참조 ${candidate.member_observation_ids.length}개 중 ${ids.length}개: ${ids.join(", ")}. ` +
+            "다른 관측은 자동 접수하지 않았습니다. 필요하면 개별 근거를 확인한 뒤 등록 업무 타임라인에서 명시 비교하세요. 관계·침해는 미확인입니다.";
+        work.notice = "선택한 관측 한 건의 접수 메모를 준비했습니다. 작성자·사유를 검토한 뒤 별도로 저장하세요. 기존 업무는 변경하지 않습니다.";
+        renderInvestigationWork();
+    }
     function renderCurrentCorrelation() {
         const panel = byId("current-correlation-root"); if (!panel) return;
         panel.hidden = state.scope !== "current"; panel.replaceChildren(); if (panel.hidden) return;
@@ -567,7 +588,8 @@
                         fact("통신 주소", `${row.src_ip}:${row.src_port ?? "미제공"} → ${row.dst_ip}:${row.dst_port ?? "미제공"}`), fact("원천 규칙", `${row.rule_id} · SID ${row.sid ?? "미제공"} / rev ${row.rev ?? "미제공"}`),
                         fact("원천 Agent", `${row.agent_name} · ${row.agent_id}`)),
                     node("p", {className: "ed-caption", text: `${row.synthetic_marker_present ? "합성 표식 있음" : "합성 표식 미관찰 · 실측 미확인"} · ${row.unknown_marker_present ? "미확인 표식 있음" : "원천 미검토"} · 침해 UNRESOLVED`}),
-                    node("button", {type: "button", className: "ed-button", "data-work-register-observation": row.id, text: "이 관측의 미확인 조사 접수"})));
+                    node("button", {type: "button", className: "ed-button", "data-work-register-observation": row.id,
+                        "data-work-correlation-candidate": selected.candidate_id, text: "이 관측의 미확인 조사 접수"})));
             }
             panel.append(members);
         }
@@ -6292,6 +6314,7 @@
         }
         const workTarget = event.target.closest("[data-work-action], [data-work-register-case], [data-work-register-asset], [data-work-register-observation]");
         if (workTarget) {
+            if (workTarget.dataset.workCorrelationCandidate) { void openCorrelationWorkRegistration(workTarget.dataset.workCorrelationCandidate, workTarget.dataset.workRegisterObservation); return; }
             if (workTarget.dataset.workRegisterObservation) { void openWorkRegistration({subject_type: "observation", subject_id: workTarget.dataset.workRegisterObservation, origin: "unverified"}); return; }
             if (workTarget.dataset.workRegisterCase) { void openWorkRegistration({subject_type: "case", subject_id: workTarget.dataset.workRegisterCase, origin: "measured"}); return; }
             if (workTarget.dataset.workRegisterAsset) { void openWorkRegistration({subject_type: "asset", subject_id: workTarget.dataset.workRegisterAsset, origin: workTarget.dataset.workOrigin}); return; }
