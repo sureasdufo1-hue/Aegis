@@ -285,7 +285,12 @@ class WindowsLease:
 
 
 class Session:
-    def __init__(self, config, prepared, *, runner=None, readiness=None, resources=None, clock=None, monotonic=None, sleeper=None, lease=None):
+    def __init__(self, config, prepared, *, runner=None, readiness=None, resources=None, clock=None, monotonic=None, sleeper=None, lease=None, stop_file=None):
+        if stop_file is not None:
+            need(isinstance(stop_file, Path) and stop_file.is_absolute() and ".." not in stop_file.parts and
+                 stop_file.parent.is_dir() and not stop_file.parent.is_symlink() and
+                 not stop_file.exists() and not stop_file.is_symlink(), "STOP_SIGNAL_PATH_INVALID")
+        self.stop_file = stop_file
         self.config, self.prepared = config, prepared
         self.runner = runner
         self.resources, self.clock = resources or host_resources, clock or (lambda: datetime.now(UTC))
@@ -374,6 +379,12 @@ class Session:
         self.previous, self.previous_tick = now, tick
         if now >= self.deadline or tick - self.started_tick >= self.duration:
             return "DEADLINE_REACHED"
+        if self.stop_file is not None:
+            try:
+                if self.stop_file.exists() or self.stop_file.is_symlink():
+                    return "STOP_REQUESTED"
+            except OSError:
+                return "STOP_SIGNAL_UNAVAILABLE"
         return None
 
     def observe(self, *, initial=False):
@@ -462,7 +473,9 @@ class Session:
                     until = started_tick + (240 if name == NAMES[1] else 120)
                     barrier_reported = False
                     while True:
-                        need(self.time_reason() is None and self.monotonic() < until, "STARTUP_READINESS_UNAVAILABLE")
+                        reason = self.time_reason()
+                        need(reason is None, reason if reason in {"STOP_REQUESTED", "STOP_SIGNAL_UNAVAILABLE"} else "STARTUP_READINESS_UNAVAILABLE")
+                        need(self.monotonic() < until, "STARTUP_READINESS_UNAVAILABLE")
                         reason = self.guard_step()
                         need(reason is None, "STARTUP_DEADLINE_REACHED" if reason == "DEADLINE_REACHED" else reason or "STARTUP_UNAVAILABLE")
                         if self.failures:
@@ -487,7 +500,9 @@ class Session:
                             self.emit("STARTUP_PENDING", name=name,
                                 failure_code=error.code if isinstance(error, StartupPending) else "TRANSIENT_CONNECTION_OR_SERVICE_NOT_READY",
                                 exception_class=error.exception_class if isinstance(error, StartupPending) else "OSError")
-                        need(self.time_reason() is None and self.monotonic() < until, "STARTUP_READINESS_UNAVAILABLE")
+                        reason = self.time_reason()
+                        need(reason is None, reason if reason in {"STOP_REQUESTED", "STOP_SIGNAL_UNAVAILABLE"} else "STARTUP_READINESS_UNAVAILABLE")
+                        need(self.monotonic() < until, "STARTUP_READINESS_UNAVAILABLE")
                         self.sleep(2)
                 while True:
                     reason = self.guard_step()
@@ -514,6 +529,7 @@ def main(argv=None):
     parser.add_argument("mode", choices=("check", "run"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--expected-sha256", required=True)
+    parser.add_argument("--stop-file", type=Path, help="Optional absent absolute local signal for orderly owned-container shutdown")
     arguments = parser.parse_args(argv)
     try:
         config, prepared = load_config(arguments.config, arguments.expected_sha256)
@@ -521,9 +537,9 @@ def main(argv=None):
             result = {"scope": SCOPE, "status": "LOCAL_INPUTS_PINNED_ONLY", "docker_calls": 0, "runtime_verified": False}
         else:
             need(os.name == "nt", "WINDOWS_HOST_REQUIRED")
-            result = Session(config, prepared).run()
+            result = Session(config, prepared, stop_file=arguments.stop_file).run()
         print(json.dumps(result, ensure_ascii=False))
-        return 0 if result["status"] == "LOCAL_INPUTS_PINNED_ONLY" or result["status"] == "STOPPED" and result["reason"] == "DEADLINE_REACHED" else 2
+        return 0 if result["status"] == "LOCAL_INPUTS_PINNED_ONLY" or result["status"] == "STOPPED" and result["reason"] in {"DEADLINE_REACHED", "STOP_REQUESTED"} else 2
     except Exception:  # noqa: BLE001 - CLI must never print underlying private failures.
         print(json.dumps({"scope": SCOPE, "status": "BLOCKED", "reason": "ELK_SESSION_INPUT_OR_EXECUTION_UNAVAILABLE"}))
         return 2

@@ -525,3 +525,38 @@ def test_duplicate_receipt_does_not_overwrite_or_control_another_session(prepare
     with pytest.raises(FileExistsError):
         owned.run()
     assert path.read_bytes() == b"KEEP OLD FAILURE" and runner.calls == []
+
+
+def test_stop_signal_after_start_stops_same_three_in_reverse_and_records_reason(prepared, tmp_path):
+    signal = tmp_path / "operator.stop"
+    owned, runner, _ = session(prepared, stop_file=signal)
+    runner.on_start = lambda name: signal.write_text("stop") if name == module.NAMES[-1] else None
+    result = owned.run()
+    assert result["reason"] == "STOP_REQUESTED" and result["status"] == "STOPPED"
+    assert runner.starts == list(module.NAMES) and runner.stops == list(module.STOP_ORDER)
+    assert signal.read_text() == "stop"
+    rows = [json.loads(line) for line in (Path(prepared[0]["receipt_directory"]) / "session-events.private.jsonl").read_text().splitlines()]
+    assert rows[-1]["step"] == "ENDED" and rows[-1]["reason"] == "STOP_REQUESTED"
+
+
+def test_stop_during_es_warmup_does_not_start_other_services(prepared, tmp_path):
+    signal = tmp_path / "operator.stop"
+    owned, runner, _ = session(prepared, stop_file=signal)
+    runner.on_start = lambda _name: signal.write_text("stop")
+    result = owned.run()
+    assert result["reason"] == "STOP_REQUESTED"
+    assert runner.starts == [module.NAMES[0]] and runner.stops == [module.NAMES[0]]
+    assert all(row["observed_stopped"] for row in result["stops"])
+
+
+@pytest.mark.parametrize("kind", ["relative", "existing", "missing_parent"])
+def test_stop_path_rejected_before_native_calls(prepared, tmp_path, kind):
+    signal = tmp_path / "operator.stop"
+    if kind == "existing":
+        signal.write_text("keep")
+    elif kind == "relative":
+        signal = Path("operator.stop")
+    else:
+        signal = tmp_path / "absent-parent" / "operator.stop"
+    with pytest.raises(module.SessionUnavailable, match="STOP_SIGNAL_PATH_INVALID"):
+        session(prepared, stop_file=signal)

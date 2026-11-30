@@ -23,11 +23,13 @@ python scripts/run_elk_session.py run --config C:/operator-selected-private/elk/
 
 ES의 첫 인증 준비 조회는 `docker start` 반환 뒤 **host monotonic 최소60초**, 동일 ID의 **StartedAt 불변**, canonical Docker health **healthy**를 모두 만족한 뒤에만 한다. 그동안2초마다 기존 자원/기한/pin guard를 수행하고, 이 장벽도 기존 **전체120초 startup 상한 안**에 포함한다. Start/health는 별도 고정 inspect로 읽으며 immutable contract SHA에는 넣지 않는다. canonical health는 TLS401 응답 검사일 뿐 authenticated readiness가 아니므로 이후 ES version/green/license와 Kibana readiness를 그대로 확인한다. 401/403은 재시도하거나 완화하지 않는다.
 
-정상 기한 종료와3종의 실제 정지 관측이 모두 있는 `run`만 exit0이다. 조기 거부·자원/관측 실패·정지 미확인은 cleanup 관측과 별개로 exit2다. `STOPPED` 표시는 정지 결과이며 기동/TLS/수집 성공을 뜻하지 않는다. 원장 기록에는 원문 없이 고정 관측/정지 실패 코드만 남긴다.
+정상 기한 종료 또는 명시 파일 종료 요청과3종의 실제 정지 관측이 모두 있는 `run`만 exit0이다. 조기 거부·자원/관측 실패·정지 미확인은 cleanup 관측과 별개로 exit2다. `STOPPED` 표시는 정지 결과이며 기동/TLS/수집 성공을 뜻하지 않는다. 원장 기록에는 원문 없이 고정 관측/정지 실패 코드만 남긴다.
 
 ## 기한·중단·정지
 
 초기 RAM≥16GiB/C≥30GiB/I≥15GiB를 요구한다. 이후 RAM<5GiB·C<30GiB·I<15GiB·ES 데이터 **절대1GiB 초과**, UTC/monotonic 기한·시계 역행·입력/identity 변경에서 종료한다. 관측 실패는0으로 바꾸지 않으며 연속3회면 정지한다. 시작 대기 중에도 같은 자원/기한 관측을 수행한다. 평상시 표본은10초 간격에 명령 비용이 더해지며 엄격한 실시간 상한이나 volume quota가 아니다.
+
+선택적인 `--stop-file ABSOLUTE_ABSENT_PATH`는 기존 디렉터리의 아직 없는 절대경로를 받는다. 파일 내용은 읽지 않으며, 실행 후 해당 파일이 생기면 다음 관측에서 `STOP_REQUESTED`로 동일 정지 절차를 수행한다. 시작 대기 중에도 확인한다. 종료 시 파일을 생성하고 최종 `ENDED` 및3종 `observed_stopped=true`를 확인한다. 새 서비스·자동 연장·기한 변경은 없다. Windows 파이프 실행에서 Ctrl+C가 Python의 finally를 보장하지 않으므로 파일 종료를 권장한다. 옵션의 로컬 검사는 native 운용 인수를 대신하지 않는다.
 
 Ctrl+C·기동 실패·관측 중단에서 exact ID/계약을 재확인한 **Logstash→Kibana→ES**에 stop을 각 최대1회 요청한다. 확인할 수 없는 replacement는 정지하지 않고 `observed_stopped=false`로 남긴다. stop 명령과 후행 실제 정지 관측을 구분한다. 볼륨·PQ·sincedb·로그/FAIL·기존 Wazuh·VM·콘솔 구성을 삭제/변경하지 않는다. 콘솔의 reader/runtime 만료·기본 off 복귀는 별도 운영 절차다.
 
