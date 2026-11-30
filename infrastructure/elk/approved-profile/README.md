@@ -1,6 +1,8 @@
 # 실측 ELK SOC profile — 승인 범위와 운영 상태
 
-**IMPLEMENTATION IN PROGRESS · 마지막 관측은 운영 창 종료에 따른3서비스 정지.** [승인 ADR024](../../../docs/02-architecture/ADR-024-ELK-SOC-ACTIVATION.md)의 ELK3종8.19.20·30일 Trial과 [승인 ADR025](../../../docs/02-architecture/ADR-025-ELK-HOST-PUBLISHING.md)의 전용 bridge·localhost 게시를 사용한다. 기존8.17.3 Compose와 합치지 않으며 승인 VMware·Wazuh·IDS·모델은 유지한다.
+**IMPLEMENTATION IN PROGRESS.** 현재/후행 실행 상태와 유한 운영 기한은 [운영 기록](../../../docs/04-deployment/ELK_SOC_BOUNDED_OPERATION_2026-11-30.md)을 참조한다. [승인 ADR024](../../../docs/02-architecture/ADR-024-ELK-SOC-ACTIVATION.md)의 ELK3종8.19.20·30일 Trial과 [승인 ADR025](../../../docs/02-architecture/ADR-025-ELK-HOST-PUBLISHING.md)의 전용 bridge·localhost 게시를 사용한다. 기존8.17.3 Compose와 합치지 않으며 승인 VMware·Wazuh·IDS·모델은 유지한다.
+
+검토된 기존3종의 source 기반 유한 세션은 [표준 실행 안내](../../../docs/04-deployment/STANDARD_ELK_SESSION.md)를 따른다. 새 진입점은 준비 자료의 명시 pin과 foreground 기한·자원 감독만 제공하며 현재 operation01에 적용하지 않았다. 강제 process kill/호스트 종료에서 finally를 보장하거나 기존 private guard보다 강한 운영 보장을 주장하지 않는다. 아래 과거 실측 단락은 당시 범위로 보존한다.
 
 ## 마지막 실측의 범위
 

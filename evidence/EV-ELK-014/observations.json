@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "scope": "STANDARD_ELK_SESSION_NATIVE03_COMPLETED_NATIVE04_IMMUTABLE_STARTUP_SNAPSHOT_ONLY",
+  "result": "PASS",
+  "handoff": {
+    "started_at_utc": "2026-11-30T00:01:22.237983Z",
+    "finished_at_utc": "2026-11-30T00:01:49.808726Z",
+    "old_guard_exit_observed": true,
+    "old_guard_pid": 14172,
+    "same_three_stopped": true,
+    "deadline_extended": false,
+    "eight_hour_operation_completed": false
+  },
+  "cold_copies": {
+    "source_read_only": true,
+    "restore_executed": false,
+    "copies": [
+      {
+        "volume": "soc-es81920-validation-data",
+        "bytes": 5498880,
+        "sha256": "facf64a8a65976f95052eb817a86f889754cd846253493b8764bb9decb9abe1d"
+      },
+      {
+        "volume": "soc-kibana81920-data",
+        "bytes": 10240,
+        "sha256": "057ece7a1c389d04048e5c4209e2709e52b5816c53519611244afd9a9e51a3b3"
+      },
+      {
+        "volume": "soc-logstash81920-data",
+        "bytes": 67123200,
+        "sha256": "3708a1631f31d2c6a47ccd56d0b6318636623fd9de0a088cc9d4c4d980199733"
+      }
+    ]
+  },
+  "preparation": {
+    "source_pins": 8,
+    "private_pins": 15,
+    "container_contracts": 3,
+    "new_accounts_or_keys": 0,
+    "existing_credentials_changed": false,
+    "native_config_test_rerun_claimed": false,
+    "pre_handoff_readiness_not_new_session_readiness": true
+  },
+  "checks": {
+    "relative_config": {
+      "status": "BLOCKED",
+      "docker_calls": 0,
+      "observation_source": "ROOT_AGENT_REPORT"
+    },
+    "absolute_config": {
+      "status": "LOCAL_INPUTS_PINNED_ONLY",
+      "docker_calls": 0,
+      "observation_source": "ROOT_AGENT_REPORT"
+    }
+  },
+  "first_attempt": {
+    "result": "FAIL",
+    "source_sha256": "71d99b2bdcfcac1cf4591200725e13bb88c3f24ca4edaa11f7648b04a829d3d1",
+    "deadline_utc": "2026-11-30T00:06:41.374159Z",
+    "started_components": [
+      "soc-elasticsearch-81920"
+    ],
+    "es_started_at_utc": "2026-11-30T00:03:16.107660Z",
+    "ended_at_utc": "2026-11-30T00:03:22.765335Z",
+    "reason": "STARTUP_TLS_REJECTED",
+    "exact_tls_exception_class": null,
+    "all_three_ready": false,
+    "owned": true,
+    "cleanup_result": "PASS",
+    "all_three_observed_stopped": true,
+    "deadline_completion_accepted": false,
+    "pipeline_acceptance": "NOT_VERIFIED",
+    "session_event_bytes": 2621,
+    "session_event_sha256": "231f524f39ac54dfb419d5438162eabb771fe0521de59bb0405e253a89588423"
+  },
+  "followup_source": {
+    "source_sha256": "f5b7e92ef1273914591eef5c86e520006a74899af12ab45788759c1fcc5bb93b",
+    "transient_tls_classes": [
+      "SSLEOFError",
+      "SSLZeroReturnError"
+    ],
+    "certificate_or_general_ssl_rejection_preserved": true,
+    "diagnostic_scope": "FIXED_CODES_AND_ALLOWLISTED_EXCEPTION_CLASS_ONLY",
+    "raw_exception_message_saved": false,
+    "native_status": "FAIL",
+    "mock_tests_passed": 46,
+    "mock_test_seconds": 30.64,
+    "ruff_exit_code": 0,
+    "earlier_mock_38_and_fail_preserved": true,
+    "actual_first_failure_cause_established": false,
+    "native_failure_reason": "STARTUP_AUTHORIZATION_REJECTED"
+  },
+  "models_or_security_actions_created": 0,
+  "formal_gate_counts": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "public_raw_values_included": false,
+  "limitations": [
+    "First native startup failed; its exact TLS exception class was not recorded.",
+    "Typed EOF classification is a source change with mock proof, not proof that the first native failure was an EOF.",
+    "Safe owned stop is distinct from all-three READY, deadline completion or SOC pipeline acceptance.",
+    "Prior operation handoff is not eight-hour operation completion.",
+    "Private tar/credentials/source contents are excluded from public evidence.",
+    "Native03 deadline and actual final stop completion times differ; instantaneous stop was not claimed.",
+    "Native04 is an immutable initial snapshot only; its ongoing event file and credential contents were not read or pinned.",
+    "Native04 full remaining interval/final stop, original eight-hour completion, full health, losslessness and whole E2E are not accepted."
+  ],
+  "second_attempt": {
+    "source_sha256": "f5b7e92ef1273914591eef5c86e520006a74899af12ab45788759c1fcc5bb93b",
+    "result": "FAIL",
+    "observed_tls_exception_class": "SSLEOFError",
+    "then_failure_code": "STARTUP_AUTHORIZATION_REJECTED",
+    "then_exception_class": "HTTPError",
+    "authorization_rejected_at_utc": "2026-11-30T00:09:27.638579Z",
+    "all_three_safe_stopped_at_utc": "2026-11-30T00:09:37.311742Z",
+    "observation_source": "ROOT_AGENT_NATIVE_REPORT",
+    "wrong_password_proven": false,
+    "selected_startup_log_analysis_sha256": "3494447111b2728cce64684599c5d39297d3d167e1c95a74aa769342ba393f97",
+    "precise_security_shard_state": "NOT_VERIFIED"
+  },
+  "third_attempt": {
+    "source_sha256": "38e68f94d7a1ba3a0ca8817ce63aca9cc06a51fb6403724b06de653db62b0dda",
+    "status": "STOPPED",
+    "deadline_utc": "2026-11-30T00:25:30.153308Z",
+    "es_started_at_utc": "2026-11-30T00:21:49.011476Z",
+    "es_ready_at_utc": "2026-11-30T00:22:56.814250Z",
+    "readiness_progress_source": "ROOT_AGENT_NATIVE_REPORT",
+    "collector": {
+      "observed_at_utc": "2026-11-30T00:25:07.839889Z",
+      "http": 200,
+      "status": "AVAILABLE",
+      "running_components": 3,
+      "pipelines": [
+        {
+          "id": "wazuh-alert-metadata-ingress",
+          "in": 1,
+          "out": 1
+        },
+        {
+          "id": "wazuh-alert-metadata-sink",
+          "in": 1,
+          "out": 1
+        }
+      ],
+      "error_counts_status": "NOT_COLLECTED",
+      "bytes": 5424,
+      "sha256": "acedafcb34665017ce6c2b0f63fd09f94b089b3c250f381b2e3980630f97f043"
+    },
+    "deadline_completion": "PASS",
+    "post_stop": "PASS",
+    "mock_tests_passed": 52,
+    "mock_seconds": 60.68,
+    "ruff_exit_code": 0,
+    "immutable_contract_unchanged": true,
+    "result": "PASS",
+    "result_scope": "OWNED_BOUNDED_LIFECYCLE_ONLY",
+    "native_exit_code": 0,
+    "ended_at_utc": "2026-11-30T00:25:49.048240Z",
+    "reason": "DEADLINE_REACHED",
+    "stop_order": [
+      "logstash",
+      "kibana",
+      "elasticsearch"
+    ],
+    "all_three_observed_stopped": true,
+    "es_started_at_lifetime_utc": "2026-11-30T00:21:48.380729808Z",
+    "es_barrier_ready_at_utc": "2026-11-30T00:22:50.373389Z",
+    "es_barrier_elapsed_seconds": 61.362,
+    "es_health_scope": "CANONICAL_TLS_401_CHECK_NOT_AUTHENTICATED_READINESS",
+    "kibana_ready_at_utc": "2026-11-30T00:23:40.063628Z",
+    "logstash_process_ready_at_utc": "2026-11-30T00:23:44.896195Z",
+    "closed_events_bytes": 11756,
+    "closed_events_sha256": "f3ce8bf8b6876a1050f6fb1ca54a8fc733a864ad71049408365b2032f3c87d02",
+    "completion_summary_bytes": 1010,
+    "completion_summary_sha256": "f10d6fb08369d82955559882c282ec0b2bf870462bff027e6c6953907b093324",
+    "instantaneous_deadline_stop_claimed": false,
+    "full_ingestion_or_eight_hour_acceptance": false
+  },
+  "security_followup": {
+    "incident": "AGENT_RECEIPT_SELECTION_ERROR_EXPOSED_TWO_PASSWORDS_IN_TOOL_OUTPUT",
+    "runner_password_output_claimed": false,
+    "public_evidence_contains_password_values": false,
+    "rotation_status": "PASS",
+    "rotation_scope": "SAME_TWO_USERS_AND_ROLES_ONLY",
+    "started_at_utc": "2026-11-30T00:24:21.660854Z",
+    "finished_at_utc": "2026-11-30T00:24:22.867214Z",
+    "http_responses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      401,
+      401
+    ],
+    "new_accounts": 0,
+    "new_keys": 0,
+    "roles_changed": false,
+    "roles_before_equal_after": true,
+    "old_inputs_preserved": true,
+    "new_passwords_confirmed": true,
+    "old_passwords_rejected": true,
+    "receipt_bytes": 1384,
+    "receipt_sha256": "d3f5604b7685a264222da39d01ee21ed79a1ba024ff2bed14cecf798d0eeab34",
+    "other_files_in_credential_directory_read_by_document_author": false
+  },
+  "result_scope": "NATIVE03_OWNED_LIFECYCLE_AND_NATIVE04_STARTUP_SELECTED_IDENTITY_PRESERVATION_ONLY",
+  "first_two_startup_results_preserved": [
+    "FAIL",
+    "FAIL"
+  ],
+  "full_e2e_acceptance": "BLOCKED",
+  "fourth_attempt": {
+    "scope": "IMMUTABLE_STARTUP_AND_SELECTED_IDENTITY_PRESERVATION_ONLY",
+    "result": "PASS",
+    "source_sha256": "38e68f94d7a1ba3a0ca8817ce63aca9cc06a51fb6403724b06de653db62b0dda",
+    "observed_at_utc": "2026-11-30T00:30:01.567577Z",
+    "deadline_utc": "2026-11-30T07:03:12.265344Z",
+    "deadline_extended": false,
+    "same_three_ready": true,
+    "collector": {
+      "http": 200,
+      "status": "AVAILABLE",
+      "running_components": 3,
+      "pipeline_count": 2
+    },
+    "selected_preservation": {
+      "http": 200,
+      "selected_count": 16,
+      "returned_count": 16,
+      "preservation_pass": true,
+      "restricted_reader_exact_backing": true,
+      "admin_fallback": false,
+      "identity_and_source_sha_format_checked": true,
+      "not_unique_detections_or_accepted_alerts": true
+    },
+    "guard_process": {
+      "pid": 19924,
+      "started_at_kst": "2026-11-30T09:27:10.032648+09:00",
+      "observation_source": "ROOT_AGENT_WINDOWS_PROCESS_REPORT",
+      "permanent_running_status_claimed": false
+    },
+    "summary_bytes": 14637,
+    "summary_sha256": "95efb9f66b962af3f26084d76e3c0895caf8fbc26385c5d54f7eb2d550b0cf0f",
+    "startup_snapshot_bytes": 9928,
+    "startup_snapshot_sha256": "2744782625ed8d2a9170ce59e7e35951d7e8e271fee2c712829ce4727da87f07",
+    "cold_copy": {
+      "source_read_only": true,
+      "bytes": 5683200,
+      "sha256": "15fbb88047a9d6371c1eaa60815575071618e9543eb542ac0500eb3d10bb1b90",
+      "restore_executed": false
+    },
+    "current_credentials_or_preparation_contents_read": false,
+    "dynamic_events_read_or_pinned": false,
+    "full_session_completed": false,
+    "final_stop": "NOT_VERIFIED",
+    "initial_eight_hour_completion_accepted": false,
+    "source_review": "NOT_VERIFIED",
+    "counts_as_accepted_alert": false,
+    "incident_verdict": "UNRESOLVED",
+    "model_calls": 0
+  }
+}

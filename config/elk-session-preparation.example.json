@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "EXPLICIT_ELK_STARTUP_PREPARATION_ONLY",
+  "prepared_at_utc": "REPLACE_WITH_ACTUAL_PREPARATION_UTC",
+  "valid_until_utc": "REPLACE_WITH_EXPLICIT_REVIEW_END_UTC",
+  "source_pins": {
+    "infrastructure/elk/approved-profile/docker-compose.yml": "REPLACE_WITH_SHA256",
+    "infrastructure/elk/approved-profile/host-publishing.override.yml": "REPLACE_WITH_SHA256",
+    "infrastructure/elk/approved-profile/es-bootstrap-secret.sh": "REPLACE_WITH_SHA256",
+    "infrastructure/elk/approved-profile/config/logstash.yml": "REPLACE_WITH_SHA256",
+    "infrastructure/elk/approved-profile/config/pipelines.yml": "REPLACE_WITH_SHA256",
+    "infrastructure/elk/approved-profile/pipeline/wazuh.conf": "REPLACE_WITH_SHA256",
+    "infrastructure/elk/approved-profile/pipeline/wazuh_fragment.rb": "REPLACE_WITH_SHA256",
+    "infrastructure/elk/approved-profile/pipeline/metadata-sink.conf": "REPLACE_WITH_SHA256"
+  },
+  "private_pins": {
+    "es_config": {"path": "C:/operator-selected-private/elk/es/elasticsearch.yml", "sha256": "REPLACE_WITH_SHA256"},
+    "es_ca": {"path": "C:/operator-selected-private/elk/es/ca.crt", "sha256": "REPLACE_WITH_SHA256"},
+    "es_leaf": {"path": "C:/operator-selected-private/elk/es/tls.crt", "sha256": "REPLACE_WITH_SHA256"},
+    "es_leaf_key": {"path": "C:/operator-selected-private/elk/es/tls.key", "sha256": "REPLACE_WITH_SHA256"},
+    "es_bootstrap_password": {"path": "C:/operator-selected-private/elk/es-bootstrap.private", "sha256": "REPLACE_WITH_SHA256"},
+    "kibana_config": {"path": "C:/operator-selected-private/elk/kibana/kibana.yml", "sha256": "REPLACE_WITH_SHA256"},
+    "kibana_ca": {"path": "C:/operator-selected-private/elk/kibana/ca.crt", "sha256": "REPLACE_WITH_SHA256"},
+    "kibana_leaf": {"path": "C:/operator-selected-private/elk/kibana/tls.crt", "sha256": "REPLACE_WITH_SHA256"},
+    "kibana_leaf_key": {"path": "C:/operator-selected-private/elk/kibana/tls.key", "sha256": "REPLACE_WITH_SHA256"},
+    "kibana_keystore": {"path": "C:/operator-selected-private/elk/kibana/kibana.keystore", "sha256": "REPLACE_WITH_SHA256"},
+    "logstash_keystore": {"path": "C:/operator-selected-private/elk/logstash/logstash.keystore", "sha256": "REPLACE_WITH_SHA256"},
+    "logstash_ca": {"path": "C:/operator-selected-private/elk/logstash/es-ca.crt", "sha256": "REPLACE_WITH_SHA256"},
+    "ingest_profile": {"path": "C:/operator-selected-private/elk/wazuh_ingest_profile.json", "sha256": "REPLACE_WITH_SHA256"},
+    "es_readiness_credentials": {"path": "C:/operator-selected-private/elk/es-readiness.private.json", "sha256": "REPLACE_WITH_SHA256"},
+    "kibana_readiness_credentials": {"path": "C:/operator-selected-private/elk/kibana-readiness.private.json", "sha256": "REPLACE_WITH_SHA256"}
+  },
+  "containers": {
+    "soc-elasticsearch-81920": {"container_id": "REPLACE_WITH_EXISTING_64HEX_ID", "contract_sha256": "REPLACE_WITH_SELECTED_CONTRACT_SHA256"},
+    "soc-kibana-81920": {"container_id": "REPLACE_WITH_EXISTING_64HEX_ID", "contract_sha256": "REPLACE_WITH_SELECTED_CONTRACT_SHA256"},
+    "soc-logstash-81920": {"container_id": "REPLACE_WITH_EXISTING_64HEX_ID", "contract_sha256": "REPLACE_WITH_SELECTED_CONTRACT_SHA256"}
+  },
+  "native_logstash_config_receipt": {
+    "path": "C:/operator-selected-private/elk/native-config-test.private.json",
+    "sha256": "REPLACE_WITH_REVIEWED_RECEIPT_SHA256"
+  }
+}

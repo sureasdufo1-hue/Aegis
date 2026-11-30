@@ -1,6 +1,8 @@
 # 🛡️ Aegis SOC Detection & Monitoring Lab
 ### Dual-IDS (Suricata 8 & Snort 3), Wazuh SIEM, VMware Workstation 3-Zone Lab & AI-Assisted Investigation
 
+> **ELK 표준 실행·웹 조사 연결 (2026-11-30):** [표준 실행기](docs/04-deployment/STANDARD_ELK_SESSION.md)의 실제 기동·기한 종료와 [최신 웹 경보의 조사·보고서 연결](docs/04-deployment/ELK_WEB_INVESTIGATION_EXECUTION_2026-11-30.md)을 확인했습니다. 원복 실패를 복구 성공으로 덮은 판정은 [BLOCKED로 정정](docs/04-deployment/ELK_RESTORE_AND_RESULT_CORRECTION_2026-11-30.md)했고 이전 FAIL을 보존했습니다. 후행 운영 기한은 당일16:03 KST로 유지하며, 원천 NOT_VERIFIED·침해 UNRESOLVED·정식10 PASS/4 BLOCKED는 그대로입니다. 아래 항목은 이전 시점의 기록입니다.
+
 > **ELK 실시간 화면·조사 연결 (2026-11-30):** 새 정상 인증5문서가 Kibana의60초 자동 갱신에 반영되고, 수집기 누계·기존 조사·보고서로 이어지는 것을 확인했습니다([운영 기록](docs/04-deployment/ELK_SOC_BOUNDED_OPERATION_2026-11-30.md)·[조사 근거](evidence/EV-ELK-006/metadata.md)). 당일 운영 세션 기한은16:03:12 KST이며 자원 중단 한도를 적용합니다. 원천 NOT_VERIFIED·침해 UNRESOLVED·정식10/4를 유지하고, 무해 IDS 사례·선택 재시작 보존 범위는 후속 확인 중입니다. 아래11월29일 항목은 당시 실행 이력입니다.
 
 > **ELK 첫 실측 연결 (2026-11-29):** 승인8.19.20 3종과 전용 bridge를 적용해 Manager 경보5개→Logstash→ES의 SHA·ID·시각·원 규칙 일치, 제한 reader/FLS, Kibana8객체를 확인했습니다([실행](docs/04-deployment/ELK_SOC_ACTIVATION_EXECUTION_2026-11-29.md)·[ELK001](evidence/EV-ELK-001/metadata.md)). 초기 관측 종료로 새3서비스는 정지했고 볼륨은 보존했습니다. source NOT_VERIFIED·침해 UNRESOLVED·이전 FAIL·정식10/4를 유지하며 실제 화면·업무 접수·지속 운영은 미인수입니다.
