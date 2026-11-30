@@ -12,7 +12,6 @@ import time
 from copy import deepcopy
 from datetime import datetime, timedelta
 from ipaddress import ip_address
-from itertools import permutations
 
 from analyzer.ai.context import WITHHELD_TEXT, bounded_analysis_text
 from analyzer.ai.dispatch_security import (
@@ -111,9 +110,9 @@ context_question과 evidence_question은 서로 다른 읽기 전용 조사 질�
 물음표는 문장 마지막에 한 번만 쓴다. 설명문, 명령문, 여러 질문을 이어 쓰지 않는다. reason은 조사 목적을 짧은 한국어 한 문장으로 쓴다.
 자료 또는 기록을 무엇과 대조할지 묻는다. 문장 안에 근거 ID나 필드 이름을 기계적으로 끼우거나 정해진 접두문을 붙이지 않는다.
 evidence_refs에는 question_reference_contract가 지정한 ID 배열을 그대로 넣는다. 질문 본문과 reason에 그 밖의 ID·주소·시각을 만들지 않는다.
-context_question은 등록 자산 후보와 O1의 연결을 확인할 자료를 묻는다. 후보가 있으면 candidate_link_targets의 소스 IP·목적 IP·Agent 주소 역할을 정확하게 표현한다.
-예를 들어 목적 IP 후보라면 목적 IP와 등록 자산 후보의 연결을 확인할 자료는 무엇인가요?처럼 묻는다. 후보가 없으면 O1 원천 기록을 확인할 자료를 묻는다.
-evidence_question은 제공된 보조 근거의 역할을 따른다. 과거 사례라면 과거 사례와 이번 관측을 구분할 기록은 무엇인가요?처럼 묻는다.
+각 질문의 target_id는 question_targets에 제공된 해당 슬롯의 ID만 선택한다. 대상의 역할·주소·근거는 앱이 질문 옆에 따로 표시한다.
+context_question은 선택한 대상의 연결이나 원천을 확인할 자료를 묻는다. evidence_question은 선택한 보조 자료와 현재 관측을 대조할 질문을 쓴다.
+질문에 대상 ID, 자산 이름, 필드 이름이나 역할 설명을 반복하지 않는다. 자연스러운 문장으로 무엇을 확인할지 직접 묻는다.
 수집 시점 자료라면 수집 시점과 사건 시점의 차이를 대조한다. 공개 목록이라면 공개 등재와 현재 자산 영향을 구분한다.
 로컬 investigation_guidance는 조사 안내이며 관측 사실이 아니다. 규칙100100은 여러 IDS 경보의 일반 수신 분류다. UA·SQL·실제 스캐너 실행·정찰·침해를 단정하지 않는다.
 주소는 metadata 필드이며 요청자·클라이언트·서버 역할을 확정하지 않는다. 원문·PCAP·SID·서명·발생 시각은 미제공이며 직접 읽었다고 쓰지 않는다.
@@ -136,7 +135,7 @@ Agent, IP, 자산, 공격자 신원은 제공되지 않았다. 이를 추측하�
 한글과 영문, 숫자, 공백 및 스키마가 허용한 문장부호만 사용한다."""
 _TEXT_CHARSET_V2 = r"[가-힣A-Za-z0-9 .,:?/_()+-]*"
 QUESTION_DIAGNOSTIC_REASONS = frozenset({
-    "QUESTION_SHAPE_INVALID", "QUESTION_TEXT_INVALID", "REASON_TEXT_INVALID", "EVIDENCE_BINDING_INVALID",
+    "TARGET_BINDING_INVALID", "QUESTION_SHAPE_INVALID", "QUESTION_TEXT_INVALID", "REASON_TEXT_INVALID", "EVIDENCE_BINDING_INVALID",
     "QUESTION_WHITESPACE_INVALID", "QUESTION_ENDING_INVALID", "READ_MATERIAL_MISSING", "QUERY_VERB_MISSING",
     "FORMAL_ORDER_INVALID", "UNREFERENCED_ALIAS", "ACTION_REQUEST_FORBIDDEN", "CANDIDATE_ROLE_INVALID",
     "CANDIDATE_ADDRESS_INVALID", "EVIDENCE_ROLE_INVALID", "ADDRESS_NOT_PROVIDED", "TIME_NOT_PROVIDED_OR_ROLE_INVALID",
@@ -563,41 +562,42 @@ def _security_observation_questions(context):
             type(source.get("native_level")) is int and source["native_level"] == 3)
 
 
-def _bounded_security_question_pattern(anchors):
-    """Required semantic anchors in any order, within the existing length cap."""
-    budget = QUESTION_MAX_CHARS_V2 - sum(max(map(len, anchor.split("|"))) for anchor in anchors) - len("무엇인가요?")
-    gap, remainder = divmod(budget, len(anchors) + 1)
-    characters = r"[가-힣A-Za-z0-9 .,:/_()+-]"
-    branches = []
-    for order in permutations(anchors):
-        pieces = [rf"{characters}{{0,{gap}}}({anchor})" for anchor in order]
-        branches.append("".join(pieces) + rf"{characters}{{0,{gap + remainder}}}")
-    return "^(" + "|".join(branches) + r")(나요|까요|습니까|무엇인가요|어디인가요)\?$"
+def _security_question_targets(prepared):
+    """Finite source-bound choices; the model cannot author target facts."""
+    context, references = prepared["context"], prepared["references"]
+    if not _security_observation_questions(context) or context.get("observation_grounding", {}).get("policy") != OBS_SOURCE_GROUNDING_V2:
+        return None
+    first, second = _choices(references)
+    hashes = {ref["id"]: ref["sha256"] for ref in references}
+    def target(identifier, label, role, refs, field=None, address=None):
+        return {"id": identifier, "label": label, "role": role, "field": field, "address": address,
+                "source_sha256": hashes["O1"], "reference_sha256s": {ref: hashes[ref] for ref in refs}}
+    candidates = [row for row in context["observation_grounding"]["candidate_link_targets"] if row["reference_id"] in first]
+    labels = {"src_ip": "출발지 주소", "dst_ip": "목적지 주소", "agent_ip": "Agent 주소"}
+    current = [target(f"C{index}", labels[row["observation_field"]] + "와 등록 자산의 연결 후보 · 현재 신원 미확인",
+                      "REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY", first, row["observation_field"], row["address"])
+               for index, row in enumerate(candidates, 1)]
+    if not current:
+        current = [target("C1", "현재 관측의 원천 자료 · 분류 및 침해 미확인", "SOURCE_OBSERVATION_NOT_VERIFIED", first)]
+    historical = any(ref.startswith("R") for ref in second)
+    label = "과거 사례와 현재 관측의 대조 · 동일 사건 미확인" if historical else "보조 근거와 현재 관측의 대조 · 결론 미확인"
+    role = "HISTORICAL_REFERENCE_NOT_CURRENT_FACT" if historical else "SUPPORTING_REFERENCE_NOT_VERDICT"
+    return {"context_question": current, "evidence_question": [target("E1", label, role, second)]}
 
 
-def _security_context_question_pattern(context, references):
-    """Constrain the cited address role and reading purpose, not a sentence."""
-    first, _ = _choices(references)
-    fields = {row["observation_field"] for row in context["observation_grounding"]["candidate_link_targets"]
-              if row["reference_id"] in first}
-    anchors = [r"자료|기록|로그|정보|메타데이터", r"확인|대조|구분|구별|검토|결속|연결"]
-    if not fields:
-        return _bounded_security_question_pattern(anchors)
-    labels = {"src_ip": r"소스 IP|출발지 IP|source IP|src_ip",
-              "dst_ip": r"목적 IP|목적지 IP|대상 IP|destination IP|dst_ip",
-              "agent_ip": r"Agent 주소|에이전트 주소|agent_ip"}
-    _need(fields.issubset(labels), "OBSERVATION_GROUNDING_POLICY_INVALID")
-    roles = "|".join(labels[field] for field in sorted(fields))
-    return _bounded_security_question_pattern([roles, *anchors])
-
-
-def _security_evidence_question_pattern(references):
-    _, second = _choices(references)
-    anchors = [r"자료|기록|로그|정보|메타데이터", r"확인|대조|구분|구별|검토|결속|연결|비교"]
-    if any(ref.startswith("R") for ref in second):
-        # Historical/current separation is already mandatory after generation.
-        anchors = [r"과거|보존|이전|관련", r"현재|이번|O1|관측", r"차이|구분|구별|대조|비교", anchors[0]]
-    return _bounded_security_question_pattern(anchors)
+def _project_target_questions(original, prepared):
+    choices = _security_question_targets(prepared)
+    if choices is None:
+        return [original["context_question"], original["evidence_question"]]
+    result = []
+    for slot in ("context_question", "evidence_question"):
+        row = original[slot]
+        _need(type(row) is dict and set(row) == {"target_id", "question", "reason", "evidence_refs"},
+              "OBSERVATION_QUESTION_TARGET_INVALID")
+        selected = [target for target in choices[slot] if target["id"] == row["target_id"]]
+        _need(len(selected) == 1, "OBSERVATION_QUESTION_TARGET_INVALID")
+        result.append({key: value for key, value in row.items() if key != "target_id"} | {"target": deepcopy(selected[0])})
+    return result
 
 
 def _generation_contract(prepared):
@@ -625,8 +625,10 @@ def _generation_contract(prepared):
             system = SECURITY_OBSERVATION_SYSTEM
             for key in ("context_question", "evidence_question"):
                 schema["properties"][key]["properties"]["question"]["pattern"] = SECURITY_QUESTION_PATTERN
-            schema["properties"]["context_question"]["properties"]["question"]["pattern"] = _security_context_question_pattern(context, references)
-            schema["properties"]["evidence_question"]["properties"]["question"]["pattern"] = _security_evidence_question_pattern(references)
+            for key, targets in _security_question_targets(prepared).items():
+                question_schema = schema["properties"][key]
+                question_schema["properties"]["target_id"] = {"type": "string", "enum": [target["id"] for target in targets]}
+                question_schema["required"].append("target_id")
         if context["selected_observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
             system = CANARY_BRIEFING_SYSTEM
             for key in ("context_question", "evidence_question"):
@@ -650,11 +652,13 @@ def _generation_contract(prepared):
 
 def _prepared_sha256(prepared):
     system, schema = _generation_contract(prepared)
+    targets = _security_question_targets(prepared)
     return _sha({"prepared": {key: value for key, value in prepared.items() if key != "input_sha256"},
+                 **({"question_targets": targets} if targets is not None else {}),
                  "system": system, "schema": schema})
 
 
-def _auth_candidate_question(question, reason, targets, *, v2_details=False):
+def _auth_candidate_question(question, reason, targets, *, v2_details=False, selected_target=False):
     text = question + " " + reason
     roles = {
         "agent_ip": r"(?i:agent(?:_ip)?)(?![A-Za-z0-9_])|에이전트",
@@ -665,7 +669,7 @@ def _auth_candidate_question(question, reason, targets, *, v2_details=False):
     mentioned_roles = {role for role, pattern in roles.items() if re.search(pattern, text)}
     question_roles = {role for role, pattern in roles.items() if re.search(pattern, question)}
     if v2_details:
-        _need(question_roles, "OBSERVATION_V2_CANDIDATE_FIELD_ROLE_MISSING")
+        _need(selected_target or question_roles, "OBSERVATION_V2_CANDIDATE_FIELD_ROLE_MISSING")
         _need(mentioned_roles.issubset(allowed_roles), "OBSERVATION_V2_CANDIDATE_FIELD_ROLE_CONFLICT")
     else:
         _need(question_roles and mentioned_roles.issubset(allowed_roles), "OBSERVATION_AUTH_CANDIDATE_ROLE_INVALID")
@@ -680,7 +684,8 @@ def _auth_candidate_question(question, reason, targets, *, v2_details=False):
         _need(normalized in addresses, "OBSERVATION_AUTH_CANDIDATE_ADDRESS_INVALID")
 
 
-def _auth_question(row, required, *, context_question, candidate_targets, role_aware_context=False, canary=False):
+def _auth_question(row, required, *, context_question, candidate_targets, role_aware_context=False, canary=False,
+                   selected_target=False):
     question, reason = row["question"], row["reason"]
     combined = question + " " + reason
     aliases = set(re.findall(r"(?<![A-Za-z0-9_])[A-Z][1-9][0-9]?(?![A-Za-z0-9_])", combined))
@@ -703,7 +708,8 @@ def _auth_question(row, required, *, context_question, candidate_targets, role_a
         else:
             _need("등록" in combined and re.search(r"주소|자산", combined) and re.search(r"후보|연결", combined),
                   "OBSERVATION_AUTH_QUESTION_ROLE_INVALID")
-        _auth_candidate_question(question, reason, candidate_targets, v2_details=role_aware_context)
+        _auth_candidate_question(question, reason, candidate_targets, v2_details=role_aware_context,
+                                 selected_target=selected_target)
     elif not context_question and "H1" in required:
         comparisons = r"구별|구분|차이|연결|대조|확인|비교" if role_aware_context else r"구별|구분|차이|연결|대조|확인"
         _need("수집" in combined and re.search(r"사건|발생", combined) and re.search(r"시점|시각|시간", combined) and
@@ -827,9 +833,14 @@ def _observation_question(row, required, prepared, *, context_question):
     targets = grounding["candidate_link_targets"]
     if grounding["policy"] == OBS_SOURCE_GROUNDING_V2:
         targets = [row for row in targets if row["reference_id"] in required]
+    selected_target = row.get("target")
+    if selected_target and context_question:
+        targets = [target for target in targets if target["observation_field"] == selected_target["field"] and
+                   target["address"] == selected_target["address"]]
     _auth_question(row, required, context_question=context_question,
                    candidate_targets=targets,
                    role_aware_context=grounding["policy"] == OBS_SOURCE_GROUNDING_V2,
+                   selected_target=bool(selected_target),
                    canary=prepared["context"]["selected_observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY")
     source = prepared["context"]["selected_observation"]
     combined = row["question"] + " " + row["reason"]
@@ -863,7 +874,7 @@ def _observation_question(row, required, prepared, *, context_question):
     # request action, a packet read, or an endpoint role absent from metadata.
     _need(not _HTTP_REQUEST_ASSERTION.search(combined), "OBSERVATION_GROUNDING_QUESTION_CLAIM_INVALID")
     if not context_question:
-        if any(ref.startswith("R") for ref in required):
+        if any(ref.startswith("R") for ref in required) and not selected_target:
             _need(re.search(r"과거|보존|이전|관련", combined) and re.search(r"현재|이번|O1|관측", combined) and
                   re.search(r"차이|구분|구별|대조|비교", combined), "OBSERVATION_GROUNDING_QUESTION_ROLE_INVALID")
         elif any(ref.startswith("D") for ref in required):
@@ -895,7 +906,12 @@ def _v2_question(row, required, prepared, *, slot):
         require(not re.search(r"[\u3400-\u9fff\u3040-\u30ff]", value), field + "_FOREIGN_SCRIPT_INVALID")
         require(re.fullmatch(_TEXT_CHARSET_V2, value), field + "_CHARSET_INVALID")
         require(_korean(value, 6, maximum), field + "_SANITIZER_REJECTED")
-    require(type(row) is dict and set(row) == {"question", "reason", "evidence_refs"}, "QUESTION_SHAPE_INVALID")
+    choices = _security_question_targets(prepared)
+    expected_keys = {"question", "reason", "evidence_refs"} | ({"target"} if choices else set())
+    require(type(row) is dict and set(row) == expected_keys, "QUESTION_SHAPE_INVALID")
+    if choices:
+        key = "context_question" if slot == "CONTEXT_QUESTION" else "evidence_question"
+        require(row["target"] in choices[key], "TARGET_BINDING_INVALID")
     require(type(row["question"]) is str, "QUESTION_TEXT_INVALID")
     require(row["question"] == row["question"].strip(), "QUESTION_WHITESPACE_INVALID")
     text(row["question"], "QUESTION", QUESTION_MAX_CHARS_V2)
@@ -1052,6 +1068,12 @@ def _generation_payload(prepared, model_name):
                 "unknowns": grounding["unknown_choices"]}
     else:
         prompt = context
+    targets = _security_question_targets(prepared)
+    if targets is not None:
+        # Hashes remain in the prepared contract; only bounded source-derived
+        # target labels/roles go to the model. Selection is projected unchanged.
+        prompt["question_targets"] = {slot: [{key: value for key, value in target.items()
+            if key not in {"source_sha256", "reference_sha256s"}} for target in rows] for slot, rows in targets.items()}
     if context["selected_observation"].get("source_scope") == "ELK_WAZUH_ALERT_METADATA_ONLY":
         system += "\nO1은 ELK metadata 사본이다. Manager 기록·ELK 수신 시각과 미제공 네트워크 발생시각을 구분한다. investigation_guidance는 규칙 목록에 맞춘 참고 질문이며 관측 사실·인증 결과·침해 판정이 아니다. 기존 인용·질문 계약을 유지한다."
         if "investigation_guidance" in context:
@@ -1127,7 +1149,7 @@ def generate_observation_briefing(provider, prepared):
             summary, unknowns = summaries[summary], [missing[key] for key in unknowns]
         briefing = validate_observation_briefing({"summary": summary,
             "summary_refs": original["summary"]["evidence_refs"],
-            "questions": [original["context_question"], original["evidence_question"]], "unknowns": unknowns}, prepared)
+            "questions": _project_target_questions(original, prepared), "unknowns": unknowns}, prepared)
         return {"briefing": briefing, "raw_output": native["response"], "native_response": native,
                 "model_info": {"provider": provider.provider_name, "model_name": provider.model_name,
                     "model_executed": True, "is_mock": False, "model_identity_verified": True,

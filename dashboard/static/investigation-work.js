@@ -228,6 +228,7 @@
             const response = model.questionResponses?.[question.question_id] || question;
             const row = node("article", "iw-question"), fields = node("fieldset", "iw-question-fields");
             fields.disabled = !writable;
+            if (question.target) row.append(node("p", "iw-caption", `조사 대상: ${question.target.label}${question.target.field ? ` · ${question.target.field} = ${question.target.address}` : ""}`));
             row.append(node("h4", "", `${index + 1}. ${question.question}`), node("p", "iw-question-reason", question.reason));
             row.append(node("p", "iw-caption", question.evidence_refs.length ?
                 `브리핑 근거: ${question.evidence_refs.join(", ")} · 원 사건 AI 근거에서 확인하세요.` : "이 질문에 연결된 브리핑 근거는 없습니다."));

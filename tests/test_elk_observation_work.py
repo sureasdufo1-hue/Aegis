@@ -276,13 +276,16 @@ def test_generic_sensor_guidance_is_not_a_ua_or_attack_classification(reader):
 def test_generic_sensor_questions_use_natural_korean_without_losing_source_guards(reader, tmp_path, with_candidate):
     import re
 
-    from test_observation_intelligence import asset
+    from test_observation_intelligence import asset, case
 
     from analyzer.ai.observation_briefing import (
         OBS_SOURCE_GROUNDING_V2,
+        BriefingUnavailable,
         ObservationQuestionInvalid,
         _choices,
         _generation_contract,
+        _project_target_questions,
+        _security_question_targets,
         _v2_question,
         prepare_observation_briefing,
     )
@@ -295,13 +298,36 @@ def test_generic_sensor_questions_use_natural_korean_without_losing_source_guard
     transport.value = response([source])
     context = elk.get_elk_observation_context(selected())
     work = WorkStore(tmp_path / "work.json").create(context, actor="Fixture", reason="Synthetic question contract")
-    intel = build_observation_intelligence(work, asset_details=[asset()] if with_candidate else [], related_cases=[], now=NOW)
+    intel = build_observation_intelligence(work, asset_details=[asset()] if with_candidate else [], related_cases=[case()] if with_candidate else [], now=NOW)
     assert bool(intel["assets"]) is with_candidate
     prepared = prepare_observation_briefing(intel, reviewed_knowledge=[], grounding_policy=OBS_SOURCE_GROUNDING_V2)
     first, _ = _choices(prepared["references"])
     question = ("목적 IP와 등록 자산 후보의 연결을 확인할 자료는 무엇인가요?" if with_candidate else
                 "이 관측의 원천 기록을 확인할 자료는 무엇인가요?")
-    row = {"question": question, "reason": "관측의 근거와 미확인 범위를 구분합니다.", "evidence_refs": first}
+    targets = _security_question_targets(prepared)
+    row = {"question": question, "reason": "관측의 근거와 미확인 범위를 구분합니다.", "evidence_refs": first,
+           "target": targets["context_question"][0]}
+    assert row["target"]["reference_sha256s"] == {ref["id"]: ref["sha256"] for ref in prepared["references"] if ref["id"] in first}
+    wire = {"context_question": {key: value for key, value in row.items() if key != "target"} | {"target_id": row["target"]["id"]},
+            "evidence_question": {"question": "관측의 원천 기록을 확인할 자료는 무엇인가요?", "reason": row["reason"],
+                                  "evidence_refs": _choices(prepared["references"])[1], "target_id": "E1"}}
+    projected = _project_target_questions(wire, prepared)
+    assert projected[0] == row and projected[0]["question"] == wire["context_question"]["question"]
+    _v2_question(projected[1], _choices(prepared["references"])[1], prepared, slot="EVIDENCE_QUESTION")
+    if with_candidate:
+        assert projected[1]["target"]["role"] == "HISTORICAL_REFERENCE_NOT_CURRENT_FACT"
+    from analyzer.ai.observation_briefing import _validate_prepared
+    changed = deepcopy(prepared)
+    changed["references"][0]["sha256"] = "f" * 64
+    with pytest.raises(BriefingUnavailable):
+        _validate_prepared(changed)
+    with pytest.raises(BriefingUnavailable):
+        _project_target_questions({**wire, "context_question": {**wire["context_question"], "target_id": "E1"}}, prepared)
+    for target in [None, {**row["target"], "source_sha256": "f" * 64}, {**row["target"], "field": "src_ip"} if with_candidate else {**row["target"], "address": "10.77.20.20"}]:
+        with pytest.raises(ObservationQuestionInvalid):
+            _v2_question({**row, "target": target}, first, prepared, slot="CONTEXT_QUESTION")
+    with pytest.raises(ObservationQuestionInvalid):
+        _v2_question({key: value for key, value in row.items() if key != "target"}, first, prepared, slot="CONTEXT_QUESTION")
     system, schema = _generation_contract(prepared)
     assert "접두문" in system
     assert re.fullmatch(schema["properties"]["context_question"]["properties"]["question"]["pattern"], question)
@@ -317,12 +343,10 @@ def test_generic_sensor_questions_use_natural_korean_without_losing_source_guard
             _v2_question(invalid, first, prepared, slot="CONTEXT_QUESTION")
     if with_candidate:
         pattern = schema["properties"]["context_question"]["properties"]["question"]["pattern"]
-        assert not re.fullmatch(pattern, "등록 자산 후보와 관측의 연결을 확인할 자료는 무엇인가요?")
-        assert not re.fullmatch(pattern, question.replace("목적 IP", "소스 IP"))
-        assert not re.fullmatch(pattern, "목적 IP와 등록 자산 후보의 연결을 확인하나요?")
-        assert not re.fullmatch(pattern, "목적 IP와 등록 자산 후보의 자료는 무엇인가요?")
+        natural = "등록 자산 후보와 관측의 연결을 확인할 자료는 무엇인가요?"
+        assert re.fullmatch(pattern, natural)
+        _v2_question({**row, "question": natural}, first, prepared, slot="CONTEXT_QUESTION")
         assert not re.fullmatch(pattern, "확인할 자료 " * 12 + "목적 IP와 연결되나요?")
-        assert re.fullmatch(pattern, "등록 자산 후보를 확인할 자료는 이 관측의 목적 IP와 어떻게 연결되나요?")
         with pytest.raises(ObservationQuestionInvalid):
             _v2_question({**row, "question": question.replace("목적 IP", "소스 IP")}, first, prepared, slot="CONTEXT_QUESTION")
 
@@ -337,3 +361,38 @@ def test_elk_guidance_never_borrows_missing_identity_or_ids(reader, field, value
     native = deepcopy(context["native_facts"]["observation"])
     native[field] = value
     assert elk_observation_guidance(context, native) is None
+
+
+def test_question_target_checklist_keeps_binding_answers_and_report():
+    """Synthetic contract check, not an actual analyst/source approval."""
+    from analyzer.investigation import _md
+    from dashboard.investigation_checklist import (
+        admit_basis,
+        apply_responses,
+        checklist_markdown,
+        validate_stored,
+    )
+
+    target = {"id": "C1", "label": "목적지 주소의 등록 후보 · 현재 신원 미확인",
+              "role": "REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY", "field": "dst_ip", "address": "10.77.30.20",
+              "source_sha256": "1" * 64, "reference_sha256s": {"O1": "1" * 64, "A1": "2" * 64}}
+    payload = {"binding": {"case_id": "fixture-case", "source_sha256": "b" * 64, "draft_sha256": "c" * 64,
+                           "input_sha256": "d" * 64, "runtime_proof_sha256": "e" * 64,
+                           "review_id": "99574e6a-38f8-4aed-ab97-08bd803db883", "review_entry_sha256": "f" * 64},
+               "questions": [{"question": "등록 자산 후보와 관측의 연결을 확인할 자료는 무엇인가요?",
+                              "reason": "등록 후보와 현재 신원을 구분합니다.", "evidence_refs": ["O1", "A1"], "target": target}]}
+    context = {"subject_type": "case", "origin": "measured", "source_origin": "HISTORICAL_MEASURED",
+               "source_context_sha256": "b" * 64, "subject_id": "fixture-case"}
+    basis = admit_basis(payload, context["source_context_sha256"], context["subject_id"])
+    stored = apply_responses(basis, [{"question_id": basis["items"][0]["question_id"], "status": "UNKNOWN",
+                                     "answer": "현재 신원은 미확인입니다.", "answer_evidence_refs": []}])
+    assert validate_stored(stored, context)["items"][0]["target"] == target
+    report = checklist_markdown({**stored, "status": "CURRENT"})
+    assert _md(target["label"]) in report and _md("dst_ip = 10.77.30.20") in report
+    changed = deepcopy(payload)
+    changed["questions"][0]["target"]["reference_sha256s"]["A1"] = "3" * 64
+    assert admit_basis(changed, context["source_context_sha256"], context["subject_id"])["basis_sha256"] != basis["basis_sha256"]
+    corrupt = deepcopy(stored)
+    corrupt["items"][0]["target"]["address"] = "10.77.20.20"
+    with pytest.raises(ValueError):
+        validate_stored(corrupt, context)

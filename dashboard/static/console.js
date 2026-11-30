@@ -4914,7 +4914,7 @@
         const table = node("table", {className: "iw-table"}), header = node("tr", {}), body = node("tbody", {});
         ["후보 당시 질문·이유", "저장 상태", "동결된 답", "기존 질문 근거 / 답변 인용"].forEach(text => header.append(node("th", {scope: "col", text})));
         record.questions.forEach(question => body.append(node("tr", {},
-            node("td", {}, node("p", {text: question.question}), node("p", {className: "iw-caption", text: `이유: ${question.reason}`}), node("p", {className: "artifact-hash", text: `질문 ID ${question.question_id}`})),
+            node("td", {}, question.target ? node("p", {className: "iw-caption", text: `조사 대상: ${question.target.label}${question.target.field ? ` · ${question.target.field} = ${question.target.address}` : ""}`}) : null, node("p", {text: question.question}), node("p", {className: "iw-caption", text: `이유: ${question.reason}`}), node("p", {className: "artifact-hash", text: `질문 ID ${question.question_id}`})),
             node("td", {text: question.status === "UNKNOWN" ? "UNKNOWN · 미확인 사유 보존" : "EVIDENCE_RECORDED · 검증 성공 아님"}),
             node("td", {text: question.answer || "미기록"}),
             node("td", {}, node("p", {text: question.evidence_refs.join(" · ")}), node("p", {className: "iw-caption", text: `답변 인용: ${question.answer_evidence_refs.join(" · ") || "없음"}`})))));
@@ -5009,7 +5009,7 @@
                             try { failure = JSON.parse(body); } catch { /* Only fixed, structured failure metadata is recognized. */ }
                             const observation = failure?.generation_observation;
                             const diagnostic = observation?.question_diagnostic;
-                            const diagnosticReasons = ["QUESTION_SHAPE_INVALID", "QUESTION_TEXT_INVALID", "REASON_TEXT_INVALID", "EVIDENCE_BINDING_INVALID",
+                            const diagnosticReasons = ["TARGET_BINDING_INVALID", "QUESTION_SHAPE_INVALID", "QUESTION_TEXT_INVALID", "REASON_TEXT_INVALID", "EVIDENCE_BINDING_INVALID",
                                 "QUESTION_WHITESPACE_INVALID", "QUESTION_ENDING_INVALID", "READ_MATERIAL_MISSING", "QUERY_VERB_MISSING", "FORMAL_ORDER_INVALID",
                                 "UNREFERENCED_ALIAS", "ACTION_REQUEST_FORBIDDEN", "CANDIDATE_ROLE_INVALID", "CANDIDATE_ADDRESS_INVALID", "EVIDENCE_ROLE_INVALID",
                                 "ADDRESS_NOT_PROVIDED", "TIME_NOT_PROVIDED_OR_ROLE_INVALID", "UNSUPPORTED_HTTP_REQUEST_CLAIM", "UNSUPPORTED_ENDPOINT_ROLE", "SOURCE_GROUNDING_INVALID",
@@ -5318,7 +5318,21 @@
             briefing.summary_refs.length === 1 && briefing.summary_refs[0] === "O1");
         requireValue(Array.isArray(briefing.questions) && briefing.questions.length === 2 && Array.isArray(briefing.unknowns) &&
             briefing.unknowns.length >= 1 && briefing.unknowns.length <= 2 && briefing.unknowns.every(value => isText(value, 1000) && value.trim().length > 0));
-        briefing.questions.forEach(item => { requireValue(isObject(item) && isText(item.question, 600) && item.question.trim().length > 0 && isText(item.reason, 600) && item.reason.trim().length > 0); refs(item.evidence_refs); });
+        briefing.questions.forEach(item => {
+            requireValue(isObject(item) && isText(item.question, 600) && item.question.trim().length > 0 && isText(item.reason, 600) && item.reason.trim().length > 0);
+            refs(item.evidence_refs);
+            if (item.target !== undefined) {
+                const target = item.target;
+                requireValue(isObject(target) && /^[CE][1-9][0-9]?$/.test(target.id) && isText(target.label, 200) &&
+                    ["REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY", "SOURCE_OBSERVATION_NOT_VERIFIED", "HISTORICAL_REFERENCE_NOT_CURRENT_FACT", "SUPPORTING_REFERENCE_NOT_VERDICT"].includes(target.role) &&
+                    isObject(target.reference_sha256s) && Object.keys(target.reference_sha256s).length === item.evidence_refs.length &&
+                    item.evidence_refs.every(id => target.reference_sha256s[id] === references.get(id)?.sha256) &&
+                    target.source_sha256 === references.get("O1")?.sha256);
+                if (target.field !== null) requireValue(["src_ip", "dst_ip", "agent_ip"].includes(target.field) &&
+                    target.address === intelligence.observation[target.field] && target.role === "REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY");
+                else requireValue(target.address === null);
+            }
+        });
         if (draft.context_summary?.context_question_method !== undefined) requireValue(
             draft.context_summary.context_question_method === "SOURCE_ROLE_SELECTION" &&
             draft.context_summary.summary_method === "SOURCE_DERIVED_SELECTION" &&
@@ -5622,6 +5636,7 @@
         const sourceSelectedContextQuestion = draft.context_summary?.context_question_method === "SOURCE_ROLE_SELECTION";
         briefing.questions.forEach((item, index) => questions.append(node("li", {className: "briefing-question"},
             sourceSelectedContextQuestion ? node("p", {className: "iw-caption", text: index === 0 ? "원천 역할에서 선택한 연결 확인 질문" : "모델이 작성한 추가 조사 질문"}) : null,
+            item.target ? node("p", {className: "iw-caption", text: `조사 대상: ${item.target.label}${item.target.field ? ` · ${item.target.field} = ${item.target.address}` : ""}`}) : null,
             node("strong", {text: item.question}), node("p", {text: item.reason}), briefingReferenceChips(item.evidence_refs, references))));
         target.append(questions, aiTextList("아직 확인하지 못한 내용", briefing.unknowns));
         const v2Scope = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2" ? draft.context_summary.input_reference_scope : null;

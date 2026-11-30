@@ -438,6 +438,9 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
              _md(result["summary"]), "근거: " + _md(", ".join(result["summary_refs"])),
              "", "### 다음 조사 질문", ""]
     for row in result["questions"]:
+        if "target" in row:
+            from analyzer.ai.question_target import target_description
+            lines.extend(["- 조사 대상: " + _md(target_description(row["target"]))])
         lines.extend(["- " + _md(row["question"]), "  - 이유: " + _md(row["reason"]),
                       "  - 근거: " + _md(", ".join(row["evidence_refs"]))])
     if info.get("input_masking") is not None:

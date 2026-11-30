@@ -5,6 +5,7 @@ import json
 import re
 import uuid
 
+from analyzer.ai.question_target import target_description, valid_target
 from analyzer.investigation import _md
 from dashboard.case_ai_review import ReviewUnavailable, _digest, _encode, _text
 
@@ -63,7 +64,9 @@ def admit_basis(value, source_context_sha256, case_id):
     _need(type(questions) is list and 1 <= len(questions) <= 8)
     clean = []
     for question in questions:
-        _need(type(question) is dict and set(question) == _QUESTION)
+        _need(type(question) is dict and set(question) in (_QUESTION, _QUESTION | {"target"}))
+        if "target" in question:
+            _need(valid_target(question["target"], question["evidence_refs"]))
         _need(_safe(question["question"], 1000) == question["question"] and
               _safe(question["reason"], 1000) == question["reason"] and _refs(question["evidence_refs"]))
         clean.append(json.loads(_encode(question)))
@@ -119,9 +122,9 @@ def validate_stored(value, context):
           (context["subject_type"] == "case" and context["origin"] == "measured" and
            context["source_origin"] == "HISTORICAL_MEASURED" or _retained_observation(context)) and
           value["source_context_sha256"] == context["source_context_sha256"])
-    _need(type(value["items"]) is list and all(type(item) is dict and set(item) == _ITEM for item in value["items"]))
+    _need(type(value["items"]) is list and all(type(item) is dict and set(item) in (_ITEM, _ITEM | {"target"}) for item in value["items"]))
     basis = admit_basis({"binding": value["binding"], "questions": [
-        {key: item[key] for key in _QUESTION} for item in value["items"]]},
+        {key: item[key] for key in _QUESTION | ({"target"} if "target" in item else set())} for item in value["items"]]},
         value["source_context_sha256"], context["subject_id"])
     _need(_sha(value["basis_sha256"]) == basis["basis_sha256"])
     responses = [{key: item[key] for key in ("question_id", "status", "answer", "answer_evidence_refs")}
@@ -194,6 +197,8 @@ def checklist_markdown(checklist):
                       f"- 모델 실행 근거 SHA-256: {_md(binding['runtime_proof_sha256'])}",
                       f"- 채택 검토: {_md(binding['review_id'])} / {_md(binding['review_entry_sha256'])}"])
     for index, item in enumerate(checklist["items"], 1):
+        if "target" in item:
+            lines.extend(["", "조사 대상: " + _md(target_description(item["target"]))])
         lines.extend(["", f"### 조사 질문 {index} · {_md(item['status'])}",
                       f"- 질문: {_md(item['question'])}", f"- 사유: {_md(item['reason'])}",
                       f"- 질문 ID: {_md(item['question_id'])}",

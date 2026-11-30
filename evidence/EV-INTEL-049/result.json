@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-049",
+  "scope": "QUESTION_TARGET_CONTRACT_AND_ONE_NATIVE_ATTEMPT_NOT_RELEASE_ACCEPTANCE",
+  "result": "FAIL",
+  "regression": {
+    "result": "PASS",
+    "unique_tests": 163,
+    "synthetic_only": true,
+    "existing_deprecation_warnings": 1,
+    "output_sha256": "a063aa8142ba04c50e7c5386d260ed513e15f5b3bb4b657d8bc44acf53ba0a3c"
+  },
+  "native": {
+    "result": "FAIL",
+    "requests": 1,
+    "http_status": 503,
+    "elapsed_seconds": 123.523,
+    "outcome": "COMPLETED_OUTPUT_REJECTED",
+    "diagnostic": {
+      "schema_version": 1,
+      "scope": "OBSERVATION_QUESTION_VALIDATION_ONLY",
+      "question_slot": "CONTEXT_QUESTION",
+      "reason_code": "READ_MATERIAL_MISSING"
+    },
+    "model_identity_verified": true,
+    "response_sha256": "3896ca78430505d12e3162751f2905c92cb8b40f67b51d8767189e34dd52493a",
+    "response_hash_scope": "DECODED_RESPONSE_JSON_REENCODING_NOT_HTTP_WIRE_BYTES",
+    "response_text_saved": false,
+    "native_performance": {
+      "total_ms": 121759.6413,
+      "load_ms": 4268.8842,
+      "prompt_eval_ms": 79489.532,
+      "eval_ms": 37988.985,
+      "prompt_tokens_per_second": 26.405992678381853,
+      "eval_tokens_per_second": 5.712182096994694
+    },
+    "native_quality": "NOT_VERIFIED",
+    "note": "Actual output admission failed; rejected prose is not retained. Hash-table inclusion in prepared SHA was hardened after this request and checked synthetically only."
+  },
+  "runtime": {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "ollama": "0.33.3",
+    "runner_exit_code": 0,
+    "model_process_exit_code": 1,
+    "listeners_after": [],
+    "remaining_owned_children": 0,
+    "additional_downloads": 0,
+    "automatic_retries": 0,
+    "elk_running_for_test": false,
+    "default_console_model_enabled": false
+  },
+  "work_journal": {
+    "before_sha256": "3bad49b4a830fff458de53599df99d423a8665157cd3e9b16bdf6aa7f728aec6",
+    "after_sha256": "3bad49b4a830fff458de53599df99d423a8665157cd3e9b16bdf6aa7f728aec6",
+    "byte_identical": true,
+    "records": 77
+  },
+  "ui": {
+    "method": "CUA_DOM_OBSERVATION",
+    "current_notice": "이전 생성은 실패로 보존되어 현재 초안이 없습니다.",
+    "new_target_draft_review_report": "BLOCKED_NO_ADMITTED_NEW_DRAFT",
+    "no_screenshot_saved": true
+  },
+  "prior_failures_preserved": [
+    "EV-INTEL-047",
+    "EV-INTEL-048"
+  ]
+}
