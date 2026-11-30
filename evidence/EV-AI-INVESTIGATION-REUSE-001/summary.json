@@ -1,0 +1,636 @@
+{
+  "evidence_id": "EV-AI-INVESTIGATION-REUSE-001",
+  "recorded_at_utc": "2026-11-30T05:20:37.581796+00:00",
+  "scope": "MANUALLY_EXCERPTED_HISTORICAL_MEASURED_INVESTIGATIONS_NOT_LIVE_RAG_OR_ANALYST_APPROVAL",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "results": {
+    "four_functional_chat_completions": "PASS",
+    "180_second_profile_and_runner_reuse_including_new_questions": "PASS",
+    "owned_test_lifetime_cleanup": "PASS",
+    "cold_15_second_condition": "FAIL",
+    "identical_input_selected_15_second_condition": "PASS",
+    "new_questions_selected_15_second_condition": "FAIL",
+    "answer_completeness": "FAIL",
+    "general_SLA_or_model_quality": "NOT VERIFIED",
+    "formal_gate_promoted": false
+  },
+  "question_catalog": [
+    {
+      "question_id": "web",
+      "body_file": "web-request.private.json",
+      "body_sha256": "24d53de124183c36226dff848d3c2edc211f63f7593ee535b977f7f9ef4bdc8d",
+      "body_bytes": 397,
+      "context_origin": "MANUAL_BOUNDED_EXCERPT_OF_HISTORICAL_MEASURED_REPORTS_NOT_LIVE_COLLECTION_OR_AUTO_RAG",
+      "sources": [
+        {
+          "path": "docs/07-investigation/WEB_MARKER_CASE_INVESTIGATION_2026-11-25.md",
+          "sha256": "04ba5bdd7d559d3644f825c4a10dee0eda6590d6ddf5127f0b7ec9fdf559d994"
+        },
+        {
+          "path": "docs/07-investigation/WEB_CASE_BOUNDED_CLOSURE_2026-11-29.md",
+          "sha256": "10ac9a2f833ea76ac7e73d44a1c956fcdf74e789c78fce8adc9e4540b76cda1b"
+        }
+      ]
+    },
+    {
+      "question_id": "ssh",
+      "body_file": "ssh-request.private.json",
+      "body_sha256": "342eb88f958aa4a13fed2055e1e8c77d594e623e83b6fd980994db6b2b53da0a",
+      "body_bytes": 444,
+      "context_origin": "MANUAL_BOUNDED_EXCERPT_OF_HISTORICAL_MEASURED_REPORTS_NOT_LIVE_COLLECTION_OR_AUTO_RAG",
+      "sources": [
+        {
+          "path": "docs/07-investigation/INV-AUTH-20261129-01.md",
+          "sha256": "5b109d27af1626ac5eed1d9a1d6aae7a9e9876301ac3dc3a530db9e858d99da1"
+        }
+      ]
+    },
+    {
+      "question_id": "kev",
+      "body_file": "kev-request.private.json",
+      "body_sha256": "b88545a636c95f0808d1aa2553d705e586722baea1dfef344d12022f6d7ef3b6",
+      "body_bytes": 452,
+      "context_origin": "MANUAL_BOUNDED_EXCERPT_OF_HISTORICAL_MEASURED_REPORTS_NOT_LIVE_COLLECTION_OR_AUTO_RAG",
+      "sources": [
+        {
+          "path": "docs/04-deployment/HEARTBLEED_SOURCE_IMPACT_EXECUTION_2026-11-27.md",
+          "sha256": "8ede71d24821e547b98ddfddd5346b3c95c931a71b71768dd1a7cb05ef7dbe5b"
+        },
+        {
+          "path": "docs/04-deployment/DEBIAN_COMPUTER_SEARCH_2026-11-28.md",
+          "sha256": "52ae1a9115b9c0b523892a13c7882e7482097009b9e7b40701c4122d2c3e185a"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "label": "cold-web",
+      "classification": "RUNTIME_COLD_ACTUAL_INVESTIGATION_QUESTION",
+      "question_id": "web",
+      "started_at": "2026-11-30T05:13:09.588934+00:00",
+      "finished_at": "2026-11-30T05:13:32.037763+00:00",
+      "http": 200,
+      "elapsed_ms": 22427.628700010246,
+      "server_timing": "gateway;dur=22371.393, audit;dur=193.914, inspection;dur=8.589, backend;dur=22122.152",
+      "request_sha256": "24d53de124183c36226dff848d3c2edc211f63f7593ee535b977f7f9ef4bdc8d",
+      "response_sha256": "67ab67af94af02db44f7f60aef5f32f9c87cc7ab3217f422b67ebaf7ced06435",
+      "resident_before": [],
+      "resident_after": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "expires_at": "2026-11-30T14:16:31.8209148+09:00",
+          "size": 5455793356
+        }
+      ],
+      "runners_before": [],
+      "runners_after": [
+        {
+          "pid": 11128,
+          "created": 1796015590.4292984
+        }
+      ],
+      "native_before": 0,
+      "native_after": 1,
+      "native_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 21640111300,
+          "load_duration": 3680466600,
+          "prompt_eval_count": 201,
+          "prompt_eval_duration": 13629412000,
+          "eval_count": 30,
+          "eval_duration": 4222050000
+        },
+        "derived": {
+          "total_ms": 21640.1113,
+          "load_ms": 3680.4666,
+          "prompt_eval_ms": 13629.412,
+          "eval_ms": 4222.05,
+          "prompt_tokens_per_second": 14.747518088087732,
+          "eval_tokens_per_second": 7.105552989661421
+        },
+        "client": {
+          "client_request_ms": 21703.45990001806,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 103
+      },
+      "runtime_cold_not_os_cache_cold": true,
+      "keep_alive_seconds": 180
+    },
+    {
+      "label": "same-web",
+      "classification": "IDENTICAL_INPUT_MODEL_REUSE_PROMPT_CACHE_POSSIBLE",
+      "question_id": "web",
+      "started_at": "2026-11-30T05:13:32.063325+00:00",
+      "finished_at": "2026-11-30T05:13:37.280466+00:00",
+      "http": 200,
+      "elapsed_ms": 5193.912400020054,
+      "server_timing": "gateway;dur=5186.984, audit;dur=62.721, inspection;dur=1.398, backend;dur=5119.574",
+      "request_sha256": "24d53de124183c36226dff848d3c2edc211f63f7593ee535b977f7f9ef4bdc8d",
+      "response_sha256": "df71d21de921d53f5fee6683ef0ccbe64fff88c6ffac25496d2697640f78100b",
+      "resident_before": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "expires_at": "2026-11-30T14:16:31.8209148+09:00",
+          "size": 5455793356
+        }
+      ],
+      "resident_after": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "expires_at": "2026-11-30T14:16:37.0534422+09:00",
+          "size": 5455793356
+        }
+      ],
+      "runners_before": [
+        {
+          "pid": 11128,
+          "created": 1796015590.4292984
+        }
+      ],
+      "runners_after": [
+        {
+          "pid": 11128,
+          "created": 1796015590.4292984
+        }
+      ],
+      "native_before": 1,
+      "native_after": 2,
+      "native_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 4632805300,
+          "load_duration": 8840900,
+          "prompt_eval_count": 201,
+          "prompt_eval_duration": 137040000,
+          "eval_count": 30,
+          "eval_duration": 4478144000
+        },
+        "derived": {
+          "total_ms": 4632.8053,
+          "load_ms": 8.8409,
+          "prompt_eval_ms": 137.04,
+          "eval_ms": 4478.144,
+          "prompt_tokens_per_second": 1466.725043782837,
+          "eval_tokens_per_second": 6.699203955924597
+        },
+        "client": {
+          "client_request_ms": 4730.1696999929845,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 103
+      },
+      "runtime_cold_not_os_cache_cold": false,
+      "keep_alive_seconds": 180
+    },
+    {
+      "label": "new-ssh-after75s",
+      "classification": "NEW_QUESTION_MODEL_REUSE_SHARED_PREFIX_CACHE_POSSIBLE",
+      "question_id": "ssh",
+      "started_at": "2026-11-30T05:14:52.531435+00:00",
+      "finished_at": "2026-11-30T05:15:10.552903+00:00",
+      "http": 200,
+      "elapsed_ms": 17991.497999988496,
+      "server_timing": "gateway;dur=17980.067, audit;dur=63.025, inspection;dur=26.823, backend;dur=17885.803",
+      "request_sha256": "342eb88f958aa4a13fed2055e1e8c77d594e623e83b6fd980994db6b2b53da0a",
+      "response_sha256": "410b3c0982bfe501e7c93ff9bd2163621df80ca59c4ea54418fb71a1211c5f67",
+      "resident_before": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "expires_at": "2026-11-30T14:16:37.0534422+09:00",
+          "size": 5455793356
+        }
+      ],
+      "resident_after": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "expires_at": "2026-11-30T14:18:10.3217658+09:00",
+          "size": 5455793356
+        }
+      ],
+      "runners_before": [
+        {
+          "pid": 11128,
+          "created": 1796015590.4292984
+        }
+      ],
+      "runners_after": [
+        {
+          "pid": 11128,
+          "created": 1796015590.4292984
+        }
+      ],
+      "native_before": 2,
+      "native_after": 3,
+      "native_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 17315028300,
+          "load_duration": 5992900,
+          "prompt_eval_count": 225,
+          "prompt_eval_duration": 9187298000,
+          "eval_count": 52,
+          "eval_duration": 8071625000
+        },
+        "derived": {
+          "total_ms": 17315.0283,
+          "load_ms": 5.9929,
+          "prompt_eval_ms": 9187.298,
+          "eval_ms": 8071.625,
+          "prompt_tokens_per_second": 24.490334372521716,
+          "eval_tokens_per_second": 6.442321093955678
+        },
+        "client": {
+          "client_request_ms": 17449.370299989823,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 203
+      },
+      "runtime_cold_not_os_cache_cold": false,
+      "keep_alive_seconds": 180
+    },
+    {
+      "label": "new-kev",
+      "classification": "NEW_QUESTION_MODEL_REUSE_SHARED_PREFIX_CACHE_POSSIBLE",
+      "question_id": "kev",
+      "started_at": "2026-11-30T05:15:10.582629+00:00",
+      "finished_at": "2026-11-30T05:15:26.666767+00:00",
+      "http": 200,
+      "elapsed_ms": 16060.77529999311,
+      "server_timing": "gateway;dur=16053.258, audit;dur=154.350, inspection;dur=4.862, backend;dur=15888.183",
+      "request_sha256": "b88545a636c95f0808d1aa2553d705e586722baea1dfef344d12022f6d7ef3b6",
+      "response_sha256": "86234973cf0bd7cab96694c2b9931c0c1fe88637ada6e60f8eea6f7159c5c0ac",
+      "resident_before": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "expires_at": "2026-11-30T14:18:10.3217658+09:00",
+          "size": 5455793356
+        }
+      ],
+      "resident_after": [
+        {
+          "name": "qwen2.5:7b-instruct-q4_K_M",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "expires_at": "2026-11-30T14:18:26.3920464+09:00",
+          "size": 5455793356
+        }
+      ],
+      "runners_before": [
+        {
+          "pid": 11128,
+          "created": 1796015590.4292984
+        }
+      ],
+      "runners_after": [
+        {
+          "pid": 11128,
+          "created": 1796015590.4292984
+        }
+      ],
+      "native_before": 3,
+      "native_after": 4,
+      "native_performance": {
+        "schema_version": 1,
+        "scope": "SINGLE_LOCAL_NATIVE_GENERATION_TIMING_ONLY",
+        "status": "AVAILABLE",
+        "native": {
+          "total_duration": 14994193200,
+          "load_duration": 3809200,
+          "prompt_eval_count": 212,
+          "prompt_eval_duration": 9117012000,
+          "eval_count": 40,
+          "eval_duration": 5863860000
+        },
+        "derived": {
+          "total_ms": 14994.1932,
+          "load_ms": 3.8092,
+          "prompt_eval_ms": 9117.012,
+          "eval_ms": 5863.86,
+          "prompt_tokens_per_second": 23.25323252837662,
+          "eval_tokens_per_second": 6.821445259607153
+        },
+        "client": {
+          "client_request_ms": 15077.484999987064,
+          "identity_before_ms": null,
+          "identity_after_ms": null
+        },
+        "units": {
+          "native_duration": "nanoseconds",
+          "native_count": "tokens",
+          "derived_duration": "milliseconds",
+          "client_duration": "milliseconds",
+          "rate": "tokens_per_second"
+        },
+        "measurement_boundaries": {
+          "native": "OLLAMA_REPORTED_STAGES_NOT_CLIENT_WALL_CLOCK",
+          "client_request_ms": "CALLER_MEASURED_REQUEST_INTERVAL_EXCLUDES_SEPARATE_IDENTITY_CHECKS",
+          "identity_before_ms": "CALLER_MEASURED_PRE_REQUEST_IDENTITY_CHECK_ONLY",
+          "identity_after_ms": "CALLER_MEASURED_POST_REQUEST_IDENTITY_CHECK_ONLY"
+        },
+        "limitations": [
+          "SINGLE_GENERATION_NOT_END_TO_END_SLA",
+          "METADATA_AVAILABILITY_NOT_PERFORMANCE_ACCEPTANCE",
+          "NO_MODEL_QUALITY_SOURCE_OR_ACTION_APPROVAL"
+        ]
+      },
+      "native_completion": {
+        "schema_version": 1,
+        "scope": "NATIVE_COMPLETION_METADATA_ONLY",
+        "done": true,
+        "done_reason": "stop",
+        "response_utf8_bytes": 178
+      },
+      "runtime_cold_not_os_cache_cold": false,
+      "keep_alive_seconds": 180
+    }
+  ],
+  "native_payload_sha256s": [
+    "62afb8739303424fb19db7bcf8ef2a434e8fa3a7d3e5346ead04ce7244bcf57d",
+    "62afb8739303424fb19db7bcf8ef2a434e8fa3a7d3e5346ead04ce7244bcf57d",
+    "6ee1f44627d989ce0a04e701274433794d77ac35f68f5f209ab50d0360bdb501",
+    "858f20659e8e9959a755a43b9dd08d8f8057ff7f4f32870fb61ed2239d8cf384"
+  ],
+  "native_tensor_loading_markers": 1,
+  "generation_attempts": 4,
+  "preload_or_explicit_unload_requests": 0,
+  "idle_before_new_question": {
+    "at": "2026-11-30T05:14:52.442581+00:00",
+    "idle_seconds": 75.15671670000302,
+    "resident": [
+      {
+        "name": "qwen2.5:7b-instruct-q4_K_M",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "expires_at": "2026-11-30T14:16:37.0534422+09:00",
+        "size": 5455793356
+      }
+    ],
+    "runners": [
+      {
+        "pid": 11128,
+        "created": 1796015590.4292984
+      }
+    ],
+    "generation_during_idle": 0
+  },
+  "sample_count": 135,
+  "minimum_free_ram_bytes": 5875560448,
+  "review": {
+    "at_utc": "2026-11-30T05:17:12.195144+00:00",
+    "results": [
+      {
+        "case": "cold-web",
+        "scope": "LOCAL_CODEX_MANUAL_COMPLETENESS_AND_OVERCLAIM_REVIEW_NOT_AUTHENTICATED_ANALYST_APPROVAL",
+        "result": "FAIL",
+        "reasons": [
+          "SQL execution remains unconfirmed",
+          "requested next evidence item missing"
+        ],
+        "draft_content_sha256": "8430e66a220969bc485a2c58458fb255bdecb87dc3246ed33fcc418901e44300",
+        "draft_content_utf8_bytes": 103,
+        "response_body_file_sha256": "b6665075b09c7f65bc5a2a9c3277b9ffaacc5725be76ca28d276159b7c77dcb0",
+        "incident_or_source_verdict_changed": false,
+        "actions_executed": 0
+      },
+      {
+        "case": "same-web",
+        "scope": "LOCAL_CODEX_MANUAL_COMPLETENESS_AND_OVERCLAIM_REVIEW_NOT_AUTHENTICATED_ANALYST_APPROVAL",
+        "result": "FAIL",
+        "reasons": [
+          "same draft content as cold-web",
+          "requested next evidence item missing"
+        ],
+        "draft_content_sha256": "8430e66a220969bc485a2c58458fb255bdecb87dc3246ed33fcc418901e44300",
+        "draft_content_utf8_bytes": 103,
+        "response_body_file_sha256": "91480efd3cad71ad8852774e06efb5a83dcb6578bff0a1917c54e65f03eae042",
+        "incident_or_source_verdict_changed": false,
+        "actions_executed": 0
+      },
+      {
+        "case": "new-ssh-after75s",
+        "scope": "LOCAL_CODEX_MANUAL_COMPLETENESS_AND_OVERCLAIM_REVIEW_NOT_AUTHENTICATED_ANALYST_APPROVAL",
+        "result": "PASS",
+        "reasons": [
+          "limited review only: no brute-force/account-takeover certainty from one failure",
+          "suggests checking interval between failure and successful authentication; no action executed"
+        ],
+        "draft_content_sha256": "37d175a1f608ac25dbfdf19242cbb30f62d1004d2a604c91ea5f3335a3fe600d",
+        "draft_content_utf8_bytes": 203,
+        "response_body_file_sha256": "051ec071a7a697a4a812ff33b2b2f8aafaa1656ab08021e4eb11b2e3e3316b99",
+        "incident_or_source_verdict_changed": false,
+        "actions_executed": 0
+      },
+      {
+        "case": "new-kev",
+        "scope": "LOCAL_CODEX_MANUAL_COMPLETENESS_AND_OVERCLAIM_REVIEW_NOT_AUTHENTICATED_ANALYST_APPROVAL",
+        "result": "FAIL",
+        "reasons": [
+          "uncertainty retained but no direct separation of KEV listing versus asset vulnerability/compromise",
+          "does not prioritize resolving original asset identity before current-library attribution"
+        ],
+        "draft_content_sha256": "fe4243e6d754d459e8f45701c889cbcb76783f119f1fca72e04784c572c58ebc",
+        "draft_content_utf8_bytes": 178,
+        "response_body_file_sha256": "925393a2b6d0b70df6146a3edada94974efa6b97d82387d04e955a1635395679",
+        "incident_or_source_verdict_changed": false,
+        "actions_executed": 0
+      }
+    ],
+    "aggregate_answer_completeness": "FAIL",
+    "automatic_scoring": false,
+    "input_sources": "MANUALLY_EXCERPTED_HISTORICAL_REPORTS_NOT_LIVE_RAG"
+  },
+  "cleanup": {
+    "server_pid": 17712,
+    "exit_code": 1,
+    "cache_preserved": true,
+    "owned_children_stopped": [
+      {
+        "pid": 16048,
+        "created": 1796015538.9465523
+      },
+      {
+        "pid": 11128,
+        "created": 1796015590.4292984
+      },
+      {
+        "pid": 30108,
+        "created": 1796015590.4394872
+      }
+    ],
+    "remaining_owned_children": 0
+  },
+  "listeners_after_cleanup": [],
+  "operational": {
+    "at_utc": "2026-11-30T05:19:39.079773+00:00",
+    "gateway_tls_health": 200,
+    "keep_alive_seconds": 180,
+    "model_resident_count": 0,
+    "generation_count": 0,
+    "generation_budget_remaining": 2,
+    "native_session": "runtime\\gateway-investigation-reuse-2026-11-30\\operation01\\model-output\\model-session-20261130-051655-0f9f979a",
+    "listeners": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 11434,
+        "OwningProcess": 24712
+      }
+    ],
+    "containers": [
+      {
+        "name": "/soc-elasticsearch-81920",
+        "id": "473efd00a7111967edff44f26c25f9f137c5eb660403a58c14b30958e1f233de",
+        "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-kibana-81920",
+        "id": "d3b475dd73e4cb2bcaec22805d9857a4740c1ecd9ac447a8fe476071433a8892",
+        "image": "docker.elastic.co/kibana/kibana:8.19.20@sha256:bdbe9b2af8d999919475effb0d65c00e993f2898dd13aebe98c76882c53bb13b",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-logstash-81920",
+        "id": "9f9d49d5fb3d46b4e21868f21c5e686739d34360bbdb7ebe9dc92f9951fbf52e",
+        "image": "docker.elastic.co/logstash/logstash:8.19.20@sha256:9b4c730b154c3137f88b3fb45fbaca23225d627c88f2501d0f3490b0797075aa",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-wazuh-manager",
+        "id": "d459a831ac7217b84001d6548f3716050d494675e1b48ac681a737670a54ac0a",
+        "image": "wazuh/wazuh-manager:4.14.7",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-wazuh-indexer",
+        "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+        "image": "wazuh/wazuh-indexer:4.14.7",
+        "running": true,
+        "oom": false
+      },
+      {
+        "name": "/soc-wazuh-dashboard",
+        "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+        "image": "wazuh/wazuh-dashboard:4.14.7",
+        "running": true,
+        "oom": false
+      }
+    ],
+    "vms": [
+      "soc-attacker",
+      "soc-gateway",
+      "soc-sensor",
+      "soc-victim"
+    ],
+    "free_memory_bytes": 11808866304,
+    "siem_forwarding": "GATEWAY_LIFETIME_NOT_INDEX_ACK",
+    "earlier_health_connection_refused_while_starting": true
+  },
+  "production_code_changed": false,
+  "new_local_unit_test_runs": 0,
+  "previous_201_unit_passes_not_recounted": true,
+  "model_architecture_versions_cache_and_previous_failures_preserved": true,
+  "gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "ssd_migration": "DEFERRED",
+  "deception_ai_canary": "v3.0",
+  "limitations": [
+    "Model-lifetime cold not OS-cache-cold",
+    "Same-request prompt-cache and shared-prefix effects not disabled",
+    "New question hashes differ but common instructions can be reused",
+    "Different input and output lengths; no causal universal latency percentage",
+    "Answer review local and bounded, not operational verdict or action approval",
+    "No new automatic-expiry test; prior observation retained",
+    "Current operational lifetime cleanup not observed"
+  ]
+}
