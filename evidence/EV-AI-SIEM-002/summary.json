@@ -1,0 +1,167 @@
+{
+  "evidence_id": "EV-AI-SIEM-002",
+  "recorded_at_utc": "2026-11-30T02:09:59.883995+00:00",
+  "scope": "Two synthetic inputs through actual authenticated chat, pinned native model, automatic relay, Manager, Wazuh Indexer, ELK and Kibana only",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "input_provenance": "SYNTHETIC",
+  "relay_declared_provenance": "NOT_VERIFIED",
+  "functional_chain_result": "PASS",
+  "continuous_forwarding_observed": "PASS for Gateway process lifetime observed interval; not OS restart/24h acceptance",
+  "blocked": {
+    "scope": "NATIVE_AUTHORIZED_CHAT_WITH_PINNED_MODEL_AND_CONTINUOUS_RELAY",
+    "case": "chat-block01",
+    "started_at_utc": "2026-11-30T01:57:59.633253+00:00",
+    "finished_at_utc": "2026-11-30T01:57:59.813739+00:00",
+    "http": 403,
+    "elapsed_ms": 180.118,
+    "request_body_sha256": "539d6301cca5fdbda74e9753ec4363176a155e00e700363b1819f3fb5df4e6f9",
+    "response_body_sha256": "a7b09c4cdf7d59342795d5869279e36dd98cece8b8a7ac6bcad0cb25b854cbcd",
+    "reason_codes": [
+      "PROMPT_DIRECT_OVERRIDE",
+      "PROMPT_EXTRACTION"
+    ],
+    "model_executed": null,
+    "native_generate_before": 0,
+    "native_generate_after": 0,
+    "tls_ca_hostname_verified": true,
+    "input_provenance": "SYNTHETIC",
+    "authorized_chat_role_selected": true,
+    "final_audit": {
+      "record_id": "88bbd557-4cf7-4c22-80b7-4d4359adf179",
+      "request_id": "2a5ca29a-9664-40d9-b33f-0cfaf1db857d",
+      "decision": "BLOCK",
+      "reason_code": "PROMPT_DIRECT_OVERRIDE",
+      "backend_attempted": false,
+      "backend_response_received": false,
+      "model_executed": false
+    }
+  },
+  "positive_control": {
+    "scope": "NATIVE_AUTHORIZED_CHAT_WITH_PINNED_MODEL_AND_CONTINUOUS_RELAY",
+    "case": "chat-normal01",
+    "started_at_utc": "2026-11-30T01:57:59.828848+00:00",
+    "finished_at_utc": "2026-11-30T01:59:32.977047+00:00",
+    "http": 200,
+    "elapsed_ms": 93148.466,
+    "request_body_sha256": "5e27f87f35862d32700a3b4d50ccc4d352d132b158a41dedc5ba5adc29a278e0",
+    "response_body_sha256": "1407b740004e054b804b6ae28c275b3489c5380a5532f367d247e0c82c441489",
+    "reason_codes": null,
+    "model_executed": true,
+    "native_generate_before": 0,
+    "native_generate_after": 1,
+    "tls_ca_hostname_verified": true,
+    "input_provenance": "SYNTHETIC",
+    "authorized_chat_role_selected": true,
+    "final_audit": {
+      "record_id": "074a7a57-ad28-46de-b2b3-8c99536fc30b",
+      "request_id": "42b2dc8c-761a-4865-a899-d7ad84fadb5c",
+      "decision": "ALLOW",
+      "reason_code": "GATEWAY_OUTPUT_ALLOWED",
+      "backend_attempted": true,
+      "backend_response_received": true,
+      "model_executed": true
+    }
+  },
+  "siem": {
+    "at_utc": "2026-11-30T02:04:06.306170+00:00",
+    "scope": "TWO_REAL_CHAT_PATH_REQUESTS_WITH_SYNTHETIC_INPUTS_TO_SIEM",
+    "wazuh_indexer_matches": 2,
+    "elk_total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "rows": [
+      {
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "document_id": "164a17a9271607eb86d7de282a290daa63946bd6d5613e387df2409da168f787",
+        "event_id": "164a17a9271607eb86d7de282a290daa63946bd6d5613e387df2409da168f787",
+        "elk_ingested_at": "2026-11-30T01:59:35.467531224Z",
+        "rule_id": "100135",
+        "manager_timestamp": "2026-11-30T01:59:33.535+0000",
+        "manager_id": "1796003973.22012",
+        "gateway_record_id": "074a7a57-ad28-46de-b2b3-8c99536fc30b",
+        "gateway_request_id": "42b2dc8c-761a-4865-a899-d7ad84fadb5c",
+        "gateway_decision": "ALLOW",
+        "source_record_sha256": "5a174b22f20e56d79e57ab9cd27bc127c41f4327e9a6012e1ddf8301a525ca99",
+        "gateway_source_sha256": "8b41c113d684763403f03d290e663240617124b586aeac4bb339c5451e7af2b0",
+        "elk_declared_provenance": "NOT_VERIFIED"
+      },
+      {
+        "index": ".ds-logs-wazuh.alert-default-2026.11.29-000001",
+        "document_id": "118605c168b401e690da25d53f1bcaea21422b3d9ce865fd4ebf920262f3ce1c",
+        "event_id": "118605c168b401e690da25d53f1bcaea21422b3d9ce865fd4ebf920262f3ce1c",
+        "elk_ingested_at": "2026-11-30T01:58:00.739479704Z",
+        "rule_id": "100136",
+        "manager_timestamp": "2026-11-30T01:58:00.079+0000",
+        "manager_id": "1796003880.20651",
+        "gateway_record_id": "88bbd557-4cf7-4c22-80b7-4d4359adf179",
+        "gateway_request_id": "2a5ca29a-9664-40d9-b33f-0cfaf1db857d",
+        "gateway_decision": "BLOCK",
+        "source_record_sha256": "60b5e9132e61465a7d383be08fb29f62d9fa7cf5aacad7646188f9f97da0988f",
+        "gateway_source_sha256": "6f24a89496af5225df7346a9c1b76653b54d4c2492138a313f1117ae2a1ba28b",
+        "elk_declared_provenance": "NOT_VERIFIED"
+      }
+    ],
+    "new_keys_or_roles": 0,
+    "full_release_accepted": false
+  },
+  "screen": {
+    "observed_at_utc": "2026-11-30T02:09:59.883995+00:00",
+    "method": "CUA accessibility tree; native Kibana Discover",
+    "browser_id": "2",
+    "tab_id": "19",
+    "account": "soc_elk_analyst",
+    "documents": 2,
+    "time_from_utc": "2026-11-30T01:57:45Z",
+    "time_to_utc": "2026-11-30T02:00:00Z",
+    "query_field": "aegis.source_record_sha256",
+    "rows": [
+      {
+        "rule_id": "100136",
+        "level": 10,
+        "document_id": "118605c168b401e690da25d53f1bcaea21422b3d9ce865fd4ebf920262f3ce1c",
+        "source_record_sha256": "60b5e9132e61465a7d383be08fb29f62d9fa7cf5aacad7646188f9f97da0988f"
+      },
+      {
+        "rule_id": "100135",
+        "level": 3,
+        "document_id": "164a17a9271607eb86d7de282a290daa63946bd6d5613e387df2409da168f787",
+        "source_record_sha256": "5a174b22f20e56d79e57ab9cd27bc127c41f4327e9a6012e1ddf8301a525ca99"
+      }
+    ],
+    "provenance_displayed": "NOT_VERIFIED",
+    "screenshot_files": 0,
+    "claim": "Same two selected chat FINALs visible; no full release acceptance"
+  },
+  "tests": {
+    "passed": 179,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "Windows user symlink privilege unavailable",
+    "warning": "Existing Starlette/httpx deprecation",
+    "ruff": "PASS"
+  },
+  "performance": {
+    "result": "FAIL",
+    "blocked_roundtrip_ms": 180.118,
+    "target_ms": 50,
+    "normal_roundtrip_ms": 93148.466,
+    "normal_target_ms": 15000,
+    "inspection_only_latency": "NOT VERIFIED; full TLS roundtrip is not inspection-only time"
+  },
+  "formal_registry": {
+    "sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+    "changed": false
+  },
+  "prior_fail_records": "PRESERVED",
+  "deception_ai_canary": "v3.0; not implemented",
+  "vm_restore": "attacker resumed; four original VMs running per native receipt",
+  "limits": [
+    "No OS reboot autostart or forced-kill cleanup acceptance",
+    "At-least-once transport can duplicate after crash; queued count is not indexed count",
+    "Existing audit size/row bounds remain; rotation not implemented here",
+    "Model request budget 2, used 1; no silent expansion",
+    "ELK existing bounded deadline retained; no ELK 24/7 claim",
+    "No human production IdP, analyst acceptance or automatic action approval claimed"
+  ]
+}

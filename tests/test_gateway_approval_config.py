@@ -7,6 +7,50 @@ import pytest
 from scripts.run_ai_gateway import load_gateway
 
 
+@pytest.mark.parametrize("port", ["0", "65536", "-1", "localhost:8080", "18080x", "1.5", ""])
+def test_invalid_listener_port_rejects_before_private_configuration(monkeypatch, port):
+    from scripts import run_ai_gateway
+    monkeypatch.setattr(run_ai_gateway, "load_gateway", lambda *_: pytest.fail("CONFIG_MUST_NOT_BE_READ"))
+    with pytest.raises(SystemExit) as error:
+        run_ai_gateway.main(["--config", "not-read.json", "--port", port])
+    assert error.value.code == 2
+
+
+@pytest.mark.parametrize("port", ["1", "18080", "65535"])
+def test_explicit_listener_port_preserves_integer_selection(port):
+    from scripts.run_ai_gateway import _listen_port
+    assert _listen_port(port) == int(port)
+
+
+@pytest.mark.parametrize("mutation", [None, "default-provenance", "unknown-field", "duplicate", "manager", "schema-bool"])
+def test_explicit_relay_settings_are_local_and_strict(tmp_path, mutation):
+    from scripts.run_ai_gateway import load_relay_config
+
+    value = {"schema_version": 1, "docker": str(tmp_path / "docker.exe"), "state": str(tmp_path / "cursor.json"),
+             "manager_id": "a" * 64, "provenance": "NOT_VERIFIED"}
+    if mutation == "default-provenance":
+        del value["provenance"]
+    elif mutation == "unknown-field":
+        value["command"] = "caller selected command"
+    elif mutation == "manager":
+        value["manager_id"] = "soc-wazuh-manager"
+    elif mutation == "schema-bool":
+        value["schema_version"] = True
+    path = tmp_path / "relay.json"
+    raw = json.dumps(value)
+    if mutation == "duplicate":
+        raw = raw[:-1] + ', "schema_version":1}'
+    path.write_text(raw, encoding="utf-8")
+    if mutation is None:
+        result = load_relay_config(path)
+        assert result["state"] == tmp_path / "cursor.json"
+        assert result["provenance"] == "NOT_VERIFIED"
+    else:
+        with pytest.raises(ValueError):
+            load_relay_config(path)
+    assert not (tmp_path / "cursor.json").exists()
+
+
 def configured(tmp_path, *, enabled=True):
     key = tmp_path / "synthetic-jwt.key"
     key.write_bytes(b"synthetic-test-key-not-for-deployment-01")
@@ -76,3 +120,48 @@ def test_invalid_trust_catalogue_and_modes_fail_before_audit_creation(tmp_path, 
         load(tmp_path, data)
     assert not (tmp_path / "audit.private.jsonl").exists()
     assert not (tmp_path / "approval.private.json").exists()
+
+
+def test_launcher_owns_relay_lifetime_and_keeps_loopback_tls(tmp_path, monkeypatch):
+    import ssl
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    import uvicorn
+
+    from scripts import run_ai_gateway as cli
+    from scripts import run_gateway_audit_relay as relay
+
+    steps = []
+    audit = SimpleNamespace(close=lambda: steps.append("audit-close"))
+    selected = {"audit": audit, "audit_path": tmp_path / "audit.jsonl", "owned_model": None,
+                "restoration": None, "factory": lambda **_: object(), "trust": object(), "rag": None,
+                "allowed_chat_roles": frozenset(), "hitl": None,
+                "certificate": tmp_path / "cert", "private_key": tmp_path / "key"}
+    monkeypatch.setattr(cli, "load_gateway", lambda _: selected)
+    monkeypatch.setattr(cli, "load_relay_config", lambda _: {"state": tmp_path / "cursor.json"})
+    class Config:
+        def __init__(self, _app, **kw):
+            assert kw["host"] == "127.0.0.1" and kw["port"] == 18080
+            assert kw["proxy_headers"] is False
+            self.ssl = SimpleNamespace(minimum_version=None)
+        def load(self):
+            pass
+    class Server:
+        def __init__(self, cfg):
+            self.should_exit = False
+            assert cfg.ssl.minimum_version == ssl.TLSVersion.TLSv1_3
+        def run(self):
+            assert steps == ["relay-start"]
+            steps.append("serve")
+    @contextmanager
+    def running(source, config, *, on_failure):
+        assert source == selected["audit_path"]
+        steps.append("relay-start")
+        yield
+        steps.append("relay-stop")
+    monkeypatch.setattr(uvicorn, "Config", Config)
+    monkeypatch.setattr(uvicorn, "Server", Server)
+    monkeypatch.setattr(relay, "running_relay", running)
+    assert cli.main(["--config", str(tmp_path / "not-read"), "--siem-config", str(tmp_path / "relay"), "--port", "18080"]) == 0
+    assert steps == ["relay-start", "serve", "relay-stop", "audit-close"]

@@ -113,3 +113,58 @@ def test_follower_bounds_unavailability_without_claiming_zero_delivery(tmp_path,
         assert all(row["events_queued"] is None for row in emitted)
     else:
         assert any(row.get("records_advanced") == 0 for row in emitted)
+
+
+def test_gateway_owned_worker_follows_until_explicit_stop():
+    from scripts.run_gateway_audit_relay import running_relay
+
+    calls, failures = [], []
+    def worker(args, *, stop_event, ready_event):
+        calls.append(args)
+        ready_event.set()
+        stop_event.wait(5)
+        return 0
+    with running_relay(Path("audit"), {"state": "cursor", "docker": "docker", "manager_id": "0" * 64,
+                       "provenance": "NOT_VERIFIED"}, on_failure=lambda: failures.append(1), worker=worker) as result:
+        assert result["exit_code"] is None
+        assert "--follow" in calls[0] and "--follow-seconds" not in calls[0]
+    assert result["exit_code"] == 0 and not failures
+
+
+def test_real_follow_loop_has_no_finite_timeout_and_obeys_owned_stop(tmp_path, monkeypatch):
+    import sys
+    import threading
+
+    from scripts import run_gateway_audit_relay as cli
+
+    calls, ready = [], threading.Event()
+    class Stop:
+        def is_set(self):
+            return len(calls) >= 3
+        def wait(self, delay):
+            assert delay == 2
+    def step(*_args, **_kwargs):
+        calls.append(1)
+        return {"records_advanced": 0, "events_queued": 0, "indexing_acknowledged": False}
+    monkeypatch.setattr(cli, "relay_once", step)
+    assert cli.main(["--source", str(tmp_path / "source"), "--state", str(tmp_path / "cursor"),
+        "--docker", sys.executable, "--manager-id", "0" * 64, "--follow", "--quiet-idle"],
+        stop_event=Stop(), ready_event=ready) == 0
+    assert len(calls) == 3 and ready.is_set()
+
+
+@pytest.mark.parametrize("code", [0, 2])
+def test_unexpected_worker_exit_is_never_healthy_gateway_shutdown(code):
+    import threading
+
+    from scripts.run_gateway_audit_relay import running_relay
+
+    failed = threading.Event()
+    def worker(_args, *, stop_event, ready_event):
+        ready_event.set()
+        return code
+    with pytest.raises(RuntimeError), running_relay(Path("audit"),
+            {"state": "cursor", "docker": "docker", "manager_id": "0" * 64, "provenance": "NOT_VERIFIED"},
+            on_failure=failed.set, worker=worker):
+        failed.wait(1)
+    assert failed.is_set()

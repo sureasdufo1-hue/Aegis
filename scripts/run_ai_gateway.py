@@ -120,19 +120,53 @@ def load_gateway(path):
             issuer=trust.issuer, tenant_id=cfg["tenant_id"])
     # Audit creation is the last configuration operation, after all validation.
     audit = GatewayAuditLog(_local_path(data["audit_log"]))
-    return {"factory": create_gateway, "trust": trust, "audit": audit, "rag": rag,
+    return {"factory": create_gateway, "trust": trust, "audit": audit, "audit_path": _local_path(data["audit_log"]), "rag": rag,
             "allowed_chat_roles": chat_roles, "certificate": certificate, "private_key": private_key,
             "owned_model": model, "restoration": restoration, "hitl": hitl}
+
+
+def _listen_port(value):
+    if not re.fullmatch(r"[0-9]{1,5}", value) or not 1 <= int(value) <= 65535:
+        raise argparse.ArgumentTypeError("port must be an integer from 1 to 65535")
+    return int(value)
+
+
+def load_relay_config(path):
+    from analyzer.ai.gateway.siem import PROVENANCES
+    from dashboard.bootstrap import _local_path, _read_file
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("GATEWAY_RELAY_CONFIGURATION_INVALID")
+            result[key] = value
+        return result
+
+    value = json.loads(_read_file(path, 8192).decode("utf-8-sig"), object_pairs_hook=unique)
+    if (type(value) is not dict or set(value) != {"schema_version", "docker", "state", "manager_id", "provenance"} or
+            type(value["schema_version"]) is not int or value["schema_version"] != 1 or
+            type(value["manager_id"]) is not str or not re.fullmatch(r"[a-f0-9]{64}", value["manager_id"]) or
+            type(value["provenance"]) is not str or value["provenance"] not in PROVENANCES):
+        raise ValueError("GATEWAY_RELAY_CONFIGURATION_INVALID")
+    return {**value, "docker": _local_path(value["docker"]), "state": _local_path(value["state"])}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Start the explicitly configured TLS AI gateway on 127.0.0.1:8080")
     parser.add_argument("--config", required=True, type=Path)
+    parser.add_argument("--port", type=_listen_port, default=8080,
+                        help="Explicit loopback TLS port (default: 8080); never changes the bind address")
+    parser.add_argument("--siem-config", type=Path,
+                        help="Explicit private relay settings; follow audit for this gateway's lifetime")
     args = parser.parse_args(argv)
     audit = None
     try:
+        relay_config = None if args.siem_config is None else load_relay_config(args.siem_config)
         selected = load_gateway(args.config)
         audit = selected["audit"]
+        if relay_config is not None and selected["audit_path"].resolve() == relay_config["state"].resolve():
+            raise ValueError("GATEWAY_RELAY_CONFIGURATION_INVALID")
         with ExitStack() as stack:
             backend = None
             if selected["owned_model"] is not None:
@@ -149,18 +183,24 @@ def main(argv=None):
                 backend=backend, allowed_chat_roles=selected["allowed_chat_roles"],
                 restoration=selected["restoration"], hitl=selected["hitl"])
             import uvicorn
-            cfg = uvicorn.Config(application, host="127.0.0.1", port=8080, lifespan="off", workers=1,
+            cfg = uvicorn.Config(application, host="127.0.0.1", port=args.port, lifespan="off", workers=1,
                 access_log=False, log_level="warning", proxy_headers=False, server_header=False,
                 ssl_certfile=str(selected["certificate"]), ssl_keyfile=str(selected["private_key"]),
                 ssl_version=ssl.PROTOCOL_TLS_SERVER, limit_concurrency=16,
                 timeout_keep_alive=5, timeout_graceful_shutdown=310)
             cfg.load()
             cfg.ssl.minimum_version = ssl.TLSVersion.TLSv1_3
+            server = uvicorn.Server(cfg)
+            if relay_config is not None:
+                from scripts.run_gateway_audit_relay import running_relay
+                stack.enter_context(running_relay(selected["audit_path"], relay_config,
+                    on_failure=lambda: setattr(server, "should_exit", True)))
             print(json.dumps({"scope": "AUTHENTICATED_GATEWAY_COMPONENT_ONLY", "host": "127.0.0.1",
-                "port": 8080, "tls_minimum": "TLSv1.3", "model_requested": backend is not None,
+                "port": args.port, "tls_minimum": "TLSv1.3", "model_requested": backend is not None,
+                "siem_forwarding": "GATEWAY_LIFETIME" if relay_config is not None else "NOT_CONFIGURED",
                 "production_dependencies_verified": False}), flush=True)
             try:
-                uvicorn.Server(cfg).run()
+                server.run()
             except KeyboardInterrupt:
                 pass
     except Exception:  # noqa: BLE001 - Configuration/native errors may contain private values.
