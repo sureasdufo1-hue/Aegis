@@ -237,6 +237,51 @@ def _view_item(item, latest, source_bindings, *, rechecked):
             "selection_revision_status": revision_status}
 
 
+COMPARISON_FIELDS = (
+    ("src_ip", "출발 주소"), ("dst_ip", "목적 주소"), ("src_port", "출발 포트"),
+    ("dst_port", "목적 포트"), ("protocol", "프로토콜 라벨"),
+    ("source_timestamp", "원천 발생 시각"), ("manager_timestamp", "Manager 기록 시각"),
+)
+COMPARISON_RELATIONS = {
+    "SAME_VALUE": "값 일치", "DIFFERENT_VALUE": "값 다름",
+    "MISSING_BOTH": "양쪽 미제공", "MISSING_ANCHOR": "기준 업무 미제공", "MISSING_SELECTED": "선택 업무 미제공",
+}
+COMPARISON_LIMIT = "같은 역할의 값만 비교합니다. 값 일치·시각 근접은 같은 흐름·사건·현재 자산 신원·침해의 증명이 아닙니다."
+
+
+def _comparison_value(item, field):
+    value = item.get(field) if field.endswith("timestamp") else item["metadata"].get(field)
+    if value is None:
+        return None, None
+    if field.endswith("timestamp"):
+        return value, datetime.fromisoformat(value)
+    if field.endswith("_ip"):
+        return value, str(ip_address(value))
+    if field == "protocol" and value.upper() in {"TCP", "UDP", "ICMP", "ICMPV6", "SCTP"}:
+        return value, value.upper()
+    return value, value
+
+
+def compare_retained_fields(anchor, selected):
+    """Compare only projected snapshots, never infer a flow or missing value."""
+    fields = []
+    for field, label in COMPARISON_FIELDS:
+        left, normalized_left = _comparison_value(anchor, field)
+        right, normalized_right = _comparison_value(selected, field)
+        missing = (left is None, right is None)
+        relation = ({(True, True): "MISSING_BOTH", (True, False): "MISSING_ANCHOR",
+                     (False, True): "MISSING_SELECTED"}.get(missing) or
+                    ("SAME_VALUE" if normalized_left == normalized_right else "DIFFERENT_VALUE"))
+        delta = ((datetime.fromisoformat(right) - datetime.fromisoformat(left)).total_seconds()
+                 if field.endswith("timestamp") and left is not None and right is not None else None)
+        fields.append({"field": field, "label": label, "anchor_value": left, "selected_value": right,
+                       "relation": relation, "delta_seconds": delta})
+    return {"selected_work_id": selected["work_id"], "selected_work_revision": selected["work_revision"],
+            "anchor_source_context_sha256": anchor["source_context_sha256"],
+            "selected_source_context_sha256": selected["source_context_sha256"],
+            "same_incident": "NOT_ESTABLISHED", "fields": fields}
+
+
 def timeline_view(anchor, works, source_bindings):
     latest = {row["work_id"]: row for row in works}
     current = project_work(anchor)
@@ -255,6 +300,7 @@ def timeline_view(anchor, works, source_bindings):
                          "selection_sha256": saved["selection_sha256"] if saved else None, "selected": selected,
                          "analyst_assessment": json.loads(_encode(saved["analyst_assessment"])) if saved else None,
                          "writable": anchor["status"] != "CLOSED"},
+            "field_comparisons": [compare_retained_fields(current, item) for item in selected],
             "limits": {"max_selected": MAX_SELECTED}, "limitations": list(LIMITATIONS)}
 
 
@@ -283,6 +329,18 @@ def append_timeline_markdown(markdown, envelope):
                       "- 선택 메타데이터: " + _md(json.dumps(item["metadata"], ensure_ascii=False, sort_keys=True)),
                       "- 기존 근거 ID: " + _md(", ".join(item["evidence_refs"]) or "미제공"),
                       "- 비교 메모: " + _md(item["note"] or "미기록")])
+    if envelope.get("field_comparisons"):
+        lines.extend(["", "### 보존 필드 비교", "", COMPARISON_LIMIT,
+                      "주소는 정규화하고 시각은 같은 역할끼리 UTC 기준으로 비교합니다. 미제공 값끼리는 일치로 세지 않습니다."])
+        for comparison in envelope["field_comparisons"]:
+            lines.extend(["", "선택 업무: " + comparison["selected_work_id"] + " / 보존 revision " + str(comparison["selected_work_revision"]),
+                          "필드 비교만으로 동일 사건: NOT_ESTABLISHED", "", "| 항목 | 기준 업무 | 선택 업무 | 비교 |", "|---|---|---|---|"])
+            for field in comparison["fields"]:
+                relation = COMPARISON_RELATIONS[field["relation"]]
+                if field["delta_seconds"] is not None:
+                    relation += f" (선택−기준 {field['delta_seconds']:+.6f}초)"
+                lines.append("| " + " | ".join(_md("미제공" if value is None else str(value)) for value in
+                    (field["label"], field["anchor_value"], field["selected_value"], relation)) + " |")
     opinion = timeline["analyst_assessment"]
     if envelope["anchor"]["metadata"].get("signature") in {"AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"}:
         lines.extend(["", "### Canary 결론의 판정 범위", "",

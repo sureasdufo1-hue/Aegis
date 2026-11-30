@@ -286,18 +286,25 @@ def test_api_get_is_read_only_registered_candidates_and_explicit_save_returns_de
     assert retained["timeline"]["analyst_assessment"]["verdict"] == "BENIGN"
     assert retained["anchor"]["source_verdict"] == "UNRESOLVED"
     assert retained["timeline"]["selected"][0]["source_binding_status"] == "UNAVAILABLE"
+    comparison = retained["field_comparisons"][0]
+    assert comparison["selected_work_id"] == other["work_id"] and comparison["same_incident"] == "NOT_ESTABLISHED"
+    fields = {row["field"]: row for row in comparison["fields"]}
+    assert fields["src_ip"]["relation"] == "SAME_VALUE"
+    assert fields["source_timestamp"]["relation"] == "MISSING_BOTH"
+    assert fields["manager_timestamp"]["delta_seconds"] == 0
     body = request_body(saved.json()["work"], other)
     body["analyst_assessment"]["reason"] = "Retained comparison only while source unavailable"
     assert client.post(url, json=body).status_code == 200
 
 
-@pytest.mark.parametrize("change,status", [("stale", 409), ("source", 422), ("approval", 422), ("origin", 403), ("query", 400)])
+@pytest.mark.parametrize("change,status", [("stale", 409), ("source", 422), ("comparison", 422), ("approval", 422), ("origin", 403), ("query", 400)])
 def test_api_rejects_facts_authority_conflicts_and_cross_origin_without_writing(api_system, change, status):
     client, store, anchor, other, _ = api_system
     url = f"{BASE}/{anchor['work_id']}/timeline"
     body, headers = request_body(anchor, other), {}
     if change == "stale": body["selected"][0]["expected_revision"] = 9
     elif change == "source": body["selected"][0]["source_context"] = {"verdict": "TRUE_POSITIVE"}
+    elif change == "comparison": body["field_comparisons"] = [{"same_incident": "CONFIRMED"}]
     elif change == "approval": body["analyst_assessment"]["approved"] = True
     elif change == "origin": headers["Origin"] = "http://example.invalid"
     else: url += "?path=forbidden"
@@ -323,3 +330,50 @@ def test_api_optional_report_preserves_legacy_report_exactly(api_system, monkeyp
     assert report["report_markdown"].encode().startswith(base.encode())
     assert report["report_sha256"] == hashlib.sha256(report["report_markdown"].encode()).hexdigest()
     assert store.get(anchor["work_id"])["latest"] == stored_after_save
+
+
+def test_comparison_normalizes_addresses_and_time_roles_without_inventing_missing_values(tmp_path):
+    store = WorkStore(tmp_path / "work.json")
+    first, second = auth_context(), auth_context("b")
+    first["native_facts"]["observation"].update(src_ip="2001:db8::1", src_port=0, protocol="tcp",
+        timestamp="2026-11-29T01:00:00+00:00", manager_timestamp="2026-11-29T01:00:02Z")
+    second["native_facts"]["observation"].update(src_ip="2001:0db8:0:0:0:0:0:1", src_port=22, protocol="TCP",
+        timestamp="2026-11-29T10:00:00+09:00", manager_timestamp=None)
+    anchor, other = create(store, first), create(store, second)
+    compared = save(store, anchor, [other])
+    before = store.path.read_bytes()
+    view = timeline_view(compared, [compared, other], {})
+    comparison = view["field_comparisons"][0]
+    fields = {row["field"]: row for row in comparison["fields"]}
+    assert fields["src_ip"]["relation"] == fields["protocol"]["relation"] == "SAME_VALUE"
+    assert fields["src_ip"]["anchor_value"] != fields["src_ip"]["selected_value"]
+    assert fields["src_port"]["anchor_value"] == 0 and fields["src_port"]["relation"] == "DIFFERENT_VALUE"
+    assert fields["dst_ip"]["relation"] == fields["dst_port"]["relation"] == "MISSING_BOTH"
+    assert fields["source_timestamp"]["relation"] == "SAME_VALUE" and fields["source_timestamp"]["delta_seconds"] == 0
+    assert fields["manager_timestamp"]["relation"] == "MISSING_SELECTED" and fields["manager_timestamp"]["delta_seconds"] is None
+    assert comparison["anchor_source_context_sha256"] == compared["context"]["source_context_sha256"]
+    assert comparison["selected_source_context_sha256"] == other["context"]["source_context_sha256"]
+    assert comparison["same_incident"] == "NOT_ESTABLISHED"
+    report = append_timeline_markdown("ORIGINAL", view)
+    assert "보존 필드 비교" in report and "값 일치·시각 근접" in report
+    assert store.path.read_bytes() == before
+
+
+def test_comparison_preserves_selected_revision_and_never_substitutes_manager_time(tmp_path):
+    store = WorkStore(tmp_path / "work.json")
+    first, second = auth_context(), auth_context("b")
+    second["native_facts"]["observation"].update(timestamp="2026-11-29T01:03:54.684Z", src_ip=None)
+    anchor, other = create(store, first), create(store, second)
+    compared = save(store, anchor, [other])
+    changed = store.update(other["work_id"], expected_revision=other["revision"], actor="SYNTHETIC analyst",
+                           reason="New work revision; preserved selection remains old", status="WAITING")
+    view = timeline_view(compared, [compared, changed], {})
+    comparison = view["field_comparisons"][0]
+    fields = {row["field"]: row for row in comparison["fields"]}
+    assert comparison["selected_work_revision"] == 1 and view["timeline"]["selected"][0]["current_work_revision"] == 2
+    assert view["timeline"]["selected"][0]["selection_revision_status"] == "REVISION_CHANGED"
+    assert fields["source_timestamp"]["relation"] == "MISSING_ANCHOR"
+    assert fields["source_timestamp"]["anchor_value"] is None and fields["source_timestamp"]["delta_seconds"] is None
+    assert fields["manager_timestamp"]["relation"] == "SAME_VALUE"
+    assert fields["src_ip"]["relation"] == "MISSING_SELECTED"
+    assert comparison["same_incident"] == "NOT_ESTABLISHED"

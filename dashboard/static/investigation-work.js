@@ -416,6 +416,30 @@
         input.setAttribute("data-work-timeline-field", key); if (workId) input.setAttribute("data-timeline-work-id", workId);
         input.value = value; wrap.append(caption, input); return wrap;
     }
+    function retainedFieldComparison(data) {
+        const section = node("section", "iw-section iw-field-comparison");
+        section.setAttribute("aria-label", "보존 필드 비교");
+        section.append(node("h4", "", "보존 필드 비교"),
+            node("p", "iw-caption", "저장된 선택의 값만 대조합니다. 같은 주소·포트·가까운 시각만으로 같은 흐름·사건·현재 자산 신원을 확정하지 않습니다."),
+            node("p", "iw-caption", "주소 표기는 정규화하고 시각은 같은 역할끼리 UTC 기준으로 비교합니다. 미제공끼리는 일치가 아닙니다. 작성 중인 선택은 저장한 뒤 반영됩니다."));
+        const labels = {SAME_VALUE: "값 일치", DIFFERENT_VALUE: "값 다름", MISSING_BOTH: "양쪽 미제공", MISSING_ANCHOR: "기준 업무 미제공", MISSING_SELECTED: "선택 업무 미제공"};
+        if (!data.field_comparisons.length) section.append(node("p", "iw-caption", "저장된 비교 대상이 없습니다. 아래에서 다른 등록 업무를 명시 선택할 수 있습니다."));
+        for (const comparison of data.field_comparisons) {
+            const selected = data.timeline.selected.find(item => item.work_id === comparison.selected_work_id);
+            const article = node("article", "iw-comparison-pair"), table = node("table", "iw-table"), header = node("tr"), body = node("tbody");
+            article.append(node("h5", "", selected.title), node("p", "iw-caption", `선택 당시 개정 ${selected.work_revision} · ${selected.source_origin} · ${SOURCE_BINDINGS[selected.source_binding_status]} · 이 표로 동일 사건을 확정하지 않음`));
+            table.setAttribute("aria-label", `${selected.title} 필드 비교`);
+            for (const text of ["항목", "기준 업무", "선택 업무", "비교"]) { const cell = node("th", "", text); cell.setAttribute("scope", "col"); header.append(cell); }
+            const head = node("thead"); head.append(header); table.append(head);
+            for (const field of comparison.fields) {
+                const row = node("tr"), relation = labels[field.relation] + (field.delta_seconds === null ? "" : ` · 선택−기준 ${field.delta_seconds >= 0 ? "+" : ""}${field.delta_seconds}초`);
+                for (const value of [field.label, field.anchor_value, field.selected_value, relation]) row.append(node("td", "", value === null ? "미제공" : String(value)));
+                body.append(row);
+            }
+            table.append(body); article.append(table); section.append(article);
+        }
+        return section;
+    }
     function timelinePanel(model, item) {
         const section = node("section", "iw-section iw-timeline"), view = model.timeline;
         if (["AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"].includes(item.context.native_facts?.observation?.signature)) section.append(
@@ -439,7 +463,7 @@
         if (timeline.status === "RETAINED_WITH_CHANGES") section.append(notice("현재 원천 연결 또는 업무 개정을 다시 확인해야 합니다. 저장한 비교와 결론은 보존 자료로 읽을 수 있습니다."));
         const sequence = node("ol", "iw-timeline-events");
         for (const value of timelineOrder([data.anchor, ...timeline.selected])) sequence.append(timelineItem(value, item.work_id));
-        section.append(sequence);
+        section.append(sequence, retainedFieldComparison(data));
         if (timeline.analyst_assessment) {
             const saved = timeline.analyst_assessment, conclusion = node("div", "iw-timeline-conclusion");
             conclusion.append(node("h4", "", "보존된 로컬 분석가 결론"), node("p", "", TIMELINE_VERDICTS[saved.verdict]), node("p", "", saved.reason),

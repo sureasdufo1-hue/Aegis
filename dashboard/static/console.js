@@ -5716,6 +5716,24 @@
             new Set(timeline.selected.map(item => item?.work_id)).size === timeline.selected.length && Array.isArray(data.limitations) &&
             data.limitations.length <= 32 && data.limitations.every(value => isText(value, 4000)));
         timeline.selected.forEach(item => { validateWorkTimelineItem(item); requireValue(item.work_id !== row.work_id); });
+        const comparisonFields = ["src_ip", "dst_ip", "src_port", "dst_port", "protocol", "source_timestamp", "manager_timestamp"];
+        requireValue(Array.isArray(data.field_comparisons) && data.field_comparisons.length === timeline.selected.length);
+        data.field_comparisons.forEach((comparison, index) => {
+            const selected = timeline.selected[index];
+            requireValue(isObject(comparison) && comparison.selected_work_id === selected.work_id &&
+                comparison.selected_work_revision === selected.work_revision && comparison.anchor_source_context_sha256 === anchor.source_context_sha256 &&
+                comparison.selected_source_context_sha256 === selected.source_context_sha256 && comparison.same_incident === "NOT_ESTABLISHED" &&
+                Array.isArray(comparison.fields) && comparison.fields.length === comparisonFields.length);
+            comparison.fields.forEach((field, ordinal) => {
+                const key = comparisonFields[ordinal], timed = key.endsWith("timestamp");
+                const left = (timed ? anchor[key] : anchor.metadata[key]) ?? null;
+                const right = (timed ? selected[key] : selected.metadata[key]) ?? null;
+                requireValue(isObject(field) && field.field === key && isText(field.label, 80) && field.anchor_value === left && field.selected_value === right);
+                const missing = left === null && right === null ? "MISSING_BOTH" : left === null ? "MISSING_ANCHOR" : right === null ? "MISSING_SELECTED" : null;
+                requireValue(missing ? field.relation === missing : ["SAME_VALUE", "DIFFERENT_VALUE"].includes(field.relation));
+                requireValue(timed && !missing ? Number.isFinite(field.delta_seconds) : field.delta_seconds === null);
+            });
+        });
         if (timeline.writable) requireValue(row.status !== "CLOSED" && state.work.writable);
         if (timeline.status === "NOT_RECORDED") requireValue(timeline.selection_sha256 === null && timeline.selected.length === 0 && timeline.analyst_assessment === null);
         else {

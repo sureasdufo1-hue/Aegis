@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-051",
+  "scope": "RETAINED_FIELD_COMPARISON_UI_AND_REPORT_NOT_CORRELATION_OR_SOURCE_ACCEPTANCE",
+  "result": "PASS",
+  "recorded_at_utc": "2026-11-30T20:57:29.308065+00:00",
+  "regression": {
+    "result": "PASS",
+    "unique_tests": 86,
+    "synthetic_only": true,
+    "existing_deprecation_warnings": 1,
+    "output_sha256": "a84e78a647727ff901246d874a544ec833745c253c1a897721a47369c3ed1eb5"
+  },
+  "native_view": {
+    "anchor_work_id": "ff905cba-82d0-484b-8ea5-4ad50f079db3",
+    "anchor_work_revision": 3,
+    "source_binding_status": "UNAVAILABLE",
+    "selected_snapshot_unchanged": true,
+    "selected_snapshot_revision": 3,
+    "selected_latest_revision": 5,
+    "selection_revision_status": "REVISION_CHANGED",
+    "comparisons": [
+      {
+        "selected_work_id": "58be8912-7ab2-424d-a59c-386730ecbd5d",
+        "selected_work_revision": 3,
+        "anchor_source_context_sha256": "c8f3ac4fac6c89c308756fe1bf7ccc3c4e5b0d8a6c04dda647aa3bb7855a8108",
+        "selected_source_context_sha256": "16221181d49b1cdad8b896a6f0a23d307c3526278d51957024ac91d4789827df",
+        "same_incident": "NOT_ESTABLISHED",
+        "fields": [
+          {
+            "field": "src_ip",
+            "label": "출발 주소",
+            "anchor_value": "10.77.20.20",
+            "selected_value": "10.77.20.20",
+            "relation": "SAME_VALUE",
+            "delta_seconds": null
+          },
+          {
+            "field": "dst_ip",
+            "label": "목적 주소",
+            "anchor_value": "10.77.30.20",
+            "selected_value": "10.77.30.20",
+            "relation": "SAME_VALUE",
+            "delta_seconds": null
+          },
+          {
+            "field": "src_port",
+            "label": "출발 포트",
+            "anchor_value": 45142,
+            "selected_value": 45142,
+            "relation": "SAME_VALUE",
+            "delta_seconds": null
+          },
+          {
+            "field": "dst_port",
+            "label": "목적 포트",
+            "anchor_value": 80,
+            "selected_value": 80,
+            "relation": "SAME_VALUE",
+            "delta_seconds": null
+          },
+          {
+            "field": "protocol",
+            "label": "프로토콜 라벨",
+            "anchor_value": "TCP",
+            "selected_value": "TCP",
+            "relation": "SAME_VALUE",
+            "delta_seconds": null
+          },
+          {
+            "field": "source_timestamp",
+            "label": "원천 발생 시각",
+            "anchor_value": "2026-11-29T07:34:45.260753+0000",
+            "selected_value": "2026-11-29T07:34:45.259165+0000",
+            "relation": "DIFFERENT_VALUE",
+            "delta_seconds": -0.001588
+          },
+          {
+            "field": "manager_timestamp",
+            "label": "Manager 기록 시각",
+            "anchor_value": "2026-11-29T07:34:46.264+0000",
+            "selected_value": "2026-11-29T07:34:46.264+0000",
+            "relation": "SAME_VALUE",
+            "delta_seconds": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "ui_report": {
+    "method": "CUA_DOM_AND_REAL_BROWSER_DOWNLOAD",
+    "screenshot_saved": false,
+    "bytes": 16182,
+    "sha256": "01132fc6e8d57d9d6de223ad92785cf12026d1d6eaf74b00b0a2a88f6f9ed749",
+    "api_report_sha256": "01132fc6e8d57d9d6de223ad92785cf12026d1d6eaf74b00b0a2a88f6f9ed749",
+    "same_as_api": true,
+    "checks": {
+      "matrix_present": true,
+      "same_incident_not_established": true,
+      "source_time_delta": true,
+      "source_snapshot_sha": true
+    },
+    "initial_literal_decimal_check": "Did not match Markdown-escaped decimal; corrected to existing _md output, no report text changed."
+  },
+  "work_journal": {
+    "before_sha256": "3bad49b4a830fff458de53599df99d423a8665157cd3e9b16bdf6aa7f728aec6",
+    "after_sha256": "3bad49b4a830fff458de53599df99d423a8665157cd3e9b16bdf6aa7f728aec6",
+    "byte_identical": true,
+    "records": 77
+  },
+  "new_model_requests": 0,
+  "new_lab_traffic_requests": 0,
+  "new_work_or_assessment_records": 0,
+  "new_action_or_source_approvals": 0,
+  "formal_gates_changed": false,
+  "previous_ai_quality_failure": "EV-INTEL-050 remains FAIL",
+  "default_console_model_enabled": false
+}

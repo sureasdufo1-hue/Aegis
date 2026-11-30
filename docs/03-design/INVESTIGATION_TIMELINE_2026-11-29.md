@@ -77,6 +77,14 @@ timeline이 없으면 이전 보고서 반환 bytes를 바꾸지 않는다. 저�
 
 ## 확인 범위와 원복
 
+### 2026-12-01: 보존 필드 비교표
+
+GET 응답에 읽기 전용 `field_comparisons` 배열을 추가한다. anchor와 **저장된 selected snapshot** 각각을 비교하며 작성 중인 UI 선택이나 선택 업무의 최신 metadata로 대체하지 않는다. 각 비교는 선택 Work ID/revision과 양쪽 source context SHA에 결속한다. 기존 저장 schema/selection hash/원장은 변경하지 않는다. POST는 이 필드를 받지 않는다.
+
+비교 항목은 `src_ip, dst_ip, src_port, dst_port, protocol, source_timestamp, manager_timestamp` 7개다. 실제 원 값은 보존하면서 IP 표기를 정규화하고 알려진 프로토콜 라벨의 대소문자를 비교한다. 시각은 같은 역할끼리만 timezone을 고려해 비교하며 차이는 `선택−기준` 초다. 원천 발생 시각이 없으면 Manager 시각으로 채우지 않는다. 포트0도 실제 값으로 보존한다.
+
+결과는 `SAME_VALUE / DIFFERENT_VALUE / MISSING_BOTH / MISSING_ANCHOR / MISSING_SELECTED`이며 누락값끼리는 일치가 아니다. `same_incident=NOT_ESTABLISHED`는 이 필드 비교만으로 동일 사건을 입증하지 않는다는 범위다. 기존 분석가 의견·원천 판정·AI 검토를 대체하지 않으며 같은 흐름·현재 신원·침해·튜닝/상관 정확도도 증명하지 않는다. 화면과 보고서에 값/누락·시각 역할·보존 개정을 함께 표시한다. AI 입력이나 모델 호출은 추가하지 않는다.
+
 새 좁은 시험은 synthetic 임시 WorkStore에서 기존19행의 개별 bytes/hash·원 권위, timezone/미제공 시각, 출처, 자기/중복/8개 초과·stale/닫힘·추가 facts 거부, 선택 과거행 결속·위조 거부, 체크리스트/일반 편집 보존, 원천 부재의 동결 비교, 기존 보고서 prefix/무필드 bytes와 HTTP 경계를 다룬다. 시험 코드를 실제 운영 결과로 표시하지 않는다. 실제 사용자 흐름과 검사 결과는 구현 묶음 후 별도로 기록한다.
 
 원복은 이 선택 UI/새 endpoint를 숨기는 것으로 기능 사용을 멈출 수 있다. 이미 timeline을 가진 journal에는 구 코드가 새 optional 필드를 이해하지 못하므로 **구 parser를 같은 journal에 그대로 연결하지 않는다**. 현재 compatible reader를 유지하거나 변경 전 사본을 별도 읽기 용도로 선택한다. 사본 선택 시 이후 기록을 삭제/덮어쓰지 않는다. 원천·원 판정·기존19개 기록·새 기록·FAIL은 보존한다.
