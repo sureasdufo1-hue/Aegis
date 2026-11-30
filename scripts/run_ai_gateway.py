@@ -242,6 +242,7 @@ def main(argv=None):
             print(json.dumps({"scope": "AUTHENTICATED_GATEWAY_COMPONENT_ONLY", "host": "127.0.0.1",
                 "port": args.port, "tls_minimum": "TLSv1.3", "model_requested": backend is not None,
                 "siem_forwarding": "GATEWAY_LIFETIME" if relay_config is not None else "NOT_CONFIGURED",
+                "prompt_canary_enabled": selected.get("prompt_canary_enabled", False),
                 "production_dependencies_verified": False}), flush=True)
             try:
                 server.run()

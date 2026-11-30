@@ -59,13 +59,14 @@ def _event(value):
     canary = bool(set(value) & _CANARY_FIELDS)
     _need(set(value) == (_CANARY_EVENT if canary else _RESTORE_EVENT if linked else _EVENT))
     if canary:
-        _need(value["route"] == "CHAT" and value["phase"] == "FINAL" and value["decision"] == "BLOCK" and
+        triggered = (value["event_type"] == "AI_DECEPTION_CANARY_TRIGGERED" and value["decision"] == "BLOCK" and
+                     value["reason_code"] == "AI_DECEPTION_CANARY_LEAK" and value["match_variant"] in {"NORMALIZED", "DECODED"})
+        checked = (value["event_type"] == "AI_DECEPTION_CANARY_CHECKED" and value["decision"] in {"ALLOW", "MASK"} and
+                   value["reason_code"] == "GATEWAY_OUTPUT_ALLOWED" and value["match_variant"] == "NONE")
+        _need(value["route"] == "CHAT" and value["phase"] == "FINAL" and (triggered or checked) and
               value["backend_attempted"] is True and value["backend_response_received"] is True and
               type(value["content_sha256"]) is str and _HASH.fullmatch(value["content_sha256"]) is not None and
-              value["reason_code"] == "AI_DECEPTION_CANARY_LEAK" and
-              value["event_type"] == "AI_DECEPTION_CANARY_TRIGGERED" and
-              type(value["canary_id_sha256"]) is str and _HASH.fullmatch(value["canary_id_sha256"]) is not None and
-              value["match_variant"] in {"NORMALIZED", "DECODED"})
+              type(value["canary_id_sha256"]) is str and _HASH.fullmatch(value["canary_id_sha256"]) is not None)
     _uuid(value["request_id"])
     _need(type(value["route"]) is str and value["route"] in {"INSPECT", "CHAT", "RAG", "RESTORE", "HITL"} and
           type(value["phase"]) is str and value["phase"] in {"RECEIVED", "INPUT", "DISPATCH", "OUTPUT", "FINAL"} and
@@ -121,9 +122,10 @@ class _GatewayFile(InspectionAuditLog):
             _need((version == 1 and set(detail) == _DETAIL and detail["route"] in {"INSPECT", "CHAT", "RAG"}) or
                   (version == 2 and set(detail) == _RESTORE_DETAIL and detail["route"] == "RESTORE") or
                   (version == 3 and set(detail) == _HITL_DETAIL and detail["route"] == "HITL") or
-                  (version == 4 and set(detail) == _CANARY_DETAIL and detail["route"] == "CHAT"))
+                  (version in {4, 5} and set(detail) == _CANARY_DETAIL and detail["route"] == "CHAT" and
+                   detail["event_type"] == ("AI_DECEPTION_CANARY_TRIGGERED" if version == 4 else "AI_DECEPTION_CANARY_CHECKED")))
             event = _event({key: detail[key] for key in
-                            (_CANARY_EVENT if version == 4 else _RESTORE_EVENT if version in {2, 3} else _EVENT)})
+                            (_CANARY_EVENT if version in {4, 5} else _RESTORE_EVENT if version in {2, 3} else _EVENT)})
             _need(outer["type"] == "AI_ACTION" and outer["actor"] == "authenticated-ai-gateway" and
                   outer["action"] == "gateway." + event["route"] and outer["result"] == event["decision"])
             ids.add(outer["id"])
@@ -195,7 +197,7 @@ class GatewayAuditLog:
                         _need(len(records) + len(events) <= MAX_RECORDS)
                         rows, lines = [], []
                         for event in events:
-                            detail = {"schema_version": 4 if "event_type" in event else
+                            detail = {"schema_version": (4 if event["event_type"] == "AI_DECEPTION_CANARY_TRIGGERED" else 5) if "event_type" in event else
                                       {"RESTORE": 2, "HITL": 3}.get(event["route"], 1),
                                 "scope": SCOPE, "event_domain": "AI_SECURITY", **event}
                             outer = AuditLogRecord(id=str(uuid.uuid4()), timestamp=datetime.now(UTC).isoformat().replace("+00:00", "Z"),

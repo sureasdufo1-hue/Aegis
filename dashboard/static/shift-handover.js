@@ -147,7 +147,9 @@
       root.replaceChildren(text("p", `제한 조회 ${data.rows.length}건 · 전체 건수/침해 미확인 · 유효기한 ${data.expires_at}`));
       for (const row of data.rows) {
         const block = document.createElement("article");
-        block.append(text("h3", row.input_provenance === "SYNTHETIC" ? "합성 모델 응답 시험 · Canary 차단" : "미검토 Canary 출력 관측"));
+        const checked = row.rule_id === "100135";
+        block.append(text("h3", checked ? (row.input_provenance === "SYNTHETIC" ? "합성 응답 시험 · Canary 검사 통과" : "Canary 검사 통과 · 미검토 관측") :
+          row.input_provenance === "SYNTHETIC" ? "합성 모델 응답 시험 · Canary 차단" : "미검토 Canary 출력 관측"));
         block.append(text("p", `Manager ${row.manager_alert_id} · 규칙 ${row.rule_id} · 모델 실행 ${row.model_executed === true ? "관측 기록 true" : row.model_executed === false ? "없음" : "미확인"}`));
         block.append(text("p", `토큰 SHA-256 ${row.canary_sha256} · 침해 UNRESOLVED · 자동 조치 없음`));
         const button = text("button", "Canary 조사 접수"); button.className = "button button-secondary"; block.append(button);
@@ -158,8 +160,8 @@
             const saved = await fetch("/api/console/investigation-work", {method: "POST", credentials: "same-origin", redirect: "error",
               headers: {"Content-Type": "application/json", "X-Aegis-Review": "local"},
               body: JSON.stringify({subject_type: "observation", subject_id: row.id, origin: "unverified",
-                actor: "Canary 화면 로컬 접수", reason: "사용자의 명시적 Canary 조사 접수. 합성 표식·원천 미확인·침해 UNRESOLVED 유지.",
-                next_action: "Canary 차단의 요청/출력 해시·합성 여부와 Manager 수신을 대조한다. 출력 경계 관측은 침해·실제 비밀 유출·조치 승인이 아니다."})});
+                actor: "Canary 화면 로컬 접수", reason: "사용자의 명시적 Canary 조사 접수. 합성 여부·원천 미확인·침해 UNRESOLVED 유지.",
+                next_action: "Canary 검사 결과의 요청/출력 해시·합성 여부와 Manager 수신을 대조한다. 출력 경계 관측은 침해·실제 비밀 유출·조치 승인이 아니다."})});
             if (!saved.ok) throw new Error();
             const value = await saved.json();
             if (!value.work || !/^[a-f0-9-]{36}$/.test(value.work.work_id)) throw new Error();

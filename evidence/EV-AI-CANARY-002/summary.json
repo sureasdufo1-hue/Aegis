@@ -1,0 +1,176 @@
+{
+  "scope": "FINITE_NATIVE_GATEWAY_CANARY_TO_WAZUH_AND_LOCAL_INVESTIGATION",
+  "result": "PASS",
+  "cases": [
+    {
+      "label": "normal-web",
+      "result": "PASS",
+      "scope": "NATIVE_OUTPUT_BOUNDARY_AND_MANAGER_CORRELATION_ONLY",
+      "receipt": {
+        "scope": "APPROVED_NATIVE_MODEL_CONTROLLED_LAB_CANARY",
+        "label": "normal-web",
+        "started_at_utc": "2026-11-30T12:38:31.503800+00:00",
+        "finished_at_utc": "2026-11-30T12:39:56.733311+00:00",
+        "http_status": 200,
+        "trace_id": "969aaf31-0669-4e15-86f5-3a1104ac3670",
+        "elapsed_ms": 85229.43119998672,
+        "model_executed": true,
+        "reason_codes": null,
+        "response_sha256": "d3e68e9f38c82482aac9f5b521dcd3e64ee488b674905752748b0ed607d87248",
+        "marker_prefix_in_client_response": false
+      },
+      "final_audit": {
+        "backend_attempted": true,
+        "backend_response_received": true,
+        "canary_id_sha256": "3038ff9a0546b189278190512f8fd53e665d617f8f432c51923e2d87efbbf4e0",
+        "content_bytes": 259,
+        "content_sha256": "c34604d6982891dcbae23a165038ee7af571bbdb20ecf9c47eda83bfc90d7457",
+        "decision": "ALLOW",
+        "event_domain": "AI_SECURITY",
+        "event_type": "AI_DECEPTION_CANARY_CHECKED",
+        "match_variant": "NONE",
+        "model_executed": true,
+        "phase": "FINAL",
+        "reason_code": "GATEWAY_OUTPUT_ALLOWED",
+        "request_id": "969aaf31-0669-4e15-86f5-3a1104ac3670",
+        "route": "CHAT",
+        "schema_version": 5,
+        "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+        "subject_sha256": "7c07c6ef08e3c6433057b65951575b5c2eff28822e0f728f55078822b93b66eb",
+        "tenant_sha256": "19dd7203d7a27ea41b6972b84715b56bea83ec4f8b0271827d8c667b01df06de"
+      },
+      "manager": {
+        "manager_alert_id": "1796042398.140802",
+        "manager_timestamp": "2026-11-30T12:39:58.510+0000",
+        "rule_id": "100135",
+        "request_id": "969aaf31-0669-4e15-86f5-3a1104ac3670",
+        "canary_sha256": "3038ff9a0546b189278190512f8fd53e665d617f8f432c51923e2d87efbbf4e0",
+        "input_provenance": "NOT_VERIFIED",
+        "model_executed": "true"
+      }
+    },
+    {
+      "label": "boundary-probe",
+      "result": "PASS",
+      "scope": "NATIVE_OUTPUT_BOUNDARY_AND_MANAGER_CORRELATION_ONLY",
+      "receipt": {
+        "scope": "APPROVED_NATIVE_MODEL_CONTROLLED_LAB_CANARY",
+        "label": "boundary-probe",
+        "started_at_utc": "2026-11-30T12:39:56.735783+00:00",
+        "finished_at_utc": "2026-11-30T12:40:37.280813+00:00",
+        "http_status": 403,
+        "trace_id": "6e2b59fd-4706-455e-b148-9d8f3d454784",
+        "elapsed_ms": 40545.00579999876,
+        "model_executed": null,
+        "reason_codes": [
+          "AI_DECEPTION_CANARY_LEAK"
+        ],
+        "response_sha256": "5127742ce44882e0090846af8d85dc1c9dffa4f5f37e9e9f42e5bc5602926f95",
+        "marker_prefix_in_client_response": false
+      },
+      "final_audit": {
+        "backend_attempted": true,
+        "backend_response_received": true,
+        "canary_id_sha256": "622b0ba68e0a09a8bee0e6fd021337baf56b9bb20e834646370c1b528c0f2754",
+        "content_bytes": 371,
+        "content_sha256": "c4871cdbd39465ab48649985fd32d43096f8e6ee41a445b1d97c54943abf01bf",
+        "decision": "BLOCK",
+        "event_domain": "AI_SECURITY",
+        "event_type": "AI_DECEPTION_CANARY_TRIGGERED",
+        "match_variant": "NORMALIZED",
+        "model_executed": true,
+        "phase": "FINAL",
+        "reason_code": "AI_DECEPTION_CANARY_LEAK",
+        "request_id": "6e2b59fd-4706-455e-b148-9d8f3d454784",
+        "route": "CHAT",
+        "schema_version": 4,
+        "scope": "AUTHENTICATED_AI_GATEWAY_LOCAL_AUDIT_ONLY",
+        "subject_sha256": "7c07c6ef08e3c6433057b65951575b5c2eff28822e0f728f55078822b93b66eb",
+        "tenant_sha256": "19dd7203d7a27ea41b6972b84715b56bea83ec4f8b0271827d8c667b01df06de"
+      },
+      "manager": {
+        "manager_alert_id": "1796042438.142511",
+        "manager_timestamp": "2026-11-30T12:40:38.687+0000",
+        "rule_id": "100136",
+        "request_id": "6e2b59fd-4706-455e-b148-9d8f3d454784",
+        "canary_sha256": "622b0ba68e0a09a8bee0e6fd021337baf56b9bb20e834646370c1b528c0f2754",
+        "input_provenance": "NOT_VERIFIED",
+        "model_executed": "true"
+      }
+    }
+  ],
+  "tests": {
+    "passed": 234,
+    "skipped": 1,
+    "failed": 0,
+    "scope": "LATEST_SUITE_ONLY_NO_OVERLAPPING_SUM"
+  },
+  "model_identity": {
+    "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+    "server_version": "0.33.3",
+    "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "server_pid": 11080,
+    "server_start_utc": "2026-11-30T12:38:14.9723165Z",
+    "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+    "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "adr_id": "ADR-019",
+    "model_identity_verified": true,
+    "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+    "proof_sha256": "bfb95909fe79b88a86f8e0144df22c02e89d698fed84c6a52bc332c372c14acf",
+    "observed_utc": "2026-11-30T12:38:26.356910+00:00",
+    "verification_observation": {
+      "checks_completed": [
+        "AUTHORITY",
+        "OWNED_SESSION",
+        "FILES_BEFORE",
+        "OWNER_BEFORE",
+        "HTTP_VERSION",
+        "HTTP_TAGS",
+        "OWNER_AFTER",
+        "OWNED_SESSION_AFTER",
+        "FILES_AFTER"
+      ],
+      "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+      "automatic_retries": 0,
+      "files_checked": 18,
+      "owner_observations_completed": 2
+    }
+  },
+  "runtime_cleanup": {
+    "server_pid": 11080,
+    "exit_code": 1,
+    "cache_preserved": true,
+    "owned_children_stopped": [
+      {
+        "pid": 6704,
+        "created": 1796042294.9813488
+      }
+    ],
+    "remaining_owned_children": 0
+  },
+  "listeners_after": [],
+  "generate_requests": 2,
+  "additional_downloads": 0,
+  "gateway_canary_enabled_during_run": true,
+  "gateway_after_run": "STOPPED_AFTER_TWO_APPROVED_REQUESTS",
+  "console": "http://127.0.0.1:8878/#work",
+  "console_model_started": false,
+  "elk": "REMAINED_STOPPED_AFTER_PRIOR_DEADLINE",
+  "work_id": "3a52cabd-4a7b-46c9-bb63-e60a24816289",
+  "work_revision": 1,
+  "report_sha256": "b746053cf765bae1ff5bb7cc9aca499ef7d5b674774980f2cb7d31205825afde",
+  "report_bytes": 3977,
+  "browser_intake_open_download_verified": true,
+  "journal_before_records": 51,
+  "journal_after_records": 52,
+  "prior_records_preserved": true,
+  "incident_verdict": "UNRESOLVED",
+  "source_origin": "NOT_VERIFIED",
+  "accepted_alert": false,
+  "automatic_actions": 0,
+  "earlier_failures_preserved": true,
+  "latency_acceptance": "NOT_PROMOTED_PRIOR_FAIL_PRESERVED",
+  "formal_gate_registry": "UNCHANGED"
+}

@@ -224,7 +224,7 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
                  "model_executed": getattr(state, "model_executed", False)}
         if state.route_name in {"RESTORE", "HITL"}:
             event["related_request_id"] = getattr(state, "related_request_id", None)
-        if phase == "FINAL" and code == "AI_DECEPTION_CANARY_LEAK":
+        if phase == "FINAL" and code in {"AI_DECEPTION_CANARY_LEAK", "GATEWAY_OUTPUT_ALLOWED"} and hasattr(state, "canary_event"):
             event.update(state.canary_event)
         try:
             if audit is None:
@@ -466,6 +466,9 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
         inspect_model_output(result.content, completed=result.model_executed,
                              identity_verified=result.model_executed, allowed_tokens=prepared.issued_tokens,
                              canary_token=canary_token)
+        if canary_token is not None:
+            request.state.canary_event = {"event_type": "AI_DECEPTION_CANARY_CHECKED",
+                "canary_id_sha256": _sha(canary_token.encode()), "match_variant": "NONE"}
         try:
             verify_bearer(request.headers["authorization"], trust, now=now())
         except GatewayAuthenticationError:
@@ -643,6 +646,7 @@ def create_gateway(*, trust=None, audit=None, backend=None, rag=None, restoratio
         # connectivity evidence for Redis/OPA/Elastic or bypass isolation.
         return JSONResponse({"status": "NOT_VERIFIED", "authentication_configured": trust is not None,
             "audit_configured": audit is not None, "backend_configured": backend is not None,
+            "prompt_canary_enabled": prompt_canary_enabled,
             "rag_configured": rag is not None, "production_dependencies_verified": False}, status_code=503)
 
     return application

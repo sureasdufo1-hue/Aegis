@@ -37,7 +37,7 @@
     }
     function sourceLinks(source) {
         const links = node("div", "iw-actions");
-        if (source.native_facts?.observation?.signature === "AI_DECEPTION_CANARY_LEAK" && source.native_facts.canary_sha256) {
+        if (["AI_DECEPTION_CANARY_LEAK", "AI_DECEPTION_CANARY_CHECKED"].includes(source.native_facts?.observation?.signature) && source.native_facts.canary_sha256) {
             links.append(node("p", "iw-caption", "같은 화면 위 Canary 수신 조회에서 현재 자료를 확인합니다. 보존된 합성 표식과 원천 미확인은 별도입니다."));
             return links;
         }

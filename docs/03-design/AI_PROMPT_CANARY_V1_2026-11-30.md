@@ -1,5 +1,9 @@
 # AI Prompt Canary V1 — 요청 경계와 조사 연결
 
+> 후속 적용: 아래 최초 구현 기록의 실제 Qwen 미실행·Gateway 미활성화는 최초 묶음에 한정한다. 이후 유한 실행에서 CLI 설정을 활성화하고 실제 모델 정상200·유출403을 확인했다. [실행 기록](../04-deployment/AI_CANARY_NATIVE_EXECUTION_2026-11-30.md)과 EV-AI-CANARY-002를 추가하며 이전 합성 증거는 보존한다.
+
+후속 schema5는 정상 출력 검사 완료를 `AI_DECEPTION_CANARY_CHECKED`·NONE·ALLOW/MASK·GATEWAY_OUTPUT_ALLOWED로 기록한다. 차단 schema4의 제약은 유지한다. relay와 UI는 CHECKED(100135/3)·TRIGGERED(100136/10)를 구분하고 원문 대신 요청별 해시만 전달한다. readyz의 활성 flag는 전체 readiness PASS가 아니다. 실제 검증 뒤 소유 서버를 종료하므로 활성 설정 보존과 현재 상시 실행은 별개다.
+
 사용자의2026-11-30 직접 요청으로 ADR026의 Track B를 v2.0 게이트 마감과 별개로 선행 구현한다. 기존 경로1 일정의 이번 예외는 Track B에 한정하며 v2.0 완료 선언·게이트 승격이 아니다. Track A/Honeytoken/Gingerbread 및 미끼200/403/404 응답 선택은 이번에 적용하지 않는다.
 
 ## 요청·출력 경계

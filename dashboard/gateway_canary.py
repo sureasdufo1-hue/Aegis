@@ -14,7 +14,10 @@ for line in raw.splitlines()[-20:]:
  try:d=json.loads(line)
  except (ValueError,TypeError):continue
  a=d.get('data',{})
- if a.get('integration')=='aegis_gateway_audit_v1' and a.get('gateway_reason_code')=='AI_DECEPTION_CANARY_LEAK':
+ rule=d.get('rule',{})
+ triggered=(a.get('gateway_reason_code')=='AI_DECEPTION_CANARY_LEAK' and a.get('gateway_event_type')=='AI_DECEPTION_CANARY_TRIGGERED' and rule.get('id')=='100136' and rule.get('level')==10)
+ checked=(a.get('gateway_reason_code')=='GATEWAY_OUTPUT_ALLOWED' and a.get('gateway_event_type')=='AI_DECEPTION_CANARY_CHECKED' and rule.get('id')=='100135' and rule.get('level')==3)
+ if a.get('integration')=='aegis_gateway_audit_v1' and (triggered or checked):
   rows.append({'manager_alert_id':d.get('id'),'manager_timestamp':d.get('timestamp'),'rule_id':d.get('rule',{}).get('id'),
    'request_id':a.get('gateway_request_id'),'canary_sha256':a.get('gateway_canary_id_sha256'),
    'input_provenance':a.get('gateway_input_provenance'),'model_executed':a.get('gateway_model_executed')})
@@ -38,7 +41,7 @@ def read(service, *, now=None):
         raise ValueError("CANARY_METADATA_UNAVAILABLE")
     selected = []
     for row in rows:
-        if (type(row) is not dict or row.get("rule_id") != "100136" or
+        if (type(row) is not dict or row.get("rule_id") not in {"100135", "100136"} or
                 not re.fullmatch(r"[0-9]{1,20}\.[0-9]{1,20}", str(row.get("manager_alert_id"))) or
                 not re.fullmatch(r"[a-f0-9]{64}", str(row.get("canary_sha256"))) or
                 row.get("input_provenance") not in {"SYNTHETIC", "NOT_VERIFIED", "LIVE_MEASURED", "HISTORICAL_MEASURED"}):
@@ -70,13 +73,16 @@ def context(subject_id):
             raise ValueError("CANARY_METADATA_EXPIRED")
         row = rows[0]
         synthetic = row["input_provenance"] == "SYNTHETIC"
+        checked = row["rule_id"] == "100135"
         native = {"manager_alert_id": row["manager_alert_id"], "manager_timestamp": row["manager_timestamp"],
-            "rule_id": "100136", "native_level": 10, "signature": "AI_DECEPTION_CANARY_LEAK",
+            "rule_id": row["rule_id"], "native_level": 3 if checked else 10,
+            "signature": "AI_DECEPTION_CANARY_CHECKED" if checked else "AI_DECEPTION_CANARY_LEAK",
             "timestamp": None, "synthetic_marker_present": synthetic,
             "unknown_marker_present": not synthetic, "source_review": "NOT_VERIFIED",
             "counts_as_accepted_alert": False}
         return {"subject_type": "observation", "subject_id": subject_id, "origin": "unverified",
-            "source_origin": "NOT_VERIFIED", "title": "AI Canary · " + ("합성 응답 시험" if synthetic else "미검토 출력 경계 관측"),
+            "source_origin": "NOT_VERIFIED", "title": "AI Canary · " + ("합성 응답 검사 통과" if synthetic else "검사 통과 관측") if checked else
+                "AI Canary · " + ("합성 응답 시험" if synthetic else "미검토 출력 경계 관측"),
             "source_context_sha256": hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest(),
             "evidence_refs": [subject_id], "native_facts": {"observation": native,
                 "source_review": "NOT_VERIFIED", "counts_as_accepted_alert": False,

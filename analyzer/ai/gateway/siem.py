@@ -42,7 +42,7 @@ def project(line: bytes, record: dict, provenance: str):
             "gateway_backend_attempted": detail["backend_attempted"],
             "gateway_backend_response_received": detail["backend_response_received"],
             "gateway_model_executed": detail["model_executed"]}
-    if detail["schema_version"] == 4:
+    if detail["schema_version"] in {4, 5}:
         result.update(gateway_event_type=detail["event_type"],
                       gateway_canary_id_sha256=detail["canary_id_sha256"],
                       gateway_canary_match_variant=detail["match_variant"])

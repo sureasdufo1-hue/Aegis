@@ -90,6 +90,10 @@ def test_chat_block_and_control_durable_audit_relay_keep_synthetic_scope(tmp_pat
     assert canary["gateway_event_type"] == "AI_DECEPTION_CANARY_TRIGGERED"
     assert canary["gateway_model_executed"] is False and canary["gateway_input_provenance"] == "SYNTHETIC"
     assert canary["gateway_canary_id_sha256"] and not any(t in json.dumps(sent) for t in backend.tokens)
+    checked = next(row for row in sent if row["gateway_reason_code"] == "GATEWAY_OUTPUT_ALLOWED")
+    assert checked["gateway_event_type"] == "AI_DECEPTION_CANARY_CHECKED"
+    assert checked["gateway_canary_match_variant"] == "NONE"
+    assert checked["gateway_canary_id_sha256"] != canary["gateway_canary_id_sha256"]
     assert relay_once(path, tmp_path / "cursor.json", sent.extend, provenance="SYNTHETIC")["events_queued"] == 0
 
 
