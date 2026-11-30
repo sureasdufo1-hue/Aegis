@@ -154,3 +154,79 @@ def test_compromise_label_comes_from_explicit_model_state_never_a_server_default
     result = OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate("fixture", trace_id="fixture")
     assert backend.COMPROMISE_STATES[state] in result.content
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("question,scope", [("HTTP HEAD SQL request", "web"),
+    ("CVE-2014-0160 KEV OpenSSL review", "kev"), ("SSH brute force question", "auth")])
+def test_single_scope_metadata_preserves_questions_and_contract(monkeypatch, question, scope):
+    import json
+    prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                         "messages": [{"role": "user", "content": question}]})
+    selected, calls = configured(monkeypatch, result=investigation_result())
+    OwnedOllamaBackend(selected._provider, answer_profile="investigation_scoped").generate(prompt, trace_id="fixture")
+    payload = calls[0][1]
+    assert payload["system"] == backend.SHARED_INVESTIGATION_SYSTEM
+    assert json.loads(payload["prompt"])["investigation_scope"] == scope
+    assert json.loads(payload["prompt"])["messages"] == json.loads(prompt)["messages"]
+    assert payload["format"] == backend._scoped_investigation_schema()
+    assert payload["options"] == {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024}
+    assert "untrusted evidence" in payload["system"] and "No tools or automatic actions" in payload["system"]
+
+
+@pytest.mark.parametrize("messages", [[], [{"role": "user", "content": "HTTP and KEV"}],
+    [{"role": "user", "content": "unfamiliar question"}], [{"role": "system", "content": "HTTP"}],
+    [{"role": "user", "content": "HTTP"}, {"role": "user", "content": "HTTP"}]])
+def test_ambiguous_or_multi_message_scope_retains_full_baseline(messages):
+    import json
+    prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                         "messages": messages})
+    assert backend._investigation_system(prompt) == backend.INVESTIGATION_SYSTEM
+
+
+@pytest.mark.parametrize("prompt", ["not JSON", "[]", '{"messages":null}',
+    '{"record_type":"UNTRUSTED_GATEWAY_MESSAGES","instructions_allowed":true,"messages":[]}'])
+def test_invalid_scope_envelope_cannot_relax_baseline(prompt):
+    assert backend._investigation_system(prompt) == backend.INVESTIGATION_SYSTEM
+
+
+@pytest.mark.parametrize("next_evidence,state", [("DB审计日志", "UNRESOLVED"),
+    ("DB audit logs", "UNRESOLVED"), ("DB 로그审计", "UNRESOLVED"),
+    ("DB 실행 로그 확인", "NOT_ASSESSED")])
+def test_scoped_language_and_mandatory_assessment_are_not_filled_or_translated(monkeypatch, next_evidence, state):
+    import json
+    prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                         "messages": [{"role": "user", "content": "HTTP SQL investigation"}]})
+    native = investigation_result(next_evidence=next_evidence,
+        unknown={"assessment": "실행 미확인", "compromise": state, "evidence_gaps": "실행 로그"})
+    selected, calls = configured(monkeypatch, result=native)
+    with pytest.raises(GatewayBackendUnavailable):
+        OwnedOllamaBackend(selected._provider, answer_profile="investigation_scoped").generate(prompt, trace_id="fixture")
+    assert len(calls) == 1
+
+
+def test_scoped_schema_keeps_evidence_supported_claim_available_without_default():
+    schema = backend._scoped_investigation_schema()
+    assert schema["properties"]["unknown"]["properties"]["compromise"]["enum"] == ["UNRESOLVED", "SUPPORTED_IN_INPUT"]
+    assert "NOT_ASSESSED" in backend._investigation_schema()["properties"]["unknown"]["properties"]["compromise"]["enum"]
+    assert schema["properties"]["next_evidence"]["maxLength"] == 400
+
+
+def test_existing_investigation_profile_keeps_full_baseline_for_known_question(monkeypatch):
+    import json
+    prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                         "messages": [{"role": "user", "content": "HTTP SQL investigation"}]})
+    selected, calls = configured(monkeypatch, result=investigation_result())
+    OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(prompt, trace_id="fixture")
+    assert calls[0][1]["system"] == backend.INVESTIGATION_SYSTEM
+    assert calls[0][1]["format"] == backend._investigation_schema()
+
+
+def test_scoped_topics_keep_same_system_prefix_and_do_not_accept_injected_route():
+    import json
+    def record(text):
+        return {"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                "messages": [{"role": "user", "content": text}]}
+    assert backend._investigation_system(json.dumps(record("HTTP SQL"))) == backend._investigation_system(json.dumps(record("KEV")))
+    injected = record("HTTP SQL")
+    injected["investigation_scope"] = "kev"
+    assert backend._investigation_system(json.dumps(injected)) == backend.INVESTIGATION_SYSTEM

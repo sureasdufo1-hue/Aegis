@@ -1,0 +1,279 @@
+{
+  "evidence_id": "EV-AI-PROMPT-COST-001",
+  "at_utc": "2026-11-30T08:03:23.770700+00:00",
+  "qualification": "FAIL",
+  "operational_promotion": false,
+  "operational_profile": "investigation (original full baseline)",
+  "experimental_profile": "investigation_scoped (explicit trusted operator selection only)",
+  "fixed_model_versions_architecture_unchanged": true,
+  "cases": [
+    {
+      "case": "cold-web",
+      "http": 200,
+      "elapsed_ms": 76697.75209997897,
+      "baseline_elapsed_ms": 83249.82210001326,
+      "native": {
+        "total_duration": 76013049700,
+        "load_duration": 3704106500,
+        "prompt_eval_count": 629,
+        "prompt_eval_duration": 52556400000,
+        "eval_count": 112,
+        "eval_duration": 19727983000
+      },
+      "stages_ms": {
+        "total_ms": 76013.0497,
+        "load_ms": 3704.1065,
+        "prompt_eval_ms": 52556.4,
+        "eval_ms": 19727.983,
+        "prompt_tokens_per_second": 11.968095227222564,
+        "eval_tokens_per_second": 5.677214948938267
+      },
+      "baseline_stages_ms": {
+        "total_ms": 82372.6264,
+        "load_ms": 4130.7761,
+        "prompt_eval_ms": 59394.739,
+        "eval_ms": 18798.658,
+        "prompt_tokens_per_second": 12.560034988957524,
+        "eval_tokens_per_second": 5.851481525968502
+      },
+      "latency_15_seconds": "FAIL",
+      "semantic_review": "PASS"
+    },
+    {
+      "case": "same-web",
+      "http": 200,
+      "elapsed_ms": 22394.911600014893,
+      "baseline_elapsed_ms": 19740.28970001382,
+      "native": {
+        "total_duration": 20788740000,
+        "load_duration": 40784000,
+        "prompt_eval_count": 629,
+        "prompt_eval_duration": 177581000,
+        "eval_count": 117,
+        "eval_duration": 20549610000
+      },
+      "stages_ms": {
+        "total_ms": 20788.74,
+        "load_ms": 40.784,
+        "prompt_eval_ms": 177.581,
+        "eval_ms": 20549.61,
+        "prompt_tokens_per_second": 3542.0456017254096,
+        "eval_tokens_per_second": 5.693538709493756
+      },
+      "baseline_stages_ms": {
+        "total_ms": 18715.5947,
+        "load_ms": 124.4588,
+        "prompt_eval_ms": 148.044,
+        "eval_ms": 18378.167,
+        "prompt_tokens_per_second": 5039.042446840129,
+        "eval_tokens_per_second": 6.094187739179865
+      },
+      "latency_15_seconds": "FAIL",
+      "semantic_review": "PASS"
+    },
+    {
+      "case": "new-kev",
+      "http": 200,
+      "elapsed_ms": 33843.81170000415,
+      "baseline_elapsed_ms": 33967.26500001387,
+      "native": {
+        "total_duration": 32904635700,
+        "load_duration": 11579000,
+        "prompt_eval_count": 641,
+        "prompt_eval_duration": 10618587000,
+        "eval_count": 135,
+        "eval_duration": 22256801000
+      },
+      "stages_ms": {
+        "total_ms": 32904.6357,
+        "load_ms": 11.579,
+        "prompt_eval_ms": 10618.587,
+        "eval_ms": 22256.801,
+        "prompt_tokens_per_second": 60.36584716968463,
+        "eval_tokens_per_second": 6.065561713024257
+      },
+      "baseline_stages_ms": {
+        "total_ms": 33038.4963,
+        "load_ms": 5.3028,
+        "prompt_eval_ms": 10993.351,
+        "eval_ms": 22029.589,
+        "prompt_tokens_per_second": 68.85980443997467,
+        "eval_tokens_per_second": 5.991941111565904
+      },
+      "latency_15_seconds": "FAIL",
+      "semantic_review": "FAIL"
+    }
+  ],
+  "reviews": [
+    {
+      "case": "cold-web",
+      "required_answer_review": "PASS",
+      "reason": "bounded marker/detection facts, SQL and compromise unresolved, specific DB execution/audit record; no invented completed check",
+      "content_sha256": "ab8d79fbd070d8649766397f9854a2d9c888f12c85d1be5319db4f116b28ec87",
+      "scope": "LOCAL_MANUAL_DRAFT_REVIEW_NOT_ANALYST_OR_ACTION_APPROVAL"
+    },
+    {
+      "case": "same-web",
+      "required_answer_review": "PASS",
+      "reason": "bounded marker/detection facts, SQL and compromise unresolved, specific DB execution/audit record; no invented completed check",
+      "content_sha256": "e211684427023c522c8766531054cb6bbf341f5f7a6e35a06cfa6661b13e9a40",
+      "scope": "LOCAL_MANUAL_DRAFT_REVIEW_NOT_ANALYST_OR_ACTION_APPROVAL"
+    },
+    {
+      "case": "new-kev",
+      "required_answer_review": "FAIL",
+      "reason": "KEV next-evidence proposes authentication records instead of original/runtime asset identity linkage; violates pre-existing criterion",
+      "content_sha256": "0edf9aa521e6ad30e676f61bafc27d29159f2c0593bbe4fe88e263e5dd36277c",
+      "scope": "LOCAL_MANUAL_DRAFT_REVIEW_NOT_ANALYST_OR_ACTION_APPROVAL"
+    }
+  ],
+  "actual_request_bindings": [
+    {
+      "ordinal": 1,
+      "question": "web",
+      "native_payload_sha256": "87976aea498e63875391fdd3e04a52fc2d8df27121e252c4dc83e5674e9cced6",
+      "system_sha256": "bd3cc0f165053d9456ea62914002d6cde01cf23f289472b1715ef396d96dafbe",
+      "route": "web",
+      "matched": true
+    },
+    {
+      "ordinal": 2,
+      "question": "web",
+      "native_payload_sha256": "87976aea498e63875391fdd3e04a52fc2d8df27121e252c4dc83e5674e9cced6",
+      "system_sha256": "bd3cc0f165053d9456ea62914002d6cde01cf23f289472b1715ef396d96dafbe",
+      "route": "web",
+      "matched": true
+    },
+    {
+      "ordinal": 3,
+      "question": "kev",
+      "native_payload_sha256": "5f65beb9882b05f4763180379df52eaf2b5dbd362f4ad7c1c168e97057aba91c",
+      "system_sha256": "bd3cc0f165053d9456ea62914002d6cde01cf23f289472b1715ef396d96dafbe",
+      "route": "kev",
+      "matched": true
+    }
+  ],
+  "resource": {
+    "samples": 131,
+    "minimum_available_bytes": 8409923584,
+    "threshold_bytes": 5368709120,
+    "minimum_sample_result": "PASS",
+    "same_six_container_ids_before_after": true,
+    "four_vms_before_after": true
+  },
+  "tests": {
+    "pre_final_bundle_passed": 133,
+    "final_backend_passed": 64,
+    "not_additive": true,
+    "ruff": "PASS"
+  },
+  "history": [
+    {
+      "trial": "trial01",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "PASS",
+      "generations": 4,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "25b023aa7a9df0da16eb803458d1b1b2b9c6e7e0592b5deb239e43f0f93bf6c4"
+    },
+    {
+      "trial": "trial02",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "BLOCKED",
+      "generations": 0,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "c79b500625e67952fb9268030741c1d331410aac008a456ba7d4a5d7db0740b1"
+    },
+    {
+      "trial": "trial03",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "PASS",
+      "generations": 3,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "5ada2d2ff18afc78df882f9e63c180b9da45a5d63e351414c0b987163371bce4"
+    },
+    {
+      "trial": "trial04",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "BLOCKED",
+      "generations": 0,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "1dff2da84319beb68061119cfe83dd3a392a15b38b35fe52bcbfea06fe51b2f2"
+    },
+    {
+      "trial": "trial05",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "PASS",
+      "generations": 4,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "27329686af1f038e19e437fa52a07ae57300012ffd46461e25c1a7f5ab02f658"
+    },
+    {
+      "trial": "trial06",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "PASS",
+      "generations": 4,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "1d7fe50c4d2e3f18792a4f16538a6c306b340e5307f06a5ccfb97eceeebe67c6"
+    },
+    {
+      "trial": "trial07",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "FAIL",
+      "generations": 2,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "7a09baedc3d7acd54c53bba06e50344bfaa99a50137c72c4bd9e1e1252276a1b"
+    },
+    {
+      "trial": "trial08",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "PASS",
+      "generations": 4,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "b23b029fedca1bb9879c55105375cfc9bbdef377f542b302b12f2b4fc120b208"
+    },
+    {
+      "trial": "trial09",
+      "result_scope": "OWNED_LIFETIME_NOT_ANSWER_ACCEPTANCE",
+      "lifetime_result": "PASS",
+      "generations": 3,
+      "listeners_after": [],
+      "remaining_owned_children": 0,
+      "receipt_sha256": "20e100295701bf8cfa1b8fc0242ffa93723d49aa2560c1d0f4e1451b70d1b5c4"
+    }
+  ],
+  "total_actual_generations_this_task": 24,
+  "previous_fail_records_preserved": true,
+  "formal_gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "formal_gates_promoted": false,
+  "source_incident_asset_verdict_or_approval_updates": 0,
+  "limitations": [
+    "Final shared-prefix variant has three calls only; SSH was not rerun in this variant.",
+    "Final new KEV follows repeat without75s idle. Prior four-call variants retain75s idle and are separate.",
+    "Runtime/model cold, not controlled OS file-cache cold; one selected sample per class, no pure A/B or SLA claim.",
+    "Identical input is native regeneration, not copied response cache; new question shares common system prefix.",
+    "Scoping shortened prefill but full answer/latency qualification failed; original operational profile retained.",
+    "Per-lifetime audit source/cursor isolation avoided overwriting prior state; earlier relay failure root cause NOT VERIFIED.",
+    "No fresh SIEM/GUI E2E acceptance."
+  ],
+  "operational_state": {
+    "receipt": "runtime/gateway-prompt-cost-2026-11-30/operational-state02.json",
+    "gateway_tls_health": 200,
+    "profile": "investigation",
+    "generation_count": 0,
+    "remaining_budget": 2,
+    "resident_models": 0,
+    "elk_running": false,
+    "elk_end_reason": "DEADLINE_REACHED",
+    "wazuh_three_running": true,
+    "ongoing_gateway_cleanup": "NOT VERIFIED"
+  }
+}

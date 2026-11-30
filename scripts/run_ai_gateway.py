@@ -113,7 +113,7 @@ def load_gateway(path):
         keep_alive = model.get("keep_alive_seconds", 60)
         need(type(keep_alive) is int and 60 <= keep_alive <= 300)
         profile = model.get("answer_profile", "concise_chat")
-        need(type(profile) is str and profile in {"concise_chat", "investigation"})
+        need(type(profile) is str and profile in {"concise_chat", "investigation", "investigation_scoped"})
         need(type(model["max_generate_requests"]) is int and 1 <= model["max_generate_requests"] <= 32)
         model = {"output_directory": _local_path(model["output_directory"]),
                  "max_generate_requests": model["max_generate_requests"],
