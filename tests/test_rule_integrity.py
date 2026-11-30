@@ -4,8 +4,7 @@ Unit tests verifying Detection-as-Code (DaC) ruleset syntax and integrity.
 Ensures zero errors and zero warnings across canonical Suricata, Snort 3, and Wazuh rules.
 """
 
-from pathlib import Path
-from scripts.validate_rules import RuleValidator, REPO_ROOT
+from scripts.validate_rules import REPO_ROOT, RuleValidator
 
 
 def test_canonical_rules_integrity():
@@ -39,3 +38,27 @@ def test_snort_sid_allocations():
 
     for sid in validator.snort_sids:
         assert 9100000 <= sid <= 9199999, f"Snort SID {sid} is outside 9100000-9199999 range"
+
+
+
+def test_wazuh_consecutive_groups_are_all_counted_and_duplicates_still_fail(tmp_path):
+    directory = tmp_path / "wazuh/rules"
+    directory.mkdir(parents=True)
+    path = directory / "groups.xml"
+    path.write_text('<?xml version="1.0"?>\n<group name="one"><rule id="100001" level="3"><description>One</description></rule></group>\n'
+                    '<group name="two"><rule id="100002" level="3"><description>Two</description></rule></group>', encoding="utf-8-sig")
+    validator = RuleValidator(tmp_path)
+    assert validator.parse_wazuh_rules() == 2 and validator.findings == []
+    path.write_text(path.read_text(encoding="utf-8-sig").replace('id="100002"', 'id="100001"'), encoding="utf-8")
+    validator = RuleValidator(tmp_path)
+    assert validator.parse_wazuh_rules() == 2
+    assert any("Duplicate Wazuh rule id" in row.message for row in validator.findings)
+
+
+def test_wazuh_broken_trailing_group_does_not_count_a_valid_prefix(tmp_path):
+    directory = tmp_path / "wazuh/rules"
+    directory.mkdir(parents=True)
+    (directory / "groups.xml").write_text('<group><rule id="100001"><description>One</description></rule></group><group>', encoding="utf-8")
+    validator = RuleValidator(tmp_path)
+    assert validator.parse_wazuh_rules() == 0
+    assert any("XML syntax parse error" in row.message for row in validator.findings)

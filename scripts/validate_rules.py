@@ -181,8 +181,17 @@ class RuleValidator:
         for xml_file in sorted(wazuh_dir.glob("*.xml")):
             rel_path = xml_file.relative_to(self.repo_root).as_posix()
             try:
-                tree = ET.parse(xml_file)
-                root = tree.getroot()
+                raw = xml_file.read_text(encoding="utf-8-sig")
+                try:
+                    root = ET.fromstring(raw)
+                except ET.ParseError as error:
+                    # Wazuh rule files may contain consecutive group fragments.
+                    # Only a second document element takes this path; malformed
+                    # content still fails when the complete fragment is parsed.
+                    if error.code != 9:  # XML_ERROR_JUNK_AFTER_DOC_ELEMENT
+                        raise
+                    fragment = re.sub(r"^\s*<\?xml[^?]*\?>", "", raw, count=1)
+                    root = ET.fromstring("<wazuh-rule-fragments>" + fragment + "</wazuh-rule-fragments>")
                 for rule_elem in root.findall(".//rule"):
                     count += 1
                     rule_id_str = rule_elem.get("id")

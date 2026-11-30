@@ -15,8 +15,8 @@ alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-SCAN: Nmap SYN-FIN Anomal
 alert tcp $EXTERNAL_NET any -> $HOME_NET [22,80,443] (msg:"SOC-VOLUME: Bounded TCP SYN burst observed"; flags:S; flow:stateless; threshold:type both, track by_src, count 3, seconds 10; classtype:misc-activity; priority:2; sid:9000005; rev:2; metadata:severity Medium, stage Observation;)
 
 # 2. Automated Vulnerability Scanners (Low-Confidence User-Agent Indicator)
-alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-SCAN: Automated Vulnerability Scanner - Nikto Probe Detected"; flow:established,to_server; http.user_agent; content:"Nikto",nocase; classtype:web-application-activity; sid:9000010; rev:2; metadata:attack_technique T1595, severity Low, confidence Low, stage Reconnaissance;)
-alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-SCAN: Automated Directory Enumeration Tool - Gobuster/Dirbuster"; flow:established,to_server; http.user_agent; pcre:"/(gobuster|dirbuster|ffuf|sqlmap|nuclei)/i"; classtype:web-application-activity; sid:9000011; rev:2; metadata:attack_technique T1595, severity Medium, confidence Low, stage Reconnaissance;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-OBSERVATION: HTTP User-Agent contains Nikto indicator"; flow:established,to_server; http.user_agent; content:"Nikto"; nocase; classtype:web-application-activity; sid:9000010; rev:3; metadata:severity Low, confidence Low, stage Observation;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-OBSERVATION: HTTP User-Agent contains scanner-name indicator"; flow:established,to_server; http.user_agent; pcre:"/(gobuster|dirbuster|ffuf|sqlmap|nuclei)/i"; classtype:web-application-activity; sid:9000011; rev:3; metadata:severity Medium, confidence Low, stage Observation;)
 
 # 3. ICMP Ping Sweep & Flood
 alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-INFO: ICMP Ping Echo Diagnostic Received"; itype:8; icode:0; classtype:misc-activity; sid:9000020; rev:2; metadata:severity Info, stage Diagnostic;)

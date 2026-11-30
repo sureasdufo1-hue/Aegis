@@ -60,11 +60,12 @@ class CorrelationEngine:
         sig = (alert.signature or "").upper()
         mitre = (alert.mitre_technique or "").upper()
 
-        # These exact owned rules observe packet/request volume. SYN count
-        # alone does not establish scanned ports or intent. Override old
-        # SCAN/RECON/T1046 labels before range/keyword/MITRE classification;
+        # These exact owned rules observe volume or self-declared User-Agent
+        # strings. Neither proves scanned ports, scanner execution or intent.
+        # Override old SCAN/RECON/T1046 labels before range/keyword/MITRE
+        # classification;
         # keep the source event in the window without adding an attack stage.
-        if ((alert.engine == EngineType.SURICATA and sid in (9000005, 9020001, 9020010) and
+        if ((alert.engine == EngineType.SURICATA and sid in (9000005, 9000010, 9000011, 9020001, 9020010) and
                 (alert.gid == 1 or isinstance(alert, MetadataCorrelationAlert) and alert.gid is None))
                 or (alert.engine == EngineType.SNORT and alert.gid == 1 and sid == 9100023)
                 or (alert.engine == EngineType.WAZUH and (sid == 100103 or alert.gid == 1 and sid == 100122))):

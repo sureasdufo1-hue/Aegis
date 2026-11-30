@@ -121,3 +121,29 @@ def test_batch_reference_window_excludes_future_stage_and_preserves_cutoff_bound
     assert len(batch.analyze_alert_batch([scan, web], reference_time=web.timestamp)) == 1
     assert len(batch.analyze_alert_batch([scan, web], reference_time=NOW + timedelta(hours=24))) == 1
     assert batch.analyze_alert_batch([scan, web], reference_time=NOW + timedelta(hours=24, seconds=1)) == []
+
+
+@pytest.mark.parametrize("sid", [9000010, 9000011])
+@pytest.mark.parametrize("severity", [Severity.LOW, Severity.CRITICAL])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_user_agent_indicator_cannot_supply_a_second_attack_stage(sid, severity, reverse):
+    ua = event(sid, "Legacy SOC-SCAN Nikto Gobuster RECON T1595", severity=severity)
+    ua.mitre_technique = "T1595"
+    web = event(9010001, "SQL pattern", seconds=1, severity=Severity.HIGH)
+    inputs = [web, ua] if reverse else [ua, web]
+    engine = CorrelationEngine()
+    assert engine.classify_stage(ua) == "Generic Security Activity"
+    assert all(engine.process_alert(item) is None for item in inputs)
+    assert ua in engine.ip_sessions[ua.src_ip]
+    assert BatchCorrelationEngine().analyze_alert_batch(inputs) == []
+
+
+@pytest.mark.parametrize("sid", [9000010, 9000011])
+def test_user_agent_neutrality_applies_to_explicit_metadata_without_gid(sid):
+    from analyzer.detection.correlation_engine import MetadataCorrelationAlert
+    ua = MetadataCorrelationAlert(id="SYNTHETIC-UA", timestamp=NOW, engine=EngineType.SURICATA,
+        data_provenance=DataProvenance.SYNTHETIC, sid=sid, gid=None, signature="Nikto", severity=Severity.CRITICAL,
+        src_ip="10.77.20.20", dst_ip="10.77.30.20", mitre_technique="T1595")
+    engine = CorrelationEngine()
+    assert engine.process_metadata(ua) is None
+    assert engine.classify_stage(ua) == "Generic Security Activity"
