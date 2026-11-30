@@ -3287,3 +3287,22 @@ def _saved_work_followup_summary(works):
 
 
 _WORK_CONSOLE.followup_summary = _saved_work_followup_summary
+
+
+def _saved_candidate_sources():
+    """Only already registered stores; no model/source/binding refresh."""
+    sources = []
+    for name, service in (("case", case_improvements), ("briefing", briefing_case_improvements),
+                          ("observation", _OBSERVATION_IMPROVEMENTS)):
+        store = getattr(service, "store", None)
+        if store is None:
+            sources.append({"name": name, "status": "NOT_CONFIGURED", "records": []})
+            continue
+        try:
+            sources.append({"name": name, "status": "AVAILABLE", "records": store.list()})
+        except (OSError, ValueError, TypeError, RuntimeError):
+            sources.append({"name": name, "status": "UNAVAILABLE", "records": []})
+    return sources
+
+
+_WORK_CONSOLE.saved_candidate_sources = _saved_candidate_sources

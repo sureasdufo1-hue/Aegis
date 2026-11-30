@@ -179,6 +179,7 @@ class WorkConsole:
         self.router.add_api_route("", self.list_work, methods=["GET"])
         self.router.add_api_route("/context", self.source_context, methods=["GET"])
         self.router.add_api_route("/handover", self.shift_handover, methods=["GET"])
+        self.router.add_api_route("/improvement-queue", self.improvement_queue, methods=["GET"])
         self.router.add_api_route("", self.create_work, methods=["POST"])
         self.router.add_api_route("/{work_id}", self.get_work, methods=["GET"])
         self.router.add_api_route("/{work_id}", self.update_work, methods=["POST"])
@@ -364,6 +365,22 @@ class WorkConsole:
             return JSONResponse({**body, "authority": AUTHORITY}, headers=HEADERS)
         except (WorkUnavailable, OSError) as error:
             raise self._error(error) from None
+
+    def improvement_queue(self, request: Request):
+        _read_guard(request)
+        from dashboard.improvement_queue import build_improvement_queue
+        try:
+            works = self._store().list()
+            reader = getattr(self, "saved_candidate_sources", None)
+            try:
+                sources = reader() if callable(reader) else []
+            except Exception:  # noqa: BLE001 - Optional store failure is not an empty queue.
+                sources = [{"name": "registered", "status": "UNAVAILABLE", "records": []}]
+            return JSONResponse({**build_improvement_queue(works, sources), "authority": AUTHORITY}, headers=HEADERS)
+        except (WorkUnavailable, OSError) as error:
+            raise self._error(error) from None
+        except (ValueError, TypeError, KeyError):
+            raise HTTPException(503, "SAVED_IMPROVEMENT_QUEUE_UNAVAILABLE", headers=HEADERS) from None
 
     def source_context(self, request: Request, subject_type: str, subject_id: str, origin: str = "measured"):
         _read_guard(request, ("subject_type", "subject_id", "origin"))

@@ -70,3 +70,65 @@
         link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 })();
+
+
+(() => {
+    const root = document.getElementById("improvement-queue-root"), load = document.getElementById("improvement-queue-load");
+    if (!root || !load) return;
+    const download = document.getElementById("improvement-queue-download");
+    let snapshot = null;
+    const node = (tag, text) => {const n = document.createElement(tag); n.textContent = text; return n;};
+    load.addEventListener("click", async () => {
+        snapshot = null; download.disabled = true; load.disabled = true; root.setAttribute("aria-busy", "true");
+        root.replaceChildren(node("p", "보존 개선 후보를 읽는 중입니다."));
+        const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+        try {
+            const response = await fetch("/api/console/investigation-work/improvement-queue", {
+                headers: {Accept: "application/json"}, cache: "no-store", credentials: "same-origin", redirect: "error", signal: controller.signal});
+            if (!response.ok) throw new Error("unavailable");
+            const data = await response.json();
+            if (data.scope !== "STORED_IMPROVEMENT_QUEUE_ONLY" || data.writable !== false ||
+                data.model_calls !== 0 || data.actions_created !== 0 || !Array.isArray(data.candidates) || data.candidates.length > 100 ||
+                !/^[a-f0-9]{64}$/.test(data.report_sha256) || typeof data.report_markdown !== "string") throw new Error("invalid");
+            root.replaceChildren(node("p", `읽은 후보 ${data.read_candidate_count} · 전체 ${data.candidate_count === null ? "미확인(일부 저장소 미구성/불가용)" : data.candidate_count} · 절차 문서 본문 확인 ${data.document_confirmed_count}`));
+            root.append(node("p", "종결된 업무의 후보도 포함합니다. 저장된 로컬 검토는 현재 검토·인증된 승인과 별개이며, 문서 확인은 운영 적용·재시험 성공을 뜻하지 않습니다."));
+            for (const source of data.sources) root.append(node("p", `${({case:"보존 사례 후보", briefing:"사례 브리핑 후보", observation:"수신 관측 후보"})[source.name] || source.name}: ${({AVAILABLE:"조회됨", NOT_CONFIGURED:"미구성", UNAVAILABLE:"조회 불가"})[source.status] || source.status} · ${source.count === null ? "미확인" : source.count + "건"}`));
+            if (data.truncated) root.append(node("p", "앞100건만 표시합니다."));
+            if (data.conflicting_candidate_ids.length) root.append(node("p", "동일 ID의 내용 충돌이 있어 해당 후보를 제외했습니다. 전체 수를 확정하지 않습니다."));
+            for (const candidate of data.candidates) {
+                if (!/^[a-f0-9]{64}$/.test(candidate.candidate_id)) throw new Error("invalid");
+                const detail = node("details", ""); detail.className = "method-note";
+                detail.append(node("summary", `${({PLAYBOOK_UPDATE:"플레이북 보충",DETECTION_TUNING:"탐지 튜닝"})[candidate.kind] || candidate.kind} · ${({HISTORICAL_MEASURED:"보존 실측",NOT_VERIFIED:"미확인",SYNTHETIC:"합성"})[candidate.source_origin] || candidate.source_origin} · 저장 제안 · 문서 ${candidate.publication ? "본문 확인" : "미확인"}`));
+                detail.append(node("p", `후보 ${candidate.candidate_id}`), node("p", candidate.lesson), node("p", `제안: ${candidate.proposed_change}`), node("p", `향후 수용 기준: ${candidate.expected_result}`));
+                detail.append(node("p", "저장 당시 applied=false · 현재 원천/검토 결속 미확인 · 현재 운영 적용 미확인 · 재시험 미확인"));
+                if (candidate.publication) {
+                    detail.append(node("p", `절차 문서: ${candidate.publication.path} · SHA-256 ${candidate.publication.sha256}`));
+                    if (/^[a-z0-9-]+$/.test(candidate.publication.route_id) && /^[a-f0-9]{64}$/.test(candidate.publication.sha256)) {
+                        const link = node("a", "확인한 절차 문서 내려받기");
+                        link.href = `/api/console/playbooks/${candidate.publication.route_id}?sha256=${candidate.publication.sha256}`;
+                        detail.append(link);
+                    }
+                }
+                for (const link of candidate.links) {
+                    if (!/^[a-f0-9-]{36}$/.test(link.work_id)) throw new Error("invalid");
+                    detail.append(node("p", `저장 업무 ${link.status} · 현재 저장 개정 ${link.revision} · 후보 작성 개정 ${link.proposal_work_revision ?? "미기록"} · ${link.revision_binding}`));
+                    const open = node("button", "연결 조사·검토 열기"); open.type = "button"; open.className = "iw-button";
+                    open.dataset.workAction = "open"; open.dataset.workId = link.work_id; detail.append(open);
+                }
+                if (!candidate.links.length) detail.append(node("p", "등록 업무 연결 미확인 · 원 후보를 보존했습니다."));
+                root.append(detail);
+            }
+            const fingerprint = node("p", `보고서 SHA-256: ${data.report_sha256}`); fingerprint.id = "improvement-queue-report-sha"; root.append(fingerprint);
+            snapshot = data; download.disabled = false;
+        } catch {
+            root.replaceChildren(node("p", "개선 후보 현황을 읽지 못했습니다. 후보0건이나 적용 완료로 처리하지 않았습니다."));
+            snapshot = null; download.disabled = true;
+        } finally {clearTimeout(timer); load.disabled = false; root.setAttribute("aria-busy", "false");}
+    });
+    download.addEventListener("click", () => {
+        if (!snapshot) return;
+        const url = URL.createObjectURL(new Blob([snapshot.report_markdown], {type: "text/markdown;charset=utf-8"}));
+        const link = document.createElement("a"); link.href = url; link.download = `soc-improvements-${snapshot.snapshot_sha256.slice(0, 12)}.md`;
+        link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+})();

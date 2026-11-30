@@ -98,7 +98,7 @@ def published_observation_followup(envelope):
         return None
     entry, row = selected[0], selected[0]["record"]
     if (row.get("work_id") != _PUBLISHED_WORK or row.get("playbook") != original or
-            entry.get("binding_status") not in {"CURRENT", "STALE", "UNAVAILABLE"} or
+            entry.get("binding_status") not in {"CURRENT", "STALE", "UNAVAILABLE", "NOT_CHECKED"} or
             row.get("scope") != "REVIEWED_OBSERVATION_IMPROVEMENT_CANDIDATE" or
             row.get("kind") != "PLAYBOOK_UPDATE" or row.get("status") != "PROPOSAL_ONLY" or row.get("applied") is not False or
             row.get("source_origin") != "NOT_VERIFIED" or row.get("incident_verdict") != "UNRESOLVED" or
@@ -197,3 +197,13 @@ def append_candidate_review_snapshots(markdown, envelope):
                       "판정·승인 보류 범위: 이 자료만으로 현재 자산 신원·실제 침해·운영 효과를 확정하거나 조치를 승인하지 않습니다.",
                       "PROPOSAL_ONLY · applied=false · 원천 NOT_VERIFIED · 침해 UNRESOLVED · 조치/승인0을 유지합니다.", ""])
     return markdown + "\n".join(lines) + "\n"
+
+
+def published_saved_candidate(record):
+    """Verify fixed published text only, without re-attesting source/review state."""
+    if record.get("scope") != "REVIEWED_OBSERVATION_IMPROVEMENT_CANDIDATE":
+        return None
+    return published_observation_followup({
+        "scope": "OBSERVATION_INVESTIGATION_FEEDBACK_ONLY", "work_id": record.get("work_id"),
+        "source_origin": record.get("source_origin"), "playbook": record.get("playbook"),
+        "candidates": [{"record": record, "binding_status": "NOT_CHECKED"}]})
