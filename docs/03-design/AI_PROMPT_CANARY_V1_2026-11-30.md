@@ -1,5 +1,7 @@
 # AI Prompt Canary V1 — 요청 경계와 조사 연결
 
+> 후속 AI 조사 브리핑: [전용 계약](AI_CANARY_BRIEFING_2026-11-30.md)과 [실행 기록](../04-deployment/AI_CANARY_BRIEFING_EXECUTION_2026-11-30.md)을 추가했다. 실제 생성 1회는 질문 비문으로 기각·품질 FAIL이며 검토·보고서·모델 종료 경로만 제한 확인했다. 기존 실패와 판정 범위를 유지한다.
+
 > ELK 후속: [실제 ELK 실행 기록](../04-deployment/AI_CANARY_ELK_EXECUTION_2026-11-30.md)에서 기존 원문 없는 fragment에 strict `aegis.gateway` metadata10필드를 추가하고 전용 Kibana Discover·동일 Canary 해시 링크를 연결했다. 정상/차단·입력 선언 출처·모델 감사 기록을 분리하며 통합 스키마/침해 판정·상시 운영 완료로 확대하지 않는다. 기존 매핑·화면·기본 draft는 보존한다.
 
 > 분석가 후속 연결: [결론·권고 구현 기록](../04-deployment/AI_CANARY_ANALYST_FOLLOWUP_2026-11-30.md)에서 기존 타임라인의 LOCAL_SELF_REPORTED 결론과 다음 조사 행동·보고서를 연결했다. 판정 대상은 요청별 출력 경계 관측이며 실제 비밀 유출·침해·조치 승인과 별도다. snapshot 만료 후 안내는 접수 당시 보존 맥락만 사용하고 현재 원천 연결을 승격하지 않는다.

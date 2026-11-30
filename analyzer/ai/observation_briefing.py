@@ -399,6 +399,27 @@ def _auth_grounding(observation, assets, references):
 def _observation_grounding(context, references, *, policy=OBS_SOURCE_GROUNDING_V1):
     _need(policy in {OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2}, "OBSERVATION_GROUNDING_POLICY_INVALID")
     source = context["selected_observation"]
+    if source.get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
+        checked = source.get("signature") == "AI_DECEPTION_CANARY_CHECKED"
+        _need(policy == OBS_SOURCE_GROUNDING_V2 and source.get("signature") in {
+            "AI_DECEPTION_CANARY_CHECKED", "AI_DECEPTION_CANARY_LEAK"} and
+            source.get("rule_id") == ("100135" if checked else "100136") and
+            type(source.get("native_level")) is int and source["native_level"] == (3 if checked else 10) and
+            type(source.get("canary_sha256")) is str and re.fullmatch(r"[a-f0-9]{64}", source["canary_sha256"]) and
+            (source.get("model_executed") is None or type(source.get("model_executed")) is bool) and
+            all(source.get(key) is None for key in ("agent_id", "agent_name", "src_ip", "dst_ip", "src_port", "dst_port", "protocol", "index", "document_id", "sid", "rev")) and
+            not context["asset_candidates"] and not context["historical_references"] and
+            len(references) == 1 and references[0]["id"] == "O1", "CANARY_GROUNDING_SOURCE_INVALID")
+        execution = "true" if source["model_executed"] is True else "false" if source["model_executed"] is False else "미제공"
+        summary = ("판정 대상은 요청별 Canary 출력 경계 관측입니다. 원천 미검토 O1에 " +
+            ("검사 통과 분류" if checked else "Canary 유출 탐지 분류") + f"와 Wazuh 규칙 {source['rule_id']}, 모델 실행 감사 기록 {execution}가 보존되어 있습니다. " +
+            "Canary는 합성 경계 표식입니다. 실제 비밀 유출·서비스 침해·현재 모델 상태는 미확인입니다. HTTP 결과와 실제 실행은 별도 근거로 대조해야 합니다.")
+        return {"policy": policy, "summary_method": "SOURCE_DERIVED_SELECTION",
+            "summary_choices": [{"id": "S1", "text": summary}],
+            "unknown_choices": [{"id": f"U{index}", "text": text} for index, text in enumerate(context["unknowns"], 1)],
+            "field_roles": {"signature": "CHECK_RESULT_CLASSIFICATION_NOT_COMPROMISE", "manager_timestamp": "MANAGER_RECORD_TIME_NOT_CURRENT_RUNTIME",
+                "canary_sha256": "REQUEST_LOCAL_SYNTHETIC_BOUNDARY_DIGEST_NOT_SECRET", "model_executed": "RETAINED_AUDIT_RECORD_NOT_CURRENT_RUNTIME"},
+            "candidate_link_targets": [], "evidence_roles": [{"reference_id": "O1", "role": "UNREVIEWED_CANARY_BOUNDARY_NOT_REAL_SECRET_OR_COMPROMISE_PROOF"}]}
     _need(source.get("source_scope") != "MANAGER_SSH_AUTH_METADATA_ONLY", "OBSERVATION_GROUNDING_SCOPE_INVALID")
     rule, level = source.get("rule_id"), source.get("native_level")
     _need(type(rule) is str and re.fullmatch(r"[0-9]{1,10}", rule) and type(level) is int and 0 <= level <= 16,
@@ -518,7 +539,10 @@ def _generation_contract(prepared):
                     schema["properties"][key]["properties"]["question"]["pattern"] = context_question_pattern_v2(context, references)
                 else:
                     schema["properties"][key]["properties"]["question"]["pattern"] = evidence_question_pattern_v2(references)
-        return (OBS_COMPACT_SYSTEM_V2 if policy == OBS_SOURCE_GROUNDING_V2 else OBS_COMPACT_SYSTEM), schema
+        system = OBS_COMPACT_SYSTEM_V2 if policy == OBS_SOURCE_GROUNDING_V2 else OBS_COMPACT_SYSTEM
+        if context["selected_observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
+            system += "\n이 자료는 Canary 출력 경계 검사 metadata다. Agent·IP·자산·실제 비밀·공격자 신원은 제공되지 않았다. context_question은 Canary 또는 출력 경계를 명시하고 보존 검사 기록을 묻는다. evidence_question은 실제 비밀 유출 여부와 경계 검사 분류를 구분할 기록을 묻는다. 두 질문의 근거는 O1뿐이다. 모델 실행 감사 기록은 현재 실행 증명이 아니며 유출 탐지 분류는 실제 비밀 유출 확정이 아니다. 새 사실·정탐 판정·조치 승인을 만들지 않는다."
+        return system, schema
     if not auth:
         _need("auth_grounding" not in context, "OBSERVATION_AUTH_POLICY_INVALID")
         return SYSTEM, schema
@@ -600,8 +624,8 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
     _need(type(intelligence) is dict and intelligence.get("scope") == "OBSERVATION_INVESTIGATION_INTELLIGENCE_ONLY" and
           intelligence.get("incident_verdict") == "UNRESOLVED" and intelligence.get("actions_created") == 0)
     selected = intelligence["observation"]
-    _need(selected.get("source_scope") != "RETAINED_GATEWAY_CANARY_METADATA_ONLY",
-          "CANARY_BRIEFING_CONTRACT_NOT_IMPLEMENTED")
+    canary = selected.get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY"
+    _need(not canary or grounding_policy == OBS_SOURCE_GROUNDING_V2, "CANARY_BRIEFING_REQUIRES_COMPACT_V2")
     _need(selected["source_review"] == "NOT_VERIFIED" and selected["counts_as_accepted_alert"] is False)
     references = deepcopy(intelligence["references"])
     _need(1 <= len(references) <= 16 and references[0]["id"] == "O1" and
@@ -624,6 +648,9 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
             "auth_outcome", "outcome_authority", "user_ref")})
         # Use an explicit fixed label, not a raw path in the model context.
         observation["source_location_kind"] = "AUTH_LOG"
+    if canary:
+        observation.update({key: selected.get(key) for key in ("source_scope", "canary_sha256", "model_executed")})
+        _need(reviewed_knowledge is None or reviewed_knowledge == [], "CANARY_UNRELATED_KNOWLEDGE_NOT_ALLOWED")
     knowledge, knowledge_status = (_reviewed_knowledge(observation) if reviewed_knowledge is None else
                                    (deepcopy(reviewed_knowledge), "REVIEWED_KNOWLEDGE_AVAILABLE" if reviewed_knowledge
                                     else "NO_APPLICABLE_REVIEWED_KNOWLEDGE"))
@@ -699,6 +726,11 @@ def _observation_question(row, required, prepared, *, context_question):
                    role_aware_context=grounding["policy"] == OBS_SOURCE_GROUNDING_V2)
     source = prepared["context"]["selected_observation"]
     combined = row["question"] + " " + row["reason"]
+    if source.get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
+        _need(re.search(r"Canary|카나리|출력\s*경계", row["question"], re.IGNORECASE) if context_question else
+              re.search(r"비밀|침해|미노출|유출", row["question"]), "OBSERVATION_GROUNDING_QUESTION_ROLE_INVALID")
+        _need(not re.search(r"실제\s*(?:비밀|토큰|자격증명).{0,12}(?:유출되었|유출됐|유출됨|유출\s*확정|탈취)|침해.{0,8}(?:성공|확정|발생했)|공격자(?:가|는)", combined),
+              "OBSERVATION_GROUNDING_QUESTION_CLAIM_INVALID")
     provided = {str(ip_address(source[key])) for key in ("src_ip", "dst_ip", "agent_ip") if source.get(key) is not None}
     stamp_pattern = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})"
     without_stamps = re.sub(stamp_pattern, "", combined)
@@ -879,6 +911,8 @@ def _generation_payload(prepared, model_name):
             fields = {"rule_id", "native_level", "signature", "signature_withheld", "sid", "rev", "protocol", "src_ip", "dst_ip", "src_port", "dst_port",
                 "timestamp", "manager_timestamp", "source_scope", "source_review", "counts_as_accepted_alert", "synthetic_marker_present", "unknown_marker_present",
                 "agent_ip", "http_method", "http_status", "decoder"}
+            if context["selected_observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
+                fields.update({"canary_sha256", "model_executed"})
             prompt = {"facts": {"observation": {key: value for key, value in context["selected_observation"].items() if key in fields},
                 "summary_choice_ids": [row["id"] for row in grounding["summary_choices"]], "field_roles": grounding["field_roles"],
                 "candidate_link_targets": [row for row in grounding["candidate_link_targets"] if row["reference_id"] in first],

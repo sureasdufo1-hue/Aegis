@@ -232,6 +232,8 @@ class ObservationBriefingService(CaseBriefingService):
         knowledge = (self._knowledge_selector(self.work_id, deepcopy(intelligence["observation"]))
                      if self._knowledge_selector is not None else None)
         policy = (self._preparation_policy.value if hasattr(self._preparation_policy, "value") else self._cached_grounding_policy())
+        if intelligence["observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
+            policy = OBS_SOURCE_GROUNDING_V2
         if intelligence["observation"].get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY":
             policy = None
         options = {"grounding_policy": policy} if policy is not None else {}

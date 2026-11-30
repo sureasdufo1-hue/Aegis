@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "scope": "CANARY_BRIEFING_SINGLE_NATIVE_CASE_AND_LOCAL_REVIEW_ONLY",
+  "result": "FAIL",
+  "reason": "NATIVE_QUESTIONS_NOT_USABLE_KOREAN_DESPITE_FORMAL_CONTRACT_ACCEPTANCE",
+  "work_id": "4530f2e9-048a-41b8-9db6-fddf3fb061f5",
+  "source_origin": "NOT_VERIFIED",
+  "input_sha256": "bfb2736b7d1360c3a40abd9da5ed517592fe4fd32ee15e317bd8813d2dc393bf",
+  "draft_sha256": "be014574a554e77841dd678f8792437f602b06b843e56338cb976a33b20c94e2",
+  "source_context_sha256": "a562061d577edc2c08f3bb7ff4597b23322e6b1f48a0394722928bbd1cebe906",
+  "intelligence_context_sha256": "f6af831c923f74e0fc16d445e3ee5a6bb5465fa21ec913146adbdb808458684f",
+  "model": {
+    "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+    "server_version": "0.33.3",
+    "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "server_pid": 25872,
+    "server_start_utc": "2026-11-30T13:45:04.4742439Z",
+    "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+    "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "adr_id": "ADR-019",
+    "model_identity_verified": true,
+    "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+    "proof_sha256": "b3025b1ac55ae8641801e21b05005700e3d8c6b53143bab474e2ee84403fd51e",
+    "observed_utc": "2026-11-30T13:45:53.044390+00:00",
+    "verification_observation": {
+      "checks_completed": [
+        "AUTHORITY",
+        "OWNED_SESSION",
+        "FILES_BEFORE",
+        "OWNER_BEFORE",
+        "HTTP_VERSION",
+        "HTTP_TAGS",
+        "OWNER_AFTER",
+        "OWNED_SESSION_AFTER",
+        "FILES_AFTER"
+      ],
+      "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+      "automatic_retries": 0,
+      "files_checked": 18,
+      "owner_observations_completed": 2
+    }
+  },
+  "generate_requests": 1,
+  "automatic_retries": 0,
+  "additional_downloads": 0,
+  "review": {
+    "decision": "REJECT",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "review_id": "50043567-bae6-4285-9406-0f07c6d6e134",
+    "recorded_at_utc": "2026-11-30T13:50:05.598893Z"
+  },
+  "checks": {
+    "local_tests": {
+      "result": "PASS",
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "native_generation_transport": "PASS",
+    "native_question_quality": "FAIL",
+    "browser_rejection_and_report": "PASS",
+    "journal_byte_preservation": "PASS",
+    "owned_runtime_cleanup": "PASS",
+    "restored_model_off_cached_rejection": "PASS"
+  },
+  "performance_scope": "ELK_STOPPED_SINGLE_NATIVE_REPORTED_REQUEST_NOT_SLA",
+  "performance": {
+    "eval_ms": 38633.431,
+    "eval_tokens_per_second": 5.77220283645012,
+    "load_ms": 4320.0725,
+    "prompt_eval_ms": 47076.837,
+    "prompt_tokens_per_second": 29.653648990903957,
+    "total_ms": 90050.4429
+  },
+  "report": {
+    "bytes": 12452,
+    "sha256": "0febb0664e852c44401233dff82f7e095725e17f74cf0034223c7477519eced1",
+    "contains_rejection": true
+  },
+  "cleanup": {
+    "cli_exit_code": 0,
+    "remaining_owned_children": 0,
+    "listeners_after": [],
+    "finished_at_utc": "2026-11-30T13:50:56.182506+00:00"
+  },
+  "actions_created": 0,
+  "approval_requests": [],
+  "registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "work_journal_unchanged": true,
+  "limitations": [
+    "ONE_NATIVE_CASE_NOT_GENERAL_QUALITY_ACCEPTANCE",
+    "SOURCE_NOT_VERIFIED_INCIDENT_UNRESOLVED",
+    "ELK_STAYED_STOPPED",
+    "NO_TRACK_A_DEPLOYMENT",
+    "NO_PREVIOUS_FAILURE_OR_GATE_OVERWRITE"
+  ]
+}

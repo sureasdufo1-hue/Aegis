@@ -38,9 +38,8 @@ def test_canary_projection_does_not_invent_agent_asset_or_model_state(tmp_path, 
     assert result['incident_verdict'] == 'UNRESOLVED' and result['source_review'] == 'NOT_VERIFIED'
     assert len(result['references']) == 1 and result['references'][0]['sha256'] == work['context']['source_context_sha256']
     assert [q['id'] for q in result['next_questions']] == ['canary-boundary', 'canary-evidence', 'canary-response']
-    # The generic network briefing cannot silently drop Canary fields or invent
-    # a network/asset analysis. Its dedicated model contract remains future work.
-    with pytest.raises(BriefingUnavailable, match='CANARY_BRIEFING_CONTRACT_NOT_IMPLEMENTED'):
+    # Legacy preparation cannot silently treat Canary data as network facts.
+    with pytest.raises(BriefingUnavailable, match='CANARY_BRIEFING_REQUIRES_COMPACT_V2'):
         prepare_observation_briefing(result)
 
 
