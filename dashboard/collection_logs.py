@@ -30,9 +30,12 @@ TAIL_PROGRAM = r'''
 import hashlib,json,os,re,stat
 sources=[];rows=[];services=[];auths=[];auth_ok=True
 AUTH_RULES={"5710":(5,"FAILURE",r"(?i)(?:illegal|invalid) user"),
+            "5712":(10,"FAILURE",r"(?i)(?:illegal|invalid) user"),
             "5715":(3,"SUCCESS",r"^Accepted|authenticated\.$"),
             "5716":(5,"FAILURE",r"^Failed|^error: PAM: Authentication"),
-            "5760":(5,"FAILURE",r"Failed password|Failed keyboard|authentication error")}
+            "5720":(10,"FAILURE",r"^Failed|^error: PAM: Authentication"),
+            "5760":(5,"FAILURE",r"Failed password|Failed keyboard|authentication error"),
+            "5763":(10,"FAILURE",r"Failed password|Failed keyboard|authentication error")}
 def user_reference(username):
     if not isinstance(username,str) or not 0<len(username)<=256 or any(ord(c)<32 for c in username):return None
     identity={"source_scope":"MANAGER_SSH_AUTH_METADATA_ONLY","manager_name":"soc-wazuh-manager",
@@ -59,6 +62,24 @@ def authentication_metadata(value,manager,agent,decoder,data,native_id):
     stamp=selected["manager_timestamp"]
     if not isinstance(stamp,str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:?[0-9]{2})",stamp):raise ValueError()
     return selected
+def bounded_alert_lines(lines):
+    # Keep the latest 20 with at most three recent, fixed-source auth
+    # correlations reserved from the same 64KiB. A burst of child/duplicate
+    # records must not hide its native correlation from investigation intake.
+    correlations=[]
+    for index,line in enumerate(lines):
+        try:
+            value=json.loads(line)
+            if (isinstance(value,dict) and value.get("manager",{}).get("name")=="soc-wazuh-manager" and
+                value.get("agent",{}).get("id")=="002" and value.get("agent",{}).get("name")=="soc-victim" and
+                value.get("location")=="/var/log/auth.log" and value.get("decoder",{}).get("name")=="sshd" and
+                value.get("rule",{}).get("id") in {"5712","5720","5763"} and
+                type(value.get("rule",{}).get("level")) is int and value["rule"]["level"]==10):correlations.append(index)
+        except (ValueError,TypeError,AttributeError,UnicodeError):pass
+    reserved=set(correlations[-3:]);selected=set(range(max(0,len(lines)-20),len(lines)))
+    for index in sorted(reserved-selected):
+        selected.remove(min(selected-reserved));selected.add(index)
+    return [lines[index] for index in sorted(selected)]
 for channel,path in (("ALERT_METADATA","/var/ossec/logs/alerts/alerts.json"),
                      ("MANAGER_OPERATIONAL","/var/ossec/logs/ossec.log")):
     status="UNAVAILABLE";size=None;selected=[]
@@ -72,7 +93,8 @@ for channel,path in (("ALERT_METADATA","/var/ossec/logs/alerts/alerts.json"),
         if start:raw=raw.split(b"\n",1)[1] if b"\n" in raw else b""
         lines=raw.split(b"\n")
         if not raw.endswith(b"\n"):lines=lines[:-1]
-        lines=[line for line in lines if line.strip()][-20:]
+        lines=[line for line in lines if line.strip()]
+        lines=bounded_alert_lines(lines) if channel=="ALERT_METADATA" else lines[-20:]
         status="AVAILABLE" if lines or not size else "UNAVAILABLE"
         for ordinal,line in enumerate(lines):
             try:
@@ -217,7 +239,7 @@ class FixedDockerWazuhLogReader:
         sources, rows, agents, service_rows, auth_rows, auth_available = [], [], [], None, None, False
         limitations = [
             "고정된 로컬 Docker 수집 상태와 선택 로그 metadata만 조회합니다. 원문·payload·자격 정보는 공개하지 않습니다.",
-            "각 로그의 마지막 최대64KiB·20행만 읽습니다. bytes는 이번 읽기량이며 전체 파일 크기나 전체 로그 수가 아닙니다.",
+            "각 로그의 마지막 최대64KiB에서 최대20행을 선택합니다. 경보는 최근 고정 인증 상관 최대3행을 우선 보존합니다. bytes는 읽기량이며 전체 로그 수가 아닙니다.",
             "RECENT는 관측 시각 전15분의 시간대가 있는 기록입니다. 시각 동기화와 현재 보안 사건 수신을 보증하지 않습니다.",
             "운영 로그의 시간대가 없는 시각은 원문 표시만 보존합니다. 과거 경보·수집 로그는 승인 경보 수나 PASS에 포함하지 않습니다.",
             "행 ID는 이번 표시 묶음의 중복 구분값이며 원천 이벤트 ID·원문 해시·PCAP record 또는 신뢰 근거 참조가 아닙니다.",

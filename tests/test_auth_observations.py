@@ -35,7 +35,7 @@ def snapshot(rows=None, *, observed_at=NOW, source_available=True):
                                             observed_at=observed_at, source_available=source_available)
 
 
-@pytest.mark.parametrize("rule_id", ["5710", "5715", "5716", "5760"])
+@pytest.mark.parametrize("rule_id", ["5710", "5712", "5715", "5716", "5720", "5760", "5763"])
 def test_exact_native_classification_never_becomes_a_compromise_verdict(rule_id):
     value = snapshot([raw(rule_id)])
     row = value["rows"][0]
@@ -83,7 +83,7 @@ def test_unknown_or_inconsistent_metadata_is_unavailable_and_never_echoed(change
     elif change == "level":
         item["native_level"] = 5
     elif change == "rule":
-        item["rule_id"] = "5720"
+        item["rule_id"] = "5799"
     elif change == "source":
         item["location"] = "journald"
     elif change == "user":
@@ -130,7 +130,7 @@ def test_expired_or_corrupted_cache_cannot_supply_a_new_intake(change):
 
 def event(rule_id="5715", *, message=None):
     item = raw(rule_id)
-    prefix = "Accepted password for " if item["auth_outcome"] == "SUCCESS" else "Failed password for invalid user " if rule_id == "5710" else "Failed password for "
+    prefix = "Accepted password for " if item["auth_outcome"] == "SUCCESS" else "Failed password for invalid user " if rule_id in {"5710", "5712"} else "Failed password for "
     message = message or prefix + PRIVATE_USER + " from 10.77.20.20 port 54444 ssh2"
     return {"id": item["manager_alert_id"], "timestamp": item["manager_timestamp"], "manager": {"name": item["manager_name"]},
             "agent": {"id": "002", "name": "soc-victim", "ip": "10.77.30.20"},
@@ -153,7 +153,7 @@ def native_tail(tmp_path, monkeypatch, capsys, events):
     return json.loads(capsys.readouterr().out), namespace
 
 
-@pytest.mark.parametrize("rule_id", ["5710", "5715", "5716", "5760"])
+@pytest.mark.parametrize("rule_id", ["5710", "5712", "5715", "5716", "5720", "5760", "5763"])
 def test_native_rule_and_sshd_message_must_agree_without_exporting_accounts_or_raw_records(tmp_path, monkeypatch, capsys, rule_id):
     value, namespace = native_tail(tmp_path, monkeypatch, capsys, [event(rule_id)])
     auth = value["authentication_observations"]
@@ -230,3 +230,66 @@ def test_invalid_user_can_reach_retained_intelligence_and_source_derived_briefin
     assert intelligence['incident_verdict'] == 'UNRESOLVED' and intelligence['actions_created'] == 0
     summary = prepared['context']['auth_grounding']['summary_choices'][0]
     assert '5710' in summary and '인증 실패로 분류' in summary
+
+
+@pytest.mark.parametrize('rule_id', ['5712', '5720', '5763'])
+def test_native_correlation_reaches_intelligence_and_briefing_without_request_count_or_verdict(tmp_path, rule_id):
+    from analyzer.ai.observation_briefing import prepare_observation_briefing
+    from dashboard.investigation_work import WorkStore
+    from dashboard.observation_intelligence import build_observation_intelligence
+
+    value = snapshot([raw(rule_id)])
+    context = authentication_observation_context(value, value['rows'][0]['id'], now=NOW)
+    assert '반복 실패 상관' in context['title']
+    work = WorkStore(tmp_path / 'work.json').create(context, actor='SYNTHETIC reviewer', reason='Synthetic correlation only')
+    intelligence = build_observation_intelligence(work, asset_details=[], related_cases=[], now=NOW)
+    prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=[])
+    summary = prepared['context']['auth_grounding']['summary_choices'][0]
+    assert rule_id in summary and '반복 인증 실패 상관' in summary and '실제 요청 횟수와 침해는 미확인' in summary
+    assert intelligence['incident_verdict'] == 'UNRESOLVED' and intelligence['counts_as_accepted_alert'] is False
+    assert intelligence['actions_created'] == intelligence['model_calls'] == 0
+    assert any(item['id'] == 'authentication-correlation-scope' for item in intelligence['unknowns'])
+    assert 'journald' in next(item['text'] for item in intelligence['unknowns'] if item['id'] == 'authentication-correlation-scope')
+
+
+@pytest.mark.parametrize('rule_id', ['5712', '5720', '5763'])
+@pytest.mark.parametrize('change', ['single_level', 'success_message'])
+def test_correlation_requires_native_level_and_failure_message(tmp_path, monkeypatch, capsys, rule_id, change):
+    selected = event(rule_id)
+    if change == 'single_level':
+        selected['rule']['level'] = 5
+    else:
+        selected['full_log'] = 'Nov 29 00:19:00 victim sshd[1234]: Accepted password for ' + PRIVATE_USER
+    result, _ = native_tail(tmp_path, monkeypatch, capsys, [selected])
+    assert result['authentication_observations'] == {'source_available': False, 'rows': []}
+    assert PRIVATE_USER not in json.dumps(result) and 'full_log' not in json.dumps(result)
+
+
+def test_journald_correlation_copy_is_not_a_second_auth_intake(tmp_path, monkeypatch, capsys):
+    primary, duplicate = event('5712'), event('5712')
+    duplicate.update(id='1795911540.124', location='journald')
+    result, _ = native_tail(tmp_path, monkeypatch, capsys, [primary, duplicate])
+    assert len(result['rows']) == 2
+    assert len(result['authentication_observations']['rows']) == 1
+    assert result['authentication_observations']['rows'][0]['manager_alert_id'] == primary['id']
+
+
+def test_correlation_remains_in_bounded_intake_after_child_log_burst(tmp_path, monkeypatch, capsys):
+    events = [event('5712')] + [event('5710') for _ in range(25)]
+    for index, item in enumerate(events):
+        item['id'] = f'1795911540.{123+index}'
+    result, _ = native_tail(tmp_path, monkeypatch, capsys, events)
+    assert len(result['rows']) == len(result['authentication_observations']['rows']) == 20
+    assert result['authentication_observations']['rows'][0]['rule_id'] == '5712'
+    assert result['authentication_observations']['rows'][-1]['manager_alert_id'] == events[-1]['id']
+    assert PRIVATE_USER not in json.dumps(result)
+
+
+def test_only_three_latest_fixed_source_correlations_reserve_slots(tmp_path, monkeypatch, capsys):
+    events = [event('5712') for _ in range(5)] + [event('5710') for _ in range(25)]
+    for index, item in enumerate(events):
+        item['id'] = f'1795911540.{123+index}'
+    result, _ = native_tail(tmp_path, monkeypatch, capsys, events)
+    rows = result['authentication_observations']['rows']
+    assert len(rows) == 20
+    assert [row['manager_alert_id'] for row in rows if row['rule_id'] == '5712'] == [item['id'] for item in events[2:5]]

@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 from ipaddress import IPv4Address
 
 from dashboard.asset_kev import _InvalidInput, _LimitExceeded, _source_links
+from dashboard.auth_observations import CORRELATION_RULES, RULE_OUTCOMES
 from dashboard.collection_logs import _safe
 from dashboard.elk_observations import SCOPE as ELK_SCOPE
 from dashboard.elk_observations import validate_elk_native
@@ -102,7 +103,7 @@ def _observation(context):
                      "http_method": native["http_method"], "http_status": native["http_status"],
                      "agent_ip": _address(native.get("agent_ip"))}
     elif native.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY":
-        outcomes = {"5710": (5, "FAILURE"), "5715": (3, "SUCCESS"), "5716": (5, "FAILURE"), "5760": (5, "FAILURE")}
+        outcomes = RULE_OUTCOMES
         _need(native.get("index") is None and native.get("document_id") is None and
               native.get("timestamp") is None and native.get("agent_id") == "002" and
               native.get("agent_name") == "soc-victim" and native.get("location") == "/var/log/auth.log" and
@@ -302,6 +303,9 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
                 " SSH 인증의 Wazuh 분류 " + observation["auth_outcome"] +
                 ". 호스트 인증 기록의 분류이며 TCP 연결·무차별 대입·현재 침해 판정과 별도입니다."
                 " 계정은 원천 범위 SHA 가명이고 원문·발생 시각·Indexer 문서는 제공하지 않습니다.")
+            if observation["rule_id"] in CORRELATION_RULES:
+                references[0]["text"] += (
+                    " 이 규칙은 Manager의 반복 실패 상관 분류입니다. 로그 사본·상관 시간창·같은 소스 조건과 실제 SSH 요청 수는 별도 대조해야 합니다.")
         assets, statuses, bound_cases, seen_assets, seen_addresses = [], [], {}, set(), set()
         for detail in asset_details:
             _need(type(detail) is dict and type(detail.get("bindings")) is list and len(detail["bindings"]) <= 512)
@@ -397,6 +401,10 @@ def build_observation_intelligence(work: dict, *, asset_details: list[dict],
             unknowns.append({"id": "authentication-source-scope",
                              "text": "SUCCESS/FAILURE는 Wazuh sshd 규칙의 분류입니다. 실제 계정 신원·행위 의도·무차별 대입·침해는 미확인이며 TCP 관측으로 대체하지 않습니다.",
                              "reference_ids": ["O1"]})
+            if observation["rule_id"] in CORRELATION_RULES:
+                unknowns.append({"id": "authentication-correlation-scope",
+                    "text": "5712/5720/5763의 빈도는 실제 인증 요청 횟수가 아닙니다. auth.log와 journald 중복·상관 시간창·같은 소스·별도 실행 기록을 대조해야 합니다.",
+                    "reference_ids": ["O1"]})
             questions[0]["text"] = "같은 호스트·요청자·계정 가명의 정상/실패 기록과 해당 Wazuh 분류가 일치하나요? 허가된 시험과 실제 침해를 구분할 근거가 있나요?"
         if elk_source:
             unknowns.append({"id": "elk-source-scope", "reference_ids": ["O1"],

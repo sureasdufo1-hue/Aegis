@@ -389,7 +389,9 @@ def _auth_grounding(observation, assets, references):
         _need(type(signature) is str and bool(_safe(signature)), "OBSERVATION_AUTH_SOURCE_INVALID")
     signature_state = "미제공" if signature is None else "O1 별도 필드에 제공"
     outcome = {"SUCCESS": "성공", "FAILURE": "실패"}[observation["auth_outcome"]]
-    summary = (f"Wazuh 규칙 {rule_id}(수준 {level})은 미검토 관측 O1을 인증 {outcome}로 분류했습니다. "
+    classification = ("반복 인증 실패 상관으로 분류했습니다. 실제 요청 횟수와 침해는 미확인입니다. "
+                      if rule_id in {"5712", "5720", "5763"} else f"인증 {outcome}로 분류했습니다. ")
+    summary = (f"Wazuh 규칙 {rule_id}(수준 {level})은 미검토 관측 O1을 " + classification +
                f"Manager 기록 시각: {times['manager_timestamp']}; 발생 시각: {times['timestamp']}; "
                f"소스 IP: {addresses['src_ip']}; 목적 IP: {addresses['dst_ip']}; 탐지 서명: {signature_state}.")
     _need(len(summary) <= 400, "OBSERVATION_AUTH_SOURCE_INVALID")

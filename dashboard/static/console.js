@@ -3974,7 +3974,8 @@
             Date.parse(item.timestamp_utc) === Date.parse(row.manager_timestamp)).length === 1));
         return data;
     }
-    const AUTHENTICATION_RULES = Object.freeze({"5710": {level: 5, outcome: "FAILURE"}, "5715": {level: 3, outcome: "SUCCESS"}, "5716": {level: 5, outcome: "FAILURE"}, "5760": {level: 5, outcome: "FAILURE"}});
+    const AUTHENTICATION_RULES = Object.freeze({"5710": {level: 5, outcome: "FAILURE"}, "5712": {level: 10, outcome: "FAILURE"}, "5715": {level: 3, outcome: "SUCCESS"}, "5716": {level: 5, outcome: "FAILURE"}, "5720": {level: 10, outcome: "FAILURE"}, "5760": {level: 5, outcome: "FAILURE"}, "5763": {level: 10, outcome: "FAILURE"}});
+    const AUTHENTICATION_CORRELATIONS = new Set(["5712", "5720", "5763"]);
     function unavailableAuthenticationObservations() {
         return {schema_version: 1, scope: "MANAGER_SSH_AUTH_METADATA_ONLY", status: "UNAVAILABLE", observed_at: null, expires_at: null, rows: [], limitations: []};
     }
@@ -4121,7 +4122,7 @@
             if (authentication) {
                 const button = node("button", {type: "button", className: "ed-button", "data-work-register-observation": authentication.id, text: "인증 로그 조사 접수"});
                 button.disabled = !authenticationRegistrationAvailable({subject_type: "observation", subject_id: authentication.id, origin: "unverified"});
-                investigation.append(button, node("span", {className: "cell-subline", text: `${authentication.auth_outcome === "SUCCESS" ? "성공" : "실패"} 분류 · Wazuh · 침해 판정 아님`}));
+                investigation.append(button, node("span", {className: "cell-subline", text: `${AUTHENTICATION_CORRELATIONS.has(authentication.rule_id) ? "반복 실패 상관" : authentication.auth_outcome === "SUCCESS" ? "성공" : "실패"} 분류 · Wazuh · 침해 판정 아님`}));
             } else if (service) {
                 const button = node("button", {type: "button", className: "ed-button", "data-work-register-observation": service.id, text: "서비스 로그 조사 접수"});
                 button.disabled = !serviceRegistrationAvailable({subject_type: "observation", subject_id: service.id, origin: "unverified"});
@@ -5409,7 +5410,7 @@
         if (data.observation.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY") target.append(node("p", {className: "iw-caption", text:
             `웹 서비스 metadata ${data.observation.http_method} · HTTP ${data.observation.http_status} · Agent 등록 주소 ${data.observation.agent_ip || "미제공"}. 등록 주소는 통신 목적 IP나 현재 자산 신원의 증명이 아닙니다. Indexer 문서·PCAP·원천 발생 시각은 제공되지 않았습니다.`}));
         if (data.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") target.append(node("p", {className: "iw-caption", text:
-            `sshd 인증 ${data.observation.auth_outcome === "SUCCESS" ? "성공" : "실패"} 분류 · Wazuh 규칙 ${data.observation.rule_id} · 침해·정탐·브루트포스 판정 아님. Agent 등록 주소 ${data.observation.agent_ip || "미제공"}는 통신 목적 IP나 현재 자산 신원의 증명이 아닙니다. 계정 원문·원천 발생 시각·Indexer 문서·PCAP은 제공되지 않았습니다.`}));
+            `sshd ${AUTHENTICATION_CORRELATIONS.has(data.observation.rule_id) ? "반복 실패 상관" : `인증 ${data.observation.auth_outcome === "SUCCESS" ? "성공" : "실패"}`} 분류 · Wazuh 규칙 ${data.observation.rule_id} · 실제 요청 횟수·침해·정탐·브루트포스 판정 아님. Agent 등록 주소 ${data.observation.agent_ip || "미제공"}는 통신 목적 IP나 현재 자산 신원의 증명이 아닙니다. 계정 원문·원천 발생 시각·Indexer 문서·PCAP은 제공되지 않았습니다.`}));
         let runtimeObservations = [];
         if (data.runtime_observations !== undefined && data.runtime_observations !== null) {
             if (Array.isArray(data.runtime_observations) && data.runtime_observations.length <= 1 && data.runtime_observations.every(note =>

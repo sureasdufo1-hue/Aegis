@@ -1,0 +1,151 @@
+{
+  "evidence_id": "EV-AUTH-003",
+  "result": "PASS",
+  "acceptance_scope": "AUTH_CORRELATION_INTAKE_IMPLEMENTATION_195_SYNTHETIC_TESTS_REAL_NORMAL_SINGLE_FAILURE_REPEAT_SOURCE_MANAGER_INDEXER_AND_CORRELATION_UI_REPORT_ONLY",
+  "recorded_at_utc": "2026-11-30T15:29:10.027948+00:00",
+  "version_or_infrastructure_changes": 0,
+  "tests": {
+    "synthetic_passed": 195,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "junit": "runtime/auth-correlation-live-2026-12-01/tests05.xml",
+    "intermediate_runs_not_added": true
+  },
+  "actual_trial": {
+    "source": "10.77.20.20",
+    "destination": "10.77.30.20:22",
+    "started_at_utc": "2026-11-30T15:20:27.719033+00:00",
+    "finished_at_utc": "2026-11-30T15:20:54.272951+00:00",
+    "controller_auth_password_calls": 10,
+    "normal_known_user_success": 1,
+    "known_user_password_failure": 1,
+    "nonexistent_user_password_failures": 8,
+    "auth_none_calls": 0,
+    "automatic_retries": 0,
+    "keyboard_interactive_fallback": false,
+    "additional_auth_reruns": 0
+  },
+  "manager": {
+    "raw_selected_alert_rows": 36,
+    "auth_log_rows": 18,
+    "journald_rows": 18,
+    "normalized_sshd_pid_message_groups": 18,
+    "every_group_has_one_copy_per_location": true,
+    "rule_location_counts": {
+      "5760 /var/log/auth.log": 1,
+      "5760 journald": 1,
+      "5710 /var/log/auth.log": 15,
+      "5715 /var/log/auth.log": 1,
+      "5715 journald": 1,
+      "5710 journald": 16,
+      "5712 /var/log/auth.log": 1
+    },
+    "correlation_alerts_do_not_prove_actual_attempt_threshold": true
+  },
+  "same_event_source_manager_indexer": [
+    {
+      "manager_alert_id": "1796052031.168451",
+      "manager_timestamp": "2026-11-30T15:20:31.082+0000",
+      "rule_id": "5760",
+      "native_level": 5,
+      "location": "/var/log/auth.log",
+      "src_ip": "10.77.20.20",
+      "src_port": 36374,
+      "source_line_sha256": "1678bb2b4d1c058a9eb12c69feead88e0d92a8d925d98c2908f59048c3df5095",
+      "source_exact_matches": 1,
+      "index": "wazuh-alerts-4.x-2026.11.30",
+      "document_id": "cQ8LLaIB88Lf9FBiHQHC"
+    },
+    {
+      "manager_alert_id": "1796052033.171371",
+      "manager_timestamp": "2026-11-30T15:20:33.098+0000",
+      "rule_id": "5715",
+      "native_level": 3,
+      "location": "/var/log/auth.log",
+      "src_ip": "10.77.20.20",
+      "src_port": 36388,
+      "source_line_sha256": "79c1b111fc3467b6a30d1b5aef5da83cb0df4252759704b7148e70d0a6a5f31c",
+      "source_exact_matches": 1,
+      "index": "wazuh-alerts-4.x-2026.11.30",
+      "document_id": "dw8LLaIB88Lf9FBiJQGX"
+    },
+    {
+      "manager_alert_id": "1796052039.180057",
+      "manager_timestamp": "2026-11-30T15:20:39.317+0000",
+      "rule_id": "5712",
+      "native_level": 10,
+      "location": "/var/log/auth.log",
+      "src_ip": "10.77.20.20",
+      "src_port": 37276,
+      "source_line_sha256": "7bbc284cb78687ed0ce21c265c5b3b2d76dd58f9ce4653c9b6f01953489d86ba",
+      "source_exact_matches": 1,
+      "index": "wazuh-alerts-4.x-2026.11.30",
+      "document_id": "hQ8LLaIB88Lf9FBiOQEi"
+    }
+  ],
+  "tls": {
+    "ca_hostname_leaf_verified": true,
+    "ca_sha256": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f",
+    "leaf_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+    "app_reader_or_role_changes": 0
+  },
+  "native_synthetic": {
+    "processes": 2,
+    "input_lines_per_process": 12,
+    "nonexistent_user_5712": "PASS",
+    "known_user_expected_5720": "FAIL_PRESERVED",
+    "actual_password_branch": "5760_TO_5763",
+    "reconciliation_from_same_output": "PASS",
+    "native_reruns": 0,
+    "no_actual_auth_or_agent_in_this_synthetic_scope": true
+  },
+  "intake": {
+    "work_id": "a2a9333c-065d-4281-b041-d09a4fd135e5",
+    "observation_id": "obs-4eb6585fae94d6ebadc607133766e2fcdec86093403eb159cf8cd0931dda93d0",
+    "source_context_sha256": "72b40e0c566e43e1d9fb33267062b65d8b11fca06b6439a675f0a18c869464b6",
+    "revision": 2,
+    "status": "WAITING",
+    "origin": "NOT_VERIFIED",
+    "incident_verdict": "UNRESOLVED",
+    "prior_59_journal_records_preserved": true,
+    "journal_after_records": 61,
+    "new_records_for_this_work_only": 2,
+    "report_bytes": 10293,
+    "report_sha256": "3b8f63d0d65a9fcfa7fb2bc2a6f88d3e2d0586079e0e90fb68c82f53454664a0",
+    "model_calls": 0,
+    "actions_created": 0,
+    "approval_requests": 0
+  },
+  "ai_preparation": {
+    "scope": "SOURCE_DERIVED_INPUT_PREPARATION_NOT_MODEL_GENERATION",
+    "summary": "Wazuh 규칙 5712(수준 10)은 미검토 관측 O1을 반복 인증 실패 상관으로 분류했습니다. 실제 요청 횟수와 침해는 미확인입니다. Manager 기록 시각: 2026-11-30T15:20:39.317000Z; 발생 시각: 미제공; 소스 IP: 10.77.20.20; 목적 IP: 미제공; 탐지 서명: 미제공.",
+    "model_executed": false
+  },
+  "runtime_states": {
+    "soc-wazuh-manager": "running",
+    "soc-wazuh-indexer": "running",
+    "soc-wazuh-dashboard": "running",
+    "soc-elasticsearch-81920": "exited",
+    "soc-logstash-81920": "exited",
+    "soc-kibana-81920": "exited"
+  },
+  "gate_registry_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+  "not_accepted": [
+    "precise_indexing_latency_under_two_seconds",
+    "clock_synchronization",
+    "zero_missing_alerts_for_all_PAM_and_SSH_logs",
+    "real_5720_or_5763_positive",
+    "deduplicated_correlation_threshold_or_detection_tuning",
+    "PCAP_or_Suricata_Snort_path_for_this_trial",
+    "ELK_Kibana_delivery",
+    "AI_model_generation",
+    "full_TC_CORE_002_or_E2E_or_release"
+  ],
+  "known_limitations": [
+    "Both auth.log and journald contribute classification messages; alert count and correlation frequency are not SSH invocation count.",
+    "Native5763 synthetic reconciliation does not turn prior5720 FAIL into PASS.",
+    "Bounded64KiB selection reserves only three recent correlations within maximum20 rows.",
+    "First launcher invocation rejected a relative stop-file path before startup; preserved console.log; later owned launches used absolute new stop files."
+  ]
+}

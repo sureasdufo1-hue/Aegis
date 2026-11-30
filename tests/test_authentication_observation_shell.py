@@ -22,7 +22,7 @@ HARNESS = BASE["HARNESS"].replace(
 
 def collection(rule="5715"):
     value = BASE["collection"]()
-    level, outcome = (3, "SUCCESS") if rule == "5715" else (5, "FAILURE")
+    level, outcome = (3, "SUCCESS") if rule == "5715" else (10 if rule in {"5712", "5720", "5763"} else 5, "FAILURE")
     row = {"id": "obs-" + "f" * 64, "source_scope": "MANAGER_SSH_AUTH_METADATA_ONLY",
            "identity_basis": "MANAGER_EVENT_AND_SOURCE_IDENTITY", "manager_name": "soc-wazuh-manager",
            "manager_alert_id": "1795913999.5678", "agent_id": "002", "agent_name": "soc-victim", "agent_ip": "10.77.30.20",
@@ -93,6 +93,25 @@ def test_invalid_authentication_component_never_expands_web_scope_or_hides_web_i
     assert "인증 로그 조사 접수" not in text(result["root"]) and "PRIVATE_ACCOUNT_MUST_NOT_RENDER" not in text(result["root"])
     if mutation != "partial": assert "서비스 로그 조사 접수" in text(result["root"])
     assert result["requests"] == []
+
+
+@pytest.mark.parametrize('rule_id', ['5712', '5720', '5763'])
+def test_native_correlation_intake_is_labeled_without_claiming_auth_request_counts(rule_id):
+    result = run(collection=collection(rule_id), subject=subject())
+    assert not result.get('rejected'), result
+    content = text(result['root'])
+    assert result['available'] is True and result['requests'] == []
+    assert '반복 실패 상관 분류 · Wazuh · 침해 판정 아님' in content
+    assert '인증 로그 조사 접수' in content
+
+
+@pytest.mark.parametrize('rule_id', ['5712', '5720', '5763'])
+def test_correlation_with_single_failure_level_cannot_open_intake(rule_id):
+    value = collection(rule_id)
+    value['authentication_observations']['rows'][0]['native_level'] = 5
+    result = run(collection=value, subject=subject())
+    assert not result.get('rejected') and result['available'] is False
+    assert '인증 로그 조사 접수' not in text(result['root'])
 
 
 def test_authentication_context_and_identity_only_post_keep_source_and_outcome_authority_separate():
