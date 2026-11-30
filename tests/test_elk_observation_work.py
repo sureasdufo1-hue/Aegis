@@ -202,6 +202,7 @@ def test_app_callback_uses_same_cache_only_context_and_old_report_is_unchanged(r
 
 @pytest.mark.parametrize("binding", ["CURRENT", "STALE", "UNAVAILABLE"])
 @pytest.mark.parametrize("kind,agent,name,rule,level,step", [
+    ("security-observation", "001", "soc-sensor", "100100", 3, "elk-security-relation"),
     ("web-detection", "001", "soc-sensor", "100102", 10, "elk-web-impact"),
     ("web-access", "002", "soc-victim", "100130", 3, "elk-access-target"),
     ("authentication", "002", "soc-victim", "5712", 10, "elk-auth-frequency"),
@@ -246,6 +247,77 @@ def test_elk_followup_and_intelligence_use_catalog_questions_without_inventing_f
     assert prompt["investigation_guidance"]["scope"] == "LOCAL_RULE_CATALOG_GUIDANCE_NOT_EVENT_CLASSIFICATION"
     assert len(prompt["investigation_guidance"]["questions"]) == len(intel["next_questions"])
     assert work == before and len(transport.calls) == calls
+
+
+def test_generic_sensor_guidance_is_not_a_ua_or_attack_classification(reader):
+    from dashboard.investigation_handoff import elk_observation_guidance
+    _, transport, _ = reader
+    source = bound_row()
+    source["_source"]["wazuh"]["agent"].update(id="001", name="soc-sensor")
+    source["_source"]["rule"]["id"] = "100100"
+    source["_source"]["wazuh"]["rule"]["level"] = 3
+    transport.value = response([source])
+    context = elk.get_elk_observation_context(selected())
+    native = context["native_facts"]["observation"]
+    before = deepcopy(native)
+    plan = elk_observation_guidance(context, native)
+    assert plan["kind"] == "security-observation"
+    assert plan["basis"] == "LOCAL_RULE_CATALOG_GUIDANCE_NOT_EVENT_CLASSIFICATION"
+    assert all(native[key] is None for key in ("sid", "rev", "signature", "timestamp", "manager_alert_id"))
+    assert native == before
+    for field, value in [("agent_id", "002"), ("agent_name", "other"), ("manager_name", "other"),
+                         ("native_level", 6), ("native_level", True), ("rule_id", "0100100"),
+                         ("sid", 9000010), ("signature", "Nikto"), ("rev", 3)]:
+        changed = {**native, field: value}
+        assert elk_observation_guidance(context, changed) is None
+
+
+@pytest.mark.parametrize("with_candidate", [False, True])
+def test_generic_sensor_questions_use_natural_korean_without_losing_source_guards(reader, tmp_path, with_candidate):
+    import re
+
+    from test_observation_intelligence import asset
+
+    from analyzer.ai.observation_briefing import (
+        OBS_SOURCE_GROUNDING_V2,
+        ObservationQuestionInvalid,
+        _choices,
+        _generation_contract,
+        _v2_question,
+        prepare_observation_briefing,
+    )
+    _, transport, _ = reader
+    source = bound_row()
+    source["_source"]["destination"] = {"ip": "10.77.30.20"}
+    source["_source"]["wazuh"]["agent"].update(id="001", name="soc-sensor")
+    source["_source"]["rule"]["id"] = "100100"
+    source["_source"]["wazuh"]["rule"]["level"] = 3
+    transport.value = response([source])
+    context = elk.get_elk_observation_context(selected())
+    work = WorkStore(tmp_path / "work.json").create(context, actor="Fixture", reason="Synthetic question contract")
+    intel = build_observation_intelligence(work, asset_details=[asset()] if with_candidate else [], related_cases=[], now=NOW)
+    assert bool(intel["assets"]) is with_candidate
+    prepared = prepare_observation_briefing(intel, reviewed_knowledge=[], grounding_policy=OBS_SOURCE_GROUNDING_V2)
+    first, _ = _choices(prepared["references"])
+    question = ("목적 IP와 등록 자산 후보의 연결을 확인할 자료는 무엇인가요?" if with_candidate else
+                "이 관측의 원천 기록을 확인할 자료는 무엇인가요?")
+    row = {"question": question, "reason": "관측의 근거와 미확인 범위를 구분합니다.", "evidence_refs": first}
+    system, schema = _generation_contract(prepared)
+    assert "접두문" in system
+    assert re.fullmatch(schema["properties"]["context_question"]["properties"]["question"]["pattern"], question)
+    _v2_question(row, first, prepared, slot="CONTEXT_QUESTION")
+    for broken in ["원천 기록을 확인해 보세요. 관측 기록은 무엇인가요?", "원천 기록을 확인하나요? 관측 자료는 무엇인가요?"]:
+        with pytest.raises(ObservationQuestionInvalid) as error:
+            _v2_question({**row, "question": broken}, first, prepared, slot="CONTEXT_QUESTION")
+        assert error.value.question_diagnostic["reason_code"] == "QUESTION_SENTENCE_COUNT_INVALID"
+    for invalid in [{**row, "evidence_refs": ["O1", "R9"]},
+                    {**row, "reason": "등록 자료의 주소 203.0.113.9를 확인합니다."},
+                    {**row, "question": "원천 기록을 확인하고 방화벽을 변경해 주세요?"}]:
+        with pytest.raises(ObservationQuestionInvalid):
+            _v2_question(invalid, first, prepared, slot="CONTEXT_QUESTION")
+    if with_candidate:
+        with pytest.raises(ObservationQuestionInvalid):
+            _v2_question({**row, "question": question.replace("목적 IP", "소스 IP")}, first, prepared, slot="CONTEXT_QUESTION")
 
 
 @pytest.mark.parametrize("field,value", [("agent_name", "other"), ("agent_id", "001"),

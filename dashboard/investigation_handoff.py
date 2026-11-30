@@ -67,7 +67,16 @@ def elk_observation_guidance(context, native):
         return None
     agent = (value["agent_id"], value["agent_name"])
     rule, level = value["rule_id"], value["native_level"]
-    if agent == ("001", "soc-sensor") and rule == "100102" and level == 10:
+    if agent == ("001", "soc-sensor") and rule == "100100" and level == 3:
+        kind = "security-observation"
+        steps = [
+            ("elk-security-target", "판정 대상 · 일반 보안 관측", "로컬 규칙100100에 맞춘 조사 안내입니다. 여러 IDS 경보가 이 일반 규칙에 연결됩니다. 사본에 없는 SID·서명·URI·UA를 채우거나 UA 관측·정찰·SQL 탐지라고 단정하지 않습니다. 원문 해시에 연결된 별도 근거가 무엇을 관측했는지 구분합니다."),
+            ("elk-security-relation", "관련성 검토 · 같은 요청과 다른 공격 단계", "같은 주소·가까운 Manager 기록 시각만으로 같은 요청이나 복합 공격을 확정하지 않습니다. 이미 확보한 흐름·주소와 port·트랜잭션·PCAP 근거를 대조합니다. 같은 요청에 UA 문자열과 웹 표식이 함께 있어도 서로 다른 공격 단계로 합산하지 않습니다."),
+            ("elk-security-intent", "의도·영향 검토 · 자기신고 문자열의 한계", "별도 근거가 UA 문자열 관측을 확인한 경우에도 실제 Nikto·ffuf 등 도구 실행이나 정찰 의도를 증명하지 않습니다. 인위적 시험 표식·정확한 탐지·실제 오분류를 구분하고, HTTP 응답이나 SQL 문자열만으로 실행·침해를 확정하지 않습니다.")]
+        questions = ["이 일반 보안 경보의 원문 해시에 연결된 별도 근거는 무엇을 관측했나요? 미제공 SID·서명·URI·UA를 추정하지 않고 판정 대상을 구분할 수 있나요?",
+                     "관련 웹 관측과 같은 요청임을 뒷받침하는 흐름·주소와 port·트랜잭션 근거가 있나요? 같은 요청의 표식을 별도 공격 단계로 합산하지 않았나요?",
+                     "별도 근거가 UA 문자열 관측을 확인한다면 실제 도구 실행·행위 의도·서비스 영향을 판단할 추가 자료는 무엇인가요? 허가된 시험과 유효한 탐지를 구분했나요?"]
+    elif agent == ("001", "soc-sensor") and rule == "100102" and level == 10:
         kind = "web-detection"
         steps = [
             ("elk-web-target", "판정 대상 · 웹 탐지와 실행 영향", "로컬 규칙100102에 맞춘 조사 안내입니다. 이 사본은 IDS SID·서명·URI·PCAP를 제공하지 않으므로 SQL 인젝션 발생·실행·침해를 확정하지 않습니다. 패턴 탐지의 적정성과 허가된 시험 여부, 실제 영향은 따로 판단합니다."),
