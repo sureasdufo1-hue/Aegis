@@ -61,7 +61,7 @@ def test_gateway_passes_reference_to_model_and_appends_separately_without_repair
         chat("SQL 인젝션 대응 방법"), trace_id="synthetic")
     assert len(calls) == 1 and calls[0][1]["options"]["num_ctx"] == 8192
     assert "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" in calls[0][1]["system"]
-    assert result.content.startswith("판정 대상: 합성 자산 영향 검토")
+    assert "AI 분석 제목 · 모델 초안: 합성 자산 영향 검토" in result.content
     assert "기본 대응 참고 · AI 생성문과 별도" in result.content
     assert "파라미터 바인딩" in result.content and "미적용" in result.content
 
