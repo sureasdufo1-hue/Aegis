@@ -1,0 +1,88 @@
+"""Synthetic workflow fixtures; no model/source/network activation."""
+import hashlib
+from copy import deepcopy
+
+from test_investigation_work_api import BASE, create, update
+from test_investigation_work_api import (
+    system as system,  # noqa: PLC0414 -- pytest fixture re-export
+)
+
+from dashboard.shift_handover import build_handover
+
+
+def test_snapshot_is_read_only_available_with_sources_offline(system):
+    client, console, state, path = system
+    row = create(client, next_action="Review retained evidence").json()["work"]
+    before = path.read_bytes()
+    state["offline"] = True
+    console.case_source = lambda *_: (_ for _ in ()).throw(AssertionError("NO_SOURCE_PROBE"))
+    response = client.get(BASE + "/handover")
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    data = response.json()
+    assert data["counts"]["open"] == 1 and data["counts"]["questions_not_recorded"] == 1
+    assert data["works"][0]["work_id"] == row["work_id"]
+    assert data["works"][0]["source_binding_status"] == "NOT_CHECKED"
+    assert data["writable"] is False and data["model_calls"] == data["actions_created"] == 0
+    assert hashlib.sha256(data["report_markdown"].encode()).hexdigest() == data["report_sha256"]
+    assert path.read_bytes() == before
+    again = client.get(BASE + "/handover").json()
+    assert again["snapshot_sha256"] == data["snapshot_sha256"]
+
+
+def test_empty_is_not_unavailable_and_unknown_query_is_rejected(system):
+    client, console, _, path = system
+    data = client.get(BASE + "/handover").json()
+    assert data["counts"]["total"] == 0 and not path.exists()
+    assert client.get(BASE + "/handover?path=anything").status_code == 400
+    assert client.get(BASE + "/handover?include_synthetic=true&include_synthetic=false").status_code == 400
+    assert client.get(BASE + "/handover?include_synthetic=yes").status_code == 422
+    assert client.get(BASE + "/handover", headers={"Origin": "https://external.invalid"}).status_code == 403
+    console.configure(None)
+    assert client.get(BASE + "/handover").status_code == 503
+
+
+def test_synthetic_is_excluded_by_either_origin_label_and_rows_are_bounded(system):
+    client, console, _, _ = system
+    create(client)
+    row = console.store.list()[0]
+    synthetic = deepcopy(row)
+    synthetic["context"]["source_origin"] = "SYNTHETIC"
+    assert build_handover([synthetic])["counts"]["total"] == 0
+    assert build_handover([synthetic], include_synthetic=True)["counts"]["total"] == 1
+    copies = []
+    for index in range(55):
+        value = deepcopy(row)
+        value["work_id"] = f"00000000-0000-4000-8000-{index:012d}"
+        copies.append(value)
+    view = build_handover(copies)
+    assert view["counts"]["open"] == 55 and view["displayed"] == 50 and view["truncated"] is True
+    assert "55" in view["report_markdown"]
+
+
+def test_closed_is_business_state_and_question_evidence_is_not_pass(system):
+    client, console, _, _ = system
+    row = create(client).json()["work"]
+    update(client, row, status="CLOSED", closure_summary="Synthetic workflow ended")
+    data = client.get(BASE + "/handover").json()
+    assert data["counts"]["closed"] == 1 and data["counts"]["open"] == 0
+    assert not data["works"]
+    row = deepcopy(console.store.list()[0]);row["status"] = "WAITING"
+    row["investigation_checklist"] = {"items": [{"question": "<script>untrusted</script>", "status": "EVIDENCE_RECORDED"}]}
+    view = build_handover([row])
+    assert view["registered_question_counts"] == {"EVIDENCE_RECORDED": 1}
+    assert "<script>" not in view["report_markdown"] and "검증 PASS가 아니" in view["report_markdown"]
+
+
+def test_named_client_asset_is_published_without_opening_other_static_files():
+    import asyncio
+
+    import pytest
+    from fastapi import HTTPException
+
+    from dashboard.app import STATIC_DIR, ConsoleStaticFiles
+    static = ConsoleStaticFiles(directory=str(STATIC_DIR))
+    scope = {"type": "http", "method": "GET", "headers": []}
+    response = asyncio.run(static.get_response("shift-handover.js", scope))
+    assert response.status_code == 200 and response.headers["x-content-type-options"] == "nosniff"
+    with pytest.raises(HTTPException):
+        asyncio.run(static.get_response("../../AGENTS.md", scope))

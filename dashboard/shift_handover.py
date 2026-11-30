@@ -1,0 +1,87 @@
+"""Read-only handover from one validated journal snapshot; no source/model calls."""
+import hashlib
+import json
+from collections import Counter
+from datetime import UTC, datetime
+
+from analyzer.investigation import _md
+
+ORDER = {"URGENT": 0, "HIGH": 1, "SOURCE_REVIEW": 2, "CONTEXT_REVIEW": 3, "NORMAL": 4, "ROUTINE": 5}
+LIMIT = 50
+NOTICE = "저장된 조사 업무의 교대 요약입니다. 현재 수집·원천 일치·침해·AI 검토·조치 승인을 확인한 결과가 아닙니다."
+
+
+def build_handover(rows, *, include_synthetic=False, now=None):
+    selected = [r for r in rows if include_synthetic or not (
+        r["context"]["origin"] == "synthetic" or r["context"]["source_origin"] == "SYNTHETIC")]
+    counts = Counter(r["status"] for r in selected)
+    pending = [r for r in selected if r["status"] != "CLOSED"]
+    pending.sort(key=lambda r: (r["recorded_at_utc"], r["work_id"]), reverse=True)
+    pending.sort(key=lambda r: ORDER[r["priority"]["level"]])
+    priorities = Counter(r["priority"]["level"] for r in pending)
+    questions = Counter(q["status"] for r in pending for q in r.get("investigation_checklist", {}).get("items", []))
+    works = []
+    for row in pending[:LIMIT]:
+        context = row["context"]
+        items = row.get("investigation_checklist", {}).get("items", [])
+        works.append({"work_id": row["work_id"], "revision": row["revision"],
+                      "entry_sha256": row["entry_sha256"], "recorded_at_utc": row["recorded_at_utc"],
+                      "title": context["title"], "subject_type": context["subject_type"],
+                      "subject_id": context["subject_id"], "origin": context["origin"],
+                      "source_origin": context["source_origin"], "source_binding_status": "NOT_CHECKED",
+                      "status": row["status"], "assignee": row["assignee"], "next_action": row["next_action"],
+                      "recorded_priority": row["priority"],
+                      "evidence_refs": context["evidence_refs"][:8],
+                      "evidence_refs_truncated": len(context["evidence_refs"]) > 8,
+                      "questions_recorded": "investigation_checklist" in row,
+                      "questions": [{"question": q["question"], "status": q["status"]} for q in items]})
+    snapshot = {"include_synthetic": include_synthetic,
+                "counts": {"total": len(selected), "open": len(pending), "closed": counts["CLOSED"],
+                           "new": counts["NEW"], "in_progress": counts["IN_PROGRESS"], "waiting": counts["WAITING"],
+                           "unassigned": sum(r["assignee"] is None for r in pending),
+                           "next_action_missing": sum(not r["next_action"] for r in pending),
+                           "questions_not_recorded": sum("investigation_checklist" not in r for r in pending)},
+                "source_origin_counts": dict(Counter(r["context"]["source_origin"] for r in selected)),
+                "recorded_priority_counts": dict(priorities), "registered_question_counts": dict(questions),
+                "works": works, "displayed": len(works), "truncated": len(pending) > LIMIT}
+    digest = hashlib.sha256(json.dumps(snapshot, ensure_ascii=False, sort_keys=True,
+                                      separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+    view = {**snapshot, "scope": "STORED_WORK_HANDOVER_ONLY", "generated_at_utc": (now or datetime.now(UTC)).isoformat(),
+            "snapshot_sha256": digest, "notice": NOTICE, "writable": False,
+            "model_calls": 0, "actions_created": 0, "approval_status": "NOT_ASSESSED",
+            "source_binding_status": "NOT_CHECKED"}
+    report = handover_markdown(view)
+    return {**view, "report_markdown": report,
+            "report_sha256": hashlib.sha256(report.encode()).hexdigest()}
+
+
+def handover_markdown(view):
+    c = view["counts"]
+    lines = ["# 관제 교대 요약", "", NOTICE, "", f"조회 시각: {_md(view['generated_at_utc'])}",
+             f"저장 스냅샷 SHA-256: {view['snapshot_sha256']}",
+             f"합성 포함: {'예' if view['include_synthetic'] else '아니오'}", "",
+             f"저장 업무 {c['total']} / 미종결 {c['open']} / 업무 종결 {c['closed']}",
+             f"미배정 {c['unassigned']} / 다음 작업 미기록 {c['next_action_missing']} / 질문 묶음 미등록 {c['questions_not_recorded']}",
+             "종결은 업무 상태이며 침해 해결/조치 완료의 증명이 아닙니다. 우선순위는 기록 당시 권고입니다.",
+             "질문 근거 기록은 검증 PASS가 아니며, 질문 묶음 미등록을 미확인 질문 0건으로 해석하지 않습니다.", ""]
+    if view["truncated"]:
+        lines += [f"미종결 {c['open']}건 중 앞 {view['displayed']}건만 표시합니다.", ""]
+    if not view["works"]:
+        lines += ["선택한 저장 범위에 미종결 업무가 없습니다. 현재 경보 0건을 뜻하지 않습니다.", ""]
+    for row in view["works"]:
+        lines += [f"## {_md(row['title'])}", f"- 업무: {row['work_id']} / 개정 {row['revision']}",
+                  f"- 기록 SHA-256: {row['entry_sha256']}",
+                  f"- 자료 구분: {_md(row['source_origin'])} / 원천 현재 일치 미확인",
+                  f"- 업무 상태: {_md(row['status'])} / 기록 당시 우선순위: {_md(row['recorded_priority']['level'])}",
+                  f"- 담당: {_md(row['assignee'] or '미배정')}", f"- 다음 작업: {_md(row['next_action'] or '미기록')}"]
+        for reason in row["recorded_priority"]["reasons"]:
+            lines.append(f"- 기록 당시 조사 이유: {_md(reason['text'])}")
+        lines.append(f"- 기존 근거 참조: {_md(', '.join(row['evidence_refs']) or '미기록')}")
+        if row["evidence_refs_truncated"]:
+            lines.append("- 근거 참조는 앞8개만 표시합니다. 전체는 해당 업무에서 확인하세요.")
+        if not row["questions_recorded"]:
+            lines.append("- 질문 묶음 미등록: 질문/답변/검토 상태를 추정하지 않습니다.")
+        for question in row["questions"]:
+            lines.append(f"- 저장 질문 [{_md(question['status'])}]: {_md(question['question'])}")
+        lines += ["- 조사·개선 인계와 AI 검토·보고서는 해당 업무에서 별도로 확인합니다.", ""]
+    return "\n".join(lines)

@@ -178,6 +178,7 @@ class WorkConsole:
         self.router = APIRouter(prefix="/api/console/investigation-work")
         self.router.add_api_route("", self.list_work, methods=["GET"])
         self.router.add_api_route("/context", self.source_context, methods=["GET"])
+        self.router.add_api_route("/handover", self.shift_handover, methods=["GET"])
         self.router.add_api_route("", self.create_work, methods=["POST"])
         self.router.add_api_route("/{work_id}", self.get_work, methods=["GET"])
         self.router.add_api_route("/{work_id}", self.update_work, methods=["POST"])
@@ -351,6 +352,16 @@ class WorkConsole:
             if callable(followup):
                 body["followup_summary"] = followup(rows)
             return JSONResponse(body, headers=HEADERS)
+        except (WorkUnavailable, OSError) as error:
+            raise self._error(error) from None
+
+    def shift_handover(self, request: Request, include_synthetic: Literal["false", "true"] = "false"):
+        _read_guard(request, ("include_synthetic",))
+        from dashboard.shift_handover import build_handover
+        try:
+            # One validated journal read. No current-source, reader or AI callback.
+            body = build_handover(self._store().list(), include_synthetic=include_synthetic == "true")
+            return JSONResponse({**body, "authority": AUTHORITY}, headers=HEADERS)
         except (WorkUnavailable, OSError) as error:
             raise self._error(error) from None
 

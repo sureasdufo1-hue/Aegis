@@ -10,6 +10,7 @@
     <script src="/static/workspace.js" defer></script>
     <script src="/static/investigation-work.js" defer></script>
     <script src="/static/console.js" defer></script>
+    <script src="/static/shift-handover.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 이동</a>
@@ -130,6 +131,12 @@
             </section>
 
             <section class="page-view" id="view-work" data-page="work" aria-label="조사 업무" hidden>
+                <section class="surface" aria-labelledby="handover-title">
+                    <div class="section-heading"><div><h2 id="handover-title">관제 교대 요약</h2><p>저장된 조사 업무 · 현재 수집/원천 일치는 별도 확인</p></div><button class="button button-secondary" id="handover-load" type="button">교대 요약 조회</button></div>
+                    <label><input id="handover-synthetic" type="checkbox"> 합성 업무 포함 (기본 제외)</label>
+                    <div id="handover-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회하면 미종결 업무·저장 질문·다음 작업을 묶습니다. 모델을 호출하지 않습니다.</p></div>
+                    <button class="button button-secondary" id="handover-download" type="button" disabled>조회한 요약 내려받기</button>
+                </section>
                 <div id="investigation-work-root" aria-live="polite"><p class="panel-placeholder">조사 업무를 선택하면 기록과 확인할 근거를 조회합니다.</p></div>
             </section>
 
@@ -144,6 +151,9 @@
                     <select id="elk-provenance" aria-label="ELK 선언 출처"><option value="NOT_VERIFIED">미확인 · NOT_VERIFIED</option><option value="LIVE_MEASURED">실시간 실측 선언 · 승인과 별도</option><option value="HISTORICAL_MEASURED">보존 실측 선언 · 현재 상태 아님</option><option value="SYNTHETIC">합성 자료</option></select>
                     <div class="iw-field"><label for="elk-start-utc">시작 시각 (UTC)</label><input id="elk-start-utc" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="2026-11-29T12:00:00Z" aria-describedby="elk-window-help"></div>
                     <div class="iw-field"><label for="elk-end-utc">종료 시각 (UTC)</label><input id="elk-end-utc" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="2026-11-29T12:15:00Z" aria-describedby="elk-window-help"></div>
+                    <div class="iw-field"><label for="elk-agent-id">Agent ID (선택)</label><input id="elk-agent-id" type="text" inputmode="numeric" maxlength="8" autocomplete="off" spellcheck="false" placeholder="001" aria-describedby="elk-filter-help"></div>
+                    <div class="iw-field"><label for="elk-rule-id">Wazuh 규칙 ID (선택)</label><input id="elk-rule-id" type="text" inputmode="numeric" maxlength="10" autocomplete="off" spellcheck="false" placeholder="100102" aria-describedby="elk-filter-help"></div>
+                    <p id="elk-filter-help">Agent ID는 숫자1~8자리, 규칙 ID는 숫자1~10자리의 정확한 문자열로 조회하며 앞자리0을 유지합니다. Agent ID는 현재 자산 신원 증명이 아닙니다. 필터나 조사 링크는 입력만 바꾸며 조회·접수는 버튼으로 명시 실행합니다.</p>
                     <p id="elk-window-help">둘 다 비우면 최근15분을 조회합니다. 직접 지정할 때는 UTC(Z 또는 +00:00) 시각 두 개를 입력하세요. 초 단위·소수점 최대6자리, 시작보다 늦은 종료, 최대15분만 허용합니다. 기간을 바꾸면 다시 명시 조회해야 합니다.</p>
                     <div id="elk-logs-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">명시 조회만 수행합니다. 최근15분의 ELK 수신 시각을 기준으로 최대50행을 읽습니다. 미구성·정지·실패는 미확인이며0건으로 바꾸지 않습니다.</p></div>
                 </section>
