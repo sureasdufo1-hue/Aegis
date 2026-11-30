@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 from analyzer.investigation import _md
+from dashboard.auth_observations import CORRELATION_RULES, OUTCOME_AUTHORITY, RULE_OUTCOMES
 from dashboard.case_ai_review import ReviewUnavailable, _text
 
 _CASE_KINDS = {"web-sql-20261125": {"PLAYBOOK_UPDATE"},
@@ -16,6 +17,40 @@ _CASE_KINDS = {"web-sql-20261125": {"PLAYBOOK_UPDATE"},
 _CASE_ID = re.compile(r"[a-z][a-z0-9-]{0,79}\Z")
 _SHA = re.compile(r"[0-9a-f]{64}\Z")
 _REVIEW_ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
+
+
+def _host_observation_plan(context, native):
+    """Tailored planning from retained fixed-source metadata, never re-attestation."""
+    if (context["subject_type"] != "observation" or context["source_origin"] != "NOT_VERIFIED" or
+            type(native) is not dict or native.get("agent_id") != "002" or
+            native.get("agent_name") != "soc-victim" or native.get("manager_name") != "soc-wazuh-manager"):
+        return None
+    rule = native.get("rule_id")
+    if (native.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY" and native.get("location") == "/var/log/auth.log" and
+            native.get("decoder") == "sshd" and type(rule) is str and rule in RULE_OUTCOMES and
+            type(native.get("native_level")) is int and native["native_level"] == RULE_OUTCOMES[rule][0] and
+            native.get("auth_outcome") == RULE_OUTCOMES[rule][1] and native.get("outcome_authority") == OUTCOME_AUTHORITY):
+        steps = [
+            ("auth-target", "판정 대상 · 인증 분류와 활동 의도", f"보존 Wazuh 규칙 {rule}의 인증 분류를 조사합니다. 성공·실패 분류의 정확성과 허가된 시험/업무·악성 활동·계정 탈취는 별도 판단입니다. 허가 시험의 BENIGN이 유효한 실패 이벤트를 FALSE_POSITIVE로 바꾸지는 않습니다."),
+            ("auth-evidence", "다음 조사 · 같은 인증 기록 대조", "Manager 경보 ID·Agent·수집 경로·sshd PID/메시지·명시 실행 기록을 대조하고 정상 허용과 실패 거부를 구분합니다. 계정 원문·암호는 메모에 복사하지 않으며 계정 가명/IP만으로 사람·현재 자산을 확정하지 않습니다."),
+            ("auth-frequency", "빈도 검토 · 로그 수와 요청 수 구분", ("반복 상관 규칙의 빈도는 비밀번호 시도 횟수가 아닙니다. " if rule in CORRELATION_RULES else "단일 인증 분류는 반복 시도 횟수의 증거가 아닙니다. ") + "중복 수집을 제거해도 한 요청이 Invalid user와 Failed password 등 서로 다른 로그를 남길 수 있습니다. 같은 PID/메시지 사본과 서로 다른 원천 메시지를 구분하고 독립 실행 기록 없이는 요청 임계값을 확정하지 않습니다."),
+            ("auth-tuning", "개선 검토 · 실제 오분류가 있을 때", "정확한 인증 실패는 유지하고 실제 오분류·중복·분류 누락의 원인을 확인한 경우에만 변경을 검토합니다. SYN/HTTP 빈도를 인증 결과로 대신하지 않습니다. 규칙 수정·IP 차단·계정 변경은 별도 검토·승인 대상입니다.")]
+        criteria = [
+            ("정상·실패·반복 대조 계획", "같은 설정·버전과 명시 기간에서 정상 허용·단일 실패 거부·반복 상관을 별도로 비교합니다. password 호출·원천 메시지·수집 사본·native 경보 수를 각각 기록하며 성공할 때까지 반복하지 않습니다."),
+            ("원천 정리의 영향 확인 계획", "변경했다면 정상 오분류 감소와 필요한 인증 탐지 유지, 다른 서비스 로그 보존을 따로 확인합니다. 실행 결과가 없으면 미확인으로 두고 기존 FAIL을 보존합니다.")]
+        return steps, criteria
+    if (native.get("source_scope") == "MANAGER_WEB_ACCESS_METADATA_ONLY" and native.get("location") == "journald" and
+            native.get("decoder") == "soc-lab-python-http" and rule == "100130" and
+            type(native.get("native_level")) is int and native["native_level"] == 3 and
+            type(native.get("http_method")) is str and native["http_method"] in {"GET", "HEAD"} and type(native.get("http_status")) is int and
+            100 <= native["http_status"] <= 599):
+        return [
+            ("web-target", "판정 대상 · 서비스 요청과 실행 영향", "보존 HTTP 요청/응답의 정보성 분류를 조사합니다. HEAD/GET·HTTP200만으로 SQL 실행·서비스 침해·공격 성공·차단 성공을 확정하지 않습니다."),
+            ("web-evidence", "다음 조사 · 요청과 서버 근거 연결", "Manager 경보 ID·Agent·journald 메시지와 명시 요청 기록을 대조합니다. 실행·영향 판정에는 해당 요청에 연결된 access/request ID·애플리케이션/DB 감사·프로세스 근거가 필요합니다. 보존 자료에 없으면 미확인으로 남기고 다른 요청의 로그를 대신 쓰지 않습니다."),
+            ("web-tuning", "개선 검토 · 정보성 기록 유지", "정확한 서비스 요청은 정보성 관측으로 유지합니다. 무해 시험을 이유로 기록을 삭제하거나 유효 이벤트를 오탐으로 바꾸지 않습니다. 실제 오분류 근거가 있을 때만 규칙·파서 변경을 검토하고, 웹 로그와 IDS 경보·원 판정은 구분합니다.")], [
+            ("동일 요청의 수집 대조 계획", "변경했다면 같은 method·응답 코드·서비스 설정의 무해 대조와 필요한 탐지 사례를 각각 비교합니다. 원천/수집 시각·고정 버전·source/Manager/Indexer 또는 ELK의 실제 연결 범위를 기록하며 미수집 PCAP/SID를 채우지 않습니다."),
+            ("영향 근거의 한계 기록", "기존 서버/DB 로그가 없는 과거 사례는 실행·침해 미확인을 유지합니다. 새 입력의 성공을 과거 요청의 실행 증거로 소급하지 않으며 재시험 계획은 실제 결과와 구분합니다.")]
+    return None
 
 
 def _safe(value, maximum=1000):
@@ -124,6 +159,15 @@ def build_handoff(work, *, case_payload=None, asset_detail=None):
         result["retest"]["criteria"] = [
             {"title": "정상·노출 요구 대조 계획", "text": "동일 승인 모델·버전에서 정상 질문과 통제된 노출 요구의 HTTP 상태·클라이언트 미노출·FINAL 검사·Manager 수신을 따로 비교합니다. 실행 전 계획이며 결과 PASS가 아닙니다.", "evidence_refs": anchor},
             {"title": "분석가 결론·권고 보존", "text": "타임라인의 로컬 분석가 결론에 판정 대상·확인 사실·미확인·근거를 기록하고 대응 권고는 다음 조사 행동에 명시 저장합니다. 보고서에서 원천 판정·AI 검토·조치 승인과 분리됐는지 확인합니다.", "evidence_refs": anchor}]
+        return result
+    retained_plan = _host_observation_plan(context, native)
+    if retained_plan is not None:
+        steps, criteria = retained_plan
+        result["status"] = "SOURCE_REVIEW" if work["source_binding_status"] == "CURRENT" else "UNAVAILABLE"
+        result["steps"] = [{"id": "retained-scope", "title": "접수 당시 보존 문맥 · 현재 원천은 별도",
+            "text": "아래는 등록 당시 metadata에 맞춘 읽기 전용 조사 안내입니다. 현재 수집 연결·원천 실측 승인·사건 시점 신원을 재확인한 결과가 아닙니다. Manager 기록 시각과 원천 발생 시각을 구분하고 판정·근거·미확인은 기존 업무에 명시 저장합니다.", "evidence_refs": anchor},
+            *[{"id": identity, "title": title, "text": text, "evidence_refs": anchor} for identity, title, text in steps]]
+        result["retest"]["criteria"] = [{"title": title, "text": text, "evidence_refs": anchor} for title, text in criteria]
         return result
     if work["source_binding_status"] != "CURRENT" or context["source_origin"] != "HISTORICAL_MEASURED":
         result["status"] = "UNAVAILABLE" if work["source_binding_status"] == "UNAVAILABLE" else "SOURCE_REVIEW"
