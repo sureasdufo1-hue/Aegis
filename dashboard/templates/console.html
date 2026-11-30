@@ -7,6 +7,8 @@
     <meta name="description" content="관측 출처와 근거를 연결하는 Aegis Security Operations Center">
     <title>Aegis · Security Operations Center</title>
     <link rel="stylesheet" href="/static/console.css">
+    <link rel="stylesheet" href="/static/canary-work-summary.css">
+    <script src="/static/canary-work-summary.js" defer></script>
     <script src="/static/workspace.js" defer></script>
     <script src="/static/investigation-work.js" defer></script>
     <script src="/static/console.js" defer></script>
@@ -86,6 +88,7 @@
             <noscript><div class="error-banner">관제 자료를 조회하려면 JavaScript를 사용해야 합니다. 관측값을 대신하는 예시 자료는 제공하지 않습니다.</div></noscript>
 
             <section class="page-view" id="view-overview" data-page="overview" aria-label="통합 관제 대시보드">
+                <div id="canary-work-summary" aria-live="polite"></div>
                 <section id="current-correlation-root" class="current-correlation" aria-live="polite" aria-labelledby="current-correlation-title" hidden></section>
                 <div id="personal-workbench" class="personal-workbench" aria-live="polite"></div>
                 <div id="investigation-work-summary" class="investigation-work-summary" aria-live="polite"></div>

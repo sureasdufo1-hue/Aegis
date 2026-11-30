@@ -1,0 +1,37 @@
+.canary-home { padding: 22px; margin-bottom: 20px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.canary-home-heading { display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.canary-home-heading h2 { font-size: 20px; margin: 0; }
+.canary-home-scope { margin: 8px 0 20px; max-width: 80ch; color: var(--secondary); }
+.canary-home-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 24px; padding: 16px 0; border-block: 1px solid var(--soft-line); }
+.canary-home-metric { padding: 0 20px; border-inline-start: 1px solid var(--soft-line); min-width: 0; }
+.canary-home-metric:first-child { padding-inline-start: 0; border: 0; }
+.canary-home-metric dt { font-size: 14px; color: var(--secondary); }
+.canary-home-metric dd { margin: 2px 0; font-size: 30px; line-height: 1.3; font-weight: 650; }
+.canary-home-metric p { margin: 0; color: var(--muted); font-size: 13px; }
+.canary-home-body { display: grid; grid-template-columns: minmax(210px, .8fr) minmax(0, 1.5fr); gap: 28px; }
+.canary-home h3 { margin: 0 0 14px; font-size: 15px; }
+.canary-home-bar { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin-bottom: 22px; font-size: 14px; }
+.canary-home-bar small { grid-column: 1 / -1; color: var(--muted); }
+.canary-home-meter { grid-column: 1 / -1; width: 100%; height: 12px; background: var(--elevated); border: 0; border-radius: 3px; }
+.canary-home-meter::-webkit-meter-bar { background: var(--elevated); border: 0; border-radius: 3px; }
+.canary-home-meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 3px; }
+.canary-home-meter.is-leak::-webkit-meter-optimum-value { background: var(--amber); }
+.canary-home-meter::-moz-meter-bar { background: var(--accent); }
+.canary-home-meter.is-leak::-moz-meter-bar { background: var(--amber); }
+.canary-home-work-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.canary-home-work { border-inline-start: 2px solid var(--line); padding-inline-start: 14px; min-width: 0; }
+.canary-home-work-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.canary-home-work .iw-button { color: var(--accent); }
+.canary-home-work p { margin: 3px 0; font-size: 14px; }
+.canary-home-work .canary-home-work-meta { color: var(--muted); font-size: 13px; }
+.canary-home-limits { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--soft-line); color: var(--secondary); font-size: 13px; }
+.canary-home-limits summary { cursor: pointer; min-height: 32px; }
+.canary-home-limits p { max-width: 80ch; margin: 10px 0; }
+.canary-home-limits button { margin: 4px 8px 0 0; }
+@media (max-width: 900px) { .canary-home-body { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 560px) {
+    .canary-home { padding: 16px; }
+    .canary-home-metrics { grid-template-columns: 1fr; gap: 14px; }
+    .canary-home-metric { padding: 0; border: 0; }
+    .canary-home-metric dd { font-size: 26px; }
+}

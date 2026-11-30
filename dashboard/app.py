@@ -232,7 +232,8 @@ class ConsoleStaticFiles(StaticFiles):
     """Publish the new operational shell assets; retain old files privately."""
 
     async def get_response(self, path: str, scope):
-        if path not in {"console.css", "console.js", "workspace.js", "investigation-work.js", "shift-handover.js"}:
+        if path not in {"console.css", "console.js", "workspace.js", "investigation-work.js", "shift-handover.js",
+                        "canary-work-summary.js", "canary-work-summary.css"}:
             raise HTTPException(status_code=404, detail="CONSOLE_STATIC_ASSET_NOT_FOUND")
         response = await super().get_response(path, scope)
         response.headers["X-Content-Type-Options"] = "nosniff"

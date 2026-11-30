@@ -582,6 +582,7 @@
             } else if (model.list.followupSummaryError) section.append(node("p", "iw-caption", "저장 질문·후속 후보 집계는 미확인입니다. 등록 업무 수와 별도로 유지합니다."));
         } else section.append(node("p", "iw-caption", model.loading ? "업무 목록을 확인하고 있습니다." : "등록 업무 수 미확인 · 사례를 자동 등록하지 않습니다."));
         section.append(button("조사 업무 열기", "navigate")); target.replaceChildren(section);
+        globalThis.AegisCanaryWorkSummary?.render(document.getElementById("canary-work-summary"), model);
     }
     globalThis.AegisInvestigationWork = Object.freeze({render, renderSummary});
 })();
