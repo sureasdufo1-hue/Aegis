@@ -67,13 +67,13 @@ async def test_transport_exception_does_not_expose_webhook_credential(sample_inc
 
 
 @pytest.mark.asyncio
-async def test_simulated_test_alert_is_synthetic_attempt_and_has_no_cooldown(sample_incident):
+async def test_simulated_test_alert_is_synthetic_attempt_and_has_no_cooldown(sample_incident, monkeypatch):
     captured = []
     dispatcher = NotificationDispatcher(NotificationConfig(dry_run=True))
-    original = dispatcher.format_generic_payload
-    def capture(incident):
-        payload = original(incident); captured.append(payload); return payload
-    dispatcher.format_generic_payload = capture
+    original = NotificationDispatcher.format_generic_payload
+    def capture(selected, incident):
+        payload = original(selected, incident); captured.append(payload); return payload
+    monkeypatch.setattr(NotificationDispatcher, "format_generic_payload", capture)
     result = await dispatcher.send_test_notification()
     assert result["status"] == "dry_run" and not dispatcher.is_throttled(sample_incident.src_ip)
     assert captured[0]["incident"]["data_provenances"] == ["SYNTHETIC"]

@@ -84,6 +84,10 @@ class NotificationDispatcher:
     def history(self) -> list[NotificationRecord]:
         return list(self._history)
 
+    def _record(self, record: NotificationRecord) -> None:
+        self._history.append(record)
+        self._history = self._history[-100:]
+
     def _mask_url(self, url: str | None) -> str | None:
         if not url:
             return None
@@ -279,7 +283,7 @@ class NotificationDispatcher:
             return False, "NOTIFICATION_TRANSPORT_FAILED"
 
     async def dispatch_incident(
-        self, incident: Incident, force: bool = False
+        self, incident: Incident, force: bool = False, *, channel: str | None = None
     ) -> dict[str, Any]:
         """
         Dispatches an incident across all configured notification channels.
@@ -291,6 +295,9 @@ class NotificationDispatcher:
             "dispatched_channels": [],
             "status": "completed",
         }
+        if channel is not None and (type(channel) is not str or channel not in {c.value for c in NotificationChannel}):
+            results["status"] = "invalid_channel"
+            return results
 
         # 1. Check if suppressed (e.g. Diagnostic only)
         if all(s == "Diagnostic / Telemetry" for s in incident.attack_stages):
@@ -301,7 +308,7 @@ class NotificationDispatcher:
                 status=DispatchStatus.SUPPRESSED,
                 details="Suppressed diagnostic telemetry",
             )
-            self._history.append(rec)
+            self._record(rec)
             results["status"] = "suppressed"
             return results
 
@@ -314,12 +321,12 @@ class NotificationDispatcher:
                 status=DispatchStatus.THROTTLED,
                 details=f"Suppressed duplicate alert within {self.config.cooldown_minutes}m window",
             )
-            self._history.append(rec)
+            self._record(rec)
             results["status"] = "throttled"
             return results
 
         # 3. Dispatch to Slack
-        if self.config.slack_webhook_url or self.config.dry_run:
+        if channel in (None, "slack") and (self.config.slack_webhook_url or self.config.dry_run):
             payload = self.format_slack_payload(incident)
             if self.config.dry_run or not self.config.slack_webhook_url:
                 rec = NotificationRecord(
@@ -339,11 +346,11 @@ class NotificationDispatcher:
                     details="Slack Block Kit notification dispatched" if ok else "Failed Slack delivery",
                     error_message=err,
                 )
-            self._history.append(rec)
+            self._record(rec)
             results["dispatched_channels"].append({"channel": "slack", "status": rec.status.value})
 
         # 4. Dispatch to Discord
-        if self.config.discord_webhook_url or self.config.dry_run:
+        if channel in (None, "discord") and (self.config.discord_webhook_url or self.config.dry_run):
             payload = self.format_discord_payload(incident)
             if self.config.dry_run or not self.config.discord_webhook_url:
                 rec = NotificationRecord(
@@ -363,11 +370,11 @@ class NotificationDispatcher:
                     details="Discord Embed notification dispatched" if ok else "Failed Discord delivery",
                     error_message=err,
                 )
-            self._history.append(rec)
+            self._record(rec)
             results["dispatched_channels"].append({"channel": "discord", "status": rec.status.value})
 
         # 5. Dispatch to Generic Webhook
-        if self.config.generic_webhook_url or self.config.dry_run:
+        if channel in (None, "webhook") and (self.config.generic_webhook_url or self.config.dry_run):
             payload = self.format_generic_payload(incident)
             if self.config.dry_run or not self.config.generic_webhook_url:
                 rec = NotificationRecord(
@@ -387,7 +394,7 @@ class NotificationDispatcher:
                     details="Generic Webhook notification dispatched" if ok else "Failed Webhook delivery",
                     error_message=err,
                 )
-            self._history.append(rec)
+            self._record(rec)
             results["dispatched_channels"].append({"channel": "webhook", "status": rec.status.value})
 
         statuses = {row["status"] for row in results["dispatched_channels"]}
@@ -404,10 +411,6 @@ class NotificationDispatcher:
         # A failed/simulated attempt must not suppress a later actual delivery.
         if DispatchStatus.SUCCESS.value in statuses:
             self.record_dispatch(incident.src_ip)
-        # Cap history at 100 items
-        if len(self._history) > 100:
-            self._history = self._history[-100:]
-
         return results
 
     async def send_test_notification(self, channel: str | None = None) -> dict[str, Any]:
@@ -442,10 +445,14 @@ class NotificationDispatcher:
             start_time=now_utc,
             last_seen=now_utc,
             highest_severity=Severity.HIGH,
-            verdict="Test Simulation: Multi-stage SQL Injection and Exploit Activity",
+            verdict="Synthetic notification delivery test; compromise outcome not assessed",
             playbook_ref="playbooks/03_web_attack_investigation.md",
             activity_status="SUSPICIOUS_ATTEMPT",
         )
 
-        # Force bypass cooldown for manual test
-        return await self.dispatch_incident(mock_incident, force=True)
+        # Tests share configured destinations, but never operational cooldowns.
+        test_dispatcher = NotificationDispatcher(config=self.config, http_client=self._custom_client)
+        result = await test_dispatcher.dispatch_incident(mock_incident, force=True, channel=channel)
+        for record in test_dispatcher.history:
+            self._record(record)
+        return result
