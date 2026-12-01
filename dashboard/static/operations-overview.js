@@ -190,14 +190,12 @@
     globalThis.AegisOperations = Object.freeze({project, render});
 })();
 
-
 /* ============================================================================
-   Aegis Dual-Theme Controller & Live Tactical Deception Strip
+   Aegis VisionOS Sky Glass (Default) & Live Tactical Deception Strip
    ============================================================================ */
 (() => {
     if (typeof document === "undefined") return;
-    const STORAGE_KEY = "aegis-theme-mode-v2";
-    const SVG_NS = "http://www.w3.org/2000/svg";
+    const STORAGE_KEY = "aegis-theme-mode-v3";
 
     function applyTheme(mode) {
         const chosen = mode === "midnight" ? "midnight" : "daylight";
@@ -218,50 +216,30 @@
         return node;
     }
 
-    function svgEl(tag, attrs = {}, text) {
-        const node = document.createElementNS(SVG_NS, tag);
-        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-        if (text !== undefined) node.textContent = text;
-        return node;
-    }
-
-    function buildTopologySvg(deceptionActive, level15Active) {
-        const svg = svgEl("svg", { viewBox: "0 0 620 124", class: "topology-svg", role: "img", "aria-label": "4VM 패시브 관제 및 기만 탐지 토폴로지" });
-        const linkCls = deceptionActive ? "topo-link is-alert" : "topo-link";
-        svg.append(
-            svgEl("line", { x1: 92, y1: 48, x2: 148, y2: 48, class: linkCls }),
-            svgEl("line", { x1: 238, y1: 48, x2: 294, y2: 48, class: linkCls }),
-            svgEl("line", { x1: 384, y1: 48, x2: 440, y2: 48, class: deceptionActive ? "topo-link is-alert" : "topo-link is-passive" }),
-            svgEl("line", { x1: 530, y1: 48, x2: 562, y2: 48, class: "topo-link is-passive" })
-        );
+    function buildTopologyPipeline(deceptionActive, level15Active) {
+        const wrap = el("div");
+        const grid = el("div", "topo-pipeline");
         const nodes = [
-            { x: 6, y: 20, w: 86, h: 56, title: "ATTACKER", sub: "10.77.20.20", alert: deceptionActive },
-            { x: 148, y: 20, w: 90, h: 56, title: "GATEWAY", sub: "Default Deny", alert: false },
-            { x: 294, y: 20, w: 90, h: 56, title: "VICTIM", sub: "30.20 · Decoy", alert: deceptionActive },
-            { x: 440, y: 20, w: 90, h: 56, title: "SENSOR", sub: "NO L3 · Suri", alert: level15Active },
+            { title: "ATTACKER", sub: "10.77.20.20", alert: deceptionActive },
+            { title: "GATEWAY", sub: "Default Deny", alert: false },
+            { title: "VICTIM", sub: "30.20 · Decoy", alert: deceptionActive },
+            { title: "SENSOR", sub: "NO L3 · Suri", alert: level15Active },
+            { title: "WAZUH SIEM", sub: "4.14.7 Live", alert: level15Active },
         ];
         nodes.forEach(nd => {
-            if (nd.alert) {
-                svg.append(svgEl("rect", { x: nd.x - 2, y: nd.y - 2, width: nd.w + 4, height: nd.h + 4, rx: 12, class: "topo-pulse" }));
-            }
-            svg.append(
-                svgEl("rect", { x: nd.x, y: nd.y, width: nd.w, height: nd.h, rx: 10, class: nd.alert ? "topo-node-box is-alert" : "topo-node-box" }),
-                svgEl("text", { x: nd.x + nd.w / 2, y: nd.y + 24, class: "topo-node-label" }, nd.title),
-                svgEl("text", { x: nd.x + nd.w / 2, y: nd.y + 42, class: "topo-node-sub" }, nd.sub)
-            );
+            const box = el("div", nd.alert ? "topo-node is-alert" : "topo-node");
+            box.append(el("span", "topo-node-dot"), el("strong", "", nd.title), el("span", "", nd.sub));
+            grid.append(box);
         });
-        svg.append(
-            svgEl("rect", { x: 562, y: 20, width: 52, height: 56, rx: 10, class: level15Active ? "topo-node-box is-alert" : "topo-node-box" }),
-            svgEl("text", { x: 588, y: 44, class: "topo-node-label" }, "SIEM"),
-            svgEl("text", { x: 588, y: 60, class: "topo-node-sub" }, "Wazuh")
+        const caption = el("div", "topo-caption");
+        caption.append(
+            el("span", "", level15Active ? "ACTIVE DECEPTION CHAIN · Rule 100142 (Lv.15)"
+                : deceptionActive ? "GINGERBREAD DECOY TRIPPED · Rule 100140/100141"
+                : "4VM PASSIVE IDS · MONITOR NIC NO L3 IP"),
+            el("span", "", "AUTO-BLOCK: OFF (HITL ONLY)")
         );
-        svg.append(
-            svgEl("text", { x: 310, y: 108, class: "topo-node-sub" },
-                level15Active ? "ACTIVE DECEPTION CHAIN · 100142 (Lv.15) DETECTED · PASSIVE IDS (AUTO-BLOCK OFF)"
-                    : deceptionActive ? "GINGERBREAD DECOY TRIPPED · 100140/100141 OBSERVED · PASSIVE IDS"
-                    : "4VM PASSIVE IDS TOPOLOGY · MONITOR NIC NO L3 IP · REAL-TIME WAZUH STREAM")
-        );
-        return svg;
+        wrap.append(grid, caption);
+        return wrap;
     }
 
     function renderTacticalStrip(collectionData, canaryData) {
@@ -280,39 +258,39 @@
 
         const hero = el("div", "tactical-hero");
 
-        // Left Card: 4VM Live Topology Radar
+        // Left Card: 4VM Topology Pipeline
         const topoCard = el("article", `tactical-card${decepActive ? " is-alert" : ""}`);
         const topoHead = el("div", "tactical-head");
-        const topoTitle = el("div", "tactical-title");
+        const topoTitle = el("div");
         topoTitle.append(el("span", "tactical-eyebrow", "LIVE 4VM PASSIVE RADAR"), el("h3", "", "실시간 4VM 관제 · 기만 탐지 토폴로지"));
         const topoPill = el("span", `tactical-pill${has142 ? " is-crimson" : decepActive ? " is-amber" : ""}`,
             has142 ? "HOOKED · Lv.15 CHAIN" : decepActive ? `TRIPPED · ${decepRows.length}건` : "PASSIVE ARMED");
         topoHead.append(topoTitle, topoPill);
-        topoCard.append(topoHead, buildTopologySvg(decepActive, has142));
+        topoCard.append(topoHead, buildTopologyPipeline(deceptionActive, has142));
 
         // Right Card: Gingerbread Trap & AI Canary Shield
         const trapCard = el("article", `tactical-card${(has142 || canaryTriggered) ? " is-alert" : ""}`);
         const trapHead = el("div", "tactical-head");
-        const trapTitle = el("div", "tactical-title");
+        const trapTitle = el("div");
         trapTitle.append(el("span", "tactical-eyebrow", "TRACK A + TRACK B DECEPTION"), el("h3", "", "Gingerbread 트랩 & AI Canary 방패"));
         const trapPill = el("span", `tactical-pill${(has142 || canaryTriggered) ? " is-crimson" : has140 ? " is-amber" : ""}`,
             canaryTriggered ? "CANARY SHIELD ACTIVE" : has142 ? "TOKEN REPLAY CONFIRMED" : has140 ? "DECOY ACCESSED" : "ALL TRAPS ARMED");
         trapHead.append(trapTitle, trapPill);
 
-        const trapGrid = el("div", "trap-grid");
+        const trapList = el("div", "trap-list");
         const decoys = [
             { uri: "/backup/.env.prod", needle: ".env.prod" },
             { uri: "/api/v1/internal-keys", needle: "internal-keys" },
-            { uri: "/admin-console-old/", needle: "admin-console-old" },
+            { uri: "/admin-console-old/login", needle: "admin-console-old" },
         ];
         decoys.forEach(d => {
             const hit = decepRows.some(r => String(r.message || "").includes(d.needle));
             const hooked = has142 || has141;
-            const cls = hooked && (hit || d.needle === ".env.prod") ? "trap-item is-hooked" : hit ? "trap-item is-bitten" : "trap-item";
+            const cls = hooked && (hit || d.needle === ".env.prod") ? "trap-row is-hooked" : hit ? "trap-row is-bitten" : "trap-row";
             const state = hooked && (hit || d.needle === ".env.prod") ? "HOOKED · Lv.15" : hit ? "BITTEN · Lv.12" : "ARMED · 대기";
-            const item = el("div", cls);
-            item.append(el("span", "trap-uri", d.uri), el("span", "trap-state", state));
-            trapGrid.append(item);
+            const row = el("div", cls);
+            row.append(el("span", "trap-uri", d.uri), el("span", "trap-state", state));
+            trapList.append(row);
         });
 
         const canaryBanner = el("div", `canary-banner${canaryTriggered ? " is-triggered" : ""}`);
@@ -330,11 +308,11 @@
         } else {
             canaryLeft.append(
                 el("strong", "", "AI Prompt Canary · 대기 중 (Fail-Closed)"),
-                el("div", "canary-meta", "최근 15분 카나리 유출 경보 0건 · Base64/URL/Hex 검사 활성")
+                el("div", "canary-meta", "최근 15분 카나리 유출 0건 · Base64/URL/Hex 검사 활성")
             );
         }
         canaryBanner.append(canaryLeft, el("span", `tactical-pill${canaryTriggered ? " is-crimson" : ""}`, canaryTriggered ? "BLOCKED 403" : "RAW LEAK 0"));
-        trapCard.append(trapHead, trapGrid, canaryBanner);
+        trapCard.append(trapHead, trapList, canaryBanner);
 
         hero.append(topoCard, trapCard);
 
