@@ -195,7 +195,7 @@
 })();
 
 /* ============================================================================
-   Aegis VisionOS Sky Glass + Deception Hub + Rich SVG Visual Analytics
+   Aegis VisionOS Sky Glass — 사람이 읽기 편한 사전 예방 · AI 보안 요약 허브
    ============================================================================ */
 (() => {
     if (typeof document === "undefined") return;
@@ -210,7 +210,7 @@
         const btn = document.getElementById("theme-mode-toggle");
         const lbl = document.getElementById("theme-mode-label");
         if (btn) btn.setAttribute("aria-pressed", String(chosen === "daylight"));
-        if (lbl) lbl.textContent = chosen === "daylight" ? "VisionOS Sky Glass" : "Midnight War Room";
+        if (lbl) lbl.textContent = chosen === "daylight" ? "밝은 화면" : "어두운 화면";
         try { localStorage.setItem(STORAGE_KEY, chosen); } catch (_) {}
     }
 
@@ -228,18 +228,37 @@
         return node;
     }
 
+    function friendlyRuleName(ruleId, rawMsg) {
+        const map = {
+            "100140": "가짜 미끼 페이지 접근",
+            "100141": "가짜 인증키 사용 시도",
+            "100142": "가짜 인증키 반복 침입 확정",
+            "100143": "가짜 SSH 포트(3000) 접속 시도",
+            "100135": "AI 응답 안전 검사 통과",
+            "100136": "AI 위험 입력·유출 차단",
+            "5715": "SSH 정상 로그인",
+            "5710": "없는 계정 SSH 로그인 시도",
+            "5760": "SSH 비밀번호 오류",
+            "5501": "시스템 로그인 세션 시작",
+            "5502": "시스템 로그인 세션 종료",
+            "5402": "관리자(sudo) 권한 실행",
+        };
+        if (map[ruleId]) return map[ruleId];
+        return String(rawMsg || `규칙 ${ruleId}`).slice(0, 26);
+    }
+
     function buildDonutCard(alertRows) {
         const card = el("article", "tactical-card");
         const head = el("div", "tactical-head");
         const title = el("div");
-        title.append(el("span", "tactical-eyebrow", "SEVERITY DONUT CHART"), el("h3", "", "심각도 · 탐지 계층 비율"));
-        head.append(title, el("span", "tactical-pill is-cyan", `실측 ${alertRows.length}건`));
+        title.append(el("span", "tactical-eyebrow", "위험도 요약"), el("h3", "", "어떤 수준의 경보가 들어왔나요?"));
+        head.append(title, el("span", "tactical-pill is-cyan", `총 ${alertRows.length}건`));
 
         const buckets = [
-            { label: "Critical (Lv.12+ 기만)", color: "#e11d48", count: 0 },
-            { label: "High (Lv.8~11 AI/웹)", color: "#d97706", count: 0 },
-            { label: "Medium (Lv.5~7 인증)", color: "#0284c7", count: 0 },
-            { label: "Info (Lv.0~4 정상/세션)", color: "#059669", count: 0 },
+            { label: "긴급 (미끼 침입)", color: "#e11d48", count: 0 },
+            { label: "높음 (AI 차단·웹 공격)", color: "#d97706", count: 0 },
+            { label: "주의 (로그인 실패)", color: "#0284c7", count: 0 },
+            { label: "일반 (정상 접속·세션)", color: "#059669", count: 0 },
         ];
         alertRows.forEach(r => {
             const lv = Number(r.rule_level ?? 0);
@@ -251,7 +270,7 @@
 
         const total = alertRows.length;
         const wrap = el("div", "donut-wrap");
-        const svg = svgEl("svg", { viewBox: "0 0 140 140", class: "viz-svg donut-svg", role: "img", "aria-label": "심각도 분포 도넛 차트" });
+        const svg = svgEl("svg", { viewBox: "0 0 140 140", class: "viz-svg donut-svg", role: "img", "aria-label": "위험도별 경보 분포" });
         const radius = 52;
         const circ = 2 * Math.PI * radius;
         svg.append(svgEl("circle", { cx: 70, cy: 70, r: radius, class: "donut-track" }));
@@ -275,7 +294,7 @@
         }
         svg.append(
             svgEl("text", { x: 70, y: 69, class: "donut-center-num" }, String(total)),
-            svgEl("text", { x: 70, y: 85, class: "donut-center-sub" }, "EVENTS")
+            svgEl("text", { x: 70, y: 85, class: "donut-center-sub" }, "전체 건수")
         );
 
         const legend = el("div", "donut-legend");
@@ -291,22 +310,23 @@
         });
 
         wrap.append(svg, legend);
-        card.append(head, wrap, el("div", "proof-footer", "기준: Wazuh Manager alerts.json 최근 반환 실측 행 (합성 없음)"));
+        card.append(head, wrap, el("div", "proof-footer", "최근 수집된 실제 보안 기록을 위험도별로 나누어 보여줍니다."));
         return card;
     }
 
     function buildTrendCard(alertRows) {
         const recentRows = alertRows.filter(r => r.time_scope === "RECENT");
         const activeSet = recentRows.length > 0 ? recentRows : alertRows;
-        const scopeLabel = recentRows.length > 0 ? `최근 15분 실시간 (${recentRows.length}건)` : `최근 15분 0건 · Manager 최근 반환 실측 (${alertRows.length}건)`;
+        const scopeLabel = recentRows.length > 0
+            ? `최근 15분 동안 실제 들어온 기록 ${recentRows.length}건을 시간순으로 보여줍니다.`
+            : `최근 15분은 조용합니다. 오늘 수집된 실제 기록 ${alertRows.length}건의 흐름을 대신 보여줍니다.`;
 
         const card = el("article", "tactical-card is-indigo");
         const head = el("div", "tactical-head");
         const title = el("div");
-        title.append(el("span", "tactical-eyebrow", "TIME-SERIES AREA & BAR FLOW"), el("h3", "", "실측 경보 유입 추이 (시계열 흐름)"));
-        head.append(title, el("span", `tactical-pill ${recentRows.length > 0 ? "is-amber" : "is-cyan"}`, recentRows.length > 0 ? "LIVE 15M" : "TODAY BATCH"));
+        title.append(el("span", "tactical-eyebrow", "시간대별 흐름"), el("h3", "", "언제 보안 기록이 몰렸나요?"));
+        head.append(title, el("span", `tactical-pill ${recentRows.length > 0 ? "is-amber" : "is-cyan"}`, recentRows.length > 0 ? "최근 15분" : "오늘 기록"));
 
-        // Bucket by HH:MM (KST)
         const map = new Map();
         activeSet.forEach(r => {
             const ms = Date.parse(r.timestamp_utc || r.timestamp_text || "");
@@ -319,25 +339,22 @@
             map.set(key, cur);
         });
         let series = Array.from(map.values()).slice(-8);
-        if (series.length === 0) {
-            series = [{ label: "관측 대기", count: 0, maxLv: 0 }];
-        }
+        if (series.length === 0) series = [{ label: "대기 중", count: 0, maxLv: 0 }];
 
         const W = 420, H = 162, padL = 26, padR = 16, padT = 22, padB = 28;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         const maxVal = Math.max(2, ...series.map(s => s.count));
 
-        const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "viz-svg trend-viz-svg", role: "img", "aria-label": "실측 경보 시계열 차트" });
+        const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "viz-svg trend-viz-svg", role: "img", "aria-label": "시간대별 보안 기록 그래프" });
         const defs = svgEl("defs");
         const grad = svgEl("linearGradient", { id: "aegisAreaGrad", x1: "0", y1: "0", x2: "0", y2: "1" });
         grad.append(
-            svgEl("stop", { offset: "0%", "stop-color": "#0284c7", "stop-opacity": "0.32" }),
+            svgEl("stop", { offset: "0%", "stop-color": "#0284c7", "stop-opacity": "0.30" }),
             svgEl("stop", { offset: "100%", "stop-color": "#0284c7", "stop-opacity": "0.02" })
         );
         defs.append(grad);
         svg.append(defs);
 
-        // Horizontal gridlines
         [0, 0.5, 1].forEach(frac => {
             const y = padT + plotH * (1 - frac);
             svg.append(
@@ -355,7 +372,6 @@
             const barW = Math.min(28, stepX * 0.48);
             const fill = pt.maxLv >= 12 ? "#e11d48" : pt.maxLv >= 10 ? "#d97706" : "#0284c7";
             pts.push([cx, cy]);
-
             if (pt.count > 0) {
                 svg.append(svgEl("rect", { x: cx - barW / 2, y: cy, width: barW, height: Math.max(3, barH), fill, class: "trend-bar" }));
             }
@@ -373,7 +389,7 @@
         }
         pts.forEach(([x, y]) => svg.append(svgEl("circle", { cx: x, cy: y, r: 3.6, class: "trend-dot" })));
 
-        card.append(head, svg, el("div", "proof-footer", `${scopeLabel} · KST 분 단위 집계`));
+        card.append(head, svg, el("div", "proof-footer", scopeLabel));
         return card;
     }
 
@@ -381,14 +397,14 @@
         const card = el("article", "tactical-card is-amber");
         const head = el("div", "tactical-head");
         const title = el("div");
-        title.append(el("span", "tactical-eyebrow", "TOP RULES & AUTO-BLOCK FEED"), el("h3", "", "상위 탐지 규칙 & 악성 IP 피드"));
+        title.append(el("span", "tactical-eyebrow", "주요 이벤트 · 차단 목록"), el("h3", "", "자주 발생한 이벤트와 차단된 IP"));
         const wlCount = Number(watchlistData?.total_recorded_count ?? 0);
-        head.append(title, el("span", "tactical-pill", `Watchlist ${wlCount}건`));
+        head.append(title, el("span", "tactical-pill", `차단 이력 ${wlCount}건`));
 
         const counts = new Map();
         alertRows.forEach(r => {
             const rid = String(r.rule_id || "unknown");
-            const cur = counts.get(rid) || { id: rid, count: 0, level: Number(r.rule_level ?? 0), msg: r.message || `Rule ${rid}` };
+            const cur = counts.get(rid) || { id: rid, count: 0, level: Number(r.rule_level ?? 0), msg: r.message || "" };
             cur.count += 1;
             cur.level = Math.max(cur.level, Number(r.rule_level ?? 0));
             counts.set(rid, cur);
@@ -398,15 +414,14 @@
 
         const list = el("div", "rank-list");
         if (top.length === 0) {
-            list.append(el("div", "canary-meta", "표시할 규칙 집계 대기 중"));
+            list.append(el("div", "canary-meta", "수집된 보안 이벤트가 아직 없습니다."));
         } else {
             top.forEach(item => {
                 const wrap = el("div", "rank-item");
                 const rHead = el("div", "rank-head");
-                const shortMsg = String(item.msg).replace(/^SOC-DECEPTION:\s*/i, "").slice(0, 28);
                 rHead.append(
-                    el("span", "rank-label", `[${item.id}] ${shortMsg}`),
-                    el("span", "rank-count", `${item.count}건 · Lv.${item.level}`)
+                    el("span", "rank-label", friendlyRuleName(item.id, item.msg)),
+                    el("span", "rank-count", `${item.count}건`)
                 );
                 const track = el("div", "rank-track");
                 const fillCls = item.level >= 12 ? "rank-fill is-crit" : item.level >= 8 ? "rank-fill is-high" : item.level <= 3 ? "rank-fill is-info" : "rank-fill";
@@ -421,12 +436,13 @@
         const latestWl = Array.isArray(watchlistData?.entries) && watchlistData.entries.length ? watchlistData.entries[0] : null;
         const wlBox = el("div", "watchlist-pill-row");
         if (latestWl) {
+            const stLabel = latestWl.status === "BLOCKED" ? `차단 중 (${latestWl.ttl_seconds}초)` : `차단 후 자동 해제됨`;
             wlBox.append(
-                el("span", "", `자동격리 IP: ${latestWl.ip} (Rule ${latestWl.trigger_rule_id})`),
-                el("span", `tactical-pill ${latestWl.status === "BLOCKED" ? "is-crimson" : "is-cyan"}`, `${latestWl.status} · TTL ${latestWl.ttl_seconds}s`)
+                el("span", "", `최근 차단 IP · ${latestWl.ip}`),
+                el("span", `tactical-pill ${latestWl.status === "BLOCKED" ? "is-crimson" : "is-cyan"}`, stLabel)
             );
         } else {
-            wlBox.append(el("span", "", "자체 악성 IP 피드 · 대기 중"), el("span", "tactical-pill", "READY"));
+            wlBox.append(el("span", "", "현재 자동 차단된 IP가 없습니다."), el("span", "tactical-pill", "정상"));
         }
 
         card.append(head, list, wlBox);
@@ -438,31 +454,31 @@
         if (!host) return;
         const allRows = Array.isArray(collectionData?.rows) ? collectionData.rows : [];
         const alertRows = allRows.filter(r => r.channel === "ALERT_METADATA");
-        const decepRows = alertRows.filter(r => ["100140", "100141", "100142"].includes(String(r.rule_id)));
-        const recentDecep = decepRows.filter(r => r.time_scope === "RECENT");
+        const decepRows = alertRows.filter(r => ["100140", "100141", "100142", "100143"].includes(String(r.rule_id)));
         const has140 = decepRows.some(r => String(r.rule_id) === "100140");
         const has141 = decepRows.some(r => String(r.rule_id) === "100141");
         const has142 = decepRows.some(r => String(r.rule_id) === "100142");
+        const has143 = decepRows.some(r => String(r.rule_id) === "100143");
         const decepActive = decepRows.length > 0;
 
         const canaryRows = Array.isArray(canaryData?.rows) ? canaryData.rows : [];
         const canaryTriggered = canaryRows.find(r => String(r.rule_id) === "100136");
         const canaryChecked = canaryRows.find(r => String(r.rule_id) === "100135");
 
-        // 0. Executive At-a-Glance Banner
+        // 0. 사람이 읽기 편한 상단 요약 배너
         const banner = el("div", "hub-banner");
         const bTitle = el("div", "hub-banner-title");
         bTitle.append(
-            el("span", "tactical-eyebrow", "AEGIS PROACTIVE DECEPTION & AI SECURITY HUB"),
-            el("h2", "", "진저브레드 미끼 · AI 카나리 · 조건부 TTL 자동 방어 허브"),
-            el("p", "", "실시간 15분 관측과 Manager 최근 반환 실측 데이터를 시각화합니다(가짜 데이터 0건).")
+            el("span", "tactical-eyebrow", "사전 예방 보안 요약"),
+            el("h2", "", "가짜 미끼로 공격자를 먼저 잡아내고, AI 정보 유출을 막습니다"),
+            el("p", "", "실제 서버를 건드리기 전에 미끼로 침입을 포착해 자동 차단하고, AI 답변에서 내부 정보가 새지 않도록 지켜봅니다.")
         );
         const kpis = el("div", "hub-kpis");
         [
-            ["is-amber", "Gingerbread 미끼", "3종 ARMED"],
-            [decepActive ? "is-crimson" : "is-emerald", "기만 탐지(반환)", `${decepRows.length}건 (15m: ${recentDecep.length})`],
-            [canaryTriggered ? "is-crimson" : "is-cyan", "AI Canary 유출", canaryTriggered ? "403 차단" : "0건 (SAFE)"],
-            ["is-emerald", "TTL 자동격리", `${watchlistData?.total_recorded_count ?? 0}건 기록`],
+            ["is-amber", "운영 중인 미끼", "웹 3곳 · 포트 1곳"],
+            [decepActive ? "is-crimson" : "is-emerald", "미끼에 걸린 침입", decepActive ? `${decepRows.length}건 포착` : "이상 없음"],
+            [canaryTriggered ? "is-crimson" : "is-cyan", "AI 정보 유출", canaryTriggered ? "유출 차단됨" : "안전 (0건)"],
+            ["is-emerald", "자동 차단 이력", `${watchlistData?.total_recorded_count ?? 0}건`],
         ].forEach(([cls, label, val]) => {
             const k = el("div", `hub-kpi ${cls}`);
             k.append(el("span", "", label), el("strong", "", val));
@@ -470,75 +486,75 @@
         });
         banner.append(bTitle, kpis);
 
-        // Row 1: 3 Feature Cards (Gingerbread / AI Canary / 4VM & HITL)
+        // Row 1: 3개 핵심 방어 카드
         const grid = el("div", "hub-grid");
 
-        const cardA = el("article", `tactical-card ${has142 ? "is-alert" : "is-amber"}`);
+        const cardA = el("article", `tactical-card ${(has142 || has143) ? "is-alert" : "is-amber"}`);
         const headA = el("div", "tactical-head");
         const titleA = el("div");
-        titleA.append(el("span", "tactical-eyebrow", "TRACK A · CYBER DECEPTION"), el("h3", "", "진저브레드 미끼 & Honey-Token"));
-        headA.append(titleA, el("span", `tactical-pill ${has142 ? "is-crimson" : has140 ? "is-amber" : ""}`,
-            has142 ? "HOOKED · Lv.15" : has140 ? "BITTEN · Lv.12" : "ARMED · 0 FP"));
+        titleA.append(el("span", "tactical-eyebrow", "사전 침입 탐지"), el("h3", "", "가짜 미끼(허니팟) 함정 현황"));
+        headA.append(titleA, el("span", `tactical-pill ${(has142 || has143) ? "is-crimson" : has140 ? "is-amber" : ""}`,
+            (has142 || has143) ? "침입 확정" : has140 ? "미끼 접근됨" : "정상 감시 중"));
         const funnel = el("div", "funnel-steps");
         [
-            { code: "STEP 1", label: "미끼 대기", cls: "" },
-            { code: "RULE 100140", label: "접근 (Lv.12)", cls: has140 || has141 || has142 ? "is-active" : "" },
-            { code: "100141→142", label: "재사용 (Lv.15)", cls: has142 ? "is-critical" : has141 ? "is-active" : "" },
+            { code: "1단계", label: "미끼 대기 중", cls: "" },
+            { code: "2단계", label: "미끼 접근 감지", cls: has140 || has141 || has142 || has143 ? "is-active" : "" },
+            { code: "3단계", label: "침입 확정·차단", cls: (has142 || has143) ? "is-critical" : has141 ? "is-active" : "" },
         ].forEach(s => { const st = el("div", `funnel-step ${s.cls}`); st.append(el("span", "", s.code), el("strong", "", s.label)); funnel.append(st); });
         const trapList = el("div", "trap-list");
         [
-            { uri: "/backup/.env.prod", sid: "9031001", needle: ".env.prod" },
-            { uri: "/api/v1/internal-keys", sid: "9031002", needle: "internal-keys" },
-            { uri: "/admin-console-old/login", sid: "9031003", needle: "admin-console-old" },
+            { uri: "/backup/.env.prod (가짜 설정 파일)", needle: ".env.prod", port: false },
+            { uri: "/api/v1/internal-keys (가짜 API 키)", needle: "internal-keys", port: false },
+            { uri: "TCP 3000 포트 (가짜 SSH 입구)", needle: "3000", port: true },
         ].forEach(d => {
-            const hit = decepRows.some(r => String(r.message || "").includes(d.needle));
-            const hooked = has142 || has141;
+            const hit = d.port ? has143 : decepRows.some(r => String(r.message || "").includes(d.needle));
+            const hooked = d.port ? has143 : (has142 || has141);
             const cls = hooked && (hit || d.needle === ".env.prod") ? "trap-row is-hooked" : hit ? "trap-row is-bitten" : "trap-row";
-            const state = hooked && (hit || d.needle === ".env.prod") ? "HOOKED · Lv.15" : hit ? "BITTEN · Lv.12" : `SID ${d.sid}`;
+            const state = hooked && (hit || d.needle === ".env.prod") ? "침입 확정" : hit ? "접근 감지" : "대기 중";
             const row = el("div", cls);
             row.append(el("span", "trap-uri", d.uri), el("span", "trap-state", state));
             trapList.append(row);
         });
-        cardA.append(headA, funnel, trapList, el("div", "proof-footer", "EV-DECEP-LIVE · 정상 15회 오탐 0 · 토큰 재사용 Lv.15 확정"));
+        cardA.append(headA, funnel, trapList, el("div", "proof-footer", "정상 사용자는 절대 들어오지 않는 가짜 경로라 오탐 없이 침입자를 바로 가려냅니다."));
 
         const cardB = el("article", `tactical-card ${canaryTriggered ? "is-alert" : "is-indigo"}`);
         const headB = el("div", "tactical-head");
         const titleB = el("div");
-        titleB.append(el("span", "tactical-eyebrow", "TRACK B · SECURITY FOR AI"), el("h3", "", "AI Prompt Canary 유출 방패"));
+        titleB.append(el("span", "tactical-eyebrow", "AI 응답 보호"), el("h3", "", "AI 비밀 정보 유출 감시 (카나리)"));
         headB.append(titleB, el("span", `tactical-pill ${canaryTriggered ? "is-crimson" : "is-cyan"}`,
-            canaryTriggered ? "BLOCKED 403" : canaryChecked ? "CHECKED 200" : "SHIELD ARMED"));
+            canaryTriggered ? "유출 차단됨" : canaryChecked ? "안전 확인됨" : "실시간 감시 중"));
         const matrix = el("div", "matrix-chips");
-        ["RAW 평문", "BASE64", "URL 인코딩", "HEX/NFKC"].forEach(m => matrix.append(el("div", "matrix-chip", `${m} ✓`)));
+        ["원문 ✓", "Base64 ✓", "URL ✓", "특수문자 ✓"].forEach(m => matrix.append(el("div", "matrix-chip", m)));
         const cBox = el("div", `canary-status-box${canaryTriggered ? " is-triggered" : ""}`);
         if (canaryTriggered) {
             cBox.append(
-                el("strong", "", "FAIL-CLOSED 차단 발동 (Wazuh Rule 100136 · Lv.10)"),
-                el("div", "canary-meta", `SHA-256: ${String(canaryTriggered.canary_sha256).slice(0, 24)}… · RAW LEAK 0건`)
+                el("strong", "", "AI 답변에서 감시 토큰 유출이 감지되어 즉시 막았습니다"),
+                el("div", "canary-meta", "위험 응답은 사용자에게 보내지 않았고, 원본 내용도 저장하지 않았습니다.")
             );
         } else if (canaryChecked) {
             cBox.append(
-                el("strong", "", "정상 응답 카나리 검사 통과 (Wazuh Rule 100135 · Lv.3)"),
-                el("div", "canary-meta", `SHA-256: ${String(canaryChecked.canary_sha256).slice(0, 24)}… · 유출 0건`)
+                el("strong", "", "최근 AI 답변에서 내부 정보 유출이 없었습니다"),
+                el("div", "canary-meta", "숨겨둔 감시 토큰이 응답에 섞여 나오지 않음을 확인했습니다.")
             );
         } else {
             cBox.append(
-                el("strong", "", "세션별 동적 카나리 감시 중 (최근 15분 유출 0건)"),
-                el("div", "canary-meta", "AEGIS_AI_CANARY_<16HEX> · 유출 시 즉시 403 Fail-Closed")
+                el("strong", "", "모든 AI 응답에서 비밀 정보 유출 여부를 감시하고 있습니다"),
+                el("div", "canary-meta", "Base64나 URL로 숨겨서 빼내려는 시도도 출력 직전에 자동으로 막아냅니다.")
             );
         }
-        cardB.append(headB, matrix, cBox, el("div", "proof-footer", "EV-AI-CANARY-LIVE · Base64 우회 403 차단 · 원문 누출 0"));
+        cardB.append(headB, matrix, cBox, el("div", "proof-footer", "프롬프트 공격으로 AI가 내부 설정을 털어놓으려 할 때 밖으로 나가기 전에 차단합니다."));
 
         const cardC = el("article", "tactical-card");
         const headC = el("div", "tactical-head");
         const titleC = el("div");
-        titleC.append(el("span", "tactical-eyebrow", "INFRASTRUCTURE & GOVERNANCE"), el("h3", "", "4VM 패시브 망 & 2계층 방어"));
-        headC.append(titleC, el("span", "tactical-pill", "TTL + HITL"));
+        titleC.append(el("span", "tactical-eyebrow", "감시망 · 대응 원칙"), el("h3", "", "실시간 감시망과 안전한 차단 원칙"));
+        headC.append(titleC, el("span", "tactical-pill", "2단계 대응"));
         const nodes = el("div", "topo-mini-flow");
         [
-            ["ATTACKER", "10.77.20.20", decepActive],
-            ["VICTIM (미끼)", "10.77.30.20", decepActive],
-            ["SENSOR (무IP)", "Suricata 8.0.6", has142],
-            ["GATEWAY", "nft TTL 방어", has142],
+            ["공격 테스트 PC", "10.77.20.20", decepActive],
+            ["보호 대상 서버", "10.77.30.20", decepActive],
+            ["네트워크 감시 센서", "Suricata 8.0", has142 || has143],
+            ["방화벽 게이트웨이", "자동 차단·복구", has142 || has143],
         ].forEach(([name, ip, isAlert]) => {
             const nd = el("div", `topo-mini-node${isAlert ? " is-alert" : ""}`);
             nd.append(el("strong", "", name), el("span", "", ip));
@@ -546,16 +562,16 @@
         });
         const tk = el("div", "twokey-grid");
         [
-            ["is-locked", "100142 → TTL 자동격리"],
-            ["is-locked", "일반경보 → HITL 2인승인"],
-            ["is-shield", "보호자산 화이트리스트"],
-            ["is-shield", "REPLAY 409 차단"],
+            ["is-locked", "미끼 침입 → 한시 자동 차단"],
+            ["is-locked", "일반 경보 → 담당자 2인 승인"],
+            ["is-shield", "내부 관리망 차단 제외"],
+            ["is-shield", "중복 승인 자동 거절"],
         ].forEach(([cls, text]) => tk.append(el("span", `twokey-badge ${cls}`, text)));
-        cardC.append(headC, nodes, tk, el("div", "proof-footer", "EV-AUTODEFENSE-LIVE · 100142 3패킷 드롭 → 15s TTL 자동복구"));
+        cardC.append(headC, nodes, tk, el("div", "proof-footer", "확실한 미끼 침입만 일정 시간 자동 차단하고, 일반 경보는 담당자 확인 후 안전하게 조치합니다."));
 
         grid.append(cardA, cardB, cardC);
 
-        // Row 2: Rich SVG Visual Analytics (Donut + Gradient Area/Bar Trend + Top Rules & Watchlist)
+        // Row 2: 도넛 + 시간대별 흐름 + 주요 이벤트 & 차단 IP
         const vizGrid = el("div", "viz-grid");
         vizGrid.append(
             buildDonutCard(alertRows),
