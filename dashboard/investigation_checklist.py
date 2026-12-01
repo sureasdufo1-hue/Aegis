@@ -79,7 +79,11 @@ def admit_basis(value, source_context_sha256, case_id):
                 inquiry = validate_record_inquiry(question["investigation"])
             except BriefingUnavailable:
                 raise ChecklistInvalid("WORK_QUESTIONS_INVALID") from None
-            _need(inquiry["contract"] in {"RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"} or question["reason"] == inquiry["purpose"])
+            _need(inquiry["contract"] in {"RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"} or question["reason"] == inquiry["purpose"])
+            if inquiry["contract"] == "RECORD_PLAN_SELECTION_V3":
+                from analyzer.ai.plan_reason_basis import render
+
+                _need(question["reason"] == render(inquiry))
         _need(_safe(question["question"], 1000) == question["question"] and
               _safe(question["reason"], 1000) == question["reason"] and _refs(question["evidence_refs"]))
         clean.append(json.loads(_encode(question)))
@@ -224,7 +228,7 @@ def checklist_markdown(checklist):
             inquiry = item["investigation"]
             if "selection" in inquiry:
                 lines.extend(["- 앱 작성 미실행 조사 계획: " + _md(inquiry["selection"]["plan_id"]),
-                              "- 모델 선택 이유: " + _md(item["reason"]),
+                              ("- 선택 근거에서 앱이 변환한 이유: " if inquiry["contract"] == "RECORD_PLAN_SELECTION_V3" else "- 모델 선택 이유: ") + _md(item["reason"]),
                               "- 근거별 제공 여부: " + _md(str(inquiry["selection"]["reference_gaps"]))])
             lines.extend([("- 앱 작성 미실행 기록 확인 계획" if "selection" in inquiry else "- 모델 제안 · 미실행 기록 확인 계획"),
                           "  - 확인할 기록: " + _md(inquiry["record_type"]),

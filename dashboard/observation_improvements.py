@@ -20,6 +20,8 @@ from analyzer.ai.observation_briefing import (
     v2_input_reference_scope,
     validate_observation_briefing,
 )
+from analyzer.ai.plan_reason_basis import CONTRACT as GROUNDED_CONTRACT
+from analyzer.ai.plan_reason_basis import METHOD as REASON_METHOD
 from analyzer.ai.providers.activation import (
     APPROVED_LOCK_SHA256,
     EXE_SHA256,
@@ -237,10 +239,10 @@ class ObservationImprovementService:
             _require(type(context_policy) is str and context_policy in {OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2} and model_policy == context_policy and
                      intelligence["observation"].get("source_scope") != "MANAGER_SSH_AUTH_METADATA_ONLY" and
                      summary.get("summary_method") == "SOURCE_DERIVED_SELECTION" and
-                     summary.get("questions_method") == ("MODEL_SELECTED_APPLICATION_QUESTIONS" if summary.get("question_contract") == PLAN_CHOICE_CONTRACT else "MODEL_GENERATED_READ_ONLY_QUESTIONS") and
+                     summary.get("questions_method") == ("MODEL_SELECTED_PLANS_AND_REASON_BASIS" if summary.get("question_contract") == GROUNDED_CONTRACT else "MODEL_SELECTED_APPLICATION_QUESTIONS" if summary.get("question_contract") == PLAN_CHOICE_CONTRACT else "MODEL_GENERATED_READ_ONLY_QUESTIONS") and
                      "context_question_method" not in summary and
                      info.get("wire_format") == "COMPACT_SOURCE_IDS" and info.get("summary_mode") == "SOURCE_FACT_ID_SELECTION" and
-                     info.get("questions_mode") == ("SELECTED_APP_PLAN_MODEL_REASON" if summary.get("question_contract") == PLAN_CHOICE_CONTRACT else "GENERATED_READ_ONLY_QUESTIONS") and
+                     info.get("questions_mode") == ("SELECTED_APP_PLAN_AND_BASIS" if summary.get("question_contract") == GROUNDED_CONTRACT else "SELECTED_APP_PLAN_MODEL_REASON" if summary.get("question_contract") == PLAN_CHOICE_CONTRACT else "GENERATED_READ_ONLY_QUESTIONS") and
                      info.get("output_adapter") == "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE")
             options["grounding_policy"] = context_policy
             if context_policy == OBS_SOURCE_GROUNDING_V2:
@@ -255,7 +257,9 @@ class ObservationImprovementService:
                      "input_reference_scope" not in summary and "input_reference_scope" not in info)
         if "question_contract" in summary or "question_contract" in info:
             _require(context_policy == OBS_SOURCE_GROUNDING_V2 and
-                     summary.get("question_contract") == info.get("question_contract") and info["question_contract"] in {READ_ONLY_RECORD_INQUIRY_V1, PLAN_SELECTION_CONTRACT, PLAN_CHOICE_CONTRACT})
+                     summary.get("question_contract") == info.get("question_contract") and info["question_contract"] in {READ_ONLY_RECORD_INQUIRY_V1, PLAN_SELECTION_CONTRACT, PLAN_CHOICE_CONTRACT, GROUNDED_CONTRACT})
+            if summary["question_contract"] == GROUNDED_CONTRACT:
+                _require(summary.get("reason_rendering") == info.get("reason_rendering") == REASON_METHOD)
             options["question_contract"] = summary["question_contract"]
         prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=[
             ref for ref in references if ref.get("kind") == "REVIEWED_KNOWLEDGE"], **options)

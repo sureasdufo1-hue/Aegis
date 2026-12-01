@@ -13,6 +13,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta
 from ipaddress import ip_address
 
+from analyzer.ai import plan_reason_basis as basis
 from analyzer.ai import record_plan_selection as plans
 from analyzer.ai.context import WITHHELD_TEXT, bounded_analysis_text
 from analyzer.ai.dispatch_security import (
@@ -221,8 +222,8 @@ def validate_record_inquiry(value):
     Record existence and semantic usefulness still need analyst review.
     The returned object is the original object, not a repaired projection.
     """
-    if type(value) is dict and value.get("contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT}:
-        return plans.validate_selection(value)
+    if type(value) is dict and value.get("contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}:
+        return basis.validate(value) if value["contract"] == basis.CONTRACT else plans.validate_selection(value)
     code = "OBSERVATION_RECORD_INQUIRY_INVALID"
     _need(type(value) is dict and set(value) == {"contract", "record_type", "correlate_by", "purpose"}
           and value["contract"] == READ_ONLY_RECORD_INQUIRY_V1, code)
@@ -236,7 +237,7 @@ def validate_record_inquiry(value):
 def _record_inquiry_enabled(context):
     if "question_contract" not in context:
         return False
-    _need(context["question_contract"] in {READ_ONLY_RECORD_INQUIRY_V1, plans.CONTRACT, plans.CHOICE_CONTRACT}
+    _need(context["question_contract"] in {READ_ONLY_RECORD_INQUIRY_V1, plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}
           and context["selected_observation"].get("source_scope") == "ELK_WAZUH_ALERT_METADATA_ONLY"
           and context.get("observation_grounding", {}).get("policy") == OBS_SOURCE_GROUNDING_V2,
           "OBSERVATION_QUESTION_CONTRACT_INVALID")
@@ -659,19 +660,21 @@ def _security_question_targets(prepared):
 
 
 def _project_target_questions(original, prepared):
-    if prepared["context"].get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT}:
+    if prepared["context"].get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}:
         result = []
         for slot in ("context_question", "evidence_question"):
             row = original[slot]
-            choice = prepared["context"]["question_contract"] == plans.CHOICE_CONTRACT
-            expected = {"plan_id", "target_id", "reason", "evidence_refs"} | (set() if choice else {"question"})
+            choice = prepared["context"]["question_contract"] in {plans.CHOICE_CONTRACT, basis.CONTRACT}
+            grounded = prepared["context"]["question_contract"] == basis.CONTRACT
+            expected = {"plan_id", "target_id", "reason_ids" if grounded else "reason", "evidence_refs"} | (set() if choice else {"question"})
             _need(type(row) is dict and set(row) == expected, "RECORD_PLAN_WIRE_INVALID")
             candidates = prepared["context"]["record_plan_context"]["plans"][slot]
             chosen = [p for p in candidates if p["selection"]["plan_id"] == row["plan_id"]]
             target = [t for t in _security_question_targets(prepared)[slot] if t["id"] == row["target_id"]]
             _need(len(chosen) == len(target) == 1, "RECORD_PLAN_BINDING_INVALID")
-            result.append({"question": chosen[0]["selection"]["question"] if choice else row["question"], "reason": row["reason"], "evidence_refs": row["evidence_refs"],
-                           "target": deepcopy(target[0]), "investigation": deepcopy(chosen[0])})
+            chosen_plan = basis.select(chosen[0], row["reason_ids"]) if grounded else deepcopy(chosen[0])
+            result.append({"question": chosen[0]["selection"]["question"] if choice else row["question"], "reason": basis.render(chosen_plan) if grounded else row["reason"], "evidence_refs": row["evidence_refs"],
+                           "target": deepcopy(target[0]), "investigation": chosen_plan})
         return result
     choices = _security_question_targets(prepared)
     inquiry = _record_inquiry_enabled(prepared["context"])
@@ -700,7 +703,7 @@ def _project_target_questions(original, prepared):
 def _generation_contract(prepared):
     context, references = prepared["context"], prepared["references"]
     schema = _schema(references, context["unknowns"])
-    if context.get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT}:
+    if context.get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}:
         schema["properties"]["summary"]["properties"]["text"] = {"type": "string", "enum": ["S1"]}
         schema["properties"]["unknowns"]["items"]["enum"] = [r["id"] for r in context["observation_grounding"]["unknown_choices"]]
         for slot, targets in _security_question_targets(prepared).items():
@@ -710,6 +713,17 @@ def _generation_contract(prepared):
             row["properties"]["question"] = {"type": "string", "pattern": r"^[가-힣][가-힣A-Za-z0-9 ,:/_()+-]{8,66}(나요|까요|습니까)\?$"}
             row["properties"]["reason"] = {"type": "string", "pattern": r"^[가-힣][가-힣A-Za-z0-9 .,:/_()+-]{8,78}[가-힣A-Za-z0-9.]$"}
             row["required"] = ["plan_id", "target_id", "question", "reason", "evidence_refs"]
+        if context["question_contract"] == basis.CONTRACT:
+            for slot in ("context_question", "evidence_question"):
+                props = schema["properties"][slot]["properties"]
+                props.pop("question")
+                props.pop("reason")
+                values = list(dict.fromkeys(option["id"] for plan in context["record_plan_context"]["plans"][slot]
+                                           for option in plan["selection"]["reason_options"]))
+                props["reason_ids"] = {"type": "array", "items": {"type": "string", "enum": values},
+                                       "minItems": 1, "maxItems": 2, "uniqueItems": True}
+                schema["properties"][slot]["required"] = ["plan_id", "target_id", "reason_ids", "evidence_refs"]
+            return basis.SYSTEM, schema
         if context["question_contract"] == plans.CHOICE_CONTRACT:
             for slot in ("context_question", "evidence_question"):
                 schema["properties"][slot]["properties"].pop("question")
@@ -857,7 +871,7 @@ def _auth_question(row, required, *, context_question, candidate_targets, role_a
 
 def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, grounding_policy=None, question_contract=None):
     _need(grounding_policy in {None, OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2}, "OBSERVATION_GROUNDING_POLICY_INVALID")
-    _need(question_contract in {None, READ_ONLY_RECORD_INQUIRY_V1, plans.CONTRACT, plans.CHOICE_CONTRACT}, "OBSERVATION_QUESTION_CONTRACT_INVALID")
+    _need(question_contract in {None, READ_ONLY_RECORD_INQUIRY_V1, plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}, "OBSERVATION_QUESTION_CONTRACT_INVALID")
     _need(type(intelligence) is dict and intelligence.get("scope") == "OBSERVATION_INVESTIGATION_INTELLIGENCE_ONLY" and
           intelligence.get("incident_verdict") == "UNRESOLVED" and intelligence.get("actions_created") == 0)
     selected = intelligence["observation"]
@@ -957,11 +971,13 @@ def prepare_observation_briefing(intelligence, *, reviewed_knowledge=None, groun
         ]
     if question_contract is not None:
         context["question_contract"] = question_contract
-        if question_contract in {plans.CONTRACT, plans.CHOICE_CONTRACT}:
+        if question_contract in {plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}:
             first, second = _choices(references)
             context["record_plan_context"] = plans.build_plan_context(intelligence, first, second, context.get("investigation_guidance"))
-            if question_contract == plans.CHOICE_CONTRACT:
+            if question_contract in {plans.CHOICE_CONTRACT, basis.CONTRACT}:
                 context["record_plan_context"] = plans.choice_context(context["record_plan_context"])
+            if question_contract == basis.CONTRACT:
+                context["record_plan_context"] = basis.grounded_context(context["record_plan_context"])
     if observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY":
         context["auth_grounding"] = _auth_grounding(observation, assets, references)
     elif grounding_policy in {OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2}:
@@ -1156,12 +1172,14 @@ def _record_inquiry_question(row, required, prepared, *, slot):
           and row["target"] in choices[key] and row["evidence_refs"] == required,
           "OBSERVATION_RECORD_INQUIRY_BINDING_INVALID")
     parts = validate_record_inquiry(row["investigation"])
-    selection = prepared["context"].get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT}
+    selection = prepared["context"].get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}
     if selection:
-        _need(parts in prepared["context"]["record_plan_context"]["plans"][key], "RECORD_PLAN_BINDING_INVALID")
-        if prepared["context"]["question_contract"] == plans.CHOICE_CONTRACT:
+        _need((basis.unselected(parts) if parts["contract"] == basis.CONTRACT else parts) in prepared["context"]["record_plan_context"]["plans"][key], "RECORD_PLAN_BINDING_INVALID")
+        if prepared["context"]["question_contract"] in {plans.CHOICE_CONTRACT, basis.CONTRACT}:
             _need(row["question"] == parts["selection"]["question"], "RECORD_PLAN_APP_QUESTION_CHANGED")
-        _need(_korean(row["reason"], 6, 160), "RECORD_PLAN_REASON_INVALID")
+        _need(_korean(row["reason"], 6, 600 if parts["contract"] == basis.CONTRACT else 160), "RECORD_PLAN_REASON_INVALID")
+        if parts["contract"] == basis.CONTRACT:
+            _need(row["reason"] == basis.render(parts), "PLAN_REASON_RENDERING_CHANGED")
     else:
         _need(row["reason"] == parts["purpose"], "OBSERVATION_RECORD_INQUIRY_PURPOSE_ALIAS_INVALID")
     question = row["question"]
@@ -1254,7 +1272,7 @@ def _validate_prepared(prepared):
 def _generation_payload(prepared, model_name):
     system, schema = _generation_contract(prepared)
     context = prepared["context"]
-    if context.get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT}:
+    if context.get("question_contract") in {plans.CONTRACT, plans.CHOICE_CONTRACT, basis.CONTRACT}:
         plan_context = context["record_plan_context"]
         scope = v2_input_reference_scope(prepared["references"])
         first, second = _choices(prepared["references"])
@@ -1262,7 +1280,8 @@ def _generation_payload(prepared, model_name):
                    if k in {"rule_id", "sid", "rev", "protocol", "manager_timestamp", "timestamp", "elk_ingested_at", "src_port", "dst_port"}},
             "reference_availability": plan_context["reference_availability"],
             "plans": {slot: [{"plan_id": p["selection"]["plan_id"], **{k: p[k] for k in ("record_type", "correlate_by", "purpose")},
-                             "record_availability": "NOT_VERIFIED", **({"question": p["selection"]["question"]} if context["question_contract"] == plans.CHOICE_CONTRACT else {})} for p in rows] for slot, rows in plan_context["plans"].items()},
+                             "record_availability": "NOT_VERIFIED", **({"question": p["selection"]["question"]} if context["question_contract"] in {plans.CHOICE_CONTRACT, basis.CONTRACT} else {}),
+                             **({"reason_options": p["selection"]["reason_options"]} if context["question_contract"] == basis.CONTRACT else {})} for p in rows] for slot, rows in plan_context["plans"].items()},
             "question_targets": {slot: [{k: t[k] for k in ("id", "label", "role")} for t in rows]
                                  for slot, rows in _security_question_targets(prepared).items()},
             "question_reference_contract": {"context_question": first, "evidence_question": second},
@@ -1279,7 +1298,7 @@ def _generation_payload(prepared, model_name):
             payload["app_response_guide"] = {"scope": guide["scope"], "topic": guide["topic"], "record_review": guide["record_review"]}
         return {"model": model_name, "system": system, "prompt": _json(payload), "format": schema,
                 "stream": False, "think": False, "keep_alive": 0,
-                "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 512 if context["question_contract"] == plans.CHOICE_CONTRACT else 640}}
+                "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 384 if context["question_contract"] == basis.CONTRACT else 512 if context["question_contract"] == plans.CHOICE_CONTRACT else 640}}
     if "observation_grounding" in context:
         grounding = context["observation_grounding"]
         prompt = {"facts": {"observation": context["selected_observation"],
@@ -1460,11 +1479,12 @@ def generate_observation_briefing(provider, prepared):
                     "generation_mode": "UNREVIEWED_OBSERVATION_GROUNDED_KOREAN_DRAFT",
                     "output_adapter": "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE" if compact else "STRUCTURAL_FIELD_PROJECTION_NO_TEXT_REWRITE",
                     **({"grounding_policy": prepared["context"]["observation_grounding"]["policy"], "wire_format": "COMPACT_SOURCE_IDS",
-                        "summary_mode": "SOURCE_FACT_ID_SELECTION", "questions_mode": "SELECTED_APP_PLAN_MODEL_REASON" if prepared["context"].get("question_contract") == plans.CHOICE_CONTRACT else "GENERATED_READ_ONLY_QUESTIONS"} if compact else {}),
+                        "summary_mode": "SOURCE_FACT_ID_SELECTION", "questions_mode": "SELECTED_APP_PLAN_AND_BASIS" if prepared["context"].get("question_contract") == basis.CONTRACT else "SELECTED_APP_PLAN_MODEL_REASON" if prepared["context"].get("question_contract") == plans.CHOICE_CONTRACT else "GENERATED_READ_ONLY_QUESTIONS"} if compact else {}),
                     **({"input_reference_scope": v2_input_reference_scope(prepared["references"])}
                        if compact and prepared["context"]["observation_grounding"]["policy"] == OBS_SOURCE_GROUNDING_V2 else {}),
                     **({"question_input_scope": "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT"}
                        if _security_question_targets(prepared) is not None else {}),
+                    **({"reason_rendering": basis.METHOD} if prepared["context"].get("question_contract") == basis.CONTRACT else {}),
                     **({"question_contract": prepared["context"]["question_contract"]}
                        if _record_inquiry_enabled(prepared["context"]) else {}),
                     "performance": native_performance(native, client_request_ms=client_request_ms,

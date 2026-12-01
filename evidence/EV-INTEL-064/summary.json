@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-064",
+  "scope": "ALLOWED_PREMISE_SELECTION_AND_APP_REASON_RENDERING_ONLY_NOT_GENERAL_MODEL_ACCURACY_OR_SOC_ACCEPTANCE",
+  "project_status": "IMPLEMENTATION_IN_PROGRESS",
+  "software": {
+    "files": 24,
+    "passed": 381,
+    "warnings": 1,
+    "seconds": 73.19,
+    "scope": "SYNTHETIC_FIXTURE_CONTRACT_TESTS_NOT_NATIVE_SOURCE_ACCEPTANCE",
+    "earlier_failed_runs_retained_privately": true,
+    "no_overlapping_run_sum": true,
+    "ruff": "PASS",
+    "js_syntax_two_files": "PASS"
+  },
+  "cases": [
+    {
+      "kind": "auth",
+      "http_status": 200,
+      "seconds": 103.807,
+      "work_id": "539998cf-4f88-4307-a6a7-3c9dc5957708",
+      "draft_sha256": "8e8219dfd7a382d30179d51ba802d6fae15c24d40e960b4e83f8f20bfd8b9230",
+      "input_sha256": "f5db75e9f38ff574c20f4f370b7b4955ad9a0a89e341dfbaa3024d4ecb3f446e",
+      "source_origin": "NOT_VERIFIED",
+      "question_contract": "RECORD_PLAN_SELECTION_V3",
+      "reason_rendering": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+      "selected": [
+        {
+          "plan_id": "P1",
+          "reason_ids": [
+            "P1B1",
+            "P1B2"
+          ],
+          "selected_basis": [
+            {
+              "id": "P1B1",
+              "reference_id": "O1",
+              "member_index": null,
+              "field": "source_review",
+              "state": "NOT_VERIFIED",
+              "text": "O1은 원천 미검토 수신 metadata입니다. 원 기록 연결과 실제 결과는 별도 확인이 필요합니다."
+            },
+            {
+              "id": "P1B2",
+              "reference_id": "O1",
+              "member_index": null,
+              "field": "manager_alert_id",
+              "state": "NOT_PROVIDED",
+              "text": "O1에 원 Manager 경보 ID가 제공되지 않았습니다. 원 기록과의 연결을 확인해야 합니다."
+            }
+          ],
+          "app_question": "원 Manager 경보와 해당 Agent의 원천 로그가 같은 기록을 가리키나요?",
+          "app_rendered_reason": "근거: O1은 원천 미검토 수신 metadata입니다. 원 기록 연결과 실제 결과는 별도 확인이 필요합니다. O1에 원 Manager 경보 ID가 제공되지 않았습니다. 원 기록과의 연결을 확인해야 합니다.",
+          "evidence_refs": [
+            "O1"
+          ]
+        },
+        {
+          "plan_id": "P3",
+          "reason_ids": [
+            "P3B1"
+          ],
+          "selected_basis": [
+            {
+              "id": "P3B1",
+              "reference_id": "O1",
+              "member_index": null,
+              "field": "timestamp",
+              "state": "NOT_PROVIDED",
+              "text": "O1에 원천 발생 시각이 제공되지 않았습니다. 수신 시각으로 대체할 수 없습니다."
+            }
+          ],
+          "app_question": "각 원천 시각의 제공 여부와 수신 시각의 차이를 원 로그에서 확인할 수 있나요?",
+          "app_rendered_reason": "근거: O1에 원천 발생 시각이 제공되지 않았습니다. 수신 시각으로 대체할 수 없습니다.",
+          "evidence_refs": [
+            "O1"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "web",
+      "http_status": 200,
+      "seconds": 123.845,
+      "work_id": "3b8504e5-71f8-490c-a32b-c2c1599c8953",
+      "draft_sha256": "9d93028769ba6a25fdc48dc5af8bd715881c8ce66de0b0b24de7252ed4da3320",
+      "input_sha256": "d76e050c73bb892ab961e4630bdce03f2353d51095ddb030a3b61f5360474953",
+      "source_origin": "NOT_VERIFIED",
+      "question_contract": "RECORD_PLAN_SELECTION_V3",
+      "reason_rendering": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+      "selected": [
+        {
+          "plan_id": "P1",
+          "reason_ids": [
+            "P1B1"
+          ],
+          "selected_basis": [
+            {
+              "id": "P1B1",
+              "reference_id": "A1",
+              "member_index": null,
+              "field": "identity_binding",
+              "state": "NOT_ESTABLISHED",
+              "text": "A1은 등록 주소의 연결 후보입니다. 현재 신원 일치와 불일치는 모두 미확인입니다."
+            }
+          ],
+          "app_question": "관측 시점의 주소 할당과 등록 자산 식별정보가 일치하나요?",
+          "app_rendered_reason": "근거: A1은 등록 주소의 연결 후보입니다. 현재 신원 일치와 불일치는 모두 미확인입니다.",
+          "evidence_refs": [
+            "O1",
+            "A1"
+          ]
+        },
+        {
+          "plan_id": "P3",
+          "reason_ids": [
+            "P3B1"
+          ],
+          "selected_basis": [
+            {
+              "id": "P3B1",
+              "reference_id": "T1",
+              "member_index": 1,
+              "field": "timestamp",
+              "state": "NOT_PROVIDED",
+              "text": "T1의 관측 1에 원천 발생 시각이 제공되지 않았습니다. 수신 시각으로 대체할 수 없습니다."
+            }
+          ],
+          "app_question": "각 원천 시각의 제공 여부와 수신 시각의 차이를 원 로그에서 확인할 수 있나요?",
+          "app_rendered_reason": "근거: T1의 관측 1에 원천 발생 시각이 제공되지 않았습니다. 수신 시각으로 대체할 수 없습니다.",
+          "evidence_refs": [
+            "O1",
+            "T1"
+          ]
+        }
+      ]
+    }
+  ],
+  "actual_case_result": "PASS",
+  "case_result_scope": "Allowed plan/basis pairing, faithful app rendering, no new authentication-outcome or identity-mismatch assertion. Not free-form model reasoning evaluation.",
+  "native_requests": 2,
+  "automatic_retries": 0,
+  "model_authored_reason_text": false,
+  "model_role": "SELECT_PLAN_AND_ALLOWED_BASIS_IDS",
+  "reason_authority": "APP_RENDERING_OF_SELECTED_ALLOWED_FACTS_AND_GAPS",
+  "local_draft_reviews": [
+    {
+      "kind": "auth",
+      "review_http": 200,
+      "review_status": "ACCEPTED",
+      "review_authority": "LOCAL_SELF_REPORTED",
+      "draft_content_unchanged": true,
+      "report_http": 200,
+      "reasons_exactly_grounded": true,
+      "reasons_in_report": true,
+      "app_rendering_disclosed_in_report": true,
+      "method": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+      "questions_http": 200,
+      "question_count": 2,
+      "questions_writable": true,
+      "question_reasons_match": true,
+      "saved_checklist_created": false,
+      "actions_created": 0,
+      "report_sha256": "91d380377992af45bad98f0642df6ead179fa79c0ce12d34bc885e58f96712a1"
+    },
+    {
+      "kind": "web",
+      "review_http": 200,
+      "review_status": "ACCEPTED",
+      "review_authority": "LOCAL_SELF_REPORTED",
+      "draft_content_unchanged": true,
+      "report_http": 200,
+      "reasons_exactly_grounded": true,
+      "reasons_in_report": true,
+      "app_rendering_disclosed_in_report": true,
+      "method": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+      "questions_http": 200,
+      "question_count": 2,
+      "questions_writable": true,
+      "question_reasons_match": true,
+      "saved_checklist_created": false,
+      "actions_created": 0,
+      "report_sha256": "dd5dca2bad159c798013403629105d348be341b0dd9a087246af8605b77b6286"
+    }
+  ],
+  "runtime_and_preservation": {
+    "at_utc": "2026-12-01T04:50:20.113796+00:00",
+    "original_ai_files": 36,
+    "immutable_or_unrelated_files": 32,
+    "immutable_or_unrelated_unchanged": true,
+    "all_old_drafts_unchanged": true,
+    "review_prefixes": {
+      "auth": {
+        "before": 3,
+        "after": 4,
+        "old_prefix_unchanged": true
+      },
+      "web": {
+        "before": 4,
+        "after": 5,
+        "old_prefix_unchanged": true
+      }
+    },
+    "journal_byte_identical": true,
+    "official_gates_byte_identical": true,
+    "source_pins_match": true,
+    "lifetimes": [
+      {
+        "requests": 2,
+        "automatic_retries": 0,
+        "cli_exit_code": 0,
+        "finished_at_utc": "2026-12-01T04:49:27.659080+00:00",
+        "remaining_owned_children": 0,
+        "listeners_after": [],
+        "cache_preserved": true
+      }
+    ],
+    "model_off_readbacks": [
+      {
+        "kind": "auth",
+        "review_status": "ACCEPTED",
+        "draft_sha256": "8e8219dfd7a382d30179d51ba802d6fae15c24d40e960b4e83f8f20bfd8b9230",
+        "reason_rendering": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+        "generation_available": false
+      },
+      {
+        "kind": "web",
+        "review_status": "ACCEPTED",
+        "draft_sha256": "9d93028769ba6a25fdc48dc5af8bd715881c8ce66de0b0b24de7252ed4da3320",
+        "reason_rendering": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+        "generation_available": false
+      }
+    ],
+    "elk": [
+      {
+        "Names": "soc-elasticsearch-81920",
+        "Image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20",
+        "State": "running",
+        "Status": "Up 4 hours (healthy)",
+        "Ports": "127.0.0.1:9201->9200/tcp"
+      },
+      {
+        "Names": "soc-logstash-81920",
+        "Image": "docker.elastic.co/logstash/logstash:8.19.20",
+        "State": "running",
+        "Status": "Up 4 hours",
+        "Ports": "5044/tcp, 9600/tcp"
+      },
+      {
+        "Names": "soc-kibana-81920",
+        "Image": "docker.elastic.co/kibana/kibana:8.19.20",
+        "State": "running",
+        "Status": "Up 4 hours",
+        "Ports": "127.0.0.1:5602->5601/tcp"
+      }
+    ]
+  },
+  "actual_checklists_saved": 0,
+  "actions_created": 0,
+  "knowledge_promoted": false,
+  "source_acceptance_changed": false,
+  "official_gates_changed": false,
+  "native_ui_screen_verified": false,
+  "private_artifacts_committed": false
+}

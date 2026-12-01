@@ -76,12 +76,20 @@ def synthetic_result(prepared):
             question["investigation"] = {"contract": mode["question_contract"],
                 "record_type": "원천 관측과 등록 자료의 식별 기록" if index == 0 else "보존 참고와 선택 관측의 시각 기록",
                 "correlate_by": "원천 기록 시각과 자료 연결 식별자", "purpose": question["reason"]}
-            if mode["question_contract"] in {"RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"}:
+            if mode["question_contract"] in {"RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"}:
                 slot = "context_question" if index == 0 else "evidence_question"
                 question["investigation"] = deepcopy(prepared["context"]["record_plan_context"]["plans"][slot][0])
-                if mode["question_contract"] == "RECORD_PLAN_SELECTION_V2":
+                if mode["question_contract"] in {"RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"}:
                     question["question"] = question["investigation"]["selection"]["question"]
                     mode["questions_mode"] = "SELECTED_APP_PLAN_MODEL_REASON"
+                if mode["question_contract"] == "RECORD_PLAN_SELECTION_V3":
+                    from analyzer.ai import plan_reason_basis
+
+                    data = question["investigation"]
+                    question["investigation"] = plan_reason_basis.select(data, [data["selection"]["reason_options"][0]["id"]])
+                    question["reason"] = plan_reason_basis.render(question["investigation"])
+                    mode["questions_mode"] = "SELECTED_APP_PLAN_AND_BASIS"
+                    mode["reason_rendering"] = plan_reason_basis.METHOD
             if choices:
                 slot = "context_question" if index == 0 else "evidence_question"
                 question["target"] = deepcopy(choices[slot][0])
@@ -143,7 +151,7 @@ def test_new_elk_contract_preserves_old_unmarked_reject_and_reloads_exact_new_qu
     fresh = make()
     new = fresh.generate(wid)["briefing_draft"]
     assert new["draft_sha256"] != old["draft_sha256"] and new["input_sha256"] != old["input_sha256"]
-    assert new["context_summary"]["question_contract"] == new["model_info"]["question_contract"] == "RECORD_PLAN_SELECTION_V2"
+    assert new["context_summary"]["question_contract"] == new["model_info"]["question_contract"] == "RECORD_PLAN_SELECTION_V3"
     assert all("selection" in row["investigation"] for row in new["briefing"]["questions"])
     # New head changes; immutable old draft and prior review bytes do not.
     for path, raw in paths.items():

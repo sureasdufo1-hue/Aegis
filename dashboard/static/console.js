@@ -4871,21 +4871,35 @@
     function observationQuestionInquiry(question) {
         const inquiry = question.investigation;
         if (inquiry === undefined) return null;
-        requireValue(isObject(inquiry) && Object.keys(inquiry).length === (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract) ? 5 : 4) &&
+        requireValue(isObject(inquiry) && Object.keys(inquiry).length === (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"].includes(inquiry.contract) ? 5 : 4) &&
             ["contract", "record_type", "correlate_by", "purpose"].every(key => Object.hasOwn(inquiry, key)) &&
-            [RECORD_INQUIRY_CONTRACT, "RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract));
+            [RECORD_INQUIRY_CONTRACT, "RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"].includes(inquiry.contract));
         for (const key of ["record_type", "correlate_by", "purpose"]) requireValue(
             isText(inquiry[key], 160) && inquiry[key].length >= 6 && inquiry[key] === inquiry[key].trim() &&
             /[가-힣]/.test(inquiry[key]) && /^[가-힣A-Za-z0-9 .,:?/_()+-]+$/.test(inquiry[key]));
-        if (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract)) {
+        if (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"].includes(inquiry.contract)) {
             const selected = inquiry.selection;
-            requireValue(isObject(selected) && Object.keys(selected).length === (inquiry.contract === "RECORD_PLAN_SELECTION_V2" ? 6 : 5) &&
+            requireValue(isObject(selected) && Object.keys(selected).length === (inquiry.contract === "RECORD_PLAN_SELECTION_V3" ? 8 : inquiry.contract === "RECORD_PLAN_SELECTION_V2" ? 6 : 5) &&
                 ["plan_id", "plan_sha256", "guide", "record_availability", "reference_gaps"].every(k => Object.hasOwn(selected, k)) &&
                 /^P[1-4]$/.test(selected.plan_id) && HASH.test(selected.plan_sha256) &&
                 selected.record_availability === "NOT_VERIFIED" && isObject(selected.guide) &&
                 selected.guide.scope === "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE" &&
                 isObject(selected.reference_gaps) && Object.keys(selected.reference_gaps).every(k => question.evidence_refs.includes(k)));
-            if (inquiry.contract === "RECORD_PLAN_SELECTION_V2") requireValue(question.question === selected.question);
+            if (["RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"].includes(inquiry.contract)) requireValue(question.question === selected.question);
+            if (inquiry.contract === "RECORD_PLAN_SELECTION_V3") {
+                requireValue(Array.isArray(selected.reason_options) && selected.reason_options.length >= 1 && selected.reason_options.length <= 3 &&
+                    Array.isArray(selected.reason_ids) && selected.reason_ids.length >= 1 && selected.reason_ids.length <= 2 &&
+                    new Set(selected.reason_ids).size === selected.reason_ids.length);
+                const allowed = selected.reason_options.map(o => {
+                    requireValue(isObject(o) && Object.keys(o).length === 6 && /^P[1-4]B[1-3]$/.test(o.id) &&
+                        question.evidence_refs.includes(o.reference_id) && isText(o.text, 160) &&
+                        ["NOT_VERIFIED", "NOT_ESTABLISHED", "NOT_PROVIDED"].includes(o.state));
+                    return o.id;
+                });
+                requireValue(selected.reason_ids.every(id => allowed.includes(id)));
+                const text = selected.reason_options.filter(o => selected.reason_ids.includes(o.id)).map(o => o.text).join(" ");
+                requireValue(question.reason === `근거: ${text}`);
+            }
         } else requireValue(question.reason === inquiry.purpose);
         return inquiry;
     }
@@ -4899,7 +4913,7 @@
         if (inquiry === null) return [node("p", {className, text: legacyPrefix + question.reason})];
         const detail = [["기록 종류", "record_type"], ["연결 기준", "correlate_by"], ["확인 목적", "purpose"]].map(
             ([label, key]) => node("p", {className, text: `${label} · ${inquiry.selection ? "앱 작성 미실행 절차" : "모델 원문"}: ${inquiry[key]}`}));
-        if (inquiry.selection) detail.push(node("p", {className, text: `모델 선택 ${inquiry.selection.plan_id} · 이유: ${question.reason}`}),
+        if (inquiry.selection) detail.push(node("p", {className, text: `모델 선택 ${inquiry.selection.plan_id} · ${inquiry.contract === "RECORD_PLAN_SELECTION_V3" ? "선택 근거에서 앱이 변환한 이유" : "이유"}: ${question.reason}`}),
             node("p", {className, text: `근거별 제공 여부 · 수집 확인 아님: ${planGapText(inquiry.selection.reference_gaps)}`}));
         return detail;
     }
@@ -5445,9 +5459,9 @@
         if (draft.context_summary?.grounding_policy !== undefined || draft.model_info.grounding_policy !== undefined) requireValue(
             compactGrounding && intelligence.observation.source_scope !== "MANAGER_SSH_AUTH_METADATA_ONLY" &&
             draft.context_summary.summary_method === "SOURCE_DERIVED_SELECTION" && draft.context_summary.context_question_method === undefined &&
-            draft.context_summary.questions_method === (draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "MODEL_SELECTED_APPLICATION_QUESTIONS" : "MODEL_GENERATED_READ_ONLY_QUESTIONS") &&
+            draft.context_summary.questions_method === (draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V3" ? "MODEL_SELECTED_PLANS_AND_REASON_BASIS" : draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "MODEL_SELECTED_APPLICATION_QUESTIONS" : "MODEL_GENERATED_READ_ONLY_QUESTIONS") &&
             draft.model_info.grounding_policy === draft.context_summary.grounding_policy && draft.model_info.wire_format === "COMPACT_SOURCE_IDS" &&
-            draft.model_info.summary_mode === "SOURCE_FACT_ID_SELECTION" && draft.model_info.questions_mode === (draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "SELECTED_APP_PLAN_MODEL_REASON" : "GENERATED_READ_ONLY_QUESTIONS") &&
+            draft.model_info.summary_mode === "SOURCE_FACT_ID_SELECTION" && draft.model_info.questions_mode === (draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V3" ? "SELECTED_APP_PLAN_AND_BASIS" : draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "SELECTED_APP_PLAN_MODEL_REASON" : "GENERATED_READ_ONLY_QUESTIONS") &&
             draft.model_info.output_adapter === "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE");
         const v2Grounding = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2";
         if (v2Grounding) {
@@ -5468,7 +5482,9 @@
             (compactGrounding || intelligence.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") &&
             briefing.summary_refs.length === 1 && briefing.summary_refs[0] === "O1");
         const inquiryContract = draft.context_summary?.question_contract ?? draft.model_info.question_contract;
-        if (inquiryContract !== undefined) requireValue(v2Grounding && [RECORD_INQUIRY_CONTRACT, "RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiryContract) &&
+        if (inquiryContract === "RECORD_PLAN_SELECTION_V3") requireValue(draft.context_summary.reason_rendering ===
+            "MODEL_SELECTED_BASIS_APP_RENDERED_REASON" && draft.model_info.reason_rendering === draft.context_summary.reason_rendering);
+        if (inquiryContract !== undefined) requireValue(v2Grounding && [RECORD_INQUIRY_CONTRACT, "RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"].includes(inquiryContract) &&
             draft.context_summary?.question_contract === inquiryContract && draft.model_info.question_contract === inquiryContract);
         requireValue(Array.isArray(briefing.questions) && briefing.questions.length === 2 && Array.isArray(briefing.unknowns) &&
             briefing.unknowns.length >= 1 && briefing.unknowns.length <= 2 && briefing.unknowns.every(value => isText(value, 1000) && value.trim().length > 0));
@@ -5793,14 +5809,14 @@
             node("span", {className: "quiet-badge", text: {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · 로컬 검토", REJECTED: "기각 · 로컬 검토"}[draft.review_status]})),
             node("p", {className: "briefing-summary", text: briefing.summary}), briefingReferenceChips(briefing.summary_refs, references),
             node("p", {className: "iw-caption", text: "O1은 원천 미검토 관측입니다. 인용은 사실성·자산 동일성·침해 성공의 증명이 아닙니다."}));
-        if (compactGrounding) target.append(node("p", {className: "iw-caption", text: draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "요약·조사 질문·계획은 앱 작성 절차이며 모델은 계획 선택과 이유 설명만 수행했습니다. 미실행 절차이며 수집된 증거가 아닙니다." : "요약·미확인 문장은 제공한 원천 선택 ID를 앱에서 해석했습니다. 아래 두 질문과 이유는 모델이 작성한 원문이며, 앱이 고정 질문으로 대체하지 않았습니다."}));
-        target.append(node("h5", {text: draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "모델이 선택한 앱 작성 조사 질문" : compactGrounding ? "모델이 작성한 두 조사 질문" : "다음 조사 질문"}));
+        if (compactGrounding) target.append(node("p", {className: "iw-caption", text: draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V3" ? "모델은 계획과 허용 근거 ID를 선택했습니다. 질문·계획·이유 문장은 앱이 선택 근거에서 변환했으며 모델의 자유 설명이 아닙니다." : draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "요약·조사 질문·계획은 앱 작성 절차이며 모델은 계획 선택과 이유 설명만 수행했습니다. 미실행 절차이며 수집된 증거가 아닙니다." : "요약·미확인 문장은 제공한 원천 선택 ID를 앱에서 해석했습니다. 아래 두 질문과 이유는 모델이 작성한 원문이며, 앱이 고정 질문으로 대체하지 않았습니다."}));
+        target.append(node("h5", {text: ["RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"].includes(draft.context_summary.question_contract) ? "모델이 선택한 앱 작성 조사 질문" : compactGrounding ? "모델이 작성한 두 조사 질문" : "다음 조사 질문"}));
         const questions = node("ol", {className: "briefing-questions"});
         const sourceSelectedContextQuestion = draft.context_summary?.context_question_method === "SOURCE_ROLE_SELECTION";
         briefing.questions.forEach((item, index) => questions.append(node("li", {className: "briefing-question"},
             sourceSelectedContextQuestion ? node("p", {className: "iw-caption", text: index === 0 ? "원천 역할에서 선택한 연결 확인 질문" : "모델이 작성한 추가 조사 질문"}) : null,
             item.target ? node("p", {className: "iw-caption", text: `조사 대상: ${item.target.label}${item.target.field ? ` · ${item.target.field} = ${item.target.address}` : ""}`}) : null,
-            node("strong", {text: item.question}), item.investigation?.contract === "RECORD_PLAN_SELECTION_V2" ? node("p", {text: "모델이 선택한 앱 작성 조사 질문"}) : null, ...modelQuestionDetailNodes(item), briefingReferenceChips(item.evidence_refs, references))));
+            node("strong", {text: item.question}), ["RECORD_PLAN_SELECTION_V2", "RECORD_PLAN_SELECTION_V3"].includes(item.investigation?.contract) ? node("p", {text: "모델이 선택한 앱 작성 조사 질문"}) : null, ...modelQuestionDetailNodes(item), briefingReferenceChips(item.evidence_refs, references))));
         target.append(questions, aiTextList("아직 확인하지 못한 내용", briefing.unknowns));
         const v2Scope = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2" ? draft.context_summary.input_reference_scope : null;
         const metadata = node("details", {className: "ai-draft-metadata"}, node("summary", {text: v2Scope ? "보존 근거·실제 전송 범위·모델 실행 확인" : "입력 근거·모델 실행·초안 해시 확인"}),

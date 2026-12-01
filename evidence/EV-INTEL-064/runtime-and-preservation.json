@@ -1,0 +1,72 @@
+{
+  "at_utc": "2026-12-01T04:50:20.113796+00:00",
+  "original_ai_files": 36,
+  "immutable_or_unrelated_files": 32,
+  "immutable_or_unrelated_unchanged": true,
+  "all_old_drafts_unchanged": true,
+  "review_prefixes": {
+    "auth": {
+      "before": 3,
+      "after": 4,
+      "old_prefix_unchanged": true
+    },
+    "web": {
+      "before": 4,
+      "after": 5,
+      "old_prefix_unchanged": true
+    }
+  },
+  "journal_byte_identical": true,
+  "official_gates_byte_identical": true,
+  "source_pins_match": true,
+  "lifetimes": [
+    {
+      "requests": 2,
+      "automatic_retries": 0,
+      "cli_exit_code": 0,
+      "finished_at_utc": "2026-12-01T04:49:27.659080+00:00",
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "cache_preserved": true
+    }
+  ],
+  "model_off_readbacks": [
+    {
+      "kind": "auth",
+      "review_status": "ACCEPTED",
+      "draft_sha256": "8e8219dfd7a382d30179d51ba802d6fae15c24d40e960b4e83f8f20bfd8b9230",
+      "reason_rendering": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+      "generation_available": false
+    },
+    {
+      "kind": "web",
+      "review_status": "ACCEPTED",
+      "draft_sha256": "9d93028769ba6a25fdc48dc5af8bd715881c8ce66de0b0b24de7252ed4da3320",
+      "reason_rendering": "MODEL_SELECTED_BASIS_APP_RENDERED_REASON",
+      "generation_available": false
+    }
+  ],
+  "elk": [
+    {
+      "Names": "soc-elasticsearch-81920",
+      "Image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20",
+      "State": "running",
+      "Status": "Up 4 hours (healthy)",
+      "Ports": "127.0.0.1:9201->9200/tcp"
+    },
+    {
+      "Names": "soc-logstash-81920",
+      "Image": "docker.elastic.co/logstash/logstash:8.19.20",
+      "State": "running",
+      "Status": "Up 4 hours",
+      "Ports": "5044/tcp, 9600/tcp"
+    },
+    {
+      "Names": "soc-kibana-81920",
+      "Image": "docker.elastic.co/kibana/kibana:8.19.20",
+      "State": "running",
+      "Status": "Up 4 hours",
+      "Ports": "127.0.0.1:5602->5601/tcp"
+    }
+  ]
+}
