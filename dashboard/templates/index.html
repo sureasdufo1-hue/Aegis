@@ -697,10 +697,10 @@
 
         <!-- Right: Telemetry & Controls -->
         <div class="flex items-center gap-2 text-xs">
-            <!-- Kibana Dashboard External Link -->
-            <a href="http://127.0.0.1:5602/app/dashboards#/view/soc-unified-threat-dashboard" target="_blank" class="px-2.5 py-1 text-[11px] font-semibold bg-[#1a1e2b] hover:bg-[#20273a] text-slate-200 border border-[#2c3347] rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Kibana 통합 위협 관제 대시보드 (Port 5602)">
+            <!-- Kibana Dashboard External Link (Remote Aegis 7-Tier) -->
+            <a href="http://192.168.30.3:5601/app/dashboards#/view/aegis-00-soc-command-center" target="_blank" class="px-2.5 py-1 text-[11px] font-semibold bg-[#1a1e2b] hover:bg-[#20273a] text-slate-200 border border-[#2c3347] rounded-lg transition flex items-center gap-1.5 shadow-sm" title="Aegis 7-Tier 엔터프라이즈 Kibana 관제 센터 (192.168.30.3:5601)">
                 <span class="text-blue-400 font-bold">↗</span>
-                <span>Kibana 대시보드</span>
+                <span>Kibana 7-Tier 관제</span>
             </a>
 
             <!-- Real-time Status Badge -->
@@ -778,7 +778,7 @@
             <a href="https://127.0.0.1:5601" target="_blank" class="px-2 py-1 text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-600/40 rounded-lg transition flex items-center gap-1" title="Wazuh SIEM 관리 콘솔 열기 (Port 5601)">
                 <span>🦅</span> Wazuh
             </a>
-            <button onclick="openAttackSimulatorModal()" id="btn-attack-simulator" class="hidden px-2.5 py-1 text-[11px] font-bold bg-gradient-to-r from-red-600 via-rose-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white border border-red-400/50 rounded-lg shadow-md flex items-center gap-1.5 transition cursor-pointer" title="1-클릭 레드팀 실시간 모의 공격 시뮬레이터 실행">
+            <button onclick="openAttackSimulatorModal()" id="btn-attack-simulator" class="hidden px-2.5 py-1 text-[11px] font-bold bg-gradient-to-r from-red-600 via-rose-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white border border-red-400/50 rounded-lg shadow-md flex items-center gap-1.5 transition cursor-pointer" title="합성 이벤트 시뮬레이터 (실제 공격 없음) 실행">
                 <span class="animate-pulse">⚔️</span>
                 <span>모의 공격</span>
             </button>
@@ -789,6 +789,9 @@
         </div>
     </header>
 
+    <div id="data-provenance-notice" role="status" class="px-4 py-2 text-xs bg-amber-950/40 text-amber-200 border-b border-amber-800/40">
+        데이터 출처: 기본 목록은 합성 이벤트를 제외합니다. UNKNOWN은 실측 미검증이며, 합성 시나리오와 예시 시각화는 운영 증거가 아닙니다. 인프라 상태: NOT VERIFIED.
+    </div>
     <!-- Sub-header Breadcrumb & Secondary Actions Bar (Matching Reference Image 1) -->
     <div class="soc-sub-header px-4 py-1.5 flex items-center justify-between text-xs font-mono">
         <div class="flex items-center gap-2">
@@ -1286,7 +1289,7 @@
                                 <span>보안 위협 탐지 및 요격 성공률</span>
                                 <span class="text-slate-400 cursor-pointer hover:text-sky-300 transition" onclick="showToast(this.title, 'info')" title="Suricata 8.0.6 실시간 탐지 및 Gateway nftables 능동 요격 종합 성공률">ⓘ</span>
                             </div>
-                            <span class="dspm-badge-blue">OPTIMAL 99.9%</span>
+                            <span class="dspm-badge-blue">NOT VERIFIED</span>
                         </div>
 
                         <!-- SVG Rainbow Semi-Circle Gauge -->
@@ -1795,7 +1798,7 @@
                         <div class="soc-panel-header px-3 py-2 flex items-center justify-between text-xs font-mono">
                             <div class="flex items-center gap-1.5">
                                 <span class="text-rose-400">🛡️</span>
-                                <span class="font-bold text-slate-200">실시간 능동 방어 및 격리 현황 (Active SOAR Containment)</span>
+                                <span class="font-bold text-slate-200">격리 조치 시뮬레이션 (DRY RUN)</span>
                             </div>
                             <div class="flex items-center gap-2 text-[10px]">
                                 <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold flex items-center gap-1">
@@ -3317,7 +3320,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                                 </span>
                             </div>
                             <p class="text-xs text-slate-400 font-mono mt-0.5">
-                                Gateway nftables 방화벽에 적용된 능동 격리 룰의 잔여 수명(TTL)을 실시간 추적하고, 오탐 판명 시 비즈니스 중단 없이 1초 내 즉각 원상 복구(Rollback)합니다.
+                                DRY RUN 격리 기록과 만료 시간을 표시합니다. 실제 Gateway 방화벽 적용·복구 결과는 검증되지 않았습니다.
                             </p>
                         </div>
                         <div class="flex items-center gap-2 font-mono">
@@ -4209,18 +4212,19 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                     <span class="text-xl">📄</span>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span id="rep-modal-doc-num" class="px-2 py-0.5 rounded bg-amber-950 border border-amber-800 text-amber-300 font-bold text-xs">IR-2026-0930-001</span>
+                            <span id="rep-modal-doc-num" class="px-2 py-0.5 rounded bg-amber-950 border border-amber-800 text-amber-300 font-bold text-xs">NOT VERIFIED</span>
                             <span id="rep-modal-classification" class="px-2 py-0.5 rounded bg-rose-950/80 border border-rose-700 text-rose-300 font-bold text-[10px]">대외비 (CONFIDENTIAL)</span>
-                            <span class="text-xs text-slate-400 font-sans hidden sm:inline">KISA 및 NIST SP 800-61 Rev.2 표준 준수</span>
+                            <span id="rep-modal-kind" class="text-xs text-slate-400 font-sans hidden sm:inline">보고서 불러오기 전</span>
                         </div>
-                        <h3 class="text-sm font-bold text-white mt-0.5">공식 침해사고 조사 및 대응 결과 보고서 (IR Report)</h3>
+                        <h3 class="text-sm font-bold text-white mt-0.5">사건 조사 근거와 판정 검토</h3>
                     </div>
                 </div>
                 <button onclick="closeIncidentReportModal()" class="text-slate-400 hover:text-white text-xl cursor-pointer">&times;</button>
             </div>
 
             <!-- Modal Body: Scrollable Report Preview Sheet -->
-            <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs font-sans text-slate-300 leading-relaxed report-preview-sheet">
+            <pre id="rep-modal-observed-body" class="hidden flex-1 overflow-y-auto p-5 text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words" aria-live="polite"></pre>
+            <div id="rep-modal-template-body" class="hidden flex-1 overflow-y-auto p-5 space-y-4 text-xs font-sans text-slate-300 leading-relaxed report-preview-sheet">
                 <!-- Report Letterhead -->
                 <div class="border-b-2 border-rose-700 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -4230,8 +4234,8 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                     </div>
                     <div class="text-[11px] text-slate-400 sm:text-right font-mono space-y-0.5">
                         <div>발행일시: <span id="rep-modal-date" class="text-slate-200">-</span></div>
-                        <div>최종판정: <span id="rep-modal-verdict" class="font-bold text-emerald-400">TRUE_POSITIVE</span></div>
-                        <div>사고등급: <span id="rep-modal-severity" class="font-bold text-rose-400">CRITICAL</span></div>
+                        <div>최종판정: <span id="rep-modal-verdict" class="font-bold text-emerald-400">UNRESOLVED</span></div>
+                        <div>사고등급: <span id="rep-modal-severity" class="font-bold text-rose-400">NOT VERIFIED</span></div>
                     </div>
                 </div>
 
@@ -4244,19 +4248,19 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
                         <div class="p-2 rounded bg-slate-950/60 border border-slate-800 report-sub-box">
                             <span class="text-slate-500 block">탐지 소요(MTTD):</span>
-                            <span id="rep-modal-mttd" class="font-bold text-slate-200">0.4s (실시간 탐지)</span>
+                            <span id="rep-modal-mttd" class="font-bold text-slate-200">NOT VERIFIED</span>
                         </div>
                         <div class="p-2 rounded bg-slate-950/60 border border-slate-800 report-sub-box">
                             <span class="text-slate-500 block">격리 소요(MTTR):</span>
-                            <span id="rep-modal-mttr" class="font-bold text-slate-200">1.2s (SOAR 자동화)</span>
+                            <span id="rep-modal-mttr" class="font-bold text-slate-200">NOT VERIFIED</span>
                         </div>
                         <div class="p-2 rounded bg-slate-950/60 border border-slate-800 report-sub-box">
                             <span class="text-slate-500 block">피해 확산 여부:</span>
-                            <span class="font-bold text-emerald-400">전면 차단 성공 (봉쇄)</span>
+                            <span class="font-bold text-emerald-400">실제 차단 결과 미검증</span>
                         </div>
                         <div class="p-2 rounded bg-slate-950/60 border border-slate-800 report-sub-box">
                             <span class="text-slate-500 block">사고 처리 상태:</span>
-                            <span class="font-bold text-cyan-400">CONTAINED (조치완료)</span>
+                            <span class="font-bold text-cyan-400">NOT VERIFIED</span>
                         </div>
                     </div>
                 </div>
@@ -4266,12 +4270,12 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
                         <div class="flex items-center gap-2">
                             <span class="text-rose-400 font-bold text-xs flex items-center gap-1">
-                                <span>🌐</span> 글로벌 위협 인텔리전스 (CTI) &amp; 레드팀 시뮬레이션 실측
+                                <span>🌐</span> 위협 인텔리전스 (CTI) &amp; 합성 시나리오 참조
                             </span>
                             <span id="rep-modal-cti-score" class="px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-700 font-bold text-[10px]">평판 95/100 (MALICIOUS)</span>
                         </div>
                         <span id="rep-modal-sim-badge" class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 text-[10px] font-bold flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 모의 침투 실측 검증 완료
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 합성 시나리오 참조 · 실측 미검증
                         </span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono">
@@ -4376,9 +4380,10 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
             <!-- Modal Footer -->
             <div class="flex items-center justify-between border-t border-slate-800 px-5 py-3 bg-slate-950/80 text-xs">
                 <div class="text-[11px] text-slate-400 flex items-center gap-1.5 font-sans">
-                    <span>🛡️</span> <span>KISA/NIST SP 800-61 Rev.2 표준 규격 A4 출력 지원</span>
+                    <span>🛡️</span> <span>관측 근거와 미확인 항목을 구분한 조사 자료</span>
                 </div>
                 <div class="flex items-center gap-2">
+                    <button onclick="openIncidentReportModal('IR-06', null, 'template')" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">합성 예시</button>
                     <button onclick="closeIncidentReportModal()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
                         닫기
                     </button>
@@ -4406,7 +4411,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                             <span class="px-2 py-0.5 rounded bg-amber-950/80 border border-amber-700 text-amber-300 font-bold text-[10px]">LIVE INJECTION</span>
                             <span class="text-xs text-slate-400 font-sans hidden sm:inline">Suricata 8.0.6 · Snort 3 · MITRE ATT&CK v19.2</span>
                         </div>
-                        <h3 class="text-sm font-bold text-white mt-0.5">1-클릭 레드팀 실시간 모의 공격 시뮬레이터</h3>
+                        <h3 class="text-sm font-bold text-white mt-0.5">합성 이벤트 시뮬레이터 (실제 공격 없음)</h3>
                     </div>
                 </div>
                 <button onclick="closeAttackSimulatorModal()" class="text-slate-400 hover:text-white text-xl cursor-pointer">&times;</button>
@@ -4418,9 +4423,9 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 <div class="p-3 bg-red-950/20 border border-red-900/40 rounded-lg flex items-start gap-3 text-slate-300">
                     <span class="text-lg text-red-400">⚡</span>
                     <div class="leading-relaxed">
-                        <span class="font-bold text-white">실시간 침해사고 파이프라인 실증 엔진:</span> 
+                        <span class="font-bold text-white">합성 시나리오 생성기:</span>
                         버튼 클릭 한 번으로 Kali 공격자(<code class="text-red-400 font-mono">10.77.20.20</code>)의 침투 트래픽을 재현하고, 
-                        Suricata EVE JSON(<code class="text-sky-300 font-mono">eve.json</code>) 및 Snort 알람에 구조화된 이벤트를 실시간 주입하여 
+                        별도 합성 로그에 표시된 이벤트를 저장하여
                         대시보드 KPI, MITRE 히트맵, 킬체인 상관분석 엔진에 즉각 반영합니다.
                     </div>
                 </div>
@@ -5210,17 +5215,17 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
             document.getElementById('kpi-critical').textContent = kpis.critical_alerts || 0;
             document.getElementById('kpi-high').textContent = kpis.high_alerts || 0;
             document.getElementById('kpi-incidents').textContent = kpis.open_incidents || 0;
-            document.getElementById('kpi-blocked').textContent = kpis.blocked_connections || 147;
-            document.getElementById('kpi-sensors').textContent = kpis.active_sensors || '4/4';
-            document.getElementById('kpi-eps').textContent = kpis.events_per_sec || 84;
-            document.getElementById('header-alert-count').textContent = kpis.total_alerts || 84;
+            document.getElementById('kpi-blocked').textContent = kpis.blocked_connections ?? 'NOT VERIFIED';
+            document.getElementById('kpi-sensors').textContent = kpis.active_sensors ?? 'NOT VERIFIED';
+            document.getElementById('kpi-eps').textContent = kpis.events_per_sec ?? 'NOT VERIFIED';
+            document.getElementById('header-alert-count').textContent = kpis.total_alerts ?? 0;
 
             // Backwards-compatible span targets
-            document.getElementById('metric-total').textContent = kpis.total_alerts || 84;
+            document.getElementById('metric-total').textContent = kpis.total_alerts ?? 0;
             document.getElementById('metric-critical').textContent = kpis.critical_alerts || 0;
             document.getElementById('metric-high-med').textContent = (kpis.high_alerts || 0);
             document.getElementById('metric-incidents').textContent = kpis.open_incidents || 0;
-            document.getElementById('metric-approvals').textContent = '1';
+            document.getElementById('metric-approvals').textContent = 'NOT VERIFIED';
         }
 
         async function fetchTrafficData() {
@@ -5275,9 +5280,9 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                     const isNicMonitor = iface.interface === 'nic-monitor';
                     const isAttackEth = iface.interface === 'eth1';
                     const nameBadge = isNicMonitor 
-                        ? `<span class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-300 font-mono text-[10px] ml-1">포트 미러링 수신</span>`
+                        ? `<span class="px-1.5 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 font-mono text-[10px] ml-1">포트 미러링 설계 · 미검증</span>`
                         : '';
-                    const pulseIcon = (isNicMonitor || isAttackEth)
+                    const pulseIcon = (isNicMonitor || isAttackEth) && iface.runtime_verified === true
                         ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block mr-1"></span>`
                         : '';
                     return `
@@ -5292,7 +5297,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                         <td>${iface.rx_bps} / ${iface.tx_bps}</td>
                         <td>${iface.rx_pps} / ${iface.tx_pps}</td>
                         <td class="${isNicMonitor ? 'text-emerald-300 font-bold font-mono' : ''}">${iface.rx_bytes} / ${iface.tx_bytes}</td>
-                        <td class="${isNicMonitor ? 'text-emerald-300 font-bold font-mono' : ''}">${(iface.rx_pkts + iface.tx_pkts).toLocaleString()}</td>
+                        <td class="font-mono">${Number.isFinite(iface.rx_pkts) && Number.isFinite(iface.tx_pkts) ? (iface.rx_pkts + iface.tx_pkts).toLocaleString() : 'NOT VERIFIED'}</td>
                         <td>${iface.peak_rx} / ${iface.peak_tx}</td>
                         <td>${iface.avg_rx} / ${iface.avg_tx}</td>
                     </tr>
@@ -6506,12 +6511,12 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                         <td class="text-slate-400 font-mono text-[11px]">${a.timestamp?.replace('T', ' ').slice(0, 19)}</td>
                         <td><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${a.engine === 'SURICATA' ? 'bg-sky-950 text-sky-300 border border-sky-800' : 'bg-indigo-950 text-indigo-300 border border-indigo-800'}">${a.engine}</span></td>
                         <td><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${sevClass}">${sevText}</span></td>
-                        <td>${sigDisplay}</td>
+                        <td><span class="text-[10px] text-amber-300 font-mono">${a.data_provenance || 'UNKNOWN'}</span>${sigDisplay}</td>
                         <td class="text-red-400 font-bold font-mono text-[11px]">${a.src_ip}${a.src_port ? ':' + a.src_port : ''}</td>
                         <td class="text-sky-400 font-mono text-[11px]">${a.dst_ip}${a.dst_port ? ':' + a.dst_port : ''}</td>
                         <td class="text-slate-400 font-mono text-[11px]">${a.mitre_technique || '-'}</td>
                         <td class="text-center whitespace-nowrap space-x-1">
-                            <button onclick="event.stopPropagation(); openPcapForensicModal('${a.signature.replace(/'/g, "\\'")}', '${a.src_ip}', '${a.dst_ip}', ${a.dst_port || 80}, ${a.sid || 0})" class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-950/70 dark:hover:bg-amber-900/90 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded transition cursor-pointer" title="5-Tuple 세션 PCAP 증적 카빙 및 Wireshark 뷰어 열기">
+                            <button onclick="event.stopPropagation(); openPcapForensicModal('${a.signature.replace(/'/g, "\\'")}', '${a.src_ip}', '${a.dst_ip}', ${a.dst_port ?? 'null'}, ${a.sid || 0}, ${a.src_port ?? 'null'}, '${a.protocol || ''}')" class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-950/70 dark:hover:bg-amber-900/90 dark:text-amber-300 border border-amber-300 dark:border-amber-800 rounded transition cursor-pointer" title="5-Tuple 세션 PCAP 증적 카빙 및 Wireshark 뷰어 열기">
                                 📦 ${btnPcapText}
                             </button>
                             <button onclick="event.stopPropagation(); interpretAlertInline('${a.signature.replace(/'/g, "\\'")}', '${a.category}', '${a.severity}', '${a.mitre_technique || ''}')" class="px-1.5 py-0.5 text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-sky-300 border border-slate-300 dark:border-slate-700 rounded cursor-pointer font-medium">
@@ -6826,7 +6831,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 `;
             } else {
                 document.getElementById('modalBody').innerHTML = `
-                    <p class="text-slate-400 font-mono text-xs">인터페이스 [${ifaceName}]의 실시간 패킷 카운터 및 vSwitch 미러링 상태가 정상 작동 중입니다.</p>
+                    <p class="text-slate-400 font-mono text-xs">인터페이스 [${ifaceName}]는 설계 인벤토리입니다. 패킷 카운터와 미러링 상태는 NOT VERIFIED입니다.</p>
                 `;
             }
             document.getElementById('generalModal').classList.remove('hidden');
@@ -6977,7 +6982,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                                     <div class="text-slate-200 mt-0.5">${data.architecture.model}</div>
                                 </div>
                                 <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
-                                    <div class="text-[10px] text-slate-500 uppercase font-bold">Primary IDS (실시간 인라인 탐지)</div>
+                                    <div class="text-[10px] text-slate-500 uppercase font-bold">Primary IDS (패시브 탐지 설계)</div>
                                     <div class="text-sky-300 font-bold mt-0.5">Suricata ${data.architecture.suricata}</div>
                                 </div>
                                 <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
@@ -8539,12 +8544,14 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
         /* PCAP Evidence Viewer & Session Carver Engine (Wireshark-in-Browser) */
         /* ============================================================================== */
         let currentPcapData = null;
-        let currentPcapFilename = "PCAP-20260824-ATK-002-SQLI.pcap";
+        let currentPcapFilename = null;
 
-        async function openPcapForensicModal(signature = '', srcIp = '', dstIp = '', dstPort = 80, sid = 0) {
+        async function openPcapForensicModal(signature = '', srcIp = '', dstIp = '', dstPort = null, sid = 0, srcPort = null, protocol = null) {
             const modal = document.getElementById('pcapForensicModal');
             if (!modal) return;
             modal.classList.remove('hidden');
+            currentPcapFilename = null;
+            currentPcapData = null;
 
             // If query parameters provided, perform automated carving
             if (signature || srcIp || dstPort || sid) {
@@ -8553,34 +8560,41 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            signature: signature,
-                            src_ip: srcIp,
-                            dest_ip: dstIp,
+                            signature: signature || null,
+                            src_ip: srcIp || null,
+                            dest_ip: dstIp || null,
+                            src_port: srcPort,
                             dest_port: dstPort,
-                            sid: sid
+                            protocol: protocol,
+                            sid: sid || null
                         })
                     });
-                    if (carveRes.ok) {
-                        const carveData = await carveRes.json();
-                        if (carveData.carved_file) {
+                    const carveData = await carveRes.json();
+                    if (!carveRes.ok) throw new Error(carveData.detail || `HTTP ${carveRes.status}`);
+                    if (carveData.status === 'success' && carveData.carved_file) {
                             currentPcapFilename = carveData.carved_file;
                             const selectEl = document.getElementById('pcap-scenario-select');
                             if (selectEl) selectEl.value = currentPcapFilename;
                             renderPcapInspection(carveData);
-                            return;
-                        }
+                        return;
                     }
+                    renderPcapInspection(carveData);
+                    showToast('일치하는 검증된 PCAP 세션이 없습니다.', 'info');
+                    return;
                 } catch (err) {
-                    console.warn('Auto-carve query fallback to standard load:', err);
+                    renderPcapInspection({ frames: [], packet_count: 0, sha256: '', integrity_verified: false, file_size_bytes: 0 });
+                    showToast(`PCAP 증거 검증 실패: ${err.message}`, 'error');
+                    return;
                 }
             }
 
             // Standard load
-            loadPcapScenario(currentPcapFilename);
+            showToast('검사할 PCAP 시나리오를 직접 선택하세요. 합성 샘플은 실측 증거가 아닙니다.', 'info');
         }
 
         async function loadPcapScenario(filename) {
-            currentPcapFilename = filename;
+            currentPcapFilename = null;
+            currentPcapData = null;
             const selectEl = document.getElementById('pcap-scenario-select');
             if (selectEl) selectEl.value = filename;
 
@@ -8588,6 +8602,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 const res = await fetch(`/api/pcap/inspect/${filename}?max_packets=50`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
+                currentPcapFilename = filename;
                 renderPcapInspection(data);
             } catch (err) {
                 console.error('Failed to load PCAP inspection:', err);
@@ -8619,6 +8634,10 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
             const frames = data.frames || [];
             if (frames.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="7" class="py-4 text-center text-slate-400">패킷 프레임이 없습니다.</td></tr>';
+                const dumpEl = document.getElementById('pcap-hex-dump-view');
+                const labelEl = document.getElementById('pcap-selected-frame-label');
+                if (dumpEl) dumpEl.innerText = '검증된 일치 패킷이 없습니다.';
+                if (labelEl) labelEl.innerText = '선택된 프레임 없음';
                 return;
             }
 
@@ -9456,7 +9475,10 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
         /* ============================================================================== */
         /* Official SOC Incident Investigation & Response Report (과제 1)                */
         /* ============================================================================== */
-        let currentReportIncidentId = 'IR-06';
+        let currentReportIncidentId = null;
+        let currentReportSource = 'observed';
+        let currentReportIncludeSynthetic = false;
+        let currentReportRequestSequence = 0;
         let currentIncidentReportData = null;
 
         function openApprovalModal(approvalId) {
@@ -9465,16 +9487,56 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
             if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
 
-        async function openIncidentReportModal(incidentId = 'IR-06', srcIp = '10.77.20.20') {
+        async function openIncidentReportModal(incidentId, srcIp = null, reportSource = 'observed', includeSynthetic = false) {
+            if (!incidentId || !['observed', 'template'].includes(reportSource)) {
+                alert('조사할 사건을 먼저 선택해 주세요.');
+                return;
+            }
+            const requestSequence = ++currentReportRequestSequence;
             currentReportIncidentId = incidentId;
+            currentReportSource = reportSource;
+            currentReportIncludeSynthetic = includeSynthetic === true;
+            currentIncidentReportData = null;
             const modal = document.getElementById('incidentReportModal');
             if (modal) modal.classList.remove('hidden');
+            const observedBody = document.getElementById('rep-modal-observed-body');
+            const templateBody = document.getElementById('rep-modal-template-body');
+            const kindEl = document.getElementById('rep-modal-kind');
+            if (templateBody) templateBody.classList.add('hidden');
+            if (observedBody) {
+                observedBody.textContent = '사건의 조사 근거를 불러오는 중...';
+                observedBody.classList.remove('hidden');
+            }
+            if (kindEl) kindEl.textContent = reportSource === 'template' ? 'SYNTHETIC · 합성 예시' : '관측 자료 · 운영 인수 미검증';
+            const requestedDoc = document.getElementById('rep-modal-doc-num');
+            const requestedClass = document.getElementById('rep-modal-classification');
+            if (requestedDoc) requestedDoc.textContent = incidentId;
+            if (requestedClass) requestedClass.textContent = 'NOT VERIFIED';
 
             try {
-                const res = await fetch(`/api/incidents/${encodeURIComponent(incidentId)}/report?scenario=MULTI`);
+                const params = new URLSearchParams({ source: reportSource, scenario: 'MULTI', include_synthetic: String(includeSynthetic === true) });
+                const res = await fetch(`/api/incidents/${encodeURIComponent(incidentId)}/report?${params}`, { cache: 'no-store' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
+                if (requestSequence !== currentReportRequestSequence) return;
+                if (reportSource === 'observed') {
+                    if (data.scope !== 'evidence_based_case_report' || typeof data.rendered_markdown !== 'string') {
+                        throw new Error('관측 보고서 형식이 일치하지 않습니다.');
+                    }
+                    currentIncidentReportData = data;
+                    if (observedBody) observedBody.textContent = data.rendered_markdown;
+                    const observedDoc = document.getElementById('rep-modal-doc-num');
+                    const observedClass = document.getElementById('rep-modal-classification');
+                    if (observedDoc) observedDoc.textContent = data.incident_id;
+                    if (observedClass) observedClass.textContent = data.data_provenance || 'UNKNOWN';
+                    return;
+                }
+                if (data.scope !== 'scenario_template' || data.data_provenance !== 'SYNTHETIC') {
+                    throw new Error('합성 예시 형식이 일치하지 않습니다.');
+                }
                 currentIncidentReportData = data;
+                if (observedBody) observedBody.classList.add('hidden');
+                if (templateBody) templateBody.classList.remove('hidden');
 
                 // Bind Header
                 const docNumEl = document.getElementById('rep-modal-doc-num');
@@ -9492,7 +9554,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 if (actorEl) actorEl.innerText = data.executive_summary.threat_actor_ip;
                 if (victimEl) victimEl.innerText = data.executive_summary.target_asset_ip;
                 if (dateEl) dateEl.innerText = data.metadata.generated_at;
-                if (verdictEl) verdictEl.innerText = `${data.executive_summary.verdict} (위협 입증)`;
+                if (verdictEl) verdictEl.innerText = data.executive_summary.verdict || 'UNRESOLVED';
                 if (sevEl) sevEl.innerText = data.executive_summary.severity;
 
                 // 1. Executive Summary
@@ -9500,8 +9562,8 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                 const mttdEl = document.getElementById('rep-modal-mttd');
                 const mttrEl = document.getElementById('rep-modal-mttr');
                 if (sumEl) sumEl.innerText = data.executive_summary.summary_ko;
-                if (mttdEl) mttdEl.innerText = `${data.executive_summary.mttd} (실시간 탐지)`;
-                if (mttrEl) mttrEl.innerText = `${data.executive_summary.mttr} (SOAR 자동화)`;
+                if (mttdEl) mttdEl.innerText = data.executive_summary.mttd || 'NOT VERIFIED';
+                if (mttrEl) mttrEl.innerText = data.executive_summary.mttr || 'NOT VERIFIED';
 
                 // 1.1 CTI Threat Intel & Simulation Verification
                 const ti = data.threat_intelligence || {};
@@ -9524,7 +9586,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                         ? 'px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 text-[10px] font-bold flex items-center gap-1'
                         : 'px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 text-[10px] font-bold';
                     simBadgeEl.innerHTML = ti.simulation_verified
-                        ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 모의 침투 실측 검증 완료'
+                        ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 합성 시나리오 참조 · 실측 미검증'
                         : '모의 침투 미검증';
                 }
 
@@ -9589,18 +9651,29 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
                     actionsList.innerHTML = data.root_cause_and_remediation.short_term_actions.map(a => `<li>${a}</li>`).join('');
                 }
             } catch (err) {
+                if (requestSequence !== currentReportRequestSequence) return;
+                currentIncidentReportData = null;
+                if (observedBody) {
+                    observedBody.textContent = '보고서를 불러오지 못했습니다. 사건 선택과 원문 참조를 확인해 주세요.';
+                    observedBody.classList.remove('hidden');
+                }
+                if (templateBody) templateBody.classList.add('hidden');
                 console.error('Error fetching incident report:', err);
                 alert('침해사고 조사 보고서 데이터를 불러오는 중 오류가 발생했습니다: ' + err.message);
             }
         }
 
         function closeIncidentReportModal() {
+            ++currentReportRequestSequence;
+            currentIncidentReportData = null;
             const modal = document.getElementById('incidentReportModal');
             if (modal) modal.classList.add('hidden');
         }
 
         function printIncidentReport() {
-            const url = `/api/incidents/${encodeURIComponent(currentReportIncidentId)}/report/print?scenario=MULTI`;
+            if (!currentIncidentReportData || !currentReportIncidentId) return;
+            const params = new URLSearchParams({ source: currentReportSource, scenario: 'MULTI', include_synthetic: String(currentReportIncludeSynthetic) });
+            const url = `/api/incidents/${encodeURIComponent(currentReportIncidentId)}/report/print?${params}`;
             const win = window.open(url, '_blank');
             if (win) {
                 win.focus();
@@ -9610,27 +9683,39 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
         }
 
         async function downloadIncidentReportMarkdown() {
+            if (!currentIncidentReportData || !currentReportIncidentId) return;
+            const incidentId = currentReportIncidentId;
+            const source = currentReportSource;
+            const includeSynthetic = currentReportIncludeSynthetic;
+            const requestSequence = currentReportRequestSequence;
             try {
-                const res = await fetch(`/api/incidents/${encodeURIComponent(currentReportIncidentId)}/report/markdown?scenario=MULTI`);
+                const params = new URLSearchParams({ source, scenario: 'MULTI', include_synthetic: String(includeSynthetic) });
+                const res = await fetch(`/api/incidents/${encodeURIComponent(incidentId)}/report/markdown?${params}`, { cache: 'no-store' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const text = await res.text();
+                if (requestSequence !== currentReportRequestSequence) return;
                 const blob = new Blob([text], { type: 'text/markdown;charset=utf-8;' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `incident_report_${currentReportIncidentId}.md`;
+                a.download = `incident_report_${incidentId}.md`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                showActionToast(`📄 ${currentReportIncidentId} 침해사고 조사 보고서(.md)가 다운로드되었습니다.`);
+                showActionToast(`📄 ${incidentId} 침해사고 조사 보고서(.md)가 다운로드되었습니다.`);
             } catch (err) {
+                if (requestSequence !== currentReportRequestSequence) return;
                 alert('마크다운 보고서 다운로드 실패: ' + err.message);
             }
         }
 
         function openCurrentInvestigationReport() {
-            const incId = activeIncidentId || 'IR-06';
+            if (!activeIncidentId) {
+                alert('조사할 사건을 먼저 선택해 주세요.');
+                return;
+            }
+            const incId = activeIncidentId;
             const srcIpEl = document.getElementById('inv-modal-src-ip');
             const srcIp = srcIpEl ? srcIpEl.textContent : '10.77.20.20';
             openIncidentReportModal(incId, srcIp);
@@ -9728,7 +9813,7 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
             }
             if (badge) {
                 badge.className = 'px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 text-[10px]';
-                badge.innerText = '공격 패킷 생성 및 주입 중...';
+                badge.innerText = '합성 이벤트 생성 중...';
             }
 
             try {
@@ -9751,21 +9836,20 @@ trace id 9f1 inet filter forward packet: iif "eth-attack" oif "eth-victim" ip sa
 
                 if (badge) {
                     badge.className = 'px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 text-[10px]';
-                    badge.innerText = '인젝션 성공 (Live Injected)';
+                    badge.innerText = '합성 이벤트 저장 (SYNTHETIC)';
                 }
 
                 const logEntry = `[${result.timestamp}] [SUCCESS] [${result.technique_id}] ${result.scenario_name}\n` +
                     ` ➔ Attacker: ${result.attacker_ip} ➔ Target: ${result.target_ip}:${result.target_port} (${result.tactic})\n` +
-                    ` ➔ Suricata EVE Event Emitted: SID ${result.suricata_sid} (${result.alerts_generated} records)\n` +
-                    ` ➔ Snort 3 Alert Emitted: SID ${result.snort_sid}\n` +
-                    ` ➔ Hyper-V Port Mirroring Active: Mirrored to nic-monitor (+${(result.alerts_generated || 1) * 120} pkts captured)\n` +
-                    ` ➔ SIEM & Correlation Engine Pipeline Triggered! (Telemetry refreshed)\n\n`;
+                    ` ➔ SYNTHETIC: ${result.alerts_generated} generated events in isolated demo logs\n` +
+                    ` ➔ Runtime packet visibility: NOT VERIFIED\n` +
+                    ` ➔ IDS detection / Wazuh pipeline: NOT VERIFIED\n\n`;
 
                 if (consoleOut) {
                     consoleOut.innerText = logEntry + consoleOut.innerText;
                 }
 
-                showToast(`모의 공격 [${result.technique_id}] ${intensity}건이 실시간 주입되었습니다!`, 'success');
+                showToast(`합성 시나리오 [${result.technique_id}]를 격리 로그에 저장했습니다. 실측 목록은 변경하지 않습니다.`, 'info');
 
                 // Refresh main telemetry & matrix
                 if (typeof refreshAllTelemetry === 'function') {

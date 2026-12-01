@@ -1,3 +1,5 @@
+from html import unescape
+
 from fastapi.testclient import TestClient
 
 from dashboard.app import app
@@ -9,7 +11,7 @@ def test_dashboard_index_html():
     response = client.get("/")
     assert response.status_code == 200
     assert "Security Operations Center" in response.text
-    assert "Suricata & Snort Lab" in response.text
+    assert "Suricata & Snort Lab" in unescape(response.text)
 
 
 def test_dashboard_api_stats():
@@ -59,12 +61,15 @@ def test_dashboard_api_notifications_history():
     assert isinstance(data, list)
 
 
-def test_dashboard_api_notifications_test_dispatch():
-    # Test simulation endpoint
+def test_dashboard_api_notifications_test_dispatch_is_disabled(monkeypatch):
+    import dashboard.app as api
+
+    async def forbidden(*_args, **_kwargs):
+        raise AssertionError("Disabled notification route reached the dispatcher")
+
+    monkeypatch.setattr(api.notification_dispatcher, "send_test_notification", forbidden)
     response = client.post("/api/notifications/test", json={"channel": "slack"})
-    assert response.status_code == 200
-    data = response.json()
-    assert data["status"] in ("completed", "dry_run", "suppressed", "throttled")
-    assert "incident_id" in data
+    assert response.status_code == 403
+    assert response.json() == {"detail": "LEGACY_WRITE_ENDPOINT_DISABLED"}
 
 

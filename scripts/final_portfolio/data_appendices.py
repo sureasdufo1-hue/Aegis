@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Technical Appendices Data for Aegis SOC Master Portfolio.
-Updated with 87 Pytest Suite, Track 1~4 Evidences, Rule Catalog, and MITRE ATT&CK Matrix.
+Unverified manual appendix material, retained as report templates.
+Historical counts and result strings are not current execution evidence.
 """
+from .report_status import template_text
 
-EV_DATA = [
+_LEGACY_EV_DATA = [
     ["EV-HOST-001", "호스트 가상화", "Windows Hyper-V, WSL2, Docker Desktop 호환성 점검", "통과", "GATE-HOST-01"],
     ["EV-NET-001", "가상 네트워크", "3개 vSwitch 분리 및 nftables 게이트웨이 라우팅 검증", "통과", "GATE-NET-01"],
     ["EV-MIRROR-001", "패킷 가시성", "Hyper-V 포트 미러링 (Victim ➔ Sensor Monitor 무손실)", "통과", "GATE-MIRROR-01"],
@@ -19,7 +20,7 @@ EV_DATA = [
     ["EV-TLS-001", "TLS 1.3 복호화", "Nginx SSL Termination 리버스 프록시 L7 가시성 확보", "통과", "GATE-TLS-01"]
 ]
 
-RULE_CAT = [
+_LEGACY_RULE_CAT = [
     ["네트워크 정찰", "SID 9000001 ~ 9000008 (8종)", "TCP NULL, FIN, Xmas, SYN 스캔, UDP 스캔, ICMP 스윕, Masscan 탐색", "T1595, T1046"],
     ["웹 공격", "SID 9010001 ~ 9010007 (7종)", "SQLi UNION/Error, Directory Traversal, XSS 태그 주입, 시스템 명령 주입", "T1190, T1083, T1059"],
     ["인증 대입", "SID 9020001 ~ 9020002 (2종)", "SSH 무차별 대입(30초 5회), 웹 HTTP POST 로그인 플러딩 감지", "T1110.001"],
@@ -29,7 +30,7 @@ RULE_CAT = [
     ["Wazuh SIEM 규칙", "Rule ID 100100 ~ 100203 (7종)", "EVE JSON 디코더 복합 상속 및 호스트-네트워크 교차 상관분석 규칙", "Wazuh 4.14.7"]
 ]
 
-MITRE_CAT = [
+_LEGACY_MITRE_CAT = [
     ["TA0043 Reconnaissance", "T1595.001 (Active Scanning - IP Blocks)", "SID 9000001~9000003, 9000006", "통과"],
     ["TA0007 Discovery", "T1046 (Network Service Discovery)", "SID 9000004, 9000005, 9000007", "통과"],
     ["TA0001 Initial Access", "T1190 (Exploit Public-Facing Application)", "SID 9010001~9010003", "통과"],
@@ -40,7 +41,7 @@ MITRE_CAT = [
     ["TA0040 Impact", "T1498.001 (Network Denial of Service - Flood)", "SID 9000003, 9000005", "통과"]
 ]
 
-TEST_CAT = [
+_LEGACY_TEST_CAT = [
     ["test_policy_validator.py", "12건", "핵심 인프라(10.77.10.1) 차단 거부, 비인가 명령 필터링, 프롬프트 주입 방어", "통과 (12/12)"],
     ["test_correlation_engine.py", "10건", "30분 슬라이딩 윈도우 집계, 킬체인 3단계 승격, 인시던트 중복 방지", "통과 (10/10)"],
     ["test_detection_tuning.py", "8건", "SID 9010001 rev:1 vs rev:2 오탐 제거, 공격 패킷 100% 탐지 유지", "통과 (8/8)"],
@@ -55,7 +56,7 @@ TEST_CAT = [
     ["합계 (Total Regression Suite)", "87건", "전체 파이프라인 자동화 단위/통합 회귀 테스트 스위트 (16.39초)", "통과 (86 Pass, 1 Skip)"]
 ]
 
-CMD_DATA = [
+_LEGACY_CMD_DATA = [
     ["명령어 / 설정 파일", "실행 환경", "주요 용도 및 설명"],
     ["python scripts/validate_rules.py", "Host / CI", "Detection-as-Code: Suricata(47)·Snort(28)·Wazuh(7) 82개 룰 무결성 린터 검증"],
     ["suricata -T -c /etc/suricata/suricata.yaml", "soc-sensor (Linux)", "Suricata 설정 파일 및 커스텀 룰셋 문법 무결성 사전 검증 (-T 테스트 모드)"],
@@ -67,7 +68,7 @@ CMD_DATA = [
     ["python -m pytest tests/ -v", "Host (Windows/WSL)", "전체 87개 자동화 단위/통합 회귀 테스트 스위트 전수 실행 (100% 통과)"]
 ]
 
-GLO_DATA = [
+_LEGACY_GLO_DATA = [
     ["용어 / 약어", "원어 (Full Name)", "알기 쉬운 한국어 정의 및 본 보고서 내 의미"],
     ["AF_PACKET", "Address Family Packet", "리눅스 커널 수준의 고속 원시 패킷 수신 메커니즘 (버퍼 오버헤드 최소화로 제로 드롭 지원)"],
     ["C2", "Command and Control", "공격자가 침해된 내부 서버를 원격에서 조종하기 위해 구축하는 명령제어 통신 채널"],
@@ -79,4 +80,28 @@ GLO_DATA = [
     ["RAG", "Retrieval-Augmented Generation", "LLM이 답변을 작성할 때 검증된 내부 룰북을 먼저 검색하여 인용함으로써 환각을 차단하는 기술"],
     ["SOAR", "Security Orchestration & Response", "경보 전파, 방화벽 차단 티켓 생성 등 침해사고 대응 과정을 표준화하고 자동화하는 관제 체계"],
     ["SSL Termination", "SSL/TLS 종단", "리버스 프록시가 외부 HTTPS 암호화를 복호화하여 평문 HTTP로 변환해 IDS에 가시성을 제공하는 기법"]
+]
+
+# An ID/reference alone is not a verified artifact or gate declaration. Even a
+# gate-level offline PASS cannot certify this particular legacy catalog entry.
+EV_DATA = [
+    [evidence_id, area, template_text(description), "BLOCKED", gate]
+    for evidence_id, area, description, _old_result, gate in _LEGACY_EV_DATA
+]
+RULE_CAT = [[template_text(cell) for cell in row] for row in _LEGACY_RULE_CAT]
+MITRE_CAT = [
+    [tactic, template_text(technique), template_text(rules), "BLOCKED"]
+    for tactic, technique, rules, _old_result in _LEGACY_MITRE_CAT
+]
+TEST_CAT = [
+    [filename, "NOT VERIFIED", template_text(f"수동 집계 주장: {count}; {description}; {old_result}"), "BLOCKED"]
+    for filename, count, description, old_result in _LEGACY_TEST_CAT
+]
+CMD_DATA = [_LEGACY_CMD_DATA[0]] + [
+    [template_text(command), environment, template_text(description)]
+    for command, environment, description in _LEGACY_CMD_DATA[1:]
+]
+GLO_DATA = [_LEGACY_GLO_DATA[0]] + [
+    [term, expansion, template_text(description)]
+    for term, expansion, description in _LEGACY_GLO_DATA[1:]
 ]

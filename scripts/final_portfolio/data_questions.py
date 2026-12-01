@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-23 Technical Defense Questions and Answers for SOC Interview Defense.
+Manual interview narratives retained as unverified report templates.
 """
-qa_list = [
+from .report_status import TEMPLATE_LABEL, template_text
+
+_UNVERIFIED_QA = [
     (
         "Q01. 가상 네트워크를 굳이 3개 구역(ZONE-ATTACK, VICTIM, MGMT)으로 쪼갠 보안 아키텍처적 이유는 무엇인가요?",
         "실제 엔터프라이즈 환경에서는 웹 서비스가 돌아가는 DMZ 서버와 보안 로그가 쌓이는 관리망이 물리적으로 분리되어야 안전합니다. "
@@ -196,4 +198,15 @@ qa_list = [
             "infrastructure/docker/nginx/nginx.conf, docker-compose.yml, scripts/simulate_tls_decryption_pipeline.py, evidence/EV-TLS-001/"
         )
     ]
+
+# Preserve the historical wording without asserting that these events occurred.
+# References are reading pointers, not a command/output/hash execution record.
+qa_list = [
+    (
+        f"{TEMPLATE_LABEL} {question}",
+        template_text(answer),
+        f"참고 경로(실행 증거 미연결; NOT VERIFIED): {reference}",
+    )
+    for question, answer, reference in _UNVERIFIED_QA
+]
 

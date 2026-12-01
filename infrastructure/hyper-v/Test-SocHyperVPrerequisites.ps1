@@ -1,184 +1,178 @@
 <#
 .SYNOPSIS
-    Prerequisite & Readiness Assessment Script for Phase 32 Hyper-V SOC Lab
+    Read-only host metadata inspection; never a provisioning or runtime gate PASS.
 .DESCRIPTION
-    Performs comprehensive, read-only inspection of Windows host, Hyper-V features,
-    administrator privileges, resource capacity (CPU, RAM, Disk), ISO images,
-    and network subnet collision before any provisioning actions.
+    Separates query collection and limited configuration checks from readiness.
+    Resources, ISO existence, and existing VM/switch lists are observations only.
+    No selected session budget, guest OS, packet visibility, or IDS/SIEM is tested.
 #>
-
 [CmdletBinding()]
 param(
-    [string]$VmRootPath = "C:\SOC-Lab\vm",
-    [string]$IsoRootPath = "C:\SOC-Lab\iso",
-    [string]$UbuntuIsoName = "ubuntu-22.04.5-live-server-amd64.iso",
-    [string]$KaliIsoName = "kali-linux-2026.2-installer-amd64.iso"
+    [string]$VmRootPath = 'C:\SOC-Lab\vm',
+    [string]$IsoRootPath = 'C:\SOC-Lab\iso',
+    [string]$UbuntuIsoName = 'ubuntu-22.04.5-live-server-amd64.iso',
+    [string]$KaliIsoName = 'kali-linux-2026.2-installer-amd64.iso'
 )
-
-$ErrorActionPreference = "Continue"
-
-Write-Host "====================================================================" -ForegroundColor Cyan
-Write-Host " 🔍 [SOC LAB] Phase 32: Hyper-V Infrastructure Prerequisites Check" -ForegroundColor Cyan
-Write-Host "====================================================================" -ForegroundColor Cyan
-
+$ErrorActionPreference = 'Stop'
+$observations = [Collections.Generic.List[object]]::new()
+$checks = [Collections.Generic.List[object]]::new()
 $report = [ordered]@{
-    Timestamp          = (Get-Date).ToString("yyyy-MM-ddTHH:mm:sszzz")
-    HostName           = $env:COMPUTERNAME
-    OSName             = (Get-CimInstance Win32_OperatingSystem).Caption
-    OSVersion          = [System.Environment]::OSVersion.VersionString
-    IsAdmin            = $false
-    HyperVService      = "NotFound"
-    HyperVServiceState = "NotFound"
-    TotalCores         = 0
-    LogicalProcessors  = 0
-    TotalRAM_GB        = 0
-    FreeRAM_GB         = 0
-    TargetDriveFree_GB = 0
-    TargetDrivePath    = $VmRootPath
-    UbuntuIsoExists    = $false
-    KaliIsoExists      = $false
-    SubnetConflicts    = @()
-    ExistingVMSwitches = @()
-    ExistingSOCVMs     = @()
-    PassAssessment     = $false
-    BlockerReasons     = @()
+    SchemaVersion = 2; Timestamp = [DateTimeOffset]::Now.ToString('o')
+    Scope = 'Read-only host metadata and limited configuration only'
+    DataProvenance = 'RUNTIME'; HostName = $env:COMPUTERNAME
+    OSName = $null; OSVersion = $null; IsAdmin = $null
+    HyperVService = $null; HyperVServiceState = $null; HyperVFeatureState = $null
+    TotalCores = $null; LogicalProcessors = $null
+    TotalRAM_GB = $null; FreeRAM_GB = $null; MemoryUnit = 'GiB (legacy *_GB names)'
+    TargetDriveFree_GB = $null; TargetDriveFreeBytes = $null; TargetDrivePath = $VmRootPath
+    UbuntuIsoExists = $null; KaliIsoExists = $null
+    SubnetConflicts = @(); LabRouteCandidates = @(); LabHostAddresses = @()
+    ExistingVMSwitches = @(); ExistingSOCVMs = @()
+    Observations = @(); ConfigurationChecks = @()
+    CollectionResult = 'BLOCKED'; ConfigurationResult = 'BLOCKED'
+    ResourceObservationResult = 'BLOCKED'; NetworkObservationResult = 'BLOCKED'
+    ExistingInventoryResult = 'BLOCKED'; ResourceBudgetResult = 'BLOCKED'
+    NetworkReadiness = 'BLOCKED'; ProvisioningResult = 'BLOCKED'
+    GuestOSInstallation = 'NOT VERIFIED'; GuestBoot = 'NOT VERIFIED'
+    SensorNoL3 = 'NOT VERIFIED'; PacketVisibility = 'NOT VERIFIED'
+    OverallResult = 'BLOCKED'; PassAssessment = $false; BlockerReasons = @()
+    ConfigurationScope = 'Observed Windows host, Hyper-V feature, vmms state and incompatible host lab IP claims; not topology/routing/firewall verification'
+    RouteCoverage = 'Narrow 10.77.10/20/30 prefix candidates only; broader overlapping prefixes and effective routing are NOT VERIFIED'
+    ResourceBudgetReference = 'docs/04-deployment/BOUNDED_P0_EXECUTION_BUDGET_2026-11-23.md; no proposed thresholds applied by this inspector'
+    ApprovedVersions = @{Suricata='8.0.6';Snort='3.12.2.0';libDAQ='3.0.27';Wazuh='4.14.7';ATTACK='19.2'}
+    InstalledVersions = 'NOT VERIFIED'
+    Notes = @(
+        'Query PASS is retrieval success, not host readiness or permission to change configuration.',
+        'Resource values are snapshots. No arbitrary RAM/disk minimum or full virtual-disk allocation requirement is enforced.',
+        'ISO existence does not prove image identity, guest installation, attached media or boot readiness. Missing ISO does not disprove an existing guest OS.',
+        'Existing VM/switch lists are inventory only; absence is not proof of provider failure or a request to provision.',
+        'No known incompatible host IP in the selected subset is not an exhaustive no-conflict or packet-visibility verdict.'
+    )
 }
-
-# 1. Administrator Privileges
-$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-$report.IsAdmin = $isAdmin
-if ($isAdmin) {
-    Write-Host "[✔] Administrator Privileges: ELEVATED" -ForegroundColor Green
-} else {
-    Write-Host "[!] Administrator Privileges: NOT ELEVATED (Standard User Mode)" -ForegroundColor Yellow
-    $report.BlockerReasons += "Administrator privileges required to create Hyper-V vSwitches and VMs."
+function Read-Observation {
+    param([string]$Id, [string]$Command, [scriptblock]$Query)
+    $row = [ordered]@{Id=$Id;Command=$Command;ObservedAt=[DateTimeOffset]::Now.ToString('o');Result='BLOCKED';Actual=@();Error=$null}
+    try { $row.Actual=@(& $Query); $row.Result='PASS' }
+    catch { $row.Error=@{Type=$_.Exception.GetType().FullName;Message=$_.Exception.Message} }
+    $observations.Add($row)
+    return $row
 }
-
-# 2. OS and Hyper-V Service
-$vmms = Get-Service vmms -ErrorAction SilentlyContinue
-if ($vmms) {
-    $report.HyperVService = "Installed"
-    $report.HyperVServiceState = $vmms.Status.ToString()
-    $svcColor = if ($vmms.Status -eq "Running") { "Green" } else { "Yellow" }
-    Write-Host "[✔] Hyper-V Service (vmms): $($vmms.Status)" -ForegroundColor $svcColor
-    if ($vmms.Status -ne "Running") {
-        $report.BlockerReasons += "Hyper-V Service (vmms) is not in 'Running' state."
+function Merge-QueryResults {
+    param([object[]]$Rows)
+    if (@($Rows | Where-Object {$_.Result -ne 'PASS'}).Count -gt 0) { return 'BLOCKED' }
+    return 'PASS'
+}
+$admin = Read-Observation 'ADMIN-TOKEN' 'Current Windows process token only; no elevation request' {
+    ([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+if ($admin.Result -eq 'PASS' -and $admin.Actual.Count -eq 1) { $report.IsAdmin=$admin.Actual[0] }
+$os = Read-Observation 'HOST-OS' 'Get-CimInstance Win32_OperatingSystem caption/version' {
+    $rows=@(Get-CimInstance Win32_OperatingSystem -ErrorAction Stop)
+    if ($rows.Count -ne 1 -or -not $rows[0].Caption -or -not $rows[0].Version) { throw 'OS metadata was not returned completely.' }
+    $rows[0] | Select-Object Caption,Version
+}
+if ($os.Result -eq 'PASS') {
+    $report.OSName=$os.Actual[0].Caption; $report.OSVersion=$os.Actual[0].Version
+    $checks.Add(@{Id='WINDOWS-HOST';Result=$(if($report.OSName -match 'Windows'){'PASS'}else{'FAIL'});Actual=$report.OSName})
+}
+$cpu = Read-Observation 'HOST-CPU' 'Get-CimInstance Win32_Processor core metadata; no capacity threshold' {
+    $rows=@(Get-CimInstance Win32_Processor -ErrorAction Stop)
+    if ($rows.Count -eq 0) { throw 'Processor metadata was not returned.' }
+    foreach ($row in $rows) {
+        if ($null -eq $row.NumberOfCores -or $null -eq $row.NumberOfLogicalProcessors -or [long]$row.NumberOfCores -le 0 -or [long]$row.NumberOfLogicalProcessors -le 0) { throw 'Processor metadata is missing or invalid.' }
     }
-} else {
-    Write-Host "[✖] Hyper-V Service (vmms): NOT FOUND" -ForegroundColor Red
-    $report.BlockerReasons += "Hyper-V Virtual Machine Management Service is not installed or enabled."
+    [pscustomobject]@{Cores=($rows|Measure-Object NumberOfCores -Sum).Sum;LogicalProcessors=($rows|Measure-Object NumberOfLogicalProcessors -Sum).Sum}
 }
-
-# 3. CPU and RAM Capacity
-$proc = Get-CimInstance Win32_Processor
-$totalCores = ($proc | Measure-Object -Property NumberOfCores -Sum).Sum
-$totalLogProc = ($proc | Measure-Object -Property NumberOfLogicalProcessors -Sum).Sum
-$report.TotalCores = $totalCores
-$report.LogicalProcessors = $totalLogProc
-
-$os = Get-CimInstance Win32_OperatingSystem
-$totalRAM = [math]::Round($os.TotalVisibleMemorySize / 1MB, 2)
-$freeRAM = [math]::Round($os.FreePhysicalMemory / 1MB, 2)
-$report.TotalRAM_GB = $totalRAM
-$report.FreeRAM_GB = $freeRAM
-
-Write-Host "[✔] CPU Cores: $totalCores cores ($totalLogProc logical processors)" -ForegroundColor Green
-Write-Host "[✔] Memory: Total ${totalRAM} GB | Free ${freeRAM} GB (Required for 4 VMs: 17 GB)" -ForegroundColor Green
-
-if ($totalRAM -lt 16) {
-    $report.BlockerReasons += "Total RAM is less than 16GB requirement."
+if ($cpu.Result -eq 'PASS') { $report.TotalCores=$cpu.Actual[0].Cores; $report.LogicalProcessors=$cpu.Actual[0].LogicalProcessors }
+$memory = Read-Observation 'HOST-MEMORY' 'Get-CimInstance Win32_OperatingSystem RAM in KiB; snapshot only' {
+    $rows=@(Get-CimInstance Win32_OperatingSystem -ErrorAction Stop)
+    if ($rows.Count -ne 1 -or $null -eq $rows[0].TotalVisibleMemorySize -or $null -eq $rows[0].FreePhysicalMemory) { throw 'RAM metadata was not returned completely.' }
+    if ([long]$rows[0].TotalVisibleMemorySize -le 0 -or [long]$rows[0].FreePhysicalMemory -lt 0 -or [long]$rows[0].FreePhysicalMemory -gt [long]$rows[0].TotalVisibleMemorySize) { throw 'RAM metadata is invalid.' }
+    $rows[0] | Select-Object TotalVisibleMemorySize,FreePhysicalMemory
 }
-
-# 4. Storage Space on Target Drive
-$driveLetter = (Split-Path -Qualifier $VmRootPath).TrimEnd(':')
-$drive = Get-PSDrive -Name $driveLetter -PSProvider FileSystem -ErrorAction SilentlyContinue
-if ($drive) {
-    $freeDriveGB = [math]::Round($drive.Free / 1GB, 2)
-    $report.TargetDriveFree_GB = $freeDriveGB
-    Write-Host "[✔] Target Storage (${driveLetter}:): Free ${freeDriveGB} GB (Required for VHDX: 166 GB)" -ForegroundColor Green
-    if ($freeDriveGB -lt 50) {
-        $report.BlockerReasons += "Target drive has less than 50GB free space for full VM provisioning."
-    }
-} else {
-    Write-Host "[!] Target Drive '$driveLetter' not found." -ForegroundColor Yellow
+if ($memory.Result -eq 'PASS') {
+    $report.TotalRAM_GB=[Math]::Round(([double]$memory.Actual[0].TotalVisibleMemorySize/1MB),4)
+    $report.FreeRAM_GB=[Math]::Round(([double]$memory.Actual[0].FreePhysicalMemory/1MB),4)
 }
-
-# 5. ISO Images Inspection
-$ubuntuIsoPath = Join-Path $IsoRootPath $UbuntuIsoName
-$kaliIsoPath = Join-Path $IsoRootPath $KaliIsoName
-
-$report.UbuntuIsoExists = (Test-Path $ubuntuIsoPath)
-$report.KaliIsoExists = (Test-Path $kaliIsoPath)
-
-if ($report.UbuntuIsoExists) {
-    Write-Host "[✔] Ubuntu Server ISO: FOUND ($ubuntuIsoPath)" -ForegroundColor Green
-} else {
-    Write-Host "[!] Ubuntu Server ISO: NOT FOUND ($ubuntuIsoPath)" -ForegroundColor Yellow
-    $report.BlockerReasons += "Ubuntu Server ISO missing at $ubuntuIsoPath"
+$service = Read-Observation 'HYPERV-SERVICE' 'Get-Service vmms; command failure is not invented NotFound state' {
+    $rows=@(Get-Service -Name vmms -ErrorAction Stop)
+    if ($rows.Count -ne 1 -or $rows[0].Name -ne 'vmms' -or -not $rows[0].Status) { throw 'Exact vmms state was not returned.' }
+    $rows[0] | Select-Object Name,@{N='Status';E={[string]$_.Status}}
 }
-
-if ($report.KaliIsoExists) {
-    Write-Host "[✔] Kali Linux ISO: FOUND ($kaliIsoPath)" -ForegroundColor Green
-} else {
-    Write-Host "[!] Kali Linux ISO: NOT FOUND ($kaliIsoPath)" -ForegroundColor Yellow
-    $report.BlockerReasons += "Kali Linux ISO missing at $kaliIsoPath"
+if ($service.Result -eq 'PASS') {
+    $report.HyperVService='Installed'; $report.HyperVServiceState=$service.Actual[0].Status
+    $checks.Add(@{Id='VMMS-RUNNING';Result=$(if($report.HyperVServiceState -eq 'Running'){'PASS'}else{'FAIL'});Actual=$report.HyperVServiceState})
 }
-
-# 6. Network Subnet Collision Analysis
-Write-Host "`n[*] Inspecting local IP routes and adapters for collisions..." -ForegroundColor Cyan
-$targetSubnets = @("10.77.10.", "10.77.20.", "10.77.30.")
-$existingRoutes = Get-NetRoute -AddressFamily IPv4 -ErrorAction SilentlyContinue
-$collisions = @()
-foreach ($sub in $targetSubnets) {
-    $match = $existingRoutes | Where-Object { $_.DestinationPrefix -like "$sub*" }
-    if ($match) {
-        foreach ($m in $match) {
-            # Ignore expected vEthernet (soc-vsw-mgmt) route if already deployed
-            if ($m.InterfaceAlias -ne "vEthernet (soc-vsw-mgmt)") {
-                $collisions += "Subnet $sub conflicts with interface '$($m.InterfaceAlias)' (Route: $($m.DestinationPrefix))"
-            }
-        }
-    }
+$feature = Read-Observation 'HYPERV-FEATURE' 'Get-WindowsOptionalFeature Microsoft-Hyper-V-All; observed state only' {
+    $rows=@(Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -ErrorAction Stop)
+    if ($rows.Count -ne 1 -or $rows[0].FeatureName -ne 'Microsoft-Hyper-V-All' -or [string]::IsNullOrWhiteSpace([string]$rows[0].State)) { throw 'Exact Hyper-V feature state was not returned.' }
+    $rows[0] | Select-Object FeatureName,@{N='State';E={[string]$_.State}}
 }
-$report.SubnetConflicts = $collisions
-if ($collisions.Count -eq 0) {
-    Write-Host "[✔] Network Collision Check: NO CONFLICTS (10.77.10/20/30.0/24 are clean)" -ForegroundColor Green
-} else {
-    foreach ($col in $collisions) {
-        Write-Host "[!] Subnet Collision: $col" -ForegroundColor Yellow
-        $report.BlockerReasons += $col
-    }
+if ($feature.Result -eq 'PASS') {
+    $report.HyperVFeatureState=$feature.Actual[0].State
+    $featureResult=if($report.HyperVFeatureState -eq 'Enabled'){'PASS'}elseif($report.HyperVFeatureState -in @('Disabled','DisabledWithPayloadRemoved')){'FAIL'}else{'BLOCKED'}
+    $checks.Add(@{Id='HYPERV-ENABLED';Result=$featureResult;Actual=$report.HyperVFeatureState})
 }
-
-# 7. Existing Hyper-V Switches and VMs (if accessible)
-if ($isAdmin) {
-    $switches = Get-VMSwitch -Name "soc-vsw-*" -ErrorAction SilentlyContinue
-    if ($switches) {
-        $report.ExistingVMSwitches = @($switches | Select-Object -ExpandProperty Name)
-        Write-Host "[*] Existing SOC Switches: $($report.ExistingVMSwitches -join ', ')" -ForegroundColor Yellow
-    }
-    $vms = Get-VM -Name "soc-*" -ErrorAction SilentlyContinue
-    if ($vms) {
-        $report.ExistingSOCVMs = @($vms | Select-Object -ExpandProperty Name)
-        Write-Host "[*] Existing SOC VMs: $($report.ExistingSOCVMs -join ', ')" -ForegroundColor Yellow
-    }
+$disk = Read-Observation 'TARGET-DRIVE' 'Get-PSDrive free bytes for selected local drive; no hardcoded readiness minimum' {
+    $qualifier=Split-Path -Qualifier $VmRootPath -ErrorAction Stop
+    if ($qualifier -notmatch '^[A-Za-z]:$') { throw 'Selected path must identify a local drive letter for this metadata query.' }
+    $rows=@(Get-PSDrive -Name $qualifier.TrimEnd(':') -PSProvider FileSystem -ErrorAction Stop)
+    if ($rows.Count -ne 1 -or $null -eq $rows[0].Free -or [long]$rows[0].Free -lt 0) { throw 'Target-drive free-space metadata was not returned completely.' }
+    [pscustomobject]@{Drive=$qualifier;FreeBytes=[long]$rows[0].Free}
 }
-
-# Overall Assessment
-$report.PassAssessment = ($report.BlockerReasons.Count -eq 0)
-
-Write-Host "`n====================================================================" -ForegroundColor Cyan
-Write-Host " 📋 Prerequisites Assessment Summary" -ForegroundColor Cyan
-Write-Host "====================================================================" -ForegroundColor Cyan
-if ($report.PassAssessment) {
-    Write-Host "Result: PASS (Host is fully ready for Hyper-V provisioning)" -ForegroundColor Green
-} else {
-    Write-Host "Result: BLOCKED / ATTENTION REQUIRED" -ForegroundColor Yellow
-    Write-Host "Blocker / Notice Items:" -ForegroundColor Yellow
-    foreach ($b in $report.BlockerReasons) {
-        Write-Host "  • $b" -ForegroundColor Yellow
-    }
+if ($disk.Result -eq 'PASS') { $report.TargetDriveFreeBytes=$disk.Actual[0].FreeBytes; $report.TargetDriveFree_GB=[Math]::Round(($report.TargetDriveFreeBytes/1GB),4) }
+$ubuntu = Read-Observation 'UBUNTU-ISO-EXISTS' 'Test-Path of named ISO file only; not guest OS/boot validation' {
+    Test-Path -LiteralPath (Join-Path $IsoRootPath $UbuntuIsoName) -PathType Leaf -ErrorAction Stop
 }
-
-# Output JSON report object
+$kali = Read-Observation 'KALI-ISO-EXISTS' 'Test-Path of named ISO file only; not guest OS/boot validation' {
+    Test-Path -LiteralPath (Join-Path $IsoRootPath $KaliIsoName) -PathType Leaf -ErrorAction Stop
+}
+if ($ubuntu.Result -eq 'PASS' -and $ubuntu.Actual.Count -eq 1) { $report.UbuntuIsoExists=[bool]$ubuntu.Actual[0] }
+if ($kali.Result -eq 'PASS' -and $kali.Actual.Count -eq 1) { $report.KaliIsoExists=[bool]$kali.Actual[0] }
+$addresses = Read-Observation 'LAB-HOST-IPV4' 'Get-NetIPAddress selected lab prefixes only; no guest L3 inference' {
+    Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop |
+        Where-Object {$_.IPAddress -match '^10\.77\.(10|20|30)\.'} |
+        Select-Object InterfaceAlias,InterfaceIndex,IPAddress,PrefixLength
+}
+$routes = Read-Observation 'LAB-ROUTE-CANDIDATES' 'Get-NetRoute narrow lab prefix candidates; not exhaustive overlap/effective-route validation' {
+    Get-NetRoute -AddressFamily IPv4 -ErrorAction Stop |
+        Where-Object {$_.DestinationPrefix -match '^10\.77\.(10|20|30)\.'} |
+        Select-Object InterfaceAlias,InterfaceIndex,DestinationPrefix,NextHop
+}
+if ($addresses.Result -eq 'PASS') {
+    $report.LabHostAddresses=@($addresses.Actual)
+    $conflicts=@($addresses.Actual | Where-Object {$_.IPAddress -ne '10.77.10.10' -or $_.PrefixLength -ne 24})
+    $report.SubnetConflicts=@($conflicts | ForEach-Object {'Unexpected host lab IPv4 claim: '+$_.IPAddress+'/'+$_.PrefixLength+' on '+$_.InterfaceAlias})
+    $checks.Add(@{Id='OBSERVED-HOST-LAB-ADDRESSES';Result=$(if($conflicts.Count -gt 0){'FAIL'}else{'PASS'});Scope='Selected host IP values only; no assertion of management binding, no conflict, routing, firewall or packet visibility'})
+}
+if ($routes.Result -eq 'PASS') { $report.LabRouteCandidates=@($routes.Actual) }
+$expectedSwitches=@('soc-vsw-mgmt','soc-vsw-attack','soc-vsw-victim')
+$switches = Read-Observation 'EXISTING-SOC-SWITCHES' 'Get-VMSwitch and select exact approved names; list only' {
+    Get-VMSwitch -ErrorAction Stop | Where-Object {$_.Name -in $expectedSwitches} | Select-Object Name,@{N='SwitchType';E={[string]$_.SwitchType}}
+}
+$expectedVMs=@('soc-attacker','soc-gateway','soc-victim','soc-sensor')
+$vms = Read-Observation 'EXISTING-SOC-VMS' 'Get-VM and select exact approved names; list only, no provisioning/guest state claim' {
+    Get-VM -ErrorAction Stop | Where-Object {$_.Name -in $expectedVMs} | Select-Object Name,Id,@{N='State';E={[string]$_.State}},Generation
+}
+if ($switches.Result -eq 'PASS') { $report.ExistingVMSwitches=@($switches.Actual | ForEach-Object {$_.Name}) }
+if ($vms.Result -eq 'PASS') { $report.ExistingSOCVMs=@($vms.Actual | ForEach-Object {$_.Name}) }
+$report.Observations=@($observations.ToArray())
+$report.ConfigurationChecks=@($checks.ToArray())
+$report.CollectionResult=Merge-QueryResults $report.Observations
+$report.ResourceObservationResult=Merge-QueryResults @($cpu,$memory,$disk)
+$report.NetworkObservationResult=Merge-QueryResults @($addresses,$routes)
+$report.ExistingInventoryResult=Merge-QueryResults @($switches,$vms)
+if (@($checks | Where-Object {$_.Result -eq 'FAIL'}).Count -gt 0) { $report.ConfigurationResult='FAIL' }
+elseif ($report.CollectionResult -ne 'PASS' -or @($checks | Where-Object {$_.Result -eq 'BLOCKED'}).Count -gt 0) { $report.ConfigurationResult='BLOCKED' }
+else { $report.ConfigurationResult='PASS' }
+$report.BlockerReasons=@($observations | Where-Object {$_.Result -ne 'PASS'} | ForEach-Object {$_.Id+': query unavailable/incomplete; see Error'})
+$report.BlockerReasons+=@($checks | Where-Object {$_.Result -ne 'PASS'} | ForEach-Object {$_.Id+': '+$_.Result})
+$report.BlockerReasons+=@(
+    'No selected and approved bounded-session/operating resource budget is evaluated.',
+    'Guest OS/boot, topology/routing/firewall, monitor NO L3 and same-flow tcpdump are not verified.',
+    'Host/provisioning readiness cannot be inferred from metadata collection or ISO existence.'
+)
+# Compatibility field must never promote partial host metadata to readiness.
+$report.PassAssessment=$false
+$report.OverallResult='BLOCKED'
 return $report

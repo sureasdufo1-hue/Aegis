@@ -1,3 +1,4 @@
+import hashlib
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -61,8 +62,16 @@ def test_invalid_json_handling(tmp_path: Path):
         '{"timestamp": "2026-08-26T07:00:01+00:00", "event_type": "alert", "src_ip": "10.77.20.20", "dest_ip": "10.77.30.20", "alert": {"signature": "Valid Alert", "signature_id": 9000001, "severity": 3}}\n',
         encoding="utf-8"
     )
-    alerts = list(stream_eve_log(bad_log))
-    assert len(alerts) == 2
+    errors = []
+    alerts = list(stream_eve_log(bad_log, on_error=errors.append))
+    assert len(alerts) == 1
+    assert alerts[0].signature == "Valid Alert"
+    assert len(errors) == 3
+    first_line = bad_log.read_bytes().splitlines(keepends=True)[0]
+    assert errors[0].reason == "NORMALIZATION_ValueError"
+    assert errors[0].byte_offset == 0
+    assert errors[0].raw_bytes == first_line
+    assert errors[0].sha256 == hashlib.sha256(first_line).hexdigest()
 
 
 def test_duplicate_event_handling():

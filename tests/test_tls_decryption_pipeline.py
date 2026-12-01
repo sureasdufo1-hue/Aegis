@@ -43,7 +43,7 @@ def test_tls_certificates_validity():
     assert key.key_size == 2048
 
 
-def test_docker_compose_reverse_proxy_service():
+def test_tls_reference_is_not_an_approved_default_deployment():
     compose_path = REPO_ROOT / "docker-compose.yml"
     assert compose_path.exists()
 
@@ -51,14 +51,11 @@ def test_docker_compose_reverse_proxy_service():
         compose_data = yaml.safe_load(f)
 
     services = compose_data.get("services", {})
-    assert "soc-reverse-proxy" in services, "soc-reverse-proxy must be defined in docker-compose.yml"
-
-    proxy = services["soc-reverse-proxy"]
-    assert "nginx" in proxy["image"]
-    assert "443:443" in proxy["ports"]
-    assert "80:80" in proxy["ports"]
-    assert any("nginx.conf" in v for v in proxy["volumes"])
-    assert any("ssl" in v for v in proxy["volumes"])
+    assert "soc-reverse-proxy" not in services
+    assert "victim-web" not in services
+    # The TLS reference remains available for design/offline simulation, while
+    # the approved capture topology stays on Hyper-V VMs.
+    assert (REPO_ROOT / "infrastructure/docker/nginx/nginx.conf").is_file()
 
 
 def test_tls_decryption_simulation_data_integrity():

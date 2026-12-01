@@ -34,18 +34,23 @@ def test_tool_registry_bounded_call_limit():
 
 
 def test_threat_intel_tool_match_and_no_benign_assumption():
-    ti_tool = ThreatIntelLookupTool()
+    ti_tool = ThreatIntelLookupTool(include_synthetic=True)
     
-    # Known malicious IOC
+    # Explicit fixture reference; no real malicious verdict or confidence.
     res_hit = ti_tool.execute(indicator="198.51.100.44")
     assert res_hit.success is True
-    assert res_hit.data[0]["threat_group"] == "CobaltStrike_C2"
-    assert res_hit.data[0]["verdict"] == "KNOWN_MALICIOUS_IOC"
+    assert res_hit.data[0]["synthetic_sample"]["threat_group"] == "CobaltStrike_C2"
+    assert res_hit.data[0]["verdict"] == "SYNTHETIC_IOC_MATCH"
+    assert res_hit.data[0]["confidence"] is None
+    assert res_hit.data[0]["data_provenance"] == "SYNTHETIC"
+    assert res_hit.data[0]["runtime_verified"] is False
 
     # Miss: must not declare benign
     res_miss = ti_tool.execute(indicator="10.77.20.20")
     assert res_miss.success is True
-    assert res_miss.data[0]["verdict"] == "NO_RECORDED_IOC"
+    assert res_miss.data[0]["verdict"] == "UNKNOWN"
+    assert res_miss.data[0]["confidence"] is None
+    assert res_miss.records_returned == 0
     assert "not prove benign" in res_miss.data[0]["note"].lower()
 
 

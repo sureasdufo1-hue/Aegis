@@ -1,5 +1,25 @@
+import json
+
+import pytest
 from fastapi.testclient import TestClient
+
 from dashboard.app import app
+
+
+@pytest.fixture(autouse=True)
+def isolated_console_inputs(tmp_path, monkeypatch):
+    eve = tmp_path / "eve.json"
+    eve.write_text(json.dumps({
+        "timestamp": "2026-11-23T00:00:00+00:00", "event_type": "alert",
+        "src_ip": "10.77.20.20", "dest_ip": "10.77.30.20",
+        "alert": {"signature_id": 9000001, "signature": "SOC-SCAN: NULL Scan", "severity": 3},
+    }), encoding="utf-8")
+    snort = tmp_path / "missing-snort.json"
+    monkeypatch.setattr("dashboard.telemetry.SURICATA_LOG", eve)
+    monkeypatch.setattr("dashboard.telemetry.SNORT_LOG", snort)
+    monkeypatch.setattr("dashboard.app.SURICATA_LOG", eve)
+    monkeypatch.setattr("dashboard.app.SNORT_LOG", snort)
+    monkeypatch.setattr("dashboard.audit.AUDIT_LOG_FILE", tmp_path / "audit.jsonl")
 
 client = TestClient(app)
 
@@ -14,7 +34,9 @@ def test_dashboard_summary_api():
     assert "threat_response_status" in data
     assert "timeline" in data
     assert data["kpis"]["critical_alerts"] >= 0
-    assert data["kpis"]["active_sensors"] == "4/4"
+    assert data["kpis"]["active_sensors"] == "NOT VERIFIED"
+    assert data["kpis"]["blocked_connections"] is None
+    assert data["runtime_verified"] is False
 
 
 def test_network_traffic_api():
@@ -27,7 +49,9 @@ def test_network_traffic_api():
     assert "top_protocols" in data
     assert "top_policies" in data
     assert "top_dest_countries" in data
-    assert len(data["top_sources"]) > 0
+    assert data["top_sources"] == []
+    assert data["total_mbps"] is None
+    assert data["runtime_verified"] is False
 
 
 def test_network_interfaces_api():
@@ -37,8 +61,9 @@ def test_network_interfaces_api():
     assert isinstance(ifaces, list)
     assert len(ifaces) >= 5
     iface_names = [i["interface"] for i in ifaces]
-    assert "eth0" in iface_names
-    assert "nic-monitor" in iface_names or "eth1" in iface_names
+    assert "nic-mgmt" in iface_names
+    assert "nic-monitor" in iface_names
+    assert all(iface["status"] == "NOT VERIFIED" for iface in ifaces)
 
 
 def test_threats_countries_api():
@@ -46,9 +71,10 @@ def test_threats_countries_api():
     assert res.status_code == 200
     countries = res.json()
     assert isinstance(countries, list)
-    assert len(countries) >= 3
-    country_names = [c["country"] for c in countries]
-    assert any("미국" in c or "United States" in c for c in country_names)
+    assert len(countries) == 1
+    assert countries[0]["country"] == "ZONE-ATTACK"
+    assert countries[0]["attack_count"] == 1
+    assert countries[0]["lat"] is None
 
 
 def test_assets_api():
@@ -78,9 +104,9 @@ def test_policies_api():
     assert res.status_code == 200
     policies = res.json()
     assert isinstance(policies, list)
-    # Check for zero-hit policies
-    zero_hits = [p for p in policies if p["is_zero_hit"]]
-    assert len(zero_hits) >= 1
+    # A reference policy must not claim observed hit counts or active deployment.
+    assert policies
+    assert all(p["hits"] is None and p["status"] == "NOT VERIFIED" for p in policies)
 
 
 def test_events_and_ai_analysis_api():
@@ -102,6 +128,12 @@ def test_events_and_ai_analysis_api():
     assert res_ai.status_code == 200
     ai_data = res_ai.json()
     assert "ai_risk_score" in ai_data
+    assert ai_data["ai_risk_score"] is None
+    assert ai_data["confidence"] is None
+    assert ai_data["false_positive_probability"] is None
+    assert ai_data["recommended_action"] is None
+    assert ai_data["ai_analysis_status"] == "NOT VERIFIED"
+    assert ai_data["model_executed"] is False
     assert "interpretation" in ai_data
 
 
@@ -112,7 +144,7 @@ def test_audit_logs_api():
     logs = res.json()
     assert isinstance(logs, list)
 
-    # 2. Record new audit log
+    # Retired HTTP append is denied; the read-only audit endpoint remains available.
     payload = {
         "type": "POLICY",
         "action": "Firewall Rule Verified",
@@ -121,10 +153,9 @@ def test_audit_logs_api():
         "detail": "Automated verification test execution"
     }
     res_post = client.post("/api/audit/logs", json=payload)
-    assert res_post.status_code == 200
-    rec = res_post.json()
-    assert rec["actor"] == "test-suite"
-    assert rec["action"] == "Firewall Rule Verified"
+    assert res_post.status_code == 403
+    assert res_post.json() == {"detail": "LEGACY_WRITE_ENDPOINT_DISABLED"}
+    assert client.get("/api/audit/logs?limit=5").json() == logs
 
 
 def test_websocket_stream():
@@ -139,84 +170,33 @@ def test_enterprise_console_html_structure():
     assert res.status_code == 200
     html = res.text
 
-    # Top Navigation Menus
-    assert "tab-dashboard" in html
-    assert "tab-monitor" in html
-    assert "tab-incidents" in html
-    assert "tab-network" in html
-    assert "tab-policy" in html
-    assert "tab-reports" in html
-    assert "tab-system" in html
-
-    # High Density Workspaces
-    assert "view-dashboard" in html
-    assert "view-traffic-analysis" in html
-    assert "view-threat-overview" in html
-    assert "view-interfaces" in html
-    assert "view-attack-map" in html
-    assert "view-incidents" in html
-    assert "view-ai-analysis" in html
-    assert "view-policy" in html
-    assert "view-assets" in html
-    assert "view-system" in html
-    assert "view-reports" in html
-
-    # Operational Logs & Tables
-    assert "audit-log-tbody" in html
-    assert "interfaces-tbody" in html
-    assert "geo-threats-tbody" in html
-    assert "policies-tbody" in html
-    assert "assets-tbody" in html
-    assert "sensors-tbody" in html
-
-    # Drill-down Drawer & Reports Center
-    assert "eventDetailDrawer" in html
-    assert "report-content-body" in html
-    assert "btn-rep-executive" in html
-    assert "loadReportView" in html
+    # The evidence-based shell replaced the old synthetic enterprise template
+    # before this integration; keep this request-level check on its live entry.
+    assert "보존된 실측" in html and "관측값을 대신하는 예시 자료는 제공하지 않습니다" in html
+    assert 'data-view="assets"' in html and 'id="view-assets"' in html
+    assert 'id="view-investigation"' in html and 'id="view-intelligence"' in html
+    assert '/static/console.js' in html and '/static/console.css' in html
+    assert "script-src 'self'" in res.headers["content-security-policy"]
 
 
 def test_soc_reports_api():
-    # 1. Executive Report
     res_exec = client.get("/api/reports/executive")
     assert res_exec.status_code == 200
-    d_exec = res_exec.json()
-    assert d_exec["report_id"] == "SOC-REP-2026-EXECUTIVE"
-    assert "summary" in d_exec
-    assert "architecture" in d_exec
-    assert "findings" in d_exec
-    assert "recommendations" in d_exec
-    assert d_exec["summary"]["defense_rate"] == "99.9%"
-    assert "8.0.6" in d_exec["architecture"]["suricata"]
-
-    # 2. Incident Report
-    res_inc = client.get("/api/reports/incident")
-    assert res_inc.status_code == 200
-    d_inc = res_inc.json()
-    assert d_inc["report_id"] == "SOC-REP-2026-INC001"
-    assert "stages" in d_inc
-    assert len(d_inc["stages"]) == 4
-    assert d_inc["attacker_ip"] == "10.77.20.20"
-    assert "TRUE_POSITIVE" in d_inc["verdict"]
-
-    # 3. Daily Briefing Report
-    res_daily = client.get("/api/reports/daily")
-    assert res_daily.status_code == 200
-    d_daily = res_daily.json()
-    assert d_daily["report_id"] == "SOC-REP-2026-DAILY"
-    assert "summary_metrics" in d_daily
-    assert "top_threat_origins" in d_daily
-    assert len(d_daily["top_threat_origins"]) >= 3
-
-    # 4. Audit Report
-    res_audit = client.get("/api/reports/audit")
-    assert res_audit.status_code == 200
-    d_audit = res_audit.json()
-    assert d_audit["report_id"] == "SOC-REP-2026-AUDIT"
-    assert "logs" in d_audit
-    assert d_audit["total_logs"] >= 0
-
-    # 5. Invalid Report Type -> 404
-    res_invalid = client.get("/api/reports/unknown_type")
-    assert res_invalid.status_code == 404
-
+    data = res_exec.json()
+    assert data["scope"] == "HISTORICAL_MEASURED_EVIDENCE_ONLY"
+    assert data["summary"]["selected_case_count"] == len(data["cases"])
+    assert data["operational_metrics"] is None
+    assert data["runtime_verified"] is False
+    assert "defense_rate" not in data["summary"]
+    case_id = data["cases"][0]["id"]
+    assert client.get("/api/reports/incident").status_code == 400
+    case = client.get("/api/reports/incident", params={"case_id": case_id})
+    assert case.status_code == 200
+    assert case.json()["case"]["id"] == case_id
+    assert case.json()["report_markdown"]
+    assert "stages" not in case.json()
+    for kind in ("daily", "audit"):
+        response = client.get("/api/reports/" + kind)
+        assert response.status_code == 503
+        assert response.headers["cache-control"] == "no-store"
+    assert client.get("/api/reports/unknown_type").status_code == 404

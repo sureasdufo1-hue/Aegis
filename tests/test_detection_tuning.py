@@ -14,3 +14,12 @@ def test_tuned_rule_fp_reduction_and_attack_retention():
 
     assert is_normal_alert is False, "Tuned rev 2 must eliminate FP on normal GET"
     assert is_attack_alert is True, "Tuned rev 2 must retain alert on attack marker"
+
+
+def test_tuning_simulation_never_promotes_runtime_gate(capsys):
+    from scripts.verify_detection_tuning import test_tuning_lifecycle
+    result = test_tuning_lifecycle()
+    assert result["simulation_status"] == "PASS"
+    assert result["status"] == "BLOCKED"
+    assert result["gates"]["GATE-TUNE-01"] == "BLOCKED"
+    assert "GATE-TUNE-01 = PASS" not in capsys.readouterr().out

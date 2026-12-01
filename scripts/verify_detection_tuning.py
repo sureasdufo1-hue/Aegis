@@ -1,7 +1,9 @@
 """
 Detection Tuning & False Positive Reduction Validation Script
 Reference: Implementation Plan v1.0 (Phase 24-26) & AGENTS.md Section 21
-Validates:
+Simulates application-level matching only (no Suricata engine or rule file is read).
+Runtime GATE-TUNE-01 remains BLOCKED until real engine/PCAP before-after evidence.
+Demonstrates:
 - Baseline Rule (rev 1): Generates False Positive on Normal Traffic
 - Tuned Rule (rev 2): Eliminates Normal Traffic FP while retaining Attack Traffic Detection
 - Completion Gate: GATE-TUNE-01
@@ -63,9 +65,19 @@ def test_tuning_lifecycle():
     print(" [GATE-TUNE-01] Summary:")
     print(" - Normal GET  -> False Positive Eliminated : PASS")
     print(" - Marker GET  -> Attack Detection Retained : PASS")
-    print(" => GATE-TUNE-01 = PASS")
+    print(" Simulation matching checks = PASS")
+    print(" => GATE-TUNE-01 = BLOCKED (real engine/PCAP evidence NOT VERIFIED)")
     print("=" * 65)
+    return {
+        "scope": "simulation",
+        "provenance": "synthetic",
+        "simulation_status": "PASS",
+        "status": "BLOCKED",
+        "gates": {"GATE-TUNE-01": "BLOCKED"},
+        "reason": "Python marker matching does not validate the deployed SID 9010001 SQLi rule",
+    }
 
 
 if __name__ == "__main__":
     test_tuning_lifecycle()
+    raise SystemExit(2)

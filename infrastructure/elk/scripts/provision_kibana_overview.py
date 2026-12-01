@@ -25,6 +25,8 @@ if str(ROOT) not in sys.path:
 from infrastructure.elk.scripts import provision_kibana_dashboard as base
 
 KIND = "SOC_OVERVIEW_V1"
+OPERATIONS_KIND = "SOC_OPERATIONS_V2"
+OPERATIONS_FIELDS = {**base.FIELD_TYPES, "source.ip": "ip", "destination.ip": "ip"}
 CONSOLE_URL = "http://127.0.0.1:8878/#collection"
 
 
@@ -128,6 +130,84 @@ def validate_overview_draft(value):
     return value
 
 
+def build_operations_draft(provenance, *, fields=None, space_id):
+    """Add observed-address views without changing the accepted V1 objects.
+
+    Addresses are source observations, never identities, attackers or geolocation.
+    Field declarations still require a separate native field-capability check.
+    """
+    fields = {} if fields is None else fields
+    _need(type(fields) is dict and len(fields) <= len(OPERATIONS_FIELDS) and
+          all(type(key) is str and key in OPERATIONS_FIELDS and type(value) is str
+              for key, value in fields.items()))
+    original = build_overview_draft(provenance, fields={
+        key: value for key, value in fields.items() if key in base.FIELD_TYPES}, space_id=space_id)
+    reused = copy.deepcopy(original["existing_objects"])
+    view = reused[0]["id"]
+    old_prefix = "soc-wazuh-received-" + provenance.lower().replace("_", "-")
+    prefix = "soc-wazuh-operations-" + provenance.lower().replace("_", "-") + "-v2"
+    by_suffix = {row["id"].removeprefix(old_prefix + "-"): row for row in reused[1:]}
+    count, guide = copy.deepcopy(original["objects"][:2])
+    count["id"], guide["id"] = prefix + "-count", prefix + "-guide"
+    guidance = (
+        "### 조회 범위와 조사\n"
+        "공통 기간·KQL·필터는 모든 데이터 패널에 적용됩니다. Agent는 원천 Agent ID이며 "
+        "현재 자산 신원을 증명하지 않습니다. 주소는 관측값이며 공격자·국가·침해 판정이 아닙니다.\n\n"
+        "주소를 제공하지 않은 문서는 Missing으로 구분합니다. 주소 패널의 수신 문서 수를 "
+        "고유 주소·고유 탐지·사건 수로 해석하지 마세요. 마지막 문서는 현재 수집 건강 증명이 아닙니다.\n\n"
+        "**고유 탐지·조사 대기·현재 수집 건강: 미확인.** "
+        "[수집기·조사 화면](" + CONSOLE_URL + ")에서 같은 기간·출처·Agent ID·규칙 ID를 선택해 "
+        "명시 조회한 뒤 문서 ID·원천 hash로 접수합니다. 이 고정 링크는 현재 필터를 자동 전달하지 않습니다. "
+        "데이터 패널의 Discover 기능으로 선택 기간·필터의 상세 자료를 확인할 수 있습니다. "
+        "AI 검토·침해 판정·조치 승인은 각각 별도입니다."
+    )
+    state = _decode(guide["attributes"]["visState"])
+    state["params"]["markdown"] = guidance
+    guide["attributes"]["visState"] = base._json(state)
+    address_panels = []
+    for side, label in (("source", "관측 출발 주소별 수신 문서"), ("destination", "관측 목적 주소별 수신 문서")):
+        field, identity = side + ".ip", prefix + "-" + side
+        obj = (base._lens(identity, label, field, view, provenance)
+               if original["query_ready"] and fields.get(field) == "ip"
+               else base._unavailable(identity, label + " · 미확인"))
+        address_panels.append(obj)
+    recent = copy.deepcopy(by_suffix["recent"])
+    recent["id"] = prefix + "-recent"
+    if recent["type"] == "search":
+        recent["attributes"]["title"] = "최근 수신 · 관측 주소 · 최대100행"
+        recent["attributes"]["columns"] += [
+            field for field in ("source.ip", "destination.ip") if fields.get(field) == "ip"]
+    layout = [(count, 0, 0, 12, 9), (by_suffix["last"], 12, 0, 36, 9),
+              (by_suffix["timeline"], 0, 9, 48, 14),
+              (by_suffix["sources"], 0, 23, 24, 13), (by_suffix["levels"], 24, 23, 24, 13),
+              (by_suffix["rules"], 0, 36, 24, 13), (address_panels[0], 24, 36, 24, 13),
+              (address_panels[1], 0, 49, 24, 13), (guide, 24, 49, 24, 13),
+              (recent, 0, 62, 48, 22)]
+    dashboard = copy.deepcopy(original["objects"][-1])
+    dashboard["id"] = prefix
+    dashboard["attributes"]["title"] = "SOC 관제 상황 · 수신·규칙·관측 주소 · " + provenance
+    dashboard["attributes"]["description"] = (
+        "동일 기간·출처·필터의 Wazuh 수신 metadata입니다. Agent·관측 주소를 자산 신원이나 침해로 "
+        "승격하지 않습니다. 고유 탐지·조사 대기·현재 수집 건강은 미확인이며 별도 조사 화면과 연결합니다.")
+    panels, references = [], []
+    for index, (obj, x, y, w, h) in enumerate(layout):
+        name = "operations-panel-" + str(index)
+        panels.append({"version": base.VERSION, "type": obj["type"], "panelIndex": name,
+                       "panelRefName": name, "embeddableConfig": {},
+                       "gridData": {"x": x, "y": y, "w": w, "h": h, "i": name}})
+        references.append({"name": name, "type": obj["type"], "id": obj["id"]})
+    dashboard["attributes"]["panelsJSON"] = base._json(panels)
+    dashboard["references"] = references
+    return {**original, "view_kind": OPERATIONS_KIND, "fields": dict(fields),
+            "objects": [count, guide, *address_panels, recent, dashboard], "existing_objects": reused}
+
+
+def validate_operations_draft(value):
+    _need(type(value) is dict and base._json(value) == base._json(build_operations_draft(
+        value.get("provenance"), fields=value.get("fields"), space_id=value.get("space_id"))))
+    return value
+
+
 def _normalized_attributes(obj, view):
     refs = obj.get("references")
     _need(type(refs) is list and len(refs) <= 16)
@@ -183,7 +263,10 @@ class OverviewImporter(base.KibanaImporter):
                   base._json(_normalized_attributes(row, view)) == base._json(_normalized_attributes(obj, view)))
 
     def apply(self, draft, *, expected_sha256):
-        validate_overview_draft(draft)
+        if draft.get("view_kind") == OPERATIONS_KIND:
+            validate_operations_draft(draft)
+        else:
+            validate_overview_draft(draft)
         _need(draft["query_ready"] and draft["space_id"] == self._space_id and
               type(expected_sha256) is str and re.fullmatch(r"[a-f0-9]{64}", expected_sha256) and
               hashlib.sha256(base.serialize_draft(draft)).hexdigest() == expected_sha256)
@@ -195,13 +278,13 @@ class OverviewImporter(base.KibanaImporter):
         body = ("--" + boundary + '\r\nContent-Disposition: form-data; name="file"; filename="soc-overview.ndjson"\r\nContent-Type: application/ndjson\r\n\r\n').encode() + lines + ("\r\n--" + boundary + "--\r\n").encode()
         result = self._request("/api/saved_objects/_import?overwrite=false", body, "multipart/form-data; boundary=" + boundary)
         _need(type(result) is dict and result.get("success") is True and not result.get("errors") and
-              type(result.get("successCount")) is int and result["successCount"] == 3)
+              type(result.get("successCount")) is int and result["successCount"] == len(draft["objects"]))
         rows = result.get("successResults")
-        _need(type(rows) is list and len(rows) == 3 and
+        _need(type(rows) is list and len(rows) == len(draft["objects"]) and
               all(type(row) is dict and type(row.get("id")) is str and type(row.get("type")) is str and
                   row.get("destinationId", row["id"]) == row["id"] for row in rows) and
               {(row["type"], row["id"]) for row in rows} == {(row["type"], row["id"]) for row in draft["objects"]})
-        return {"scope": base.SCOPE, "status": "OVERVIEW_OBJECTS_IMPORTED_ONLY", "objects": 3,
+        return {"scope": base.SCOPE, "status": "OVERVIEW_OBJECTS_IMPORTED_ONLY", "objects": len(draft["objects"]),
                 "reused_objects": 7, "source_records_modified": 0, "native_data_validation": "NOT_VERIFIED"}
 
 
@@ -211,6 +294,7 @@ def main(argv=None):
     draft = sub.add_parser("draft")
     draft.add_argument("--provenance", choices=base.ORIGINS, required=True)
     draft.add_argument("--space-id", required=True)
+    draft.add_argument("--view-kind", choices=(KIND, OPERATIONS_KIND), default=KIND)
     draft.add_argument("--fields", type=Path)
     draft.add_argument("--output", type=Path, required=True)
     apply = sub.add_parser("apply")
@@ -221,7 +305,8 @@ def main(argv=None):
     try:
         if args.command == "draft":
             fields = None if args.fields is None else _decode(base._read(args.fields))
-            value = build_overview_draft(args.provenance, fields=fields, space_id=args.space_id)
+            builder = build_operations_draft if args.view_kind == OPERATIONS_KIND else build_overview_draft
+            value = builder(args.provenance, fields=fields, space_id=args.space_id)
             raw = base.serialize_draft(value)
             with args.output.open("xb") as out:
                 out.write(raw)
@@ -229,7 +314,9 @@ def main(argv=None):
                               "sha256": hashlib.sha256(raw).hexdigest(), "native_data_validation": "NOT_VERIFIED"}))
         else:
             raw = base._read(args.draft)
-            value = validate_overview_draft(_decode(raw))
+            value = _decode(raw)
+            validator = validate_operations_draft if value.get("view_kind") == OPERATIONS_KIND else validate_overview_draft
+            value = validator(value)
             _need(raw == base.serialize_draft(value))
             result = OverviewImporter(_decode(base._read(args.config))).apply(value, expected_sha256=args.expected_sha256)
             print(base._json(result))

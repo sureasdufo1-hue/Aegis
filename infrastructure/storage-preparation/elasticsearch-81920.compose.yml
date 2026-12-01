@@ -1,0 +1,91 @@
+# REVIEW CANDIDATE ONLY: not applied, not approved for activation, not validated.
+# Exactly one existing approved component; never combine with the legacy ELK file.
+name: soc-es81920-review
+
+services:
+  soc-elasticsearch-81920:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.20@sha256:e4797708584bd0df7c746b33a6640d243018a0ae8c8b088391c6f4675a3bef52
+    pull_policy: never
+    container_name: soc-elasticsearch-81920
+    hostname: soc-elasticsearch-81920
+    profiles: [activation-review]
+    restart: "no"
+    user: "1000:0"
+    privileged: false
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:9201:9200"
+    environment:
+      ES_JAVA_OPTS: "-Xms4g -Xmx4g"
+      ELASTIC_PASSWORD_FILE: /run/secrets/es81920_bootstrap_password
+    mem_limit: 6g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - type: volume
+        source: es81920_validation_data
+        target: /usr/share/elasticsearch/data
+      - type: bind
+        source: ${AEGIS_ES81920_CONFIG_FILE:?Explicit reviewed private Elasticsearch config file required}
+        target: /usr/share/elasticsearch/config/elasticsearch.yml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${AEGIS_ES81920_TLS_DIRECTORY:?Explicit reviewed private TLS directory required}
+        target: /usr/share/elasticsearch/config/reviewed-certs
+        read_only: true
+        bind:
+          create_host_path: false
+    secrets:
+      - source: es81920_bootstrap_password
+        target: es81920_bootstrap_password
+        # Local Compose file secrets do not enforce Swarm uid/gid/mode settings.
+        # Require actual Windows private ACL evidence and later uid1000 mount
+        # readability verification; never claim that a requested mode took effect.
+    networks:
+      - es81920_validation_net
+    healthcheck:
+      # TLS/anonymous-denial observation only. This is not authenticated health,
+      # license, Data Stream membership, recovery, original-integrity or E2E.
+      # Basic does not satisfy the separate metadata-only reader/FLS gate.
+      test:
+        - CMD-SHELL
+        - >-
+          code=$$(curl --silent --show-error --connect-timeout 2 --max-time 4
+          --cacert /usr/share/elasticsearch/config/reviewed-certs/ca.crt
+          --output /dev/null --write-out '%{http_code}' https://localhost:9200/)
+          && test "$$code" = '401'
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s
+    stop_grace_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  es81920_validation_data:
+    # An approved, explicitly prepared NEW empty volume is required. The old
+    # soc-es-data volume is never mounted, migrated, renamed, or deleted here.
+    external: true
+    name: soc-es81920-validation-data
+
+networks:
+  es81920_validation_net:
+    name: soc-es81920-validation-net
+    driver: bridge
+    internal: true
+
+secrets:
+  es81920_bootstrap_password:
+    file: ${AEGIS_ES81920_BOOTSTRAP_PASSWORD_FILE:?Explicit private nondefault bootstrap password file required}

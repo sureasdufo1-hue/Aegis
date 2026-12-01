@@ -13,11 +13,51 @@ Features:
 
 import sys
 import re
+from html import escape
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.parent.resolve()
 DOCS_DIR = BASE_DIR / "docs"
 OUTPUT_FILE = DOCS_DIR / "index.html"
+
+
+def render_runtime_claims(template: str, *, repo_root: Path = BASE_DIR,
+                          registry_path: Path | None = None) -> str:
+    """Render declarations and integrity review without executing live tests.
+
+    Importing this generator does not review gates, create evidence, or build a site.
+    """
+    if str(BASE_DIR) not in sys.path:
+        sys.path.insert(0, str(BASE_DIR))
+    from scripts.verify_master_release_gate import evaluate_quality_gates
+
+    report = evaluate_quality_gates(registry_path, repo_root=repo_root)
+    gates = report["gates"]
+    rows = []
+    for gate_id in ("GATE-HOST-01", "GATE-FW-01", "GATE-MIRROR-01", "GATE-NET-01",
+                    "GATE-SURI-01", "GATE-SNORT-01", "GATE-SIEM-01", "GATE-E2E-01"):
+        entry = gates.get(gate_id, {"status": "BLOCKED", "reason": "NOT VERIFIED: no test record"})
+        rows.append(
+            f'<li><code>{gate_id}</code> 선언 검토: <strong>{escape(entry["status"])}</strong>'
+            f' — {escape(entry["reason"])}</li>'
+        )
+    summary = (
+        '<div id="runtime-evidence-review" class="glass-card rounded-xl border border-amber-700/60 '
+        'p-4 text-left text-xs text-slate-300" data-review-scope="offline">'
+        '<p class="font-semibold text-amber-300">실환경 증거 선언·파일 무결성 검토: '
+        f'{escape(report["status"])}</p>'
+        '<p class="mt-2">오프라인 검토 결과이며 실제 명령 실행, 패킷 가시성, 무손실 전송 또는 '
+        '동일 사건의 전 경로를 독립 인증하지 않습니다. 실측 미수행 항목은 NOT VERIFIED입니다.</p>'
+        '<ul class="mt-2 space-y-1">' + "".join(rows) + '</ul>'
+        '<p class="mt-2 text-slate-400">아래 과거 화면·성능 수치·Q&amp;A는 참조/예시 자료입니다. '
+        '출처와 시험 원문을 별도 확인하며 현재 실환경 PASS 근거로 자동 재사용하지 않습니다.</p></div>'
+    )
+    network = gates.get("GATE-NET-01", {"status": "BLOCKED"})
+    return (template
+            .replace("__OFFLINE_REVIEW_STATUS__", escape(report["status"]))
+            .replace("__NETWORK_REVIEW_STATUS__", escape(network["status"]))
+            .replace("__RUNTIME_GATE_SUMMARY__", summary))
+
 
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="ko" class="dark scroll-smooth">
@@ -112,7 +152,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="flex items-center space-x-2.5">
         <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-emerald-950/80 text-emerald-400 border border-emerald-700/60">
           <span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
-          GATE-RELEASE-01: PASS
+          OFFLINE EVIDENCE REVIEW: __OFFLINE_REVIEW_STATUS__
         </span>
         <a href="https://github.com/sureasdufo1-hue/Aegis" target="_blank" rel="noopener noreferrer" 
            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-all shadow-sm">
@@ -133,14 +173,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="flex flex-wrap items-center justify-center gap-2">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/90 text-cyan-300 border border-cyan-700/60 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-cyan-400 mr-2 animate-ping"></span>
-            🔵 AI for Sec: Precision 92.31% | 4단계 RAG 심층 조사 | XAI 레이더
+            🔵 AI for Sec: 합성 예시 Precision 92.31% | 4단계 RAG 조사 | XAI 레이더
           </span>
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>
-            🟢 Sec for AI: 0.0% 외부 유출 | PolicyValidator 인프라 보호 | HITL 승인 큐
+            🟢 Sec for AI: 외부 유출률 NOT VERIFIED | PolicyValidator | HITL 승인 큐
           </span>
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/80 text-purple-300 border border-purple-700/60 shadow-sm">
-            CI/CD: 192/192 Automated Tests PASS (0 Errors)
+            CI/CD: 시험 결과는 해당 실행 원문에서 확인
           </span>
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/90 text-cyan-300 border border-cyan-800/60 shadow-sm">
             3-Zone 격리 & 스텔스 센서
@@ -161,8 +201,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto">
           <span class="text-cyan-400 font-semibold font-mono">"패킷 가시성 확보 전에는 IDS를 올리지 않고, 가드레일 검증 전에는 AI를 신뢰하지 않는다."</span><br>
           <strong class="text-white font-semibold">Suricata 8.0.6</strong> 실시간 탐지와 <strong class="text-white font-semibold">Snort 3.12.2</strong> 교차 검증의 <strong>AI for Sec</strong> 혁신 위에,  
-          데이터 외부 유출 0.0%의 <strong>온프레미스 망분리 LLM</strong>과 <strong>PolicyValidator 독립 정책 검증기</strong>로 <strong>Sec for AI</strong> 안전성을 완벽히 증명한 포트폴리오입니다.
+          <strong>온프레미스 LLM</strong>과 <strong>PolicyValidator 정책 검증기</strong>를 포함하며, 승인 Core SOC의 실측과 <strong>Sec for AI</strong> 통제를 근거별로 검증하는 포트폴리오입니다.
         </p>
+
+        __RUNTIME_GATE_SUMMARY__
 
         <!-- CTA Buttons -->
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -195,7 +237,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
             <div class="flex items-center space-x-3">
               <span class="text-emerald-400 font-mono text-[11px] flex items-center gap-1">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> LIVE MONITORING
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> SCREENSHOT REFERENCE
               </span>
               <button onclick="openLightbox('assets/full_dashboard.png', '통합 보안관제 대시보드 메인 뷰', '실시간 사이버 신경망 지식 그래프, 84건 통합 경보 텔레메트리, AI 코파일럿 및 다단계 복합 침해사고 분석 화면')" 
                       class="px-2.5 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-700 hover:bg-cyan-900 transition-colors text-[11px] font-semibold flex items-center gap-1">
@@ -371,7 +413,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="text-center max-w-3xl mx-auto mb-12">
         <h2 class="text-xs uppercase tracking-widest text-cyan-400 font-bold font-mono">Isolated 3-Zone Virtual Network & Stealth Sensor</h2>
         <p class="text-2xl sm:text-3xl font-extrabold text-white mt-2">3-Zone 격리 & 스텔스 센서 하이브리드 토폴로지</p>
-        <p class="text-xs sm:text-sm text-slate-400 mt-2">Windows 11 Hyper-V 3개 내부 가상 스위치 격리 + soc-gateway nftables DEFAULT DROP 통제</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">승인 설계: Hyper-V MGMT Internal / ATTACK·VICTIM Private + gateway 기본 거부. 실제 적용·통신은 별도 검증합니다.</p>
       </div>
 
       <!-- 3-Zone Architecture Card Grid -->
@@ -394,7 +436,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-rose-400 flex items-center gap-1.5 font-semibold">
-            <span>⛔</span> <span>관리망(ZONE-MGMT) 직접 통신 100% 원천 차단</span>
+            <span>⛔</span> <span>설계 조건: Attack → MGMT 차단 · 실제 방화벽 검증 필요</span>
           </div>
         </div>
 
@@ -419,7 +461,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="font-bold flex items-center gap-1">
               <span>📡 Hyper-V Port Mirroring (Source)</span>
             </div>
-            <div class="text-slate-400 text-[10px] mt-0.5">nic-victim ➔ Sensor(nic-monitor) 100% 무손실 복제</div>
+            <div class="text-slate-400 text-[10px] mt-0.5">nic-victim ➔ nic-monitor 미러링 설계 · 수신·손실률 NOT VERIFIED</div>
           </div>
         </div>
 
@@ -436,7 +478,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   <span>soc-sensor (스텔스 모드)</span>
                   <span class="text-emerald-400 font-mono">10.77.10.20</span>
                 </div>
-                <p class="text-slate-400 text-[11px]">Suricata 8.0.6 (AF_PACKET) + Snort 3 + nic-monitor(L3 IP 제거)</p>
+                <p class="text-slate-400 text-[11px]">설계: Suricata 8.0.6 AF_PACKET / Snort offline / monitor NO L3. 실제 게스트 NIC 식별 필요.</p>
               </div>
               <div class="pt-1.5 border-t border-slate-800">
                 <div class="font-bold text-white flex items-center justify-between text-xs">
@@ -448,7 +490,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-emerald-400 flex items-center gap-1.5 font-semibold">
-            <span>🛡️</span> <span>공격 표면 제로: 센서 수집 NIC는 ARP/ICMP 완전 침묵</span>
+            <span>🛡️</span> <span>센서 모니터 NIC 무L3 설계 · 실제 IPv4/IPv6 상태는 별도 확인</span>
           </div>
         </div>
       </div>
@@ -470,18 +512,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <!-- Architecture Screenshot Evidence -->
       <div class="mt-6 glass-card rounded-xl overflow-hidden border border-slate-800 p-4">
         <div class="flex flex-col md:flex-row items-center gap-5">
-          <div class="w-full md:w-1/2 cursor-pointer group" onclick="openLightbox('ai/evidence_annotated/evidence_p1_01_network_governance.jpg', '3-Zone 네트워크 거버넌스 및 포트 미러링 실측 증적', 'Ubuntu TTY 콘솔 기반 vSwitch 격리, IP 포워딩 활성화 및 nic-monitor L3 IP 제거 상태 실측 증적')">
+          <div class="w-full md:w-1/2 cursor-pointer group" onclick="openLightbox('ai/evidence_annotated/evidence_p1_01_network_governance.jpg', '3-Zone 네트워크 거버넌스 및 포트 미러링 참조 화면', '과거 터미널 참조이며 현재 승인 환경의 NIC·라우팅·패킷 수신 검증은 별도 필요')">
             <img src="ai/evidence_annotated/evidence_p1_01_network_governance.jpg" alt="Network Governance Evidence" class="w-full rounded-lg border border-slate-700 shadow-md group-hover:opacity-90 transition-opacity">
           </div>
           <div class="w-full md:w-1/2 space-y-2 text-xs">
-            <span class="px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-mono font-bold">실측 증적: EV-NET-INFRA-001</span>
-            <h4 class="text-base font-bold text-white">리눅스 TTY 기반 3-Zone 라우팅 & 가시성 실증</h4>
+            <span class="px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-mono font-bold">과거 참조: EV-NET-INFRA-001 · 현재 실측 미검증</span>
+            <h4 class="text-base font-bold text-white">3-Zone 라우팅 & 가시성 검증 대상</h4>
             <p class="text-slate-300 leading-relaxed">
-              <code>soc-gateway</code>에서 3개 vSwitch 가상 어댑터 바인딩 및 <code>sysctl net.ipv4.ip_forward=1</code> 라우팅 테이블이 구성되었으며, 
-              <code>soc-sensor</code>의 <code>nic-monitor</code>에 L3 IP를 일절 부여하지 않고 <code>promisc on</code> 상태에서 패킷 수신이 가능함을 입증한 실제 터미널 증적입니다.
+              <code>soc-gateway</code>의 실제 NIC·라우팅·기본 거부 방화벽과 Hyper-V 미러 구성을 확인한 뒤,
+              <code>soc-sensor</code>의 실제 모니터 NIC 무L3 상태와 같은 시험 흐름의 <code>tcpdump</code> 원문·PCAP을 대조해야 합니다. 이 참조 화면만으로 패킷 수신을 판정하지 않습니다.
             </p>
             <div class="pt-2 text-slate-400 font-mono text-[11px]">
-              ✔ Hyper-V Port Mirroring Source: soc-victim (nic-victim) ➔ Destination: soc-sensor (nic-monitor)
+              검증 대상: soc-victim / nic-victim Source ➔ soc-sensor / nic-monitor Destination
             </div>
           </div>
         </div>
@@ -586,7 +628,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="text-center max-w-3xl mx-auto mb-14">
         <h2 class="text-xs uppercase tracking-widest text-cyan-400 font-bold font-mono">12 Enterprise Innovations & Live Evidence</h2>
         <p class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Aegis 12대 핵심 기술 혁신 & 실증 스크린샷</p>
-        <p class="text-xs sm:text-sm text-slate-400 mt-2">이론적 개념에 머무르지 않고 실제 랩 인프라와 관제 콘솔에서 100% 작동이 입증된 핵심 기능들입니다.</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">아래는 구현 기능과 과거/예시 화면의 설명입니다. 현재 승인 환경의 작동 여부는 위 증거 선언 검토 및 실제 시험 원문과 구분합니다.</p>
       </div>
 
       <div class="space-y-12">
@@ -1072,14 +1114,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <!-- Item 11: Network Governance -->
         <div class="gallery-item infra glass-card rounded-xl overflow-hidden border border-slate-800 hover:border-cyan-500/50 transition-all group cursor-pointer"
-             onclick="openLightbox('ai/evidence_annotated/evidence_p1_01_network_governance.jpg', '3-Zone 네트워크 거버넌스 및 포트 미러링', 'Ubuntu TTY 콘솔 기반 vSwitch 격리, IP 포워딩 활성화 및 nic-monitor L3 IP 제거 상태 실측 증적')">
+             onclick="openLightbox('ai/evidence_annotated/evidence_p1_01_network_governance.jpg', '3-Zone 네트워크 거버넌스 및 포트 미러링', '과거 터미널 참조이며 현재 승인 환경의 NIC·라우팅·패킷 수신 검증은 별도 필요')">
           <div class="relative overflow-hidden aspect-video bg-slate-900">
             <img src="ai/evidence_annotated/evidence_p1_01_network_governance.jpg" alt="Network Governance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             <span class="absolute top-2 left-2 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">INFRA // 3-ZONE</span>
           </div>
           <div class="p-4">
             <h4 class="font-bold text-white text-sm group-hover:text-cyan-400 transition-colors">3-Zone 네트워크 거버넌스 및 포트 미러링</h4>
-            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Hyper-V vSwitch 기반 망분리 및 무IP 스텔스 센서 터미널 실측 증적</p>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Hyper-V 미러링 설계·과거 터미널 참조. 현재 무L3·패킷 수신은 별도 실측 필요</p>
           </div>
         </div>
 
@@ -1224,7 +1266,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="text-center max-w-3xl mx-auto mb-12">
         <h2 class="text-xs uppercase tracking-widest text-cyan-400 font-bold font-mono">Dual-Pillar Empirical Benchmark</h2>
         <p class="text-2xl sm:text-3xl font-extrabold text-white mt-2">정량적 탐지 효용성 & AI 거버넌스 벤치마크</p>
-        <p class="text-xs sm:text-sm text-slate-400 mt-2">`evidence/EV-TUNE-001/evaluation_benchmark.json` 실측 데이터 및 안전 가드레일 감사 로그 기반</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">합성·예시 벤치마크 참조: evidence/EV-TUNE-001/evaluation_benchmark.json. 현재 실환경 탐지 성능·안전성 측정 결과가 아닙니다.</p>
       </div>
 
       <!-- Dual Benchmark Panels -->
@@ -1375,7 +1417,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="text-center max-w-3xl mx-auto mb-12">
         <h2 class="text-xs uppercase tracking-widest text-cyan-400 font-bold font-mono">End-to-End Proof of Pipeline</h2>
         <p class="text-2xl sm:text-3xl font-extrabold text-white mt-2">15단계 무결성 증적 파이프라인</p>
-        <p class="text-xs sm:text-sm text-slate-400 mt-2">공격 발생부터 패킷 미러링, SIEM 수집, SOAR 전파 및 방화벽 격리까지 전 단계 무결성 검증 완료</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">설계 흐름과 참조 자료입니다. 실제 각 단계의 실행·동일 사건 추적은 개별 시험 증거로 확인해야 합니다.</p>
       </div>
 
       <div class="relative border-l border-slate-700 ml-4 md:ml-28 space-y-8 pb-4">
@@ -1385,7 +1427,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="glass-card p-5 rounded-xl border border-slate-800 hover:border-cyan-500/40 transition-all">
             <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider font-semibold">Phase 01-08: Network & Capture Layer</span>
             <h4 class="text-base font-bold text-white mt-1">공격 유입 ➔ Gateway 방화벽 통제 ➔ Hyper-V 포트 미러링</h4>
-            <p class="text-xs text-slate-400 mt-1">공격자(10.77.20.20)가 희생자(10.77.30.20)로 유입한 패킷이 무IP 스텔스 센서(eth1)로 손실 없이 전송됨을 tcpdump로 입증 (GATE-NET-01 PASS).</p>
+            <p class="text-xs text-slate-400 mt-1">GATE-NET-01 증거 선언 검토: __NETWORK_REVIEW_STATUS__. 실제 모니터 NIC를 식별하고 10.77.20.20 → 10.77.30.20의 같은 시험 흐름을 tcpdump·PCAP으로 대조해야 합니다. 수신·손실률은 별도 실측 대상입니다.</p>
             <div class="mt-2 text-xs font-mono text-slate-500">증적: EV-NET-INFRA-001, EV-MIRROR-CONFIG-001</div>
           </div>
         </div>
@@ -1396,7 +1438,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="glass-card p-5 rounded-xl border border-slate-800 hover:border-emerald-500/40 transition-all">
             <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider font-semibold">Phase 09-14: Dual IDS Detection & PCAP</span>
             <h4 class="text-base font-bold text-white mt-1">Suricata 8.0.6 실시간 발화 ➔ eve.json ➔ Snort 3.12.2 오프라인 교차검증</h4>
-            <p class="text-xs text-slate-400 mt-1">AF_PACKET 고속 캡처로 9000계열 커스텀 룰 발화 및 eve.json 실시간 로깅. 동일 PCAP을 Snort 3으로 오프라인 재생하여 100% 일치성 확인.</p>
+            <p class="text-xs text-slate-400 mt-1">검증 흐름: AF_PACKET → Suricata 룰 → eve.json → 보존 PCAP → Snort offline 비교. 엔진 실행·탐지 결과와 차이는 해당 시험 원문에서 확인해야 합니다.</p>
             <div class="mt-2 text-xs font-mono text-slate-500">증적: EV-SURI-001, EV-PCAP-001, EV-SNORT-001</div>
           </div>
         </div>
@@ -1407,7 +1449,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="glass-card p-5 rounded-xl border border-slate-800 hover:border-purple-500/40 transition-all">
             <span class="text-xs font-mono text-purple-400 uppercase tracking-wider font-semibold">Phase 15-20: Wazuh SIEM & Ingestion Pipeline</span>
             <h4 class="text-base font-bold text-white mt-1">Wazuh Agent ➔ Manager (1514/TCP) ➔ 86601 디코더 패치 ➔ Indexer 색인</h4>
-            <p class="text-xs text-slate-400 mt-1">Suricata eve.json을 Wazuh Agent가 수집하여 전송. Wazuh 86601 선점 버그를 해결한 커스텀 디코더로 OpenSearch(9200)에 완벽 색인 및 대시보드 시각화.</p>
+            <p class="text-xs text-slate-400 mt-1">검증 대상: 동일 Suricata 이벤트의 eve.json → Wazuh Agent → Manager → Indexer → Dashboard 추적. 화면이나 설정 파일의 존재만으로 통합 성공을 판정하지 않습니다.</p>
             <div class="mt-2 text-xs font-mono text-slate-500">증적: EV-WAZUH-001, EV-E2E-002</div>
           </div>
         </div>
@@ -1429,7 +1471,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="glass-card p-5 rounded-xl border border-slate-800 hover:border-rose-500/40 transition-all">
             <span class="text-xs font-mono text-rose-400 uppercase tracking-wider font-semibold">Track 1-3: DaC CI/CD ➔ SOAR Dispatcher ➔ TLS 1.3 Decryption</span>
             <h4 class="text-base font-bold text-white mt-1">Detection-as-Code 자동 린트 ➔ Slack/Discord 실시간 전파 ➔ Nginx SSL 종단</h4>
-            <p class="text-xs text-slate-400 mt-1">GitHub Actions 룰 무결성 검증, 10분 쿨다운 SOAR 경보 푸시, Nginx SSL Termination 기반의 L7 복호화 평문 미러링 실증 파이프라인 완비.</p>
+            <p class="text-xs text-slate-400 mt-1">CI 룰 검증·통지·TLS 종단 경로의 설계 참조입니다. 실제 실행과 평문 수신은 별도 근거가 필요하며 기본 패킷 가시성 검증을 대신하지 않습니다.</p>
             <div class="mt-2 text-xs font-mono text-slate-500">증적: EV-SOAR-001, EV-TLS-001, .github/workflows/ci.yml</div>
           </div>
         </div>
@@ -1443,7 +1485,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="text-center max-w-3xl mx-auto mb-10">
         <h2 class="text-xs uppercase tracking-widest text-cyan-400 font-bold font-mono">SOC Technical Defense Guide</h2>
         <p class="text-2xl sm:text-3xl font-extrabold text-white mt-2">실무 기술 Q&A 23선 + 심층 거버넌스 5선 (총 28선 실시간 검색)</p>
-        <p class="text-xs sm:text-sm text-slate-400 mt-2">보안관제센터(SOC) 리드 및 시니어 탐지 엔지니어의 심층 기술 질의에 답하는 실측 근거 기반 질의응답 (제6부: Sec for AI 특화 질의 포함)</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">과거 기술 설명·예시 Q&A입니다. 현재 실측·성능·규제 준수의 검증 결과와 구분해 읽어야 합니다. (제6부: Sec for AI 질의 포함)</p>
 
         <!-- Search Input -->
         <div class="mt-6 max-w-md mx-auto relative">
@@ -1737,7 +1779,7 @@ HTML_FOOTER = """
 def main():
     print(f"[*] Building renewed Aegis SOC Landing Page (AI for Sec ⇄ Sec for AI Dual-Pillar)...")
     faq_html = parse_qa_guide()
-    full_html = HTML_TEMPLATE + faq_html + HTML_FOOTER
+    full_html = render_runtime_claims(HTML_TEMPLATE) + faq_html + HTML_FOOTER
     
     OUTPUT_FILE.write_text(full_html, encoding="utf-8")
     print(f"[+] Successfully wrote {len(full_html):,} bytes to {OUTPUT_FILE}")

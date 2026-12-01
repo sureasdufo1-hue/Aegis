@@ -150,6 +150,8 @@ for pcap_file in all_pcaps:
         "filename": pcap_file.name,
         "size_bytes": len(content),
         "sha256": sha256,
+        "data_provenance": "SYNTHETIC",
+        "generator": "scripts/generate_pcap_samples.py (Scapy; offline, no network capture)",
         "src_ip": SRC_IP,
         "dest_ip": DST_IP,
     }

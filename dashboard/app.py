@@ -3335,3 +3335,4 @@ def _saved_candidate_sources():
 
 
 _WORK_CONSOLE.saved_candidate_sources = _saved_candidate_sources
+

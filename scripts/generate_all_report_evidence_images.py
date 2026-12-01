@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-Generate All Annotated Evidence Screenshots matching the authentic Ubuntu TTY / Linux VM Console:
+Generate SYNTHETIC terminal illustrations, never captured screenshots or runtime evidence.
+All displayed commands, interfaces, events and metrics are authored examples.
+Each output is visibly labelled and receives a SYNTHETIC metadata sidecar.
 Reference: orca-paste-1788867121684-abcb8b20-d029-4d3e-8872-9317164a8bce.png
   - Pure black (#000000) TTY console background
   - Lucida Console (lucon.ttf) authentic monospace typography
@@ -9,36 +11,50 @@ Reference: orca-paste-1788867121684-abcb8b20-d029-4d3e-8872-9317164a8bce.png
       * 4px Red Bounding Box
       * Red Directional Arrow
       * Pure White background + 4px Vibrant Golden Yellow border + Bold Red Text (malgunbd.ttf)
-Target directory: docs/ai/evidence_annotated/
+Target directory: docs/ai/synthetic/terminal_illustrations/
 """
 
 import math
 import os
+import hashlib
+import json
+from datetime import UTC, datetime
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:
+    # Provenance/file-safety helpers do not require the optional renderer.
+    Image = ImageDraw = ImageFont = None
 
 BASE_DIR = Path(__file__).parent.parent.resolve()
-OUTPUT_DIR = BASE_DIR / "docs" / "ai" / "evidence_annotated"
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR = BASE_DIR / "docs" / "ai" / "synthetic" / "terminal_illustrations"
+SYNTHETIC_LABEL = "SYNTHETIC ILLUSTRATION | NOT CAPTURED | NOT RUNTIME EVIDENCE"
 
 FONT_BOLD_PATH = "C:/Windows/Fonts/malgunbd.ttf"
 FONT_REG_PATH = "C:/Windows/Fonts/malgun.ttf"
 CONSOLE_FONT_PATH = "C:/Windows/Fonts/lucon.ttf"
 
+def require_renderer():
+    if Image is None or ImageDraw is None or ImageFont is None:
+        raise RuntimeError("Pillow is required to render synthetic illustrations; no runtime evidence is generated.")
+
 def get_bold_font(size=17):
+    require_renderer()
     try:
         return ImageFont.truetype(FONT_BOLD_PATH, size)
     except Exception:
         return ImageFont.load_default()
 
 def get_regular_font(size=14):
+    require_renderer()
     try:
         return ImageFont.truetype(FONT_REG_PATH, size)
     except Exception:
         return ImageFont.load_default()
 
 def get_console_font(size=14):
+    require_renderer()
     try:
         if os.path.exists(CONSOLE_FONT_PATH):
             return ImageFont.truetype(CONSOLE_FONT_PATH, size)
@@ -84,10 +100,44 @@ def draw_target_box(draw, rect, color=(255, 0, 0), width=4):
         draw.rectangle([x1 - i, y1 - i, x2 + i, y2 + i], outline=color)
 
 def create_tty_base(width=1350, height=730):
-    """Create authentic pure-black Ubuntu TTY console canvas."""
-    im = Image.new("RGB", (width, height), (0, 0, 0))
+    """Create an example console with a mandatory, separate provenance footer."""
+    require_renderer()
+    im = Image.new("RGB", (width, height + 48), (0, 0, 0))
     draw = ImageDraw.Draw(im)
+    draw.rectangle((0, height, width, height + 48), fill=(255, 215, 0))
+    draw.text((20, height + 12), SYNTHETIC_LABEL, font=get_console_font(18), fill=(0, 0, 0))
+    im.info["data_provenance"] = "SYNTHETIC"
     return im, draw
+
+
+def save_illustration(image, output, *, quality=95):
+    """Save new labelled examples only; retain existing screenshots unchanged."""
+    target = Path(output).resolve()
+    directory = OUTPUT_DIR.resolve()
+    if not directory.is_relative_to(BASE_DIR.resolve()) or "synthetic" not in directory.parts:
+        raise ValueError("Illustrations must stay inside the repository synthetic directory.")
+    if target.parent != directory or target.suffix.lower() not in {".jpg", ".jpeg"}:
+        raise ValueError("Only JPEG basenames inside the synthetic output directory are allowed.")
+    if image.info.get("data_provenance") != "SYNTHETIC":
+        raise ValueError("A synthetic illustration canvas is required.")
+    sidecar = target.with_name(target.name + ".metadata.json")
+    if target.exists() or sidecar.exists():
+        raise FileExistsError("Existing illustration or metadata will not be overwritten.")
+    directory.mkdir(parents=True, exist_ok=True)
+    with target.open("xb") as stream:
+        image.save(stream, format="JPEG", quality=quality)
+    metadata = {
+        "data_provenance": "SYNTHETIC", "synthetic": True,
+        "scope": "terminal_illustration", "runtime_gate_status": "BLOCKED",
+        "generator": "scripts/generate_all_report_evidence_images.py",
+        "generated_at": datetime.now(UTC).isoformat(),
+        "image": target.name, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+        "visible_label": SYNTHETIC_LABEL,
+        "note": "Authored example; generation time is not capture time. No commands shown in the illustration were executed.",
+    }
+    with sidecar.open("x", encoding="utf-8") as stream:
+        json.dump(metadata, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
 
 
 # =====================================================================
@@ -148,7 +198,7 @@ def generate_p1_01():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_01_network_governance.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -212,7 +262,7 @@ def generate_p1_02():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_02_recon_scan.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -270,7 +320,7 @@ def generate_p1_03():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_03_auth_bruteforce.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -325,7 +375,7 @@ def generate_p1_04():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_04_web_attack.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -381,7 +431,7 @@ def generate_p1_05():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_05_malware_c2.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -437,7 +487,7 @@ def generate_p1_06():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_06_dos_flood.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -490,7 +540,7 @@ def generate_p1_07():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_07_killchain_rulebook.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -537,7 +587,7 @@ def generate_p1_08():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_p1_08_rule_tuning.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -601,7 +651,7 @@ def generate_p2_01():
     draw_arrow(draw, (c[0] - 5, c[1] + (c[3]-c[1])//2), (target[2] + 5, c[1] + (c[3]-c[1])//2))
     
     out = OUTPUT_DIR / "evidence_p2_01_multistage_incident.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -643,7 +693,7 @@ def generate_p2_02():
     draw_arrow(draw, (c[0] - 5, c[1] + (c[3]-c[1])//2), (target[2] + 5, c[1] + (c[3]-c[1])//2))
     
     out = OUTPUT_DIR / "evidence_p2_02_sqli_incident.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -686,7 +736,7 @@ def generate_p2_03():
     draw_arrow(draw, (c[0] - 5, c[1] + (c[3]-c[1])//2), (target[2] + 5, c[1] + (c[3]-c[1])//2))
     
     out = OUTPUT_DIR / "evidence_p2_03_gateway_guardrail.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -745,7 +795,7 @@ def generate_evidence_06():
     draw_arrow(draw, (c2[0] - 5, c2[1] + (c2[3]-c2[1])//2), (target2[2] + 5, c2[1] + (c2[3]-c2[1])//2))
     
     out = OUTPUT_DIR / "evidence_06_ollama_runtime_cli.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
@@ -794,12 +844,12 @@ def generate_evidence_07():
     draw_arrow(draw, (c[0] - 5, c[1] + (c[3]-c[1])//2), (target[2] + 5, c[1] + (c[3]-c[1])//2))
     
     out = OUTPUT_DIR / "evidence_07_pytest_suite_cli.jpg"
-    im.save(out, quality=95)
+    save_illustration(im, out, quality=95)
     print(" -> Saved:", out)
 
 
 def main():
-    print("=== Generating All Terminal Evidence Screenshots in Authentic Ubuntu TTY Style ===")
+    print("=== Generating SYNTHETIC terminal illustrations; runtime gates remain BLOCKED ===")
     generate_p1_01()
     generate_p1_02()
     generate_p1_03()
@@ -813,7 +863,7 @@ def main():
     generate_p2_03()
     generate_evidence_06()
     generate_evidence_07()
-    print("=== All 13 Terminal Evidence Screenshots Successfully Reconstructed! ===")
+    print("=== 13 SYNTHETIC illustrations generated; no captured runtime evidence produced ===")
 
 if __name__ == "__main__":
     main()

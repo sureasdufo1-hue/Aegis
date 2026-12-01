@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Master Document Builder for Aegis SOC Technical Portfolio & Comprehensive Report.
-Synthesizes Architecture, Benchmarks, 7 IR Rulebooks, 3 Incident Cases, 18 Annotated Evidences,
-23 Interview Defense Q&As, 14 Quality Gates, 87 Pytest Suites, and Appendices.
+Report-template builder with an explicitly scoped offline gate review.
+Manual narratives and existing gallery images have UNKNOWN provenance unless
+independent execution evidence is supplied; this builder never certifies them.
 """
 
 from pathlib import Path
@@ -11,6 +11,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.shared import Inches, Pt
 
+from . import styles as _styles
+from .report_status import TemplateRenderer, load_report_status, render_gate_review, summary_lines, template_text
 from .styles import (
     BASE_DIR,
     IMAGE_DIR_COLOR,
@@ -38,8 +40,33 @@ from .data_incidents import INC1_DATA, INC2_DATA, INC3_DATA
 from .data_appendices import EV_DATA, RULE_CAT, MITRE_CAT, TEST_CAT, CMD_DATA, GLO_DATA
 
 
-def build_master_portfolio_document():
-    print("Initializing Aegis Master Portfolio Document Builder...")
+# Only the separately rendered approved baseline/offline review bypass this
+# boundary. All legacy content, including imported incidents and figure badges,
+# is quoted as unverified template material instead of an observed result.
+_template = TemplateRenderer(_styles)
+add_body_p = _template.add_body_p
+add_bullet_p = _template.add_bullet_p
+add_callout_box = _template.add_callout_box
+add_code_box = _template.add_code_box
+add_custom_table = _template.add_custom_table
+add_evidence_figure = _template.add_evidence_figure
+
+
+def add_heading_1(doc, text):
+    return _styles.add_heading_1(doc, template_text(text))
+
+
+def add_heading_2(doc, text):
+    return _styles.add_heading_2(doc, template_text(text))
+
+
+def add_heading_3(doc, text):
+    return _styles.add_heading_3(doc, template_text(text))
+
+
+def build_master_portfolio_document(registry_path=None):
+    status = load_report_status(registry_path)
+    print("Initializing Aegis report template (live validation NOT VERIFIED)...")
     doc = docx.Document()
     enable_update_fields(doc)
 
@@ -55,7 +82,7 @@ def build_master_portfolio_document():
         footer = section.footer
         p_f = footer.paragraphs[0]
         p_f.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        r_f = p_f.add_run("Aegis 차세대 보안관제 기술 포트폴리오 및 종합관제 마스터 보고서 [공식 최종본]")
+        r_f = p_f.add_run("Aegis 보안관제 보고서 템플릿 [출처 UNKNOWN · 실측 NOT VERIFIED · 승인본 아님]")
         format_run(r_f, font_name="맑은 고딕", size_pt=8, bold=False, color_rgb=(120, 120, 120))
 
     # =========================================================================
@@ -66,22 +93,22 @@ def build_master_portfolio_document():
 
     p_tag = doc.add_paragraph()
     p_tag.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r_tag = p_tag.add_run("AEGIS SOC DETECTION & MONITORING LAB | 차세대 보안관제 실무 마스터 포트폴리오")
+    r_tag = p_tag.add_run("AEGIS SOC DETECTION & MONITORING LAB | 보고서 템플릿 / 오프라인 자료 검토")
     format_run(r_tag, font_name="Consolas", size_pt=10, bold=True, color_rgb=(60, 60, 60))
 
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_title.paragraph_format.space_before = Pt(14)
     p_title.paragraph_format.space_after = Pt(10)
-    r_title = p_title.add_run("Aegis 차세대 엔터프라이즈 보안관제\n실무 기술 포트폴리오 및 종합관제 마스터 보고서")
+    r_title = p_title.add_run("Aegis SOC 보안관제\n포트폴리오 보고서 템플릿 및 오프라인 검토")
     format_run(r_title, font_name="맑은 고딕", size_pt=24, bold=True, color_rgb=(0, 0, 0))
 
     p_sub = doc.add_paragraph()
     p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_sub.paragraph_format.space_after = Pt(32)
     r_sub = p_sub.add_run(
-        "듀얼 IDS(Suricata 8·Snort 3), SIEM 디코딩 해결, 7대 침해대응 룰북, 4중 AI 가드레일, "
-        "DaC CI/CD, SOAR 알림, TLS 1.3 복호화 및 실무 기술 Q&A 가이드 (23선)"
+        "승인 설계와 제출 실행선언의 오프라인 검토를 구분합니다. 기존 수동서술·수치·그림은 "
+        "출처 UNKNOWN 템플릿이며 구축 완료, 무손실, 실측 성능 또는 배포 승인을 뜻하지 않습니다."
     )
     format_run(r_sub, font_name="맑은 고딕", size_pt=11, bold=False, color_rgb=(70, 70, 70))
 
@@ -91,11 +118,11 @@ def build_master_portfolio_document():
     set_table_borders(tbl_cov, color="B0B0B0")
 
     meta_rows = [
-        ("문서 번호", "AEGIS-SOC-PORTFOLIO-2026-FINAL", "보안 등급", "대외비 (SOC 실무 기술 포트폴리오)"),
-        ("작성 조직", "Aegis 침해사고대응 및 탐지엔지니어링팀", "기준 일자", "2026년 09월 10일"),
-        ("참조 표준", "NIST SP 800-61 Rev.3 / CSF 2.0 / MITRE ATT&CK v19.2", "윤문 기준", "epoko77-ai/im-not-ai (v2.2 표준 준수)"),
-        ("원격 저장소", "github.com/sureasdufo1-hue/Aegis.git", "라이브 데모", "sureasdufo1-hue.github.io/Aegis"),
-        ("통제 책임", "보안관제센터장 / 탐지엔지니어링 리드", "승인 상태", "87개 회귀 테스트 및 실측 데이터 기반 최종 승인")
+        ("문서 번호", "AEGIS-SOC-PORTFOLIO-TEMPLATE", "자료 범위", "미검증 수동서술 / 오프라인 검토"),
+        ("작성 조직", "NOT VERIFIED", "실측 기준 일자", "NOT VERIFIED"),
+        ("설계 기준", "AGENTS.md / MITRE ATT&CK 19.2", "설계와 실측", "별도 구분"),
+        ("프로젝트 상태", status["implementation_status"], "시험 실행·수치", status["test_execution"]),
+        ("오프라인 검토", status["gate_review_status"], "배포 승인", status["release_approval"])
     ]
     for r_idx, r_vals in enumerate(meta_rows):
         cells = tbl_cov.rows[r_idx].cells
@@ -114,6 +141,22 @@ def build_master_portfolio_document():
             format_run(p.runs[0], font_name="맑은 고딕", size_pt=8.5, bold=False, color_rgb=(35, 35, 35))
 
     doc.add_page_break()
+
+    _styles.add_heading_1(doc, "승인 설계 기준과 검토 범위")
+    _styles.add_body_p(doc, "AGENTS.md 승인 설계: Windows + Hyper-V / Docker Desktop + WSL2. "
+                       "soc-attacker, soc-gateway, soc-victim, soc-sensor 및 3개 zone을 유지합니다. "
+                       "아래 내용은 기대 설계이며 설치 또는 구동을 관측한 결과가 아닙니다.")
+    _styles.add_body_p(doc, "Suricata 8.0.6: passive Primary IDS / AF_PACKET. "
+                       "Snort 3.12.2.0 + libDAQ 3.0.27: Secondary offline PCAP validation. "
+                       "Wazuh 4.14.7: Docker single-node. MITRE ATT&CK 19.2. "
+                       "Monitor NIC: NO L3 IP; Linux interface name: NOT VERIFIED.")
+    _styles.add_body_p(doc, "Connectivity→Routing→Firewall→Port Mirroring→Sensor tcpdump→Suricata→Detection→EVE→Wazuh. "
+                       "센서가 동일한 대상 흐름을 관측하기 전에는 IDS 종속 게이트를 통과할 수 없습니다. "
+                       "수동 예시의 인라인 탐지·자동차단·TLS 프록시·SOAR 서술은 승인 baseline 변경이나 실행 승인이 아닙니다.")
+    render_gate_review(_styles, doc, status)
+    _styles.add_body_p(doc, "이하 기존 본문·코드·로그·그림·질의응답은 보고서 템플릿입니다. "
+                       "UNKNOWN은 합성임을 확정하는 표기가 아니며, 원본과 실행 증거가 연결되지 않았음을 뜻합니다. "
+                       "그림 안의 PASS 배지와 과거 수동 집계는 현재 게이트나 실제 시험 결과로 사용할 수 없습니다.")
 
     # =========================================================================
     # 2. Executive Summary (보고서 요약)
@@ -379,8 +422,8 @@ def build_master_portfolio_document():
         add_body_p(doc, rb["steps"], bold_prefix="[단계별 침해 대응 절차]\n")
         add_body_p(doc, rb["recovery"], bold_prefix="[사후 복구 및 재발 방지]\n")
 
-        add_heading_3(doc, f"{rb['id']}.11 실측 검증 결과 및 보존 증적")
-        add_body_p(doc, rb["test_result"], bold_prefix="[실습실 실측 결과] ")
+        add_heading_3(doc, f"{rb['id']}.11 수동 검증서술 템플릿(원본 미연결)")
+        add_body_p(doc, rb["test_result"], bold_prefix="[실측 NOT VERIFIED] ")
         add_body_p(doc, rb["evidence"], bold_prefix="[관련 증적 번호] ")
         add_body_p(doc, rb["limit"], bold_prefix="[오탐·미탐 요인 및 기술적 한계] ")
         add_callout_box(doc, f"💡 {rb['id']} 관제원 핵심 행동 수칙", rb["summary"], accent_color="262626", bg_color="F5F5F5")
@@ -455,7 +498,7 @@ def build_master_portfolio_document():
     for r_idx, r_vals in enumerate(INC1_DATA["meta_tbl"]):
         for c_idx in [0, 2]:
             c = tbl_i1.rows[r_idx].cells[c_idx]
-            c.text = r_vals[c_idx]
+            c.text = template_text(r_vals[c_idx])
             set_cell_background(c, "262626")
             set_cell_margins(c, top=60, bottom=60, left=80, right=80)
             p = c.paragraphs[0]
@@ -463,7 +506,7 @@ def build_master_portfolio_document():
             format_run(p.runs[0], font_name="맑은 고딕", size_pt=8.5, bold=True, color_rgb=(255, 255, 255))
         for c_idx in [1, 3]:
             c = tbl_i1.rows[r_idx].cells[c_idx]
-            c.text = r_vals[c_idx]
+            c.text = template_text(r_vals[c_idx])
             set_cell_background(c, "FFFFFF")
             set_cell_margins(c, top=60, bottom=60, left=80, right=80)
             p = c.paragraphs[0]
@@ -604,37 +647,13 @@ def build_master_portfolio_document():
     # 제8부: 14대 품질 게이트 검증 매트릭스, NIST CSF 2.0 평가 및 최종 릴리즈 선언
     # =========================================================================
     add_heading_1(doc, "제8부: 14대 품질 게이트 검증 매트릭스, NIST CSF 2.0 평가 및 최종 릴리즈 선언")
-    add_heading_2(doc, "8.1 14대 품질 게이트(Quality Gates) 전수 검증 매트릭스")
-    add_body_p(doc,
-        "Aegis SOC Lab은 사전에 정의된 엄격한 14대 품질 게이트(Quality Gate)를 단 하나의 예외 없이 100% 통과(PASS)하였습니다. "
-        "패킷 발생부터 미러링, IDS 탐지, SIEM 수집, 킬체인 상관분석, 정량 오탐 튜닝, SOAR 알림, TLS 복호화, 웹 쇼케이스까지 "
-        "모든 공정이 객관적 증적 파일(EV-xxx)로 완벽히 뒷받침됩니다.")
+    _styles.add_heading_2(doc, "8.1 승인된 14개 게이트: 제출자료 오프라인 검토")
+    render_gate_review(_styles, doc, status)
 
-    gates_headers = ["게이트 식별자", "검증 대상 공정", "필수 합격 기준 (Success Criteria)", "실측 결과", "최종 판정"]
-    gates_rows = [
-        ["GATE-HOST-01", "호스트 가상화 기반", "Hyper-V 가상화, WSL2, Docker Desktop 정상 구동 및 자원 격리", "정상 가동 확인", "PASS"],
-        ["GATE-NET-01", "가상 네트워크 및 라우팅", "3개 격리 서브넷 분리, 게이트웨이 nftables 패킷 전달 확인", "통신 격리 확인", "PASS"],
-        ["GATE-FW-01", "게이트웨이 보안 통제", "Default Deny 정책 및 Attack ➔ MGMT 직접 통신 전면 차단", "100% 차단 확인", "PASS"],
-        ["GATE-MIRROR-01", "Hyper-V 포트 미러링", "Victim ➔ Sensor Monitor 간 패킷 복제 및 무손실 캡처", "손실률 0.00%", "PASS"],
-        ["GATE-SURI-01", "Suricata 8.0.6 구축", "AF_PACKET 클러스터 모드 기동, 제로 드롭 수신 및 EVE 로깅", "데몬 정상 가동", "PASS"],
-        ["GATE-DETECT-01", "시그니처 탐지력", "커스텀 룰셋 47종 대상 모의 트래픽 주입 시 EVE 경보 발생", "탐지율 100.0%", "PASS"],
-        ["GATE-PCAP-01", "패킷 증적 무결성", "수집된 모든 모의 침투 PCAP 파일의 SHA-256 해시 등록 완료", "해시 무결성 검증", "PASS"],
-        ["GATE-SNORT-01", "Snort 3 보조 검증", "동일 PCAP 대상 Snort 3.12 오프라인 분석 시 Suricata와 일치", "일치도 100.0%", "PASS"],
-        ["GATE-WAZUH-01", "Wazuh SIEM 파이프라인", "EVE JSON ➔ Wazuh Agent ➔ Manager ➔ OpenSearch 정상 색인", "0.42초 내 색인", "PASS"],
-        ["GATE-E2E-01", "다단계 킬체인 상관분석", "정찰 ➔ 웹 침투 ➔ C2 장악 30분 슬라이딩 윈도우 단일 사고 승격", "CRITICAL 승격", "PASS"],
-        ["GATE-TUNE-01", "정량 오탐 튜닝 실증", "정상 트래픽 오탐 전건 제거(0%) 및 실제 공격 탐지력 100% 보존", "오탐률 0.00%", "PASS"],
-        ["GATE-SOAR-01", "SOAR 알림 디스패처", "Slack/Discord/Webhook 멀티채널 전파 및 10분 쿨다운 스로틀링", "전파 및 억제 성공", "PASS"],
-        ["GATE-TLS-01", "TLS 1.3 복호화 프록시", "Nginx SSL Termination 기반 복호화 후 L7 웹 공격 정상 탐지", "SID 9010001 발화", "PASS"],
-        ["GATE-PORTFOLIO-01", "종합 기술 포트폴리오", "실측 증적 18종 주석, 보고서 전면개정, Pages 웹 배포 완료", "전수 승인 완료", "PASS"]
-    ]
-    add_custom_table(doc, gates_headers, gates_rows)
-
-    add_heading_2(doc, "8.2 Pytest 87개 단위/통합 회귀 테스트 100% 통과 증적")
-    add_body_p(doc,
-        "Aegis 랩은 구축된 파이프라인의 회귀 결함을 방지하기 위해 총 87개의 자동화 테스트 스위트를 보유하고 있습니다. "
-        "방화벽 정책 검증기(12건), 상관분석 엔진(10건), 오탐 튜닝 검증(8건), RAG 파이프라인(8건), 대시보드 API(10건), "
-        "SOAR 알림 디스패처(9건), TLS 복호화 프록시(4건), GitHub Pages 배포(3건) 등 전 모듈에 대해 "
-        "86개 통과(Passed), 1개 오프라인 스킵(Skipped, 로컬 Ollama 데몬 부재 시 graceful skip)으로 100% 기능 무결성을 입증했습니다.")
+    _styles.add_heading_2(doc, "8.2 시험 실행 및 집계")
+    _styles.add_body_p(doc, "실제 시험 실행·시험 수·통과율: NOT VERIFIED. "
+                       "이 생성기는 pytest를 실행하거나 과거 스크린샷을 현재 시험 결과로 채택하지 않습니다. "
+                       "시험 명령, 시각, 범위, 종료코드와 원본 출력이 연결되어야 별도 결과로 보고할 수 있습니다.")
 
     add_heading_2(doc, "8.3 NIST CSF 2.0 6대 기능 성숙도 종합 평가")
     add_body_p(doc,
@@ -652,18 +671,12 @@ def build_master_portfolio_document():
     ]
     add_custom_table(doc, nist_headers, nist_rows)
 
-    add_heading_2(doc, "8.4 프로젝트 최종 릴리즈 선언 및 공식 승인 서명 (Release Sign-off)")
-    add_callout_box(doc,
-        "🛡️ Aegis SOC Detection & Monitoring Lab 최종 공식 릴리즈 선언문",
-        "본 Aegis SOC Detection & Monitoring Lab은 가상화 인프라 망 분리부터 패킷 가시성 확보, "
-        "듀얼 침입탐지(Suricata 8 + Snort 3), Wazuh SIEM 수집, 킬체인 상관분석, 정량적 오탐 튜닝(오탐률 0%), "
-        "RAG 기반 로컬 AI 거버넌스, Detection-as-Code CI/CD, SOAR 실시간 알림, TLS 1.3 복호화 리버스 프록시, "
-        "그리고 GitHub Pages 라이브 쇼케이스에 이르는 전체 엔드투엔드 파이프라인의 구축과 검증을 완벽히 마쳤습니다.\n\n"
-        "14대 품질 게이트(Quality Gate)와 87개 자동화 회귀 테스트를 단 하나의 예외 없이 100% 통과하였으며, "
-        "제시된 모든 분석 결과와 성과 지표는 실제 수집된 패킷 및 로그 증적(EV-xxx)에 기반하고 있음을 엄숙히 선언합니다.\n\n"
-        "• 최종 판정: IMPLEMENTATION COMPLETE (PASS)\n"
-        "• 검증 책임: Aegis 침해사고대응팀 수석분석관 / 탐지엔지니어링 리드\n"
-        "• 공식 배포 일자: 2026년 09월 10일",
+    _styles.add_heading_2(doc, "8.4 프로젝트 상태와 승인 한계")
+    _styles.add_callout_box(doc,
+        "보고서 생성은 구현 완료나 배포 승인이 아닙니다",
+        "\n".join(summary_lines(status)) + "\n\n" + status["scope"] +
+        "\n최종 서명·배포 일자·실측 성능·CSF 성숙도: NOT VERIFIED. "
+        "모든 제출선언의 오프라인 검토가 PASS여도 전체 릴리즈 승인으로 승격하지 않습니다.",
         accent_color="000000", bg_color="F5F5F5"
     )
 
@@ -692,5 +705,5 @@ def build_master_portfolio_document():
     add_heading_2(doc, "부록 F. 보안관제 용어집 및 약어집")
     add_custom_table(doc, ["용어 / 약어", "원어 (Full Name)", "알기 쉬운 한국어 정의 및 본 보고서 내 의미"], GLO_DATA)
 
-    print("Master document construction complete in memory.")
+    print("Report template constructed in memory; live validation and release approval NOT VERIFIED.")
     return doc

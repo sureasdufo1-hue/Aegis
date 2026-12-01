@@ -7,6 +7,7 @@ presence does not attest a running container, license, ingestion or dashboard.
 """
 
 from pathlib import Path
+
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -328,6 +329,7 @@ def test_correlation_rules_and_eql_queries():
 def test_fastapi_elk_endpoints(monkeypatch):
     """Only route forwarding/no-store is tested; synthetic functions do no IO."""
     from fastapi.testclient import TestClient
+
     import dashboard.app as api
 
     calls = []
@@ -351,10 +353,17 @@ def test_fastapi_elk_endpoints(monkeypatch):
         assert result.status_code == 200 and result.json() == fixtures[name]
         assert result.headers["cache-control"] == "no-store"
     assert calls[2][1]["limit"] == 5 and calls[2][1]["provenance"] is None
+    assert calls[2][1]["agent_id"] is calls[2][1]["rule_id"] is None
     assert calls[3][1]["ip"] == "10.77.20.20"
+    filtered = client.get("/api/elk/events?agent_id=00000002&rule_id=0000100130")
+    assert filtered.status_code == 200 and filtered.headers["cache-control"] == "no-store"
+    assert calls[-1][0] == "get_elk_events"
+    assert calls[-1][1]["agent_id"] == "00000002" and calls[-1][1]["rule_id"] == "0000100130"
     before = len(calls)
     assert client.get("/api/elk/events?unknown=value").status_code == 400
     assert client.get("/api/elk/events?limit=1&limit=2").status_code == 400
+    assert client.get("/api/elk/events?agent_id=001&agent_id=002").status_code == 400
+    assert client.get("/api/elk/events?rule_id=5715&rule_id=5716").status_code == 400
     assert client.get("/api/elk/health", headers={"Origin": "https://example.invalid"}).status_code == 403
     remote = TestClient(api.app, base_url="http://127.0.0.1:8878", client=("10.77.20.20", 50001))
     assert remote.get("/api/elk/health").status_code == 403
@@ -363,6 +372,7 @@ def test_fastapi_elk_endpoints(monkeypatch):
 
 def test_elk_unavailable_is_not_reported_as_green():
     from fastapi.testclient import TestClient
+
     import dashboard.app as api
     import dashboard.elk_client as elk
 

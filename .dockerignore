@@ -1,0 +1,35 @@
+# Default deny: only dependency specification and application source enter the
+# dashboard build context. Runtime evidence and datasets are mounted explicitly.
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!analyzer/
+!analyzer/**
+!dashboard/
+!dashboard/**
+
+# These exclusions also apply if a sensitive file is placed inside app source.
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.crt
+**/credentials/**
+**/secrets/**
+**/*.sqlite
+**/*.sqlite3
+**/*.pcap
+**/*.pcapng
+**/*.vhd
+**/*.vhdx
+**/*.vmdk
+**/*.iso
+**/*.zip
+**/*.log
+**/*.jsonl
+**/__pycache__/**
+**/*.pyc
+**/*.pyo

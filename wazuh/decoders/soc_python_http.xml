@@ -1,0 +1,6 @@
+<!-- Wazuh 4.14.7: selected Python http.server access MESSAGE from journald. -->
+<decoder name="soc-lab-python-http">
+  <program_name type="pcre2">^python3$</program_name>
+  <regex type="pcre2">^((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(?:\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3}) - - \[[0-9]{2}/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2}\] "(GET|HEAD) ([^\s"]{1,1024}) HTTP/1\.[01]" ([0-9]{3}) (?:[0-9]+|-)$</regex>
+  <order>srcip,http_method,url,http_status</order>
+</decoder>

@@ -1,25 +1,17 @@
+# Canonical Wazuh 4.14.7 single-node source. Syntax validation does not pass runtime gates.
+# Reference: wazuh/wazuh-docker v4.14.7 single-node, adapted to AGENTS.md names/bindings.
+# Provision TLS, non-default password hashes, manager and API config before deployment.
+# Never run before packet visibility and preceding IDS/Snort gates are evidenced.
 services:
-  # ============================================================================
-  # Wazuh 4.14.7 Single-Node SIEM Deployment
-  # Baseline: Indexer + Manager + Dashboard on soc-wazuh-net
-  # ============================================================================
-
   soc-wazuh-indexer:
     image: wazuh/wazuh-indexer:4.14.7
     container_name: soc-wazuh-indexer
     hostname: soc-wazuh-indexer
     restart: unless-stopped
     ports:
-      - "127.0.0.1:9200:9200" # Localhost only as per AGENTS.md contract
+      - "127.0.0.1:9200:9200/tcp"
     environment:
-      - "OPENSEARCH_INITIAL_ADMIN_PASSWORD=${WAZUH_INDEXER_ADMIN_PASSWORD:-SocLabSecret2026!Wazuh}"
-      - "INDEXER_NAME=soc-wazuh-indexer"
-      - "CLUSTER_NAME=soc-wazuh-cluster"
-      - "DISCOVERY_SERVICE=soc-wazuh-indexer"
-      - "NETWORK_HOST=0.0.0.0"
-      - "NODE_NAME=soc-wazuh-indexer"
-      - "INITIAL_MASTER_NODES=soc-wazuh-indexer"
-      - "DISABLE_SECURITY_PLUGIN=false"
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
     ulimits:
       memlock:
         soft: -1
@@ -29,6 +21,48 @@ services:
         hard: 65536
     volumes:
       - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - type: bind
+        source: ../../infrastructure/docker/opensearch.yml
+        target: /usr/share/wazuh-indexer/config/opensearch.yml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set an absolute path to pre-provisioned Wazuh TLS material}/root-ca.pem
+        target: /usr/share/wazuh-indexer/config/certs/root-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/soc-wazuh-indexer.pem
+        target: /usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/soc-wazuh-indexer-key.pem
+        target: /usr/share/wazuh-indexer/config/certs/wazuh.indexer.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/admin.pem
+        target: /usr/share/wazuh-indexer/config/certs/admin.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/admin-key.pem
+        target: /usr/share/wazuh-indexer/config/certs/admin-key.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_INDEXER_USERS_FILE:?Set a pre-provisioned internal_users.yml containing non-default password hashes}
+        target: /usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - soc-wazuh-net
 
@@ -40,13 +74,19 @@ services:
     depends_on:
       - soc-wazuh-indexer
     ports:
-      - "1514:1514/tcp" # Agent Event Collection
-      - "1515:1515/tcp" # Agent Enrollment
-      - "127.0.0.1:55000:55000" # REST API (Localhost only)
+      - "10.77.10.10:1514:1514/tcp"
+      - "10.77.10.10:1515:1515/tcp"
+      - "127.0.0.1:55000:55000/tcp"
     environment:
-      - INDEXER_URL=https://soc-wazuh-indexer:9200
-      - INDEXER_USER=admin
-      - INDEXER_PASSWORD=${WAZUH_INDEXER_ADMIN_PASSWORD:-SocLabSecret2026!Wazuh}
+      INDEXER_URL: https://soc-wazuh-indexer:9200
+      INDEXER_USERNAME: ${WAZUH_INDEXER_USER:?Set WAZUH_INDEXER_USER to match the provisioned users file}
+      INDEXER_PASSWORD: ${WAZUH_INDEXER_ADMIN_PASSWORD:?Set a non-default Wazuh indexer password}
+      FILEBEAT_SSL_VERIFICATION_MODE: full
+      SSL_CERTIFICATE_AUTHORITIES: /etc/ssl/root-ca.pem
+      SSL_CERTIFICATE: /etc/ssl/filebeat.pem
+      SSL_KEY: /etc/ssl/filebeat.key
+      API_USERNAME: ${WAZUH_API_USER:?Set WAZUH_API_USER to match the dashboard API config}
+      API_PASSWORD: ${WAZUH_API_PASSWORD:?Set a non-default Wazuh API password}
     volumes:
       - wazuh-manager-api-config:/var/ossec/api/configuration
       - wazuh-manager-etc:/var/ossec/etc
@@ -57,7 +97,58 @@ services:
       - wazuh-manager-active-response:/var/ossec/active-response/bin
       - wazuh-manager-agentless:/var/ossec/agentless
       - wazuh-manager-wodles:/var/ossec/wodles
-      - ../../wazuh/rules/local_rules.xml:/var/ossec/etc/rules/local_rules.xml:ro
+      - wazuh-manager-filebeat-etc:/etc/filebeat
+      - wazuh-manager-filebeat-var:/var/lib/filebeat
+      - type: bind
+        source: ../rules/local_rules.xml
+        target: /var/ossec/etc/rules/local_rules.xml
+        read_only: true
+        bind:
+          create_host_path: false
+      # Approved informational web receipt; include in fresh deployments as well
+      # as existing Manager volumes. Never replace the whole rules/decoder dirs.
+      - type: bind
+        source: ../decoders/soc_python_http.xml
+        target: /var/ossec/etc/decoders/soc_python_http.xml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../rules/soc_web_access.xml
+        target: /var/ossec/etc/rules/soc_web_access.xml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../config/local_internal_options.conf
+        target: /var/ossec/etc/local_internal_options.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/root-ca-manager.pem
+        target: /etc/ssl/root-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/soc-wazuh-manager.pem
+        target: /etc/ssl/filebeat.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/soc-wazuh-manager-key.pem
+        target: /etc/ssl/filebeat.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_MANAGER_CONFIG_FILE:?Set a reviewed manager ossec.conf for this profile}
+        target: /wazuh-config-mount/etc/ossec.conf
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - soc-wazuh-net
 
@@ -68,13 +159,52 @@ services:
     restart: unless-stopped
     depends_on:
       - soc-wazuh-indexer
+      - soc-wazuh-manager
     ports:
-      - "443:5601" # Web Console (HTTPS)
+      - "10.77.10.10:443:5601/tcp"
     environment:
-      - INDEXER_USERNAME=admin
-      - INDEXER_PASSWORD=${WAZUH_INDEXER_ADMIN_PASSWORD:-SocLabSecret2026!Wazuh}
-      - WAZUH_INDEXER_URL=https://soc-wazuh-indexer:9200
-      - OPENSEARCH_URL=https://soc-wazuh-indexer:9200
+      INDEXER_USERNAME: ${WAZUH_INDEXER_USER:?Set WAZUH_INDEXER_USER}
+      INDEXER_PASSWORD: ${WAZUH_INDEXER_ADMIN_PASSWORD:?Set a non-default Wazuh indexer password}
+      WAZUH_API_URL: https://soc-wazuh-manager
+      DASHBOARD_USERNAME: ${WAZUH_DASHBOARD_USER:?Set WAZUH_DASHBOARD_USER to match the provisioned service-user hash}
+      DASHBOARD_PASSWORD: ${WAZUH_DASHBOARD_PASSWORD:?Set a non-default dashboard service-user password}
+      API_USERNAME: ${WAZUH_API_USER:?Set WAZUH_API_USER}
+      API_PASSWORD: ${WAZUH_API_PASSWORD:?Set a non-default Wazuh API password}
+    volumes:
+      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/data/wazuh/config
+      - wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
+      - type: bind
+        source: ../../infrastructure/docker/opensearch_dashboards.yml
+        target: /usr/share/wazuh-dashboard/config/opensearch_dashboards.yml
+        # v4.14.7 reads this YAML; its entrypoint writes the adjacent keystore instead.
+        # Keep the config directory writable: do not replace this with a read-only directory mount.
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/soc-wazuh-dashboard.pem
+        target: /usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/soc-wazuh-dashboard-key.pem
+        target: /usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_TLS_DIR:?Set WAZUH_TLS_DIR}/root-ca.pem
+        target: /usr/share/wazuh-dashboard/certs/root-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WAZUH_DASHBOARD_API_CONFIG_FILE:?Set the pre-provisioned dashboard wazuh.yml with matching API credentials}
+        target: /usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - soc-wazuh-net
 
@@ -89,6 +219,10 @@ volumes:
   wazuh-manager-active-response:
   wazuh-manager-agentless:
   wazuh-manager-wodles:
+  wazuh-manager-filebeat-etc:
+  wazuh-manager-filebeat-var:
+  wazuh-dashboard-config:
+  wazuh-dashboard-custom:
 
 networks:
   soc-wazuh-net:

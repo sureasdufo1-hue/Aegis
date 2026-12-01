@@ -14,15 +14,15 @@ from dashboard.attack_simulator import AttackSimulatorEngine, SCENARIOS_CATALOG
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch, tmp_path):
+    simulator = AttackSimulatorEngine(synthetic_root=tmp_path / "synthetic")
+    monkeypatch.setattr("dashboard.app.attack_simulator_engine", simulator)
     return TestClient(app)
 
 
 @pytest.fixture
 def tmp_simulator(tmp_path: Path):
-    eve_path = tmp_path / "logs" / "suricata" / "eve.json"
-    snort_path = tmp_path / "logs" / "snort" / "alert_json.txt"
-    return AttackSimulatorEngine(eve_log_path=eve_path, snort_log_path=snort_path)
+    return AttackSimulatorEngine(synthetic_root=tmp_path / "logs" / "synthetic")
 
 
 def test_scenario_catalog_integrity(tmp_simulator):
@@ -68,40 +68,38 @@ def test_simulator_launch_unit(tmp_simulator):
     assert len(eve_lines) == 2
     assert eve_lines[0]["alert"]["signature_id"] == 9010040
     assert eve_lines[0]["src_ip"] == "10.77.20.20"
+    assert eve_lines[0]["data_provenance"] == "SYNTHETIC"
+    assert res.runtime_verified is False
 
     with open(tmp_simulator.snort_log_path, "r", encoding="utf-8") as f:
         snort_lines = [json.loads(line) for line in f if line.strip()]
     assert len(snort_lines) == 2
     assert snort_lines[0]["sid"] == 9100013
+    assert snort_lines[0]["data_provenance"] == "SYNTHETIC"
 
 
-def test_api_launch_success_and_history(client):
+def test_api_launch_is_disabled_without_history_change(client):
     payload = {
         "scenario_id": "recon_nmap",
         "intensity": 3,
         "live_inject": True,
     }
     res = client.post("/api/simulator/launch", json=payload)
-    assert res.status_code == 200
-    data = res.json()
-    assert data["status"] == "SUCCESS"
-    assert data["scenario_id"] == "recon_nmap"
-    assert data["technique_id"] == "T1046"
-    assert data["alerts_generated"] == 3
+    assert res.status_code == 403
+    assert res.json() == {"detail": "LEGACY_WRITE_ENDPOINT_DISABLED"}
 
     # Check history endpoint
     hist_res = client.get("/api/simulator/history")
     assert hist_res.status_code == 200
     history = hist_res.json()
-    assert len(history) >= 1
-    assert history[0]["scenario_id"] == "recon_nmap"
+    assert history == []
 
 
-def test_api_launch_invalid_scenario(client):
+def test_api_launch_denial_precedes_scenario_validation(client):
     payload = {
         "scenario_id": "non_existent_attack",
         "intensity": 1,
     }
     res = client.post("/api/simulator/launch", json=payload)
-    assert res.status_code == 400
-    assert "Unknown attack scenario ID" in res.json()["detail"]
+    assert res.status_code == 403
+    assert res.json() == {"detail": "LEGACY_WRITE_ENDPOINT_DISABLED"}

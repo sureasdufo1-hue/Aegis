@@ -64,6 +64,39 @@ def test_overview_hierarchy_reuses_last_one_row_and_each_of_the_six_panels_once(
             assert a["x"] + a["w"] <= b["x"] or b["x"] + b["w"] <= a["x"] or a["y"] + a["h"] <= b["y"] or b["y"] + b["h"] <= a["y"]
 
 
+def test_operations_addresses_share_filters_and_preserve_v1_objects():
+    before = base.serialize_draft(draft())
+    value = overview.build_operations_draft("NOT_VERIFIED", fields=dict(overview.OPERATIONS_FIELDS), space_id="soc-lab-live")
+    assert base.serialize_draft(draft()) == before
+    assert value["existing_objects"] == draft()["existing_objects"]
+    assert value["view_kind"] == overview.OPERATIONS_KIND and len(value["objects"]) == 6
+    for side in ("source", "destination"):
+        obj = next(row for row in value["objects"] if row["id"].endswith("-" + side))
+        state = obj["attributes"]["state"]
+        column = state["datasourceStates"]["formBased"]["layers"]["layer1"]["columns"]["bucket"]
+        assert column["sourceField"] == side + ".ip" and column["params"]["missingBucket"] is True
+        assert state["filters"] == value["existing_objects"][1]["attributes"]["state"]["filters"]
+    recent = next(row for row in value["objects"] if row["type"] == "search")
+    assert recent["attributes"]["columns"][-2:] == ["source.ip", "destination.ip"]
+    assert len(json.loads(value["objects"][-1]["attributes"]["panelsJSON"])) == 10
+    guide = json.loads(value["objects"][1]["attributes"]["visState"])["params"]["markdown"]
+    assert "공격자·국가·침해 판정이 아닙니다" in guide
+    assert "현재 필터를 자동 전달하지 않습니다" in guide
+    assert overview.validate_operations_draft(value) is value
+
+
+def test_operations_missing_address_fields_stay_unknown_and_raw_columns_are_rejected():
+    value = overview.build_operations_draft("NOT_VERIFIED", fields=dict(base.FIELD_TYPES), space_id="soc-lab-live")
+    for side in ("source", "destination"):
+        obj = next(row for row in value["objects"] if row["id"].endswith("-" + side))
+        assert obj["type"] == "visualization" and "미확인" in obj["attributes"]["title"]
+    recent = next(row for row in value["objects"] if row["type"] == "search")
+    assert "source.ip" not in recent["attributes"]["columns"]
+    recent["attributes"]["columns"].append("event.original")
+    with pytest.raises(base.ProvisioningError):
+        overview.validate_operations_draft(value)
+
+
 @pytest.mark.parametrize("origin", base.ORIGINS)
 def test_count_is_native_document_count_with_fixed_source_and_exact_provenance(origin):
     value = draft(origin)
@@ -169,11 +202,11 @@ def importer_fixture(value, *, dependency_change=None):
             calls.append("STATUS")
             return {"version": {"number": "8.19.20"}}
         assert path == "/api/saved_objects/_import?overwrite=false"
-        calls.append("IMPORT_NEW_THREE")
+        calls.append("IMPORT_NEW_THREE" if len(value["objects"]) == 3 else "IMPORT_NEW_SIX")
         payload = body.split(b"\r\n\r\n", 1)[1].rsplit(b"\r\n--", 1)[0]
         submitted = [json.loads(line) for line in payload.splitlines()]
-        assert [row["type"] for row in submitted] == ["lens", "visualization", "dashboard"]
-        return {"success": True, "successCount": 3,
+        assert submitted == value["objects"]
+        return {"success": True, "successCount": len(submitted),
                 "successResults": [{"type": r["type"], "id": r["id"]} for r in value["objects"]]}
 
     importer._request = request
@@ -188,6 +221,15 @@ def test_import_reuses_guards_checks_existing_native_references_and_sends_only_t
     assert result == {"scope": base.SCOPE, "status": "OVERVIEW_OBJECTS_IMPORTED_ONLY", "objects": 3,
                       "reused_objects": 7, "source_records_modified": 0, "native_data_validation": "NOT_VERIFIED"}
     assert issubclass(overview.OverviewImporter, base.KibanaImporter)
+
+
+def test_operations_import_is_create_only_and_does_not_send_reused_objects():
+    value = overview.build_operations_draft("NOT_VERIFIED", fields=dict(overview.OPERATIONS_FIELDS), space_id="soc-lab-live")
+    importer, calls = importer_fixture(value)
+    result = importer.apply(value, expected_sha256=hashlib.sha256(base.serialize_draft(value)).hexdigest())
+    assert calls == ["STATUS", "DEPENDENCY_READ", "IMPORT_NEW_SIX"]
+    assert result["objects"] == 6 and result["source_records_modified"] == 0
+    assert result["native_data_validation"] == "NOT_VERIFIED"
 
 
 @pytest.mark.parametrize("change", ["filter", "reference", "missing", "raw-column"])

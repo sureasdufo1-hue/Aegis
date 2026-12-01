@@ -1,101 +1,115 @@
 <#
 .SYNOPSIS
-    Phase 2: Hyper-V Virtual Switch & Management IP Creation Script
+    Create only missing approved switches and the exact host management address.
 .DESCRIPTION
-    Creates the 3 isolated virtual switches and configures the Host Management IP
-    as defined in the SOC Architecture Baseline (HLD/LLD v1.0 & Implementation Plan Phase 2):
-    1. soc-vsw-mgmt   (Internal: Host <-> Gateway <-> Sensor)
-    2. soc-vsw-attack (Private:  Attacker <-> Gateway)
-    3. soc-vsw-victim (Private:  Gateway <-> Victim)
-    4. Host Adapter: vEthernet (soc-vsw-mgmt) -> 10.77.10.10/24
-.NOTES
-    Completion Gate: GATE-NET-INFRA-01
-    Evidence ID: EV-NET-INFRA-001
+    -Preview is read-only. -WhatIf observes real preconditions without writes.
+    Conflicting existing configuration is never deleted/replaced. All preflight
+    reads must succeed before any creation. Configuration PASS is not packet PASS.
 #>
+[CmdletBinding(SupportsShouldProcess=$true)]
+param([switch]$Preview)
+$ErrorActionPreference='Stop'
+$expected=[ordered]@{'soc-vsw-mgmt'='Internal';'soc-vsw-attack'='Private';'soc-vsw-victim'='Private'}
+$alias='vEthernet (soc-vsw-mgmt)'
 
-[CmdletBinding()]
-param()
-
-$ErrorActionPreference = "Stop"
-
-Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " [SOC LAB] Hyper-V Virtual Network Provisioning (Phase 2)" -ForegroundColor Cyan
-Write-Host "============================================================" -ForegroundColor Cyan
-
-# 0. Check Administrator Privileges
-$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin) {
-    Write-Error "[!] CRITICAL: Administrator privileges required. Please execute this script in an elevated PowerShell session."
-    exit 1
+function Read-NetworkState {
+    $step='Get-VMSwitch'
+    try {
+        $switches=@(Get-VMSwitch -ErrorAction Stop)
+        if (@($switches|Where-Object {[string]::IsNullOrWhiteSpace([string]$_.Name)}).Count) {throw 'Switch Name metadata unavailable.'}
+        $step='Get-NetAdapter'
+        $adapters=@(Get-NetAdapter -IncludeHidden -ErrorAction Stop)
+        if (@($adapters|Where-Object {[string]::IsNullOrWhiteSpace([string]$_.Name)}).Count) {throw 'Adapter Name metadata unavailable.'}
+        $step='Get-NetIPAddress'
+        $ips=@(Get-NetIPAddress -AddressFamily IPv4 -PolicyStore ActiveStore -ErrorAction Stop)
+        if (@($ips|Where-Object {[string]::IsNullOrWhiteSpace([string]$_.InterfaceAlias) -or [string]::IsNullOrWhiteSpace([string]$_.IPAddress) -or $null -eq $_.PrefixLength -or $null -eq $_.InterfaceIndex}).Count) {throw 'IPv4 ownership metadata unavailable.'}
+        return [pscustomobject]@{Result='PASS';Switches=$switches;Adapters=$adapters;IPs=$ips;Error=$null}
+    } catch {return [pscustomobject]@{Result='BLOCKED';Error=@{Query=$step;Type=$_.Exception.GetType().FullName;Message=$_.Exception.Message};Switches=@();Adapters=@();IPs=@()}}
 }
-
-# 1. Management vSwitch (Internal for Host <-> Lab communication)
-if (-not (Get-VMSwitch -Name "soc-vsw-mgmt" -ErrorAction SilentlyContinue)) {
-    Write-Host "[+] Creating Internal Switch: soc-vsw-mgmt..." -ForegroundColor Green
-    New-VMSwitch -Name "soc-vsw-mgmt" -SwitchType Internal -Notes "SOC Lab Management Network (10.77.10.0/24)" | Out-Null
-} else {
-    Write-Host "[*] soc-vsw-mgmt already exists." -ForegroundColor Yellow
+function Review-NetworkState {
+    param($State)
+    $issues=[Collections.Generic.List[object]]::new()
+    $missing=[Collections.Generic.List[string]]::new()
+    $seen=[ordered]@{Switches=@();ManagementAdapter=$null;ManagementIPv4=@();GatewayOwners=@();OtherHostAddressOwners=@()}
+    if ($State.Result -ne 'PASS') {
+        return [pscustomobject]@{Result='BLOCKED';Complete=$false;Issues=@(@{Result='BLOCKED';Reason='Required read failed; no missing resource is inferred.';Actual=$State.Error});MissingSwitches=@();NeedsHostIP=$false;Observed=$seen;Plan=@()}
+    }
+    foreach($name in $expected.Keys) {
+        $found=@($State.Switches|Where-Object Name -eq $name)
+        $seen.Switches+=@($found|Select-Object Name,SwitchType,Id)
+        if ($found.Count -eq 0) {$missing.Add($name)}
+        elseif ($found.Count -ne 1) {$issues.Add(@{Result='FAIL';Reason='Ambiguous approved switch name.';Target=$name})}
+        elseif ($null -eq $found[0].SwitchType) {$issues.Add(@{Result='BLOCKED';Reason='Switch type NOT VERIFIED.';Target=$name})}
+        elseif ([string]$found[0].SwitchType -ne $expected[$name]) {$issues.Add(@{Result='FAIL';Reason='Existing switch type differs; replacement is refused.';Target=$name;Expected=$expected[$name];Actual=[string]$found[0].SwitchType})}
+    }
+    $mgmtSwitch=@($State.Switches|Where-Object Name -eq 'soc-vsw-mgmt')
+    $mgmt=@($State.Adapters|Where-Object Name -eq $alias)
+    $seen.GatewayOwners=@($State.IPs|Where-Object IPAddress -eq '10.77.10.1'|Select-Object InterfaceAlias,InterfaceIndex,IPAddress,PrefixLength)
+    $seen.OtherHostAddressOwners=@($State.IPs|Where-Object {$_.IPAddress -eq '10.77.10.10' -and $_.InterfaceAlias -ne $alias}|Select-Object InterfaceAlias,InterfaceIndex,IPAddress,PrefixLength)
+    $hostIPs=@($State.IPs|Where-Object InterfaceAlias -eq $alias)
+    $seen.ManagementIPv4=@($hostIPs|Select-Object InterfaceAlias,InterfaceIndex,IPAddress,PrefixLength,PrefixOrigin)
+    if ($seen.GatewayOwners.Count) {$issues.Add(@{Result='FAIL';Reason='Approved gateway 10.77.10.1 is owned by the Windows host; no switch/IP mutation is permitted.';Actual=$seen.GatewayOwners})}
+    if ($seen.OtherHostAddressOwners.Count) {$issues.Add(@{Result='FAIL';Reason='Host management address belongs to another interface; relocation is refused.';Actual=$seen.OtherHostAddressOwners})}
+    if ($mgmt.Count -gt 1) {$issues.Add(@{Result='FAIL';Reason='Management adapter name is ambiguous.'})}
+    elseif ($mgmt.Count -eq 1) {
+        $seen.ManagementAdapter=$mgmt[0]|Select-Object Name,ifIndex,InterfaceGuid,MacAddress
+        if ($null -eq $mgmt[0].ifIndex -or $mgmt[0].ifIndex -le 0) {$issues.Add(@{Result='BLOCKED';Reason='Current management interface index NOT VERIFIED.'})}
+        if ($mgmtSwitch.Count -eq 0) {$issues.Add(@{Result='FAIL';Reason='Reserved management adapter already exists without its approved switch; reuse/replacement is refused.'})}
+    } elseif ($mgmtSwitch.Count -gt 0 -or $hostIPs.Count -gt 0) {
+        $issues.Add(@{Result='FAIL';Reason='Existing management configuration has no uniquely observed host adapter.'})
+    }
+    $hostComplete=($hostIPs.Count -eq 1 -and $hostIPs[0].IPAddress -eq '10.77.10.10' -and $hostIPs[0].PrefixLength -eq 24 -and $mgmt.Count -eq 1 -and $hostIPs[0].InterfaceIndex -eq $mgmt[0].ifIndex)
+    if ($hostIPs.Count -gt 0 -and -not $hostComplete) {$issues.Add(@{Result='FAIL';Reason='Existing management IPv4 differs or includes extra addresses; automatic removal/replacement is refused.';Actual=$seen.ManagementIPv4})}
+    $plan=@(foreach($name in $missing){[pscustomobject]@{Action='New-VMSwitch';Target=$name;SwitchType=$expected[$name]}})
+    if (-not $hostComplete) {$plan+=@([pscustomobject]@{Action='New-NetIPAddress';Target=$alias;IPAddress='10.77.10.10';PrefixLength=24;InterfaceIndex='DISCOVER AGAIN BEFORE WRITE'})}
+    $status=if(@($issues|Where-Object Result -eq 'BLOCKED').Count){'BLOCKED'}elseif($issues.Count){'FAIL'}else{'PASS'}
+    [pscustomobject]@{Result=$status;Complete=($status -eq 'PASS' -and $missing.Count -eq 0 -and $hostComplete);Issues=@($issues.ToArray());MissingSwitches=@($missing.ToArray());NeedsHostIP=(-not $hostComplete);Observed=$seen;Plan=$plan}
 }
-
-# 2. Attack Zone vSwitch (Private - completely isolated from host)
-if (-not (Get-VMSwitch -Name "soc-vsw-attack" -ErrorAction SilentlyContinue)) {
-    Write-Host "[+] Creating Private Switch: soc-vsw-attack..." -ForegroundColor Green
-    New-VMSwitch -Name "soc-vsw-attack" -SwitchType Private -Notes "SOC Lab Attack Zone Network (10.77.20.0/24)" | Out-Null
-} else {
-    Write-Host "[*] soc-vsw-attack already exists." -ForegroundColor Yellow
+$report=[ordered]@{
+    Scope='approved_switch_and_host_address_configuration_only';Timestamp=(Get-Date).ToString('o')
+    Preview=[bool]$Preview;WhatIf=[bool]$WhatIfPreference
+    PreflightResult='BLOCKED';ConfigurationResult='BLOCKED';OverallResult='BLOCKED';Pass=$false
+    PacketVisibility='NOT VERIFIED';Observed=$null;After=$null;PlannedChanges=@();AppliedChanges=@();Issues=@()
+    Notes=@('No automatic rollback or removal. Existing configurations are preserved.',
+        'Only recorded newly created objects belong in a separately reviewed rollback; the destructive role-wide 00 rollback is not called.',
+        'A new adapter with automatic/APIPA or other non-baseline IPv4 stops this script with partial changes recorded; those addresses are not deleted.',
+        'A new static address can disable DHCP on that same interface. No blanket DHCP/IP reset is performed.',
+        'Configuration PASS does not validate guest routing/firewall, mirror packets or sensor tcpdump.')
 }
-
-# 3. Victim Zone vSwitch (Private - completely isolated from host)
-if (-not (Get-VMSwitch -Name "soc-vsw-victim" -ErrorAction SilentlyContinue)) {
-    Write-Host "[+] Creating Private Switch: soc-vsw-victim..." -ForegroundColor Green
-    New-VMSwitch -Name "soc-vsw-victim" -SwitchType Private -Notes "SOC Lab Victim Zone Network (10.77.30.0/24)" | Out-Null
-} else {
-    Write-Host "[*] soc-vsw-victim already exists." -ForegroundColor Yellow
+$review=Review-NetworkState (Read-NetworkState)
+$report.PreflightResult=$review.Result;$report.Observed=$review.Observed;$report.PlannedChanges=$review.Plan;$report.Issues=$review.Issues
+if ($review.Result -ne 'PASS') {$report.ConfigurationResult=$review.Result;return $report}
+if ($review.Complete) {$report.ConfigurationResult='PASS';return $report}
+if ($Preview) {return $report}
+if ($WhatIfPreference) {
+    foreach($change in $review.Plan){$null=$PSCmdlet.ShouldProcess($change.Target,$change.Action)}
+    return $report
 }
-
-# 4. Configure Windows Host Management IP (10.77.10.10/24)
-$mgmtAlias = "vEthernet (soc-vsw-mgmt)"
-Write-Host "`n[+] Configuring Host Adapter '$mgmtAlias' with 10.77.10.10/24..." -ForegroundColor Green
-
-# Ensure interface exists
-$adapter = Get-NetAdapter -Name $mgmtAlias -ErrorAction SilentlyContinue
-if (-not $adapter) {
-    Write-Error "[!] Adapter '$mgmtAlias' not found. Ensure soc-vsw-mgmt was created successfully."
-    exit 1
+try {
+    foreach($name in $review.MissingSwitches) {
+        if (-not $PSCmdlet.ShouldProcess($name,'Create missing approved virtual switch')) {return $report}
+        $created=New-VMSwitch -Name $name -SwitchType $expected[$name] -Notes ('SOC Lab approved '+$name) -ErrorAction Stop
+        $report.AppliedChanges+=@([pscustomobject]@{Action='New-VMSwitch';Name=$name;Id=$created.Id;SwitchType=$expected[$name]})
+    }
+    # Observe the newly created adapter and any intervening conflict. Never use a
+    # guessed interface index or delete automatic/existing IPv4 addresses.
+    $ready=Review-NetworkState (Read-NetworkState)
+    $report.After=$ready.Observed
+    if ($ready.Result -ne 'PASS') {$report.ConfigurationResult=$ready.Result;$report.Issues+=@($ready.Issues);return $report}
+    if ($ready.MissingSwitches.Count -gt 0) {$report.ConfigurationResult='FAIL';$report.Issues+=@(@{Result='FAIL';Reason='Created switches were not confirmed by a fresh read.'});return $report}
+    if ($ready.NeedsHostIP) {
+        $current=$ready.Observed.ManagementAdapter
+        if ($null -eq $current) {$report.ConfigurationResult='BLOCKED';$report.Issues+=@(@{Result='BLOCKED';Reason='No current exact management adapter is available for the address write.'});return $report}
+        if (-not $PSCmdlet.ShouldProcess($alias,'Create 10.77.10.10/24 on the freshly observed interface')) {return $report}
+        $null=New-NetIPAddress -InterfaceIndex $current.ifIndex -IPAddress '10.77.10.10' -PrefixLength 24 -ErrorAction Stop
+        $report.AppliedChanges+=@([pscustomobject]@{Action='New-NetIPAddress';InterfaceAlias=$alias;InterfaceIndex=$current.ifIndex;IPAddress='10.77.10.10';PrefixLength=24})
+    }
+    $after=Review-NetworkState (Read-NetworkState)
+    $report.After=$after.Observed;$report.Issues+=@($after.Issues)
+    $report.ConfigurationResult=if($after.Result -ne 'PASS'){$after.Result}elseif($after.Complete){'PASS'}else{'FAIL'}
+    if ($after.Result -eq 'PASS' -and -not $after.Complete) {$report.Issues+=@(@{Result='FAIL';Reason='Creation returned, but fresh reads did not confirm the complete approved switch/address configuration.'})}
+} catch {
+    $report.ConfigurationResult='BLOCKED'
+    $report.Issues+=@(@{Result='BLOCKED';Reason='Creation failed; partial changes are recorded and no automatic deletion/rollback runs.';Type=$_.Exception.GetType().FullName;Message=$_.Exception.Message})
 }
-
-# Disable DHCP
-Set-NetIPInterface -InterfaceAlias $mgmtAlias -Dhcp Disabled -ErrorAction SilentlyContinue
-
-# Assign IP if not already assigned
-$existingIP = Get-NetIPAddress -InterfaceAlias $mgmtAlias -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object IPAddress -eq "10.77.10.10"
-if (-not $existingIP) {
-    # Remove any existing IPv4 on this interface first to prevent duplicates
-    Get-NetIPAddress -InterfaceAlias $mgmtAlias -AddressFamily IPv4 -ErrorAction SilentlyContinue | Remove-NetIPAddress -Confirm:$false -ErrorAction SilentlyContinue
-    New-NetIPAddress -InterfaceAlias $mgmtAlias -IPAddress 10.77.10.10 -PrefixLength 24 | Out-Null
-    Write-Host "[+] Assigned IP 10.77.10.10/24 to '$mgmtAlias'." -ForegroundColor Green
-} else {
-    Write-Host "[*] IP 10.77.10.10/24 is already configured on '$mgmtAlias'." -ForegroundColor Yellow
-}
-
-# 5. Verification & Gate Check
-Write-Host "`n============================================================" -ForegroundColor Cyan
-Write-Host " [GATE-NET-INFRA-01] Verification Summary" -ForegroundColor Cyan
-Write-Host "============================================================" -ForegroundColor Cyan
-
-$switches = Get-VMSwitch -Name "soc-vsw-*" | Select-Object Name, SwitchType
-$switches | Format-Table -AutoSize
-
-$ipCheck = Get-NetIPAddress -InterfaceAlias $mgmtAlias -AddressFamily IPv4 | Select-Object InterfaceAlias, IPAddress, PrefixLength
-$ipCheck | Format-Table -AutoSize
-
-$mgmtSw = $switches | Where-Object { $_.Name -eq "soc-vsw-mgmt" -and $_.SwitchType -eq "Internal" }
-$attSw  = $switches | Where-Object { $_.Name -eq "soc-vsw-attack" -and $_.SwitchType -eq "Private" }
-$vicSw  = $switches | Where-Object { $_.Name -eq "soc-vsw-victim" -and $_.SwitchType -eq "Private" }
-$hostIP = $ipCheck | Where-Object { $_.IPAddress -eq "10.77.10.10" -and $_.PrefixLength -eq 24 }
-
-if ($mgmtSw -and $attSw -and $vicSw -and $hostIP) {
-    Write-Host "[PASS] GATE-NET-INFRA-01: Virtual network infrastructure successfully created and verified." -ForegroundColor Green
-} else {
-    Write-Host "[FAIL] GATE-NET-INFRA-01: One or more network baseline components missing." -ForegroundColor Red
-}
+return $report

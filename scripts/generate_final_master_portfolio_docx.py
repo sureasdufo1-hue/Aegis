@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Generate Aegis SOC Final Master Portfolio Document (.docx).
-Executes the master builder and exports the final deliverable to repository and user download paths.
+Export an Aegis report template (.docx); exporting is not release approval.
+Legacy narratives and images are unverified templates. Gate statuses are only
+an offline review of explicitly collected execution declarations/artifact bytes.
 """
 
+import argparse
 import sys
 import shutil
 from pathlib import Path
@@ -14,13 +16,17 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from scripts.final_portfolio.builder import build_master_portfolio_document
+from scripts.final_portfolio.report_status import load_report_status, summary_lines
 
 DOWNLOADS_DIR = Path(r"C:\Users\user\Downloads")
 DOWNLOADS_PROJECT_DIR = DOWNLOADS_DIR / "보안관제 프로젝트"
 REPORTS_DIR = BASE_DIR / "docs" / "reports"
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--registry', type=Path, help='Collected execution declarations for offline review; absent evidence is BLOCKED')
+    args = parser.parse_args(argv)
     if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
         try:
             sys.stdout.reconfigure(encoding='utf-8')
@@ -28,11 +34,12 @@ def main():
             pass
 
     print("==================================================")
-    print(" Aegis SOC Final Master Portfolio Document Builder")
+    print(" Aegis SOC Report Template Export (not release approval)")
     print("==================================================")
 
     # 1. Build document in memory
-    doc = build_master_portfolio_document()
+    status = load_report_status(args.registry)
+    doc = build_master_portfolio_document(args.registry)
 
     # 2. Define target export paths
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -65,17 +72,14 @@ def main():
 
     # 5. Summary metrics
     print("\n--------------------------------------------------")
-    print("✓ Deliverable Summary Metrics:")
+    print("Report template export metadata (not runtime validation):")
     print(f"  • Total Paragraphs : {len(doc.paragraphs)}")
     print(f"  • Total Tables      : {len(doc.tables)}")
-    print(f"  • Embedded Images   : {len(doc.inline_shapes)} (18 High-Res Screenshots)")
-    print(f"  • Interview Defense : 23 Q&As (Q01 ~ Q23 with Code & Evidence)")
-    print(f"  • Incident Rulebooks: 7 Rulebooks (IR-01 ~ IR-07, 14 items each)")
-    print(f"  • Incident Reports  : 3 Incidents (INC-01 ~ INC-03)")
-    print(f"  • Quality Gates     : 14 Gates (100% PASS)")
-    print(f"  • Pytest Suite      : 193 Tests (192 Passed, 1 Skipped, 100% Valid)")
+    print(f"  • Embedded Images   : {len(doc.inline_shapes)} (UNKNOWN provenance/template only)")
+    for line in summary_lines(status):
+        print(f"  • {line}")
     print("==================================================")
-    print("🎉 ALL FINAL MASTER PORTFOLIO DELIVERABLES COMPLETED!")
+    print("Template files exported. Tests/live pipeline/release approval were not verified by this export.")
     print("==================================================")
 
 
