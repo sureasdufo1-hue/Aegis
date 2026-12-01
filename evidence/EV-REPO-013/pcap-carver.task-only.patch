@@ -1,0 +1,17 @@
+--- task-preimage/pcap_carver.py
++++ dashboard/pcap_carver.py
+@@ -348,6 +348,14 @@
+ 
+     def carve_by_query(self, query: dict[str, Any]) -> dict[str, Any]:
+         """Filter every record in the selected source, preserving timestamps and bytes."""
++        if not isinstance(query, dict):
++            raise ValueError("PCAP query must be an object.")
++        allowed = {"filename", "scenario", "query", "signature", "sid",
++                   "src_ip", "dest_ip", "dst_ip", "src_port", "dest_port", "dst_port",
++                   "port", "protocol", "proto", "bidirectional"}
++        unsupported = set(query) - allowed
++        if unsupported:
++            raise ValueError("Unsupported PCAP query fields: " + ", ".join(sorted(map(str, unsupported))))
+         filters = self._filters(query)
+         bidirectional = query.get("bidirectional", False)
+         if not isinstance(bidirectional, bool):

@@ -1,0 +1,227 @@
+--- a/analyzer/ai/rag/knowledge_store.py
++++ b/analyzer/ai/rag/knowledge_store.py
+@@ -10,7 +10,7 @@
+     document_title: str
+     file_path: str
+     content: str
+-    sha256: str
++    sha256: str = Field(description="SHA-256 of the entire source document bytes, not a chunk digest")
+     keywords: list[str] = Field(default_factory=list)
+ 
+ 
+@@ -35,8 +35,10 @@
+ 
+         for file_path in targets:
+             try:
+-                text = file_path.read_text(encoding="utf-8")
+-                file_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
++                source_bytes = file_path.read_bytes()
++                file_sha = hashlib.sha256(source_bytes).hexdigest()
++                # Preserve read_text's universal-newline behavior for indexing only.
++                text = source_bytes.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+                 
+                 # Extract title from first # header
+                 title_match = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
+--- /dev/null
++++ b/tests/test_rag_document_bytes.py
+@@ -0,0 +1,173 @@
++"""Local byte fixtures; no model, network or knowledge approval is exercised."""
++import hashlib
++from pathlib import Path
++
++import pytest
++
++from analyzer.ai.rag.knowledge_store import KnowledgeStore
++
++
++TEXT = "# Response\nIntro scanner.\n## Verify\nNmap alert bytes.\n## Decide\nRecord verdict.\n"
++SECTIONS = [
++    "# Response\nIntro scanner.",
++    "## Verify\nNmap alert bytes.",
++    "## Decide\nRecord verdict.",
++]
++UNICODE = "# 대응\n조사 ✓ alpha.\n## Verify\nNmap 바이트 alert.\n"
++
++
++def load_document(tmp_path: Path, raw: bytes) -> KnowledgeStore:
++    books = tmp_path / "books"
++    books.mkdir()
++    (books / "guide.md").write_bytes(raw)
++    return KnowledgeStore(playbooks_dir=books, docs_dir=tmp_path / "no-documents")
++
++
++@pytest.mark.parametrize(
++    "raw,title,sections",
++    [
++        (TEXT.encode(), "Response", SECTIONS),
++        (TEXT.replace("\n", "\r\n").encode(), "Response", SECTIONS),
++        (TEXT.replace("\n", "\r").encode(), "Response", SECTIONS),
++        (
++            b"# Response\r\nIntro scanner.\r## Verify\nNmap alert bytes.\r\n## Decide\rRecord verdict.\n",
++            "Response",
++            SECTIONS,
++        ),
++        (
++            UNICODE.encode(),
++            "대응",
++            ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
++        ),
++        (
++            UNICODE.replace("\n", "\r\n").encode(),
++            "대응",
++            ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
++        ),
++        (
++            b"\xef\xbb\xbf" + TEXT.replace("\n", "\r\n").encode(),
++            "guide",
++            ["\ufeff# Response\nIntro scanner.", *SECTIONS[1:]],
++        ),
++    ],
++    ids=("lf", "crlf", "cr", "mixed-newlines", "unicode-lf", "unicode-crlf", "utf8-bom-crlf"),
++)
++def test_source_digest_matches_original_document_bytes(tmp_path, raw, title, sections):
++    store = load_document(tmp_path, raw)
++
++    assert [chunk.content for chunk in store.chunks] == sections
++    assert [chunk.chunk_id for chunk in store.chunks] == [
++        f"guide-sec{index + 1}" for index in range(len(sections))
++    ]
++    assert {chunk.document_title for chunk in store.chunks} == {title}
++    assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
++
++
++def test_newline_only_change_updates_digest_without_changing_search(tmp_path):
++    lf_dir = tmp_path / "lf"
++    crlf_dir = tmp_path / "crlf"
++    lf_dir.mkdir()
++    crlf_dir.mkdir()
++    lf = load_document(lf_dir, TEXT.encode())
++    crlf = load_document(crlf_dir, TEXT.replace("\n", "\r\n").encode())
++
++    assert [chunk.content for chunk in lf.chunks] == [chunk.content for chunk in crlf.chunks]
++    assert [set(chunk.keywords) for chunk in lf.chunks] == [
++        set(chunk.keywords) for chunk in crlf.chunks
++    ]
++    assert lf.chunks[0].sha256 != crlf.chunks[0].sha256
++    assert [(chunk.chunk_id, score) for chunk, score in lf.search("nmap alert")] == [
++        ("guide-sec2", 1.0)
++    ]
++    assert [(chunk.chunk_id, score) for chunk, score in crlf.search("nmap alert")] == [
++        ("guide-sec2", 1.0)
++    ]
++
++
++def test_sha_is_for_whole_document_not_each_normalized_chunk(tmp_path):
++    raw = b"# Full document\r\nfirst text\r\n## Second\r\nother content\r\n"
++    store = load_document(tmp_path, raw)
++
++    assert len(store.chunks) == 2
++    assert len({chunk.content for chunk in store.chunks}) == 2
++    assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
++    assert all(
++        chunk.sha256 != hashlib.sha256(chunk.content.encode()).hexdigest()
++        for chunk in store.chunks
++    )
++
++
++@pytest.mark.parametrize("raw", [b"", b"\r\n\t \r", b" \n\n"])
++def test_empty_or_whitespace_document_remains_unindexed(tmp_path, raw):
++    store = load_document(tmp_path, raw)
++
++    assert store.chunks == []
++    assert store.search("nmap alert") == []
++
++
++def test_invalid_utf8_skips_only_that_document(tmp_path):
++    books = tmp_path / "books"
++    books.mkdir()
++    (books / "invalid.md").write_bytes(b"# Invalid\n\xff\xfe")
++    valid = b"# Valid\nNmap alert.\n"
++    (books / "valid.md").write_bytes(valid)
++
++    store = KnowledgeStore(playbooks_dir=books, docs_dir=tmp_path / "absent")
++
++    assert [chunk.chunk_id for chunk in store.chunks] == ["valid-sec1"]
++    assert store.chunks[0].sha256 == hashlib.sha256(valid).hexdigest()
++
++
++def test_read_error_skips_only_unreadable_document(tmp_path, monkeypatch):
++    books = tmp_path / "books"
++    books.mkdir()
++    unreadable = books / "unreadable.md"
++    unreadable.write_bytes(b"# Unreadable\nNot indexed.\n")
++    (books / "valid.md").write_bytes(b"# Valid\nNmap alert.\n")
++    original_open = Path.open
++
++    def denied_open(path, *args, **kwargs):
++        if path == unreadable:
++            raise PermissionError("Deliberate local fixture read denial")
++        return original_open(path, *args, **kwargs)
++
++    monkeypatch.setattr(Path, "open", denied_open)
++
++    store = KnowledgeStore(playbooks_dir=books, docs_dir=tmp_path / "absent")
++
++    assert [chunk.chunk_id for chunk in store.chunks] == ["valid-sec1"]
++
++
++def test_markdown_directory_is_not_indexed_as_a_file(tmp_path):
++    books = tmp_path / "books"
++    books.mkdir()
++    (books / "directory.md").mkdir()
++    (books / "valid.md").write_bytes(b"# Valid\nNmap alert.\n")
++
++    store = KnowledgeStore(playbooks_dir=books, docs_dir=tmp_path / "absent")
++
++    assert [chunk.chunk_id for chunk in store.chunks] == ["valid-sec1"]
++
++
++def test_missing_knowledge_directories_remain_empty(tmp_path):
++    store = KnowledgeStore(
++        playbooks_dir=tmp_path / "absent-books", docs_dir=tmp_path / "absent-documents"
++    )
++
++    assert store.chunks == []
++    assert store.search("nmap") == []
++
++
++def test_repository_documents_use_exact_source_file_hashes():
++    """Existing local files are observed, never treated as approved knowledge."""
++    root = Path(__file__).resolve().parents[1]
++    books = root / "playbooks"
++    documents = root / "docs/06-detection"
++    paths = sorted([*books.glob("*.md"), *documents.glob("*.md")])
++    store = KnowledgeStore(playbooks_dir=books, docs_dir=documents)
++
++    assert paths
++    assert {Path(chunk.file_path).resolve() for chunk in store.chunks} == set(paths)
++    for path in paths:
++        actual = {chunk.sha256 for chunk in store.chunks if Path(chunk.file_path) == path}
++        assert actual == {hashlib.sha256(path.read_bytes()).hexdigest()}, path.name
+--- /dev/null
++++ b/docs/ai/RAG_SOURCE_BYTE_HASH_CONTRACT.md
+@@ -0,0 +1,24 @@
++# RAG 원본 문서 byte SHA 계약
++
++기준일: 2026-11-25, Asia/Seoul. 범위는 로컬 `KnowledgeStore`의 원본 식별자 수정이다. 실제 모델·네트워크·지식 승인 정책을 추가하거나 변경하지 않는다.
++
++`KnowledgeChunk.sha256`은 **색인 시 읽은 원본 문서 전체 bytes의 SHA-256**이다. 청크 내용·정규화 텍스트·인용 발췌문의 해시가 아니다. 같은 파일에서 나온 청크들은 같은 문서 해시를 가진다. UTF-8 BOM, CRLF/LF/CR, 마지막 줄바꿈·공백도 원본 해시에 포함한다. 파일 경로가 같다는 이유로 이후 파일의 불변성을 보증하지 않는다.
++
++파일은 한 번 bytes로 읽어 해시를 계산한다. 별도의 UTF-8 디코딩과 universal-newline 정규화(`CRLF→LF`, `CR→LF`)는 기존 제목·섹션·검색용 텍스트 동작을 유지한다. 기존 BOM 처리, 청크의 `strip()`, 키워드 추출·정렬 점수는 유지한다. UTF-8 오류·읽기 오류는 기존처럼 해당 문서를 건너뛰며, 빈/공백 문서는 청크를 만들지 않는다. 이 조용한 skip을 전체 지식 수집 성공으로 표시하지 않는다.
++
++회귀는 실제 기존8문서의 원본 SHA를 대조하고, 별도의 CRLF/LF/CR/혼합·UTF-8/BOM·빈 내용·오류 fixture를 사용한다. fixture는 **SYNTHETIC**, 저장소 파일 해시 관측과 pytest 실행은 로컬 관측이다. 어느 쪽도 실환경 AI의 품질·권한·승인이나 Lab gate의 PASS를 증명하지 않는다. 관련 변경 전 재현·결과는 [EV-REPO-010](../../evidence/EV-REPO-010/metadata.md)에서 구분한다.
++
++현재 `KnowledgeCitation`은 제목·chunk ID·경로·관련도·짧은 takeaway만 제공한다. 문서 SHA, 원본 byte offset, 청크 digest는 전달하지 않는다. `KnowledgeRetriever`가 잘라낸 컨텍스트나 takeaway가 원본 bytes와 일치한다고 이 문서 해시로 추정하면 안 된다. 이번 수정은 retriever·citation schema·orchestrator를 변경하지 않는다.
++
++## 후속 검토안 — 아직 구현하거나 승인하지 않음
++
++[승인 LLD38–40](../03-design/08_LOW_LEVEL_DESIGN.md), [FR-RAG-003·SR-RAG-001/003/005](../01-requirements/04_REQUIREMENTS_SPECIFICATION_V2.md)과 현재 코드를 대조한 차이다.
++
++| 항목 | 승인 설계와 현재 차이 | 다음 검토 단위 |
++|---|---|---|
++| 수집 승인 | LLD는 관리자 서명 검증·`approved_by`·`ingested_at`를 요구한다. 현재는 두 폴더의 `.md`를 자동 색인하며 검토 manifest가 없다. | 문서 ID·허용 canonical 경로·원본 SHA·검토 상태·검토자/시각·승인 근거를 가진 별도 manifest 후보를 작성한다. 서명/승인된 Git 기준선의 적용 방식과 소유자를 먼저 확정한다. 파일 발견·해시 일치를 승인으로 승격하지 않는다. |
++| 검토 유효기간 | LLD39 메타데이터에는 지식의 만료 기간이 명시돼 있지 않다. HITL 승인 티켓 TTL은 지식 만료 정책이 아니다. | `reviewed_at`·`valid_until`과 누락/만료 거부 규칙의 정책 결정을 요청한다. 임의30/90일 값을 구현하지 않는다. |
++| 권한 | LLD는 `classification_level`·`allowed_roles`·`tenant_id` 및 검색 전 ACL 필터를 요구한다. 현재 store/search/retriever에는 요청자의 역할·tenant 계약이 없다. | 수집·검색 양쪽의 역할/tenant 입력과 거부 경계를 별도 검토한다. 관련도 점수나 디렉터리 경로로 권한을 추정하지 않는다. |
++| digest 인용 | 현재 SHA는 전체 문서 bytes이고 citation에는 digest 자체가 없다. LLD의 `sha256_hash` 이름만으로 청크 범위를 추정할 수 없다. | `document_sha256`과, 필요 시 원본 byte 범위·청크 알고리즘 버전·별도의 chunk/excerpt digest를 명시한 후보를 설계한다. 원본 파일 변경·잘라낸 인용·byte 범위 경계 시험과 schema/retriever/orchestrator의 호환성 검토가 먼저다. |
++
++현재8문서를 소급 승인하거나 검토·유효기간·권한 PASS로 표시하지 않는다. 승인 manifest·재검토·ACL·인용 검증은 별도의 구현/시험 단계이며, 기본 승인·대응 정책은 유지한다.

@@ -1,0 +1,205 @@
+{
+  "result": "PASS",
+  "scope": "ONE_DIRECTIONAL_CAPTURE_CASE_TO_NEW_LIVE_EVE_EXACT_PACKET_CORRELATION_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "inputs": {
+    "sensor": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-retest-20261124-01\\sensor.json",
+      "bytes": 39132,
+      "sha256": "78ccedebdbe975157a53525d0680d83aee20460887963aa316ea4f4cc9eef2d2"
+    },
+    "victim": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-retest-20261124-01\\victim.json",
+      "bytes": 34738,
+      "sha256": "f03432072cf013f1d288ae7a0608cb34aa21043675f50c9a7fbb858a879d3ad4"
+    },
+    "probe": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-retest-20261124-01\\probe.json",
+      "bytes": 8562,
+      "sha256": "2b1ae193b7ec17347a9b5d0b0242686eeea9c27549f25cff1c191b2ff1855db4"
+    },
+    "comparison": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-retest-20261124-01\\comparison.json",
+      "bytes": 18869,
+      "sha256": "eca63092aaaa5ebcc3a1c2a4f045738573f3a56230cd7819114222b347d08124"
+    },
+    "supervisor": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-retest-20261124-01\\supervisor.json",
+      "bytes": 7179,
+      "sha256": "192c73017441a690cc341ad9417b41288fc1ed8ff99495782b7ee5d9a56f8b45"
+    },
+    "ready": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-retest-20261124-01\\ready-proof.json",
+      "bytes": 1067,
+      "sha256": "edccf7a896b7ce015b39edb3fd565c58bc5a750540b5be1138786622f7559957"
+    },
+    "external_fw_proof": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\capture-prerequisites-retest-01.json",
+      "bytes": 2670,
+      "sha256": "b7aad02f8919efea079cfb9a92c538e72bff5eb233f7ba360992c638155183e0"
+    },
+    "eve_wrapper": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\suricata-integration-2026-11-24\\recon-eve-syn-retest-collected-01.json",
+      "bytes": 27774,
+      "sha256": "18c94d783fb312f7146ec3333d8b8c8d84c3f4b6524ffe8f22794f8807c08b28"
+    }
+  },
+  "case": "syn-positive",
+  "scenario": {
+    "run_id": "recon-syn-retest-20261124-01",
+    "kind": "syn",
+    "icmp_id": 49530,
+    "marker": "534f432d5245434f4e2d4e4f524d414c",
+    "source_port_base": 45330,
+    "ip_id_base": 54730,
+    "tcp_count": 3,
+    "fw_proof_sha256": "b7aad02f8919efea079cfb9a92c538e72bff5eb233f7ba360992c638155183e0"
+  },
+  "selected_sid": 9000005,
+  "selected_revision": 1,
+  "expected_alert_count": 1,
+  "actual_alert_count": 1,
+  "primary_probe_count": 3,
+  "matched_packets": [
+    {
+      "sensor_record": 7,
+      "victim_record": 5,
+      "packet_sha256": "2ea8a3351b3efa2a65293b606fe41187589b28ed26dbd85a195eeb0e6a39a872",
+      "packet_bytes": 60,
+      "packet_timestamp_ns": 1795517722894154000,
+      "eve_timestamp": "2026-11-24T10:55:22.894154+0000",
+      "eve_flow_id": 744138007842214,
+      "eve_line_sha256": "6924b4aa8f90c27c51f623600df21fe3975c223f7452bbe78c843af3ec2c3b8b",
+      "eve_line_without_lf_sha256": "aa029a352ec78e0cc69f628efdc2040f2b5d6b671c96d274c763cfbb5a8fb199",
+      "offset_start": 214345507,
+      "offset_end": 214346433
+    }
+  ],
+  "engine": {
+    "pid": 121429,
+    "process_start_ticks": 85324250,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "selected_raw_eve_lines": [
+    {
+      "offset_start": 214345507,
+      "offset_end": 214346433,
+      "line_includes_newline": true,
+      "line_base64": "eyJ0aW1lc3RhbXAiOiIyMDI2LTExLTI0VDEwOjU1OjIyLjg5NDE1NCswMDAwIiwiZmxvd19pZCI6NzQ0MTM4MDA3ODQyMjE0LCJpbl9pZmFjZSI6ImVuczM4IiwiZXZlbnRfdHlwZSI6ImFsZXJ0Iiwic3JjX2lwIjoiMTAuNzcuMjAuMjAiLCJzcmNfcG9ydCI6NDUzMzIsImRlc3RfaXAiOiIxMC43Ny4zMC4yMCIsImRlc3RfcG9ydCI6NDQzLCJwcm90byI6IlRDUCIsImlwX3YiOjQsInBrdF9zcmMiOiJ3aXJlL3BjYXAiLCJjb21tdW5pdHlfaWQiOiIxOnI3L1dCRVNaTzBDdHBjYkxYOWxNOWZHUEpVRT0iLCJhbGVydCI6eyJhY3Rpb24iOiJhbGxvd2VkIiwiZ2lkIjoxLCJzaWduYXR1cmVfaWQiOjkwMDAwMDUsInJldiI6MSwic2lnbmF0dXJlIjoiU09DLVJFQ09OOiBCb3VuZGVkIFRDUCBTWU4gYnVyc3Qgb2JzZXJ2ZWQiLCJjYXRlZ29yeSI6IkF0dGVtcHRlZCBJbmZvcm1hdGlvbiBMZWFrIiwic2V2ZXJpdHkiOjIsIm1ldGFkYXRhIjp7ImF0dGFja190ZWNobmlxdWUiOlsiVDEwNDYiXSwic2V2ZXJpdHkiOlsiTWVkaXVtIl0sInN0YWdlIjpbIkRpc2NvdmVyeSJdfX0sImRpcmVjdGlvbiI6InRvX3NlcnZlciIsImZsb3ciOnsicGt0c190b3NlcnZlciI6MSwicGt0c190b2NsaWVudCI6MCwiYnl0ZXNfdG9zZXJ2ZXIiOjYwLCJieXRlc190b2NsaWVudCI6MCwic3RhcnQiOiIyMDI2LTExLTI0VDEwOjU1OjIyLjg5NDE1NCswMDAwIiwic3JjX2lwIjoiMTAuNzcuMjAuMjAiLCJkZXN0X2lwIjoiMTAuNzcuMzAuMjAiLCJzcmNfcG9ydCI6NDUzMzIsImRlc3RfcG9ydCI6NDQzfSwicGFja2V0IjoiQUF3cGt2cGxBQXdwSDk5YUNBQkZBQUFvMWN3QUFEOEdYMElLVFJRVUNrMGVGTEVVQWJ0VFQwTUNBQUFBQUZBQ0JBQWNBQUFBQUFBQUFBQUEiLCJwYWNrZXRfaW5mbyI6eyJsaW5rdHlwZSI6MSwibGlua3R5cGVfbmFtZSI6IkVOMTBNQiJ9fQo=",
+      "line_sha256": "6924b4aa8f90c27c51f623600df21fe3975c223f7452bbe78c843af3ec2c3b8b",
+      "packet_sha256": "2ea8a3351b3efa2a65293b606fe41187589b28ed26dbd85a195eeb0e6a39a872",
+      "packet_bytes": 60,
+      "event": {
+        "timestamp": "2026-11-24T10:55:22.894154+0000",
+        "flow_id": 744138007842214,
+        "in_iface": "ens38",
+        "event_type": "alert",
+        "src_ip": "10.77.20.20",
+        "src_port": 45332,
+        "dest_ip": "10.77.30.20",
+        "dest_port": 443,
+        "proto": "TCP",
+        "ip_v": 4,
+        "pkt_src": "wire/pcap",
+        "community_id": "1:r7/WBESZO0CtpcbLX9lM9fGPJUE=",
+        "alert": {
+          "action": "allowed",
+          "gid": 1,
+          "signature_id": 9000005,
+          "rev": 1,
+          "signature": "SOC-RECON: Bounded TCP SYN burst observed",
+          "category": "Attempted Information Leak",
+          "severity": 2,
+          "metadata": {
+            "attack_technique": [
+              "T1046"
+            ],
+            "severity": [
+              "Medium"
+            ],
+            "stage": [
+              "Discovery"
+            ]
+          }
+        },
+        "direction": "to_server",
+        "flow": {
+          "pkts_toserver": 1,
+          "pkts_toclient": 0,
+          "bytes_toserver": 60,
+          "bytes_toclient": 0,
+          "start": "2026-11-24T10:55:22.894154+0000",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "src_port": 45332,
+          "dest_port": 443
+        },
+        "packet": "AAwpkvplAAwpH99aCABFAAAo1cwAAD8GX0IKTRQUCk0eFLEUAbtTT0MCAAAAAFACBAAcAAAAAAAAAAAA",
+        "packet_info": {
+          "linktype": 1,
+          "linktype_name": "EN10MB"
+        }
+      }
+    }
+  ],
+  "sensor_original": {
+    "path": "/var/lib/soc-lab-recon/recon-syn-retest-20261124-01/capture.pcap",
+    "sha256": "090dcebf9311a14666527e6ec6f4208ca5163e92a63f129c3d5f6e37d6eff9a9",
+    "bytes": 632
+  },
+  "victim_original": {
+    "path": "/var/lib/soc-lab-recon/recon-syn-retest-20261124-01/capture.pcap",
+    "sha256": "d05dfe654a87e7335a0fcdecda2b2a26037e47f07d882f1912ed8969d393c2e0",
+    "bytes": 404
+  },
+  "capture_direction_contract": {
+    "sensor": "BIDIRECTIONAL_ALL_WIRE_RECORDS",
+    "victim": "INGRESS_ONLY_ALL_ORIGINAL_RECORDS"
+  },
+  "directional_comparison": {
+    "victim": "ALL_INGRESS_RECORDS",
+    "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+    "victim_ingress_frames": 5,
+    "sensor_ingress_frames": 5,
+    "sensor_reverse_frames_preserved": 3,
+    "whole_frame_multiset_equal": true,
+    "all_records_both_original_pcaps_checksum_verified": true,
+    "total_network_packet_loss": "NOT VERIFIED"
+  },
+  "supervisor_timing_verified": true,
+  "capture_comparison_reverified": true,
+  "range_summary": {
+    "range_start": 213992855,
+    "range_end": 214381557,
+    "range_bytes": 388702,
+    "range_sha256": "43947181140f2f9bce8de129d8492602768e8a72f9a87c21c8965a0aca914596",
+    "all_complete_lines": 48,
+    "foreign_lines_not_exported": 47,
+    "checkpoint_sha256": "b18f92928135f1d553a51caaa6f05255cfbc35875ba5342ad9ea1d8ffc28be5a",
+    "range_observed_at_utc": "2026-11-24T10:55:51.966305+00:00"
+  },
+  "whole_range_sha256_independently_recomputed": false,
+  "limitation": "Victim ingress-only originals match the exact request-direction Sensor subset including kernel RST; all Sensor reverse wire records remain preserved/checksum-verified and total network packet loss is NOT VERIFIED. Only selected actual EVE raw lines and exact original packet bytes were independently joined; foreign EVE rows were not exported or rehashed. No Nmap identity, open service, compromise, SIEM, tuning or global release acceptance.",
+  "verified_at_utc": "2026-11-24T10:57:42.236014+00:00"
+}

@@ -1,0 +1,63 @@
+{
+  "recorded_at_utc": "2026-11-27T08:44:13.697504+00:00",
+  "scope": "IMPLEMENTATION_FIXTURES_AND_AFFECTED_UI_REGRESSION_NOT_LIVE_IDS_OR_MODEL",
+  "runs": [
+    {
+      "file": "new-work-checks-01.xml",
+      "counts": {
+        "PASS": 70,
+        "FAIL": 0,
+        "SKIP": 1
+      }
+    },
+    {
+      "file": "regression-checks-01.xml",
+      "counts": {
+        "PASS": 186,
+        "FAIL": 0,
+        "SKIP": 0
+      }
+    },
+    {
+      "file": "work-followup-checks-02.xml",
+      "counts": {
+        "PASS": 25,
+        "FAIL": 2,
+        "SKIP": 0
+      }
+    },
+    {
+      "file": "work-followup-checks-03.xml",
+      "counts": {
+        "PASS": 27,
+        "FAIL": 0,
+        "SKIP": 0
+      }
+    },
+    {
+      "file": "navigation-checks-04.xml",
+      "counts": {
+        "PASS": 15,
+        "FAIL": 0,
+        "SKIP": 0
+      }
+    }
+  ],
+  "latest_distinct_testcases": 265,
+  "latest_distinct_counts": {
+    "PASS": 264,
+    "FAIL": 0,
+    "SKIP": 1
+  },
+  "counting": "Latest observation per classname+name; repeated executions not added as distinct tests.",
+  "skipped": [
+    {
+      "classname": "tests.test_investigation_work",
+      "name": "test_journal_symlink_is_rejected_without_mutating_target",
+      "result": "SKIP",
+      "last_run": "new-work-checks-01.xml"
+    }
+  ],
+  "preserved_failure": "work-followup-checks-02.xml contains2FAIL; fixed facts representation then03 passed.",
+  "lint_and_syntax": "Target Ruff and Python/Node syntax checks passed; new navigation Ruff/console syntax checked after04."
+}

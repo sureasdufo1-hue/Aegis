@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-25T03:35:26.667124+00:00",
+  "status": "BLOCKED",
+  "scope": "PRIVATE_SOURCE_CANDIDATE_ONLY; NATIVE_AND_BEHAVIOR_VALIDATION_NOT_VERIFIED",
+  "canonical": {
+    "path": "snort/rules/9100-local.rules",
+    "bytes": 2455,
+    "sha256": "007aa03e29258565a75119e4a90ba62a3908bbd066506a42b558900e5c488524",
+    "modified": false
+  },
+  "previous_private_candidate": {
+    "path": "runtime/snort-general-web-2026-11-25/rules-general-web-01.rules",
+    "bytes": 2588,
+    "sha256": "f90d9f52c32f69b189738a66acdec749ffecaf3b7562796eb05bc104942c6125",
+    "modified": false
+  },
+  "candidate": {
+    "path": "runtime/snort-general-web-2026-11-25/rules-general-web-02.rules",
+    "bytes": 3140,
+    "sha256": "d2eaee5d106c75cf78a47385104bb8404a9e22ea500971b1ae50cc6df1eb2117",
+    "rules": 12,
+    "all_sids_unique_in_candidate": true,
+    "other_six_rules_exact_bytes_retained": true,
+    "SQL_r5_XSS_r3_LFI_r3_exact_bytes_retained": true
+  },
+  "new_sid_collision_review": {
+    "search_roots": [
+      "snort/",
+      "suricata/"
+    ],
+    "file_suffixes": [
+      ".rules",
+      ".lua"
+    ],
+    "new_sids": [
+      9100014,
+      9100015
+    ],
+    "matching_existing_declarations": [],
+    "source_files": [
+      {
+        "path": "snort/config/recon-validation.lua",
+        "bytes": 816,
+        "sha256": "76221dee855a4fca1de45257f0b57c77b1f30c5dc3e85a6fa627577e31441fd2"
+      },
+      {
+        "path": "snort/config/snort.lua",
+        "bytes": 1506,
+        "sha256": "1705dfabe35b49848dbb179ea91e91d1eebc010cff20952239b009c8c0cc748f"
+      },
+      {
+        "path": "snort/rules/9100-local.rules",
+        "bytes": 2455,
+        "sha256": "007aa03e29258565a75119e4a90ba62a3908bbd066506a42b558900e5c488524"
+      },
+      {
+        "path": "snort/rules/9101-recon-syn.rules",
+        "bytes": 343,
+        "sha256": "cbe7a272ebcec7e0485021e8caf59cb0718cb128ff2d8e65a461622ac055de23"
+      },
+      {
+        "path": "snort/rules/9199-lab-validation.rules",
+        "bytes": 201,
+        "sha256": "10dde327cf72836f7e64cae8dae6dc130ff9899b17d1386e5052fe227a9cd25c"
+      },
+      {
+        "path": "suricata/rules/9000-network-recon.rules",
+        "bytes": 3032,
+        "sha256": "2cb5ab95c557ddd40af8e57438702e2e0268020953b8f22e12cbfbc43d39b247"
+      },
+      {
+        "path": "suricata/rules/9010-web-attacks.rules",
+        "bytes": 2998,
+        "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+      },
+      {
+        "path": "suricata/rules/9020-auth-bruteforce.rules",
+        "bytes": 1278,
+        "sha256": "9c537ea1d938ba6caa30236d632caa42642e1b8fc1362dfd84bc842d74086b3f"
+      },
+      {
+        "path": "suricata/rules/9030-malware-c2.rules",
+        "bytes": 2620,
+        "sha256": "b223d80e34235314c85c07d793cc3eed61ee5ee52d7fae6eb134b3f8e71e4c34"
+      },
+      {
+        "path": "suricata/rules/9039-lab-validation.rules",
+        "bytes": 698,
+        "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+      }
+    ]
+  },
+  "jndi_family": {
+    "logical_family": "Existing generic JNDI pattern attempt",
+    "legacy_wire_id": "1:9100013:2",
+    "previous_private_wire_id": "1:9100013:3 using pkt_data",
+    "candidate_wire_ids": {
+      "header": "1:9100013:3",
+      "uri": "1:9100014:1",
+      "request_body": "1:9100015:1"
+    },
+    "all_three_use_identical_existing_pcre": true,
+    "full_HTTP_header_preserved": "alert http any any -> $HOME_NET [80,443,3000,8080]; ip_proto:6; flow:to_server,established",
+    "candidate_lines": [
+      "alert http any any -> $HOME_NET [80,443,3000,8080] (msg:\"SNORT-ATTACK: Apache Log4j JNDI RCE Exploit Attempt (${jndi:})\"; ip_proto:6; flow:to_server,established; http_header; pcre:\"/\\$\\{jndi:(ldap|rmi|dns):\\/\\//i\"; classtype:attempted-admin; sid:9100013; rev:3;)",
+      "alert http any any -> $HOME_NET [80,443,3000,8080] (msg:\"SNORT-ATTACK: Apache Log4j JNDI RCE Exploit Attempt - URI (${jndi:})\"; ip_proto:6; flow:to_server,established; http_uri; pcre:\"/\\$\\{jndi:(ldap|rmi|dns):\\/\\//i\"; classtype:attempted-admin; sid:9100014; rev:1;)",
+      "alert http any any -> $HOME_NET [80,443,3000,8080] (msg:\"SNORT-ATTACK: Apache Log4j JNDI RCE Exploit Attempt - Request Body (${jndi:})\"; ip_proto:6; flow:to_server,established; http_client_body; pcre:\"/\\$\\{jndi:(ldap|rmi|dns):\\/\\//i\"; classtype:attempted-admin; sid:9100015; rev:1;)"
+    ],
+    "single_location_frozen_case_desired_logical_family_count": 1,
+    "wire_count_by_actual_ID_required": true,
+    "new_extra_coverage_claimed": false,
+    "architecture_or_ADR_baseline_change": false,
+    "allocated_snort_custom_sid_range_preserved": true
+  },
+  "policy_intent": {
+    "same_original_logical_family_expectations_preserved": true,
+    "withdrawal_of_URI_or_body_requirement": false,
+    "root_frozen_logical_expected_total_reference": 11,
+    "expected_total_not_measured_by_preparer": true,
+    "Root_must_freeze_exact_wire_and_family_expectations_before_observation": true,
+    "SQL_c11_boundary_policy_tuning_remains_explicit": "r4 legacy expected1; r5 desired0, semantic equivalence not claimed."
+  },
+  "source_reasoning": [
+    "Base IpsOption get_pdu_section returns PS_NONE. PcreOption is CAT_ADJUST; parser marks a cursor-using option without a preceding buffer setter as PS_BODY. Explicit pkt_data also returns PS_BODY and resets Cursor.",
+    "PS_BODY alone does not prove every native PCRE scheduling path is body-only: no-fast-pattern rules can enter one generic nfp tree, and eval_nfp evaluates that tree. Do not infer an exact executed branch from section metadata.",
+    "The decisive packet-data limitation is HttpInspect::eval: SEC_HEADER/TRAILER/REQUEST/STATUS sets detect_limit0; Cursor.reset uses that limit unless alternate data exists. Removing pkt_data alone does not expose URI/header contents as a complete request.",
+    "HTTP buffer options explicitly obtain the selected normalized URI, normalized header, or request-body buffer. Each preserves the single existing PCRE in its own supported context; sequential sticky-buffer tests are not an invented OR.",
+    "No same-SID declarative URI/header/body OR was established under the unchanged normal HTTP inspector defaults. New customary custom SIDs make per-buffer source and raw alert identities explicit, while retaining one logical generic family.",
+    "This is a source-supported migration proposal. Actual URI/header/body matches, duplicate alert behavior and all other rules still require Root pinned native -T and frozen PCAP observations; no semantic-equivalence or whole-gate PASS follows."
+  ],
+  "pinned_source_archive": {
+    "path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source.tar.gz",
+    "version": "3.12.2.0",
+    "commit": "14aeb09f5a0856812dbe08ead3c21f99e8860aa0",
+    "sha256": "13031c090768b8321ed2a8d49bd550e10bbaacf6358d7474709379d7d20128c0",
+    "sources": [
+      {
+        "path_in_archive": "src/framework/ips_option.cc",
+        "sha256": "b15239f0d0d4a2b9dd51aa4b0561f4fcd37452ced1638e393cef8af6b68cec46",
+        "excerpts": [
+          {
+            "first_line": 65,
+            "last_line": 68,
+            "text": "section_flags IpsOption::get_pdu_section(bool) const\n{\n    return section_to_flag(PS_NONE);\n}"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/ips_options/ips_pcre.cc",
+        "sha256": "74327159a575047bde82bf1bf028c56cf6f82c75d9e54308edd2363269f8b3a8",
+        "excerpts": [
+          {
+            "first_line": 469,
+            "last_line": 476,
+            "text": "    CursorActionType get_cursor_type() const override\n    { return CAT_ADJUST; }\n\n    bool is_relative() override\n    { return (config->options & SNORT_PCRE_RELATIVE) != 0; }\n\n    EvalStatus eval(Cursor&, Packet*) override;\n    bool retry(Cursor&) override;"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/ips_options/ips_pkt_data.cc",
+        "sha256": "2aa732393ce632dcf60ac63b711be808b9d7a39e439df194ab0339ee22505202",
+        "excerpts": [
+          {
+            "first_line": 41,
+            "last_line": 56,
+            "text": "    CursorActionType get_cursor_type() const override\n    { return CAT_SET_RAW; }\n\n    EvalStatus eval(Cursor&, Packet*) override;\n\n    section_flags get_pdu_section(bool) const override\n    { return section_to_flag(PS_BODY); }\n};\n\nIpsOption::EvalStatus PktDataOption::eval(Cursor& c, Packet* p)\n{\n    // cppcheck-suppress unreadVariable\n    RuleProfile profile(pktDataPerfStats);\n\n    c.reset(p);\n    return MATCH;"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/parser/parse_rule.cc",
+        "sha256": "f813ab65acfb869ee2ad18e23640b6424b50ba08d9db572541ec4c609f25e593",
+        "excerpts": [
+          {
+            "first_line": 1042,
+            "last_line": 1050,
+            "text": "    for (int i=0; i<OptTreeNode::SECT_DIR__MAX; i++)\n    {\n        section_flags sections = ips ? ips->get_pdu_section(i==OptTreeNode::SECT_TO_SRV) : section_to_flag(PS_NONE);\n        // Rule option is using the cursor. The default buffer is pkt_data, belongs to BODY section\n        if (!buf_is_set and ((cat == CAT_ADJUST) or (cat == CAT_READ)))\n            sections = section_to_flag(PS_BODY);\n\n        select_section(otn->sections[i], sections);\n    }"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/framework/cursor.cc",
+        "sha256": "49c7c3e1aaf03f7c4f2562331256912e0acbbfad7f5bb1035fdc7de6e65b9d6b",
+        "excerpts": [
+          {
+            "first_line": 106,
+            "last_line": 120,
+            "text": "void Cursor::reset(Packet* p)\n{\n    if (p->flow and p->flow->gadget)\n    {\n        const DataPointer& alt_buf = DetectionEngine::get_alt_buffer(p);\n        if (alt_buf.len)\n        {\n            set(\"alt_data\", alt_buf.data, alt_buf.len);\n            return;\n        }\n    }\n\n    set(\"pkt_data\", p->packet_flags & (PKT_FROM_SERVER | PKT_FROM_CLIENT),\n        p->data, p->get_detect_limit(), true);\n}"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/detection/fp_create.cc",
+        "sha256": "018f5932c2c69d160859d6ed8b442811cce30229d5bbff81bbc7080bb653220b",
+        "excerpts": [
+          {
+            "first_line": 552,
+            "last_line": 570,
+            "text": "            section_flags sects = section_to_flag(PS_NONE);\n            const bool supports_sect = srvc_supports_section(srvc);\n            if (supports_sect)\n                sects = to_server ? otn->sections[OptTreeNode::SECT_TO_SRV] :\n                    otn->sections[OptTreeNode::SECT_TO_CLIENT];\n\n            // pkt_data can work on both PS_NONE and PS_BODY\n            const char* s = opt ? opt->get_name() : \"pkt_data\";\n            if (!strcmp(\"pkt_data\", s))\n            {\n                if (!srvc)\n                    sects = section_to_flag(PS_NONE) | section_to_flag(PS_BODY);\n                else if (!supports_sect)\n                    sects = section_to_flag(PS_NONE);\n                else if (has_service_rule_opt(otn))\n                    sects = section_to_flag(PS_BODY);\n                else\n                    sects = section_to_flag(PS_NONE) | section_to_flag(PS_BODY);\n            }"
+          },
+          {
+            "first_line": 728,
+            "last_line": 735,
+            "text": "    if ( exclude )\n        return 0;\n\n    // no fast pattern added\n    pg->add_nfp_rule(otn);\n    print_nfp_info(s_group, otn);\n\n    return 0;"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/detection/fp_detect.cc",
+        "sha256": "c2069f797ecdc339e8d1702cd2c3aa487bcbc9ed3bd06ca68923e5f3763ed3fe",
+        "excerpts": [
+          {
+            "first_line": 355,
+            "last_line": 372,
+            "text": "static void detection_option_tree_evaluate(detection_option_tree_root_t* root,\n    detection_option_eval_data_t& eval_data)\n{\n    assert(root);\n\n    RuleLatency::Context rule_latency_ctx(*root, eval_data.p);\n\n    if ( RuleLatency::suspended() )\n        return;\n\n    Cursor c(eval_data.p);\n\n    debug_log(detection_trace, TRACE_RULE_EVAL, eval_data.p, \"Starting tree eval\\n\");\n\n    for ( int i = 0; i < root->num_children; ++i )\n    {\n        detection_option_node_evaluate(root->children[i], eval_data, c);\n    }"
+          },
+          {
+            "first_line": 1041,
+            "last_line": 1054,
+            "text": "        if (port_group->nfp_rule_count)\n        {\n            // walk and test the nfp OTNs\n            if ( fp->get_debug_print_nc_rules() )\n                LogMessage(\"NC-testing %u rules\\n\", port_group->nfp_rule_count);\n\n            detection_option_tree_root_t* root = (detection_option_tree_root_t*)port_group->nfp_tree;\n            detection_option_eval_data_t eval_data(p, root->otn);\n\n            debug_log(detection_trace, TRACE_RULE_EVAL, p,\n                \"Testing non-content rules\\n\");\n\n            detection_option_tree_evaluate(root, eval_data);\n"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/service_inspectors/http_inspect/http_inspect.cc",
+        "sha256": "95993a9596eea413d4c771593ba23d8bbdd484e62a10cc7ac40b31d995b8b8d9",
+        "excerpts": [
+          {
+            "first_line": 506,
+            "last_line": 523,
+            "text": "    // Don't make pkt_data for headers, request and response available to detection\n    if ((session_data->section_type[source_id] == SEC_HEADER) ||\n        (session_data->section_type[source_id] == SEC_TRAILER) ||\n        (session_data->section_type[source_id] == SEC_REQUEST) ||\n        (session_data->section_type[source_id] == SEC_STATUS))\n    {\n        p->set_detect_limit(0);\n    }\n\n    // Limit alt_dsize of message body sections to request/response depth\n    // p->dsize is not a typo. The actual value on the reassembled packet is what matters for this purpose.\n    if ((session_data->detect_depth_remaining[source_id] > 0) &&\n        (session_data->detect_depth_remaining[source_id] < p->dsize))\n    {\n        p->set_detect_limit(session_data->detect_depth_remaining[source_id]);\n    }\n\n    process(data, dsize, p->flow, source_id, true, p);"
+          }
+        ]
+      },
+      {
+        "path_in_archive": "src/service_inspectors/http_inspect/ips_http_buffer.cc",
+        "sha256": "98c235f86693371914e729ec44e3f7a61b155e35f17ec7a17eb8a4532bbca504",
+        "excerpts": [
+          {
+            "first_line": 55,
+            "last_line": 76,
+            "text": "    switch (rule_opt_index)\n    {\n    case HTTP_BUFFER_RAW_STATUS:\n    case HTTP_BUFFER_STAT_CODE:\n    case HTTP_BUFFER_STAT_MSG:\n    case HTTP_BUFFER_COOKIE:\n    case HTTP_BUFFER_DECODED_URI:\n    case HTTP_BUFFER_HEADER:\n    case HTTP_BUFFER_METHOD:\n    case HTTP_BUFFER_RAW_COOKIE:\n    case HTTP_BUFFER_RAW_HEADER:\n    case HTTP_BUFFER_RAW_REQUEST:\n    case HTTP_BUFFER_RAW_URI:\n    case HTTP_BUFFER_TRUE_IP:\n    case HTTP_BUFFER_URI:\n    case HTTP_BUFFER_VERSION:\n        pdu_section = PS_HEADER;\n        break;\n    case HTTP_BUFFER_CLIENT_BODY:\n    case HTTP_BUFFER_RAW_BODY:\n    case BUFFER_JS_DATA:\n        pdu_section = PS_BODY;"
+          },
+          {
+            "first_line": 192,
+            "last_line": 200,
+            "text": "#undef IPS_OPT\n#define IPS_OPT \"http_client_body\"\n#undef IPS_HELP\n#define IPS_HELP \"rule option to set the detection cursor to the request body\"\n\nstatic Module* client_body_mod_ctor()\n{\n    return new HttpBufferRuleOptModule(IPS_OPT, IPS_HELP, HTTP_BUFFER_CLIENT_BODY, CAT_SET_FAST_PATTERN,\n        BUFFER_PSI_CLIENT_BODY);"
+          },
+          {
+            "first_line": 363,
+            "last_line": 371,
+            "text": "#undef IPS_OPT\n#define IPS_OPT \"http_header\"\n#undef IPS_HELP\n#define IPS_HELP \"rule option to set the detection cursor to the normalized headers\"\n\nstatic Module* header_mod_ctor()\n{\n    return new HttpBufferRuleOptModule(IPS_OPT, IPS_HELP, HTTP_BUFFER_HEADER, CAT_SET_FAST_PATTERN,\n        BUFFER_PSI_HEADER, http_header_params);"
+          },
+          {
+            "first_line": 1042,
+            "last_line": 1050,
+            "text": "#undef IPS_OPT\n#define IPS_OPT \"http_uri\"\n#undef IPS_HELP\n#define IPS_HELP \"rule option to set the detection cursor to the normalized URI buffer\"\n\nstatic Module* uri_mod_ctor()\n{\n    return new HttpBufferRuleOptModule(IPS_OPT, IPS_HELP, HTTP_BUFFER_URI, CAT_SET_FAST_PATTERN,\n        BUFFER_PSI_URI, http_uri_params);"
+          }
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "native_commands": 0,
+    "snort_T": 0,
+    "PCAP_reads": 0,
+    "SSH": 0,
+    "product_imports_or_tests": 0,
+    "canonical_mutations": 0,
+    "previous_candidate_or_frozen_expectation_mutations": 0
+  },
+  "native_validation": "NOT VERIFIED",
+  "behavior_validation": "NOT VERIFIED"
+}

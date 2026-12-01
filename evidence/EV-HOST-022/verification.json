@@ -1,0 +1,187 @@
+{
+  "recorded_at": "2026-11-25T10:34:56.306208+00:00",
+  "global_gates": "BLOCKED",
+  "canonical_ledger_unchanged": {
+    "path": "evidence/runtime-gates.json",
+    "bytes": 54325,
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "architecture_network_version_change": false,
+  "new_lab_test_traffic_generated": 0,
+  "current_console_admissions_modified": false,
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_stage_commit_push": false
+  },
+  "evidence_id": "EV-HOST-022",
+  "result": "BLOCKED",
+  "scope": "FRESH_CAPTURE_READINESS_CURRENT_G_S_FROZEN_GUARD_ONLY",
+  "observation_collection": "PASS",
+  "started_at": "2026-11-25T10:22:36.089999+00:00",
+  "guard_observed_at": "2026-11-25T10:24:52.979646+00:00",
+  "field_comparison_observed_at": "2026-11-25T10:28:07.943612+00:00",
+  "roles": {
+    "gateway": {
+      "preflight_observed_at": "2026-11-25T10:22:45.957481+00:00",
+      "mode": "online",
+      "generation": 13,
+      "phase": "finalized",
+      "armed": false,
+      "checks": {
+        "finalized": true,
+        "unarmed": true,
+        "known_mode": true,
+        "owned_semantic_equal": true,
+        "other_semantic_equal": true,
+        "recorded_network_equal": true
+      },
+      "frozen_guard": "PASS",
+      "guard_error": null,
+      "state_sha256": "2d96e6e7444bcbd7850b962e1fc48172124171aade59f46e7fd204741b61257d",
+      "network_differences": [],
+      "interfaces": [
+        {
+          "name": "lo",
+          "mac": "00:00:00:00:00:00",
+          "l3_addresses": [
+            "127.0.0.1",
+            "::1"
+          ]
+        },
+        {
+          "name": "ens33",
+          "mac": "00:0c:29:1f:df:3c",
+          "l3_addresses": [
+            "192.168.111.140",
+            "fe80::20c:29ff:fe1f:df3c"
+          ]
+        },
+        {
+          "name": "ens37",
+          "mac": "00:0c:29:1f:df:46",
+          "l3_addresses": [
+            "10.77.10.1",
+            "fe80::20c:29ff:fe1f:df46"
+          ]
+        },
+        {
+          "name": "ens38",
+          "mac": "00:0c:29:1f:df:50",
+          "l3_addresses": [
+            "10.77.20.1"
+          ]
+        },
+        {
+          "name": "ens39",
+          "mac": "00:0c:29:1f:df:5a",
+          "l3_addresses": [
+            "10.77.30.1"
+          ]
+        }
+      ]
+    },
+    "sensor": {
+      "preflight_observed_at": "2026-11-25T10:22:48.215011+00:00",
+      "mode": "online",
+      "generation": 13,
+      "phase": "finalized",
+      "armed": false,
+      "checks": {
+        "finalized": true,
+        "unarmed": true,
+        "known_mode": true,
+        "owned_semantic_equal": true,
+        "other_semantic_equal": true,
+        "recorded_network_equal": false
+      },
+      "frozen_guard": "BLOCKED",
+      "guard_error": "Network/service state drift",
+      "state_sha256": "b0d0d05d164aeb63526228e4e64f00ecbd04254aaf1ee4a061fe67c8ef1bf94d",
+      "network_differences": [
+        {
+          "field": "network.services.suricata.service.ExecMainStartTimestampMonotonic",
+          "recorded": "30304822135",
+          "actual": "56080935307"
+        },
+        {
+          "field": "network.services.suricata.service.MainPID",
+          "recorded": "25207",
+          "actual": "48708"
+        },
+        {
+          "field": "network.services.systemd-networkd.service.ExecMainStartTimestampMonotonic",
+          "recorded": "13227266",
+          "actual": "55919616902"
+        },
+        {
+          "field": "network.services.systemd-networkd.service.MainPID",
+          "recorded": "825",
+          "actual": "39564"
+        }
+      ],
+      "interfaces": [
+        {
+          "name": "lo",
+          "mac": "00:00:00:00:00:00",
+          "l3_addresses": [
+            "127.0.0.1",
+            "::1"
+          ]
+        },
+        {
+          "name": "ens33",
+          "mac": "00:0c:29:20:2a:a3",
+          "l3_addresses": [
+            "10.77.10.20",
+            "fe80::20c:29ff:fe20:2aa3"
+          ]
+        },
+        {
+          "name": "ens37",
+          "mac": "00:0c:29:20:2a:ad",
+          "l3_addresses": []
+        },
+        {
+          "name": "ens38",
+          "mac": "00:0c:29:20:2a:b7",
+          "l3_addresses": []
+        }
+      ]
+    }
+  },
+  "service_restart_cause": "NOT VERIFIED",
+  "current_binary_configuration_lineage": "NOT VERIFIED",
+  "frozen_state_rebased": false,
+  "firewall_mode_changed": false,
+  "capture_or_head_started": false,
+  "collector_history": {
+    "venv_ssh_import": "FAILED_BEFORE_AUTH_PARAMIKO_MODULE_ABSENT",
+    "existing_system_python_reused": true,
+    "first_full_guard_collection": "BLOCKED_NO_ACCEPTED_COMPLETE_RECEIPT",
+    "selected_guard_and_field_comparison": "COMPLETE_ACTUAL_OBSERVATIONS"
+  },
+  "private_receipt_commitments": [
+    {
+      "path": "runtime/source-admission-2026-11-25/preflight-01.private.json",
+      "bytes": 14767,
+      "sha256": "2419f4091db7ec9efa2e321c04642158b0073b9e5c9c83e8d315ed5f8416a730"
+    },
+    {
+      "path": "runtime/source-admission-2026-11-25/guard-01.private.json",
+      "bytes": 576,
+      "sha256": "9cbbfb1973407ad3340bdc8e5fc593ca0f47d2c2561df8e064ac67f2b618a71a"
+    },
+    {
+      "path": "runtime/source-admission-2026-11-25/guard-02.private.json",
+      "bytes": 5806,
+      "sha256": "c42fff06bc36367a6ccf19f57621e21b55eb906ecbb90311118b71e6f18d8ec3"
+    },
+    {
+      "path": "runtime/source-admission-2026-11-25/guard-diff-03.private.json",
+      "bytes": 2804,
+      "sha256": "e9dd7451df01d6d3548c3c37e8b64fc24fdf250eee329ae9fbaed7b9b2d421f1"
+    }
+  ],
+  "required_next_action": "Independently establish two services startup/binary/config lineage before reviewing exact measurement reconciliation and fresh capture"
+}

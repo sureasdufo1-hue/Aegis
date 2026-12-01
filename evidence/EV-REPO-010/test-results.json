@@ -1,0 +1,70 @@
+{
+  "result": "PASS",
+  "scope": "LOCAL_WHOLE_SOURCE_DOCUMENT_BYTE_SHA_CORRECTION_AND_NARROW_REGRESSION_ONLY",
+  "local_test_execution_provenance": "RUNTIME",
+  "new_synthetic_byte_fixture_cases": 16,
+  "new_existing_repository_hash_observation_cases": 1,
+  "existing_direct_consumer_cases": 9,
+  "before_tests": 17,
+  "before_failures": 8,
+  "after_passed": 26,
+  "tests": [
+    {
+      "file": "before-regression.xml",
+      "test_cases": 17,
+      "failures": 8,
+      "passed": 9,
+      "exit_code": 1,
+      "sha256": "0022de825d2347287f3d56d05bc2b3df8abcefe3e816d3782c26c9c5bc5015cf",
+      "suite_timestamp": [
+        "2026-11-25T00:58:31.138701+09:00"
+      ]
+    },
+    {
+      "file": "after-regression.xml",
+      "test_cases": 17,
+      "failures": 0,
+      "passed": 17,
+      "exit_code": 0,
+      "sha256": "c665e2c780186c28dfa6eaeba37fb609551bcc717143734a8494e9e150b6bc5b",
+      "suite_timestamp": [
+        "2026-11-25T00:59:19.935066+09:00"
+      ]
+    },
+    {
+      "file": "direct-consumers.xml",
+      "test_cases": 9,
+      "failures": 0,
+      "passed": 9,
+      "exit_code": 0,
+      "sha256": "e11b0f855315bd443c05248b735853cf025d3ce072c9e0d79a76bc69fc37a688",
+      "suite_timestamp": [
+        "2026-11-25T01:00:35.106347+09:00"
+      ]
+    }
+  ],
+  "before_terminal_stdout": "NOT PRESERVED AS A WHOLE FILE; original complete JUnit retained. Bounded tool output was not reconstructed.",
+  "eight_actual_repository_documents": 8,
+  "all_raw_document_SHA_matches_after": true,
+  "all_36_normalized_chunks_and_search_results_unchanged": true,
+  "source_sha_semantics": "Whole original document bytes at indexing; NOT normalized chunk/excerpt digest",
+  "protected_existing_sources_unchanged": [
+    "analyzer/ai/rag/retriever.py",
+    "analyzer/ai/rag/adaptive_threshold.py",
+    "analyzer/ai/orchestrator.py",
+    "analyzer/ai/schemas/analysis.py",
+    "analyzer/ai/approvals/repository.py",
+    "analyzer/models.py",
+    "tests/test_ai_rag.py",
+    "tests/test_adaptive_rag_threshold.py",
+    "tests/test_ai_orchestrator.py"
+  ],
+  "default_approval_store_before_after_bytes_equal": true,
+  "default_approval_store_sha256": "1fe1e57d4fa7edee0c2ae10d462b23c265fd4821e0b8ed63ef62cb6e075d89cd",
+  "test_only_approval_path_isolation": true,
+  "model": "Existing default Mock only",
+  "network_scope": "Local runner denies socket connect/create_connection and fails any recorded attempt; no live provider/VM/SIEM action",
+  "knowledge_approval_expiry_ACL_or_digest_citation_implemented": false,
+  "live_RAG_acceptance": "BLOCKED",
+  "global_gates": "BLOCKED"
+}

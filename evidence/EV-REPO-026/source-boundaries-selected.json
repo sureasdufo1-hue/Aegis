@@ -1,0 +1,84 @@
+{
+  "Lab_authentication_calls": 0,
+  "changes": [
+    "Owner-specific auth network volume remains neutral context.",
+    "Actionable-only incident/campaign scope, priority, playbook and time display.",
+    "No fabricated XAI or hypothesis results; explicit unavailable503.",
+    "Rule/ATTACK declarations stay SOURCE_ONLY/RULE_DECLARED; unobserved counts null.",
+    "Legacy seven-scenario runner stays BLOCKED with zero runtime execution and no automatic output/actions."
+  ],
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 492
+  },
+  "evidence_id": "EV-REPO-026",
+  "gates_unchanged": {
+    "bytes": 54325,
+    "path": "evidence/runtime-gates.json",
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "global_gates": "BLOCKED",
+  "limitations": [
+    "No actual AI inference or calibrated provider.",
+    "No operational Python service reload or browser acceptance.",
+    "C2/Exfil confirmation and approved correlation keys/window/Redis remain unresolved.",
+    "Loaded subset counts check declared source/native identity, not raw-byte attestation, engine deployment, or global misses.",
+    "Local synthetic tests do not validate live authentication, complete SIEM, tuning, E2E or final release."
+  ],
+  "native_IDS_calls_in_these_tests": 0,
+  "observed_at": "2026-11-25T18:02:06.474629+00:00",
+  "operational_deployments": 0,
+  "result": "PASS",
+  "runtime_result": "BLOCKED",
+  "scope": "LOCAL_SYNTHETIC_SOURCE_BOUNDARIES_AND_CONSUMER_REGRESSION_ONLY",
+  "sources": [
+    {
+      "bytes": 7386,
+      "path": "analyzer/detection/correlation_engine.py",
+      "sha256": "6d68d23e12c84b9ca8c1e0d3e9a429b79dcebd9acb1a03d524497a2e9405e7d1"
+    },
+    {
+      "bytes": 8479,
+      "path": "analyzer/detection/batch_correlation.py",
+      "sha256": "47d3171e6a36e23e621d0e288d0914bba672982f0ffed43ade404715f9d4aaa1"
+    },
+    {
+      "bytes": 9745,
+      "path": "analyzer/ai/localization/interpreter.py",
+      "sha256": "c09b2e8ada27dc21887fcde5d59edff3d236a2336fb099545b30108710a9e8e8"
+    },
+    {
+      "bytes": 19143,
+      "path": "dashboard/rules_manager.py",
+      "sha256": "d83171faa45c64be759c1c0a0b12084a8337f955d3bfaa10b7ad9a7c8370cb9c"
+    },
+    {
+      "bytes": 1188,
+      "path": "dashboard/xai_engine.py",
+      "sha256": "96b7865a86c3b84e053fbeb42e2791f33ef91baa255bfd8960b50b6a37753952"
+    },
+    {
+      "bytes": 1062,
+      "path": "dashboard/hypothesis_engine.py",
+      "sha256": "b716dc8dd70730d224ac60f4e39c95e9745dd537e0558321965b56d95299b0a5"
+    },
+    {
+      "bytes": 11321,
+      "path": "dashboard/mitre_matrix.py",
+      "sha256": "e5a5ff4e919a8c2ac9b1e8af11f72b4f4c738d012db8231b0ac9d3075b15aea6"
+    },
+    {
+      "bytes": 71498,
+      "path": "dashboard/app.py",
+      "sha256": "f6c9996ee5d261356e2160caea5b39ac79ecfa15dd3267538fbd784c0fb21a48"
+    },
+    {
+      "bytes": 5942,
+      "path": "scripts/run_e2e_scenarios.py",
+      "sha256": "ad206c4bf6a7a8c0e87e03f2dc2032676bd136561ce196682ef4cec7d8c1faaa"
+    }
+  ],
+  "test_modules": 26
+}

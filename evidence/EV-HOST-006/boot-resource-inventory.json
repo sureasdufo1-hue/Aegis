@@ -1,0 +1,962 @@
+{
+  "scope": "readonly_boot_resource_and_copied_config_readiness",
+  "data_provenance": "RUNTIME",
+  "started_at": "2026-11-23T21:19:16.8005059+09:00",
+  "administrator": true,
+  "collection_status": "BLOCKED",
+  "readiness_gate": "BLOCKED",
+  "observations": [
+    {
+      "id": "REGISTERED-VM-INVENTORY-BEFORE",
+      "command": "Get-VM; approved IDs only and unrelated count",
+      "observed_at": "2026-11-23T21:19:16.9624680+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "registered_count": 4,
+          "approved": [
+            {
+              "Name": "soc-attacker",
+              "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+              "State": "Saved"
+            },
+            {
+              "Name": "soc-gateway",
+              "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+              "State": "Saved"
+            },
+            {
+              "Name": "soc-sensor",
+              "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+              "State": "Saved"
+            },
+            {
+              "Name": "soc-victim",
+              "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+              "State": "Saved"
+            }
+          ],
+          "unrelated_count": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-STATE-BEFORE",
+      "command": "Get-VM exact approved name; no state changes",
+      "observed_at": "2026-11-23T21:19:17.9158484+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-attacker",
+          "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true,
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-MEMORY",
+      "command": "Get-VMMemory actual configured memory; Maximum is not allocated RAM",
+      "observed_at": "2026-11-23T21:19:17.9457861+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "DynamicMemoryEnabled": false,
+          "Startup": 4294967296,
+          "Minimum": 536870912,
+          "Maximum": 1099511627776,
+          "Buffer": 20,
+          "Priority": 50
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-PROCESSOR",
+      "command": "Get-VMProcessor actual vCPU configuration",
+      "observed_at": "2026-11-23T21:19:18.2422673+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "Count": 2,
+          "Reserve": 0,
+          "Maximum": 100,
+          "RelativeWeight": 100,
+          "ExposeVirtualizationExtensions": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-FIRMWARE",
+      "command": "Get-VMFirmware secure boot and ordered device metadata; no guest reads",
+      "observed_at": "2026-11-23T21:19:18.4280908+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "SecureBoot": "Off",
+          "SecureBootTemplate": "MicrosoftWindows",
+          "PreferredNetworkBootProtocol": "IPv4",
+          "BootOrder": [
+            {
+              "order": 1,
+              "boot_type": "Network",
+              "device_path": null,
+              "device_name": "nic-attack"
+            },
+            {
+              "order": 2,
+              "boot_type": "Drive",
+              "device_path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-DVD",
+      "command": "Get-VMDvdDrive; stat only attached ISO under approved ISO root; no content reads",
+      "observed_at": "2026-11-23T21:19:19.0387870+09:00",
+      "query_result": "PASS",
+      "actual": [],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHECKPOINTS",
+      "command": "Get-VMSnapshot IDs/types only; no checkpoint writes",
+      "observed_at": "2026-11-23T21:19:19.1460718+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "Id": "8a82d7a6-3023-430a-816b-968f66222242",
+          "ParentSnapshotId": null,
+          "SnapshotType": "Standard",
+          "CreationTime": "/Date(1787563205620)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-DISKS",
+      "command": "Get-VMHardDiskDrive attachment metadata only",
+      "observed_at": "2026-11-23T21:19:19.2122412+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-NICS",
+      "command": "Get-VMNetworkAdapter exact VM metadata only",
+      "observed_at": "2026-11-23T21:19:19.2383847+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "Name": "nic-attack",
+          "MacAddress": "00155D469707",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-COPIED-CONFIG-COMPATIBILITY",
+      "command": "Compare-VM -Path copied current VMCX; report only, no import/copy/register/repair",
+      "observed_at": "2026-11-23T21:19:19.3260355+09:00",
+      "query_result": "BLOCKED",
+      "actual": [],
+      "error": {
+        "message": "가상 컴퓨터를 만들지 못했습니다.\r\n\r\n같은 식별자를 가진 가상 컴퓨터가 이미 있어 작업을 수행하지 못했습니다. 새 식별자를 선택하고 작업을 다시 시도하십시오.",
+        "type": "Microsoft.HyperV.PowerShell.VirtualizationException"
+      }
+    },
+    {
+      "id": "soc-attacker-STATE-AFTER",
+      "command": "Get-VM exact approved name after reads",
+      "observed_at": "2026-11-23T21:19:20.0853267+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-attacker",
+          "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-STATE-BEFORE",
+      "command": "Get-VM exact approved name; no state changes",
+      "observed_at": "2026-11-23T21:19:20.1250487+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-gateway",
+          "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true,
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-MEMORY",
+      "command": "Get-VMMemory actual configured memory; Maximum is not allocated RAM",
+      "observed_at": "2026-11-23T21:19:20.1509988+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "DynamicMemoryEnabled": false,
+          "Startup": 1073741824,
+          "Minimum": 536870912,
+          "Maximum": 1099511627776,
+          "Buffer": 20,
+          "Priority": 50
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-PROCESSOR",
+      "command": "Get-VMProcessor actual vCPU configuration",
+      "observed_at": "2026-11-23T21:19:20.2758486+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "Count": 1,
+          "Reserve": 0,
+          "Maximum": 100,
+          "RelativeWeight": 100,
+          "ExposeVirtualizationExtensions": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-FIRMWARE",
+      "command": "Get-VMFirmware secure boot and ordered device metadata; no guest reads",
+      "observed_at": "2026-11-23T21:19:20.3975040+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "SecureBoot": "On",
+          "SecureBootTemplate": "MicrosoftUEFICertificateAuthority",
+          "PreferredNetworkBootProtocol": "IPv4",
+          "BootOrder": [
+            {
+              "order": 1,
+              "boot_type": "Network",
+              "device_path": null,
+              "device_name": "nic-mgmt"
+            },
+            {
+              "order": 2,
+              "boot_type": "Drive",
+              "device_path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+            },
+            {
+              "order": 3,
+              "boot_type": "Network",
+              "device_path": null,
+              "device_name": "nic-attack"
+            },
+            {
+              "order": 4,
+              "boot_type": "Network",
+              "device_path": null,
+              "device_name": "nic-victim"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-DVD",
+      "command": "Get-VMDvdDrive; stat only attached ISO under approved ISO root; no content reads",
+      "observed_at": "2026-11-23T21:19:20.9856776+09:00",
+      "query_result": "PASS",
+      "actual": [],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHECKPOINTS",
+      "command": "Get-VMSnapshot IDs/types only; no checkpoint writes",
+      "observed_at": "2026-11-23T21:19:21.0473705+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "Id": "3abe3567-f598-4c99-a34f-b5f28568eefb",
+          "ParentSnapshotId": null,
+          "SnapshotType": "Standard",
+          "CreationTime": "/Date(1787563171068)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-DISKS",
+      "command": "Get-VMHardDiskDrive attachment metadata only",
+      "observed_at": "2026-11-23T21:19:21.1092415+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-NICS",
+      "command": "Get-VMNetworkAdapter exact VM metadata only",
+      "observed_at": "2026-11-23T21:19:21.1359239+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-mgmt",
+          "MacAddress": "00155D469701",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        },
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-attack",
+          "MacAddress": "00155D469702",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        },
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-victim",
+          "MacAddress": "00155D469703",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-COPIED-CONFIG-COMPATIBILITY",
+      "command": "Compare-VM -Path copied current VMCX; report only, no import/copy/register/repair",
+      "observed_at": "2026-11-23T21:19:21.3424999+09:00",
+      "query_result": "BLOCKED",
+      "actual": [],
+      "error": {
+        "message": "가상 컴퓨터를 만들지 못했습니다.\r\n\r\n같은 식별자를 가진 가상 컴퓨터가 이미 있어 작업을 수행하지 못했습니다. 새 식별자를 선택하고 작업을 다시 시도하십시오.",
+        "type": "Microsoft.HyperV.PowerShell.VirtualizationException"
+      }
+    },
+    {
+      "id": "soc-gateway-STATE-AFTER",
+      "command": "Get-VM exact approved name after reads",
+      "observed_at": "2026-11-23T21:19:21.4099357+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-gateway",
+          "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-STATE-BEFORE",
+      "command": "Get-VM exact approved name; no state changes",
+      "observed_at": "2026-11-23T21:19:21.4368843+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-victim",
+          "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true,
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-MEMORY",
+      "command": "Get-VMMemory actual configured memory; Maximum is not allocated RAM",
+      "observed_at": "2026-11-23T21:19:21.4606646+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "DynamicMemoryEnabled": false,
+          "Startup": 4294967296,
+          "Minimum": 536870912,
+          "Maximum": 1099511627776,
+          "Buffer": 20,
+          "Priority": 50
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-PROCESSOR",
+      "command": "Get-VMProcessor actual vCPU configuration",
+      "observed_at": "2026-11-23T21:19:21.5260722+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "Count": 2,
+          "Reserve": 0,
+          "Maximum": 100,
+          "RelativeWeight": 100,
+          "ExposeVirtualizationExtensions": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-FIRMWARE",
+      "command": "Get-VMFirmware secure boot and ordered device metadata; no guest reads",
+      "observed_at": "2026-11-23T21:19:21.6132180+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "SecureBoot": "On",
+          "SecureBootTemplate": "MicrosoftUEFICertificateAuthority",
+          "PreferredNetworkBootProtocol": "IPv4",
+          "BootOrder": [
+            {
+              "order": 1,
+              "boot_type": "Network",
+              "device_path": null,
+              "device_name": "nic-victim"
+            },
+            {
+              "order": 2,
+              "boot_type": "Drive",
+              "device_path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-DVD",
+      "command": "Get-VMDvdDrive; stat only attached ISO under approved ISO root; no content reads",
+      "observed_at": "2026-11-23T21:19:22.0393321+09:00",
+      "query_result": "PASS",
+      "actual": [],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHECKPOINTS",
+      "command": "Get-VMSnapshot IDs/types only; no checkpoint writes",
+      "observed_at": "2026-11-23T21:19:22.1307099+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "Id": "98a37489-daa9-44df-8546-838d247a2dc2",
+          "ParentSnapshotId": null,
+          "SnapshotType": "Standard",
+          "CreationTime": "/Date(1787563175789)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-DISKS",
+      "command": "Get-VMHardDiskDrive attachment metadata only",
+      "observed_at": "2026-11-23T21:19:22.2011994+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-NICS",
+      "command": "Get-VMNetworkAdapter exact VM metadata only",
+      "observed_at": "2026-11-23T21:19:22.2418322+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "Name": "nic-victim",
+          "MacAddress": "00155D469704",
+          "SwitchName": null,
+          "PortMirroringMode": "Source"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-COPIED-CONFIG-COMPATIBILITY",
+      "command": "Compare-VM -Path copied current VMCX; report only, no import/copy/register/repair",
+      "observed_at": "2026-11-23T21:19:22.3157048+09:00",
+      "query_result": "BLOCKED",
+      "actual": [],
+      "error": {
+        "message": "가상 컴퓨터를 만들지 못했습니다.\r\n\r\n같은 식별자를 가진 가상 컴퓨터가 이미 있어 작업을 수행하지 못했습니다. 새 식별자를 선택하고 작업을 다시 시도하십시오.",
+        "type": "Microsoft.HyperV.PowerShell.VirtualizationException"
+      }
+    },
+    {
+      "id": "soc-victim-STATE-AFTER",
+      "command": "Get-VM exact approved name after reads",
+      "observed_at": "2026-11-23T21:19:22.3862447+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-victim",
+          "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-STATE-BEFORE",
+      "command": "Get-VM exact approved name; no state changes",
+      "observed_at": "2026-11-23T21:19:22.4137790+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-sensor",
+          "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true,
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-MEMORY",
+      "command": "Get-VMMemory actual configured memory; Maximum is not allocated RAM",
+      "observed_at": "2026-11-23T21:19:22.4364144+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "DynamicMemoryEnabled": false,
+          "Startup": 8589934592,
+          "Minimum": 536870912,
+          "Maximum": 1099511627776,
+          "Buffer": 20,
+          "Priority": 50
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-PROCESSOR",
+      "command": "Get-VMProcessor actual vCPU configuration",
+      "observed_at": "2026-11-23T21:19:22.5410801+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "Count": 4,
+          "Reserve": 0,
+          "Maximum": 100,
+          "RelativeWeight": 100,
+          "ExposeVirtualizationExtensions": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-FIRMWARE",
+      "command": "Get-VMFirmware secure boot and ordered device metadata; no guest reads",
+      "observed_at": "2026-11-23T21:19:22.6426617+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "SecureBoot": "On",
+          "SecureBootTemplate": "MicrosoftUEFICertificateAuthority",
+          "PreferredNetworkBootProtocol": "IPv4",
+          "BootOrder": [
+            {
+              "order": 1,
+              "boot_type": "Network",
+              "device_path": null,
+              "device_name": "nic-mgmt"
+            },
+            {
+              "order": 2,
+              "boot_type": "Drive",
+              "device_path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+            },
+            {
+              "order": 3,
+              "boot_type": "Network",
+              "device_path": null,
+              "device_name": "nic-monitor"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-DVD",
+      "command": "Get-VMDvdDrive; stat only attached ISO under approved ISO root; no content reads",
+      "observed_at": "2026-11-23T21:19:23.2232485+09:00",
+      "query_result": "PASS",
+      "actual": [],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHECKPOINTS",
+      "command": "Get-VMSnapshot IDs/types only; no checkpoint writes",
+      "observed_at": "2026-11-23T21:19:23.3180613+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "Id": "d6ecfd9c-0a2b-4578-a132-012426679b7b",
+          "ParentSnapshotId": null,
+          "SnapshotType": "Standard",
+          "CreationTime": "/Date(1787563186054)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-DISKS",
+      "command": "Get-VMHardDiskDrive attachment metadata only",
+      "observed_at": "2026-11-23T21:19:23.4201655+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-NICS",
+      "command": "Get-VMNetworkAdapter exact VM metadata only",
+      "observed_at": "2026-11-23T21:19:23.4421261+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "Name": "nic-mgmt",
+          "MacAddress": "00155D469705",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        },
+        {
+          "VMName": "soc-sensor",
+          "Name": "nic-monitor",
+          "MacAddress": "00155D469706",
+          "SwitchName": null,
+          "PortMirroringMode": "Destination"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-COPIED-CONFIG-COMPATIBILITY",
+      "command": "Compare-VM -Path copied current VMCX; report only, no import/copy/register/repair",
+      "observed_at": "2026-11-23T21:19:23.6018005+09:00",
+      "query_result": "BLOCKED",
+      "actual": [],
+      "error": {
+        "message": "가상 컴퓨터를 만들지 못했습니다.\r\n\r\n같은 식별자를 가진 가상 컴퓨터가 이미 있어 작업을 수행하지 못했습니다. 새 식별자를 선택하고 작업을 다시 시도하십시오.",
+        "type": "Microsoft.HyperV.PowerShell.VirtualizationException"
+      }
+    },
+    {
+      "id": "soc-sensor-STATE-AFTER",
+      "command": "Get-VM exact approved name after reads",
+      "observed_at": "2026-11-23T21:19:23.6419621+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-sensor",
+          "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "Generation": 2,
+          "Version": "12.0",
+          "State": "Saved",
+          "MemoryAssigned": 0,
+          "MemoryDemand": 0,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "REGISTERED-VM-INVENTORY-AFTER",
+      "command": "Get-VM; approved IDs and count after compatibility reports",
+      "observed_at": "2026-11-23T21:19:23.6709693+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "registered_count": 4,
+          "approved": [
+            {
+              "Name": "soc-attacker",
+              "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+              "State": "Saved"
+            },
+            {
+              "Name": "soc-gateway",
+              "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+              "State": "Saved"
+            },
+            {
+              "Name": "soc-sensor",
+              "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+              "State": "Saved"
+            },
+            {
+              "Name": "soc-victim",
+              "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+              "State": "Saved"
+            }
+          ],
+          "unrelated_count": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "HOST-MEMORY",
+      "command": "Get-CimInstance Win32_OperatingSystem RAM snapshot only",
+      "observed_at": "2026-11-23T21:19:23.8358411+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "TotalVisibleMemorySize": 66945364,
+          "FreePhysicalMemory": 38125412
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "FIXED-DRIVES",
+      "command": "Get-CimInstance Win32_LogicalDisk DriveType=3",
+      "observed_at": "2026-11-23T21:19:24.1844828+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "DeviceID": "C:",
+          "Size": 1891237883904,
+          "FreeSpace": 54038552576
+        },
+        {
+          "DeviceID": "I:",
+          "Size": 107373129728,
+          "FreeSpace": 87879233536
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "APPROVED-SWITCHES",
+      "command": "Get-VMSwitch approved names and total count only",
+      "observed_at": "2026-11-23T21:19:24.2155184+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "total_count": 2,
+          "approved": []
+        }
+      ],
+      "error": null
+    }
+  ],
+  "changes": [],
+  "boot_result": "BLOCKED",
+  "restore_result": "BLOCKED",
+  "completed_at": "2026-11-23T21:19:24.8475832+09:00",
+  "limits": "Read-only observations and Compare-VM report. No actual import, restore, guest boot, packet visibility or readiness PASS.",
+  "evidence_id": "EV-HOST-006",
+  "raw_evidence": {
+    "path": "runtime/wp04-readiness-2026-11-23/admin-20261123T211914/inventory.json",
+    "sha256": "368be0938865a6593c398b6b207c1234aca5cdb24955fda40214f7efebbb0720"
+  },
+  "collector": {
+    "path": "runtime\\wp04-readiness-2026-11-23\\collect_boot_readiness.ps1",
+    "reviewed_sha256": "ae93995c7b15350cfbc83acb03f1f931ef2f8932c8755f3df7e698c9055e3e1c",
+    "executed_snapshot": "runtime\\wp04-readiness-2026-11-23\\admin-20261123T211914\\collector-executed.ps1",
+    "executed_sha256": "ae93995c7b15350cfbc83acb03f1f931ef2f8932c8755f3df7e698c9055e3e1c"
+  },
+  "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+  "new_commit": false,
+  "vm_summary": [
+    {
+      "vm": "soc-attacker",
+      "id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "startup_bytes": 4294967296,
+      "dynamic_memory_enabled": false,
+      "processor_count": 2,
+      "dvd_device_count": 0,
+      "boot_order_types": [
+        "Network",
+        "Drive"
+      ],
+      "secure_boot": "Off",
+      "checkpoint_count": 1,
+      "automatic_checkpoints_enabled": true,
+      "copied_config_comparison": "BLOCKED",
+      "comparison_reason": "SAME_VM_ID_ALREADY_REGISTERED"
+    },
+    {
+      "vm": "soc-gateway",
+      "id": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "startup_bytes": 1073741824,
+      "dynamic_memory_enabled": false,
+      "processor_count": 1,
+      "dvd_device_count": 0,
+      "boot_order_types": [
+        "Network",
+        "Drive",
+        "Network",
+        "Network"
+      ],
+      "secure_boot": "On",
+      "checkpoint_count": 1,
+      "automatic_checkpoints_enabled": true,
+      "copied_config_comparison": "BLOCKED",
+      "comparison_reason": "SAME_VM_ID_ALREADY_REGISTERED"
+    },
+    {
+      "vm": "soc-victim",
+      "id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "startup_bytes": 4294967296,
+      "dynamic_memory_enabled": false,
+      "processor_count": 2,
+      "dvd_device_count": 0,
+      "boot_order_types": [
+        "Network",
+        "Drive"
+      ],
+      "secure_boot": "On",
+      "checkpoint_count": 1,
+      "automatic_checkpoints_enabled": true,
+      "copied_config_comparison": "BLOCKED",
+      "comparison_reason": "SAME_VM_ID_ALREADY_REGISTERED"
+    },
+    {
+      "vm": "soc-sensor",
+      "id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "startup_bytes": 8589934592,
+      "dynamic_memory_enabled": false,
+      "processor_count": 4,
+      "dvd_device_count": 0,
+      "boot_order_types": [
+        "Network",
+        "Drive",
+        "Network"
+      ],
+      "secure_boot": "On",
+      "checkpoint_count": 1,
+      "automatic_checkpoints_enabled": true,
+      "copied_config_comparison": "BLOCKED",
+      "comparison_reason": "SAME_VM_ID_ALREADY_REGISTERED"
+    }
+  ],
+  "query_summary": {
+    "total": 45,
+    "pass": 41,
+    "blocked": 4
+  },
+  "startup_memory_total_bytes": 18253611008,
+  "interpretation": {
+    "copy_compare": "BLOCKED on same registered IDs; this is not evidence of damaged backup files or authorization to remove/change VM IDs.",
+    "dvd": "No virtual DVD drive was returned for any of the four exact VMs.",
+    "boot": "Network appears first in configured boot order; Saved-state execution, guest OS installation and actual boot remain NOT VERIFIED.",
+    "maximum_memory": "All dynamic-memory flags are false. The 1 TiB Maximum field is not allocated memory.",
+    "registered_vm_set_unchanged": true,
+    "vm_network_config_changes": [],
+    "gates": {
+      "GATE-HOST-01": "BLOCKED",
+      "GATE-MIRROR-01": "FAIL",
+      "GATE-NET-01": "BLOCKED"
+    }
+  }
+}

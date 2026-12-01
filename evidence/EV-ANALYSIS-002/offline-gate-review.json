@@ -1,0 +1,86 @@
+{
+  "status": "BLOCKED",
+  "scope": "offline_evidence_review",
+  "runtime": {
+    "status": "BLOCKED",
+    "gates": {
+      "GATE-HOST-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-NET-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-FW-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-MIRROR-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-SURI-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-DETECT-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-PCAP-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-SNORT-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-WAZUH-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-SIEM-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-ANALYSIS-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-TUNE-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-E2E-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-PORTFOLIO-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      }
+    },
+    "reasons": [
+      "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+    ]
+  },
+  "checks": {
+    "static_rule_policy": {
+      "status": "PASS",
+      "reason": "Static policy only: Suricata 24, Snort 10, Wazuh 7; engine syntax/detection NOT VERIFIED"
+    },
+    "static_repository_preflight": {
+      "status": "PASS",
+      "reason": "Static repository preflight only; VM/service health and packet visibility NOT VERIFIED"
+    },
+    "docx_structure": {
+      "status": "PASS",
+      "reason": "DOCX structure checked only; factual claims and rendered layout NOT VERIFIED"
+    },
+    "tracked_filename_hygiene": {
+      "status": "PASS",
+      "reason": "Forbidden tracked filename check: 0 found; content secret review NOT VERIFIED"
+    }
+  }
+}

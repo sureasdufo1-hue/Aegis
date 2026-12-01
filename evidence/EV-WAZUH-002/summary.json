@@ -1,0 +1,465 @@
+{
+  "evidence_id": "EV-WAZUH-002",
+  "result": "PASS",
+  "scope": "SAME_THREE_FRESH_BENIGN_EVENTS_PACKET_EVE_AGENT_MANAGER_INDEXER_DASHBOARD_API_ONLY",
+  "data_provenance": "RUNTIME",
+  "verdict": "BENIGN",
+  "attack_mapping": "Not applicable",
+  "suricata_sid": 9039001,
+  "wazuh_rule_id": "100120",
+  "wazuh_rule_level": 3,
+  "positive_alerts": 3,
+  "negative_suricata_target_alerts": 0,
+  "manager_extra_target_alerts": 0,
+  "matched_indexer_dashboard_documents": 3,
+  "browser_ui_visual_verification": "NOT VERIFIED",
+  "joined_events": [
+    {
+      "icmp_id": 49330,
+      "icmp_seq": 1,
+      "frame_sha256": "764b9d2c7e81d9d9eeb66030f91f4ebb4cd3fa0de2ecb1dbae4e69850706e777",
+      "eve_line_sha256": "424833a2515b9c91ea5bdadbce1a355bd02490041eb2aa121d345cc7b3e25bb0",
+      "eve_without_lf_sha256": "3c41f17e97b940be3cbdac4b63ccfd1b1544a01e16f6205ac23423dc3e4ac5ce",
+      "manager_raw_line_sha256": "fac1f65abf63ad5b25f6acf981a75553a31b28968fca884f992bf9f96d0d0a4b",
+      "manager_alert_id": "1795510751.1195917",
+      "rule_id": "100120",
+      "level": 3,
+      "agent_id": "001",
+      "manager_timestamp": "2026-11-24T08:59:11.094+0000",
+      "suricata_timestamp": "2026-11-24T08:59:09.582545+0000",
+      "flow_id_exact_integer": 1662139566789978,
+      "manager_flow_id_observed": "1662139566789978.000000",
+      "indexer_flow_id_observed": "1662139566789978.000000",
+      "flow_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "document_id": "1ErHDKIBhpH2XjaZ1C0n",
+      "same_document_observed_via_indexer_and_dashboard_api": true
+    },
+    {
+      "icmp_id": 49330,
+      "icmp_seq": 2,
+      "frame_sha256": "755d3ad55425d9135a8c71c1397b38c7a16e0cf99437aed5fb34cf6bb7a5ecfe",
+      "eve_line_sha256": "648b07641a32be27133fc680294c243288b9e54305bf38faf3f46cebc40e8aaf",
+      "eve_without_lf_sha256": "b2bbee433dd5d8cb0241ad9391be17897686f59e35e20e513930fe1b28aeb7f1",
+      "manager_raw_line_sha256": "16d8edf636954671596cd0bf2485fe5d3f6c878b121f9b84526f596b27ce5d6f",
+      "manager_alert_id": "1795510751.1198133",
+      "rule_id": "100120",
+      "level": 3,
+      "agent_id": "001",
+      "manager_timestamp": "2026-11-24T08:59:11.136+0000",
+      "suricata_timestamp": "2026-11-24T08:59:10.584073+0000",
+      "flow_id_exact_integer": 1662139566789978,
+      "manager_flow_id_observed": "1662139566789978.000000",
+      "indexer_flow_id_observed": "1662139566789978.000000",
+      "flow_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "document_id": "1UrHDKIBhpH2XjaZ2C0O",
+      "same_document_observed_via_indexer_and_dashboard_api": true
+    },
+    {
+      "icmp_id": 49330,
+      "icmp_seq": 3,
+      "frame_sha256": "24ad359260beac236be96f1dae6a51f9da26224ab4aaed9bcbef32ff3745f96b",
+      "eve_line_sha256": "622a509f31e321feb47b0047266b9ea02b4d078638bd71343d8ee1753ae1a918",
+      "eve_without_lf_sha256": "037e6afdcb0c3f8f49bddf87d2335341b6b9f3d46ae18eb362c68429c6d47fc2",
+      "manager_raw_line_sha256": "1e4bedc3fcbfe810a8917f22e238828de28bd9523a17d9e1d26857238405cab3",
+      "manager_alert_id": "1795510753.1200351",
+      "rule_id": "100120",
+      "level": 3,
+      "agent_id": "001",
+      "manager_timestamp": "2026-11-24T08:59:13.093+0000",
+      "suricata_timestamp": "2026-11-24T08:59:11.585332+0000",
+      "flow_id_exact_integer": 1662139566789978,
+      "manager_flow_id_observed": "1662139566789978.000000",
+      "indexer_flow_id_observed": "1662139566789978.000000",
+      "flow_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "document_id": "1krHDKIBhpH2XjaZ4y3I",
+      "same_document_observed_via_indexer_and_dashboard_api": true
+    }
+  ],
+  "sources": {
+    "eve": {
+      "path": "runtime/suricata-integration-2026-11-24/siem-eve-live-collected-exact.json",
+      "bytes": 15887,
+      "sha256": "e268a409365ad8a686bf67a9054d71d8794fd8a432cee77e7cd3a4c40d9c9fc4"
+    },
+    "manager": {
+      "path": "runtime/wazuh-preparation-2026-11-24/manager-trace-siem-live-20261124-02-collect-3bc00695/collect.json",
+      "bytes": 57174,
+      "sha256": "15a271df13cf8ca70c129c485840e37479a0c2186f867a03bb6cd678da167bbd"
+    },
+    "indexer_dashboard_trace": {
+      "path": "runtime/wazuh-preparation-2026-11-24/config-20261124-01/trace-full-02.json",
+      "bytes": 9532,
+      "sha256": "2104d9ada70d6e305720a10efd31df475d6517289741ee2d5f332654a9918606"
+    }
+  },
+  "global_project_completion": "BLOCKED",
+  "engine": {
+    "pid": 110414,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "config_sha256": "a42523530b941c8da9afb9a542863ee0fe04a7e54c136d3161cdf46ad9b95d3c",
+    "rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "agent_status_observed_at_utc": "2026-11-24T08:50:26.907490+00:00",
+  "agents": [
+    {
+      "version": "Wazuh v4.14.7",
+      "name": "soc-sensor",
+      "id": "001",
+      "status": "active",
+      "ip": "10.77.10.20"
+    },
+    {
+      "version": "Wazuh v4.14.7",
+      "name": "soc-victim",
+      "id": "002",
+      "status": "active",
+      "ip": "10.77.30.20"
+    }
+  ],
+  "pcaps": [
+    {
+      "file": "positive-sensor.pcap",
+      "bytes": 756,
+      "sha256": "3d971026b7d31ceb17f36798b08a2db3dee5ca679b40f371dbb8ff0114d9d31f",
+      "source_guest": "sensor",
+      "source_guest_path": "/var/lib/soc-lab-visibility/siem-pos-20261124-01/capture.pcap",
+      "source_envelope": {
+        "path": "runtime/visibility-2026-11-24/siem-pos-20261124-01/sensor.json",
+        "bytes": 39170,
+        "sha256": "1e4729d14c88312e6c9885517701dbc6c5c2a9d0f26530db38ca4939b63517af"
+      },
+      "data_provenance": "RUNTIME",
+      "records": 6,
+      "tcpdump_statistics": {
+        "captured": 6,
+        "received_by_filter": 6,
+        "dropped_by_kernel": 0
+      },
+      "capture_started_utc": "2026-11-24T08:59:09.212721+00:00",
+      "capture_ended_utc": "2026-11-24T08:59:12.834440+00:00"
+    },
+    {
+      "file": "positive-victim.pcap",
+      "bytes": 756,
+      "sha256": "260b7339b1ea11a9fff56d78ea3c603f3a0a7df5e1840d46cb21bee589307554",
+      "source_guest": "victim",
+      "source_guest_path": "/var/lib/soc-lab-visibility/siem-pos-20261124-01/capture.pcap",
+      "source_envelope": {
+        "path": "runtime/visibility-2026-11-24/siem-pos-20261124-01/victim.json",
+        "bytes": 35066,
+        "sha256": "d7336cd8d51f9bdd39fd230399bed50d8f166bb31833b95cecd1e01a600bd8ae"
+      },
+      "data_provenance": "RUNTIME",
+      "records": 6,
+      "tcpdump_statistics": {
+        "captured": 6,
+        "received_by_filter": 6,
+        "dropped_by_kernel": 0
+      },
+      "capture_started_utc": "2026-11-24T08:59:09.240148+00:00",
+      "capture_ended_utc": "2026-11-24T08:59:12.886225+00:00"
+    },
+    {
+      "file": "negative-sensor.pcap",
+      "bytes": 756,
+      "sha256": "6f6e5a6df3994c5189eba2064eb54d21242f300c940844c802d364a50838fb44",
+      "source_guest": "sensor",
+      "source_guest_path": "/var/lib/soc-lab-visibility/siem-neg-20261124-01/capture.pcap",
+      "source_envelope": {
+        "path": "runtime/visibility-2026-11-24/siem-neg-20261124-01/sensor.json",
+        "bytes": 39169,
+        "sha256": "db1ca88d352e30d839d41eea33854e3a39e7c7aa70a28b3b4eae67899fd5d529"
+      },
+      "data_provenance": "RUNTIME",
+      "records": 6,
+      "tcpdump_statistics": {
+        "captured": 6,
+        "received_by_filter": 6,
+        "dropped_by_kernel": 0
+      },
+      "capture_started_utc": "2026-11-24T09:00:42.591650+00:00",
+      "capture_ended_utc": "2026-11-24T09:00:46.368501+00:00"
+    },
+    {
+      "file": "negative-victim.pcap",
+      "bytes": 756,
+      "sha256": "ea1fbc55cd831f276d7d0203f90d0613e82269a4cc0c0a2da19e4df5371c21c9",
+      "source_guest": "victim",
+      "source_guest_path": "/var/lib/soc-lab-visibility/siem-neg-20261124-01/capture.pcap",
+      "source_envelope": {
+        "path": "runtime/visibility-2026-11-24/siem-neg-20261124-01/victim.json",
+        "bytes": 35066,
+        "sha256": "8ae09dd4276d8cc7ecf2f885147fde4117939d74866b1862d78c0009c9475e4e"
+      },
+      "data_provenance": "RUNTIME",
+      "records": 6,
+      "tcpdump_statistics": {
+        "captured": 6,
+        "received_by_filter": 6,
+        "dropped_by_kernel": 0
+      },
+      "capture_started_utc": "2026-11-24T09:00:42.598209+00:00",
+      "capture_ended_utc": "2026-11-24T09:00:46.389190+00:00"
+    }
+  ],
+  "capture_supervision": [
+    {
+      "scenario": "siem-pos-20261124-01",
+      "result": "PASS",
+      "both_ready_before_probe_go": true,
+      "finished_to_stop_seconds": [
+        1.2008854000014253,
+        1.201005700044334
+      ],
+      "stop_limit_seconds": 2
+    },
+    {
+      "scenario": "siem-neg-20261124-01",
+      "result": "PASS",
+      "both_ready_before_probe_go": true,
+      "finished_to_stop_seconds": [
+        1.2008448000415228,
+        1.2011395000154153
+      ],
+      "stop_limit_seconds": 2
+    }
+  ],
+  "public_selected_raw": [
+    {
+      "file": "eve-canary.jsonl",
+      "bytes": 2861,
+      "sha256": "d641c99c3182c341a584cad2ac0b3e5b78c2fd70b375440cf0bcf9ea9dcce947",
+      "selection_only_bytes_unchanged": true
+    },
+    {
+      "file": "manager-canary.jsonl",
+      "bytes": 7660,
+      "sha256": "04ea5a162ded71d7b15f36dcbb3955fc709b12b463ce327070e18e07baadcd96",
+      "selection_only_bytes_unchanged": true
+    }
+  ],
+  "eve_source": {
+    "source": {
+      "path": "/var/log/suricata/eve.json",
+      "device": 64512,
+      "inode": 82,
+      "uid": 110,
+      "gid": 110,
+      "mode": 420
+    },
+    "range_start": 206486601,
+    "range_end": 206869716,
+    "range_bytes": 383115,
+    "range_sha256": "d690fa0c71ba598df47cd2e51d79b5583395380e492b547537a47ccb1c91112a",
+    "all_complete_lines": 50,
+    "selected_count": 3,
+    "collected_at_utc": "2026-11-24T09:01:38.770295+00:00",
+    "foreign_lines_not_exported": 47,
+    "whole_range_hash_independently_recomputed": false
+  },
+  "manager_source": {
+    "source": {
+      "path": "/var/ossec/logs/alerts/alerts.json",
+      "device": 2096,
+      "inode": 2168788,
+      "uid": 999,
+      "gid": 999,
+      "mode": 416,
+      "link_count": 2,
+      "daily_alias": "/var/ossec/logs/alerts/2026/Nov/ossec-alerts-24.json"
+    },
+    "range_start": 724331,
+    "range_end": 784418,
+    "range_bytes": 60087,
+    "range_sha256": "17c9629f353b802f1e02e20be8516fa59861dc1063f00c6e5b011f5d64a6359c",
+    "all_complete_lines": 51,
+    "selected_count": 3,
+    "foreign_lines_not_exported": 48,
+    "observed_at_utc": "2026-11-24T09:02:05.952645+00:00",
+    "whole_range_hash_independently_recomputed": false
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/config-20261124-01/trace-full-02.json",
+      "bytes": 9532,
+      "sha256": "2104d9ada70d6e305720a10efd31df475d6517289741ee2d5f332654a9918606"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/manager-trace-siem-live-20261124-02-collect-3bc00695/collect.json",
+      "bytes": 57174,
+      "sha256": "15a271df13cf8ca70c129c485840e37479a0c2186f867a03bb6cd678da167bbd"
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/siem-eve-live-collected-exact.json",
+      "bytes": 15887,
+      "sha256": "e268a409365ad8a686bf67a9054d71d8794fd8a432cee77e7cd3a4c40d9c9fc4"
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/siem-live-correlation.json",
+      "bytes": 13376,
+      "sha256": "607dd8a00b6d1689787cc47648fb1654b4bc6ffe37aa49433a7ec1632132ece3"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/manager-trace-siem-live-20261124-02/checkpoint.json",
+      "bytes": 6471,
+      "sha256": "7395e5a44ed266ce1e05794bf1864de0a9cbbe253deca79e5d0302033cbd2e67"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/manager-trace-siem-live-20261124-01/checkpoint.json",
+      "bytes": 4750,
+      "sha256": "42d7d04dd6e212b8844a9a41adf747d13615b98aa47c5e46f16c32275c56ff48"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/config-20261124-01/trace-full-01.json",
+      "bytes": 2825,
+      "sha256": "6354d2539cca3e4cf413eadef313b89099027a1f3b71edb9c59e439a4f8fa396"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/trace-indexer-dashboard-r02.py",
+      "bytes": 10929,
+      "sha256": "89121271cdd743c96ce3cc8f9589ae4aed878b1518784fa9805cbceb83620842"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/trace-manager-alerts-r02.py",
+      "bytes": 11509,
+      "sha256": "e0ff1ad6469d9b27f65b3ab28b5313ed78791665375a040151f42d348ad86e8b"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/guest-agent-step.py",
+      "bytes": 15800,
+      "sha256": "ff31f2127a7269334dc56db0bece582d7886d622cc133c76cee5d31d022dae35"
+    },
+    {
+      "path": "wazuh/rules/local_rules.xml",
+      "bytes": 3531,
+      "sha256": "0628f05f1d80b281febb96f56dd052ca73e4f5ecc2d5471f357f7b7980c8ae18"
+    },
+    {
+      "path": "suricata/rules/9039-lab-validation.rules",
+      "bytes": 698,
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/siem-capture-prerequisites.json",
+      "bytes": 2464,
+      "sha256": "51e4fad22a2da632350dc728b1dfddcb2ea5c0dd01161feefd9a4fd625d61335"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-pos-20261124-01/sensor.json",
+      "bytes": 39170,
+      "sha256": "1e4729d14c88312e6c9885517701dbc6c5c2a9d0f26530db38ca4939b63517af"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-pos-20261124-01/victim.json",
+      "bytes": 35066,
+      "sha256": "d7336cd8d51f9bdd39fd230399bed50d8f166bb31833b95cecd1e01a600bd8ae"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-pos-20261124-01/probe.json",
+      "bytes": 11462,
+      "sha256": "24af35927cd810ee52ea6b2315540162b6b82af48e4c4b33a568d46c536ba3a3"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-pos-20261124-01/supervisor.json",
+      "bytes": 6933,
+      "sha256": "f92236b8f8fefd4ff8f0d15627a52ee00d5c88b9f3660f40533d71a589fa0f47"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-pos-20261124-01/comparison.json",
+      "bytes": 13138,
+      "sha256": "c2195f9e8e57655e34b7e2b74fb266346af250c446756b09b0a46c9c33748960"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-neg-20261124-01/sensor.json",
+      "bytes": 39169,
+      "sha256": "db1ca88d352e30d839d41eea33854e3a39e7c7aa70a28b3b4eae67899fd5d529"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-neg-20261124-01/victim.json",
+      "bytes": 35066,
+      "sha256": "8ae09dd4276d8cc7ecf2f885147fde4117939d74866b1862d78c0009c9475e4e"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-neg-20261124-01/probe.json",
+      "bytes": 11462,
+      "sha256": "ed28444cc3810beabbf54b75261e02d6d84986ccd2eee11384bc3ea2ab2d0713"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-neg-20261124-01/supervisor.json",
+      "bytes": 6931,
+      "sha256": "1c190907c70184bbca1739498888a5dce0f40b4d8199f90aa0c9505e6a56fce9"
+    },
+    {
+      "path": "runtime/visibility-2026-11-24/siem-neg-20261124-01/comparison.json",
+      "bytes": 13119,
+      "sha256": "9d15177eff6ba057225691ca379a855b39cac2c1b93b7a6d5de956bbb9aa3749"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/agent-status-both-01/result.json",
+      "bytes": 717,
+      "sha256": "a342172dd069623e1affa6d5c9b9a287a558e19153ef2eaaf5eb56e5de2423ef"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/agent-sensor-apply-01/result.json",
+      "bytes": 21537,
+      "sha256": "366c381d28f753ba2189bd1b0172120097f02b46221e79fad4fe0544725a8823"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/agent-victim-apply-01/result.json",
+      "bytes": 14704,
+      "sha256": "a70d1b230edbed20e724ae2ebac43c10d4d7695f8df7e5e5bccbdcc2edf1bdca"
+    },
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/agent-status-final-01/result.json",
+      "bytes": 717,
+      "sha256": "9bf71ae68cc8497dfca3dea0c3bb4801db43fbbd31f313b4f20934c3276dafed"
+    }
+  ],
+  "limitations": [
+    "One harmless canary only; no investigation, tuning, all-scenario or release completion claim.",
+    "Agent Active is observed in two dated API snapshots, not a continuous/future-health claim.",
+    "Only new future EVE was collected; earlier EV-SURI-002 events were not replayed.",
+    "Only selected LF lines exported; foreign EVE/Manager lines, secrets and client keys excluded.",
+    "Capture prerequisite is historical VALIDATION admission, not proof of current restored WEB mode."
+  ],
+  "publication_checks": {
+    "four_original_pcaps_full_parser_capture_supervisor_verified": true,
+    "same_exact_eve_manager_indexer_dashboard_bytes": true,
+    "flow_comparison_no_float": true,
+    "source_hashes_verified": true
+  },
+  "agent_status_final_observed_at_utc": "2026-11-24T09:13:58.717490+00:00",
+  "agents_final_snapshot": [
+    {
+      "version": "Wazuh v4.14.7",
+      "name": "soc-sensor",
+      "id": "001",
+      "status": "active",
+      "ip": "10.77.10.20"
+    },
+    {
+      "version": "Wazuh v4.14.7",
+      "name": "soc-victim",
+      "id": "002",
+      "status": "active",
+      "ip": "10.77.30.20"
+    }
+  ]
+}

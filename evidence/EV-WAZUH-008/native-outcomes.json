@@ -1,0 +1,107 @@
+{
+  "result": "FAIL",
+  "scope": "PRESERVED_FIRST_NATIVE_ATTEMPTS_NOT_RUNTIME_AUTH_OR_DEPLOYMENT",
+  "input_data_provenance": "SYNTHETIC",
+  "native_execution": "ACTUALLY_MEASURED",
+  "runs": [
+    {
+      "run_id": "20261125-auth01",
+      "result": "BLOCKED",
+      "started_at": "2026-11-25T14:55:57.535916+00:00",
+      "completed_at": "2026-11-25T14:56:04.059932+00:00",
+      "clone_started": false,
+      "clone_error": "CLONE_SECURITY_OR_RESTART_DIFFERS",
+      "worker_error": null,
+      "original_configuration_exit": null,
+      "derived_configuration_exit": null,
+      "reported_cases": [],
+      "production_identity_preserved": true,
+      "owned_clone_absence_verified": true
+    },
+    {
+      "run_id": "20261125-auth02",
+      "result": "BLOCKED",
+      "started_at": "2026-11-25T14:57:55.215539+00:00",
+      "completed_at": "2026-11-25T14:58:03.083679+00:00",
+      "clone_started": true,
+      "clone_error": "WORKER_CHILD_CLEANUP_NOT_VERIFIED",
+      "worker_error": "NATIVE_COMMAND_INCOMPLETE",
+      "original_configuration_exit": 1,
+      "derived_configuration_exit": null,
+      "reported_cases": [],
+      "production_identity_preserved": true,
+      "owned_clone_absence_verified": true
+    },
+    {
+      "run_id": "20261126-auth03",
+      "result": "FAIL",
+      "started_at": "2026-11-25T15:01:18.680016+00:00",
+      "completed_at": "2026-11-25T15:04:22.057134+00:00",
+      "clone_started": true,
+      "clone_error": null,
+      "worker_error": null,
+      "original_configuration_exit": 0,
+      "derived_configuration_exit": 0,
+      "reported_cases": [
+        {
+          "case_id": "syn-volume-only",
+          "result": "PASS",
+          "error": null
+        },
+        {
+          "case_id": "post-volume-only",
+          "result": "PASS",
+          "error": null
+        },
+        {
+          "case_id": "unknown-sid-only",
+          "result": "PASS",
+          "error": null
+        },
+        {
+          "case_id": "host-failure-only",
+          "result": "PASS",
+          "error": null
+        },
+        {
+          "case_id": "host-success-only",
+          "result": "PASS",
+          "error": null
+        },
+        {
+          "case_id": "syn-then-failure",
+          "result": "FAIL",
+          "error": "CUSTOM_VOLUME_RULE_AUTOMATIC_MITRE_PRESENT"
+        },
+        {
+          "case_id": "syn-then-success",
+          "result": "FAIL",
+          "error": "CUSTOM_VOLUME_RULE_AUTOMATIC_MITRE_PRESENT"
+        },
+        {
+          "case_id": "syn-failure-success",
+          "result": "FAIL",
+          "error": "CUSTOM_VOLUME_RULE_AUTOMATIC_MITRE_PRESENT"
+        },
+        {
+          "case_id": "post-then-success",
+          "result": "FAIL",
+          "error": "CUSTOM_VOLUME_RULE_AUTOMATIC_MITRE_PRESENT"
+        },
+        {
+          "case_id": "three-failures-then-success",
+          "result": "PASS",
+          "error": null
+        },
+        {
+          "case_id": "success-then-syn",
+          "result": "PASS",
+          "error": null
+        }
+      ],
+      "production_identity_preserved": true,
+      "owned_clone_absence_verified": true
+    }
+  ],
+  "global_gates": "BLOCKED"
+}

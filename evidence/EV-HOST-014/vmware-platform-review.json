@@ -1,0 +1,233 @@
+{
+  "evidence_id": "EV-HOST-014",
+  "observed_at": "2026-11-24T09:52:07.994060+09:00",
+  "data_provenance": "RUNTIME",
+  "scope": "User platform decision and read-only VMware asset/config discovery",
+  "result": "PASS",
+  "profile": {
+    "observed_at": "2026-11-24T09:43:22.865814+09:00",
+    "scope": "Read-only running list and four explicitly authorized VMX metadata whitelists; no runtime/network/VM state changes",
+    "vmrun_exit_code": 0,
+    "running_vm_count": 5,
+    "out_of_scope_running_roles": [
+      "soc-siem"
+    ],
+    "targets": {
+      "soc-gateway": {
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-gateway\\soc-gateway.vmx",
+        "vmx_sha256": "ca0501efad592ebe79d841abbc98fc4e90d23611637767fbfa604fd80b567920",
+        "running_observed": true,
+        "selected_settings": {
+          "virtualHW.version": "21",
+          "displayName": "soc-gateway",
+          "guestOS": "ubuntu-64",
+          "numvcpus": "2",
+          "memsize": "4096",
+          "ethernet0.connectionType": "nat",
+          "ethernet0.addressType": "generated",
+          "ethernet0.virtualDev": "e1000",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:1F:DF:3C",
+          "ethernet1.connectionType": "pvn",
+          "ethernet1.addressType": "generated",
+          "ethernet1.virtualDev": "e1000",
+          "ethernet1.present": "TRUE",
+          "ethernet1.generatedAddress": "00:0C:29:1F:DF:46"
+        },
+        "guest_os_runtime": "NOT VERIFIED; vmx guestOS is a configuration label"
+      },
+      "soc-victim": {
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-victim\\soc-victim.vmx",
+        "vmx_sha256": "fd5c19f3af0848b3073d8a05f4eaf1ed29afef1164734e79b23e7efb88f10c4c",
+        "running_observed": true,
+        "selected_settings": {
+          "virtualHW.version": "21",
+          "displayName": "soc-victim",
+          "guestOS": "ubuntu-64",
+          "numvcpus": "2",
+          "memsize": "4096",
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.addressType": "generated",
+          "ethernet0.virtualDev": "e1000",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:92:FA:65"
+        },
+        "guest_os_runtime": "NOT VERIFIED; vmx guestOS is a configuration label"
+      },
+      "soc-sensor": {
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-sensor\\soc-sensor.vmx",
+        "vmx_sha256": "6cc537a7b75b1d6a637d2014958c57dacec43dd882efe758056027f84bb0e89b",
+        "running_observed": true,
+        "selected_settings": {
+          "virtualHW.version": "21",
+          "displayName": "soc-sensor",
+          "guestOS": "ubuntu-64",
+          "numvcpus": "2",
+          "memsize": "4096",
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.addressType": "generated",
+          "ethernet0.virtualDev": "e1000",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:20:2A:A3",
+          "ethernet1.connectionType": "pvn",
+          "ethernet1.addressType": "generated",
+          "ethernet1.virtualDev": "e1000",
+          "ethernet1.present": "TRUE",
+          "ethernet1.generatedAddress": "00:0c:29:20:2a:ad",
+          "ethernet2.connectionType": "pvn",
+          "ethernet2.addressType": "generated",
+          "ethernet2.virtualDev": "e1000",
+          "ethernet2.present": "TRUE",
+          "ethernet2.generatedAddress": "00:0c:29:20:2a:b7"
+        },
+        "guest_os_runtime": "NOT VERIFIED; vmx guestOS is a configuration label"
+      },
+      "soc-attacker": {
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-attacker\\soc-attacker.vmx",
+        "vmx_sha256": "4207d77340d6c429b2646b8090d71cc03f6a72c98ef6dfbbcda310c098e2581a",
+        "running_observed": true,
+        "selected_settings": {
+          "virtualHW.version": "21",
+          "displayName": "soc-attacker",
+          "guestOS": "ubuntu-64",
+          "numvcpus": "2",
+          "memsize": "4096",
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.addressType": "generated",
+          "ethernet0.virtualDev": "e1000",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:56:F4:4E"
+        },
+        "guest_os_runtime": "NOT VERIFIED; vmx guestOS is a configuration label"
+      }
+    },
+    "configuration_changes": [],
+    "capture_visibility": "NOT VERIFIED",
+    "HyperV_resume_executed": false
+  },
+  "private_segments": {
+    "observed_at": "2026-11-24T09:44:04.449833+09:00",
+    "scope": "Exact existing private virtual network identifiers only; no VMnet editor or settings change",
+    "targets": {
+      "soc-gateway": {
+        "vmx_sha256": "ca0501efad592ebe79d841abbc98fc4e90d23611637767fbfa604fd80b567920",
+        "selected_segment_settings": {
+          "ethernet0.connectionType": "nat",
+          "ethernet0.present": "TRUE",
+          "ethernet1.connectionType": "pvn",
+          "ethernet1.present": "TRUE",
+          "ethernet1.pvnID": "52 b9 88 de 20 08 a5 4b-37 3e bd 29 a3 2f d2 a4"
+        }
+      },
+      "soc-victim": {
+        "vmx_sha256": "fd5c19f3af0848b3073d8a05f4eaf1ed29afef1164734e79b23e7efb88f10c4c",
+        "selected_segment_settings": {
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.present": "TRUE",
+          "ethernet0.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f"
+        }
+      },
+      "soc-sensor": {
+        "vmx_sha256": "6cc537a7b75b1d6a637d2014958c57dacec43dd882efe758056027f84bb0e89b",
+        "selected_segment_settings": {
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.present": "TRUE",
+          "ethernet0.pvnID": "52 b9 88 de 20 08 a5 4b-37 3e bd 29 a3 2f d2 a4",
+          "ethernet1.connectionType": "pvn",
+          "ethernet1.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b",
+          "ethernet1.present": "TRUE",
+          "ethernet2.connectionType": "pvn",
+          "ethernet2.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f",
+          "ethernet2.present": "TRUE"
+        }
+      },
+      "soc-attacker": {
+        "vmx_sha256": "4207d77340d6c429b2646b8090d71cc03f6a72c98ef6dfbbcda310c098e2581a",
+        "selected_segment_settings": {
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.present": "TRUE",
+          "ethernet0.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b"
+        }
+      }
+    }
+  },
+  "installed_version": {
+    "observed_at": "2026-11-24T09:44:04.4641383+09:00",
+    "path": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmware.exe",
+    "product_version": "17.5.2 build-23775571",
+    "file_version": "17.5.2 build-23775571",
+    "scope": "Installed executable metadata; no update or execution"
+  },
+  "tools_ip_responses": {
+    "soc-gateway": {
+      "observed_at": "2026-11-24T09:47:51.528677+09:00",
+      "exit_code": 0,
+      "tools_reported_ip": "192.168.111.140",
+      "query_result": "PASS",
+      "note": "VMware Tools response; not packet connectivity or approved address baseline proof"
+    },
+    "soc-victim": {
+      "observed_at": "2026-11-24T09:47:51.505487+09:00",
+      "exit_code": 0,
+      "tools_reported_ip": "10.77.30.100",
+      "query_result": "PASS",
+      "note": "VMware Tools response; not packet connectivity or approved address baseline proof"
+    },
+    "soc-sensor": {
+      "observed_at": "2026-11-24T09:47:51.485622+09:00",
+      "exit_code": 0,
+      "tools_reported_ip": "10.77.10.20",
+      "query_result": "PASS",
+      "note": "VMware Tools response; not packet connectivity or approved address baseline proof"
+    },
+    "soc-attacker": {
+      "observed_at": "2026-11-24T09:47:51.485727+09:00",
+      "exit_code": 0,
+      "tools_reported_ip": "10.77.20.50",
+      "query_result": "PASS",
+      "note": "VMware Tools response; not packet connectivity or approved address baseline proof"
+    }
+  },
+  "segment_groups": {
+    "management_role": "52 b9 88 de 20 08 a5 4b-37 3e bd 29 a3 2f d2 a4",
+    "attack_role": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b",
+    "victim_role": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f"
+  },
+  "configuration_changed": false,
+  "HyperV_Start_Save_executed": false,
+  "current_platform": "VMware Workstation Pro per ADR-013",
+  "gate_results": {
+    "asset_discovery": "PASS",
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED"
+  },
+  "limitations": [
+    "guestOS config labels are not installed guest versions",
+    "VMware Tools IP responses are not packet connectivity proof",
+    "Sensor routing and firewall observations from EV-NET-002 require fresh guest verification",
+    "Passive unrelated victim unicast delivery not tested; canonical fixed IP difference unresolved"
+  ],
+  "sources": [
+    {
+      "path": "runtime/vmware-transition-2026-11-24/current-vmware-profile.json",
+      "sha256": "5bc6ef85d2437bb1d13bb8fbbedf57d8d8b60f528ad555443ca94704ee41c14c",
+      "local_only": true
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/private-network-segments.json",
+      "sha256": "856413fb410aca01157c8f3dbb6aff756153e0a954ff75207050496699d45f92",
+      "local_only": true
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/installed-version.json",
+      "sha256": "f3beb13a1817d8157cf02983cdec2c957503088105e0592afc5c75147b2e57ca",
+      "local_only": true
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/tools-ip-observation.json",
+      "sha256": "671cb97e449f240ba316f0a532508746d9d28cf7769f85c62aad199f2b618fc6",
+      "local_only": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "FAILED_ATTEMPTS_RETAINED_SEPARATELY_NOT_REWRITTEN",
+  "data_provenance": "RUNTIME",
+  "attempts": [
+    {
+      "result": "BLOCKED",
+      "scope": "CANDIDATE_CONFIG_CHECK_NOT_STARTED",
+      "private_report_sha256": "868b30078cefe9280c7be6f338d63da4ba560ac099ad01d431216bf85c7d481b",
+      "cause": "Docker absent-container inspect stdout contained one LF; corrected parser requires whitespace-only stdout plus exact named absence error"
+    },
+    {
+      "result": "BLOCKED",
+      "scope": "FIRST_TUNING_APPLY_AND_INCOMPLETE_ROLLBACK",
+      "private_report_sha256": "c79a2f99515d2782cfc0df7d59437805607f1705bd516cf7ddc884302b4f8f17",
+      "cause": "Owned restart atomically replaced client.keys inode2168972->100127 with identical contents and permissions; source bytes rolled back before strict inode guard blocked rollback restart",
+      "loaded_rules_before_r05_recovery": "NOT VERIFIED",
+      "r05_recovery": "Fresh native-T and one successful owned restart; only post-restart client.keys inode exception"
+    },
+    {
+      "result": "FAIL",
+      "scope": "STDOUT_ONLY_NATIVE_LOGTEST_OBSERVER",
+      "private_report_sha256": "a3e009703924f6e0b351d20502c603bf0362154ed1525fd21fa3dedbef195956",
+      "cause": "Actual native logtest Phase2/3 and Unit test OK are on stderr; original native commands all exited0",
+      "independent_stream_review_sha256": "1ac367a4eb7110b89b1fd611d2100f62d7ef4d8da5e92eeef9db9721a2d15b32"
+    }
+  ],
+  "raw_failures_and_private_recovery_material_preserved": true,
+  "global_gates": "BLOCKED"
+}

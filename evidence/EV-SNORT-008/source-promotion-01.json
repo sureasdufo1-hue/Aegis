@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "changes": [
+    {
+      "path": "snort/config/snort.lua",
+      "before_sha256": "1705dfabe35b49848dbb179ea91e91d1eebc010cff20952239b009c8c0cc748f",
+      "after_sha256": "fe462391de116b99f74bc7a9426e1cef4a2113d56e19228602bba1880a95cbd8",
+      "exact_tested_bytes": true
+    },
+    {
+      "path": "snort/rules/9100-local.rules",
+      "before_sha256": "007aa03e29258565a75119e4a90ba62a3908bbd066506a42b558900e5c488524",
+      "after_sha256": "d2eaee5d106c75cf78a47385104bb8404a9e22ea500971b1ae50cc6df1eb2117",
+      "exact_tested_bytes": true
+    },
+    {
+      "path": "tests/test_snort3_source_syntax_contract.py",
+      "before_sha256": "e51fa109a06a606df2b7c6c81eaeccce1a7acbc1a392aa5e8fc30118fec82027",
+      "after_sha256": "c5042aa694994c964204a00e64cc4df85031759e2a9d7aa37a13bbd433d4d103"
+    }
+  ],
+  "native_source": "validation-04-candidate-r03.json",
+  "runtime_deployment_or_production_actions": 0,
+  "canonical_default_rule_directory_still_not_installed": true,
+  "validation_override": "ONLYRULE_PATH_IPS_INCLUDE_AND_PATHVARIABLE_AS_RECORDED_IN_NATIVE_ARGV"
+}

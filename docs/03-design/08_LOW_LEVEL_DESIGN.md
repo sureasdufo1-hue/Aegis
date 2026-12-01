@@ -1,4 +1,9 @@
 # 08_LOW_LEVEL_DESIGN
+
+> **공통 이벤트 계약 대체 (2026-11-25):** [승인 ADR-017 A안](../02-architecture/ADR-017-UNIFIED-EVENT-CONTRACT.md)은8domain·UUIDv4 trace·JSON 정수 severity1~10·category 배열·추가 필드 거부를 확정했다. 아래 날짜형/축약 trace와 문자 등급 등 상충 예시는 역사로 보존한다. 새 strict 공통 구현은 `analyzer/unified_event.py`이며 source 값·score·outcome을 기본값으로 생성하지 않는다. 계약 승인/코드·mapping 준비는 기능·운영 PASS가 아니다.
+
+> **Platform supersession (2026-11-24):** [ADR-013](../02-architecture/ADR-013-VMWARE-WORKSTATION-PLATFORM.md) replaces the Hyper-V-specific implementation with existing VMware Workstation assets. Discover actual VMX/NIC/MAC/private segment mappings; do not reuse Hyper-V object IDs or treat guest promiscuous mode as verified traffic delivery. Existing version pins, passive role and gate dependencies remain.
+> **시각 계약 대체 (2026-11-25):** [승인 ADR-016](../02-architecture/ADR-016-TIMESTAMP-AUTHORITY.md)은 원천 발생·producer 생성·adapter 수신·색인 응답 관측을 분리한다. 아래 timestamp 기본값·mapping·시간 조건의 좁은 정합화는 새 구현·실측 PASS를 뜻하지 않는다.
 # AegisAI — 통합 시스템 상세설계서 (LLD)
 
 ---
@@ -418,27 +423,30 @@ AegisAI 플랫폼의 10대 핵심 RESTful API 패밀리:
 모든 내부 모듈 간 교환되는 이벤트는 `05_SECURITY_EVENT_SCHEMA`의 Pydantic v2 데이터 클래스로 구현된다.
 
 ```python
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field, StrictInt
 from typing import Optional, Dict, Any, List
-from datetime import datetime
 
 class ECSEvent(BaseModel):
     action: str
     category: List[str]
     domain: str
-    kind: str = "alert"
-    severity: int = 1
+    kind: str  # 명시 producer 분류; alert 기본값 없음
+    severity: StrictInt = Field(ge=1, le=10)  # ADR-017의 명시 수치; 기본값 없음
+    created: Optional[AwareDatetime] = None  # producer가 실제 제공한 생성 시각만
+    ingested: AwareDatetime  # adapter가 입력을 수신할 때 한 번 실제 관측한 UTC
 
 class UnifiedSecurityEvent(BaseModel):
-    timestamp: datetime = Field(default_factory=datetime.utcnow, alias="@timestamp")
+    timestamp: AwareDatetime = Field(alias="@timestamp")  # 검증된 원천 발생 시각; 현재시각 대체 금지
     ecs_version: str = "8.11.0"
     event: ECSEvent
     source: Optional[Dict[str, Any]] = None
     destination: Optional[Dict[str, Any]] = None
     aegis: Dict[str, Any]  # Custom extensions (ai, evidence, policy, trace_id)
     class Config:
-        extra = "allow"
+        extra = "forbid"
 ```
+
+이 시각 예시는 [ADR-016](../02-architecture/ADR-016-TIMESTAMP-AUTHORITY.md)의 producer 구분을 따른다. adapter는 원천 offset을 검증하고 UTC로 변환한다. `event.created`의 실제 원천 값이 없으면 직렬화에서 제외하며 현재시각이나 `@timestamp`를 복사하지 않는다. `event.ingested`는 실제 수신 관측 없이 생성하지 않는다. [ADR-017](../02-architecture/ADR-017-UNIFIED-EVENT-CONTRACT.md)의8domain/UUIDv4·nested strict·원문 비노출·복사 재검증은 실제 공통 모델에서 강제하며 위 축약 예시가 전체 최종 모델이나 실제 저장 인수를 대신하지 않는다.
 
 ---
 
@@ -456,7 +464,8 @@ class UnifiedSecurityEvent(BaseModel):
 # 18. Parser Specification
 
 `SuricataEVEParser` 상세 매핑 알고리즘:
-- `timestamp` ➔ `@timestamp` (ISO 8601 UTC 변환)
+- `timestamp` ➔ `@timestamp` (검증된 원천 발생 시각의 ISO 8601 UTC 변환; 누락/불명 offset/충돌 거부, 현재시각·현재연도 대체 금지)
+- [ADR-016](../02-architecture/ADR-016-TIMESTAMP-AUTHORITY.md): 실제 producer 생성 값만 `event.created`로 보존하고, adapter의 실제 수신 관측을 별도 `event.ingested`로 기록한다. ONLINE은 실제 수신과 원천 발생의 ±600초 조건을 적용하고, trusted caller가 명시한 OFFLINE_REPLAY는 역사 시각을 유지하며 그 온라인 창으로 거부하지 않는다. 모드는 writer context/receipt에 보존한다. 색인 응답 시각·index/document ID는 별도 receipt이며 `@timestamp`를 덮어쓰지 않는다.
 - `src_ip` ➔ `source.ip`, `src_port` ➔ `source.port`
 - `dest_ip` ➔ `destination.ip`, `dest_port` ➔ `destination.port`
 - `proto` ➔ `network.transport`
@@ -464,6 +473,7 @@ class UnifiedSecurityEvent(BaseModel):
 - `alert.severity` ➔ `event.severity` (Suricata 1~4 등급을 ECS 1~10 스케일로 정규화)
 - `payload_printable` ➔ `aegis.evidence.payload_snippet` (마스킹 적용)
 - 원시 JSON 전문 ➔ `event.original`에 불변 보존
+- [승인 ADR-015](../02-architecture/ADR-015-RAW-EVENT-REFERENCE.md): `aegis.raw_event_ref`는 framing을 포함한 입력 record SHA256의 keyword 문자열이다. 위치/FD·보관 사본·별도 upstream/PCAP 정보는 기존 evidence manifest의 digest key에 연결한다. 객체를 wire 필드로 넣지 않으며, 같은 bytes의 복수 관측은 보존한다.
 
 ---
 
@@ -518,13 +528,13 @@ Elasticsearch 8.11 환경 내 4대 논리 Data Stream의 구성 사양:
 
 `05_SECURITY_EVENT_SCHEMA`를 충족하는 핵심 필드 타입 상세 매핑 정의:
 - `@timestamp`: `date` (ISO 8601 strict_date_optional_time)
-- `event.action`, `event.domain`, `event.kind`: `keyword` (집계 및 필터링 최적화)
-- `event.severity`: `long` (1~10 수치 범위)
+- `event.action`, `event.domain`, `event.kind`: `keyword` (domain은 ADR-017의8개); `event.category`는 keyword의 JSON 문자열 배열
+- `event.severity`: `long` (ADR-017의 JSON 정수1~10; source 수치/명시 profile만, 누락 기본값 금지)
 - `source.ip`, `destination.ip`: `ip` (CIDR 마스크 질의 지원)
 - `source.port`, `destination.port`: `long`
 - `rule.name`, `rule.id`: `keyword`
 - `message`: `text` (형태소 분석 검색) + `message.keyword` (완전 일치)
-- `event.original`: `keyword` (색인 비활성화 `index: false`, 원시 증적 보존)
+- `event.original`: `keyword` (`index: false`, `doc_values: false`, 원시 증적 보존; raw export는 별도 인가)
 - `aegis.evidence.pcap_sha256`: `keyword`
 - `aegis.ai.analysis.confidence_score`: `float` (0.0 ~ 100.0)
 - `aegis.rag.embedding`: `dense_vector` (dims: 1024, index: true, similarity: cosine)

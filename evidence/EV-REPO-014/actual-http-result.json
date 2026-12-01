@@ -1,0 +1,850 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_IN_PROCESS_ASGI_PC_APIS_ONLY",
+  "started_at_utc": "2026-11-24T20:19:21.593046+00:00",
+  "product_source": {
+    "app_sha256": "da1fe56e5eaec82bf7120fece87f36cbe687a5c8a6977f3866651b07a11e1fcd",
+    "engine_sha256": "93aa68d9dfe06b04546407acde1f259f946ad21d65ca75c5e22d3f6b8acb492a"
+  },
+  "HTTP_cases": [
+    {
+      "name": "syn-negative-sensor.pcap:forward",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45520,
+        "dest_port": 22
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        3
+      ],
+      "download_status": 200,
+      "download_bytes": 176,
+      "download_sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:reverse",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "src_ip": "10.77.30.20",
+        "dest_ip": "10.77.20.20",
+        "protocol": "TCP",
+        "src_port": 22,
+        "dest_port": 45520
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        2
+      ],
+      "download_status": 200,
+      "download_bytes": 100,
+      "download_sha256": "41740c6f445a6fe733653fa9ad11162ca580b26dc5bf6be148feeb864c1dbed7",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:bidirectional",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45520,
+        "dest_port": 22,
+        "bidirectional": true
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        2,
+        3
+      ],
+      "download_status": 200,
+      "download_bytes": 252,
+      "download_sha256": "d8b024c61a7adeda72876b17eb346907ed6bb98ebae8eaf182600b876cc3c716",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:missing-ip",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "src_ip": "10.77.20.254",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45520,
+        "dest_port": 22
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:protocol-no-match",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "protocol": "UDP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:destination-port-22",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "dest_port": 22,
+        "protocol": "TCP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        3
+      ],
+      "download_status": 200,
+      "download_bytes": 176,
+      "download_sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:destination-port-80",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "dest_port": 80,
+        "protocol": "TCP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        4,
+        6
+      ],
+      "download_status": 200,
+      "download_bytes": 176,
+      "download_sha256": "376606f00fde5fe41d42e9c6f087eb6a8ba611bcea41b75adaf1906ee7b3b8c6",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:destination-port-443",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "dest_port": 443,
+        "protocol": "TCP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "syn-negative-sensor.pcap:missing-port",
+      "input": {
+        "filename": "syn-negative-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45520,
+        "dest_port": 65534
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:forward",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45530,
+        "dest_port": 22
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        3
+      ],
+      "download_status": 200,
+      "download_bytes": 176,
+      "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:reverse",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "src_ip": "10.77.30.20",
+        "dest_ip": "10.77.20.20",
+        "protocol": "TCP",
+        "src_port": 22,
+        "dest_port": 45530
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        2
+      ],
+      "download_status": 200,
+      "download_bytes": 100,
+      "download_sha256": "ce324274c0b527e53acc5800ea502f89ae5371502df75589528358f3dd18dd37",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:bidirectional",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45530,
+        "dest_port": 22,
+        "bidirectional": true
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        2,
+        3
+      ],
+      "download_status": 200,
+      "download_bytes": 252,
+      "download_sha256": "4d33884e83cf051d9a78beb51e5ff262c608f27e70757199bd2cb115d901b770",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:missing-ip",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "src_ip": "10.77.20.254",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45530,
+        "dest_port": 22
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:protocol-no-match",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "protocol": "UDP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:destination-port-22",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "dest_port": 22,
+        "protocol": "TCP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        3
+      ],
+      "download_status": 200,
+      "download_bytes": 176,
+      "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:destination-port-80",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "dest_port": 80,
+        "protocol": "TCP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        4,
+        6
+      ],
+      "download_status": 200,
+      "download_bytes": 176,
+      "download_sha256": "24f54e876b8c5b2456a9150b1e2f8a89d6323cb96b73d483997c9adff5a29b1c",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:destination-port-443",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "dest_port": 443,
+        "protocol": "TCP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        7
+      ],
+      "download_status": 200,
+      "download_bytes": 100,
+      "download_sha256": "aa809abced837992bfcf89e031f9e4214a3efb9dd212d3137ec056e568a9522c",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "syn-positive-sensor.pcap:missing-port",
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "TCP",
+        "src_port": 45530,
+        "dest_port": 65534
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "diagnostic-sensor.pcap:forward",
+      "input": {
+        "filename": "diagnostic-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "ICMP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        3,
+        5
+      ],
+      "download_status": 200,
+      "download_bytes": 390,
+      "download_sha256": "1282b09aafdba60e438c002cad27a0cdd54d44bda7aefe7b8087fed48ce6f428",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "diagnostic-sensor.pcap:reverse",
+      "input": {
+        "filename": "diagnostic-sensor.pcap",
+        "src_ip": "10.77.30.20",
+        "dest_ip": "10.77.20.20",
+        "protocol": "ICMP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        2,
+        4,
+        6
+      ],
+      "download_status": 200,
+      "download_bytes": 390,
+      "download_sha256": "dfd772b2e7b1c8396dce5a1605fb7636b998658a6dcafa34c7cfc93823777074",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "diagnostic-sensor.pcap:bidirectional",
+      "input": {
+        "filename": "diagnostic-sensor.pcap",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "protocol": "ICMP",
+        "bidirectional": true
+      },
+      "status": 200,
+      "expected_source_frame_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "download_status": 200,
+      "download_bytes": 756,
+      "download_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+      "header_record_timestamp_bytes_exact": true
+    },
+    {
+      "name": "diagnostic-sensor.pcap:missing-ip",
+      "input": {
+        "filename": "diagnostic-sensor.pcap",
+        "src_ip": "10.77.20.254",
+        "dest_ip": "10.77.30.20",
+        "protocol": "ICMP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    },
+    {
+      "name": "diagnostic-sensor.pcap:protocol-no-match",
+      "input": {
+        "filename": "diagnostic-sensor.pcap",
+        "protocol": "UDP"
+      },
+      "status": 200,
+      "expected_source_frame_indices": [],
+      "no_fallback": true
+    }
+  ],
+  "request_boundary_cases": [
+    {
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "start_time": "2000-01-01T00:00:00Z",
+        "end_time": "2000-01-01T00:00:00Z"
+      },
+      "status": 422,
+      "original_capture_reads": 0
+    },
+    {
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "unexpected_filter": "x"
+      },
+      "status": 422,
+      "original_capture_reads": 0
+    },
+    {
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "dest_port": 22.0
+      },
+      "status": 422,
+      "original_capture_reads": 0
+    },
+    {
+      "input": {
+        "filename": "diagnostic-sensor.pcap",
+        "protocol": true
+      },
+      "status": 422,
+      "original_capture_reads": 0
+    },
+    {
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "bidirectional": 1
+      },
+      "status": 422,
+      "original_capture_reads": 0
+    },
+    {
+      "input": {
+        "dest_port": 22,
+        "port": 80
+      },
+      "status": 400,
+      "original_capture_reads": 0
+    },
+    {
+      "input": {
+        "protocol": "TCP",
+        "proto": "UDP"
+      },
+      "status": 400,
+      "original_capture_reads": 0
+    },
+    {
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "port": 65534,
+        "proto": "UDP"
+      },
+      "status": 200,
+      "no_match": true,
+      "aliases_retained": true
+    },
+    {
+      "input": {
+        "filename": "syn-positive-sensor.pcap",
+        "port": 22,
+        "proto": 6
+      },
+      "status": 200,
+      "aliases_retained": true,
+      "source_frame_indices": [
+        1,
+        3
+      ],
+      "download_status": 200,
+      "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e"
+    }
+  ],
+  "original_downloads": [
+    {
+      "filename": "syn-negative-sensor.pcap",
+      "status": 200,
+      "bytes": 480,
+      "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e"
+    },
+    {
+      "filename": "syn-negative-victim.pcap",
+      "status": 200,
+      "bytes": 328,
+      "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13"
+    },
+    {
+      "filename": "syn-positive-sensor.pcap",
+      "status": 200,
+      "bytes": 632,
+      "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76"
+    },
+    {
+      "filename": "syn-positive-victim.pcap",
+      "status": 200,
+      "bytes": 404,
+      "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1"
+    },
+    {
+      "filename": "diagnostic-sensor.pcap",
+      "status": 200,
+      "bytes": 756,
+      "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107"
+    },
+    {
+      "filename": "diagnostic-victim.pcap",
+      "status": 200,
+      "bytes": 390,
+      "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819"
+    }
+  ],
+  "model_calls": 0,
+  "actual_UI_TLS_auth_SIEM_or_VM_acceptance": "NOT VERIFIED",
+  "time_window_feature": "Not implemented; unsupported keys must yield actual request-validation error",
+  "Lab_or_external_network_nativeIDS_capture_replay_VM_or_models": 0,
+  "global_gates": "BLOCKED",
+  "accepted_scope": "The above actual in-process PCAP ASGI/HTTP requests only",
+  "complete_dashboard_deployment_UI_realSIEM_auth_model": "NOT VERIFIED",
+  "original_and_source_SHA_equal": true,
+  "owned_selfpipe_sockets_closed": true,
+  "ended_at_utc": "2026-11-24T20:19:22.574012+00:00",
+  "conditional_selfpipe_audit": {
+    "scope": "CONDITIONAL_PINNED_CODE_OBJECT_SELFPIPE_LOOPBACK_ONLY_PYTHON_AUDIT",
+    "pair_limit": 4,
+    "attempted_pairs": 1,
+    "verified_pairs": [
+      {
+        "pair": 1,
+        "accepted_fd": 696,
+        "client_fd": 680,
+        "accepted_object_id": 2086284633584,
+        "client_object_id": 2086284631568,
+        "listener_fd_before_close": 676,
+        "listener_now_closed": true,
+        "server_local": [
+          "127.0.0.1",
+          54108
+        ],
+        "server_peer": [
+          "127.0.0.1",
+          54109
+        ],
+        "client_local": [
+          "127.0.0.1",
+          54109
+        ],
+        "client_peer": [
+          "127.0.0.1",
+          54108
+        ],
+        "same_peer_tuple_authenticated": true
+      }
+    ],
+    "actual_events": [
+      {
+        "event": "socket.__new__",
+        "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+        "pair": 1,
+        "role": "listener",
+        "fresh_object_id": 2086284147440,
+        "fallback_line": 613
+      },
+      {
+        "event": "socket.bind",
+        "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+        "pair": 1,
+        "object_id": 2086284147440,
+        "fresh_fd": 676,
+        "requested_address": [
+          "127.0.0.1",
+          0
+        ],
+        "fresh_basis": "Exact pinned constructor with fileno=None, this object/frame and first bind step",
+        "actual_frames": [
+          {
+            "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r04-prep-01\\selfpipe_audit_r04.py",
+            "function": "_bind",
+            "lineno": 179,
+            "code_marshal_sha256": "8df605261813c1aa04442816077875b32e9fdc18f599a82ca71edca22deb8756"
+          },
+          {
+            "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r04-prep-01\\selfpipe_audit_r04.py",
+            "function": "audit",
+            "lineno": 345,
+            "code_marshal_sha256": "30618f00baf32ef4f8ffcd6ddc74c355d5a52afe6083b902fd0a0a2a16f7b38a"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\socket.py",
+            "function": "_fallback_socketpair",
+            "lineno": 615,
+            "code_marshal_sha256": "091e0afbf455d6d9267c36530db35c9e61243592d572bc6e2bd5057c8512093a"
+          },
+          {
+            "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r04-prep-01\\selfpipe_audit_r04.py",
+            "function": "guarded_socketpair",
+            "lineno": 312,
+            "code_marshal_sha256": "b23313293c749604a91f5bc0da23d7da26238d5aec960b984876473b88339dec"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+            "function": "_make_self_pipe",
+            "lineno": 785,
+            "code_marshal_sha256": "e1a22421633ff3c7b175a9d6740fa2b6532a86a837932bae3f44a6af4016bb6a"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+            "function": "__init__",
+            "lineno": 639,
+            "code_marshal_sha256": "fd59e639ddc433d410849e4f5d45557e38d6ef924ab0269a0d670ccd6ac29609"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\windows_events.py",
+            "function": "__init__",
+            "lineno": 316,
+            "code_marshal_sha256": "68ed6e367e9d9a2afba1e4fcde76f49e1d77d71fcb3887b7abd6fe879e494c5a"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+            "function": "new_event_loop",
+            "lineno": 737,
+            "code_marshal_sha256": "569b19ebb0f1ab14e8aec7ebddaea875462d9b98aeef0e64db9f6a8efaed36a2"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+            "function": "new_event_loop",
+            "lineno": 840,
+            "code_marshal_sha256": "102db67309262067911dd629028fe7a073bcae55711b4de10b3bccb0793c5b4e"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+            "function": "_lazy_init",
+            "lineno": 138,
+            "code_marshal_sha256": "e09a1bece3e80be990c9ca2027cc02fd4ed64200ede41737e4a60d70876c8717"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+            "function": "__enter__",
+            "lineno": 59,
+            "code_marshal_sha256": "94317deda0763e37454dd874a582ea52cbeff7c6a0cbd5666142e974ea459973"
+          },
+          {
+            "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_backends\\_asyncio.py",
+            "function": "run",
+            "lineno": 2480,
+            "code_marshal_sha256": "9b7cb545eb8ec1c18d4407e9383615b95b617c56613a919b09fd305474871959"
+          },
+          {
+            "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_core\\_eventloop.py",
+            "function": "run",
+            "lineno": 83,
+            "code_marshal_sha256": "39381f5fb647991a91e5538d3bab2ec01488b1b04589a51e23f0ea7b1ff1949d"
+          },
+          {
+            "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\from_thread.py",
+            "function": "run_blocking_portal",
+            "lineno": 536,
+            "code_marshal_sha256": "6ceadbe5f11ec050fe97bd6f94dc9529ad655ca3ac26713366c5cb51ed82056e"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+            "function": "run",
+            "lineno": 995,
+            "code_marshal_sha256": "82893577ad333bcf2b32f3c263b5f8bcf717181a5271a95b39271d55cb7cd20b"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+            "function": "_bootstrap_inner",
+            "lineno": 1044,
+            "code_marshal_sha256": "c5daf98333fe95c761df5dada1b7f09b218081e0cab8db5039798609cc64b29c"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+            "function": "_bootstrap",
+            "lineno": 1015,
+            "code_marshal_sha256": "6f970d2bdadd42bc7c685c615eba1a6dcab32d7c550fb3f2399dba54bf6dd3da"
+          }
+        ]
+      },
+      {
+        "event": "socket.__new__",
+        "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+        "pair": 1,
+        "role": "client",
+        "fresh_object_id": 2086284631568,
+        "fallback_line": 619
+      },
+      {
+        "event": "socket.connect",
+        "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+        "pair": 1,
+        "object_id": 2086284631568,
+        "fresh_fd": 680,
+        "observed_listener_fd": 676,
+        "same_listener_endpoint": [
+          "127.0.0.1",
+          54108
+        ],
+        "fresh_basis": "Exact pinned constructor with fileno=None, this object/frame and first connect step",
+        "actual_frames": [
+          {
+            "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r04-prep-01\\selfpipe_audit_r04.py",
+            "function": "_connect",
+            "lineno": 198,
+            "code_marshal_sha256": "f490e23ccf37ceb7c9a59d31756331f0de8109b93f90823f7288895276cf149b"
+          },
+          {
+            "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r04-prep-01\\selfpipe_audit_r04.py",
+            "function": "audit",
+            "lineno": 347,
+            "code_marshal_sha256": "30618f00baf32ef4f8ffcd6ddc74c355d5a52afe6083b902fd0a0a2a16f7b38a"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\socket.py",
+            "function": "_fallback_socketpair",
+            "lineno": 623,
+            "code_marshal_sha256": "091e0afbf455d6d9267c36530db35c9e61243592d572bc6e2bd5057c8512093a"
+          },
+          {
+            "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r04-prep-01\\selfpipe_audit_r04.py",
+            "function": "guarded_socketpair",
+            "lineno": 312,
+            "code_marshal_sha256": "b23313293c749604a91f5bc0da23d7da26238d5aec960b984876473b88339dec"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+            "function": "_make_self_pipe",
+            "lineno": 785,
+            "code_marshal_sha256": "e1a22421633ff3c7b175a9d6740fa2b6532a86a837932bae3f44a6af4016bb6a"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+            "function": "__init__",
+            "lineno": 639,
+            "code_marshal_sha256": "fd59e639ddc433d410849e4f5d45557e38d6ef924ab0269a0d670ccd6ac29609"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\windows_events.py",
+            "function": "__init__",
+            "lineno": 316,
+            "code_marshal_sha256": "68ed6e367e9d9a2afba1e4fcde76f49e1d77d71fcb3887b7abd6fe879e494c5a"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+            "function": "new_event_loop",
+            "lineno": 737,
+            "code_marshal_sha256": "569b19ebb0f1ab14e8aec7ebddaea875462d9b98aeef0e64db9f6a8efaed36a2"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+            "function": "new_event_loop",
+            "lineno": 840,
+            "code_marshal_sha256": "102db67309262067911dd629028fe7a073bcae55711b4de10b3bccb0793c5b4e"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+            "function": "_lazy_init",
+            "lineno": 138,
+            "code_marshal_sha256": "e09a1bece3e80be990c9ca2027cc02fd4ed64200ede41737e4a60d70876c8717"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+            "function": "__enter__",
+            "lineno": 59,
+            "code_marshal_sha256": "94317deda0763e37454dd874a582ea52cbeff7c6a0cbd5666142e974ea459973"
+          },
+          {
+            "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_backends\\_asyncio.py",
+            "function": "run",
+            "lineno": 2480,
+            "code_marshal_sha256": "9b7cb545eb8ec1c18d4407e9383615b95b617c56613a919b09fd305474871959"
+          },
+          {
+            "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_core\\_eventloop.py",
+            "function": "run",
+            "lineno": 83,
+            "code_marshal_sha256": "39381f5fb647991a91e5538d3bab2ec01488b1b04589a51e23f0ea7b1ff1949d"
+          },
+          {
+            "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\from_thread.py",
+            "function": "run_blocking_portal",
+            "lineno": 536,
+            "code_marshal_sha256": "6ceadbe5f11ec050fe97bd6f94dc9529ad655ca3ac26713366c5cb51ed82056e"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+            "function": "run",
+            "lineno": 995,
+            "code_marshal_sha256": "82893577ad333bcf2b32f3c263b5f8bcf717181a5271a95b39271d55cb7cd20b"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+            "function": "_bootstrap_inner",
+            "lineno": 1044,
+            "code_marshal_sha256": "c5daf98333fe95c761df5dada1b7f09b218081e0cab8db5039798609cc64b29c"
+          },
+          {
+            "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+            "function": "_bootstrap",
+            "lineno": 1015,
+            "code_marshal_sha256": "6f970d2bdadd42bc7c685c615eba1a6dcab32d7c550fb3f2399dba54bf6dd3da"
+          }
+        ]
+      },
+      {
+        "event": "selfpipe.accept.return",
+        "decision": "EXACT_PINNED_ACCEPT_RETURN_AND_PEERS_VERIFIED",
+        "pair": 1,
+        "accepted_object_id": 2086284633584,
+        "fresh_accepted_fd": 696,
+        "observed_socket_new_event": false,
+        "server_local": [
+          "127.0.0.1",
+          54108
+        ],
+        "server_peer": [
+          "127.0.0.1",
+          54109
+        ]
+      },
+      {
+        "event": "selfpipe.return",
+        "decision": "VERIFIED_OWNED_LOOPBACK_PAIR_ONLY",
+        "pair": 1,
+        "accepted_fd": 696,
+        "client_fd": 680,
+        "accepted_object_id": 2086284633584,
+        "client_object_id": 2086284631568,
+        "listener_fd_before_close": 676,
+        "listener_now_closed": true,
+        "server_local": [
+          "127.0.0.1",
+          54108
+        ],
+        "server_peer": [
+          "127.0.0.1",
+          54109
+        ],
+        "client_local": [
+          "127.0.0.1",
+          54109
+        ],
+        "client_peer": [
+          "127.0.0.1",
+          54108
+        ],
+        "same_peer_tuple_authenticated": true
+      }
+    ],
+    "owned_cleanup_failures": [],
+    "old_traceback_fd_tuple": "NOT RECORDED; not reconstructed",
+    "limitations": "Audited Python entrypoints, not an OS syscall sandbox; only observed admitted pair tuples are attested"
+  }
+}

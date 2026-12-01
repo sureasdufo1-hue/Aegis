@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "scope": "saved_lab_vm_recovery_copy",
+  "data_provenance": "RUNTIME",
+  "started_at": "2026-11-23T20:56:44.6450695+09:00",
+  "administrator": true,
+  "collection_status": "PASS",
+  "source_validation_result": "PASS",
+  "backup_file_copy_result": "PASS",
+  "copied_chain_containment_result": "PASS",
+  "copied_chain_usability_result": "PASS",
+  "restore_result": "BLOCKED",
+  "guest_boot": "NOT VERIFIED",
+  "readiness_gate": "BLOCKED",
+  "backup_directory": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516",
+  "observations": [
+    {
+      "observed_at": "2026-11-23T20:56:48.4120723+09:00",
+      "actual": [
+        {
+          "vm": "soc-attacker",
+          "id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "8a82d7a6-3023-430a-816b-968f66222242"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-attack|00155D469707||None"
+          ],
+          "automatic_checkpoints_enabled": true
+        },
+        {
+          "vm": "soc-gateway",
+          "id": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "3abe3567-f598-4c99-a34f-b5f28568eefb"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-attack|00155D469702||None",
+            "nic-mgmt|00155D469701||None",
+            "nic-victim|00155D469703||None"
+          ],
+          "automatic_checkpoints_enabled": true
+        },
+        {
+          "vm": "soc-victim",
+          "id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "98a37489-daa9-44df-8546-838d247a2dc2"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-victim|00155D469704||Source"
+          ],
+          "automatic_checkpoints_enabled": true
+        },
+        {
+          "vm": "soc-sensor",
+          "id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "d6ecfd9c-0a2b-4578-a132-012426679b7b"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-mgmt|00155D469705||None",
+            "nic-monitor|00155D469706||Destination"
+          ],
+          "automatic_checkpoints_enabled": true
+        }
+      ],
+      "id": "VM-STATE-BEFORE"
+    },
+    {
+      "observed_at": "2026-11-23T20:57:01.8379476+09:00",
+      "actual": [
+        {
+          "vm": "soc-attacker",
+          "id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "8a82d7a6-3023-430a-816b-968f66222242"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-attack|00155D469707||None"
+          ],
+          "automatic_checkpoints_enabled": true
+        },
+        {
+          "vm": "soc-gateway",
+          "id": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "3abe3567-f598-4c99-a34f-b5f28568eefb"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-attack|00155D469702||None",
+            "nic-mgmt|00155D469701||None",
+            "nic-victim|00155D469703||None"
+          ],
+          "automatic_checkpoints_enabled": true
+        },
+        {
+          "vm": "soc-victim",
+          "id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "98a37489-daa9-44df-8546-838d247a2dc2"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-victim|00155D469704||Source"
+          ],
+          "automatic_checkpoints_enabled": true
+        },
+        {
+          "vm": "soc-sensor",
+          "id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "state": "Saved",
+          "checkpoint_ids": [
+            "d6ecfd9c-0a2b-4578-a132-012426679b7b"
+          ],
+          "disk_paths": [
+            "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+          ],
+          "nic_fingerprint": [
+            "nic-mgmt|00155D469705||None",
+            "nic-monitor|00155D469706||Destination"
+          ],
+          "automatic_checkpoints_enabled": true
+        }
+      ],
+      "id": "VM-STATE-AFTER"
+    }
+  ],
+  "files": [
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx",
+      "length": 4194304,
+      "last_write_ms": 1787555364618,
+      "source_sha256_before": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f",
+      "source_sha256_after": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f",
+      "destination_sha256_final": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+      "length": 4194304,
+      "last_write_ms": 1787563204934,
+      "source_sha256_before": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5",
+      "source_sha256_after": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5",
+      "destination_sha256_final": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx",
+      "length": 51854,
+      "last_write_ms": 1787563206003,
+      "source_sha256_before": "604a65d4dd495e79c955953c1ca640c8af71f8c9cd0698f4710b38319e29b365",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "604a65d4dd495e79c955953c1ca640c8af71f8c9cd0698f4710b38319e29b365",
+      "source_sha256_after": "604a65d4dd495e79c955953c1ca640c8af71f8c9cd0698f4710b38319e29b365",
+      "destination_sha256_final": "604a65d4dd495e79c955953c1ca640c8af71f8c9cd0698f4710b38319e29b365"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787563205356,
+      "source_sha256_before": "85a866482c27407e2032e6951e307a65e4740fc90da3c27789c28dd34faf10e9",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "85a866482c27407e2032e6951e307a65e4740fc90da3c27789c28dd34faf10e9",
+      "source_sha256_after": "85a866482c27407e2032e6951e307a65e4740fc90da3c27789c28dd34faf10e9",
+      "destination_sha256_final": "85a866482c27407e2032e6951e307a65e4740fc90da3c27789c28dd34faf10e9"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS",
+      "length": 45092,
+      "last_write_ms": 1787563205274,
+      "source_sha256_before": "ae6f9646671958d71759781206539d79396e9f6796c0d09f8bbd2b24143737ac",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "ae6f9646671958d71759781206539d79396e9f6796c0d09f8bbd2b24143737ac",
+      "source_sha256_after": "ae6f9646671958d71759781206539d79396e9f6796c0d09f8bbd2b24143737ac",
+      "destination_sha256_final": "ae6f9646671958d71759781206539d79396e9f6796c0d09f8bbd2b24143737ac"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx",
+      "length": 73728,
+      "last_write_ms": 1788043152965,
+      "source_sha256_before": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872",
+      "source_sha256_after": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872",
+      "destination_sha256_final": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787568272785,
+      "source_sha256_before": "4a654c5b55b169585bbe39fc898525c9797cd29be523daf0522cad71b0b038bd",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "4a654c5b55b169585bbe39fc898525c9797cd29be523daf0522cad71b0b038bd",
+      "source_sha256_after": "4a654c5b55b169585bbe39fc898525c9797cd29be523daf0522cad71b0b038bd",
+      "destination_sha256_final": "4a654c5b55b169585bbe39fc898525c9797cd29be523daf0522cad71b0b038bd"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS",
+      "length": 19632128,
+      "last_write_ms": 1787967430828,
+      "source_sha256_before": "718c716ce027ade1b52ce0ac8532f2f11893dd3194ce254bc5c6541638a28fb9",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "718c716ce027ade1b52ce0ac8532f2f11893dd3194ce254bc5c6541638a28fb9",
+      "source_sha256_after": "718c716ce027ade1b52ce0ac8532f2f11893dd3194ce254bc5c6541638a28fb9",
+      "destination_sha256_final": "718c716ce027ade1b52ce0ac8532f2f11893dd3194ce254bc5c6541638a28fb9"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx",
+      "length": 4194304,
+      "last_write_ms": 1787555348586,
+      "source_sha256_before": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d",
+      "source_sha256_after": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d",
+      "destination_sha256_final": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+      "length": 4194304,
+      "last_write_ms": 1787563170541,
+      "source_sha256_before": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30",
+      "source_sha256_after": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30",
+      "destination_sha256_final": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx",
+      "length": 58793,
+      "last_write_ms": 1787563171354,
+      "source_sha256_before": "50b712cb708919be4da71af57d2e0fd5fcdc3a84f1102936d985e4409aa5b9f2",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "50b712cb708919be4da71af57d2e0fd5fcdc3a84f1102936d985e4409aa5b9f2",
+      "source_sha256_after": "50b712cb708919be4da71af57d2e0fd5fcdc3a84f1102936d985e4409aa5b9f2",
+      "destination_sha256_final": "50b712cb708919be4da71af57d2e0fd5fcdc3a84f1102936d985e4409aa5b9f2"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787563170809,
+      "source_sha256_before": "1d0100669feb121cae89c99124e906b0b504aa3a0fd29c8df5a9356ace343b47",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "1d0100669feb121cae89c99124e906b0b504aa3a0fd29c8df5a9356ace343b47",
+      "source_sha256_after": "1d0100669feb121cae89c99124e906b0b504aa3a0fd29c8df5a9356ace343b47",
+      "destination_sha256_final": "1d0100669feb121cae89c99124e906b0b504aa3a0fd29c8df5a9356ace343b47"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS",
+      "length": 45092,
+      "last_write_ms": 1787563170681,
+      "source_sha256_before": "1ee01579754cf46c8800483a2026680aab15ff2b065f5a8b2f42ca84953a6d7c",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "1ee01579754cf46c8800483a2026680aab15ff2b065f5a8b2f42ca84953a6d7c",
+      "source_sha256_after": "1ee01579754cf46c8800483a2026680aab15ff2b065f5a8b2f42ca84953a6d7c",
+      "destination_sha256_final": "1ee01579754cf46c8800483a2026680aab15ff2b065f5a8b2f42ca84953a6d7c"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx",
+      "length": 77824,
+      "last_write_ms": 1788043152780,
+      "source_sha256_before": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0",
+      "source_sha256_after": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0",
+      "destination_sha256_final": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787784812656,
+      "source_sha256_before": "6a463a9c29ef91c3ff67090334c1d2c6a3a2fb57a7d29b48fe91e9212de4b970",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "6a463a9c29ef91c3ff67090334c1d2c6a3a2fb57a7d29b48fe91e9212de4b970",
+      "source_sha256_after": "6a463a9c29ef91c3ff67090334c1d2c6a3a2fb57a7d29b48fe91e9212de4b970",
+      "destination_sha256_final": "6a463a9c29ef91c3ff67090334c1d2c6a3a2fb57a7d29b48fe91e9212de4b970"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS",
+      "length": 19329024,
+      "last_write_ms": 1787967431298,
+      "source_sha256_before": "25761cf51a9fce2f93d3584be39255a95af1678d701a02b8d47e7fa844eb33a2",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "25761cf51a9fce2f93d3584be39255a95af1678d701a02b8d47e7fa844eb33a2",
+      "source_sha256_after": "25761cf51a9fce2f93d3584be39255a95af1678d701a02b8d47e7fa844eb33a2",
+      "destination_sha256_final": "25761cf51a9fce2f93d3584be39255a95af1678d701a02b8d47e7fa844eb33a2"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx",
+      "length": 4194304,
+      "last_write_ms": 1787555359893,
+      "source_sha256_before": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538",
+      "source_sha256_after": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538",
+      "destination_sha256_final": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+      "length": 4194304,
+      "last_write_ms": 1787563185349,
+      "source_sha256_before": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72",
+      "source_sha256_after": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72",
+      "destination_sha256_final": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx",
+      "length": 59487,
+      "last_write_ms": 1787563186861,
+      "source_sha256_before": "02a808d5f59899c118be13a8ac152dfda3851c39d2c79aaf84d01f012526bfb9",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "02a808d5f59899c118be13a8ac152dfda3851c39d2c79aaf84d01f012526bfb9",
+      "source_sha256_after": "02a808d5f59899c118be13a8ac152dfda3851c39d2c79aaf84d01f012526bfb9",
+      "destination_sha256_final": "02a808d5f59899c118be13a8ac152dfda3851c39d2c79aaf84d01f012526bfb9"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787563185829,
+      "source_sha256_before": "b5e5146962472a3c46304e74d9e391409dd4d808971a0a3c94a0a70623c06d9c",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "b5e5146962472a3c46304e74d9e391409dd4d808971a0a3c94a0a70623c06d9c",
+      "source_sha256_after": "b5e5146962472a3c46304e74d9e391409dd4d808971a0a3c94a0a70623c06d9c",
+      "destination_sha256_final": "b5e5146962472a3c46304e74d9e391409dd4d808971a0a3c94a0a70623c06d9c"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS",
+      "length": 45092,
+      "last_write_ms": 1787563185591,
+      "source_sha256_before": "5c4751dd1faf759be1a7075c9c65ed3390d3d2b1a9db10765f44491b219ac3c5",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "5c4751dd1faf759be1a7075c9c65ed3390d3d2b1a9db10765f44491b219ac3c5",
+      "source_sha256_after": "5c4751dd1faf759be1a7075c9c65ed3390d3d2b1a9db10765f44491b219ac3c5",
+      "destination_sha256_final": "5c4751dd1faf759be1a7075c9c65ed3390d3d2b1a9db10765f44491b219ac3c5"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx",
+      "length": 77824,
+      "last_write_ms": 1788043152941,
+      "source_sha256_before": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43",
+      "source_sha256_after": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43",
+      "destination_sha256_final": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787568272540,
+      "source_sha256_before": "6fee3ee278b744ef32cdd59f253190a45c11d31d770e864fff41e40dd66d95ea",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "6fee3ee278b744ef32cdd59f253190a45c11d31d770e864fff41e40dd66d95ea",
+      "source_sha256_after": "6fee3ee278b744ef32cdd59f253190a45c11d31d770e864fff41e40dd66d95ea",
+      "destination_sha256_final": "6fee3ee278b744ef32cdd59f253190a45c11d31d770e864fff41e40dd66d95ea"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS",
+      "length": 20512768,
+      "last_write_ms": 1787967428444,
+      "source_sha256_before": "9f82b18a74b092627c6238e15b54d5b61cc59d3d728f58d908ea0e48c988f27d",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "9f82b18a74b092627c6238e15b54d5b61cc59d3d728f58d908ea0e48c988f27d",
+      "source_sha256_after": "9f82b18a74b092627c6238e15b54d5b61cc59d3d728f58d908ea0e48c988f27d",
+      "destination_sha256_final": "9f82b18a74b092627c6238e15b54d5b61cc59d3d728f58d908ea0e48c988f27d"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx",
+      "length": 4194304,
+      "last_write_ms": 1787555355380,
+      "source_sha256_before": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0",
+      "source_sha256_after": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0",
+      "destination_sha256_final": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+      "length": 4194304,
+      "last_write_ms": 1787563174847,
+      "source_sha256_before": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f",
+      "source_sha256_after": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f",
+      "destination_sha256_final": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx",
+      "length": 53710,
+      "last_write_ms": 1787563175968,
+      "source_sha256_before": "3d4fce231d5eb297142b9179a38992d557969a85f922c38e20adb9e07bdfd97e",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "3d4fce231d5eb297142b9179a38992d557969a85f922c38e20adb9e07bdfd97e",
+      "source_sha256_after": "3d4fce231d5eb297142b9179a38992d557969a85f922c38e20adb9e07bdfd97e",
+      "destination_sha256_final": "3d4fce231d5eb297142b9179a38992d557969a85f922c38e20adb9e07bdfd97e"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787563175521,
+      "source_sha256_before": "6dd928f64166ef3186022da3dbd99abef0fc477c7cc88a0f6ba900ef9e0f91ed",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "6dd928f64166ef3186022da3dbd99abef0fc477c7cc88a0f6ba900ef9e0f91ed",
+      "source_sha256_after": "6dd928f64166ef3186022da3dbd99abef0fc477c7cc88a0f6ba900ef9e0f91ed",
+      "destination_sha256_final": "6dd928f64166ef3186022da3dbd99abef0fc477c7cc88a0f6ba900ef9e0f91ed"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS",
+      "length": 45092,
+      "last_write_ms": 1787563175448,
+      "source_sha256_before": "e5157a7f33c26f57028ec743aceb691e379b0e4077ec640f6faf810f14b1619b",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "e5157a7f33c26f57028ec743aceb691e379b0e4077ec640f6faf810f14b1619b",
+      "source_sha256_after": "e5157a7f33c26f57028ec743aceb691e379b0e4077ec640f6faf810f14b1619b",
+      "destination_sha256_final": "e5157a7f33c26f57028ec743aceb691e379b0e4077ec640f6faf810f14b1619b"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx",
+      "length": 73728,
+      "last_write_ms": 1788043152860,
+      "source_sha256_before": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f",
+      "source_sha256_after": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f",
+      "destination_sha256_final": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs",
+      "length": 4194816,
+      "last_write_ms": 1787568272677,
+      "source_sha256_before": "e05f625335b3b76ec2ad1debd64f7f371ae560ce4951c6086e8406a02d3f9945",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "e05f625335b3b76ec2ad1debd64f7f371ae560ce4951c6086e8406a02d3f9945",
+      "source_sha256_after": "e05f625335b3b76ec2ad1debd64f7f371ae560ce4951c6086e8406a02d3f9945",
+      "destination_sha256_final": "e05f625335b3b76ec2ad1debd64f7f371ae560ce4951c6086e8406a02d3f9945"
+    },
+    {
+      "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS",
+      "length": 19619840,
+      "last_write_ms": 1787967429663,
+      "source_sha256_before": "77272f3ed8603f40fb6b777844d7d40b1445d738f02be65f7180afab8bf56d05",
+      "copy_result": "PASS",
+      "destination_sha256_after_copy": "77272f3ed8603f40fb6b777844d7d40b1445d738f02be65f7180afab8bf56d05",
+      "source_sha256_after": "77272f3ed8603f40fb6b777844d7d40b1445d738f02be65f7180afab8bf56d05",
+      "destination_sha256_final": "77272f3ed8603f40fb6b777844d7d40b1445d738f02be65f7180afab8bf56d05"
+    }
+  ],
+  "copied_chains": [
+    {
+      "vm": "soc-attacker",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+      "origin": "current_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "ParentPath": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx",
+          "VhdType": "Differencing",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "Size": 42949672960
+        },
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "Size": 42949672960
+        }
+      ]
+    },
+    {
+      "vm": "soc-attacker",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx",
+      "origin": "checkpoint_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "Size": 42949672960
+        }
+      ]
+    },
+    {
+      "vm": "soc-gateway",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+      "origin": "current_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "ParentPath": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx",
+          "VhdType": "Differencing",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "Size": 17179869184
+        },
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "Size": 17179869184
+        }
+      ]
+    },
+    {
+      "vm": "soc-gateway",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx",
+      "origin": "checkpoint_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "Size": 17179869184
+        }
+      ]
+    },
+    {
+      "vm": "soc-victim",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+      "origin": "current_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "ParentPath": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx",
+          "VhdType": "Differencing",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "Size": 32212254720
+        },
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "Size": 32212254720
+        }
+      ]
+    },
+    {
+      "vm": "soc-victim",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx",
+      "origin": "checkpoint_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "Size": 32212254720
+        }
+      ]
+    },
+    {
+      "vm": "soc-sensor",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+      "origin": "current_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "ParentPath": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx",
+          "VhdType": "Differencing",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "Size": 85899345920
+        },
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "Size": 85899345920
+        }
+      ]
+    },
+    {
+      "vm": "soc-sensor",
+      "head": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx",
+      "origin": "checkpoint_attachment",
+      "containment_result": "PASS",
+      "usability_result": "PASS",
+      "nodes": [
+        {
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx",
+          "ParentPath": "",
+          "VhdType": "Dynamic",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "Size": 85899345920
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "source_vm_changes": [],
+      "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516",
+      "kind": "CREATE_RECOVERY_COPY_DIRECTORY"
+    }
+  ],
+  "baseline_sha256": "0b2e0d626c85c698a41679a7ae383eead21566728d40173ce02a7292991248c2",
+  "capacity_before": {
+    "free_bytes": 88026324992,
+    "drive": "I:",
+    "observed_at": "2026-11-23T20:56:49.0515325+09:00",
+    "copy_bytes": 146914036,
+    "copy_headroom_bytes": 1073741824
+  },
+  "backup_acl": {
+    "scope": "New backup folder only; current user, SYSTEM, Administrators full control",
+    "protected": true
+  },
+  "capacity_after": {
+    "free_bytes": 87879356416,
+    "drive": "I:",
+    "observed_at": "2026-11-23T20:57:01.9136023+09:00"
+  },
+  "consistency_method": "Saved VM metadata and all source file lengths/timestamps/hash digests matched before/after. Read/write sharing allowed; this is not a filesystem snapshot or restore/boot test.",
+  "completed_at": "2026-11-23T20:57:01.9156108+09:00",
+  "limits": "Source VM/network/disk configuration unchanged. Same physical disk copy is not independent disaster recovery. Import, Saved-state restore, guest boot and filesystem correctness remain untested.",
+  "evidence_id": "EV-HOST-005",
+  "authorization": "User explicitly requested obtaining recovery copies, assessing VMnet10 impact and concrete storage remedies while retaining architecture.",
+  "source_configuration_changes": [],
+  "sensitive_fields_omitted": [
+    "files.source_sddl",
+    "backup_acl.sddl"
+  ],
+  "raw_evidence": {
+    "path": "runtime/wp04-recovery-2026-11-23/admin-20261123T205641/backup-report/inventory.json",
+    "sha256": "924fb71f7bbc976a31f5eec34661240ee917217a485497fc8753fd7601f7ef9f"
+  },
+  "recovery_manifest": {
+    "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\recovery-manifest.json",
+    "sha256": "924fb71f7bbc976a31f5eec34661240ee917217a485497fc8753fd7601f7ef9f",
+    "repository_policy": "Outside repository; access-protected local raw VM/config/state copy. Do not commit or include payload in evidence packages."
+  },
+  "collector": {
+    "path": "scripts/backup_hyperv_saved_state.ps1",
+    "reviewed_sha256": "c8aea46079cb16007b9d766cdd26fc889eaf83542b1deed310b82390e7f37be0",
+    "executed_snapshot": "runtime/wp04-recovery-2026-11-23/admin-20261123T205641/executed-backup_hyperv_saved_state.ps1",
+    "executed_sha256": "c8aea46079cb16007b9d766cdd26fc889eaf83542b1deed310b82390e7f37be0"
+  },
+  "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+  "new_commit": false,
+  "recovery_scope": "Byte-identical file preservation for recovery using the original VM identities and C:\\SOC-Lab\\vm layout; copied VHD parents resolve within I: payload. VMCX import/path relocation, Saved-state resume, guest filesystem/boot and full restore are not tested.",
+  "independent_physical_disk_backup": false,
+  "gate_results": {
+    "RECOVERY-COPY-INTEGRITY": "PASS",
+    "COPIED-VHD-CHAIN-USABILITY": "PASS",
+    "FULL-RESTORE": "BLOCKED",
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-MIRROR-01": "FAIL",
+    "GATE-NET-01": "BLOCKED"
+  }
+}

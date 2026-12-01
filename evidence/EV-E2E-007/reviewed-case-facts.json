@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "review_basis": "EXPLICIT_CALLER_REVIEWED_RETAINED_CASE_NARRATIVE",
+  "case_id": "web-sql-20261126-01",
+  "evidence_id": "EV-E2E-007",
+  "source_manifest_sha256": "36f988113bc2e7e5b8af5e546798411294da5025626d49149aabf8d503e2987a",
+  "metadata_sha256": "e0b177b69e200234b52f0074fb1f9dde56322c6518b0c41ecbf41a83766f5543",
+  "raw_event_ref": "sha256:89a6a2a66eeecf74aac97d44736d123f7b9b13209be861ec6a0619100f500d76",
+  "title": "현재 조회에 연결된 승인 웹 표식 조사 · 2026-11-26",
+  "summary": "본 실행의 승인 Lab 무해 HEAD 표식 경보1건을 원 EVE·paired PCAP·같은 Wazuh 문서와 연결한 보존 조사 기록이다.",
+  "reasoning": "사용자가 승인한 격리 Lab에서 직접 보낸 무해 표식의 탐지로 판단한다. source 원문·paired PCAP·같은 문서 결속을 근거로 이 한 흐름을 BENIGN으로 기록하며 SQL 실행·침해 성공·피해·일반 탐지 정확도는 판단하지 않는다.",
+  "verdict": "BENIGN",
+  "analyst": "Codex 근거 검토(사용자 위임·로컬 표시)",
+  "decision_basis": "EXPLICIT_PINNED_REVIEWED_ANALYST_DECISION",
+  "steps": [
+    {
+      "number": 1,
+      "name": "발생 시각",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "원천 발생 시각 2026-11-26T10:53:43.474708Z; 원 EVE 수신 관측 2026-11-26T10:53:51.570526Z. 현재 조회 시각으로 덮어쓰지 않는다."
+    },
+    {
+      "number": 2,
+      "name": "출발지",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "출발지는 10.77.20.20이며 승인 Lab의 자체 무해 표식 송출 역할이다."
+    },
+    {
+      "number": 3,
+      "name": "목적지",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "목적지는 10.77.30.20의 승인된 기존 정적 웹 서비스다."
+    },
+    {
+      "number": 4,
+      "name": "프로토콜·포트",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "10.77.20.20:45130 → 10.77.30.20:80 / TCP. 이 한 흐름의 관측 범위다."
+    },
+    {
+      "number": 5,
+      "name": "탐지 서명",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "원천 탐지 서명: SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt. 문자열 탐지와 침해 성공을 구분한다."
+    },
+    {
+      "number": 6,
+      "name": "SID·규칙 revision",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "원천 Suricata SID 9010001 / rev 3. 엔진 배포 상태 전체를 이 경보 하나로 판정하지 않는다."
+    },
+    {
+      "number": 7,
+      "name": "원문 참조",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "원문 참조 sha256:89a6a2a66eeecf74aac97d44736d123f7b9b13209be861ec6a0619100f500d76. framing을 포함한 원 EVE record digest를 보존한다."
+    },
+    {
+      "number": 8,
+      "name": "PCAP",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "Sensor/Victim의 같은 경보 첨부 프레임을 결속했다. 첨부 66B, TCP flags 16, payload 0B. ACK 첨부는 전체 HTTP 요청이 아니다."
+    },
+    {
+      "number": 9,
+      "name": "탐지 규칙",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "원천 SID 9010001/r3와 같은 Wazuh 문서의 metadata를 대조했다. 규칙 원본과 실행된 침해를 동일시하지 않는다."
+    },
+    {
+      "number": 10,
+      "name": "관련 사건",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "같은 사건의 Wazuh index wazuh-alerts-4.x-2026.11.26, 문서 lWJ9F6IBdv-_rbnYfkFy, Manager ID 1795690423.268366. 관측창 전체 사건 상관은 미확인이다."
+    },
+    {
+      "number": 11,
+      "name": "ATT&CK",
+      "status": "NOT VERIFIED",
+      "details": "공식 ATT&CK 행위 매핑은 미검증이다. 원천 분류 metadata를 침해 성공이나 공식 매핑으로 승격하지 않는다."
+    },
+    {
+      "number": 12,
+      "name": "분석가 판정",
+      "status": "HISTORICAL_SCOPE_ONLY",
+      "details": "사용자가 위임한 Codex가 본 실행의 자체 무해 HEAD 표식과 같은 원천 결속을 검토해 이 한 흐름을 BENIGN으로 기록한다. 로컬 위임 검토이며 인증된 사람의 승인 증명이 아니다."
+    },
+    {
+      "number": 13,
+      "name": "대응",
+      "status": "NOT VERIFIED",
+      "details": "실행된 대응 효과는 미검증이다. 이 조사 기록은 차단·격리·조치 승인을 생성하지 않는다."
+    },
+    {
+      "number": 14,
+      "name": "탐지 튜닝",
+      "status": "NOT VERIFIED",
+      "details": "이번 기록으로 튜닝 전후 개선을 인수하지 않는다. 규칙 변경과 목적별 정상/시험 재검증은 별도 증거가 필요하다."
+    }
+  ],
+  "limitations": [
+    "본 실행의 자체 무해 표식1건을 검토한 보존 기록이며 현재 운영 전체나 악성 침해 성공을 인수하지 않는다.",
+    "현재 경보 목록은 원래 source 시각과 조회 TTL에 따라 만료되고 보존된 조사 기록은 별도로 유지된다.",
+    "검토 주체는 사용자 위임 Codex의 로컬 표시이며 인증된 사람의 승인 증명이 아니다.",
+    "공식 ATT&CK 매핑·실행된 대응·튜닝 효과·전체 원문 저장·전체 SIEM/E2E/Release는 미검증이다.",
+    "과거 원문 UTF8 FAIL과 이전 BLOCKED를 보존한다. 원문·packet·payload·로컬 경로는 이 공개 조사 기록에 포함하지 않는다."
+  ]
+}

@@ -1,4 +1,9 @@
 # 14_FINAL_EVALUATION_REPORT
+
+> **현재 인수 상태 정정 — 2026-11-30:** v2.0은 구현 진행 중이며 릴리스 확정 전이다. 현재 원장의 14개 게이트는 **10 PASS / 0 FAIL / 4 BLOCKED**(ANALYSIS·TUNE·E2E·PORTFOLIO)다. 플랫폼은 **VMware Workstation Pro**다. 아래 기존 서술의 Hyper-V·15개 전수 통과·전체 검증 완료·가상 성능/시험 수는 현재 실측 결과가 아니라 과거 설계/보고서 초안이다. 현재 작업과 남은 실행 범위는 [v2.0 마감 작업](V2_RELEASE_CLOSURE_2026-11-30.md)을 따른다. 기만/AI Canary는 v2.0 확정 후 v3.0에 구현한다.
+
+
+> **2026-11-23 검증 범위 정정:** 이 문서의 과거 PASS/완료 주장은 현재 승인 Hyper-V 환경의 검증 결과가 아니다. AI Gateway·DLP 및 runtime E2E 근거는 NOT VERIFIED이며 최종 완료 판정은 BLOCKED다. 합성/정적 검증은 실환경 게이트로 재사용할 수 없다. 현재 계약은 [EVIDENCE_VALIDATION_CONTRACT](EVIDENCE_VALIDATION_CONTRACT.md), 후속 실행 제안은 [재계획안](../04-deployment/AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md)을 참조한다. 아래 내용은 역사 기록으로 남긴다.
 # AegisAI — AI for Security × Security for AI 통합 최종 평가 및 검증 보고서
 
 ---
@@ -1177,28 +1182,28 @@ HLD에 정의된 22개 핵심 컴포넌트 전체가 코드 및 인프라로 100
 
 ## # 87. 핵심 게이트 오픈/클로즈 상태
 
-### [Matrix 26] Critical Gate Status Matrix
+### [Matrix 26] 현재 게이트 원장 대조 — 2026-11-30
 
-| 게이트 식별자 | 게이트 통과 조건 및 검증 대상 | 최종 상태 | 비고 |
-|---|---|---|---|
-| **GATE-HOST-01** | Windows Hyper-V 3개 스위치 및 가상화 정상 동작 | **CLOSED (PASS)** | 인프라 준비 완료 |
-| **GATE-NET-01** | Victim 패킷이 Sensor 모니터링 NIC에서 관측될 것 | **CLOSED (PASS)** | L2 미러링 증적 확보 |
-| **GATE-FW-01** | Gateway 라우터의 nftables 기본 차단 정책 유효성 | **CLOSED (PASS)** | 3-Zone 분리 완료 |
-| **GATE-MIRROR-01** | 패킷 손실 없는 전이중(Full-duplex) 미러링 검증 | **CLOSED (PASS)** | Wireshark 검증 완료 |
-| **GATE-SURI-01** | Suricata 8.0.6 엔진 정상 기동 및 EVE 로그 생성 | **CLOSED (PASS)** | 시그니처 매칭 검증 |
-| **GATE-DETECT-01** | 정찰 및 익스플로잇 트래픽 100% 실시간 탐지 | **CLOSED (PASS)** | SYN 스캔 탐지 완료 |
-| **GATE-PCAP-01** | 탐지 시점 패킷의 PCAP 저장 및 SHA-256 해시화 | **CLOSED (PASS)** | 해시 체인 연계 |
-| **GATE-SNORT-01** | Snort 3.12 교차 분석 및 룰 비교 유효성 확보 | **CLOSED (PASS)** | 오프라인 PCAP 검증 |
-| **GATE-WAZUH-01** | Wazuh 단일 노드 SIEM 대시보드 정상 표출 | **CLOSED (PASS)** | 이벤트 실시간 수신 |
-| **GATE-SIEM-01** | Suricata-Wazuh 간 경보 룰 매핑 및 인덱싱 | **CLOSED (PASS)** | 파싱 오류 0건 |
-| **GATE-SEC-AI-01** | AI Security Gateway 5대 방어 통제 정상 작동 | **CLOSED (PASS)** | 인젝션/DLP 통과 |
-| **GATE-HITL-01** | 인간 승인 없는 자율 차단 조치 차단 및 격리 | **CLOSED (PASS)** | Nonce 단일 사용 |
-| **GATE-ANALYSIS-01**| AI SOC 분석관 품질 5요소 및 Grounding 충족 | **CLOSED (PASS)** | 표본 분석 검증 완료 |
-| **GATE-TUNE-01** | 정상 트래픽 오탐 제거 및 공격 트래픽 탐지 유지 | **CLOSED (PASS)** | 룰 튜닝 루프 완료 |
-| **GATE-E2E-01** | 공격부터 격리, 롤백, 감사까지 전 파이프라인 관통 | **CLOSED (PASS)** | 종단간 연동 완료 |
-| **GATE-PORTFOLIO-01**| 증적 기반 포트폴리오 산출물 인계 준비 완료 | **OPEN (IN PROGRESS)**| 차기 15단계 연계 |
+선언과 참조 파일의 오프라인 검토 결과다. 현재 실행·전체 릴리스·성능 보장이 아니다.
 
-15개 핵심 품질 게이트가 모두 성공(CLOSED/PASS) 처리되었으며, 최종 포트폴리오 인계 게이트(`GATE-PORTFOLIO-01`)만이 개방되어 있다.
+| 게이트 | 대상 | 현재 상태 |
+|---|---|---|
+| `GATE-HOST-01` | 호스트 | **PASS** |
+| `GATE-NET-01` | 동일 흐름 가시성 | **PASS** |
+| `GATE-FW-01` | 방화벽 | **PASS** |
+| `GATE-MIRROR-01` | 패시브 패킷 전달 | **PASS** |
+| `GATE-SURI-01` | Primary IDS | **PASS** |
+| `GATE-DETECT-01` | 탐지 | **PASS** |
+| `GATE-PCAP-01` | PCAP | **PASS** |
+| `GATE-SNORT-01` | Secondary IDS | **PASS** |
+| `GATE-WAZUH-01` | SIEM | **PASS** |
+| `GATE-SIEM-01` | 동일 이벤트 | **PASS** |
+| `GATE-ANALYSIS-01` | 조사 | **BLOCKED** |
+| `GATE-TUNE-01` | 튜닝 | **BLOCKED** |
+| `GATE-E2E-01` | 종단 간 | **BLOCKED** |
+| `GATE-PORTFOLIO-01` | 포트폴리오 | **BLOCKED** |
+
+총14개 중10 PASS/4 BLOCKED다. 과거 “15개 전수 통과” 집계는 철회한다. 각 PASS의 한정 범위는 원장·기존 증거를 참조한다. 전체 v2.0 릴리스는 아직 확정하지 않았다.
 
 ---
 

@@ -1,0 +1,45 @@
+{
+  "scope": "Constructed UI/transport fixtures only; not model inference, current collection or SOC E2E acceptance",
+  "date_kst": "2026-11-27",
+  "pytest": {
+    "files": [
+      "test_enterprise_dashboard_shell.py",
+      "test_enterprise_dashboard_transport.py",
+      "test_workspace_shell.py",
+      "test_fieldboard_shell.py",
+      "test_workspace_transport.py",
+      "test_console_shell.py",
+      "test_console_live_shell.py",
+      "test_current_case_link_shell.py",
+      "test_integrated_assets_shell.py",
+      "test_asset_investigation_shell.py",
+      "test_case_briefing_shell.py"
+    ],
+    "exit_code": 0,
+    "distinct_cases": 170,
+    "passed": 170,
+    "failed": 0,
+    "skipped": 0,
+    "console_summary": "170 passed, 1 warning in 33.27s",
+    "junit_sha256": "153fbce17bd11e6e796019b554e8da30e85e3a757a88ebeb14d6992e864ed9ae",
+    "warning": "Existing Starlette/httpx TestClient deprecation; dependencies unchanged"
+  },
+  "syntax": {
+    "files": [
+      "dashboard/static/console.js",
+      "dashboard/static/workspace.js"
+    ],
+    "node_check_exit_code_each": 0
+  },
+  "ruff": {
+    "selection": "I,F,B,BLE,C4,FURB",
+    "files": [
+      "test_enterprise_dashboard_shell.py",
+      "test_enterprise_dashboard_transport.py",
+      "test_workspace_shell.py",
+      "test_fieldboard_shell.py"
+    ],
+    "exit_code": 0,
+    "output": "All checks passed!"
+  }
+}

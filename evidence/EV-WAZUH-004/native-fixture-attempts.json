@@ -1,0 +1,74 @@
+{
+  "result": "BLOCKED",
+  "scope": "ISOLATED_NATIVE4_14_7_CA_AND_DNS_IDENTITY_ACCEPTANCE_ONLY",
+  "observation_provenance": "RUNTIME",
+  "fixture_payload_provenance": "SYNTHETIC_FIXED_IDENTITY_TO_LOOPBACK_STUB_ONLY",
+  "attempts": [
+    {
+      "run_id": "native1515-20261124-01",
+      "result": "BLOCKED",
+      "actual_native_ca_identity_cases_completed": 0,
+      "native_ca_identity_acceptance": "NOT VERIFIED",
+      "host_report_sha256": "60edbd80c97a3f74e0fad1805d2b9491cffed1dbe7b12b4ce099db5255701bec",
+      "guest_stdout_sha256": "e9d8949c22a12f680cc2bc8f312ed5822f8d75b1600fa791841b2dd4dbbafabd",
+      "guest_source_sha256": "296ae6de91daff18aa3046195b663cab0d3f15755f18b82bbe16df7f5472c819",
+      "host_source_sha256": "d9f7577dc0a3ae33a2bb0715d3cef7c8cc4988c96ce718f5aa849f66cf50846d",
+      "host_contract_and_ready_go_verified": true,
+      "actual_cgroup_and_tmpfs_admitted": true,
+      "stage": "NOT RECORDED",
+      "error_type": "PermissionError",
+      "error": "Isolated fixture failed; private details omitted",
+      "native_binary_sha256": null,
+      "native_version_output_sha256": null,
+      "live1515_contacted": false,
+      "real_agents_or_keys_mounted": false,
+      "fresh_real_registration": "NOT VERIFIED",
+      "owned_clone_absent_after_exit": "Host finally queried exact owned name and observed no object; --rm completed, no broad cleanup."
+    },
+    {
+      "run_id": "native1515-20261124-02",
+      "result": "BLOCKED",
+      "actual_native_ca_identity_cases_completed": 0,
+      "native_ca_identity_acceptance": "NOT VERIFIED",
+      "host_report_sha256": "6009a9c3fd9d1c71d7e5c7ab5d8974ed391ae8bd628748989acb7bc60f197d79",
+      "guest_stdout_sha256": "2f8109b5dd37bb89ed2ce2ecfc70e7043e7c010990c4d461f64593a79aae4618",
+      "guest_source_sha256": "ef0b29edd0049dcb9378a428ac60f6255715d4d685256a0ac64ce6bd1bc0c005",
+      "host_source_sha256": "c650adb7ae16deb05db4620bb58ef6b81af9f71defd3d9760e4784f39c206601",
+      "host_contract_and_ready_go_verified": true,
+      "actual_cgroup_and_tmpfs_admitted": true,
+      "stage": "actual-native-case-correct-ca-and-dns",
+      "error_type": "RuntimeError",
+      "error": "Native positive must reach held request",
+      "native_binary_sha256": "365b98582fa0790ff6acdc82887d05aa70f741cf7c41da961155eab2351b8987",
+      "native_version_output_sha256": "f87a44d67ffa8913d4f472cd59dc91d15ce5693fe3cb26578e2c591371701245",
+      "live1515_contacted": false,
+      "real_agents_or_keys_mounted": false,
+      "fresh_real_registration": "NOT VERIFIED",
+      "owned_clone_absent_after_exit": "Host finally queried exact owned name and observed no object; --rm completed, no broad cleanup."
+    }
+  ],
+  "first_compatibility_diagnostic": {
+    "result": "PASS",
+    "scope": "OWNED_ISOLATED_TMPFS_EXEC_FLAG_DIAGNOSTIC_ONLY",
+    "data_provenance": "RUNTIME_DIAGNOSTIC_WITH_SYNTHETIC_NOOP",
+    "actual_tmpfs_noexec": true,
+    "harmless_noop_metadata": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o700"
+    },
+    "harmless_noop_execution": {
+      "error_type": "PermissionError",
+      "errno": 13,
+      "filename": "/tmp/only-synthetic-noop"
+    },
+    "owned_clone_removed": true,
+    "source_sha256": "3b4b2ee58b9a913f852784adf81ecdc7ce4875cfc702ea400a9151ee4952c80a"
+  },
+  "attempt02_native_version": "4.14.7 verified byactual native-V/binary hash; CA/identity case not completed",
+  "attempt02_exact_startup_cause": "UNRESOLVED. Native subprocess stdout/stderr were not retained bytheearly-exit branch; no actual certificate rejection is inferred.",
+  "source_based_inference": "Pinned4.14.7 Privsep_SetGroup calls setgroups before TLS; cap-dropALL maydeny this. This is an inference, not measured native cause. No caps/prodpaths were relaxed.",
+  "official_source": "https://raw.githubusercontent.com/wazuh/wazuh/v4.14.7/src/shared/privsep_op.c",
+  "fresh_real_registration": "NOT VERIFIED",
+  "further_trials": "Held perparentinstruction; no blindretry."
+}

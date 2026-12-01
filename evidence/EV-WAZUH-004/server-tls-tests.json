@@ -1,0 +1,45 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_HOST_TO_MANAGEMENT1515_CA_CHAIN_IP_AND_NEGATIVE_TRUST_TESTS_ONLY",
+  "data_provenance": "RUNTIME",
+  "tests": [
+    {
+      "name": "approved-ca-and-ip",
+      "endpoint": "10.77.10.10:1515",
+      "expected_identity": "10.77.10.10",
+      "application_bytes_sent": 0,
+      "result": "PASS",
+      "peer_der_sha256": "b6d9ae15587bf7ff319664ed050d8b7e4a7879693337739c3ebbb61fb22f5c75",
+      "tls_version": "TLSv1.2",
+      "cipher": [
+        "ECDHE-RSA-AES256-GCM-SHA384",
+        "TLSv1.2",
+        256
+      ]
+    },
+    {
+      "name": "wrong-ca",
+      "endpoint": "10.77.10.10:1515",
+      "expected_identity": "10.77.10.10",
+      "application_bytes_sent": 0,
+      "result": "PASS",
+      "rejected": true,
+      "verify_code": 20,
+      "verify_message": "unable to get local issuer certificate"
+    },
+    {
+      "name": "wrong-identity",
+      "endpoint": "10.77.10.10:1515",
+      "expected_identity": "wrong-manager.invalid",
+      "application_bytes_sent": 0,
+      "result": "PASS",
+      "rejected": true,
+      "verify_code": 62,
+      "verify_message": "Hostname mismatch, certificate is not valid for 'wrong-manager.invalid'."
+    }
+  ],
+  "enrollment_application_bytes_sent_total": 0,
+  "actual_new_leaf_der_sha256": "b6d9ae15587bf7ff319664ed050d8b7e4a7879693337739c3ebbb61fb22f5c75",
+  "native_agent_ca_path_verification": "NOT VERIFIED byPythonTLS tests",
+  "fresh_registration": "NOT VERIFIED"
+}

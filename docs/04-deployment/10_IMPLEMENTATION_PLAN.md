@@ -1,4 +1,40 @@
 # 10_IMPLEMENTATION_PLAN
+
+> **컴퓨터 유즈 검색 (2026-11-28):** [실행 기록](DEBIAN_COMPUTER_SEARCH_2026-11-28.md)은 Docker/VMware GUI를 실제 검색한 결과와 엔진 자동 기동/필터 복구를 구분한다. 원 Debian asset의 현재 신원·loaded OpenSSL 관측은 BLOCKED이며 제품 코드·승인 구조/버전·이전 FAIL·정식 gate를 유지한다.
+
+> **현재 Debian 관측 차단 (2026-11-27):** [실행 기록](DEBIAN_CURRENT_IDENTITY_EXECUTION_2026-11-27.md)은 보존 수집 데이터의 연결과 현재 Docker/WSL/VMware 목록을 대조했으나 동일 대상 신원을 연결하지 못해 현재 loaded OpenSSL 수집을 BLOCKED로 남긴다. 현재 endpoint/신원 정보가 필요하며 원 영향 미확인·제품/승인 기준·이전 FAIL·정식 gate를 유지한다.
+
+> **CVE-2014-0160 원천 대조 (2026-11-27):** [설계](../03-design/HEARTBLEED_SOURCE_IMPACT_2026-11-27.md)·[실행](HEARTBLEED_SOURCE_IMPACT_EXECUTION_2026-11-27.md)은 package/version/time·원 판정·별도 영향 검토를 카드/모델 밖 주석/보고서에 연결한다. 보존 source 대조와 현재 영향 미확인을 구분하고 원 context/KEV·native AI/검토·승인 구조/버전·이전 FAIL·정식 gate를 유지한다.
+
+> **자산별 공개 KEV 참고 연결 (2026-11-27):** [설계](../03-design/ASSET_KEV_REFERENCE_2026-11-27.md)·[실행](ASSET_KEV_EXECUTION_2026-11-27.md)은 명시 CVE를 기존 고정 사본에 연결하고 카드·모델 밖의 참고 주석·보고서 부록을 추가한다. 원 context/판정·native 초안/검토·승인 구조/버전·이전 FAIL과 정식 gate는 유지하며 공개 등재를 자산 영향/침해나 조치 승인으로 승격하지 않는다.
+
+> **안전 기본값·외부 자료 채택 (2026-11-27):** [설계](../03-design/SAFE_DEFAULTS_2026-11-27.md)·[실행](SAFE_DEFAULTS_EXECUTION_2026-11-27.md)은 합성 IOC/준비 상태/레거시 쓰기의 오해를 제한하고 [공식 skill·고정 KEV 참고자료](EXTERNAL_RESOURCE_ADOPTION_2026-11-27.md)를 사용한다. 로컬232검사·실제 앱8요청/원 기록 보존만 PASS이며 새 모델·룰/조치·기존 gate 승격은 없다.
+
+> **새 웹 사건 후보 등록 확장 (2026-11-27):** [설계](../03-design/REVIEWED_WEB_CANDIDATE_2026-11-27.md)·[실행](REVIEWED_WEB_CANDIDATE_EXECUTION_2026-11-27.md)은 같은 사건의 native 브리핑·현재 입력/초안·최신 검토·모델 실행 근거·웹 플레이북에 결속한 미적용 후보를 기존 포맷으로 등록한다. legacy AI/archive 기본 허용 범위는 유지하고 명시 구성한 새 웹 경로만 PLAYBOOK_UPDATE를 허용한다. 실제 후보1건과 사건/업무 보고서·159영향 검사의 한정 PASS이며 룰 배포·탐지 튜닝·재시험 실행·정식 gate 승격은 아니다. 승인 구조/버전·원 판정·이전 FAIL은 유지한다.
+
+> **업무 후속 조사·개선 검토 연결 (2026-11-27):** 사용자 다음 작업의 [설계](../03-design/INVESTIGATION_HANDOFF_2026-11-27.md)·[실행](INVESTIGATION_HANDOFF_EXECUTION_2026-11-27.md)은 기존 업무에 같은 원천의 후속 단계·미적용 제안·향후 기준을 연결한다. 명시적 메모 입력/별도 저장과 기존 원 조사·후보 검토 경로를 재사용하며 journal 구조·후보 allowlist·룰/조치/모델/승인 기준은 바꾸지 않는다. 실제2업무/7개정과 영향110검사의 한정 PASS이며 탐지 튜닝·재시험 결과나 정식 gate 승격이 아니다. 승인 구조/버전·원 판정·이전 FAIL은 유지한다.
+
+> **조사 업무·우선순위 1–2단계 실행 (2026-11-27):** 사용자 승인 범위의 [설계](../03-design/INVESTIGATION_WORKFLOW_2026-11-27.md)와 [실행 기록](INVESTIGATION_WORKFLOW_EXECUTION_2026-11-27.md)은 기존 등록 사건/자산에 별도 로컬 업무 이력과 WORK_PRIORITY_V1을 연결한다. 실제2업무/6개정·재시작 보존·기존 원 판정/AI 보고서 보존과 영향264검사만 PASS이며 Windows symlink1검사는 SKIP으로 남긴다. 실제 자료와 시험 fixture를 구분하고 미확인 출처/문맥을 안전으로 추정하지 않는다. 원문 저장 인수·모델 재추론·새 공격은 추가하지 않았으며 VMware/고정 버전·기존 FAIL·정식 gate는 유지한다.
+
+> **채택 시안 실제 콘솔 적용 (2026-11-27):** 사용자 지시에 따른 [엔터프라이즈 관제 UI 실행](ENTERPRISE_CONSOLE_EXECUTION_2026-11-27.md)은 기존 API 기반의 범위별 수치·3차트·사건/자산 검색·AI 조사 바로가기를 실제 console에 연결했다. 묶음 완성 후 영향170개 및 실제 보존 경로만 PASS이며 현재/보존·미확인/0·AI 로컬 검토/운영 승인을 구분한다. 초기 범위는 보존 실측, 현재 범위는 기존 출처/만료/보류 행 조건을 따른다. backend/CSP·모델/VMware/고정 버전·이전 FAIL·정식 gate는 유지한다.
+
+> **시각 재설계 실행 (2026-11-27):** 사용자의 새 디자인 요청에 따라 [조사 보드](FIELDBOARD_UI_EXECUTION_2026-11-27.md)를 라일락 파일 작업면·상단 폴더 메뉴·노란 조사 메모·가로 자산 목록과 자료/근거 문서로 구현했다. 영향117개 최신 검사와 실제 보존 자료 UI만 PASS이며 이전 UI007·FAIL·모델/VMware/고정 버전·정식 gate는 유지한다. 사용자 시각 만족·전체 모델/Release 인수를 뜻하지 않는다.
+
+> **사용자 승인 UI 1차 실행 (2026-11-27):** [나의 작업대·통합 자산 조사 UI](WORKSPACE_UI_EXECUTION_2026-11-27.md)는 기존 승인 구조에서 디자인 토큰·실제 상태 기반 작업 목록·자산 자료/근거 탐색을 구현했다. 로컬158개 최신 검사와 실제 보존 자료의 화면 흐름만 PASS이며 새 모델/조치·저장/이벤트 계약·Core gate는 변경하지 않는다. 초기 표시/검사 실패와 이전 증거를 보존한다.
+
+> **자산 AI 신원·근거 오류 수정 실행 (2026-11-27):** [수정 실행 기록](ASSET_AI_RECHECK_EXECUTION_2026-11-27.md)과 [DESIGN-ISSUE-011](../02-architecture/DESIGN-ISSUE-011-ASSET-BRIEFING-SOURCE-SCOPE.md)은 같은 승인 모델/VMware/버전에서 Win32 신원 관측과 출력 근거 경계를 보정한다. 관측 요약/범위 문장 선택과 모델 작성 질문을 표시하고 보존 실측1자산의 실제 생성·LOCAL_SELF_REPORTED 채택·같은 보고서만 PASS로 인수했다. 이전 FAIL·판정/조치 승인·통합 이벤트·정식 gate는 유지한다. 전체 모델/운영/Release의 인수나 아키텍처 기준 변경이 아니다.
+
+> **사용자 승인 확장1–2단계 실행 (2026-11-27):** [공통 자산·결과 어댑터/통합 카드 실행 기록](INTEGRATED_ASSETS_EXECUTION_2026-11-27.md)은 기존 SOC·취약점 도구·대응 도구를 읽기 전용으로 연결한다. 이는 UI/조사 projection이며 ADR-017 통합 이벤트·저장 schema나 VMware/고정 버전을 변경하지 않는다. 실측/합성/미확인, 생산자 판정/AI 의견/조치 승인을 분리하며 같은 서비스라는 근거 없는 자산 병합은 금지한다. 실제 모델1회 FAIL·기존 gate와 FAIL을 보존하고 전체 Release 인수로 확대하지 않는다.
+
+> **공통 이벤트 계약 대체 (2026-11-25):** [승인 ADR-017 A안](../02-architecture/ADR-017-UNIFIED-EVENT-CONTRACT.md)은 본 계획의8domain·UUIDv4와 LLD의 수치 severity1~10을 정합화하고 category 배열·추가 필드 거부를 확정했다. source timestamp/IP/ID/score/outcome의 누락을 기본값으로 채우지 않는다. schema 공통 코드·mapping 준비와 실제 저장/권한·운영 인수는 구분하며 기존 raw·역사 문서·고정 VMware 구조/버전은 유지한다.
+
+> **Platform supersession (2026-11-24):** [ADR-013](../02-architecture/ADR-013-VMWARE-WORKSTATION-PLATFORM.md) accepts VMware Workstation for the Lab. Stop additional Hyper-V provisioning/resume/installation; preserve prior objects and evidence. Phase 0/2/3/4/7/8 implementation must use VMware runtime discovery and actual packet visibility. Phase order, isolation, pinned IDS/SIEM and objective evidence remain mandatory; platform acceptance alone passes no runtime gate.
+
+> **시각 데이터 계약 대체 (2026-11-25):** [승인 ADR-016](../02-architecture/ADR-016-TIMESTAMP-AUTHORITY.md)의 A안은 원천 발생 시각과 실제 수신·색인 응답 관측을 분리한다. §36의 ONLINE/replay 조건을 이 결정으로 정합화하며 구현·실제 저장/재조회·전체 gate 인수는 별도다.
+
+> **VMware 최신 실행 단위 (2026-11-25):** [재부팅 후 결과](OPERATIONS_VALIDATION_POSTBOOT_EXECUTION_2026-11-24.md#latest-phase-result)와 [EV-E2E-004](../../evidence/EV-E2E-004/metadata.md)에 두 Agent CA·Sensor 자동 시작·세 fresh PCAP/EVE/native Snort 대조군·같은4문서 SIEM 검색 API·ONLINE·정기 작업·소유 터널 종료의 한정 PASS를 연결했다. 전체 시나리오·AI runtime·E2E·Release는 별도 인수 대상이다. [다음 실행 계획](NEXT_EXECUTION_PLAN_2026-11-25.md)은 이 구현 기준선의 단계·승인 아키텍처를 유지한다.
+
+> **VMware 초기 실행 이력:** [gateway/sensor 역할 이전·재접속·현 주소 라우팅](../../evidence/EV-NET-008/metadata.md) 시점에는 C 단위만 PASS, FW FAIL, 패시브 NET/MIRROR BLOCKED였다. [역할 이전 실행서](VMWARE_NETWORK_ROLE_RESTORE_2026-11-24.md)의 당시 상태와 실패는 보존하며 이후 인수는 상단 최신 실측을 따른다.
 # AegisAI — AI for Security × Security for AI 통합 구축 및 구현 계획서
 
 ---
@@ -541,9 +577,14 @@ Pydantic v2 기반의 엄격한 직렬화/역직렬화 라이브러리를 구현
 # 36. Schema Validation 엔진 (`MOD-ING-002`)
 
 유입되는 모든 이벤트에 대해 다음 유효성 검증을 인라인으로 강제한다:
-- `@timestamp`: ISO 8601 UTC 포맷 여부 검증 (오차 허용 범위: 현재 시간 기준 $\pm 10$분).
+- `@timestamp`: 검증된 원천 이벤트/패킷 발생 시각의 ISO 8601 UTC 값. 누락·불명 offset·상충하는 source 값은 거부하고 현재시각·현재연도·수집시각으로 대체하지 않는다.
+- `event.created`: producer가 실제 제공한 최초 생성 시각만 보존하며 없으면 생략한다. receiver 현재시각이나 `@timestamp` 복사로 채우지 않는다.
+- `event.ingested`: adapter가 해당 입력을 수신할 때 한 번 실제 관측한 UTC다. 실제 관측 없이 수집 성공을 표시하지 않는다.
+- [ADR-016](../02-architecture/ADR-016-TIMESTAMP-AUTHORITY.md)의 trusted caller context가 `ONLINE` 또는 `OFFLINE_REPLAY`를 명시한다. ONLINE은 실제 `event.ingested`와 원천 `@timestamp` 차이에 ±600초를 적용하고 경계 밖이면 원본 보존·거부/격리 사유를 기록한다. OFFLINE_REPLAY는 역사 시각을 유지하며 이 온라인 창으로 거부하지 않는다. 오래된 입력의 자동 replay 전환과 온라인 신선도/실시간 성능 PASS 승계는 금지한다. 모드는 writer context/receipt에 보존하며 임의의 새 ECS 필드를 추가하지 않는다.
+- Schema12의 5초 비교는 producer가 명확한 두 실제 값이 있을 때만 계산한다. 값의 차이를 독립 관측 없이 NTP clock skew나 host 간 성능으로 확정하지 않는다. 색인 응답의 관측 시각·index/document ID는 별도 저장 receipt에 기록하며 원천 `@timestamp`를 덮어쓰지 않는다. 응답 미수신·실패는 저장/조회 PASS가 아니다.
 - `event.domain`: 승인된 8대 도메인(`NETWORK`, `HOST_ENDPOINT`, `AI_SECURITY`, `IDENTITY`, `APPLICATION`, `CLOUD`, `DATA_SECURITY`, `ORCHESTRATION`) 열거형 확인.
-- `trace_id`: UUIDv4 포맷 강제. 누락 시 인제스천 게이트웨이에서 자동 생성 주입.
+- `aegis.trace_id`: ADR-017의 canonical 소문자 UUIDv4. trusted ingress가 pipeline trace를 명시 공급하며 source ID와 구분한다. 모델/validator가 누락 ID를 자동 생성하지 않는다. 실제 생성 권위·전파 근거는 별도 source/caller profile로 보존한다.
+- `event.severity`: ADR-017의 JSON integer1~10/저장 long. source 수치 또는 명시 검토한 변환만 사용하며 누락·미지 등급의 기본값을 만들지 않는다. `event.category`는 list[str], nested 미정의 필드는 extra='forbid'/dynamic:strict로 거절한다.
 - 유효성 검증 실패 이벤트는 드롭하지 않고 `soc-dlq-*` (Dead Letter Queue)로 격리하여 원인 분석.
 
 ---
@@ -562,6 +603,7 @@ Pydantic v2 기반의 엄격한 직렬화/역직렬화 라이브러리를 구현
 
 - 포렌식 무결성 및 증적 가치를 보존하기 위해 수집된 원본 로그 페이로드는 `event.original` 필드에 변경 없이 그대로 유지한다.
 - 단, `06_AI_SECURITY_POLICY`의 마스킹 정책에 따라 주민등록번호 등 치명적 PII가 포함된 경우 마스킹된 원본을 보존한다.
+- [승인 ADR-015](../02-architecture/ADR-015-RAW-EVENT-REFERENCE.md): `aegis.raw_event_ref`는 전체 입력 record bytes의 `sha256:<64 lower-hex>` keyword다. 위치·보관 사본은 기존 evidence manifest에서 연결하고 PCAP hash와 구분한다. manifest가 원문 보존·PII 정책·실제 저장/재조회 인수를 대신하지 않는다.
 
 ---
 

@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-006",
+  "artifact": "p0-budget",
+  "created_at": "2026-11-23T12:23:08.793306+00:00",
+  "document_status": "DRAFT session thresholds; no operating policy change",
+  "result": "BLOCKED",
+  "gate": "GATE-HOST-01 / bounded P0 execution eligibility",
+  "requirement": "Use actual static startup memory, current free volumes and preserved state to review bounded P0 units without forcing virtual maximum-capacity stress examples as a universal minimum.",
+  "design": "Approved four Hyper-V VMs / fixed network / passive sensor / pinned versions unchanged; prepare only.",
+  "implementation_phase": "Phase 0 / preparation steps 1-3: recovery procedure, VMnet10 change/undo plan, bounded P0 budget",
+  "test": "Runtime metadata source plus arithmetic/provenance/threshold validation only. No VM boot, restore or routing/capture test.",
+  "scenario": "Read-only preparation, single-VM resume review and four-VM short routing/visibility review as separate unexecuted stages.",
+  "component": "Host RAM/free-space, static Hyper-V memory, checkpoint/Saved state and short-session evidence writes",
+  "expected": "Separate measured configuration and snapshots from draft write/memory/stop assumptions, preserve existing copies and architecture.",
+  "actual": "Actual memory is static 17 GiB total. Resource arithmetic and stop thresholds are recorded; OS/boot/restore/network prerequisites remain unverified, and the four-VM conservative session disk comparison is below the proposed entry bound.",
+  "pcap": "No packet capture performed; future short ICMP capture budget is a proposal",
+  "rule": "NOT APPLICABLE",
+  "incident": "NOT APPLICABLE",
+  "attack_mapping": "NOT APPLICABLE",
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": "NOT CREATED"
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-readiness-2026-11-23/admin-20261123T211914/inventory.json",
+      "sha256": "368be0938865a6593c398b6b207c1234aca5cdb24955fda40214f7efebbb0720",
+      "hash_scope": "File bytes at budget generation"
+    },
+    {
+      "path": "evidence/EV-HOST-006/scope-confirmation.json",
+      "sha256": "900e3d575a91f16ca6410b82fbda0fbc378418048506a10808657fdcb162f698",
+      "hash_scope": "File bytes at budget generation"
+    },
+    {
+      "path": "evidence/EV-HOST-005/recovery-copy.json",
+      "sha256": "a32da6ecfb6d0e10f827bf743db46699562ba4c9fdd6e0076e3440f5b6e2b58d",
+      "hash_scope": "File bytes at budget generation"
+    },
+    {
+      "path": "evidence/EV-HOST-005/storage-remediation.json",
+      "sha256": "34ed15d67a46555c15de29a0b19499b76386d84fad10ae6ca0d006d0fe5383d2",
+      "hash_scope": "File bytes at budget generation"
+    },
+    {
+      "path": "infrastructure/hyper-v/03_provision_vms.ps1",
+      "sha256": "7abcbe62eddf49dc647865e28716afd0cbc34051f781f3ba1960301c25df74f9",
+      "hash_scope": "File bytes at budget generation"
+    }
+  ],
+  "runtime_inputs": {
+    "data_provenance": "RUNTIME",
+    "source_started_at": "2026-11-23T21:19:16.8005059+09:00",
+    "source_completed_at": "2026-11-23T21:19:24.8475832+09:00",
+    "administrator": true,
+    "source_collection_status": "BLOCKED",
+    "query_count": 45,
+    "query_results": {
+      "PASS": 41,
+      "FAIL": 0,
+      "BLOCKED": 4
+    },
+    "compatibility_query_scope": "Four copied-config compatibility reports were BLOCKED by existing same-ID registration. No import/registration/removal/repair was performed; no corruption or recoverability conclusion is drawn.",
+    "vms": [
+      {
+        "vm": "soc-gateway",
+        "id": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "state_before": "Saved",
+        "state_after": "Saved",
+        "state_observed_at": "2026-11-23T21:19:20.1250487+09:00",
+        "memory_observed_at": "2026-11-23T21:19:20.1509988+09:00",
+        "dynamic_memory_enabled": false,
+        "startup_bytes": 1073741824,
+        "startup_gib": 1.0,
+        "maximum_bytes_metadata_only": 1099511627776,
+        "maximum_is_allocated_ram": false,
+        "memory_assigned_bytes": 0,
+        "memory_demand_bytes": 0,
+        "vcpu_count": 1,
+        "automatic_checkpoints_enabled": true,
+        "checkpoint_ids": [
+          "3abe3567-f598-4c99-a34f-b5f28568eefb"
+        ],
+        "checkpoint_count": 1,
+        "checkpoint_types": [
+          "Standard"
+        ],
+        "dvd_device_count": 0,
+        "secure_boot": "On",
+        "secure_boot_template": "MicrosoftUEFICertificateAuthority",
+        "boot_order_types": [
+          "Network",
+          "Drive",
+          "Network",
+          "Network"
+        ],
+        "guest_os_installation": "NOT VERIFIED",
+        "boot_and_saved_restore": "NOT VERIFIED"
+      },
+      {
+        "vm": "soc-victim",
+        "id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+        "state_before": "Saved",
+        "state_after": "Saved",
+        "state_observed_at": "2026-11-23T21:19:21.4368843+09:00",
+        "memory_observed_at": "2026-11-23T21:19:21.4606646+09:00",
+        "dynamic_memory_enabled": false,
+        "startup_bytes": 4294967296,
+        "startup_gib": 4.0,
+        "maximum_bytes_metadata_only": 1099511627776,
+        "maximum_is_allocated_ram": false,
+        "memory_assigned_bytes": 0,
+        "memory_demand_bytes": 0,
+        "vcpu_count": 2,
+        "automatic_checkpoints_enabled": true,
+        "checkpoint_ids": [
+          "98a37489-daa9-44df-8546-838d247a2dc2"
+        ],
+        "checkpoint_count": 1,
+        "checkpoint_types": [
+          "Standard"
+        ],
+        "dvd_device_count": 0,
+        "secure_boot": "On",
+        "secure_boot_template": "MicrosoftUEFICertificateAuthority",
+        "boot_order_types": [
+          "Network",
+          "Drive"
+        ],
+        "guest_os_installation": "NOT VERIFIED",
+        "boot_and_saved_restore": "NOT VERIFIED"
+      },
+      {
+        "vm": "soc-sensor",
+        "id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "state_before": "Saved",
+        "state_after": "Saved",
+        "state_observed_at": "2026-11-23T21:19:22.4137790+09:00",
+        "memory_observed_at": "2026-11-23T21:19:22.4364144+09:00",
+        "dynamic_memory_enabled": false,
+        "startup_bytes": 8589934592,
+        "startup_gib": 8.0,
+        "maximum_bytes_metadata_only": 1099511627776,
+        "maximum_is_allocated_ram": false,
+        "memory_assigned_bytes": 0,
+        "memory_demand_bytes": 0,
+        "vcpu_count": 4,
+        "automatic_checkpoints_enabled": true,
+        "checkpoint_ids": [
+          "d6ecfd9c-0a2b-4578-a132-012426679b7b"
+        ],
+        "checkpoint_count": 1,
+        "checkpoint_types": [
+          "Standard"
+        ],
+        "dvd_device_count": 0,
+        "secure_boot": "On",
+        "secure_boot_template": "MicrosoftUEFICertificateAuthority",
+        "boot_order_types": [
+          "Network",
+          "Drive",
+          "Network"
+        ],
+        "guest_os_installation": "NOT VERIFIED",
+        "boot_and_saved_restore": "NOT VERIFIED"
+      },
+      {
+        "vm": "soc-attacker",
+        "id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+        "state_before": "Saved",
+        "state_after": "Saved",
+        "state_observed_at": "2026-11-23T21:19:17.9158484+09:00",
+        "memory_observed_at": "2026-11-23T21:19:17.9457861+09:00",
+        "dynamic_memory_enabled": false,
+        "startup_bytes": 4294967296,
+        "startup_gib": 4.0,
+        "maximum_bytes_metadata_only": 1099511627776,
+        "maximum_is_allocated_ram": false,
+        "memory_assigned_bytes": 0,
+        "memory_demand_bytes": 0,
+        "vcpu_count": 2,
+        "automatic_checkpoints_enabled": true,
+        "checkpoint_ids": [
+          "8a82d7a6-3023-430a-816b-968f66222242"
+        ],
+        "checkpoint_count": 1,
+        "checkpoint_types": [
+          "Standard"
+        ],
+        "dvd_device_count": 0,
+        "secure_boot": "Off",
+        "secure_boot_template": "MicrosoftWindows",
+        "boot_order_types": [
+          "Network",
+          "Drive"
+        ],
+        "guest_os_installation": "NOT VERIFIED",
+        "boot_and_saved_restore": "NOT VERIFIED"
+      }
+    ],
+    "configured_static_startup_total_bytes": 18253611008,
+    "configured_static_startup_total_gib": 17.0,
+    "vcpu_total": 9,
+    "maximum_not_aggregated_as_allocated_ram": true,
+    "host_memory": {
+      "observed_at": "2026-11-23T21:19:23.8358411+09:00",
+      "total_visible_kib": 66945364,
+      "free_physical_kib": 38125412,
+      "conversion_bytes_per_kib": 1024,
+      "total_visible_gib": 63.844074,
+      "free_physical_gib": 36.359226,
+      "scope": "Snapshot of currently free physical RAM, not commit limit, Hyper-V admission guarantee, contiguous RAM guarantee or workload headroom measurement."
+    },
+    "fixed_drives": [
+      {
+        "drive": "C:",
+        "size_bytes": 1891237883904,
+        "free_bytes": 54038552576,
+        "free_gib": 50.327324,
+        "observed_at": "2026-11-23T21:19:24.1844828+09:00"
+      },
+      {
+        "drive": "I:",
+        "size_bytes": 107373129728,
+        "free_bytes": 87879233536,
+        "free_gib": 81.843914,
+        "observed_at": "2026-11-23T21:19:24.1844828+09:00"
+      }
+    ],
+    "c_i_free_summed": false,
+    "i_same_physical_disk_as_c": true,
+    "guest_os_installation": "NOT VERIFIED",
+    "guest_boot": "NOT VERIFIED",
+    "saved_restore": "NOT VERIFIED",
+    "scope_authority": "evidence/EV-HOST-006/scope-confirmation.json records user confirmation that VMnet10 is Lab-only and temporary reconnection is acceptable. Do not repeat owner confirmation. This is not execution permission for VM/IP/switch changes in the preparation segment."
+  },
+  "preserved_copy": {
+    "path": "I:/SOC-Lab-Recovery/backup-20261123T205641-48ffa516",
+    "file_count": 32,
+    "known_vm_file_bytes": 146914036,
+    "proof_reference": "evidence/EV-HOST-005/recovery-copy.json",
+    "hash_and_copied_vhd_scope": "Preserved files and copied chain metadata, not actual restore or boot proof.",
+    "new_copy_in_this_segment": false,
+    "independent_failure_domain_backup": false,
+    "planned_additional_i_write_bytes": 0,
+    "i_free_preservation_floor_gib_proposal": 10,
+    "policy_or_cleanup_change": false
+  },
+  "threshold_source": {
+    "kind": "Session planning proposal by agent; not measured rate/maximum and not previously approved resource or retention policy.",
+    "derivation": "Configured static Startup bytes plus explicit Saved/checkpoint/worker assumptions, bounded workload and evidence caps, background/reaction allowances and host reserve.",
+    "universal_virtual_maximum_capacity_requirement": false,
+    "166_194_772_gib_required_for_readonly_or_any_p0_entry": false,
+    "existing_file_shrink_or_reclaim_credit_bytes": 0,
+    "same_copy_and_log_data_double_counted": false
+  },
+  "stage_budgets": [
+    {
+      "stage_id": "P0-A",
+      "label": "Read-only preparation and baseline sampling",
+      "data_kind": "PROPOSED_SESSION_BUDGET_NOT_APPROVED_RESOURCE_POLICY",
+      "participants": [],
+      "vm_count": 0,
+      "actual_configured_static_startup_gib": 0.0,
+      "session_seconds_cap_proposal": 600,
+      "checkpoint_assumption": {
+        "new_generation_limit_per_vm": 0,
+        "existing_checkpoint_ids_preserved": true,
+        "checkpoint_saved_state_allowance_gib": 0,
+        "format_metadata_allowance_gib": 0,
+        "assumption_not_verified_maximum": true
+      },
+      "guest_vhd_positive_growth_cap_gib_proposal": 0,
+      "guest_log_cap_gib_proposal_included_in_guest_growth": 0,
+      "pcap_cap_gib_proposal_included_in_guest_growth": 0,
+      "host_session_evidence_cap_gib_proposal": 0.25,
+      "positive_lab_c_growth_before_emergency_gib": 0.25,
+      "nonlab_c_growth_allowance_gib_proposal": 2,
+      "c_reaction_guard_gib_proposal": 2,
+      "emergency_saved_state_allowance_gib_proposal": 0,
+      "host_c_free_reserve_gib_proposal": 20,
+      "c_admission_strictly_greater_than_gib": 24.25,
+      "current_c_free_gib": 50.327324,
+      "current_c_minus_proposed_admission_gib": 26.077324,
+      "gap_to_proposed_admission_gib_not_universal_minimum": 0,
+      "c_early_hold_at_or_below_gib_proposal": 22,
+      "extra_hyperv_or_observer_ram_gib_proposal": 0.125,
+      "background_ram_allowance_gib_proposal": 2,
+      "ram_reaction_guard_gib_proposal": 1,
+      "host_free_physical_ram_reserve_gib_proposal": 8,
+      "free_physical_ram_admission_strictly_greater_than_gib": 11.125,
+      "current_free_physical_ram_gib": 36.359226,
+      "current_free_physical_ram_minus_proposed_admission_gib": 25.234226,
+      "free_physical_ram_early_hold_at_or_below_gib_proposal": 9,
+      "snapshot_arithmetic_only": {
+        "c_comparison": "PASS",
+        "ram_comparison": "PASS",
+        "is_boot_or_execution_authorization": false
+      },
+      "execution_performed": false,
+      "runtime_gate_result": "BLOCKED",
+      "conditions": [
+        "Thresholds, overheads and growth caps are proposals, not actual workload measurements or product guarantees.",
+        "The small guest delta applies only to an already installed guest in a very short observation session. OS installation, updates, package operations, IDS, Snort and Wazuh deployment are outside this model.",
+        "Guest installation/boot/Saved-state restore remain unverified. Do not enter an installer or change firmware, state files, checkpoints or memory to make this estimate fit.",
+        "Five-second observation is not a disk or memory quota. Bursts or delayed stopping may exceed all assumed margins. Entry requires functioning observations and a reviewed stopping/holding unit.",
+        "Current execution scope is preparation only. No VM/adapter/IP/vSwitch/service state change is authorized by this budget."
+      ]
+    },
+    {
+      "stage_id": "P0-B",
+      "label": "Conditional single gateway resume review",
+      "data_kind": "PROPOSED_SESSION_BUDGET_NOT_APPROVED_RESOURCE_POLICY",
+      "participants": [
+        "soc-gateway"
+      ],
+      "vm_count": 1,
+      "actual_configured_static_startup_gib": 1.0,
+      "session_seconds_cap_proposal": 300,
+      "checkpoint_assumption": {
+        "new_generation_limit_per_vm": 1,
+        "existing_checkpoint_ids_preserved": true,
+        "checkpoint_saved_state_allowance_gib": 1.25,
+        "format_metadata_allowance_gib": 0.25,
+        "assumption_not_verified_maximum": true
+      },
+      "guest_vhd_positive_growth_cap_gib_proposal": 0.5,
+      "guest_log_cap_gib_proposal_included_in_guest_growth": 0.0625,
+      "pcap_cap_gib_proposal_included_in_guest_growth": 0,
+      "host_session_evidence_cap_gib_proposal": 0.0625,
+      "positive_lab_c_growth_before_emergency_gib": 2.0625,
+      "nonlab_c_growth_allowance_gib_proposal": 2,
+      "c_reaction_guard_gib_proposal": 2,
+      "emergency_saved_state_allowance_gib_proposal": 1.25,
+      "host_c_free_reserve_gib_proposal": 20,
+      "c_admission_strictly_greater_than_gib": 27.3125,
+      "current_c_free_gib": 50.327324,
+      "current_c_minus_proposed_admission_gib": 23.014824,
+      "gap_to_proposed_admission_gib_not_universal_minimum": 0,
+      "c_early_hold_at_or_below_gib_proposal": 23.25,
+      "extra_hyperv_or_observer_ram_gib_proposal": 0.25,
+      "background_ram_allowance_gib_proposal": 2,
+      "ram_reaction_guard_gib_proposal": 1,
+      "host_free_physical_ram_reserve_gib_proposal": 8,
+      "free_physical_ram_admission_strictly_greater_than_gib": 12.25,
+      "current_free_physical_ram_gib": 36.359226,
+      "current_free_physical_ram_minus_proposed_admission_gib": 24.109226,
+      "free_physical_ram_early_hold_at_or_below_gib_proposal": 9,
+      "snapshot_arithmetic_only": {
+        "c_comparison": "PASS",
+        "ram_comparison": "PASS",
+        "is_boot_or_execution_authorization": false
+      },
+      "execution_performed": false,
+      "runtime_gate_result": "BLOCKED",
+      "conditions": [
+        "Thresholds, overheads and growth caps are proposals, not actual workload measurements or product guarantees.",
+        "The small guest delta applies only to an already installed guest in a very short observation session. OS installation, updates, package operations, IDS, Snort and Wazuh deployment are outside this model.",
+        "Guest installation/boot/Saved-state restore remain unverified. Do not enter an installer or change firmware, state files, checkpoints or memory to make this estimate fit.",
+        "Five-second observation is not a disk or memory quota. Bursts or delayed stopping may exceed all assumed margins. Entry requires functioning observations and a reviewed stopping/holding unit.",
+        "Current execution scope is preparation only. No VM/adapter/IP/vSwitch/service state change is authorized by this budget."
+      ]
+    },
+    {
+      "stage_id": "P0-C",
+      "label": "Conditional four-VM routing/visibility test review",
+      "data_kind": "PROPOSED_SESSION_BUDGET_NOT_APPROVED_RESOURCE_POLICY",
+      "participants": [
+        "soc-gateway",
+        "soc-victim",
+        "soc-sensor",
+        "soc-attacker"
+      ],
+      "vm_count": 4,
+      "actual_configured_static_startup_gib": 17.0,
+      "session_seconds_cap_proposal": 900,
+      "checkpoint_assumption": {
+        "new_generation_limit_per_vm": 1,
+        "existing_checkpoint_ids_preserved": true,
+        "checkpoint_saved_state_allowance_gib": 18.0,
+        "format_metadata_allowance_gib": 1.0,
+        "assumption_not_verified_maximum": true
+      },
+      "guest_vhd_positive_growth_cap_gib_proposal": 4,
+      "guest_log_cap_gib_proposal_included_in_guest_growth": 0.25,
+      "pcap_cap_gib_proposal_included_in_guest_growth": 0.0625,
+      "host_session_evidence_cap_gib_proposal": 0.25,
+      "positive_lab_c_growth_before_emergency_gib": 23.25,
+      "nonlab_c_growth_allowance_gib_proposal": 2,
+      "c_reaction_guard_gib_proposal": 2,
+      "emergency_saved_state_allowance_gib_proposal": 18.0,
+      "host_c_free_reserve_gib_proposal": 20,
+      "c_admission_strictly_greater_than_gib": 65.25,
+      "current_c_free_gib": 50.327324,
+      "current_c_minus_proposed_admission_gib": -14.922676,
+      "gap_to_proposed_admission_gib_not_universal_minimum": 14.922676,
+      "c_early_hold_at_or_below_gib_proposal": 40.0,
+      "extra_hyperv_or_observer_ram_gib_proposal": 1.0,
+      "background_ram_allowance_gib_proposal": 2,
+      "ram_reaction_guard_gib_proposal": 1,
+      "host_free_physical_ram_reserve_gib_proposal": 8,
+      "free_physical_ram_admission_strictly_greater_than_gib": 29.0,
+      "current_free_physical_ram_gib": 36.359226,
+      "current_free_physical_ram_minus_proposed_admission_gib": 7.359226,
+      "free_physical_ram_early_hold_at_or_below_gib_proposal": 9,
+      "snapshot_arithmetic_only": {
+        "c_comparison": "BLOCKED",
+        "ram_comparison": "PASS",
+        "is_boot_or_execution_authorization": false
+      },
+      "execution_performed": false,
+      "runtime_gate_result": "BLOCKED",
+      "conditions": [
+        "Thresholds, overheads and growth caps are proposals, not actual workload measurements or product guarantees.",
+        "The small guest delta applies only to an already installed guest in a very short observation session. OS installation, updates, package operations, IDS, Snort and Wazuh deployment are outside this model.",
+        "Guest installation/boot/Saved-state restore remain unverified. Do not enter an installer or change firmware, state files, checkpoints or memory to make this estimate fit.",
+        "Five-second observation is not a disk or memory quota. Bursts or delayed stopping may exceed all assumed margins. Entry requires functioning observations and a reviewed stopping/holding unit.",
+        "Current execution scope is preparation only. No VM/adapter/IP/vSwitch/service state change is authorized by this budget."
+      ]
+    }
+  ],
+  "accounting_notes": [
+    "Guest log and sensor PCAP proposals are subsets of guest VHD growth, not extra C: allocations. Host evidence copied out of a guest is a separate copy covered by its host evidence cap.",
+    "Checkpoint Saved-state allowance and emergency Save-state allowance are distinct potential new state generations; no compressed or deleted old-state savings are credited.",
+    "Only one additional checkpoint generation per participating VM is modeled. Preserve all baseline checkpoint IDs. Additional generation, missing baseline ID or unexpected attachment invalidates the plan; no auto-checkpoint setting change is made.",
+    "Current host free RAM already reflects current host/WSL/background use. The additional background and worker allowances are proposed future margin, not a second count of current process memory.",
+    "A snapshot arithmetic PASS only compares numbers to a proposed bound. It is not a gate PASS, live authorization or proof an installed guest will boot.",
+    "Entry uses strictly greater than proposed bound; equality blocks entry. Packet/log/duration cap is a planned end; absolute reserve, stale monitoring or unexpected changes cause early hold."
+  ],
+  "monitoring_plan_proposal": {
+    "executed": false,
+    "baseline_seconds": 60,
+    "capacity_and_ram_sample_interval_seconds": 5,
+    "capacity_and_ram_max_staleness_seconds": 10,
+    "vm_state_checkpoint_attachment_sample_interval_seconds": 10,
+    "vm_state_checkpoint_attachment_max_staleness_seconds": 15,
+    "guest_log_pcap_owned_host_evidence_size_sample_interval_seconds": 5,
+    "pre_entry_measurement_max_age_seconds": 5,
+    "metadata_only_sources": [
+      "CIM Win32_LogicalDisk free bytes for C:/I:",
+      "CIM Win32_OperatingSystem FreePhysicalMemory (KiB)",
+      "Get-VM participating state/MemoryAssigned",
+      "Get-VMSnapshot baseline IDs and count",
+      "Get-VMHardDiskDrive exact participant attachment paths",
+      "Get-Item/Win32 allocation metadata for bounded known original/new-head files; no recursive whole-volume inventory",
+      "Size of only the session-owned evidence/log/capture files"
+    ],
+    "hard_quota_or_guaranteed_burst_bound": false,
+    "unmeasured_risks": [
+      "Guest startup/update write burst",
+      "Checkpoint/state-file allocation and latency",
+      "Host/WSL/Docker concurrent growth",
+      "Observer query delays or loss",
+      "Pause/Save availability and latency"
+    ],
+    "current_segment_stop_behavior": "Stop metadata work/new plan-dependent actions if observation fails or owned output cap is reached. No VM/service/IP state action in the present preparation scope.",
+    "future_execution_stop_behavior": "Future approved run must first stop only its own traffic/capture, flush and preserve evidence, and hold progression. Pause keeps RAM assigned and is not memory recovery. Save writes state and consumes the reserved allowance. Neither pause/save/power-off/restart/checkpoint cleanup is automatic or authorized by this preparation budget; exact stop unit must be reviewed before any future resume."
+  },
+  "short_capture_proposal": {
+    "executed": false,
+    "prerequisites": "Installed guest, discovered actual monitor NIC with no L3, approved switches/routes/default-deny firewall and mirroring, available capture tool and reviewed stop control.",
+    "flow": "10.77.20.20 -> 10.77.30.20 ICMP echo and replies only",
+    "ping_request_count_max": 10,
+    "ping_rate_per_second_max": 1,
+    "icmp_payload_bytes_max": 64,
+    "capture_duration_seconds_max": 60,
+    "tcpdump_packet_count_max": 100,
+    "tcpdump_snaplen_bytes": 256,
+    "capture_file_budget_bytes": 67108864,
+    "classic_pcap_example_bytes_for_100_snaplen_256": 27224,
+    "limits": "Count and snapshot-length options are tool limits; format/version/runtime must be checked before use. Small snapshot is only for this ICMP visibility test, not future IDS payload validation or general retained PCAP. Unique output filename, no rotating overwrite; hash and preserve on closure."
+  },
+  "out_of_scope": [
+    "VM start/resume/pause/save/power-off now",
+    "OS installation or installer entry",
+    "Package or OS update, apt/pip/image pulls",
+    "Suricata/Snort/Wazuh/AI deployment or reconfiguration",
+    "Disk/VM memory resizing, dynamic-memory toggle or firmware/DVD changes",
+    "Extra manual checkpoints, checkpoint merge/delete, Saved State discard",
+    "Full-data PCAP/attack scenario or external target traffic",
+    "Docker df retries, prune, compact/trim, service shutdown or storage relocation",
+    "Retention-policy reduction or preserved-copy deletion"
+  ],
+  "gate_assessment": {
+    "GATE_HOST_01": "BLOCKED",
+    "P0_A_resource_numbers": "PASS",
+    "single_gateway_resume": "BLOCKED: current scope preparation only; OS/Saved/stop-control/network prerequisites not verified, regardless of arithmetic comparison",
+    "four_vm_short_test": "BLOCKED: proposed C: session entry comparison below bound; scope and guest/network prerequisites also incomplete",
+    "GATE_NET_01": "BLOCKED: no actual same-flow tcpdump test",
+    "boot_restore_and_operating_policy": "NOT VERIFIED"
+  },
+  "phase_result": {
+    "phase": "Phase 0 / preparation steps 1-3 bounded P0 resource plan",
+    "status": "BLOCKED",
+    "completed": [
+      "Used latest actual static startup memory/free host RAM/free drive metadata",
+      "Separated readonly/single gateway/four-VM arithmetic and stop bounds",
+      "Specified limited writes, monitoring, reserve and session limits as proposals",
+      "Kept existing recovery copy and approved architecture intact"
+    ],
+    "runtime_values": "Actual Startup sum17GiB; all DynamicMemoryEnabled=false; Saved before/after; DVD count0 each; host and drive values in runtime_inputs.",
+    "tests": "Arithmetic, exact units, source hashes, no-double-counting, scope separation and link verification only.",
+    "evidence": [
+      "evidence/EV-HOST-006/p0-budget.json"
+    ],
+    "issues": [
+      "No installed guest/boot/Saved restore proof",
+      "Four-VM conservative session disk comparison below proposed entry bound",
+      "Sampling and state/checkpoint overhead are unmeasured; no guaranteed quota or response time",
+      "Stop-control and network prerequisites must be concrete before future execution"
+    ],
+    "changes": "Budget document and evidence only; no runtime mutation.",
+    "git": "main; base 3db8b8af434e824f664f72f4a31957a8afa9f00d; no commit created",
+    "gate": "GATE-HOST-01",
+    "gate_result": "BLOCKED",
+    "next_phase": "Finish preparation and review a concrete future transition/limited observation unit using fresh samples. Keep OS installation and downstream IDS/SIEM work under separate budgets and existing gates."
+  },
+  "official_method_references": [
+    {
+      "title": "Microsoft static StartupBytes vs dynamic MaximumBytes",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory?view=windowsserver2025-ps"
+    },
+    {
+      "title": "Win32_OperatingSystem memory snapshot units",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-operatingsystem"
+    },
+    {
+      "title": "tcpdump upstream count and snaplen options",
+      "url": "https://github.com/the-tcpdump-group/tcpdump/blob/master/tcpdump.1.in"
+    }
+  ]
+}

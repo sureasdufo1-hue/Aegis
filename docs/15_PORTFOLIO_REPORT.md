@@ -1,4 +1,7 @@
 # AegisAI — AI for Security × Security for AI Integrated SOC Platform
+
+> **현재 인수 상태 정정 — 2026-11-30:** v2.0은 구현 진행 중이며 릴리스 확정 전이다. 현재 원장의 14개 게이트는 **10 PASS / 0 FAIL / 4 BLOCKED**(ANALYSIS·TUNE·E2E·PORTFOLIO)다. 플랫폼은 **VMware Workstation Pro**다. 아래 기존 서술의 Hyper-V·15개 전수 통과·전체 검증 완료·가상 성능/시험 수는 현재 실측 결과가 아니라 과거 설계/보고서 초안이다. 현재 작업과 남은 실행 범위는 [v2.0 마감 작업](05-testing/V2_RELEASE_CLOSURE_2026-11-30.md)을 따른다. 기만/AI Canary는 v2.0 확정 후 v3.0에 구현한다.
+
 ## 기존 SOC와 AI 보안을 하나의 탐지·분석·대응 체계로 통합한 Evidence-driven Security Engineering Project
 
 ---
@@ -850,7 +853,7 @@ AegisAI v2.0의 최종 평가는 `14_FINAL_EVALUATION_REPORT.md`의 엄격한 �
 ### 23.1 핵심 검증 결과 총괄
 - **치명적 보안 결함률:** **0.0% (Zero Critical Failure 입증 완료)**
 - **필수 요구사항(P0 / MUST) 충족률:** **100.0% (10/10개 요구사항 전수 통과)**
-- **품질 게이트 상태:** **15개 핵심 품질 게이트(GATE-HOST-01 ~ GATE-E2E-01) 전수 통과(CLOSED)**
+- **품질 게이트 상태(2026-11-30):** **정식14개 중10 PASS / 4 BLOCKED, 전체 릴리스 미확정**
 - **발견 사항 조치율:** 15개 발견 사항 중 13건 완전 조치(RESOLVED), 1건 공식 위험 수용(ACCEPTED_RISK), 1건 차기 제안 이관(DEFERRED).
 - **데이터 유출 및 클라우드 의존도:** 시크릿 유출 0건, 상용 클라우드 AI 의존도 0.0% (에어갭 환경 완전 구동).
 

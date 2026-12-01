@@ -1,0 +1,47 @@
+{
+  "scope": "PRESERVED_FIRST_THREE_NATIVE_BRIEFING_FAILURES_NOT_REPAIRED_OR_REPLACED",
+  "runs": [
+    {
+      "version": "v1",
+      "case_id": "web-sql-20261126-01",
+      "semantic_result": "FAIL",
+      "http_status": 503,
+      "rejection_reason": "AI_BRIEFING_SELECTED_CASE_REFERENCE_REQUIRED",
+      "model_output_original_text": "{\n  \"summary\": \"2026-11-26에 10.77.20.20에서 10.77.30.20으로 TCP SID 9010001로 보낸 HTTP 요청이 관찰되었습니다. 이는 이전에 비슷한 행동을 보인 스타일과 동일한 목적지 IP를 공유합니다. (R1, R2, R3)\",\n  \"summary_refs\": [\"R1\", \"R2\", \"R3\"],\n  \"questions\": [\n    {\n      \"question\": \"이 요청이 실제 SQL 실행을 유발했는지 확인할 수 있는 증거는 무엇인가요?\",\n      \"reason\": \"이 사건은 SQL 표식이지만, 실제 SQL 실행 여부는 확인되지 않았습니다. (E1, K2)\",\n      \"evidence_refs\": [\"E1\", \"K2\"]\n    },\n    {\n      \"question\": \"이 요청이 서비스 침해나 데이터 유출을 초래했는지 알려주세요.\",\n      \"reason\": \"현재 자료로는 실제 SQL 실행이나 서비스 침해, 데이터 유출 여부를 확인할 수 없습니다. (E1, K2)\",\n      \"evidence_refs\": [\"E1\", \"K2\"]\n    }\n  ],\n  \"unknowns\": [\n    \"실제 SQL 실행 여부\",\n    \"서비스 침해나 데이터 유출 여부\"\n  ]\n}",
+      "done_reason": "stop",
+      "eval_count": 319,
+      "native_response_sha256": "390e8ea290d3881a264424233d7d30a07926c69d67c94e98f61bad0882289c79",
+      "native_response_hash_scope": "DECODED_NATIVE_RESPONSE_JSON_NOT_HTTP_WIRE_BYTES",
+      "private_semantic_review_sha256": "bbb535372973e8f06cef86f33b7a45ec6cd87e25c7aa05905a2969c4c28cdd5a",
+      "source_files_unchanged": true
+    },
+    {
+      "version": "v2",
+      "case_id": "web-sql-20261126-01",
+      "semantic_result": "FAIL",
+      "http_status": 200,
+      "rejection_reason": null,
+      "model_output_original_text": "{\n  \"summary\": \"2026년 11월 26일 10시 53분경, 10.77.20.20에서 10.77.30.20으로 TCP 포트 80을 통해 HEAD 요청이 발생하여 Suricata SID 9010001r3가 트리거되었다. 이 사건은 이전 사례와 동일한 소스와 목적지 IP를 가진 승인된 웹 표식과 유사하다.\",\n  \"summary_refs\": [\"E1\",\"R1\",\"R2\",\"R3\"],\n  \"questions\": [\n    {\n      \"question\": \"이 사건과 관련된 이전 사례는 어떤 분류를 받았으며, 왜 이 사건이 이전 사례와 유사한지 설명해주세요.\",\n      \"reason\": \"이전 사례와의 유사성을 이해하기 위해 분석이 필요합니다. (R1, R2, R3)\",\n      \"evidence_refs\": [\"R1\", \"R2\", \"R3\"]\n    },\n    {\n      \"question\": \"실제 SQL 실행이나 서비스 침해가 발생했는지 확인할 수 있는 증거는 무엇인가요?\",\n      \"reason\": \"SQL 실행이나 서비스 침해의 증거가 없어 이 사건의 실제 위험성을 판단하기 어렵습니다. (K1, K2)\",\n      \"evidence_refs\": [\"K1\", \"K2\"]\n    }\n  ],\n  \"unknowns\": [\n    \"실제 SQL 실행·서비스 침해·데이터 유출은 이 자료만으로 확인되지 않습니다.\",\n    \"공식 ATT&CK 행위 매핑·실행된 대응 효과·튜닝 개선은 미확인입니다.\"\n  ]\n}",
+      "done_reason": "stop",
+      "eval_count": 400,
+      "native_response_sha256": "adb5e54f8ed9f77bbb82ff47a6665d2cb59dca15600ccb69950928c9c975a864",
+      "native_response_hash_scope": "DECODED_NATIVE_RESPONSE_JSON_NOT_HTTP_WIRE_BYTES",
+      "private_semantic_review_sha256": "1f784943cf0e3169b21f1d4f3daed18752fdcb0a2ae86e5b877d8685495c7180",
+      "source_files_unchanged": true
+    },
+    {
+      "version": "v3",
+      "case_id": "web-sql-20261126-01",
+      "semantic_result": "FAIL",
+      "http_status": 503,
+      "rejection_reason": "AI_BRIEFING_CONTEXT_REFERENCE_REQUIRED",
+      "model_output_original_text": "{\n  \"summary\": \"2026-11-26에 발생한 이 사건은 10.77.20.20에서 10.77.30.20으로 SQL 표식을 보낸 것으로, Suricata SID 9010001rev 3가 이를 감지하여 benign으로 판정했다.\",\n  \"summary_refs\": [\"E1\"],\n  \"questions\": [\n    {\n      \"question\": \"실제 SQL 실행 여부는 어떻게 확인할 수 있나요?\",\n      \"reason\": \"E1의 ACK 패킷만으로는 SQL 실행을 단정할 수 없습니다.\",\n      \"evidence_refs\": [\"E1\",\"K2\"]\n    },\n    {\n      \"question\": \"공식 ATT&CK 행위 매핑은 어떻게 확인할 수 있나요?\",\n      \"reason\": \"현재 ATT&CK 매핑은 NOT VERIFIED 상태입니다.\",\n      \"evidence_refs\": [\"E1\",\"K2\"]\n    }\n  ],\n  \"unknowns\": [\n    \"실제 SQL 실행·서비스 침해·데이터 유출은 이 자료만으로 확인되지 않습니다.\",\n    \"공식 ATT&CK 행위 매핑·실행된 대응 효과·튜닝 개선은 미확인입니다.\"\n  ]\n}",
+      "done_reason": "stop",
+      "eval_count": 286,
+      "native_response_sha256": "aa12c6eeced64d1198fc63c3b028213e91a136f024f7b01c0018d5021e05dd07",
+      "native_response_hash_scope": "DECODED_NATIVE_RESPONSE_JSON_NOT_HTTP_WIRE_BYTES",
+      "private_semantic_review_sha256": "437a81bfdf897cb128ccda1ded9302e133b7200669cf426291e2af505b04105d",
+      "source_files_unchanged": true
+    }
+  ]
+}

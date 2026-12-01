@@ -1,0 +1,315 @@
+{
+  "evidence_id": "EV-SURI-002",
+  "result": "PASS",
+  "scope": "BENIGN_CANARY_SURICATA_8_0_6_LIVE_AF_PACKET_TO_THREE_EVE_ALERTS_AND_ZERO_NEGATIVE_TARGET_ALERTS_ONLY",
+  "data_provenance": "RUNTIME",
+  "processing": "LIVE_AF_PACKET",
+  "verdict": "BENIGN",
+  "attack_mapping": null,
+  "global_detection_coverage": "BLOCKED",
+  "wazuh_siem_e2e": "BLOCKED",
+  "engine": {
+    "pid": 110414,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "config_sha256": "a42523530b941c8da9afb9a542863ee0fe04a7e54c136d3161cdf46ad9b95d3c",
+    "rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "version": "8.0.6 RELEASE",
+  "actual_sc_ifaces": [
+    "ens38"
+  ],
+  "configuration": {
+    "sha256": "a42523530b941c8da9afb9a542863ee0fe04a7e54c136d3161cdf46ad9b95d3c",
+    "HOME_NET": "[10.77.30.0/24]",
+    "EXTERNAL_NET": "!$HOME_NET",
+    "af_packet_interfaces": [
+      "ens38"
+    ],
+    "preserved_ens38_cluster_id": 78,
+    "eve_alert_packet": true,
+    "community_id": true,
+    "rule_files": [
+      "suricata.rules",
+      "/etc/suricata/rules/9039-lab-validation.rules"
+    ],
+    "legacy_local_rules_retired_from_loading_only": "/var/lib/suricata/rules/local.rules",
+    "managed_rules_sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+  },
+  "rule": {
+    "file": "canary.rules",
+    "repository_source": "suricata/rules/9039-lab-validation.rules",
+    "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "sid": 9039001,
+    "revision": 1,
+    "positive_marker_ascii": "SOC-LAB-EVE-TEST",
+    "positive_marker_hex": "534f432d4c41422d4556452d54455354",
+    "negative_marker_ascii": "SOC-LAB-EVE-NOPE",
+    "negative_marker_hex": "534f432d4c41422d4556452d4e4f5045"
+  },
+  "actual_target_alerts": {
+    "positive": 3,
+    "negative": 0,
+    "positive_icmp_id": 49330,
+    "negative_icmp_id": 49331,
+    "interpretation": "Expected benign diagnostic markers, not malicious attacks, coverage or tuning completion."
+  },
+  "eve_source": {
+    "source": {
+      "path": "/var/log/suricata/eve.json",
+      "device": 64512,
+      "inode": 82,
+      "uid": 110,
+      "gid": 110,
+      "mode": 420
+    },
+    "checkpoint_sha256": "3b365b213d188604f14e394cfb678bad92757d122b34a583026bcafbc83a406a",
+    "checkpoint_at_utc": "2026-11-24T07:32:36.478648+00:00",
+    "range_observed_at_utc": "2026-11-24T07:35:35.832769+00:00",
+    "collected_at_utc": "2026-11-24T07:35:35.863951+00:00",
+    "range_start": 200944013,
+    "range_end": 201142504,
+    "range_bytes": 198491,
+    "all_complete_lines": 31,
+    "selected_sid": 9039001,
+    "selected_lines": 3,
+    "foreign_lines_not_exported": 28,
+    "range_sha256_observed": "a4f28d1273755bd2c4643e7171c4d05827cdf6e79bc0570a259bbfbfe694632c",
+    "whole_range_sha256_independently_recomputed": false,
+    "source_and_engine_stable": true,
+    "full_historical_log_exported_or_modified": false
+  },
+  "public_eve": {
+    "file": "eve-canary.jsonl",
+    "bytes": 2858,
+    "sha256": "c3778ba9d3e1fbd100d76aae15a61ce265c4806212e573be27ee4bb73dc413ca",
+    "selection_only_sanitization": "Only the three reviewed benign ICMP canary alert lines are copied. Their original LF bytes remain identical. No other log lines exported.",
+    "original_line_hashes": [
+      "5c28e314128ff3378745e4ff5c6c3a8b3a4025d8292436aa88b45e1df9344f31",
+      "89e46211d2dd8a022f1e3c629a5a4301da35c9dcf6c39c1d258f4eeaec3d821b",
+      "f0503d7f0c660f7cf699c78d8408ef0ae08c9cfe192c55606cade55118420e5e"
+    ]
+  },
+  "event_to_actual_pcap": [
+    {
+      "line_sha256": "5c28e314128ff3378745e4ff5c6c3a8b3a4025d8292436aa88b45e1df9344f31",
+      "offset_start": 201032477,
+      "offset_end": 201033429,
+      "pcap_frame_sha256": "7a245a6f215fae8d25b4d06fa5772bfd02a6f6e597d7f981a05f724d42b0bc10",
+      "icmp_id": 49330,
+      "seq": 1,
+      "timestamp": "2026-11-24T07:34:02.545040+0000",
+      "flow_id": 537180257785178,
+      "community_id": "1:jqOZkaSGLwEMOUMQgesVUcybB3E=",
+      "signature_id": 9039001,
+      "revision": 1
+    },
+    {
+      "line_sha256": "89e46211d2dd8a022f1e3c629a5a4301da35c9dcf6c39c1d258f4eeaec3d821b",
+      "offset_start": 201042176,
+      "offset_end": 201043129,
+      "pcap_frame_sha256": "da600bdc738d9da1575855aa9d81fba4130c8c0b86319ef0b1a67d0fba65981f",
+      "icmp_id": 49330,
+      "seq": 2,
+      "timestamp": "2026-11-24T07:34:03.547241+0000",
+      "flow_id": 537180257785178,
+      "community_id": "1:jqOZkaSGLwEMOUMQgesVUcybB3E=",
+      "signature_id": 9039001,
+      "revision": 1
+    },
+    {
+      "line_sha256": "f0503d7f0c660f7cf699c78d8408ef0ae08c9cfe192c55606cade55118420e5e",
+      "offset_start": 201043676,
+      "offset_end": 201044629,
+      "pcap_frame_sha256": "ab4e5e93e35ad3c96f516d8b305f052e83d3f630d7a180cc524b69682218d694",
+      "icmp_id": 49330,
+      "seq": 3,
+      "timestamp": "2026-11-24T07:34:04.549399+0000",
+      "flow_id": 537180257785178,
+      "community_id": "1:jqOZkaSGLwEMOUMQgesVUcybB3E=",
+      "signature_id": 9039001,
+      "revision": 1
+    }
+  ],
+  "pcap_evidence": "../EV-PCAP-002/metadata.md",
+  "configuration_history": {
+    "successful_plan_sha256": "a3c133d1a6e6a35425c17a94f9e248b5c9dc040e72ba92673f597d187f0af3cd",
+    "successful_helper_sha256": "d0c5c343f148db2448dc33c8dfee615e6b9c7a57c3c3e5a511a71ca981849987",
+    "binary_sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+    "first_apply_result": "BLOCKED",
+    "first_apply_error": "Service/socket observation failed: Command failed: ['/usr/bin/suricatasc', '-c', 'iface-list']",
+    "first_apply_rollback_result": "PASS",
+    "first_apply_rollback_engine_result": "BLOCKED",
+    "note": "Early missing-socket/engine preparation failure and its limited rollback remain preserved; current success is separate."
+  },
+  "local_extraction_failure": {
+    "result": "FAIL",
+    "error": "Parsed checkpoint differs from original bytes",
+    "failed_artifact": {
+      "path": "runtime/suricata-integration-2026-11-24/live-correlation.json",
+      "bytes": 1221,
+      "sha256": "c2be643bfaed5e01299cd0f0c403ab27cf12066d08b6f4d6a213c6bdd8d70e42"
+    },
+    "derived_input": {
+      "path": "runtime/suricata-integration-2026-11-24/eve-live-collected-inner.json",
+      "bytes": 16228,
+      "sha256": "35cc85319bb5b6521b593a8f13529e97871c36571703c55cff72d007c64b13c6"
+    },
+    "confirmed_difference": {
+      "field": "checkpoint.checkpoint_at_utc",
+      "original": "2026-11-24T07:32:36.478648+00:00",
+      "derived": "2026-11-24T16:32:36.478648+09:00"
+    },
+    "interpretation": "PowerShell JSON date/time string normalization changed the representation of the same instant; numeric precision loss was not established. Strict equality was retained. Python exact extraction from preserved helper data produced a separate PASS file."
+  },
+  "source_artifacts": {
+    "runtime/suricata-integration-2026-11-24/live-correlation-exact.json": {
+      "path": "runtime/suricata-integration-2026-11-24/live-correlation-exact.json",
+      "bytes": 13373,
+      "sha256": "6a74453409c7a9ea5aef9169983138e81dc047f1eb111d720a3051d027fbf34c"
+    },
+    "runtime/suricata-integration-2026-11-24/eve-live-collected-exact.json": {
+      "path": "runtime/suricata-integration-2026-11-24/eve-live-collected-exact.json",
+      "bytes": 15884,
+      "sha256": "42461839d97a84639aa9f0faf7d04f158c5c513d62338644c1d659e35380eefb"
+    },
+    "runtime/suricata-integration-2026-11-24/live-correlation.json": {
+      "path": "runtime/suricata-integration-2026-11-24/live-correlation.json",
+      "bytes": 1221,
+      "sha256": "c2be643bfaed5e01299cd0f0c403ab27cf12066d08b6f4d6a213c6bdd8d70e42"
+    },
+    "runtime/suricata-integration-2026-11-24/eve-live-collected-inner.json": {
+      "path": "runtime/suricata-integration-2026-11-24/eve-live-collected-inner.json",
+      "bytes": 16228,
+      "sha256": "35cc85319bb5b6521b593a8f13529e97871c36571703c55cff72d007c64b13c6"
+    },
+    "runtime/suricata-integration-2026-11-24/eve-live-collected.json": {
+      "path": "runtime/suricata-integration-2026-11-24/eve-live-collected.json",
+      "bytes": 31274,
+      "sha256": "19ab8659aa1bdd9e18afe96de00d3300e0786139b04a915f3814a93b06664046"
+    },
+    "runtime/suricata-integration-2026-11-24/eve-live-collected.b64": {
+      "path": "runtime/suricata-integration-2026-11-24/eve-live-collected.b64",
+      "bytes": 5989,
+      "sha256": "7f26ae12e61eda0320855f8056a0d3660afbf52dfbb9e22b6ec31efc16ea770e"
+    },
+    "runtime/suricata-integration-2026-11-24/extract-helper.py": {
+      "path": "runtime/suricata-integration-2026-11-24/extract-helper.py",
+      "bytes": 372,
+      "sha256": "c26a939132bec8e83b80aeae69d517b84b0b728e38533476cbd48bfab4b0871d"
+    },
+    "runtime/suricata-integration-2026-11-24/capture-prerequisites.json": {
+      "path": "runtime/suricata-integration-2026-11-24/capture-prerequisites.json",
+      "bytes": 2255,
+      "sha256": "af6f98e5ddf5bc59ff041cd42ae5cd4e6dffd05308f1f11490bf20a2b55df944"
+    },
+    "runtime/suricata-integration-2026-11-24/suricata-r03-plan-complete.b64": {
+      "path": "runtime/suricata-integration-2026-11-24/suricata-r03-plan-complete.b64",
+      "bytes": 2361,
+      "sha256": "8aaf2f47e2c489ea9f48fbbca71baed47a20025d8052e7fcd5f0207b9cbb5e4d"
+    },
+    "runtime/suricata-integration-2026-11-24/suricata-r03-apply-complete.b64": {
+      "path": "runtime/suricata-integration-2026-11-24/suricata-r03-apply-complete.b64",
+      "bytes": 8673,
+      "sha256": "454acbeabdcb583f024e2d5d42ed745d87691ad18a3430b48e49bcc2f381e58a"
+    },
+    "runtime/suricata-integration-2026-11-24/suricata-apply-complete.b64": {
+      "path": "runtime/suricata-integration-2026-11-24/suricata-apply-complete.b64",
+      "bytes": 6569,
+      "sha256": "e8382bd0b43e1bd63691c1f2d94cbc628ac7cb5a9ef9f81cda6c1e5e8fee7b5b"
+    },
+    "runtime/suricata-integration-2026-11-24/suricata-r02-plan.b64": {
+      "path": "runtime/suricata-integration-2026-11-24/suricata-r02-plan.b64",
+      "bytes": 2361,
+      "sha256": "4861ce1cbb6069d4fffb263b73096b94563959c749f94f8755876d055fbb0259"
+    },
+    "runtime/suricata-integration-2026-11-24/suricata-step-r03.py": {
+      "path": "runtime/suricata-integration-2026-11-24/suricata-step-r03.py",
+      "bytes": 15817,
+      "sha256": "d0c5c343f148db2448dc33c8dfee615e6b9c7a57c3c3e5a511a71ca981849987"
+    },
+    "runtime/suricata-integration-2026-11-24/eve-lines.py": {
+      "path": "runtime/suricata-integration-2026-11-24/eve-lines.py",
+      "bytes": 9173,
+      "sha256": "67a53ccd8e31959d7d70d0c6dde0c1fb4893b0dba58a0c513380443c66e8f831"
+    },
+    "runtime/suricata-integration-2026-11-24/correlate-live-eve.py": {
+      "path": "runtime/suricata-integration-2026-11-24/correlate-live-eve.py",
+      "bytes": 13213,
+      "sha256": "a095cf3b7acdcdaacf6ade3d6850958b88ac873255480c51fa4ca7779c40c892"
+    },
+    "suricata/rules/9039-lab-validation.rules": {
+      "path": "suricata/rules/9039-lab-validation.rules",
+      "bytes": 698,
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    "runtime/visibility-2026-11-24/suri-pos-20261124-01/sensor.json": {
+      "path": "runtime/visibility-2026-11-24/suri-pos-20261124-01/sensor.json",
+      "bytes": 39170,
+      "sha256": "584872fec33447532520ba4b1751d8c5d88d528ff411a3bddae521cdc570acfc"
+    },
+    "runtime/visibility-2026-11-24/suri-pos-20261124-01/victim.json": {
+      "path": "runtime/visibility-2026-11-24/suri-pos-20261124-01/victim.json",
+      "bytes": 35050,
+      "sha256": "c430f18d0538150eb42e1f385103c32b19301985250025b02a72b38938f158a3"
+    },
+    "runtime/visibility-2026-11-24/suri-pos-20261124-01/probe.json": {
+      "path": "runtime/visibility-2026-11-24/suri-pos-20261124-01/probe.json",
+      "bytes": 11462,
+      "sha256": "ff6e8b915a6d6ed414a4e2e7aee789a441344e69553e06c5e387450f5e776ca0"
+    },
+    "runtime/visibility-2026-11-24/suri-pos-20261124-01/comparison.json": {
+      "path": "runtime/visibility-2026-11-24/suri-pos-20261124-01/comparison.json",
+      "bytes": 13131,
+      "sha256": "ca594327aaf38a0795a44134e078debc714ba327eddda61f7728e602cd2852f3"
+    },
+    "runtime/visibility-2026-11-24/suri-pos-20261124-01/supervisor.json": {
+      "path": "runtime/visibility-2026-11-24/suri-pos-20261124-01/supervisor.json",
+      "bytes": 6920,
+      "sha256": "caf4bb1848f3f2fb8f81fcaf3314e309c02ce1d5c9a9c9ecf6fd152e105cc813"
+    },
+    "runtime/visibility-2026-11-24/suri-neg-20261124-01/sensor.json": {
+      "path": "runtime/visibility-2026-11-24/suri-neg-20261124-01/sensor.json",
+      "bytes": 39170,
+      "sha256": "01f83515ebf2e8f48a9bfbc822f17b4ccf0bf1750c027380fb926634f0cea71a"
+    },
+    "runtime/visibility-2026-11-24/suri-neg-20261124-01/victim.json": {
+      "path": "runtime/visibility-2026-11-24/suri-neg-20261124-01/victim.json",
+      "bytes": 35049,
+      "sha256": "7d437fa3a1a249016b28a7a071b42f3189d5f64c90af3621811a962e554eb68a"
+    },
+    "runtime/visibility-2026-11-24/suri-neg-20261124-01/probe.json": {
+      "path": "runtime/visibility-2026-11-24/suri-neg-20261124-01/probe.json",
+      "bytes": 11466,
+      "sha256": "da374a45be546df71d417bc52db27d8ff1ff226ae42cc2103860afeb9b1bbc76"
+    },
+    "runtime/visibility-2026-11-24/suri-neg-20261124-01/comparison.json": {
+      "path": "runtime/visibility-2026-11-24/suri-neg-20261124-01/comparison.json",
+      "bytes": 13132,
+      "sha256": "37013448c19c36d14ece51d7a95b9bea8f5f161febcc6ac147dc2dfa06027788"
+    },
+    "runtime/visibility-2026-11-24/suri-neg-20261124-01/supervisor.json": {
+      "path": "runtime/visibility-2026-11-24/suri-neg-20261124-01/supervisor.json",
+      "bytes": 6928,
+      "sha256": "9fff219a1bb33d92fcd35e0348bfc042f5aa69f545b7c21d23a71f5556652619"
+    }
+  },
+  "publication_checks": {
+    "actual_artifact_recorrelation": "PASS",
+    "raw_line_sha_and_json_identity": "PASS",
+    "new_guest_service_network_commands": 0
+  }
+}

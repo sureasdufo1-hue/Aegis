@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.351" timestamp="2026-11-25T00:58:23.587043+09:00" hostname="DESKTOP-QIFELML"><testcase classname="runtime.ops-validation-2026-11-24.recovery-siem-tool-fix-20261125-01.test_before_behavior" name="test_legacy_tool_preserves_original_event_time" time="0.002"><failure message="assert datetime.datetime(2026, 11, 24, 15, 58, 23, 802800, tzinfo=datetime.timezone.utc) == datetime.datetime(2026, 11, 24, 15, 1, 45, 47198, tzinfo=datetime.timezone.utc)">def test_legacy_tool_preserves_original_event_time():
+        with patch("urllib.request.urlopen", return_value=FakeResponse()):
+            result = SiemQueryTool().execute(ip="10.77.20.20")
+        assert result.success
+        expected = datetime.fromisoformat("2026-11-24T15:01:45.047198+0000")
+&gt;       assert result.data[0]["timestamp"] == expected
+E       assert datetime.datetime(2026, 11, 24, 15, 58, 23, 802800, tzinfo=datetime.timezone.utc) == datetime.datetime(2026, 11, 24, 15, 1, 45, 47198, tzinfo=datetime.timezone.utc)
+
+runtime\ops-validation-2026-11-24\recovery-siem-tool-fix-20261125-01\test_before_behavior.py:27: AssertionError</failure></testcase><testcase classname="runtime.ops-validation-2026-11-24.recovery-siem-tool-fix-20261125-01.test_before_behavior" name="test_legacy_tool_does_not_echo_exception_secrets" time="0.001"><failure message="AssertionError: assert 'SYNTHETIC-T...IAL-SENTINEL' not in 'Wazuh Index...IAL-SENTINEL'&#10;  &#10;  'SYNTHETIC-TEST-CREDENTIAL-SENTINEL' is contained here:&#10;    Wazuh Indexer query error: SYNTHETIC-TEST-CREDENTIAL-SENTINEL">def test_legacy_tool_does_not_echo_exception_secrets():
+        sentinel = "SYNTHETIC-TEST-CREDENTIAL-SENTINEL"
+        with patch("urllib.request.urlopen", side_effect=RuntimeError(sentinel)):
+            result = SiemQueryTool().execute(ip="10.77.20.20")
+        assert not result.success
+&gt;       assert sentinel not in result.error_message
+E       AssertionError: assert 'SYNTHETIC-T...IAL-SENTINEL' not in 'Wazuh Index...IAL-SENTINEL'
+E         
+E         'SYNTHETIC-TEST-CREDENTIAL-SENTINEL' is contained here:
+E           Wazuh Indexer query error: SYNTHETIC-TEST-CREDENTIAL-SENTINEL
+
+runtime\ops-validation-2026-11-24\recovery-siem-tool-fix-20261125-01\test_before_behavior.py:35: AssertionError</failure></testcase></testsuite></testsuites>

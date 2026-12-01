@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-REPO-028",
+  "result": "PASS",
+  "scope": "CANONICAL_SURICATA_SOURCE_CORRECTION_ONLY",
+  "published_at_utc": "2026-11-25T21:25:31.925550+00:00",
+  "canonical_at_publication": {
+    "path": "suricata/rules/9020-auth-bruteforce.rules",
+    "bytes": 1161,
+    "sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+    "immutable_snapshot": "evidence/EV-REPO-028/rule.rules"
+  },
+  "previous_repository_source": {
+    "bytes": 1278,
+    "sha256": "9c537ea1d938ba6caa30236d632caa42642e1b8fc1362dfd84bc842d74086b3f",
+    "backup": "runtime/auth-rule-promotion-2026-11-26/canonical-auth-preimage-01.private.rules"
+  },
+  "last_observed_runtime_auth": {
+    "evidence": "EV-HOST-031",
+    "bytes": 374,
+    "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+    "fresh_post_copy_guest_query": false
+  },
+  "rules": [
+    {
+      "sid": 9020001,
+      "rev": 3,
+      "observed": "SSH-port SYN packet volume 5/30s",
+      "automatic_mitre": false
+    },
+    {
+      "sid": 9020010,
+      "rev": 3,
+      "observed": "POST login URI request volume 10/60s",
+      "automatic_mitre": false
+    }
+  ],
+  "local_tests": 85,
+  "static_rule_inventory": {
+    "Suricata": 26,
+    "Snort": 14,
+    "Wazuh": 9,
+    "errors": 0,
+    "warnings": 0
+  },
+  "new_native_engine_runs": 0,
+  "runtime_deployments": 0,
+  "remote_calls": 0,
+  "runtime_admission": "BLOCKED",
+  "global_gates": "BLOCKED"
+}

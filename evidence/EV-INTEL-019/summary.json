@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-019",
+  "observed_at_utc": "2026-11-28T15:16:47.200214+00:00",
+  "result": "PASS",
+  "acceptance_scope": "ONE_RETAINED_OBSERVATION_SAVED_ANSWERS_TO_PROPOSAL_REPORT_DASHBOARD_AND_RESTART_ONLY",
+  "overall": "IMPLEMENTATION IN PROGRESS",
+  "work_id": "50b41d07-a8ae-4058-805e-4ccac64b38cb",
+  "work_revision": 2,
+  "observation_id": "obs-01fd838a23f342fa9d15c14dbd1ba872d33d6200121627729b521e4e3db59739",
+  "source_origin": "NOT_VERIFIED",
+  "source_binding_status": "UNAVAILABLE",
+  "counts_as_accepted_alert": false,
+  "incident_verdict": "UNRESOLVED",
+  "candidate": {
+    "candidate_id": "d8e9953aed589c3febec8e6b1129c12b90b52b6db4941c351e6d0d6c92f3c1fa",
+    "basis_sha256": "4c3a2f33b24df66858048a03715351d3e424a2fc1781b06d000a06479798e54a",
+    "answers_sha256": "970c243c50b5a7b7476452cf58f19bab41aaa9ac368d99bac0c3545e7b7a998c",
+    "question_basis_sha256": "0c042112a8b254bd7ea35de8d0753c5d04c56769daeb216c70c8923851403712",
+    "kind": "PLAYBOOK_UPDATE",
+    "status": "PROPOSAL_ONLY",
+    "applied": false,
+    "binding_status": "CURRENT",
+    "candidate_records": 1,
+    "duplicate_post_http_status": 200,
+    "duplicate_bytes_unchanged": true,
+    "candidate_json_sha256": "b24335ce6843c25563d7c0d4a8581d3b8277767d26b10853c7c4e506943e111f",
+    "created_at_utc": "2026-11-28T15:12:28.212049Z"
+  },
+  "questions": {
+    "count": 2,
+    "statuses": [
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "new_answers_written_in_bundle_c": 0
+  },
+  "playbook": {
+    "path": "playbooks/supplements/04_observation_reviewed_followup_2026-11-28.md",
+    "route_id": "04-observation-reviewed-followup",
+    "sha256": "6a892e30af61ac9a54caffd229cc888b4bb17df09132e927a321752ec30a9ba6",
+    "download_matches_repo_bytes": true,
+    "operational_application_verified": false
+  },
+  "report": {
+    "report_bytes": 14933,
+    "report_sha256": "6be6554f5196ded53daa66e371f423f16a7b6f976ccd42819515cdba71269b45",
+    "download_matches_api": true,
+    "previous_13395_byte_report_is_exact_prefix": true
+  },
+  "dashboard_saved_summary": {
+    "scope": "LOCAL_INVESTIGATION_FOLLOWUP_ONLY",
+    "active_work_only": true,
+    "question_counts": {
+      "saved": 4,
+      "not_started": 0,
+      "in_progress": 0,
+      "evidence_recorded": 1,
+      "unknown": 3
+    },
+    "question_scope": "SAVED_ANSWERS_NOT_CURRENT_REVIEW_ATTESTATION",
+    "candidate_count": 1,
+    "candidate_scope": "RETAINED_OBSERVATION_CANDIDATES_ONLY",
+    "candidate_binding_scope": "STORED_PROPOSALS_NOT_CURRENT_REVIEW_ATTESTATION",
+    "candidates_status": "AVAILABLE",
+    "unresolved_work_ids": [
+      "50b41d07-a8ae-4058-805e-4ccac64b38cb",
+      "cf22b265-d06c-4a0c-b1e1-6308073f2005"
+    ],
+    "proposal_work_ids": [
+      "50b41d07-a8ae-4058-805e-4ccac64b38cb"
+    ],
+    "actions_created": 0
+  },
+  "standard_console": {
+    "url": "http://127.0.0.1:8878/#overview",
+    "pid": 6868,
+    "model_started": false,
+    "generation_available": false,
+    "candidate_draft_review_report_reopened_identically": true,
+    "overview_ui_counts_observed": true,
+    "only_listener_of_8878_8879_11434": "127.0.0.1:8878",
+    "ollama_processes": 0
+  },
+  "software_checks": {
+    "bundle_passed": 240,
+    "bundle_failed": 0,
+    "seconds": 16.71,
+    "initial_selection_error": "NO_TESTS_RAN_WRONG_TEST_FILENAMES_PRESERVED",
+    "initial_ui_syntax_error": "AGENT_REPORTED_DEVELOPMENT_ERROR_FIXED_BEFORE_BUNDLE_RUN",
+    "lint_final": "PASS",
+    "existing_app_lint_findings": 9,
+    "new_app_lint_findings": 0,
+    "javascript_syntax": "PASS",
+    "synthetic_tests_are_not_native_source_proof": true
+  },
+  "preservation": {
+    "protected_files_sha_identical": 13,
+    "work_journal_all_13_records_byte_identical": true,
+    "prior_ai_drafts_reviews_and_state_identical": true,
+    "EV_INTEL_018_identical": true,
+    "model_lock_and_formal_gate_ledger_identical": true,
+    "formal_gate_counts_unchanged": {
+      "PASS": 9,
+      "BLOCKED": 5
+    },
+    "legacy_case_candidate_contract_unchanged": true,
+    "stage_commit_push": 0
+  },
+  "new_model_requests": 0,
+  "new_attack_or_guest_commands": 0,
+  "detection_rule_changes": 0,
+  "operational_actions": 0,
+  "actions_created": 0,
+  "approval_requests": [],
+  "limitations": [
+    "CURRENT is a stored proposal basis match, not current source or asset identity proof.",
+    "UNKNOWN answers remain unverified; no asset impact, compromise or tuning success is asserted.",
+    "Dashboard counts concern saved active-work answers and stored observation proposals, not revalidated AI reviews.",
+    "No operational playbook application, rule tuning or normal/marker re-test was performed in this bundle.",
+    "Existing case proposals use their original schema/store; the new observation profile is separate.",
+    "240 synthetic software checks and one actual UI workflow do not prove full E2E or final release."
+  ]
+}

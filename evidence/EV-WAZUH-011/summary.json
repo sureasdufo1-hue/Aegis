@@ -1,0 +1,304 @@
+{
+  "evidence_id": "EV-WAZUH-011",
+  "result": "PASS",
+  "scope": "MEASURED_DECODER_FIX_EXISTING_VOLUME_DEPLOYMENT_AND_HOST_CONSOLE_ONLY",
+  "recorded_at_utc": "2026-11-28T13:01:56.167599+00:00",
+  "native_after_at_utc": "2026-11-28T12:54:53.759026+00:00",
+  "native_before_at_utc": "2026-11-28T12:47:45.390043+00:00",
+  "decoder": {
+    "source": "MEASURED_PRESERVED_SURICATA_STATS",
+    "stats_line_sha256": "40c88990b948d22479d42b176272e8765a4e0793b3d0aa5f0bf43dc94cea8c11",
+    "stats_line_bytes": 8750,
+    "default_limit": 256,
+    "local_limit": 512,
+    "before_dynamic_fields": 256,
+    "after_dynamic_fields": 504,
+    "omitted_before": 248,
+    "selected_after_fields": {
+      "stats.flow.mgr.flows_evicted_needs_work": true,
+      "stats.detect.alert": true,
+      "stats.detect.alert_queue_overflow": true,
+      "stats.detect.alerts_suppressed": true,
+      "stats.file_store.open_files": true
+    },
+    "stats_rule_unchanged": "86600",
+    "same_alert_dynamic_fields": 52,
+    "same_alert_rule_unchanged": "100100",
+    "cli_error_count_is_not_server_error_count": true
+  },
+  "production_window": {
+    "start_at_utc": "2026-11-28T12:55:46.579012+00:00",
+    "end_at_utc": "2026-11-28T12:56:33.048935+00:00",
+    "log_inode_unchanged": true,
+    "appended_bytes": 0,
+    "new_json_field_errors": 0,
+    "new_error_lines": 0,
+    "events_received": [
+      233,
+      383
+    ],
+    "total_events_decoded": [
+      232,
+      382
+    ],
+    "events_dropped": [
+      0,
+      0
+    ],
+    "all_reported_queue_usage_zero": true,
+    "container_memory_after": "508.5MiB / 2GiB",
+    "analysisd_memory_after": [
+      "VmSize:\t 3573868 kB",
+      "VmRSS:\t   90916 kB"
+    ]
+  },
+  "sensor_separate_window": {
+    "start_at_utc": "2026-11-28T12:39:05.862928+00:00",
+    "end_at_utc": "2026-11-28T12:57:14.709103+00:00",
+    "same_boot_and_eve_inode": true,
+    "source_file_growth_bytes": 1205358,
+    "collector_eve_events": [
+      588,
+      740
+    ],
+    "collector_eve_bytes": [
+      4461986,
+      5658947
+    ],
+    "collector_targets_before": [
+      {
+        "name": "agent",
+        "drops": 0
+      }
+    ],
+    "collector_targets_after": [
+      {
+        "name": "agent",
+        "drops": 0
+      }
+    ],
+    "agent_config_key_preserved": true,
+    "not_same_window_as_manager_no_loss_rate_computed": true
+  },
+  "web_path": {
+    "observed_at_utc": "2026-11-28T12:56:58.617496+00:00",
+    "scope": "ONE_BENIGN_LAB_HEAD_WEB_LOG_PATH",
+    "result": "PASS",
+    "source_journal_cursor_sha256": "6e58bffbe62bdea461d293cdde1a79aa15b0addb886a3d3eb7f7deb46afb5872",
+    "source_message_sha256": "35213afd0a916fec0e340687f881e2eef86a177b47b6ff1e90a4f65129e017a0",
+    "web_pid": 952,
+    "source_boot_id": "509f1f72-75ea-43f4-8e06-f69afdb5e762",
+    "manager_event_id": "1795870583.88937",
+    "manager_timestamp": "2026-11-28T12:56:23.683+0000",
+    "agent_id": "002",
+    "rule_id": "100130",
+    "level": 3,
+    "description": "SOC-INFO: Lab HTTP request observed; method=HEAD, status=200.",
+    "manager_matching_target_rows": 1,
+    "manager_line_sha256": "5be43e271f2a2068791fbb9039b4d10a2cec21303ad91b5dc323592e1c3834f0",
+    "indexer_index": "wazuh-alerts-4.x-2026.11.28",
+    "indexer_document_id": "cw46IqIB88Lf9FBihfa3",
+    "manager_indexer_fields_equal": true,
+    "ca_hostname_leaf_verified": true,
+    "dashboard_matching_rows": 1,
+    "dashboard_time_scope": "RECENT",
+    "accepted_alert_counted": false,
+    "intrusion_verdict": "NOT VERIFIED",
+    "model_calls": 0,
+    "actions_created": 0
+  },
+  "host_console": {
+    "standard_launcher": "scripts/run_soc_console.py",
+    "loopback_port": 8878,
+    "existing_case_response_equal": true,
+    "existing_assets_response_equal": true,
+    "bootstrap_runtime_verified": false,
+    "browser": {
+      "at_kst": "2026-11-28T21:57:38+09:00",
+      "tab": "6",
+      "route": "/#collection",
+      "native_button_clicked": true,
+      "channel_filter": "수신 경보 메타데이터",
+      "matching_web_rule": "100130",
+      "matching_agent": "002",
+      "matching_event_at_kst": "2026-11-28T21:56:23+09:00",
+      "agent_001_002": "Active",
+      "running_label_not_service_health": true
+    },
+    "optional_adapter_failure_exercise": "SYNTHETIC_CONFIGURATION_FAILURE_NATIVE_COLLECTION_REMAINED_AVAILABLE",
+    "model_calls": 0,
+    "actions_created": 0
+  },
+  "deployment": {
+    "manager_only_recreated": true,
+    "indexer_dashboard_ids_unchanged": true,
+    "image_digest_unchanged": true,
+    "new_individual_readonly_binds": 3,
+    "existing_private_inputs_and_named_volumes_preserved": true,
+    "pins_changed": false
+  },
+  "software_checks": {
+    "bundle_passed": 74,
+    "affected_followup_passed": 16,
+    "warning": "Starlette/httpx deprecation; pins retained",
+    "lint": "PASS",
+    "not_full_project_acceptance": true
+  },
+  "preserved_failures": [
+    "NATIVE_BEFORE_STATS_FIELDS_MISSING",
+    "NATIVE_HELPER_CLI_ERROR_EXPECTATION_ASSERTION",
+    "FIRST_COMPOSE_MEMORY_TYPE_ADMISSION_STOP_BEFORE_WRITES",
+    "INITIAL_LINT_FINDINGS",
+    "PRIOR_WEB_01_03_FAIL"
+  ],
+  "formal_runtime_gate_ledger_unchanged": true,
+  "limitations": [
+    "FUTURE_JSON_ABOVE_512_FIELDS_NOT_VERIFIED",
+    "LONG_TERM_LOAD_NOT_VERIFIED",
+    "ALL_STATS_FIELDS_INDEXED_NOT_VERIFIED",
+    "NO_UNIVERSAL_LOSSLESS_CLAIM",
+    "EMPTY_VOLUME_DEPLOYMENT_NOT_VERIFIED",
+    "CLEAN_CHECKOUT_FULL_RELEASE_NOT_VERIFIED",
+    "EXISTING_OVERALL_SIEM_E2E_RELEASE_BLOCKED"
+  ],
+  "private_artifact_manifest": [
+    {
+      "artifact": "native-before-summary.private.json",
+      "bytes": 14647,
+      "sha256": "c82a0442124536697da6669098ba4631cbde592d38ab5b674e913186e3139568",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "native-after-summary.private.json",
+      "bytes": 25407,
+      "sha256": "62fd9b65f5519ad59d6a3c7cddf77b403d0f17402994b9de3d435e1bb84eb738",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "native-before-stats.stdout.bin",
+      "bytes": 2,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "native-after-stats.stdout.bin",
+      "bytes": 2,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "manager-before-01.private.json",
+      "bytes": 37947,
+      "sha256": "59d38384222bcf41b7fa0571ba3f4d9d0b0e6d3fe02a3b41a85dbc239b813cd3",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "manager-production-window-01.private.json",
+      "bytes": 7018,
+      "sha256": "e7a3e596d1ca8d768c7f83e930d47ea19353c02d2a1d3ffd339355ff3d63d865",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "sensor-eve-before-01.json",
+      "bytes": 35230,
+      "sha256": "7cd3b0b941a1240f786386728d85cf72f0c3a08f743d90e2fb622e433637ef8a",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "sensor-eve-after-02.json",
+      "bytes": 35290,
+      "sha256": "d77bc3e7514b54060874b0fbc1a21035620f5225a1dea25859022fddb9a070aa",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "r02-compose-preservation-admission.private.json",
+      "bytes": 929,
+      "sha256": "7030cd53cd78b50dbfffed5fd4d36d1b45cb1a212437d56bd79826a95ef9144e",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "r02-manager-standard-compose-result.private.json",
+      "bytes": 6489,
+      "sha256": "ac6d4a9fca54b391e072c9e11b1d643c12ac17517d95530e4c6b4b594e30ac8a",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "r02-manager-syntax-before-recreate.private.json",
+      "bytes": 51,
+      "sha256": "4c33c0df90498ee0677f795bb9fcaca7ff2f21d328ff58a7018945daa654630b",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "manager-apply-attempt-01-failure.private.json",
+      "bytes": 224,
+      "sha256": "6833098e7df1d0c7232d433b632c74cb5fb1765dc005d3fe387b09528e55986f",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "standard-console-prepublication.private.json",
+      "bytes": 2475,
+      "sha256": "21ceec10006511102ef3a8618cf697312987c8d22b0f4a9750ccd03e1a2a30b0",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "owned-console-migration-stop.private.json",
+      "bytes": 1123,
+      "sha256": "dd157b7c1621180d56c83465d53c1439472f5da65a8b6c67adf15a214b572ab4",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "final-preservation-01.private.json",
+      "bytes": 6648,
+      "sha256": "03d848c7789a3261e4d4a83ae53b918cc99698f9423c3f837e44929647fce788",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "web-trace-summary-01.private.json",
+      "bytes": 1156,
+      "sha256": "8b122b74a6e3970df632a8d9fdd51bb476eff3fba49a3fd791697e9e70a7e0a6",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "manager-web-alert-01.private.json",
+      "bytes": 4860,
+      "sha256": "6929893ea1d7847faa3da0a0f448c7fd8f7475119b28dcce1fd485ea42b3478d",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "indexer-web-read-01.private.json",
+      "bytes": 2561,
+      "sha256": "9707545fcfae6acb404e7e1b878b0e4f866853d2ba609d662bc766df79ca4b3e",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "implementation-bundle-tests-01.txt",
+      "bytes": 856,
+      "sha256": "eb549dd657bdcb98254c6a69b631cbf07640bb307e09c92942cc402de983a5f0",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "affected-followup-tests-02.txt",
+      "bytes": 775,
+      "sha256": "6c808a2de85007a957c437e41bc0298d465ca4463f5ba9d5566ff5d9ce555f3f",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "lint-01.txt",
+      "bytes": 2990,
+      "sha256": "d950d7adff3b9bdd4fdee6b1bdfc8920cb5028bc205013397b6b0d67f3fd8fa3",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "lint-02.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    },
+    {
+      "artifact": "final-source-review-01.private.json",
+      "bytes": 357,
+      "sha256": "7664957acee80bd52512d661b1d922d4894a058e85c9d9813d454e5393ba7d83",
+      "storage": "PRIVATE_RUNTIME_NOT_EMBEDDED"
+    }
+  ]
+}

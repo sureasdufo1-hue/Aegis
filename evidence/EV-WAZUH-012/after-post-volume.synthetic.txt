@@ -1,0 +1,32 @@
+
+
+Starting wazuh-logtest v4.14.7
+Type one log per line
+
+**Phase 1: Completed pre-decoding.
+	full event: '{"timestamp":"2026-11-28T22:50:00.000000Z","event_type":"alert","src_ip":"10.77.20.20","src_port":45000,"dest_ip":"10.77.30.20","dest_port":22,"proto":"TCP","data_provenance":"SYNTHETIC","alert":{"signature_id":9020010,"signature":"SYNTHETIC classification replay post-volume","severity":2}}'
+
+**Phase 2: Completed decoding.
+	name: 'json'
+	alert.severity: '2'
+	alert.signature: 'SYNTHETIC classification replay post-volume'
+	alert.signature_id: '9020010'
+	data_provenance: 'SYNTHETIC'
+	dest_ip: '10.77.30.20'
+	dest_port: '22'
+	event_type: 'alert'
+	proto: 'TCP'
+	src_ip: '10.77.20.20'
+	src_port: '45000'
+	timestamp: '2026-11-28T22:50:00.000000Z'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '8'
+	description: 'SOC-ANOMALY: Network SYN or HTTP login-request volume threshold matched; authentication outcome not established [SYNTHETIC classification replay post-volume]'
+	groups: '['suricata', 'ids', 'soc_correlation']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+Unit test OK

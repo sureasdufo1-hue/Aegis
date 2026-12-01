@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "scope": "FIXED_IMAGE_CATALOG_AVAILABILITY_ONLY_NOT_ATTACK_19_2_OR_BEHAVIOR_MAPPING",
+  "probe_count": 12,
+  "source": {
+    "bytes": 14725120,
+    "gid": 999,
+    "origin": "EXISTING_FIXED_IMAGE_ARTIFACT_NO_PRODUCTION_COPY",
+    "path": "/var/ossec/var/db/mitre.db",
+    "sha256": "fdfb84507361873c11494a5139896670c30cf4c52ae6cf52cea660d38fd98213",
+    "sqlite_header_verified": true,
+    "uid": 0
+  },
+  "query": "mitre sql select distinct r.external_id as id from reference r join technique t on t.id=r.id where r.source='mitre-attack' and r.type='technique' and r.external_id in ('T1110','T1110.001','T1078','T1021','T1021.004') order by r.external_id limit 8",
+  "ids": [
+    "T1021",
+    "T1021.004",
+    "T1078",
+    "T1110",
+    "T1110.001"
+  ],
+  "example_response_header_base64": "VwAAAA==",
+  "example_response_utf8": "ok [{\"id\":\"T1021\"},{\"id\":\"T1021.004\"},{\"id\":\"T1078\"},{\"id\":\"T1110\"},{\"id\":\"T1110.001\"}]",
+  "example_response_sha256": "722598d88e6b0a7d28a71069bde64bfce0d03aa566e87761c4090c02dcbad05a",
+  "owned_peer_pid": 23,
+  "owned_socket_fd_verified": true,
+  "all_probes_passed": true,
+  "production_database_copy": false,
+  "db_cleanup_verified": true,
+  "global_gates": "BLOCKED"
+}

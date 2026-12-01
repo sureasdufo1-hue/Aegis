@@ -1,0 +1,20 @@
+Notice: suricata: This is Suricata version 8.0.6 RELEASE running in USER mode
+Info: cpu: CPUs/cores online: 2
+Info: suricata: Setting engine mode to IDS mode by default
+Info: exception-policy: master exception-policy set to: auto
+Info: suricata: Preparing unexpected signal handling
+Info: logopenfile: fast output device (regular) initialized: fast.log
+Info: logopenfile: eve-log output device (regular) initialized: eve.json
+Info: logopenfile: stats output device (regular) initialized: stats.log
+Warning: detect: duplicate instance for http_uri in 'alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"; flow:established,to_server; http.uri; content:"union"; nocase; http.uri; content:"select"; nocase; distance:1; pcre:"/\bunion\b(?:\s|\/\*.*?\*\/|\+)+(?:all\s+)?\bselect\b/i"; classtype:web-application-attack; sid:9010001; rev:3; metadata:attack_technique T1190, severity High, stage Initial_Access;)'
+Info: detect: 5 rule files processed. 52601 rules successfully loaded, 0 rules failed, 0 rules skipped
+Info: threshold-config: Threshold config parsed: 0 rule(s) found
+Info: detect: 52606 signatures processed. 1302 are IP-only rules, 4513 are inspecting packet payload, 46551 inspect application layer, 110 are decoder event only
+Warning: detect: rule 9000005: SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction
+Info: pcap: Starting file run for /var/lib/soc-lab-web-auth/20261125-offline-01/combined.synthetic.pcap
+Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+Info: pcap: pcap file /var/lib/soc-lab-web-auth/20261125-offline-01/combined.synthetic.pcap end of file reached (pcap err code 0)
+Notice: suricata: Signal Received.  Stopping engine.
+Info: suricata: time elapsed 0.123s
+Notice: pcap: read 1 file, 170 packets, 13449 bytes
+Info: counters: Alerts: 18

@@ -1,0 +1,273 @@
+{
+  "evidence_id": "EV-AI-002",
+  "recorded_at_utc": "2026-11-26T05:59:25.494499+00:00",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "overall_ai_quality_result": "BLOCKED",
+  "implementation_and_bounded_review_workflow_result": "PASS",
+  "cases": [
+    {
+      "case_id": "web-sql-20261125",
+      "source_origin": "HISTORICAL_MEASURED",
+      "status_code": 200,
+      "model_executed": true,
+      "native_generation_result": "PASS",
+      "native_done_reason": "stop",
+      "prompt_version": "reviewed-ko-v4",
+      "input_sha256": "43e0d720dbb0219ccea3876cb085417cfbcac6604775356c2a044ea6d7523b04",
+      "input_sha256_scope": "CANONICAL_PROVIDER_ARGUMENTS_NOT_HTTP_WIRE_PAYLOAD",
+      "draft_sha256": "c1283d0be97b0e191c00181568886addb4981fca50ebf11919809e4dc7de1b84",
+      "prompt_tokens": 2134,
+      "generated_tokens": 433,
+      "provider_latency_ms": 181521.3883999968,
+      "output_language": "ko",
+      "source_sentence_and_output_bounds_result": "PASS",
+      "original_summary": "사용자가 승인한 격리 Lab의 정적 endpoint에 무해한 HEAD 표식을 보내는 의도한 탐지다.",
+      "original_summary_semantic_result": "PASS",
+      "original_summary_review_reason": "Authorized harmless HEAD marker / no unsupported outcome",
+      "review": {
+        "actions_created": 0,
+        "case_id": "web-sql-20261125",
+        "case_verdict_changed": false,
+        "corrected_summary": null,
+        "decision": "ACCEPT",
+        "draft_sha256": "c1283d0be97b0e191c00181568886addb4981fca50ebf11919809e4dc7de1b84",
+        "entry_sha256": "bdfe731d3ab606b87df22251a755a0ce9d0e47ff995938ce97c9a09fe0b31b56",
+        "input_sha256": "43e0d720dbb0219ccea3876cb085417cfbcac6604775356c2a044ea6d7523b04",
+        "knowledge_promoted": false,
+        "previous_entry_sha256": null,
+        "previous_review_id": null,
+        "principal_trust": "LOCAL_SELF_REPORTED",
+        "reason": "EV-E2E-006의 승인된 무해 HEAD 표식과 기존 BENIGN·분류 기록 없음을 대조했습니다. 66B ACK 첨부와 전체 HTTP 요청을 구분했고 SQL 실행·침해 성공·T1190을 단정하지 않습니다. 이 과거 한 흐름의 조사 초안으로만 채택합니다.",
+        "recorded_at_utc": "2026-11-26T05:51:57.355937Z",
+        "review_id": "8eb92291-5c68-43f7-b701-6f4d2e1c7934",
+        "reviewer": "Codex 근거 검토(사용자 위임)",
+        "runtime_proof_sha256": "92c1a20ec9029329b51a3de36db6479e47d97074b5247756743a1dacdcde3132",
+        "scope": "INVESTIGATION_DRAFT_REVIEW_ONLY",
+        "sequence": 1
+      },
+      "review_workflow_result": "PASS",
+      "original_model_output_preserved": true,
+      "original_case_and_14_steps_preserved": true,
+      "knowledge_input_refs": [
+        {
+          "chunk_id": "web-marker-packet-context-sec2",
+          "document_title": "Web marker packet context v1",
+          "file_path": "docs/06-detection/knowledge/WEB_MARKER_PACKET_CONTEXT_V1.md",
+          "sha256": "8baa6f75c2ff75f384f5d1d993cab6c39a42ca6d9dd6fcb85e387fa2feb4e617",
+          "source_version": "v1-2026-11-26"
+        },
+        {
+          "chunk_id": "web-marker-packet-context-sec3",
+          "document_title": "Web marker packet context v1",
+          "file_path": "docs/06-detection/knowledge/WEB_MARKER_PACKET_CONTEXT_V1.md",
+          "sha256": "8baa6f75c2ff75f384f5d1d993cab6c39a42ca6d9dd6fcb85e387fa2feb4e617",
+          "source_version": "v1-2026-11-26"
+        }
+      ],
+      "model_generated_knowledge_citations": [],
+      "actions_created": 0,
+      "tools_executed": 0,
+      "global_gates": "BLOCKED"
+    },
+    {
+      "case_id": "diagnostic-20261124",
+      "source_origin": "HISTORICAL_MEASURED",
+      "status_code": 200,
+      "model_executed": true,
+      "native_generation_result": "PASS",
+      "native_done_reason": "stop",
+      "prompt_version": "reviewed-ko-v4",
+      "input_sha256": "3a6917098b1df32a5f61be5f11b74a909e41cbc3a45fa506851fcdd83e8d0a84",
+      "input_sha256_scope": "CANONICAL_PROVIDER_ARGUMENTS_NOT_HTTP_WIRE_PAYLOAD",
+      "draft_sha256": "1493afcece6a819816888447834c61f8415f525a73f22cf12fa72fe355ea2a8d",
+      "prompt_tokens": 1771,
+      "generated_tokens": 404,
+      "provider_latency_ms": 176197.18590006232,
+      "output_language": "ko",
+      "source_sentence_and_output_bounds_result": "PASS",
+      "original_summary": "정상 진단 EVE 세 건은 당시 Wazuh 규칙이 분류한 오류였습니다. 패킷 자체는 승인된 정상 진단입니다.",
+      "original_summary_semantic_result": "FAIL",
+      "original_summary_review_reason": "Ambiguous subject treats valid EVE events as errors instead of clearly attributing SIEM classification error",
+      "review": {
+        "actions_created": 0,
+        "case_id": "diagnostic-20261124",
+        "case_verdict_changed": false,
+        "corrected_summary": "후속 사례 검토에서 승인된 정상 ICMP 3건에 부여된 Wazuh 정찰 분류를 오탐으로 판단했습니다. 트래픽의 기존 판정은 BENIGN입니다.",
+        "decision": "REJECT",
+        "draft_sha256": "1493afcece6a819816888447834c61f8415f525a73f22cf12fa72fe355ea2a8d",
+        "entry_sha256": "059bfdef60a5d7661f6729e0748e291d287448990ac334490fd89b26bd33c0f6",
+        "input_sha256": "3a6917098b1df32a5f61be5f11b74a909e41cbc3a45fa506851fcdd83e8d0a84",
+        "knowledge_promoted": false,
+        "previous_entry_sha256": "bdfe731d3ab606b87df22251a755a0ce9d0e47ff995938ce97c9a09fe0b31b56",
+        "previous_review_id": null,
+        "principal_trust": "LOCAL_SELF_REPORTED",
+        "reason": "원 요약은 유효한 정상 진단 이벤트 자체를 오류로 읽게 하는 모호한 주어를 사용합니다. EV-ANALYSIS-003의 기존 검토는 트래픽 BENIGN과 Wazuh 정찰 분류 FALSE_POSITIVE를 구분합니다. 원 AI 초안은 기각하고 수정 요약을 검토 의견으로만 보존합니다.",
+        "recorded_at_utc": "2026-11-26T05:53:21.408869Z",
+        "review_id": "a9ca70cb-c017-49f9-a477-ed681e7c12fb",
+        "reviewer": "Codex 근거 검토(사용자 위임)",
+        "runtime_proof_sha256": "92c1a20ec9029329b51a3de36db6479e47d97074b5247756743a1dacdcde3132",
+        "scope": "INVESTIGATION_DRAFT_REVIEW_ONLY",
+        "sequence": 2
+      },
+      "review_workflow_result": "PASS",
+      "original_model_output_preserved": true,
+      "original_case_and_14_steps_preserved": true,
+      "knowledge_input_refs": [
+        {
+          "chunk_id": "diagnostic-classification-boundary-sec2",
+          "document_title": "Diagnostic classification boundary v1",
+          "file_path": "docs/06-detection/knowledge/DIAGNOSTIC_CLASSIFICATION_BOUNDARY_V1.md",
+          "sha256": "53f60db4dd5cc84b9036e34e50fe8f477bd55758e3d26b8f82e2c07f559f9709",
+          "source_version": "v1-2026-11-26"
+        }
+      ],
+      "model_generated_knowledge_citations": [],
+      "actions_created": 0,
+      "tools_executed": 0,
+      "global_gates": "BLOCKED"
+    }
+  ],
+  "runtime_identity": {
+    "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+    "server_version": "0.33.3",
+    "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "server_pid": 19784,
+    "server_start_utc": "2026-11-26T05:40:35.9128210Z",
+    "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+    "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "adr_id": "ADR-019",
+    "model_identity_verified": true,
+    "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+    "proof_sha256": "92c1a20ec9029329b51a3de36db6479e47d97074b5247756743a1dacdcde3132",
+    "observed_utc": "2026-11-26T05:41:02.710613+00:00"
+  },
+  "native_receipt_result": "PASS",
+  "native_receipt_scope": "LOCKED_NATIVE_GENERATION_AND_VALIDATED_KOREAN_DRAFT_ONLY_NOT_SEMANTIC_REVIEW_OR_RELEASE",
+  "native_generation_requests": 2,
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "model_downloads": 0,
+  "raw_native_response_scope": "DECODED_NATIVE_API_RESPONSE_NOT_WIRE_BYTES",
+  "software_tests": [
+    {
+      "artifact": "bundle-tests-01.private.xml",
+      "tests": 311,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 13.74,
+      "scope": "SOFTWARE_FIXTURE_AND_TEMPORARY_FILE_REGRESSION_NOT_NATIVE_MODEL_QUALITY",
+      "passed": 310
+    },
+    {
+      "artifact": "fixture-import-tests-02.private.xml",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.721,
+      "scope": "SOFTWARE_FIXTURE_AND_TEMPORARY_FILE_REGRESSION_NOT_NATIVE_MODEL_QUALITY",
+      "passed": 15
+    }
+  ],
+  "software_test_counts_overlap": true,
+  "skipped_scope_result": "BLOCKED - temporary Windows account cannot create symlinks",
+  "lint": {
+    "core_four_files": "PASS",
+    "six_affected_tests": "PASS",
+    "app": {
+      "baseline_count": 11,
+      "current_count": 11,
+      "same_code_messages": true,
+      "scope": "DEFAULT_RUFF_APP_BASELINE_NOT_WHOLE_LINT_PASS"
+    }
+  },
+  "browser": {
+    "engine": "Installed Chrome via Playwright CLI 0.1.25 headless",
+    "actual_post_reviews": 2,
+    "browser_generate_posts": 0,
+    "review_decisions": [
+      "ACCEPT",
+      "REJECT"
+    ],
+    "document_widths": [
+      {
+        "viewport": 1280,
+        "document": 1280,
+        "panel": 648,
+        "panel_scroll": 648
+      },
+      {
+        "viewport": 390,
+        "document": 390,
+        "panel": 326,
+        "panel_scroll": 326
+      }
+    ],
+    "console_application_errors": 0,
+    "favicon_404": 1,
+    "initial_geometry_cli_quotation_error_preserved": true,
+    "owned_browser_closed": true
+  },
+  "journal": {
+    "immutable_snapshot": "runtime/ai-draft-review-2026-11-26/journal-after-browser-01.private.json",
+    "records": 2,
+    "separate_instance_reload": "PASS",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "reviewer_is_delegated_codex_not_authenticated_human": true,
+    "original_case_changed": false,
+    "knowledge_promoted": false,
+    "actions_created": 0
+  },
+  "model_cleanup": {
+    "server_pid": 19784,
+    "exit_code": 1,
+    "cache_preserved": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8870/",
+    "process_pid": 32240,
+    "scope": "HISTORICAL_CACHE_BINDING_ONLY_MODEL_SERVER_STOPPED",
+    "permanent_deployment_accepted": false,
+    "restart_draft_auto_replay": false
+  },
+  "old_model_manifests": [
+    {
+      "tag": "4b",
+      "manifest_sha256": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+      "manifest_bytes_preserved": true,
+      "old_weight_rehashed": false
+    },
+    {
+      "tag": "9b",
+      "manifest_sha256": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "manifest_bytes_preserved": true,
+      "old_weight_rehashed": false
+    }
+  ],
+  "unchanged_pins": {
+    "runtime_gate_ledger_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+    "approved_model_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "approved_adr019_sha256": "0ad2e729053def5589dbb6bd740debd898123e32a1a25566f2710eb45f754882"
+  },
+  "runtime_gate_counts": {
+    "minimum_pass": 9,
+    "blocked": 5,
+    "changed": false
+  },
+  "vm_network_ids_siem_changes": 0,
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "stage_commit_push_this_segment": false
+  },
+  "final_runtime_observation": {
+    "observed_at_utc": "2026-11-26T05:59:58.1104084Z",
+    "model_listeners": 0,
+    "preview_binding": "127.0.0.1:8870",
+    "preview_owner_pid": 32240,
+    "journal_acl_entries": 3
+  }
+}

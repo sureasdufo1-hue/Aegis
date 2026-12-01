@@ -1,0 +1,96 @@
+--------------------------------------------------
+o")~   Snort++ 3.12.2.0
+--------------------------------------------------
+Loading /var/lib/soc-lab-snort-validation/snort-offline-20261124-01/snort-canary.lua:
+Loading snort_defaults.lua:
+Finished snort_defaults.lua:
+	output
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	packets
+	process
+	search_engine
+	alert_json
+	ips
+Finished /var/lib/soc-lab-snort-validation/snort-offline-20261124-01/snort-canary.lua:
+Loading ips.rules:
+Finished ips.rules:
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               1       1       0       1    /var/lib/soc-lab-snort-validation/snort-offline-20261124-01/snort-canary.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 1
+               text rules: 1
+            option chains: 1
+            chain headers: 1
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any       0       0       1       0
+   total       0       0       1       0
+--------------------------------------------------
+fast pattern groups
+                      any: 2
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 1
+                 patterns: 1
+            pattern chars: 17
+               num states: 17
+         num match states: 1
+             memory scale: KB
+             total memory: 1.53516
+           pattern memory: 0.0546875
+        match list memory: 0.164062
+        transition memory: 1.19141
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /var/lib/soc-lab-visibility/suri-neg-20261124-01/capture.pcap
+-- [0] /var/lib/soc-lab-visibility/suri-neg-20261124-01/capture.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 1
+                 received: 6
+                 analyzed: 6
+                    allow: 6
+                 rx_bytes: 636
+--------------------------------------------------
+codec
+                    total: 6           	(100.000%)
+                      eth: 6           	(100.000%)
+                    icmp4: 6           	(100.000%)
+                     ipv4: 6           	(100.000%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 6
+                    bytes: 384
+--------------------------------------------------
+detection
+                 analyzed: 6
+             raw_searches: 6
+             pkt_searches: 6
+--------------------------------------------------
+stream
+     no_flow_no_inspector: 6
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.084530
+                 pkts/sec: 71
+o")~   Snort exiting

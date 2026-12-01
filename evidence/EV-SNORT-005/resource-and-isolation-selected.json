@@ -1,0 +1,191 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/helper/{launch/actual_unit_properties,status/native_result/{limits,hardcap_before,filesystem_before,resource_samples}}",
+  "selected": {
+    "actual_before_GO_properties": {
+      "Type": "exec",
+      "TimeoutStopUSec": "10s",
+      "RuntimeMaxUSec": "3min",
+      "RemainAfterExit": "yes",
+      "MainPID": "17579",
+      "Result": "success",
+      "OOMPolicy": "stop",
+      "ExecMainPID": "17579",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -B /var/lib/soc-lab-web-auth/20261125-offline-02/job.py --run-dir /var/lib/soc-lab-web-auth/20261125-offline-02 --plan-sha256 bc38a098dc5f3e43474b559a26c4d8983987cce8b25e40b71335b805be50baf8 --self-sha256 5a840d52c9ffb7e2c35ed09efea133f0f17b763bdfa3c4ed18bcf947406e9152 ; ignore_errors=no ; start_time=[Tue 2026-11-24 20:12:52 UTC] ; stop_time=[n/a] ; pid=17579 ; code=(null) ; status=0/0 }",
+      "ControlGroup": "/system.slice/soc-snort-offline-20261125-offline-02.service",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryAccounting": "yes",
+      "MemoryHigh": "939524096",
+      "MemoryMax": "1073741824",
+      "MemorySwapMax": "0",
+      "TasksMax": "64",
+      "UMask": "0077",
+      "LimitCPU": "120",
+      "LimitCPUSoft": "120",
+      "LimitFSIZE": "8388608",
+      "LimitCORE": "0",
+      "StandardOutput": "append",
+      "StandardError": "append",
+      "User": "root",
+      "Group": "root",
+      "ReadWritePaths": "/var/lib/soc-lab-web-auth/20261125-offline-02",
+      "ProtectSystem": "strict",
+      "NoNewPrivileges": "yes",
+      "KillMode": "control-group",
+      "Description": "SOC-LAB-SNORT-OFFLINE:bc38a098dc5f3e43474b559a26c4d8983987cce8b25e40b71335b805be50baf8",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "Transient": "yes",
+      "InvocationID": "142de279966245f4ae4382992376aaeb"
+    },
+    "limits": {
+      "bad_resource_consecutive_samples": 2,
+      "child_term_grace_seconds": 5,
+      "combined_output_max": 8388608,
+      "cpu_seconds": 120,
+      "file_output_max": 8388608,
+      "memory_high": 939524096,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "psi_full_avg10_max": "1.00",
+      "ready_wait_seconds": 60,
+      "reserve_bytes": 1073741824,
+      "runtime_seconds": 180,
+      "tasks_max": 64
+    },
+    "hardcap_before": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-snort-offline-20261125-offline-02.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "hardcap_after": "ABSENT in failed result",
+    "filesystem_before": {
+      "mount_namespace_id": "mnt:[4026532788]",
+      "mountinfo_bytes": 5763,
+      "mountinfo_sha256": "7ef0b8dfe1d22d98390471b56f8e4ebbd4bfc2b33da398010bceb6674e13abbf",
+      "pid1_mount_namespace_id": "mnt:[4026531841]",
+      "production_write_probe": false,
+      "readonly_paths": [
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/etc/suricata",
+          "path": "/etc/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/usr/bin/suricata",
+          "path": "/usr/bin/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/lib/suricata",
+          "path": "/var/lib/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/log/suricata",
+          "path": "/var/log/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata",
+          "path": "/run/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata.pid",
+          "path": "/run/suricata.pid",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/opt/soc-lab/snort-3.12.2.0",
+          "path": "/opt/soc-lab/snort-3.12.2.0",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        }
+      ],
+      "result": "PASS",
+      "scope": "Observed visible-path VFS read-only flags; not an adversarial escape proof or pseudo-filesystem write exclusion.",
+      "writable_path": {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/lib/soc-lab-web-auth/20261125-offline-02",
+        "path": "/var/lib/soc-lab-web-auth/20261125-offline-02",
+        "path_state": "PRESENT",
+        "st_rdonly": false,
+        "statvfs_flags": 4098
+      }
+    },
+    "resource_metrics": {
+      "sample_count": 6,
+      "first_at_utc": "2026-11-24T20:12:53.292562+00:00",
+      "last_at_utc": "2026-11-24T20:12:54.614997+00:00",
+      "minimum_available_bytes": 2202931200,
+      "maximum_sampled_cgroup_current": 75042816,
+      "maximum_observed_cgroup_peak": 125816832,
+      "all_sampled_swap_current_zero": true,
+      "all_sampled_oom_counters_zero": true
+    },
+    "invocation_id": "142de279966245f4ae4382992376aaeb",
+    "job_handle": {
+      "argv_sha256": "bddee41edc5431d485a567221c8b6fdac92dd39cf1e0b763ccc4365f848fa5df",
+      "cgroup": "0::/system.slice/soc-snort-offline-20261125-offline-02.service\n",
+      "cgroup_path": "/sys/fs/cgroup/system.slice/soc-snort-offline-20261125-offline-02.service",
+      "cgroup_sha256": "cc0c43d990a22927628d196b6b2237a390f8eea1e1af3d03a438b732d693e4a9",
+      "exe": "/usr/bin/python3.12",
+      "invocation_id": "142de279966245f4ae4382992376aaeb",
+      "pid": 17579,
+      "ppid": 1,
+      "start_ticks": 1995264
+    }
+  },
+  "scope": "ACTUAL_BEFORE_GO_HARD_LIMITS_VISIBLE_VFS_FLAGS_AND_SIX_RESOURCE_SAMPLES_ONLY",
+  "no_claim": "No production write probe, exact per-process RSS, inter-sample no-overshoot or adversarial OS escape proof"
+}

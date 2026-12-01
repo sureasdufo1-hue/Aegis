@@ -1,0 +1,66 @@
+{
+  "result": "BLOCKED",
+  "scope": "PROPOSED_NOT_EXECUTED_SIX_CASE_MAINTENANCE_BOUNDS",
+  "data_provenance": "UNKNOWN",
+  "observed_inputs": "Actual source snapshots; numerical acceptance thresholds below are proposals, not runtime measurements",
+  "proposals": {
+    "status": "BLOCKED; numerical bounds proposed for root-reviewed maintenance, not measured native-T acceptance",
+    "preferred_mode": "Sequential no-traffic maintenance; do not assume concurrent live53k+whole-T fits",
+    "before_stop_observation_seconds": 10,
+    "sample_interval_seconds": 1,
+    "before_stop_guest_MemAvailable_min_bytes": 2147483648,
+    "after_proven_normal_stop_guest_MemAvailable_min_bytes": 2684354560,
+    "validation_child_memory_max_bytes": 1610612736,
+    "validation_child_swap_max_bytes": 0,
+    "minimum_guest_MemAvailable_during_T_bytes": 1073741824,
+    "validation_wall_seconds_max": 180,
+    "validation_cpu_seconds_max": 120,
+    "validation_combined_output_bytes_max": 8388608,
+    "new_guest_private_artifacts_bytes_max": 134217728,
+    "host_transport_artifact_job_bytes_max": 536870912,
+    "guest_disk_free_before_job_bytes_min": 536870912,
+    "host_C_and_I_free_each_bytes_min": 2147483648,
+    "prior_resource_guards": "Retain every independently applicable approved guard; these do not lower the full-restore29GiB contract",
+    "child_memory_enforcement": "Root-reviewed owned child cgroup/limit only; verify availability and exact target before use. Do not cap/change running Suricata service.",
+    "thresholds_failure": "BLOCKED/FAIL with original outputs retained; no automatic memory-limit increase, swap enablement, VM resize, policy relaxation or second restart",
+    "transport_deadline": "Existing generic240s transport cannot safely represent combined stop+T180+start-readiness. Use separately reviewed bounded phases and reconciliation; no unknown-state automatic retry",
+    "stop_control": "Normal existing-service stop only after private preimages/full recovery procedure/controller identity-refresh helper are ready. Current systemd timeout must be read before freezing a control deadline.",
+    "original_or_candidate_start_readiness_seconds_max": 240,
+    "rollback": "Before live edit keep original config5cad and three original rule files unchanged. NativeT failure/limit: verify owned child ended, then original config start and passive monitor/socket/current source proof. After applied-byte failure rollback only exact owned preimages after completion reconciliation.",
+    "native_acceptance": "Whole managed+canary+recon+new2 candidate native-T exit0/no load errors, source hashes and duplicate-SID proof. Subset-T and memory snapshots do not substitute.",
+    "controller": "Same-boot Suricata-only PID/start measurement reconciliation requires NEW reviewed helper; existing reboot refresh requires boot change and must remain unchanged"
+  },
+  "remaining_blockers": [
+    "Root UI/Phase20 acceptance and fresh traffic GO are separate; no live tests inherit collection PASS.",
+    "Freeze and review minimal two runtime rule files/YAML diff, native syntax/revision/whole candidate validation and rollback before deployment.",
+    "Classify the observed unattended-upgrades process without raw argv, recheck all package activity/locks and resources immediately before maintenance.",
+    "Known module argv confirms http.server80/noCGI, but cwd/document-root/index file symlink/public-content metadata and actual safe HEAD status remain unverified.",
+    "PAM modules/include graph and absent known bans/tallies do not prove one-failure safety, absence across NSS or custom firewall/PAM controls.",
+    "Existing-account wrong-password test stays held. Proposed unique invalid principal must be absent across effective approved NSS, and source-IP ban risk must be reviewed; failure means unknown-principal denial, not a wrong valid password.",
+    "Keep credentials in memory/hidden input; generic sudo transport closes stdin, so authentication probe needs separate reviewed secret transport.",
+    "Loaded Agent localfile/format and auth.log+journald duplication/host event transformation, actual Wazuh match/counts, and explicit stored MITRE need fresh native/logtest/live evidence.",
+    "100103/T1110 and100110/111 are observed configuration, not confirmed correct semantics or measured FP. Observe before tuning.",
+    "New HTTP TCP stream/checksum/EOF passive-delivery verifier and native Snort HTTP inspector/binder/normalizedURI same-PCAP proof are not yet validated."
+  ],
+  "gate_results": {
+    "new_web_cases": "BLOCKED",
+    "ssh_one_failure_safety": "BLOCKED",
+    "full_native_T": "BLOCKED",
+    "new_rule_deployment": "BLOCKED",
+    "new_case_pcap_snort": "BLOCKED",
+    "new_case_siem": "BLOCKED"
+  },
+  "prior_R01": "Prepared only; native tally display tools can create/lock/change metadata. R01 preserved and replaced before this actual R02 collection. No R01 tally-write observation is claimed.",
+  "R02_counter_strategy": "No native tally utility execution; existing exact tally files O_RDONLY/NOFOLLOW only, absent sources not created",
+  "synthetic_checks": {
+    "check_count": 25,
+    "source_sha256": "359babc828ed8532dcf1861814a8e9a3fc418c5a833e91a88fd8b8e4c5c9d7be",
+    "scope": "PURE_SYNTHETIC_SUPPLEMENT_CONTRACT_ONLY",
+    "classification": "SYNTHETIC fixtures only; do not count as actual guest/authentication/native-T resource acceptance"
+  },
+  "primary_counter_safety_sources": [
+    "https://raw.githubusercontent.com/linux-pam/linux-pam/v1.5.3/modules/pam_faillock/main.c",
+    "https://raw.githubusercontent.com/linux-pam/linux-pam/v1.5.3/modules/pam_faillock/faillock.c"
+  ],
+  "upstream_source_scope": "A code-path safety finding, not a measured installed-PAM-version or production tally mutation claim"
+}

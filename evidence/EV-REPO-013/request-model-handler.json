@@ -1,0 +1,146 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/request-model-handler-results.json actual parsed local report",
+  "selected": {
+    "result": "PASS",
+    "scope": "EXACT_CURRENT_MODEL_AND_HANDLERS_NO_ASGI_TRANSPORT",
+    "request_boundaries": [
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "start_time": "2000-01-01T00:00:00Z",
+          "end_time": "2000-01-01T00:00:00Z"
+        },
+        "result": "PASS",
+        "request_model_validation_rejected": true,
+        "original_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 22.0
+        },
+        "result": "PASS",
+        "request_model_validation_rejected": true,
+        "original_reads": 0
+      },
+      {
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "protocol": true
+        },
+        "result": "PASS",
+        "request_model_validation_rejected": true,
+        "original_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 22,
+          "bidirectional": 1
+        },
+        "result": "PASS",
+        "request_model_validation_rejected": true,
+        "original_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "port": 65534,
+          "proto": "UDP"
+        },
+        "result": "PASS",
+        "actual_model_dump": {
+          "filename": "syn-positive-sensor.pcap",
+          "port": 65534,
+          "proto": "UDP",
+          "bidirectional": false
+        },
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "port": 65534,
+            "proto": "UDP",
+            "bidirectional": false
+          }
+        }
+      },
+      {
+        "input": {
+          "dest_port": 22,
+          "port": 80
+        },
+        "result": "PASS",
+        "actual_handler_exception_status": 400
+      },
+      {
+        "input": {
+          "protocol": "TCP",
+          "proto": "UDP"
+        },
+        "result": "PASS",
+        "actual_handler_exception_status": 400
+      }
+    ],
+    "supported_handler_downloads": [
+      {
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 22
+        },
+        "result": "PASS",
+        "download_sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+        "direct_response_object_status": 200,
+        "actual_HTTP_transport": "NOT VERIFIED"
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22
+        },
+        "result": "PASS",
+        "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+        "direct_response_object_status": 200,
+        "actual_HTTP_transport": "NOT VERIFIED"
+      },
+      {
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "ICMP"
+        },
+        "result": "PASS",
+        "download_sha256": "1282b09aafdba60e438c002cad27a0cdd54d44bda7aefe7b8087fed48ce6f428",
+        "direct_response_object_status": 200,
+        "actual_HTTP_transport": "NOT VERIFIED"
+      }
+    ],
+    "ASGI": "Prior socket-bind audit BLOCKED preserved; no bypass attempted"
+  },
+  "result": "PASS",
+  "actual_HTTP_transport": "NOT VERIFIED; direct exact model/handler and Response body only"
+}

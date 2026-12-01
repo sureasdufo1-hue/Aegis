@@ -1,0 +1,77 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_ACCEPTED_NEGATIVE_TO_POSITIVE_PRIMARY_SYN_SENSOR_PACKET_GAP_ONLY",
+  "data_provenance": "RUNTIME",
+  "cases": [
+    {
+      "case": "syn-negative",
+      "run_id": "recon-syn-neg-20261124-02",
+      "correlation_path": "recon-syn-negative-correlation-02.json",
+      "correlation_sha256": "2fa4475b5582962a8e80a02e74e98c8c55d1af0ca2cc6aeaeaeb52bfe56e0abf",
+      "sensor_original_pcap_sha256": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+      "primary_frame_sha256": [
+        "e7875bd291b80b3b64d41d093608773a015890b5501e31335e28176cb33c32e5",
+        "6f067e802fdb456418e29bdabc88278ec8816a8dd3ca9de91380d978c31e64ca"
+      ],
+      "primary_sensor_packet_timestamp_ns": [
+        1795516234302471000,
+        1795516234604325000
+      ],
+      "first_primary_sensor_packet_timestamp_ns": 1795516234302471000,
+      "last_primary_sensor_packet_timestamp_ns": 1795516234604325000
+    },
+    {
+      "case": "syn-positive",
+      "run_id": "recon-syn-pos-20261124-01",
+      "correlation_path": "recon-syn-positive-correlation-01.json",
+      "correlation_sha256": "962c53feb674ed7b97c47854c82cee45bc0a1b369e7484a106aa976e07a29cc1",
+      "sensor_original_pcap_sha256": "c97adffa3951ba18d66421ff32e18391f2628e2b865eed0f3c3f154e0910c0d0",
+      "primary_frame_sha256": [
+        "6e5617bba132285e44b9e1a4dd79abebd972cd438662a6646e2df55e4c7a2006",
+        "ec195436513f1b108a97f68bb2fc0921d3210552a2074231310cfb4d75c8deba",
+        "166f83c581525b2dddcb183b6788599c0a81fd1f57084687570075263f64e27c"
+      ],
+      "primary_sensor_packet_timestamp_ns": [
+        1795516430051528000,
+        1795516430352478000,
+        1795516430653596000
+      ],
+      "first_primary_sensor_packet_timestamp_ns": 1795516430051528000,
+      "last_primary_sensor_packet_timestamp_ns": 1795516430653596000
+    }
+  ],
+  "exact_gap_nanoseconds": 195447203000,
+  "exact_gap_seconds_decimal": "195.447203000",
+  "required_window_seconds": 10,
+  "strictly_greater_than_window": true,
+  "same_actual_engine_pid_start_and_config_across_cases": true,
+  "engine": {
+    "pid": 121429,
+    "process_start_ticks": 85324250,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "timestamp_basis": "EXACT_INTEGER_TIMESTAMP_FROM_ORIGINAL_SENSOR_PCAP_RECORDS_NO_FLOAT",
+  "verified_at_utc": "2026-11-24T10:37:33.028815+00:00",
+  "global_gates": "BLOCKED",
+  "limitation": "Only the measured gap between these two accepted probe sets is verified; no claim of absence of all other packets or general detection/tuning performance."
+}

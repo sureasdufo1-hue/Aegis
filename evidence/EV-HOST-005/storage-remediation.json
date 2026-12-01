@@ -1,0 +1,1762 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-005",
+  "artifact": "storage-remediation",
+  "created_at": "2026-11-23T12:02:56.300772+00:00",
+  "data_provenance": "RUNTIME_METADATA_WITH_SEPARATE_CONDITIONAL_PLANNING",
+  "result": "BLOCKED",
+  "gate": "GATE-HOST-01",
+  "requirement": "Identify actual bounded storage contributors and reviewable preservation/reclamation options while preserving approved architecture and existing workloads.",
+  "design": "AGENTS.md and existing pretransition/preservation plan. No VM, disk-size, topology, CIDR, IDS/SIEM, retention or host reserve policy change.",
+  "implementation_phase": "Phase 0 / WP-04 preservation and storage remediation investigation",
+  "test": "Bounded metadata query, Win32 per-file storage metadata, local Docker metadata; no cleanup or workload tests.",
+  "scenario": "Distinguish small approved VM preservation set from larger VMware/Docker footprints; do not equate stopped or dangling with disposable.",
+  "component": "C:/I: volumes, approved Hyper-V roots, known VMware root, selected Docker settings and WSL registration, project metadata",
+  "expected": "Concrete candidate IDs with sizes, dependencies, use limits and zero implicit deletion authority.",
+  "actual": "Known VMware files and active Docker backing files are material scoped contributors; project/approved Hyper-V files are small. Safe reclaimable bytes and a complete operating-growth budget are not established.",
+  "pcap": "No PCAP contents read or capture performed",
+  "rule": "NOT APPLICABLE",
+  "incident": "NOT APPLICABLE",
+  "attack_mapping": "NOT APPLICABLE",
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "commit": "NOT CREATED"
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/storage/metadata-20261123T205119.json",
+      "sha256": "c726a8d6afbb6468360726ac0c1ae9e015e50ea3c944b07b6d82a3db0b24b852",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/storage/docker-metadata-20261123T205242.json",
+      "sha256": "36b8e51a2335d244172ca7af05b6f838272fb79c3afb4b1735477faa8727ab0b",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/storage/docker-detail-metadata-20261123T205404.json",
+      "sha256": "ad9b353eb87bc8e3a049e12ac3b08a9cd938b3ce6156c892bf2bc12c75204e88",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/storage/vmware-group-map.json",
+      "sha256": "c4d1c5aa1ccdcb9063dda8a4b3e2f2e511339091aee12cfad47176aed456d601",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/storage/final-capacity-after-preservation.json",
+      "sha256": "d502c8eb79e3ba5a31b1670f3bcc659e5c1bba75e4cd735ade55a9f081bae8e7",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/admin-20261123T205641/backup-report/inventory.json",
+      "sha256": "924fb71f7bbc976a31f5eec34661240ee917217a485497fc8753fd7601f7ef9f",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/known-vmx-impact-raw.json",
+      "sha256": "5fe870c5bccc10a98835ab6d1d2fd3f26c603762f61c32c6d91bd7340e7ec747",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/storage/collect_storage_metadata.ps1",
+      "sha256": "3eedf5f0e35b9c34502cc677b3368ed67e120a91f3f55bb2ae4b8fcab15f4a3b",
+      "policy": "Ignored raw metadata with private details; not for unrestricted publication."
+    }
+  ],
+  "official_method_references": [
+    {
+      "title": "GetCompressedFileSizeW: returned storage bytes for compressed/sparse files",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew"
+    },
+    {
+      "title": "Obtaining the Size of a Sparse File",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/obtaining-the-size-of-a-sparse-file"
+    }
+  ],
+  "volume_snapshot": [
+    {
+      "drive": "C:",
+      "size_bytes": 1891237883904,
+      "size_gib": 1761.352535,
+      "free_bytes": 54119903232,
+      "free_gib": 50.403088,
+      "observed_at": "2026-11-23T20:58:28.9475456+09:00",
+      "disk_number": 0,
+      "partition_number": 3,
+      "health": "Healthy",
+      "health_observed_at": "2026-11-23T20:51:25.1088017+09:00"
+    },
+    {
+      "drive": "I:",
+      "size_bytes": 107373129728,
+      "size_gib": 99.99902,
+      "free_bytes": 87879286784,
+      "free_gib": 81.843964,
+      "observed_at": "2026-11-23T20:58:28.9475456+09:00",
+      "disk_number": 0,
+      "partition_number": 5,
+      "health": "Healthy",
+      "health_observed_at": "2026-11-23T20:51:25.1088017+09:00"
+    }
+  ],
+  "earlier_free_snapshot": {
+    "observed_at": "2026-11-23T20:51:24.7656904+09:00",
+    "drives": [
+      {
+        "DeviceID": "C:",
+        "FileSystem": "NTFS",
+        "Size": 1891237883904,
+        "FreeSpace": 54155833344
+      },
+      {
+        "DeviceID": "I:",
+        "FileSystem": "NTFS",
+        "Size": 107373129728,
+        "FreeSpace": 88026324992
+      }
+    ]
+  },
+  "capacity_after_bounded_scan_before_root_backup": {
+    "observed_at": "2026-11-23T20:51:42.6141916+09:00",
+    "drives": [
+      {
+        "DeviceID": "C:",
+        "FileSystem": "NTFS",
+        "Size": 1891237883904,
+        "FreeSpace": 54155550720
+      },
+      {
+        "DeviceID": "I:",
+        "FileSystem": "NTFS",
+        "Size": 107373129728,
+        "FreeSpace": 88026324992
+      }
+    ]
+  },
+  "volume_interpretation": "C:/I: remain separate partitions on physical Disk 0. Free-space changes since EV-HOST-004 or during queries have not been causally attributed. No free-space aggregation or deletion/migration occurred in this worker.",
+  "physical_disk_metadata": [
+    {
+      "Number": 0,
+      "BusType": "SATA",
+      "Size": 2000398934016,
+      "IsBoot": true,
+      "IsSystem": true,
+      "IsOffline": false,
+      "IsReadOnly": false
+    }
+  ],
+  "bounded_scopes": [
+    {
+      "scope_id": "APPROVED-LAB",
+      "root_alias": "C:/SOC-Lab",
+      "observed_at": "2026-11-23T20:51:29.9338989+09:00",
+      "exists": true,
+      "query_result": "PASS",
+      "max_depth": 6,
+      "entry_limit": 3000,
+      "time_limit_seconds": 20,
+      "entries_seen": 64,
+      "depth_pruned": 0,
+      "reparse_skipped": 0,
+      "excluded_directory_names": [],
+      "excluded_directories": 0,
+      "scan_completed_within_bounds": true,
+      "file_count": 38,
+      "apparent_length_bytes": 8356915536,
+      "apparent_gib": 7.782984,
+      "storage_query_success_count": 10,
+      "storage_query_success_bytes_sum_per_path": 8241555456,
+      "unqueried_small_file_count": 28,
+      "error_categories": []
+    },
+    {
+      "scope_id": "KNOWN-VMWARE",
+      "root_alias": "[USER_VMWARE_DOCUMENTS_ROOT]",
+      "observed_at": "2026-11-23T20:51:30.7309597+09:00",
+      "exists": true,
+      "query_result": "PASS",
+      "max_depth": 5,
+      "entry_limit": 6000,
+      "time_limit_seconds": 30,
+      "entries_seen": 1217,
+      "depth_pruned": 0,
+      "reparse_skipped": 0,
+      "excluded_directory_names": [],
+      "excluded_directories": 0,
+      "scan_completed_within_bounds": true,
+      "file_count": 1188,
+      "apparent_length_bytes": 496668625429,
+      "apparent_gib": 462.558703,
+      "storage_query_success_count": 843,
+      "storage_query_success_bytes_sum_per_path": 480827219633,
+      "unqueried_small_file_count": 345,
+      "error_categories": []
+    },
+    {
+      "scope_id": "LOCAL-DOCKER",
+      "root_alias": "[LOCALAPPDATA]/Docker",
+      "observed_at": "2026-11-23T20:51:40.7947187+09:00",
+      "exists": true,
+      "query_result": "PASS",
+      "max_depth": 6,
+      "entry_limit": 5000,
+      "time_limit_seconds": 30,
+      "entries_seen": 103,
+      "depth_pruned": 0,
+      "reparse_skipped": 8,
+      "excluded_directory_names": [],
+      "excluded_directories": 0,
+      "scan_completed_within_bounds": true,
+      "file_count": 87,
+      "apparent_length_bytes": 132302503405,
+      "apparent_gib": 123.216308,
+      "storage_query_success_count": 2,
+      "storage_query_success_bytes_sum_per_path": 132251648000,
+      "unqueried_small_file_count": 85,
+      "error_categories": []
+    },
+    {
+      "scope_id": "ROAMING-DOCKER",
+      "root_alias": "[APPDATA]/Docker",
+      "observed_at": "2026-11-23T20:51:40.8735539+09:00",
+      "exists": true,
+      "query_result": "PASS",
+      "max_depth": 3,
+      "entry_limit": 2000,
+      "time_limit_seconds": 15,
+      "entries_seen": 25,
+      "depth_pruned": 0,
+      "reparse_skipped": 0,
+      "excluded_directory_names": [],
+      "excluded_directories": 0,
+      "scan_completed_within_bounds": true,
+      "file_count": 18,
+      "apparent_length_bytes": 866909,
+      "apparent_gib": 0.000807,
+      "storage_query_success_count": 0,
+      "storage_query_success_bytes_sum_per_path": 0,
+      "unqueried_small_file_count": 18,
+      "error_categories": []
+    },
+    {
+      "scope_id": "PROGRAMDATA-DOCKERDESKTOP",
+      "root_alias": "[PROGRAMDATA]/DockerDesktop",
+      "observed_at": "2026-11-23T20:51:41.0648761+09:00",
+      "exists": true,
+      "query_result": "PASS",
+      "max_depth": 3,
+      "entry_limit": 2000,
+      "time_limit_seconds": 15,
+      "entries_seen": 16,
+      "depth_pruned": 0,
+      "reparse_skipped": 0,
+      "excluded_directory_names": [],
+      "excluded_directories": 0,
+      "scan_completed_within_bounds": true,
+      "file_count": 16,
+      "apparent_length_bytes": 571243,
+      "apparent_gib": 0.000532,
+      "storage_query_success_count": 0,
+      "storage_query_success_bytes_sum_per_path": 0,
+      "unqueried_small_file_count": 16,
+      "error_categories": []
+    },
+    {
+      "scope_id": "PROGRAMDATA-DOCKER",
+      "root_alias": "[PROGRAMDATA]/Docker",
+      "observed_at": "2026-11-23T20:51:41.0707210+09:00",
+      "exists": false,
+      "query_result": "PASS",
+      "max_depth": 3,
+      "entry_limit": 2000,
+      "time_limit_seconds": 15,
+      "entries_seen": 0,
+      "depth_pruned": 0,
+      "reparse_skipped": 0,
+      "excluded_directory_names": [],
+      "excluded_directories": 0,
+      "scan_completed_within_bounds": false,
+      "file_count": 0,
+      "apparent_length_bytes": 0,
+      "apparent_gib": 0.0,
+      "storage_query_success_count": 0,
+      "storage_query_success_bytes_sum_per_path": 0,
+      "unqueried_small_file_count": 0,
+      "error_categories": [
+        "ObjectNotFound"
+      ]
+    },
+    {
+      "scope_id": "PROJECT",
+      "root_alias": "[PROJECT_ROOT]",
+      "observed_at": "2026-11-23T20:51:41.0720501+09:00",
+      "exists": true,
+      "query_result": "PASS",
+      "max_depth": 6,
+      "entry_limit": 15000,
+      "time_limit_seconds": 30,
+      "entries_seen": 838,
+      "depth_pruned": 0,
+      "reparse_skipped": 0,
+      "excluded_directory_names": [
+        ".git",
+        ".venv",
+        "node_modules",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache"
+      ],
+      "excluded_directories": 23,
+      "scan_completed_within_bounds": true,
+      "file_count": 655,
+      "apparent_length_bytes": 42540112,
+      "apparent_gib": 0.039619,
+      "storage_query_success_count": 0,
+      "storage_query_success_bytes_sum_per_path": 0,
+      "unqueried_small_file_count": 655,
+      "error_categories": []
+    }
+  ],
+  "scope_limits": [
+    "No whole-volume recursive scan",
+    "No traversal of reparse points",
+    "Project excludes .git/.venv/node_modules and generated caches; reported project total is scoped, not complete allocated disk use",
+    "Only files >=64MiB or virtual disk extensions receive storage-allocation metadata queries",
+    "Storage bytes are per path and point in time; hardlink IDs/ADS/directory/MFT overhead not inventoried",
+    "Known root totals do not account for all C: used bytes or explain free-space fluctuations",
+    "No disk/guest/VMX/log contents; selected Docker storage settings and WSL registry path values only"
+  ],
+  "process_and_service_observations": {
+    "observed_at": "2026-11-23T20:51:29.6837260+09:00",
+    "process_counts_by_name": {
+      "com.docker.backend": 2,
+      "Docker Desktop": 5,
+      "vmmemWSL": 1,
+      "vmwp": 1,
+      "wslservice": 1
+    },
+    "services": [
+      {
+        "Name": "com.docker.service",
+        "Status": "Stopped",
+        "StartType": "Manual"
+      },
+      {
+        "Name": "VMCompute",
+        "Status": "Running",
+        "StartType": "Manual"
+      },
+      {
+        "Name": "VMMS",
+        "Status": "Running",
+        "StartType": "Automatic"
+      },
+      {
+        "Name": "WslService",
+        "Status": "Running",
+        "StartType": "Automatic"
+      }
+    ],
+    "no_vmware_process_does_not_prove_safe_reclaim": true
+  },
+  "docker_wsl": {
+    "selected_settings": [
+      {
+        "path_alias": "[APPDATA]/Docker/settings-store.json",
+        "exists": true,
+        "observed_storage_keys": {
+          "wslEngineEnabled": true
+        },
+        "custom_data_folder_key_observed": false
+      }
+    ],
+    "registration": [
+      {
+        "distribution": "docker-desktop",
+        "base_path_alias": "[LOCALAPPDATA]/Docker/wsl/main",
+        "vhd_filename": "ext4.vhdx",
+        "version": 2
+      }
+    ],
+    "backing_files": [
+      {
+        "path_alias": "[LOCALAPPDATA]/Docker/wsl/disk/docker_data.vhdx",
+        "extension": ".vhdx",
+        "apparent_length_bytes": 132142596096,
+        "apparent_gib": 123.067383,
+        "reported_storage_bytes": 132142596096,
+        "reported_storage_gib": 123.067383,
+        "allocation_query_result": "PASS",
+        "attributes": "Archive",
+        "last_write_time_utc": "2026-11-23T11:49:26.6269015Z"
+      },
+      {
+        "path_alias": "[LOCALAPPDATA]/Docker/wsl/main/ext4.vhdx",
+        "extension": ".vhdx",
+        "apparent_length_bytes": 109051904,
+        "apparent_gib": 0.101562,
+        "reported_storage_bytes": 109051904,
+        "reported_storage_gib": 0.101562,
+        "allocation_query_result": "PASS",
+        "attributes": "Archive",
+        "last_write_time_utc": "2026-11-23T11:19:59.9890828Z"
+      }
+    ],
+    "runtime_backend_observed": true,
+    "local_named_pipe_endpoint_verified": true,
+    "container_count": 40,
+    "container_state_counts": {
+      "exited": 40
+    },
+    "unrelated_container_count_redacted": 34,
+    "soc_container_metadata": [
+      {
+        "name": "soc-logstash",
+        "image": "docker.elastic.co/logstash/logstash:8.17.3",
+        "state": "exited",
+        "status": "Exited (137) 4 weeks ago"
+      },
+      {
+        "name": "soc-kibana",
+        "image": "docker.elastic.co/kibana/kibana:8.17.3",
+        "state": "exited",
+        "status": "Exited (0) 4 weeks ago"
+      },
+      {
+        "name": "soc-elasticsearch",
+        "image": "docker.elastic.co/elasticsearch/elasticsearch:8.17.3",
+        "state": "exited",
+        "status": "Exited (137) 4 weeks ago"
+      },
+      {
+        "name": "soc-wazuh-dashboard",
+        "image": "wazuh/wazuh-dashboard:4.14.7",
+        "state": "exited",
+        "status": "Exited (137) 4 weeks ago"
+      },
+      {
+        "name": "soc-wazuh-manager",
+        "image": "wazuh/wazuh-manager:4.14.7",
+        "state": "exited",
+        "status": "Exited (137) 4 weeks ago"
+      },
+      {
+        "name": "soc-wazuh-indexer",
+        "image": "wazuh/wazuh-indexer:4.14.7",
+        "state": "exited",
+        "status": "Exited (137) 4 weeks ago"
+      }
+    ],
+    "soc_mount_metadata": [
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-agentless",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-agentless/_data",
+        "destination": "/var/ossec/agentless",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-etc",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-etc/_data",
+        "destination": "/var/ossec/etc",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-integrations",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-integrations/_data",
+        "destination": "/var/ossec/integrations",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-logs",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-logs/_data",
+        "destination": "/var/ossec/logs",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-queue",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-queue/_data",
+        "destination": "/var/ossec/queue",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-wodles",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-wodles/_data",
+        "destination": "/var/ossec/wodles",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-active-response",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-active-response/_data",
+        "destination": "/var/ossec/active-response/bin",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-api-config",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-api-config/_data",
+        "destination": "/var/ossec/api/configuration",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "volume",
+        "name": "docker_wazuh-manager-var-multigroups",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-var-multigroups/_data",
+        "destination": "/var/ossec/var/multigroups",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-manager",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/wazuh/rules/local_rules.xml",
+        "destination": "/var/ossec/etc/rules/local_rules.xml",
+        "read_write": false
+      },
+      {
+        "container": "soc-wazuh-indexer",
+        "type": "volume",
+        "name": "docker_wazuh-indexer-data",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-indexer-data/_data",
+        "destination": "/var/lib/wazuh-indexer",
+        "read_write": true
+      },
+      {
+        "container": "soc-wazuh-indexer",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/infrastructure/docker/opensearch.yml",
+        "destination": "/usr/share/wazuh-indexer/config/opensearch.yml",
+        "read_write": false
+      },
+      {
+        "container": "soc-wazuh-dashboard",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/infrastructure/docker/opensearch_dashboards.yml",
+        "destination": "/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml",
+        "read_write": false
+      },
+      {
+        "container": "soc-elasticsearch",
+        "type": "volume",
+        "name": "soc-es-data",
+        "source_alias": "/var/lib/docker/volumes/soc-es-data/_data",
+        "destination": "/usr/share/elasticsearch/data",
+        "read_write": true
+      },
+      {
+        "container": "soc-elasticsearch",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/infrastructure/elk/config/elasticsearch.yml",
+        "destination": "/usr/share/elasticsearch/config/elasticsearch.yml",
+        "read_write": false
+      },
+      {
+        "container": "soc-kibana",
+        "type": "volume",
+        "name": "soc-kibana-data",
+        "source_alias": "/var/lib/docker/volumes/soc-kibana-data/_data",
+        "destination": "/usr/share/kibana/data",
+        "read_write": true
+      },
+      {
+        "container": "soc-kibana",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/infrastructure/elk/config/kibana.yml",
+        "destination": "/usr/share/kibana/config/kibana.yml",
+        "read_write": false
+      },
+      {
+        "container": "soc-logstash",
+        "type": "volume",
+        "name": "docker_wazuh-manager-logs",
+        "source_alias": "/var/lib/docker/volumes/docker_wazuh-manager-logs/_data",
+        "destination": "/var/ossec/logs",
+        "read_write": false
+      },
+      {
+        "container": "soc-logstash",
+        "type": "volume",
+        "name": "soc-logstash-data",
+        "source_alias": "/var/lib/docker/volumes/soc-logstash-data/_data",
+        "destination": "/usr/share/logstash/data",
+        "read_write": true
+      },
+      {
+        "container": "soc-logstash",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/infrastructure/elk/pipeline",
+        "destination": "/usr/share/logstash/pipeline",
+        "read_write": false
+      },
+      {
+        "container": "soc-logstash",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/infrastructure/elk/config/logstash.yml",
+        "destination": "/usr/share/logstash/config/logstash.yml",
+        "read_write": true
+      },
+      {
+        "container": "soc-logstash",
+        "type": "bind",
+        "name": null,
+        "source_alias": "[PROJECT_ROOT]/infrastructure/elk/config/pipelines.yml",
+        "destination": "/usr/share/logstash/config/pipelines.yml",
+        "read_write": false
+      }
+    ],
+    "system_df": {
+      "query_result": "BLOCKED",
+      "reason": "Read-only local query timed out after 30 seconds; only query child was terminated; no daemon or WSL control. No reclaimable-byte total established."
+    },
+    "dangling_image_count": 24,
+    "dangling_image_display_size_sum_mb_nonadditive": 7974.0,
+    "dangling_images": [
+      {
+        "candidate_id": "DOCKER-IMAGE-001",
+        "image_id": "496532ea6325",
+        "display_size": "326MB",
+        "created_since_label": "36 hours ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-002",
+        "image_id": "597e53ade2fc",
+        "display_size": "326MB",
+        "created_since_label": "36 hours ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-003",
+        "image_id": "344a511b37f3",
+        "display_size": "326MB",
+        "created_since_label": "36 hours ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-004",
+        "image_id": "712aa80b5550",
+        "display_size": "326MB",
+        "created_since_label": "36 hours ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-005",
+        "image_id": "8f8304541171",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-006",
+        "image_id": "e1d32496a0bc",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-007",
+        "image_id": "82ab21afb703",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-008",
+        "image_id": "df3266e8d11e",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-009",
+        "image_id": "6f044685ff9b",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-010",
+        "image_id": "a051c3ac4a6e",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-011",
+        "image_id": "2a0055e0b0b6",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-012",
+        "image_id": "bb8aadbf1902",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-013",
+        "image_id": "335eb3f9c621",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-014",
+        "image_id": "57229f3326ab",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-015",
+        "image_id": "985f3c4fa7f4",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-016",
+        "image_id": "16077b4042e6",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-017",
+        "image_id": "e253a3b7d159",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-018",
+        "image_id": "e80fa0f9077e",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-019",
+        "image_id": "41a782f8ef2d",
+        "display_size": "326MB",
+        "created_since_label": "4 days ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-020",
+        "image_id": "e57dd9bee6d6",
+        "display_size": "380MB",
+        "created_since_label": "5 weeks ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-021",
+        "image_id": "6211b57bee7e",
+        "display_size": "322MB",
+        "created_since_label": "5 weeks ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-022",
+        "image_id": "d22ffa786091",
+        "display_size": "271MB",
+        "created_since_label": "6 weeks ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-023",
+        "image_id": "e013e867e712",
+        "display_size": "420MB",
+        "created_since_label": "5 months ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      },
+      {
+        "candidate_id": "DOCKER-IMAGE-024",
+        "image_id": "448e910b9198",
+        "display_size": "387MB",
+        "created_since_label": "56 years ago",
+        "safe_reclaimable_bytes_verified": 0,
+        "selected_for_execution": false
+      }
+    ],
+    "interpretation": "Backend and WSL processes exist while all listed containers were exited. Docker data VHDX is a shared store containing historical SOC and unrelated workloads. Exited/dangling does not establish ownership, preserved data, unique layers or safe reclaim. CLI display image size is not additive and not host-volume reclaimable bytes. No prune, VHD compact, trim, service shutdown or disk relocation performed."
+  },
+  "vmware_groups": [
+    {
+      "id": "VMWARE-GROUP-013",
+      "lab_label": null,
+      "file_count": 238,
+      "length_bytes": 78005752141,
+      "allocation_queried_bytes": 77958606531,
+      "allocation_queried_count": 214,
+      "extensions": {
+        ".vmem": 8,
+        ".flp": 1,
+        ".iso": 1,
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 205,
+        ".vmss": 1,
+        ".vmsn": 6,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-10-24T13:11:57.6959964Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-013",
+      "apparent_gib": 72.648518,
+      "queried_storage_gib": 72.60461,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 9.195446,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 123.007698,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-012",
+      "lab_label": null,
+      "file_count": 238,
+      "length_bytes": 75215188685,
+      "allocation_queried_bytes": 75167690435,
+      "allocation_queried_count": 214,
+      "extensions": {
+        ".vmem": 8,
+        ".flp": 1,
+        ".iso": 1,
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 205,
+        ".vmss": 1,
+        ".vmsn": 6,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-10-24T13:14:18.6542193Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-012",
+      "apparent_gib": 70.049603,
+      "queried_storage_gib": 70.005367,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 11.79436,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 120.408455,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-011",
+      "lab_label": null,
+      "file_count": 235,
+      "length_bytes": 60525815321,
+      "allocation_queried_bytes": 57654701763,
+      "allocation_queried_count": 212,
+      "extensions": {
+        ".flp": 1,
+        ".iso": 1,
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 205,
+        ".vmem": 6,
+        ".vmsn": 6,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-11-11T00:15:08.1588737Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-011",
+      "apparent_gib": 56.369058,
+      "queried_storage_gib": 53.695125,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 25.474905,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 104.098213,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-010",
+      "lab_label": null,
+      "file_count": 19,
+      "length_bytes": 36799317762,
+      "allocation_queried_bytes": 36778794980,
+      "allocation_queried_count": 6,
+      "extensions": {
+        ".log": 4,
+        ".scoreboard": 4,
+        ".vmdk": 4,
+        ".vmem": 1,
+        ".vmsn": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".lck": 1
+      },
+      "lock_metadata_count": 1,
+      "latest_mtime": "2026-09-11T05:29:30.1791544Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-010",
+      "apparent_gib": 34.272035,
+      "queried_storage_gib": 34.252922,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 47.571928,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 84.65601,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-009",
+      "lab_label": null,
+      "file_count": 21,
+      "length_bytes": 36697689634,
+      "allocation_queried_bytes": 35608506732,
+      "allocation_queried_count": 6,
+      "extensions": {
+        ".log": 6,
+        ".scoreboard": 3,
+        ".vmdk": 2,
+        ".flp": 1,
+        ".iso": 2,
+        ".nvram": 1,
+        ".vmem": 1,
+        ".vmsn": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".lck": 1
+      },
+      "lock_metadata_count": 1,
+      "latest_mtime": "2026-11-20T01:41:09.3023384Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-009",
+      "apparent_gib": 34.177387,
+      "queried_storage_gib": 33.163006,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 47.666577,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 83.566094,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-002",
+      "lab_label": null,
+      "file_count": 16,
+      "length_bytes": 27406938581,
+      "allocation_queried_bytes": 27400318976,
+      "allocation_queried_count": 3,
+      "extensions": {
+        ".scoreboard": 4,
+        ".vmem": 1,
+        ".vmss": 1,
+        ".vmdk": 1,
+        ".iso": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".log": 3,
+        ".lck": 1
+      },
+      "lock_metadata_count": 1,
+      "latest_mtime": "2026-11-23T06:43:27.3348694Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-002",
+      "apparent_gib": 25.524701,
+      "queried_storage_gib": 25.518536,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 56.319263,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 75.921623,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-015",
+      "lab_label": "soc-attacker",
+      "file_count": 23,
+      "length_bytes": 26283111342,
+      "allocation_queried_bytes": 23813423104,
+      "allocation_queried_count": 4,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 2,
+        ".vmem": 2,
+        ".vmss": 1,
+        ".vmsn": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".lck": 1
+      },
+      "lock_metadata_count": 1,
+      "latest_mtime": "2026-11-20T04:54:51.1574348Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-attacker",
+      "apparent_gib": 24.478055,
+      "queried_storage_gib": 22.177979,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 57.365909,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 72.581066,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-018",
+      "lab_label": "soc-siem",
+      "file_count": 20,
+      "length_bytes": 23885266010,
+      "allocation_queried_bytes": 23878041600,
+      "allocation_queried_count": 2,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmem": 1,
+        ".vmss": 1,
+        ".nvram": 1,
+        ".vmdk": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".lck": 1
+      },
+      "lock_metadata_count": 1,
+      "latest_mtime": "2026-11-23T11:47:54.3310201Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-siem",
+      "apparent_gib": 22.244887,
+      "queried_storage_gib": 22.238159,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 59.599076,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 72.641247,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-017",
+      "lab_label": "soc-sensor",
+      "file_count": 22,
+      "length_bytes": 22567850063,
+      "allocation_queried_bytes": 20549992448,
+      "allocation_queried_count": 4,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 2,
+        ".vmem": 2,
+        ".vmss": 1,
+        ".vmsn": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-10-01T11:33:10.0776099Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-sensor",
+      "apparent_gib": 21.017948,
+      "queried_storage_gib": 19.138672,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 60.826015,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 69.541759,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-004",
+      "lab_label": null,
+      "file_count": 72,
+      "length_bytes": 22182831859,
+      "allocation_queried_bytes": 22175681887,
+      "allocation_queried_count": 52,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 51,
+        ".vmem": 1,
+        ".vmss": 1,
+        ".vmsn": 2,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".before-install": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-11-23T06:42:23.3331661Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-004",
+      "apparent_gib": 20.659372,
+      "queried_storage_gib": 20.652713,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 61.184592,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 71.055801,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-014",
+      "lab_label": null,
+      "file_count": 44,
+      "length_bytes": 18374894913,
+      "allocation_queried_bytes": 18223116826,
+      "allocation_queried_count": 27,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 24,
+        ".vmem": 2,
+        ".vmsn": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".lck": 1
+      },
+      "lock_metadata_count": 1,
+      "latest_mtime": "2026-10-08T02:54:00.5942154Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-014",
+      "apparent_gib": 17.112954,
+      "queried_storage_gib": 16.9716,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 64.731009,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 67.374688,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-016",
+      "lab_label": "soc-gateway",
+      "file_count": 23,
+      "length_bytes": 18315622897,
+      "allocation_queried_bytes": 14859632640,
+      "allocation_queried_count": 4,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 2,
+        ".vmem": 2,
+        ".vmss": 1,
+        ".vmsn": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".lck": 1
+      },
+      "lock_metadata_count": 1,
+      "latest_mtime": "2026-11-23T06:43:31.5043637Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-gateway",
+      "apparent_gib": 17.057753,
+      "queried_storage_gib": 13.839111,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 64.786211,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 64.242199,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-005",
+      "lab_label": null,
+      "file_count": 56,
+      "length_bytes": 18143274251,
+      "allocation_queried_bytes": 18136238640,
+      "allocation_queried_count": 37,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 36,
+        ".vmem": 1,
+        ".vmss": 1,
+        ".vmsn": 2,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-11-23T06:38:47.5944780Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-005",
+      "apparent_gib": 16.897241,
+      "queried_storage_gib": 16.890688,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 64.946723,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 67.293776,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-019",
+      "lab_label": "soc-victim",
+      "file_count": 22,
+      "length_bytes": 16945855077,
+      "allocation_queried_bytes": 13469876224,
+      "allocation_queried_count": 4,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 2,
+        ".vmem": 2,
+        ".vmss": 1,
+        ".vmsn": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-10-01T11:33:28.6898108Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-victim",
+      "apparent_gib": 15.782057,
+      "queried_storage_gib": 12.5448,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": true,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 66.061906,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 62.947887,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-003",
+      "lab_label": null,
+      "file_count": 9,
+      "length_bytes": 7509102287,
+      "allocation_queried_bytes": 7508787200,
+      "allocation_queried_count": 1,
+      "extensions": {
+        ".scoreboard": 2,
+        ".vmdk": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        "": 1,
+        ".log": 2
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-10-20T07:41:05.6747670Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-003",
+      "apparent_gib": 6.993396,
+      "queried_storage_gib": 6.993103,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": false,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 74.850567,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 57.396191,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-001",
+      "lab_label": null,
+      "file_count": 22,
+      "length_bytes": 4554588604,
+      "allocation_queried_bytes": 4395650189,
+      "allocation_queried_count": 5,
+      "extensions": {
+        ".flp": 1,
+        ".iso": 1,
+        ".scoreboard": 4,
+        ".vmdk": 2,
+        ".vmem": 1,
+        ".vmsn": 1,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1,
+        ".log": 8
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-10-08T02:52:49.0172075Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-001",
+      "apparent_gib": 4.241791,
+      "queried_storage_gib": 4.093768,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": true,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 77.602172,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 54.496856,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-020",
+      "lab_label": null,
+      "file_count": 17,
+      "length_bytes": 3014214641,
+      "allocation_queried_bytes": 3012886528,
+      "allocation_queried_count": 1,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".nvram": 1,
+        ".vmdk": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-10-08T01:52:08.3754228Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-020",
+      "apparent_gib": 2.807206,
+      "queried_storage_gib": 2.805969,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": false,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 79.036757,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 53.209057,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-006",
+      "lab_label": null,
+      "file_count": 45,
+      "length_bytes": 120343199,
+      "allocation_queried_bytes": 117558830,
+      "allocation_queried_count": 28,
+      "extensions": {
+        ".flp": 1,
+        ".iso": 1,
+        ".log": 8,
+        ".scoreboard": 4,
+        ".vmdk": 27,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-09-17T02:21:21.7586259Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-006",
+      "apparent_gib": 0.112078,
+      "queried_storage_gib": 0.109485,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": false,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 81.731885,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 50.512573,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-007",
+      "lab_label": null,
+      "file_count": 29,
+      "length_bytes": 114464713,
+      "allocation_queried_bytes": 112405684,
+      "allocation_queried_count": 18,
+      "extensions": {
+        ".flp": 1,
+        ".iso": 1,
+        ".log": 4,
+        ".scoreboard": 2,
+        ".vmdk": 17,
+        ".nvram": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-05-12T04:35:53.6403598Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-007",
+      "apparent_gib": 0.106604,
+      "queried_storage_gib": 0.104686,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": false,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 81.73736,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 50.507774,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    },
+    {
+      "id": "VMWARE-GROUP-008",
+      "lab_label": null,
+      "file_count": 17,
+      "length_bytes": 6503449,
+      "allocation_queried_bytes": 5308416,
+      "allocation_queried_count": 1,
+      "extensions": {
+        ".log": 8,
+        ".scoreboard": 4,
+        ".nvram": 1,
+        ".vmdk": 1,
+        ".vmsd": 1,
+        ".vmx": 1,
+        ".vmxf": 1
+      },
+      "lock_metadata_count": 0,
+      "latest_mtime": "2026-09-11T06:06:46.5205610Z",
+      "path_alias": "[USER_VMWARE_DOCUMENTS_ROOT]/VMWARE-GROUP-008",
+      "apparent_gib": 0.006057,
+      "queried_storage_gib": 0.004944,
+      "use_status": "No vmware-vmx process was observed at this snapshot; no per-VM open-handle or registration/owner determination was performed.",
+      "current_user_inventory_reference_observed": false,
+      "inventory_reference_observed_at": "2026-11-23T11:51:45.356767+00:00",
+      "inventory_reference_scope": "Latest current-user VMware inventory only; outside this inventory does not establish unused/unregistered status or ownership. Other-user/future workload dependencies remain unknown.",
+      "saved_or_snapshot_metadata_present": false,
+      "dependency_status": "NOT VERIFIED: owner, inventory registration, split/delta VMDK chain, Saved state, evidence and future workload dependencies.",
+      "action": "Whole-group preservation relocation review only; individual VMDK/VMEM/VMSS/VMSN/lock-file deletion prohibited by this draft.",
+      "safe_reclaimable_bytes_verified": 0,
+      "selected_for_execution": false,
+      "hypothetical_i_copy_remaining_gib_using_apparent_lengths": 81.837907,
+      "hypothetical_c_free_gib_after_separately_approved_source_retirement_using_queried_storage_subset": 50.408031,
+      "projection_limit": "Arithmetic only: excludes source/destination filesystem overhead, hardlink deduplication, approved host reserve, recovery-copy overhead and future writes. A copy alone frees no C: space; no source retirement is authorized."
+    }
+  ],
+  "vmware_private_path_lookup_raw": "runtime/wp04-recovery-2026-11-23/storage/vmware-group-map.json",
+  "approved_hyperv_preservation": {
+    "known_file_count": 32,
+    "known_file_apparent_bytes": 146914036,
+    "known_file_apparent_gib": 0.136824,
+    "iso_files": [
+      {
+        "path_alias": "C:/SOC-Lab/iso/kali-linux-2026.2-installer-amd64.iso",
+        "extension": ".iso",
+        "apparent_length_bytes": 4802531328,
+        "apparent_gib": 4.472706,
+        "reported_storage_bytes": 4802531328,
+        "reported_storage_gib": 4.472706,
+        "allocation_query_result": "PASS",
+        "attributes": "Archive",
+        "last_write_time_utc": "2026-08-24T08:18:28.6743232Z"
+      },
+      {
+        "path_alias": "C:/SOC-Lab/iso/ubuntu-22.04.5-live-server-amd64.iso",
+        "extension": ".iso",
+        "apparent_length_bytes": 3405469696,
+        "apparent_gib": 3.171591,
+        "reported_storage_bytes": 3405469696,
+        "reported_storage_gib": 3.171591,
+        "allocation_query_result": "PASS",
+        "attributes": "Archive",
+        "last_write_time_utc": "2026-03-10T01:56:31.4177273Z"
+      }
+    ],
+    "iso_total_bytes": 8208001024,
+    "iso_total_gib": 7.644297,
+    "interpretation": "The 32 known preservation files remain small. Preserve current Saved/config/checkpoint/chain files. ISO relocation requires DVD path-dependency confirmation; no ISO content/hash reading or change here. Independent restore/backup result is owned by root and is not claimed by this worker."
+  },
+  "root_preservation_copy_observed": {
+    "performed_by": "Root agent under explicit user request; storage investigation worker did not copy or modify VM storage.",
+    "backup_directory": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516",
+    "completed_at": "2026-11-23T20:57:01.9156108+09:00",
+    "file_count": 32,
+    "file_bytes": 146914036,
+    "source_validation_result": "PASS",
+    "backup_file_copy_result": "PASS",
+    "source_destination_all_hashes_equal": true,
+    "copied_chain_head_count": 8,
+    "copied_chain_containment_result": "PASS",
+    "copied_chain_usability_result": "PASS",
+    "source_metadata_before_after_equal": true,
+    "source_vm_state_by_name": {
+      "soc-attacker": "Saved",
+      "soc-gateway": "Saved",
+      "soc-victim": "Saved",
+      "soc-sensor": "Saved"
+    },
+    "capacity_before": {
+      "free_bytes": 88026324992,
+      "drive": "I:",
+      "observed_at": "2026-11-23T20:56:49.0515325+09:00",
+      "copy_bytes": 146914036,
+      "copy_headroom_bytes": 1073741824
+    },
+    "capacity_after": {
+      "free_bytes": 87879356416,
+      "drive": "I:",
+      "observed_at": "2026-11-23T20:57:01.9136023+09:00"
+    },
+    "i_free_decrease_during_copy_bytes": 146968576,
+    "acl_summary": "Root reports access restricted to current user, SYSTEM and Administrators. Source SDDL and account SIDs remain raw-only and are not reproduced.",
+    "restore_result": "BLOCKED",
+    "guest_boot": "NOT VERIFIED",
+    "independent_failure_domain_backup": false,
+    "limits": "The source stayed on C: unchanged, so this preservation copy does not reclaim C:. I: is another partition on the same physical Disk 0. Hash equality and copied Test-VHD usability are not import, Saved-state restore, guest filesystem or boot verification."
+  },
+  "candidate_priorities": [
+    {
+      "priority": 1,
+      "candidate": "VMWARE-GROUP-011 / 012 / 013",
+      "action": "Owner review of complete VM group preservation relocation; compare I: destination margin and recovery needs before selecting a group.",
+      "condition": "Source remains until full group/chain/Saved integrity and restoration/dependency checks pass and separate source retirement approval exists.",
+      "selected": false,
+      "verified_safe_reclaimable_bytes": 0
+    },
+    {
+      "priority": 2,
+      "candidate": "DOCKER-IMAGE-001..024",
+      "action": "Owner and layer/container dependency review only.",
+      "condition": "No global prune; display-size sums do not predict unique bytes or WSL file shrink. Preserve existing Wazuh/legacy SOC volumes and unrelated projects.",
+      "selected": false,
+      "verified_safe_reclaimable_bytes": 0
+    },
+    {
+      "priority": 3,
+      "candidate": "C:/SOC-Lab/iso (two files)",
+      "action": "Preservation relocation review for 7.644 GiB of ISO files.",
+      "condition": "Verify media provenance and exact current VM DVD references, destination integrity and reference update/rollback plan first.",
+      "selected": false,
+      "verified_safe_reclaimable_bytes": 0
+    },
+    {
+      "priority": 4,
+      "candidate": "Docker shared VHDX / full approved Lab VM relocation",
+      "action": "Only a separately reviewed migration with a verified destination and intact source.",
+      "condition": "I: cannot hold current 123.067 GiB Docker data VHDX, and cannot cover 166 GiB configured VM growth. No partial file moves within a VHDX or chain.",
+      "selected": false,
+      "verified_safe_reclaimable_bytes": 0
+    },
+    {
+      "priority": 0,
+      "candidate": "Approved Hyper-V preservation set / scoped project files",
+      "action": "Preserve; poor cleanup target.",
+      "condition": "About 0.137 GiB VM set and 0.040 GiB scoped project are not the main material contributors.",
+      "selected": false,
+      "verified_safe_reclaimable_bytes": 0
+    }
+  ],
+  "capacity_arithmetic_examples": {
+    "c_free_gib": 50.403088,
+    "i_free_gib": 81.843964,
+    "current_i_free_is_after_completed_preservation_copy": true,
+    "i_gap_to_copy_docker_data_apparent_gib": 41.223419,
+    "i_gap_to_full_166_gib_growth_gib": 84.156036,
+    "legacy_soc_five_label_groups_apparent_gib": 100.580701,
+    "legacy_soc_five_label_groups_i_gap_gib": 18.736737,
+    "verified_safe_reclaimable_bytes": 0,
+    "purchase_minimum_or_operating_minimum_established": false,
+    "note": "Examples are not approved copies, safe source deletions, operating reserve values or instant 166 GiB allocation requirements."
+  },
+  "p0_progress_options": [
+    {
+      "option": "Maintain approved VM paths on C:",
+      "status": "Not selected by this worker",
+      "next_reviewable_unit": "Verify the small existing preservation copy separately, then define a bounded P0 transition/pilot using measured VM start-state/checkpoint writes, intended capture bytes, concurrent Docker growth and owner-approved host reserve. Current free space is an observed snapshot; 166/194/772 GiB stress figures are not mandatory purchase or initial allocation thresholds.",
+      "holds": [
+        "VMnet10 dependency and network prerequisites remain independently required",
+        "No resume/reprovisioning based on small current disk length",
+        "A copy on I: alone does not reclaim C: space"
+      ]
+    },
+    {
+      "option": "Separately approved preservation relocation",
+      "status": "Not selected by this worker",
+      "next_reviewable_unit": "Choose an owner-confirmed whole group or named destination; verify capacity for source/target coexistence, complete manifest, source integrity, restorable copy, references and rollback before proposing any source retirement. Preserve the approved topology.",
+      "holds": [
+        "Same physical Disk 0 is not an independent failure-domain backup",
+        "I: free is not added to C: default path",
+        "123 GiB Docker and full 166 GiB VM growth do not fit current I:",
+        "Do not pick new hardware or delete unrelated workloads implicitly"
+      ]
+    }
+  ],
+  "not_performed_by_storage_investigation_worker": [
+    "Whole-drive recursion",
+    "VMX or disk/guest/log content reads",
+    "Storage delete/move/copy/compress/resize/trim",
+    "Docker prune",
+    "VM/service/network changes",
+    "VM start/resume",
+    "VHD mount/compaction/export",
+    "Individual VMDK/VMEM/VMSS/VMSN deletion",
+    "Docker volume/image/container removal",
+    "Backup creation or restore by this worker",
+    "Drive purchase or migration decision"
+  ],
+  "phase_result": {
+    "phase": "Phase 0 / WP-04 storage contributor and remediation review",
+    "status": "BLOCKED",
+    "completed": [
+      "Bounded known-path metadata and current capacity observed",
+      "Major VMware/Docker contributor groups separated from small approved VM preservation set",
+      "Candidate IDs, known sizes, dependency limits and conditional copy arithmetic recorded"
+    ],
+    "runtime_values": "See volume_snapshot, bounded_scopes and backing files; candidates remain unselected.",
+    "tests": "Metadata/serialization/arithmetic/redaction/link validation only, not operational readiness.",
+    "evidence": [
+      "evidence/EV-HOST-005/storage-remediation.json"
+    ],
+    "issues": [
+      "No candidate has verified ownership/dependency clearance or source-retirement approval",
+      "No measured operating-growth/host-reserve policy yet",
+      "Docker system df timeout leaves reclaimable total unknown",
+      "Per-file data does not explain all C: usage or prove safe deletion"
+    ],
+    "changes": "Documentation and sanitized metadata artifact only; no storage/VM/network/service mutation.",
+    "git": "main; base 3db8b8af434e824f664f72f4a31957a8afa9f00d; no commit created",
+    "gate": "GATE-HOST-01",
+    "gate_result": "BLOCKED",
+    "next_phase": "Combine actual recovery-copy result and VMnet10 owner/impact findings with a concrete owner-reviewed storage action or bounded P0 operating plan; no automatic cleanup."
+  }
+}

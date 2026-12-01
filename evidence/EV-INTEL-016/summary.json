@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-016",
+  "scope": "FIXED_LOCAL_MANAGER_METADATA_READ_AND_COLLECTION_UI_ONLY",
+  "result": "PASS",
+  "project_status": "IMPLEMENTATION IN PROGRESS",
+  "observed_api": {
+    "source_status": "AVAILABLE",
+    "observed_at_utc": "2026-11-28T09:03:00.193954Z",
+    "rows": 25,
+    "channels": {
+      "ALERT_METADATA": 5,
+      "MANAGER_OPERATIONAL": 20
+    },
+    "time_scopes": {
+      "HISTORICAL": 5,
+      "TIME_UNVERIFIED": 20
+    },
+    "withheld_messages": 2,
+    "case_native_review_and_full_report_unchanged": true,
+    "work_revision": 8,
+    "work_status": "WAITING",
+    "model_calls": 0,
+    "actions_created": 0
+  },
+  "browser": {
+    "source": "Actual CUA visible DOM observations; manually summarized from tool results, not a screenshot or synthetic fixture",
+    "initial_label_selection": "FAIL",
+    "cause": "wrapping label included option text; exact accessible label lookup did not match",
+    "fix": "explicit aria-label on select",
+    "retest": "PASS",
+    "queried_at_display_kst": "2026-11-28 18:07:01",
+    "expires_at_display_kst": "2026-11-28 18:08:01",
+    "component_rows": 3,
+    "agent_rows": 3,
+    "sensor_victim_disconnected_visible": true,
+    "filter_rows": {
+      "ALL": 25,
+      "MANAGER_OPERATIONAL": 20,
+      "ALERT_METADATA": 5
+    },
+    "historical_note_visible": true,
+    "expiry_clear_observed_before_reload": true,
+    "explicit_query_only": true
+  },
+  "initial_host_snapshot_utc": "2026-11-28T08:54:54.263666+00:00",
+  "running_vms_observed": 0,
+  "guest_current_ingestion": "NOT VERIFIED",
+  "containers_observed": 3,
+  "images_pin": "4.14.7",
+  "sources": [
+    {
+      "channel": "CONTAINER_STATE",
+      "status": "AVAILABLE",
+      "bytes": 298,
+      "returned": 3
+    },
+    {
+      "channel": "ALERT_METADATA",
+      "status": "AVAILABLE",
+      "bytes": 9439,
+      "returned": 5
+    },
+    {
+      "channel": "MANAGER_OPERATIONAL",
+      "status": "AVAILABLE",
+      "bytes": 65536,
+      "returned": 20
+    },
+    {
+      "channel": "AGENT_STATE",
+      "status": "AVAILABLE",
+      "bytes": 255,
+      "returned": 3
+    }
+  ],
+  "agent_statuses": [
+    {
+      "id": "000",
+      "status": "Active/Local"
+    },
+    {
+      "id": "001",
+      "status": "Disconnected"
+    },
+    {
+      "id": "002",
+      "status": "Disconnected"
+    }
+  ],
+  "tests": {
+    "impact_passed": 91,
+    "impact_warning": 1,
+    "accessibility_followup_passed": 11,
+    "first_impact": {
+      "passed": 89,
+      "failed": 1,
+      "errors": 2
+    },
+    "js_syntax": "PASS",
+    "python_lint": "PASS"
+  },
+  "protected_files": [
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "sha256_before": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "sha256_after": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "sha256_before": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "sha256_after": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/investigation-board-2026-11-27/workqueue-application/state/work.json",
+      "sha256_before": "63a06c0ec43bf78b7bbdda4008010a4c93d219900708e383026ae9833329e5a3",
+      "sha256_after": "63a06c0ec43bf78b7bbdda4008010a4c93d219900708e383026ae9833329e5a3",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/asset-ai-fix-2026-11-27/retained-case-reviews.json",
+      "sha256_before": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c",
+      "sha256_after": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/asset-ai-fix-2026-11-27/asset-reviews.json",
+      "sha256_before": "f19d861ee546e39c096f750c7fa4f23e74c468b33e7c0c2df6ad2805a441e76b",
+      "sha256_after": "f19d861ee546e39c096f750c7fa4f23e74c468b33e7c0c2df6ad2805a441e76b",
+      "unchanged": true
+    },
+    {
+      "path": "playbooks/03_web_attack_investigation.md",
+      "sha256_before": "3ac2fadcaefec2a3e61223eaa97eb11bc7d356b0a6ec589749c81acb58d078e1",
+      "sha256_after": "3ac2fadcaefec2a3e61223eaa97eb11bc7d356b0a6ec589749c81acb58d078e1",
+      "unchanged": true
+    },
+    {
+      "path": "playbooks/supplements/03_web_server_db_followup_2026-11-28.md",
+      "sha256_before": "c6933ca662ade89fbbcab319c50686e7f072c6e96fd9e5956602059a7638e72f",
+      "sha256_after": "c6933ca662ade89fbbcab319c50686e7f072c6e96fd9e5956602059a7638e72f",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/investigation-board-2026-11-27/reviewed-case-candidate/candidates/98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd.json",
+      "sha256_before": "98dd213c9fcab5faca47744996690e446812e661886139416d7e02f2520ea376",
+      "sha256_after": "98dd213c9fcab5faca47744996690e446812e661886139416d7e02f2520ea376",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/EV-INTEL-015/implementation-file-pins.json",
+      "sha256_before": "aa818125569f6f79cdbaa471f6b3275aa4178480c6e4fe19e73f5dc382dbad1b",
+      "sha256_after": "aa818125569f6f79cdbaa471f6b3275aa4178480c6e4fe19e73f5dc382dbad1b",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/EV-INTEL-015/metadata.md",
+      "sha256_before": "d43b9407e3d8c5c41f954f8fc3ffc7dfe4d0d6abf5423f18b9896e643d448114",
+      "sha256_after": "d43b9407e3d8c5c41f954f8fc3ffc7dfe4d0d6abf5423f18b9896e643d448114",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/EV-INTEL-015/reviewed-answers.json",
+      "sha256_before": "3deace0a1328a5a3e33d7cc3db6d28776b5155451966f82487491ea5cfb6127a",
+      "sha256_after": "3deace0a1328a5a3e33d7cc3db6d28776b5155451966f82487491ea5cfb6127a",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/EV-INTEL-015/server-db-observations.json",
+      "sha256_before": "f1f8cd2eb42172d9d024c73988c7ffb85ee77aa6ef57b5c29881e578143ba233",
+      "sha256_after": "f1f8cd2eb42172d9d024c73988c7ffb85ee77aa6ef57b5c29881e578143ba233",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/EV-INTEL-015/summary.json",
+      "sha256_before": "66ff7d590ce2c5e8a38933dd372220fef172b0690c0e9ae626d5a66b8cd6414d",
+      "sha256_after": "66ff7d590ce2c5e8a38933dd372220fef172b0690c0e9ae626d5a66b8cd6414d",
+      "unchanged": true
+    }
+  ],
+  "formal_gate_ledger_changed": false,
+  "formal_gates_retained": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "new_guest_connections": 0,
+  "new_model_calls": 0,
+  "new_actions": 0,
+  "new_remote_syslog_listener": false,
+  "elk_started": false,
+  "private_artifact_pins": [
+    {
+      "path": "runtime/collection-logs-2026-11-28/before.json",
+      "bytes": 3332,
+      "sha256": "b72d67893748758dad49d82752014980913202a8d7260cd3c2d3c92c2befa4e2"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/initial-host-observation.private.json",
+      "bytes": 961,
+      "sha256": "e7eccf3da4e8609e829f45772193ff632fa7c0f23ba5ba63fdfb2246ff28f84d"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/direct-live-read-01.private.json",
+      "bytes": 18238,
+      "sha256": "bea02670a36fc6e0220810eed3b5c5cbb6bdf335c7933fad9093d0a58b27a523"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/published-live-read-01.private.json",
+      "bytes": 18238,
+      "sha256": "037d1bc41aaec4cb36e5ec7354d7eecf70baf9602070eb2414278b7e8bf51fb0"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/api-observation-01.private.json",
+      "bytes": 443,
+      "sha256": "cfde4ebcc4eb07dcd202ce06d4119b94cb18e766150fc35b5d2f010e881fb6e4"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/browser-observation-01.private.json",
+      "bytes": 741,
+      "sha256": "cbc774014bf1b2e36b79ca824e4e801bac6d3a3efd3095c3d7c5dd523f7031f0"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/impact-tests-01.txt",
+      "bytes": 530513,
+      "sha256": "0b66868c5d43c712d60c197c3e0b899267128eda08fff5dcc5f7c217ccaf12d1"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/impact-tests-02.txt",
+      "bytes": 856,
+      "sha256": "512e03e69d6f9dcfda264fcd7973b921a51c00713308eb475cb2bf75b05c3162"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/channel-accessibility-tests-01.txt",
+      "bytes": 101,
+      "sha256": "3aab2a118fcbf3d0ca507c63f6cf454846cc68f638934775de19000eefc4a30a"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/lint-01.txt",
+      "bytes": 3165,
+      "sha256": "ef626f8af99ef6e54651fd466e8029b43b35dc66ed0d5c8fc1edcaa5b9a57469"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/lint-02.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/configured-run-01.private.json",
+      "bytes": 1623,
+      "sha256": "4ce2415c898f1777f393baffbc195f0629c4d16a00b07fced2d2faf54c80bf51"
+    },
+    {
+      "path": "runtime/collection-logs-2026-11-28/owned-prior-console-stop.private.json",
+      "bytes": 321,
+      "sha256": "09194e7da1a804796c37d954d879e3cfc7222e77fe3aa7d8f5e5f08895ce5a4f"
+    }
+  ],
+  "limitations": [
+    "PASS covers bounded local read and actual UI only, not guest ingestion or complete SIEM acceptance.",
+    "Software source fixtures are synthetic; native observations are separately identified.",
+    "Public evidence contains summaries and hashes, not raw message bodies.",
+    "Source status AVAILABLE does not mean accepted security alert or verified intrusion."
+  ]
+}

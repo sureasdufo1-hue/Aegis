@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="2.269" timestamp="2026-11-25T00:28:09.177158+09:00" hostname="DESKTOP-QIFELML"><testcase classname="tests.test_ai_evidence_provenance" name="test_original_alert_origin_reaches_provider_input[UNKNOWN]" time="0.045"><failure message="AssertionError: assert 'Origin: UNKNOWN' in '[EV-INC-01] 2026-11-24T15:00:00+00:00 | 10.77.20.20:- -&gt; 10.77.30.20:- (TCP) | SID 9000005: Bounded synthetic provenance test | Sev: MEDIUM | ATT&amp;CK: N/A'">origin = 'UNKNOWN'
+
+    @pytest.mark.parametrize("origin", ["UNKNOWN", "SYNTHETIC", "RUNTIME"])
+    def test_original_alert_origin_reaches_provider_input(origin):
+        alert = NormalizedAlert(
+            id="synthetic-provenance-test",
+            timestamp=datetime(2026, 11, 24, 15, 0, 0, tzinfo=UTC),
+            src_ip="10.77.20.20",
+            dst_ip="10.77.30.20",
+            signature="Bounded synthetic provenance test",
+            sid=9000005,
+            data_provenance=origin,
+        )
+        prompt = capture_provider_input(alert)["evidence_context"]
+&gt;       assert f"Origin: {origin}" in prompt
+E       AssertionError: assert 'Origin: UNKNOWN' in '[EV-INC-01] 2026-11-24T15:00:00+00:00 | 10.77.20.20:- -&gt; 10.77.30.20:- (TCP) | SID 9000005: Bounded synthetic provenance test | Sev: MEDIUM | ATT&amp;CK: N/A'
+
+tests\test_ai_evidence_provenance.py:99: AssertionError</failure></testcase><testcase classname="tests.test_ai_evidence_provenance" name="test_original_alert_origin_reaches_provider_input[SYNTHETIC]" time="0.001"><failure message="AssertionError: assert 'Origin: SYNTHETIC' in '[EV-INC-01] 2026-11-24T15:00:00+00:00 | 10.77.20.20:- -&gt; 10.77.30.20:- (TCP) | SID 9000005: Bounded synthetic provenance test | Sev: MEDIUM | ATT&amp;CK: N/A'">origin = 'SYNTHETIC'
+
+    @pytest.mark.parametrize("origin", ["UNKNOWN", "SYNTHETIC", "RUNTIME"])
+    def test_original_alert_origin_reaches_provider_input(origin):
+        alert = NormalizedAlert(
+            id="synthetic-provenance-test",
+            timestamp=datetime(2026, 11, 24, 15, 0, 0, tzinfo=UTC),
+            src_ip="10.77.20.20",
+            dst_ip="10.77.30.20",
+            signature="Bounded synthetic provenance test",
+            sid=9000005,
+            data_provenance=origin,
+        )
+        prompt = capture_provider_input(alert)["evidence_context"]
+&gt;       assert f"Origin: {origin}" in prompt
+E       AssertionError: assert 'Origin: SYNTHETIC' in '[EV-INC-01] 2026-11-24T15:00:00+00:00 | 10.77.20.20:- -&gt; 10.77.30.20:- (TCP) | SID 9000005: Bounded synthetic provenance test | Sev: MEDIUM | ATT&amp;CK: N/A'
+
+tests\test_ai_evidence_provenance.py:99: AssertionError</failure></testcase><testcase classname="tests.test_ai_evidence_provenance" name="test_original_alert_origin_reaches_provider_input[RUNTIME]" time="0.001"><failure message="AssertionError: assert 'Origin: RUNTIME' in '[EV-INC-01] 2026-11-24T15:00:00+00:00 | 10.77.20.20:- -&gt; 10.77.30.20:- (TCP) | SID 9000005: Bounded synthetic provenance test | Sev: MEDIUM | ATT&amp;CK: N/A'">origin = 'RUNTIME'
+
+    @pytest.mark.parametrize("origin", ["UNKNOWN", "SYNTHETIC", "RUNTIME"])
+    def test_original_alert_origin_reaches_provider_input(origin):
+        alert = NormalizedAlert(
+            id="synthetic-provenance-test",
+            timestamp=datetime(2026, 11, 24, 15, 0, 0, tzinfo=UTC),
+            src_ip="10.77.20.20",
+            dst_ip="10.77.30.20",
+            signature="Bounded synthetic provenance test",
+            sid=9000005,
+            data_provenance=origin,
+        )
+        prompt = capture_provider_input(alert)["evidence_context"]
+&gt;       assert f"Origin: {origin}" in prompt
+E       AssertionError: assert 'Origin: RUNTIME' in '[EV-INC-01] 2026-11-24T15:00:00+00:00 | 10.77.20.20:- -&gt; 10.77.30.20:- (TCP) | SID 9000005: Bounded synthetic provenance test | Sev: MEDIUM | ATT&amp;CK: N/A'
+
+tests\test_ai_evidence_provenance.py:99: AssertionError</failure></testcase></testsuite></testsuites>

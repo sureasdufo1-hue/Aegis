@@ -1,0 +1,755 @@
+{
+  "evidence_id": "EV-NET-007",
+  "recorded_at": "2026-11-24T10:29:01.906021+09:00",
+  "data_provenance": "RUNTIME",
+  "scope": "Existing connections rechecked; guest config recovery copies and original syntax checks only",
+  "result": "PASS",
+  "phase_status": "BLOCKED",
+  "gates": {
+    "GATE-FW-01": "FAIL",
+    "GATE-NET-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED"
+  },
+  "configuration_backup": {
+    "file_count": 40,
+    "bytes": 26051,
+    "all_sha256_match": true,
+    "scope": "Selected network/sysctl/firewall config copies; not disk/snapshot/restore execution"
+  },
+  "roles": {
+    "gateway": {
+      "observed_at_utc": "2026-11-24T01:20:10.028069+00:00",
+      "peer": {
+        "source_ip": "192.168.111.1",
+        "source_port": 49164,
+        "destination_ip": "192.168.111.140",
+        "destination_port": 22
+      },
+      "files": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "mode": "0o600",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 280,
+          "sha256": "61588d9d9791c43e46e5a099febebad8e6df01f6a0cfc025744889b2f4df943e"
+        },
+        {
+          "path": "/etc/nftables.conf",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 595,
+          "sha256": "67f2f7636edd0262175830b6017b703aebeb083390c2c968cc01e9e362b68726"
+        },
+        {
+          "path": "/etc/sysctl.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 2231,
+          "sha256": "7b28800474799d2f9faf69863218a84288d956ce2591949940041b8545a9ff16"
+        },
+        {
+          "path": "/etc/sysctl.d/10-bufferbloat.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 481,
+          "sha256": "763c2e237645fb7c3fecf16a54479e49c39aab229c2a646a42f16c83b9dd2974"
+        },
+        {
+          "path": "/etc/sysctl.d/10-console-messages.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 77,
+          "sha256": "14524a83a266454d517b7cdbfb2141dbc4b884570543da5f65e3f08da0b814c0"
+        },
+        {
+          "path": "/etc/sysctl.d/10-ipv6-privacy.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 490,
+          "sha256": "e07c86211944a534c6418fe0eb5896926e09a13b56162d8cb642866f37e83b04"
+        },
+        {
+          "path": "/etc/sysctl.d/10-kernel-hardening.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1229,
+          "sha256": "2bbc2c5684414517eba9da8d2fbff0a678026d944eb8fcfd6287281e11282e2f"
+        },
+        {
+          "path": "/etc/sysctl.d/10-magic-sysrq.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1184,
+          "sha256": "f9107778c619246fb2a5a7e2a05c9419951752238ede04c771173832dd296128"
+        },
+        {
+          "path": "/etc/sysctl.d/10-map-count.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 164,
+          "sha256": "867f4371a9cc5a79cab3b350aee03d067857b69e3cbf556a4a19aed057f9e954"
+        },
+        {
+          "path": "/etc/sysctl.d/10-network-security.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 158,
+          "sha256": "258805ec72eada3c24a923de1c5bd8ed0fd11fe21f3673628ec78f221c31e934"
+        },
+        {
+          "path": "/etc/sysctl.d/10-ptrace.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1292,
+          "sha256": "4add0d9ecbcc91e4018ed08e8dc66c69d4d9d142f9e31461178dcd7da0fd73c2"
+        },
+        {
+          "path": "/etc/sysctl.d/10-zeropage.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 506,
+          "sha256": "5c745f62d086d9b9cf2ec23e4164f510cdba206c7aa6f11d2256f3f9be64c950"
+        },
+        {
+          "path": "/etc/sysctl.d/99-gateway-router.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 22,
+          "sha256": "7de9e61bfd3ef0b34bcacfba0fcbd0896611812ed74015f2dac1446c3bacd743"
+        }
+      ],
+      "total_bytes": 8709,
+      "agent_servers": [],
+      "command_errors": {},
+      "raw_sha256": "89d0aedc092a6da52faea263bb32724ce1a7cec7bea36dc4cb2383634ca3ce7f",
+      "json_sha256": "c0514b91e8f21ebd6a5bdcae0cc9173000bf6bdff680e46a70a03835d7914acc"
+    },
+    "sensor": {
+      "observed_at_utc": "2026-11-24T01:20:10.225617+00:00",
+      "peer": {
+        "source_ip": "10.77.10.1",
+        "source_port": 43218,
+        "destination_ip": "10.77.10.20",
+        "destination_port": 22
+      },
+      "files": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "mode": "0o600",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 410,
+          "sha256": "0f3c1e7437b551f1cff9f822233153bcefb68dbc4e2059f66911e2c30c9de452"
+        },
+        {
+          "path": "/etc/nftables.conf",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 322,
+          "sha256": "8ed8199bf213d58f28cdacaf898d31ccc256a612977278546f165d348c5585a9"
+        },
+        {
+          "path": "/etc/sysctl.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 2209,
+          "sha256": "97c5b93ecd5329df5318b981bbf78117a8bbc1c3644603dc65d0226fc54a340a"
+        },
+        {
+          "path": "/etc/sysctl.d/10-bufferbloat.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 481,
+          "sha256": "763c2e237645fb7c3fecf16a54479e49c39aab229c2a646a42f16c83b9dd2974"
+        },
+        {
+          "path": "/etc/sysctl.d/10-console-messages.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 77,
+          "sha256": "14524a83a266454d517b7cdbfb2141dbc4b884570543da5f65e3f08da0b814c0"
+        },
+        {
+          "path": "/etc/sysctl.d/10-ipv6-privacy.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 490,
+          "sha256": "e07c86211944a534c6418fe0eb5896926e09a13b56162d8cb642866f37e83b04"
+        },
+        {
+          "path": "/etc/sysctl.d/10-kernel-hardening.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1229,
+          "sha256": "2bbc2c5684414517eba9da8d2fbff0a678026d944eb8fcfd6287281e11282e2f"
+        },
+        {
+          "path": "/etc/sysctl.d/10-magic-sysrq.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1184,
+          "sha256": "f9107778c619246fb2a5a7e2a05c9419951752238ede04c771173832dd296128"
+        },
+        {
+          "path": "/etc/sysctl.d/10-map-count.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 164,
+          "sha256": "867f4371a9cc5a79cab3b350aee03d067857b69e3cbf556a4a19aed057f9e954"
+        },
+        {
+          "path": "/etc/sysctl.d/10-network-security.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 158,
+          "sha256": "258805ec72eada3c24a923de1c5bd8ed0fd11fe21f3673628ec78f221c31e934"
+        },
+        {
+          "path": "/etc/sysctl.d/10-ptrace.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1292,
+          "sha256": "4add0d9ecbcc91e4018ed08e8dc66c69d4d9d142f9e31461178dcd7da0fd73c2"
+        },
+        {
+          "path": "/etc/sysctl.d/10-zeropage.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 506,
+          "sha256": "5c745f62d086d9b9cf2ec23e4164f510cdba206c7aa6f11d2256f3f9be64c950"
+        },
+        {
+          "path": "/etc/sysctl.d/99-sensor-router.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 22,
+          "sha256": "7de9e61bfd3ef0b34bcacfba0fcbd0896611812ed74015f2dac1446c3bacd743"
+        }
+      ],
+      "total_bytes": 8544,
+      "agent_servers": [],
+      "command_errors": {},
+      "raw_sha256": "6fa55fc2f80496dc895e5c3dcad2f8e6ee5934b844b3c146a517361b59d19c60",
+      "json_sha256": "2245cb64523b025dd52eb7cf8359d61b7baa7aa032dd24e0150a3ecf57322bfa"
+    },
+    "victim": {
+      "observed_at_utc": "2026-11-24T01:19:27.434006+00:00",
+      "peer": {
+        "source_ip": "10.77.10.1",
+        "source_port": 56204,
+        "destination_ip": "10.77.30.100",
+        "destination_port": 22
+      },
+      "files": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "mode": "0o600",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 269,
+          "sha256": "dbe2eff14cba36e11e782d8e2e6d678cb750531c910b6eab014b7a7f4db7cbfe"
+        },
+        {
+          "path": "/etc/nftables.conf",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 243,
+          "sha256": "60dac93ffe0ea440fc4a8941a080b6fb8d2c8655d47baf856e97182a0d1ca29a"
+        },
+        {
+          "path": "/etc/sysctl.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 2209,
+          "sha256": "97c5b93ecd5329df5318b981bbf78117a8bbc1c3644603dc65d0226fc54a340a"
+        },
+        {
+          "path": "/etc/sysctl.d/10-bufferbloat.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 481,
+          "sha256": "763c2e237645fb7c3fecf16a54479e49c39aab229c2a646a42f16c83b9dd2974"
+        },
+        {
+          "path": "/etc/sysctl.d/10-console-messages.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 77,
+          "sha256": "14524a83a266454d517b7cdbfb2141dbc4b884570543da5f65e3f08da0b814c0"
+        },
+        {
+          "path": "/etc/sysctl.d/10-ipv6-privacy.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 490,
+          "sha256": "e07c86211944a534c6418fe0eb5896926e09a13b56162d8cb642866f37e83b04"
+        },
+        {
+          "path": "/etc/sysctl.d/10-kernel-hardening.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1229,
+          "sha256": "2bbc2c5684414517eba9da8d2fbff0a678026d944eb8fcfd6287281e11282e2f"
+        },
+        {
+          "path": "/etc/sysctl.d/10-magic-sysrq.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1184,
+          "sha256": "f9107778c619246fb2a5a7e2a05c9419951752238ede04c771173832dd296128"
+        },
+        {
+          "path": "/etc/sysctl.d/10-map-count.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 164,
+          "sha256": "867f4371a9cc5a79cab3b350aee03d067857b69e3cbf556a4a19aed057f9e954"
+        },
+        {
+          "path": "/etc/sysctl.d/10-network-security.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 158,
+          "sha256": "258805ec72eada3c24a923de1c5bd8ed0fd11fe21f3673628ec78f221c31e934"
+        },
+        {
+          "path": "/etc/sysctl.d/10-ptrace.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 1292,
+          "sha256": "4add0d9ecbcc91e4018ed08e8dc66c69d4d9d142f9e31461178dcd7da0fd73c2"
+        },
+        {
+          "path": "/etc/sysctl.d/10-zeropage.conf",
+          "mode": "0o644",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 506,
+          "sha256": "5c745f62d086d9b9cf2ec23e4164f510cdba206c7aa6f11d2256f3f9be64c950"
+        }
+      ],
+      "total_bytes": 8302,
+      "agent_servers": [
+        {
+          "address": "10.77.10.30",
+          "port": "1514",
+          "protocol": "tcp"
+        }
+      ],
+      "command_errors": {},
+      "raw_sha256": "a995c9eae05ac4cc707b2e9226f37a998f245075a6538416bfc2d4cf2c5e839b",
+      "json_sha256": "9b508e2c0b7191d70479488b2262932d9bc9ea0dc21b59e2407db123f8568714"
+    },
+    "attacker": {
+      "observed_at_utc": "2026-11-24T01:20:10.088418+00:00",
+      "peer": {
+        "source_ip": "10.77.10.1",
+        "source_port": 53538,
+        "destination_ip": "10.77.20.50",
+        "destination_port": 22
+      },
+      "files": [
+        {
+          "path": "/etc/NetworkManager/system-connections/Wired connection 1",
+          "mode": "0o600",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 253,
+          "sha256": "ba8002663d6987f8323a01c7ee8b0e6193d38091563eda475375a595e24678b9"
+        },
+        {
+          "path": "/etc/nftables.conf",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0,
+          "bytes": 243,
+          "sha256": "60dac93ffe0ea440fc4a8941a080b6fb8d2c8655d47baf856e97182a0d1ca29a"
+        }
+      ],
+      "total_bytes": 496,
+      "agent_servers": [],
+      "command_errors": {
+        "networkd_status": {
+          "argv": [
+            "networkctl",
+            "status",
+            "--no-pager",
+            "--all"
+          ],
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "systemd-networkd is not running, output might be incomplete.\nFailed to connect to network service /run/systemd/netif/io.systemd.Network: No such file or directory\n"
+        }
+      },
+      "raw_sha256": "76fb1cc393c9ef3154bf167b802d82bcf54a74e825d32fc1233541bf88c948b8",
+      "json_sha256": "e757a11cab1c5426fe52fa6be64731a36f19a5d596795f8d78806f64ac142ddd"
+    }
+  },
+  "original_syntax_validation": {
+    "gateway": {
+      "started_at_utc": "2026-11-24T01:27:49.479234+00:00",
+      "ended_at_utc": "2026-11-24T01:27:53.495288+00:00",
+      "scope": "ORIGINAL_CONFIGURATION_SYNTAX_ONLY_NO_LIVE_APPLY",
+      "tests": {
+        "original_netplan_generate_isolated": {
+          "argv": [
+            "/usr/sbin/netplan",
+            "generate",
+            "--root-dir",
+            "/tmp/soc-recovery-validate-z99phjl3"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "original_firewall_check_only": {
+          "argv": [
+            "/usr/sbin/nft",
+            "-c",
+            "-f",
+            "/tmp/soc-recovery-validate-z99phjl3/etc/nftables.conf"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "generated_networkd_units": [
+        {
+          "path": "run/systemd/network/10-netplan-ens33.network",
+          "bytes": 101,
+          "sha256": "9203e1072e52365f74dee68ac949703a2cd9a178592fa2350de3051fb506fe6b"
+        },
+        {
+          "path": "run/systemd/network/10-netplan-ens37.network",
+          "bytes": 187,
+          "sha256": "17fbfc8c5f56270afd44f46dca465c20eb9fbeeede787afa606a3f3ddc26cece"
+        }
+      ],
+      "source_hashes": {
+        "/etc/netplan/01-netcfg.yaml": "61588d9d9791c43e46e5a099febebad8e6df01f6a0cfc025744889b2f4df943e",
+        "/etc/nftables.conf": "67f2f7636edd0262175830b6017b703aebeb083390c2c968cc01e9e362b68726"
+      },
+      "live_state_before": {
+        "nft -j list ruleset": "ad83492bbb90afb14030749851eda2bfa948c9d115ef44ccfd0339d27176672f",
+        "ip -j address show": "baf32202fb20fbd2b42685f93e19cc4da16b771aa815410186c1a9bb5d42658f",
+        "ip -j route show table all": "b53b866f94861bb1163cecef4151775f62d3383479bca0828959753eb8b76fc5",
+        "sysctl net.ipv4.ip_forward net.ipv6.conf.all.forwarding": "a207a58a0993cdbaabbc30fa1c43965fe12832baab6fd392b1f13f407924e74b"
+      },
+      "live_state_after": {
+        "nft -j list ruleset": "ad83492bbb90afb14030749851eda2bfa948c9d115ef44ccfd0339d27176672f",
+        "ip -j address show": "baf32202fb20fbd2b42685f93e19cc4da16b771aa815410186c1a9bb5d42658f",
+        "ip -j route show table all": "b53b866f94861bb1163cecef4151775f62d3383479bca0828959753eb8b76fc5",
+        "sysctl net.ipv4.ip_forward net.ipv6.conf.all.forwarding": "a207a58a0993cdbaabbc30fa1c43965fe12832baab6fd392b1f13f407924e74b"
+      },
+      "live_state_unchanged": true,
+      "source_files_unchanged": true,
+      "result": "PASS"
+    },
+    "sensor": {
+      "started_at_utc": "2026-11-24T01:27:49.419991+00:00",
+      "ended_at_utc": "2026-11-24T01:27:53.887704+00:00",
+      "scope": "ORIGINAL_CONFIGURATION_SYNTAX_ONLY_NO_LIVE_APPLY",
+      "tests": {
+        "original_netplan_generate_isolated": {
+          "argv": [
+            "/usr/sbin/netplan",
+            "generate",
+            "--root-dir",
+            "/tmp/soc-recovery-validate-cnbo5p6r"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "original_firewall_check_only": {
+          "argv": [
+            "/usr/sbin/nft",
+            "-c",
+            "-f",
+            "/tmp/soc-recovery-validate-cnbo5p6r/etc/nftables.conf"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "generated_networkd_units": [
+        {
+          "path": "run/systemd/network/10-netplan-ens33.network",
+          "bytes": 152,
+          "sha256": "2df63cdffce056d68ce8ee217b22760114627de60047e3397e4614fb154835ba"
+        },
+        {
+          "path": "run/systemd/network/10-netplan-ens37.network",
+          "bytes": 77,
+          "sha256": "b91dd1155f6951d7fa5e2f924951980a914da1d6a79178916efcf24342f361e0"
+        },
+        {
+          "path": "run/systemd/network/10-netplan-ens38.network",
+          "bytes": 77,
+          "sha256": "9e257e60339ea37438b39452a45657a64ac8ec44b480cd6a3b68832c673ecc98"
+        }
+      ],
+      "source_hashes": {
+        "/etc/netplan/01-netcfg.yaml": "0f3c1e7437b551f1cff9f822233153bcefb68dbc4e2059f66911e2c30c9de452",
+        "/etc/nftables.conf": "8ed8199bf213d58f28cdacaf898d31ccc256a612977278546f165d348c5585a9"
+      },
+      "live_state_before": {
+        "nft -j list ruleset": "6e403b47ef66d2560c3634706b6e380d73602bf4833b5df01e71a6ac8d0be89d",
+        "ip -j address show": "1bf4d2896820778f8b227c3b1d05e8b31a3fc7e3bd50cfb99c5ddad4bbf089eb",
+        "ip -j route show table all": "f3d7deec4ba84fa8886371223b3cb9bfaddde51cb62592d1305711165e35fd62",
+        "sysctl net.ipv4.ip_forward net.ipv6.conf.all.forwarding": "a207a58a0993cdbaabbc30fa1c43965fe12832baab6fd392b1f13f407924e74b"
+      },
+      "live_state_after": {
+        "nft -j list ruleset": "6e403b47ef66d2560c3634706b6e380d73602bf4833b5df01e71a6ac8d0be89d",
+        "ip -j address show": "1bf4d2896820778f8b227c3b1d05e8b31a3fc7e3bd50cfb99c5ddad4bbf089eb",
+        "ip -j route show table all": "f3d7deec4ba84fa8886371223b3cb9bfaddde51cb62592d1305711165e35fd62",
+        "sysctl net.ipv4.ip_forward net.ipv6.conf.all.forwarding": "a207a58a0993cdbaabbc30fa1c43965fe12832baab6fd392b1f13f407924e74b"
+      },
+      "live_state_unchanged": true,
+      "source_files_unchanged": true,
+      "result": "PASS"
+    }
+  },
+  "vmware_nics": {
+    "observed_at": "2026-11-24T10:23:04.1543170+09:00",
+    "scope": "Read-only exact four VMware VMX NIC mapping",
+    "targets": [
+      {
+        "role": "soc-gateway",
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-gateway\\soc-gateway.vmx",
+        "sha256": "ca0501efad592ebe79d841abbc98fc4e90d23611637767fbfa604fd80b567920",
+        "nics": {
+          "ethernet0.connectionType": "nat",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:1F:DF:3C",
+          "ethernet1.connectionType": "pvn",
+          "ethernet1.present": "TRUE",
+          "ethernet1.generatedAddress": "00:0C:29:1F:DF:46",
+          "ethernet1.pvnID": "52 b9 88 de 20 08 a5 4b-37 3e bd 29 a3 2f d2 a4"
+        }
+      },
+      {
+        "role": "soc-sensor",
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-sensor\\soc-sensor.vmx",
+        "sha256": "6cc537a7b75b1d6a637d2014958c57dacec43dd882efe758056027f84bb0e89b",
+        "nics": {
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:20:2A:A3",
+          "ethernet0.pvnID": "52 b9 88 de 20 08 a5 4b-37 3e bd 29 a3 2f d2 a4",
+          "ethernet1.connectionType": "pvn",
+          "ethernet1.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b",
+          "ethernet1.present": "TRUE",
+          "ethernet1.generatedAddress": "00:0c:29:20:2a:ad",
+          "ethernet2.connectionType": "pvn",
+          "ethernet2.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f",
+          "ethernet2.present": "TRUE",
+          "ethernet2.generatedAddress": "00:0c:29:20:2a:b7"
+        }
+      },
+      {
+        "role": "soc-attacker",
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-attacker\\soc-attacker.vmx",
+        "sha256": "4207d77340d6c429b2646b8090d71cc03f6a72c98ef6dfbbcda310c098e2581a",
+        "nics": {
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:56:F4:4E",
+          "ethernet0.pvnID": "52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b"
+        }
+      },
+      {
+        "role": "soc-victim",
+        "vmx": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-victim\\soc-victim.vmx",
+        "sha256": "fd5c19f3af0848b3073d8a05f4eaf1ed29afef1164734e79b23e7efb88f10c4c",
+        "nics": {
+          "ethernet0.connectionType": "pvn",
+          "ethernet0.present": "TRUE",
+          "ethernet0.generatedAddress": "00:0C:29:92:FA:65",
+          "ethernet0.pvnID": "52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f"
+        }
+      }
+    ]
+  },
+  "pvn_names": {
+    "observed_at": "2026-11-24T10:27:48.7684449+09:00",
+    "source": "C:\\Users\\user\\AppData\\Roaming\\VMware\\preferences.ini",
+    "scope": "Only named PVN registry lines; no other preferences collected",
+    "lines": [
+      "50:pref.namedPVNs.count = \"3\"",
+      "51:pref.namedPVNs0.name = \"TRANSIT_NET\"",
+      "52:pref.namedPVNs0.pvnID = \"52 b9 88 de 20 08 a5 4b-37 3e bd 29 a3 2f d2 a4\"",
+      "53:pref.namedPVNs1.name = \"RED_NET\"",
+      "54:pref.namedPVNs1.pvnID = \"52 14 c8 d9 26 4b 1c 51-b2 f3 42 12 c0 e5 fd 3b\"",
+      "55:pref.namedPVNs2.name = \"BLUE_NET\"",
+      "56:pref.namedPVNs2.pvnID = \"52 b7 76 80 de 94 c5 26-73 0f 81 6b 90 49 12 3f\""
+    ]
+  },
+  "current_traffic_path": [
+    "soc-attacker",
+    "soc-sensor (L3 router)",
+    "soc-victim"
+  ],
+  "approved_target_path": [
+    "soc-attacker",
+    "soc-gateway (L3/security boundary)",
+    "soc-victim",
+    "soc-sensor (no-L3 passive observation)"
+  ],
+  "unresolved_dependency": {
+    "victim_wazuh_agent_server": "10.77.10.30:1514/TCP",
+    "source": "Parsed only client/server address/port/protocol from victim config; established socket observed",
+    "baseline_target": "Windows management host 10.77.10.10",
+    "decision": "NOT CHANGED; existing soc-siem not adopted as approved deployment"
+  },
+  "persistent_vm_guest_network_changes": 0,
+  "sources": [
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-recovery-output.txt",
+      "bytes": 42170,
+      "sha256": "89d0aedc092a6da52faea263bb32724ce1a7cec7bea36dc4cb2383634ca3ce7f"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-recovery.json",
+      "bytes": 34087,
+      "sha256": "c0514b91e8f21ebd6a5bdcae0cc9173000bf6bdff680e46a70a03835d7914acc"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-recovery-summary.json",
+      "bytes": 4212,
+      "sha256": "b713c27537a727c790d406691da9e940eadace2dc3c61e8e45414ca55ea25d65"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-recovery-output.txt",
+      "bytes": 39942,
+      "sha256": "6fa55fc2f80496dc895e5c3dcad2f8e6ee5934b844b3c146a517361b59d19c60"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-recovery.json",
+      "bytes": 32416,
+      "sha256": "2245cb64523b025dd52eb7cf8359d61b7baa7aa032dd24e0150a3ecf57322bfa"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-recovery-summary.json",
+      "bytes": 4079,
+      "sha256": "0e3580c7fbd5b776718a947b4a3ba7752d845a8a5d8d82661cb163fb00bac232"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/victim-recovery-output.txt",
+      "bytes": 30640,
+      "sha256": "a995c9eae05ac4cc707b2e9226f37a998f245075a6538416bfc2d4cf2c5e839b"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/victim-recovery.json",
+      "bytes": 25425,
+      "sha256": "9b508e2c0b7191d70479488b2262932d9bc9ea0dc21b59e2407db123f8568714"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/victim-recovery-summary.json",
+      "bytes": 4005,
+      "sha256": "d6414cabf2277dfec3c18787d9007d367f59cabb5d597c9830860c0bdf1b9177"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/attacker-recovery-output.txt",
+      "bytes": 10702,
+      "sha256": "76fb1cc393c9ef3154bf167b802d82bcf54a74e825d32fc1233541bf88c948b8"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/attacker-recovery.json",
+      "bytes": 9660,
+      "sha256": "e757a11cab1c5426fe52fa6be64731a36f19a5d596795f8d78806f64ac142ddd"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/attacker-recovery-summary.json",
+      "bytes": 1962,
+      "sha256": "48ec78592778f0e9dbb9db6060738f6a22ded2ead112437a2f0de96e0963a7a3"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-recovery-check-output.txt",
+      "bytes": 2660,
+      "sha256": "8a7c881677cffc6635561a9ed636ee8d887a9fb03edb9ce704dee96b4d64a5e4"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-recovery-check.json",
+      "bytes": 2356,
+      "sha256": "e66b04967f1f2d7df89090a7739c4bf9c6d4a52fd42d2e066226966e31d3c69a"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-recovery-check-output.txt",
+      "bytes": 2852,
+      "sha256": "9c49b189c8a803c8c4b41d19de571d64bcbc78c32def55bc876c3026951a43cf"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-recovery-check.json",
+      "bytes": 2537,
+      "sha256": "fa5f21caa29280e4af57673b1f213063aff96017b07c51ae57b01f252a728e1d"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/current-nic-recheck.json",
+      "bytes": 2593,
+      "sha256": "ae80b14eb7be0dd2e468565c9724c58df5f73753f52b3c9edfe1a1c43df5dd4b"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/pvn-display-name-observation.json",
+      "bytes": 675,
+      "sha256": "7bd422771f6231b04e85900daed3729aa2cee7d82a2fc475868f9c60732eb241"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/collect-network-recovery.py",
+      "bytes": 4377,
+      "sha256": "07b58bc014fcff5a6adafb321179ecaa5b5e787d8e4310bc6f5d74185360d5b5"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/validate-recovery-config.py",
+      "bytes": 3704,
+      "sha256": "53eb99e3b8e6a640e3e0a77eff46249e29bd13aa26431c88412e61b6c6b7c58b"
+    }
+  ],
+  "not_executed": [
+    "NIC additions/reconnections",
+    "VM power changes",
+    "VMnet changes",
+    "IP/route/forwarding changes",
+    "nft policy application or service restart",
+    "Netplan apply/try",
+    "restoration/guest reboot",
+    "new packet capture or IDS/SIEM test"
+  ]
+}

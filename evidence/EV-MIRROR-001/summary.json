@@ -1,0 +1,748 @@
+{
+  "evidence_id": "EV-MIRROR-001",
+  "result": "PASS",
+  "scope": "BOUNDED_CANONICAL_THREE_ICMP_ECHO_PAIRS_PASSIVE_BLUE_UNICAST_ONLY",
+  "data_provenance": "RUNTIME",
+  "traffic_kind": "CONTROLLED_LAB_ICMP",
+  "synthetic": false,
+  "scenario": {
+    "run_id": "net20261124-02",
+    "icmp_id": 49320,
+    "marker": "52d7c1c869f348e198e0db404b667a9f",
+    "fw_proof_sha256": "c3003ef8c88436f1ea9ff69ce2a5302a1a7def38e0172ad3075eb53b7fe0e1a3"
+  },
+  "gates": {
+    "GATE-NET-01": "PASS",
+    "GATE-MIRROR-01": "PASS",
+    "GATE-SURI-01": "BLOCKED",
+    "GATE-DETECT-01": "BLOCKED",
+    "GATE-PCAP-01": "BLOCKED",
+    "GATE-SNORT-01": "BLOCKED",
+    "GATE-WAZUH-01": "BLOCKED",
+    "GATE-SIEM-01": "BLOCKED",
+    "GATE-E2E-01": "BLOCKED"
+  },
+  "gate_scope_note": "NET/MIRROR acceptance combines root-reviewed actual prerequisite files, supervisor ordering/timing and strict offline original-byte comparison; helpers alone leave global gates BLOCKED. Broader PCAP/detection/evidence pipeline remains unverified.",
+  "platform": "Windows VMware Workstation Pro under ADR-013; BLUE LAN segment passive delivery measured, no vSphere VDS or Hyper-V mirroring claim",
+  "blue_pvn_id": "52b77680de94c526-730f816b9049123f",
+  "ethernet": {
+    "request": {
+      "source": "00:0c:29:1f:df:5a",
+      "destination": "00:0c:29:92:fa:65"
+    },
+    "reply": {
+      "source": "00:0c:29:92:fa:65",
+      "destination": "00:0c:29:1f:df:5a"
+    },
+    "sensor_monitor_mac": "00:0c:29:20:2a:b7",
+    "monitor_mac_is_frame_endpoint": false
+  },
+  "probe": {
+    "argv": [
+      "ping",
+      "-4",
+      "-n",
+      "-I",
+      "10.77.20.20",
+      "-c",
+      "3",
+      "-i",
+      "1",
+      "-W",
+      "1",
+      "-w",
+      "5",
+      "-e",
+      "49320",
+      "-s",
+      "64",
+      "-p",
+      "52d7c1c869f348e198e0db404b667a9f",
+      "10.77.30.20"
+    ],
+    "started_at_utc": "2026-11-24T06:05:11.475019+00:00",
+    "ended_at_utc": "2026-11-24T06:05:13.485825+00:00",
+    "exit_code": 0,
+    "statistics": {
+      "transmitted": 3,
+      "received": 3,
+      "loss_percent": 0
+    },
+    "network_preserved": true,
+    "capture_ready_proof_sha256": "901ac5b75e27a9e2218373dea88ced458f1e32c60e3ebe3a700d183ae469945c"
+  },
+  "capture_mode_at_test": "VALIDATION",
+  "root_external_review": {
+    "accepted": true,
+    "prerequisites_path": "runtime/visibility-2026-11-24/capture-prerequisites.json",
+    "prerequisites_sha256": "c3003ef8c88436f1ea9ff69ce2a5302a1a7def38e0172ad3075eb53b7fe0e1a3",
+    "both_validation_finalized_armed_false": true,
+    "helper_independently_verified_external_prerequisites": false,
+    "fresh_pvn_and_supervisor_timing_reviewed": true
+  },
+  "supervisor": {
+    "events": [
+      {
+        "event": "capture_go_sent",
+        "role": "sensor",
+        "at_utc": "2026-11-24T06:05:10.963292+00:00",
+        "monotonic": 363316.3444056
+      },
+      {
+        "event": "capture_go_sent",
+        "role": "victim",
+        "at_utc": "2026-11-24T06:05:10.963373+00:00",
+        "monotonic": 363316.3444852
+      },
+      {
+        "event": "capture_ready_received",
+        "role": "victim",
+        "at_utc": "2026-11-24T06:05:11.381663+00:00",
+        "monotonic": 363316.7627923,
+        "line": "SOC_CAPTURE_READY net20261124-02 victim 52448"
+      },
+      {
+        "event": "capture_ready_received",
+        "role": "sensor",
+        "at_utc": "2026-11-24T06:05:11.506981+00:00",
+        "monotonic": 363316.8881119,
+        "line": "SOC_CAPTURE_READY net20261124-02 sensor 70964"
+      },
+      {
+        "event": "probe_go_sent",
+        "role": "attacker",
+        "at_utc": "2026-11-24T06:05:11.540529+00:00",
+        "monotonic": 363316.9216577
+      },
+      {
+        "event": "probe_finished_received",
+        "role": "attacker",
+        "at_utc": "2026-11-24T06:05:13.642956+00:00",
+        "monotonic": 363319.0240976,
+        "line": "SOC_PROBE_FINISHED net20261124-02"
+      },
+      {
+        "event": "post_probe_drain_started",
+        "role": "attacker",
+        "at_utc": "2026-11-24T06:05:13.642980+00:00",
+        "monotonic": 363319.0241064,
+        "planned_seconds": 1.2
+      },
+      {
+        "event": "post_probe_drain_completed",
+        "role": "attacker",
+        "at_utc": "2026-11-24T06:05:14.843438+00:00",
+        "monotonic": 363320.2245965
+      },
+      {
+        "event": "capture_stop_sent",
+        "role": "sensor",
+        "at_utc": "2026-11-24T06:05:14.843779+00:00",
+        "monotonic": 363320.2249195
+      },
+      {
+        "event": "capture_stop_sent",
+        "role": "victim",
+        "at_utc": "2026-11-24T06:05:14.843941+00:00",
+        "monotonic": 363320.2250805
+      }
+    ],
+    "finish_to_stop_seconds": {
+      "sensor": 1.2008218999835663,
+      "victim": 1.2009828999871388
+    },
+    "both_ready_before_probe_go": true
+  },
+  "captures": {
+    "sensor": {
+      "pcap_id": "PCAP-20261124-MIRROR-001-SENSOR",
+      "published_file": "sensor-canonical-icmp.pcap",
+      "bytes": 756,
+      "sha256": "b68b883216b68ebb63230c11d0c9c8a0f5dd015dad8925ffee359d975babfbd1",
+      "original_closed_guest_path": "/var/lib/soc-lab-visibility/net20261124-02/capture.pcap",
+      "original_envelope_path": "runtime/visibility-2026-11-24/net20261124-02/sensor.json",
+      "original_envelope_sha256": "316223b7ff64eaed217300b0de452c508b252fb5a2a1f6e11e7dfd56268514fe",
+      "collector_guest_path_from_pinned_bootstrap": "/var/lib/soc-lab-visibility/net20261124-02-tools/guest-capture.py",
+      "interface": "ens38",
+      "mac": "00:0c:29:20:2a:b7",
+      "started_at_utc": "2026-11-24T06:05:11.122439+00:00",
+      "ready_at_utc": "2026-11-24T06:05:11.151144+00:00",
+      "stop_received_at_utc": "2026-11-24T06:05:14.724739+00:00",
+      "ended_at_utc": "2026-11-24T06:05:14.767019+00:00",
+      "argv": [
+        "tcpdump",
+        "-i",
+        "ens38",
+        "-n",
+        "-s",
+        "256",
+        "-U",
+        "-c",
+        "12",
+        "-w",
+        "-",
+        "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49320"
+      ],
+      "bpf": "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49320",
+      "tcpdump_version": "tcpdump version 4.99.4\nlibpcap version 1.10.4 (with TPACKET_V3)\nOpenSSL 3.0.13 30 Jan 2024\n",
+      "record_count": 6,
+      "statistics": {
+        "captured": 6,
+        "received_by_filter": 6,
+        "dropped_by_kernel": 0
+      },
+      "forced": false,
+      "ssh_exit_code": 0,
+      "tcpdump_exit_code": 0,
+      "termination_reason": "SUPERVISOR_STOP",
+      "owned_process_cleanup": true,
+      "network_preserved": true,
+      "promiscuity": {
+        "before": 2,
+        "during": 3,
+        "after": 2
+      },
+      "forwarding4_6": {
+        "before": [
+          "0",
+          "0"
+        ],
+        "during": [
+          "0",
+          "0"
+        ],
+        "after": [
+          "0",
+          "0"
+        ]
+      },
+      "monitor_l3_addresses": {
+        "before": [],
+        "during": [],
+        "after": []
+      },
+      "frames": [
+        {
+          "record": 1,
+          "timestamp": 1795500311.489166,
+          "src": "10.77.20.20",
+          "dst": "10.77.30.20",
+          "type": 8,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 1,
+          "payload_sha256": "2a1b6c19f7e0059ccdd0746f15debd3192194995c9dd9009463dc136dcdb2bd2",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:1f:df:5a",
+          "dst_mac": "00:0c:29:92:fa:65",
+          "frame_sha256": "ff488e1be095c2f8a40a511e2af7e5020597017a29fa0d7352696d44c1d95449",
+          "ip_id": 20735,
+          "ttl": 63,
+          "ip_total_length": 92,
+          "ip_checksum": 41952,
+          "icmp_checksum": 40353,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 2,
+          "timestamp": 1795500311.489334,
+          "src": "10.77.30.20",
+          "dst": "10.77.20.20",
+          "type": 0,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 1,
+          "payload_sha256": "2a1b6c19f7e0059ccdd0746f15debd3192194995c9dd9009463dc136dcdb2bd2",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:92:fa:65",
+          "dst_mac": "00:0c:29:1f:df:5a",
+          "frame_sha256": "1af269365451c3632b41b2b76abc3a1991b1b83375ac8b1c81fae9e59c65dc71",
+          "ip_id": 30804,
+          "ttl": 64,
+          "ip_total_length": 92,
+          "ip_checksum": 48011,
+          "icmp_checksum": 42401,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 3,
+          "timestamp": 1795500312.490533,
+          "src": "10.77.20.20",
+          "dst": "10.77.30.20",
+          "type": 8,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 2,
+          "payload_sha256": "1e14defe492978cc9c29e6bbd26ae53ca187925c11dae9cf4ecbd6ac0e3a540c",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:1f:df:5a",
+          "dst_mac": "00:0c:29:92:fa:65",
+          "frame_sha256": "67543c70631bcf718b1e65ae7cd579c83596f440146bad12b2d2e896b19f644f",
+          "ip_id": 20822,
+          "ttl": 63,
+          "ip_total_length": 92,
+          "ip_checksum": 41865,
+          "icmp_checksum": 9372,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 4,
+          "timestamp": 1795500312.490781,
+          "src": "10.77.30.20",
+          "dst": "10.77.20.20",
+          "type": 0,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 2,
+          "payload_sha256": "1e14defe492978cc9c29e6bbd26ae53ca187925c11dae9cf4ecbd6ac0e3a540c",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:92:fa:65",
+          "dst_mac": "00:0c:29:1f:df:5a",
+          "frame_sha256": "940ea2fc6031a477c8e22eb7c622be4c4e4085ac2015c9ef37e771d2717a2a96",
+          "ip_id": 31194,
+          "ttl": 64,
+          "ip_total_length": 92,
+          "ip_checksum": 47621,
+          "icmp_checksum": 11420,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 5,
+          "timestamp": 1795500313.493077,
+          "src": "10.77.20.20",
+          "dst": "10.77.30.20",
+          "type": 8,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 3,
+          "payload_sha256": "bfdbebb51a9c48331f687d0d7184a113de1caa9283217bfbbcb097e464b04076",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:1f:df:5a",
+          "dst_mac": "00:0c:29:92:fa:65",
+          "frame_sha256": "7e05d092f1439e1e5b6c7e0583401b3fb4542efde688bb8daaf1e85e30a0b1e7",
+          "ip_id": 20856,
+          "ttl": 63,
+          "ip_total_length": 92,
+          "ip_checksum": 41831,
+          "icmp_checksum": 64660,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 6,
+          "timestamp": 1795500313.493104,
+          "src": "10.77.30.20",
+          "dst": "10.77.20.20",
+          "type": 0,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 3,
+          "payload_sha256": "bfdbebb51a9c48331f687d0d7184a113de1caa9283217bfbbcb097e464b04076",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:92:fa:65",
+          "dst_mac": "00:0c:29:1f:df:5a",
+          "frame_sha256": "7d3f620307a910208ac8e001c8e46b9202dfeb988a4b692425a2491385303636",
+          "ip_id": 32181,
+          "ttl": 64,
+          "ip_total_length": 92,
+          "ip_checksum": 46634,
+          "icmp_checksum": 1173,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        }
+      ]
+    },
+    "victim": {
+      "pcap_id": "PCAP-20261124-MIRROR-001-VICTIM",
+      "published_file": "victim-canonical-icmp.pcap",
+      "bytes": 756,
+      "sha256": "4679652700c709c4813ef03308ab74720efb27e50e51dea86f483ffa4e85c16f",
+      "original_closed_guest_path": "/var/lib/soc-lab-visibility/net20261124-02/capture.pcap",
+      "original_envelope_path": "runtime/visibility-2026-11-24/net20261124-02/victim.json",
+      "original_envelope_sha256": "5db976a320ccf1b779efe82a7e69094e93c56f708fac10cff1b0f7043a5c3ce9",
+      "collector_guest_path_from_pinned_bootstrap": "/var/lib/soc-lab-visibility/net20261124-02-tools/guest-capture.py",
+      "interface": "ens33",
+      "mac": "00:0c:29:92:fa:65",
+      "started_at_utc": "2026-11-24T06:05:11.111631+00:00",
+      "ready_at_utc": "2026-11-24T06:05:11.134914+00:00",
+      "stop_received_at_utc": "2026-11-24T06:05:14.749173+00:00",
+      "ended_at_utc": "2026-11-24T06:05:14.770031+00:00",
+      "argv": [
+        "tcpdump",
+        "-i",
+        "ens33",
+        "-p",
+        "-n",
+        "-s",
+        "256",
+        "-U",
+        "-c",
+        "12",
+        "-w",
+        "-",
+        "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49320"
+      ],
+      "bpf": "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49320",
+      "tcpdump_version": "tcpdump version 4.99.4\nlibpcap version 1.10.4 (with TPACKET_V3)\nOpenSSL 3.0.13 30 Jan 2024\n",
+      "record_count": 6,
+      "statistics": {
+        "captured": 6,
+        "received_by_filter": 6,
+        "dropped_by_kernel": 0
+      },
+      "forced": false,
+      "ssh_exit_code": 0,
+      "tcpdump_exit_code": 0,
+      "termination_reason": "SUPERVISOR_STOP",
+      "owned_process_cleanup": true,
+      "network_preserved": true,
+      "promiscuity": {
+        "before": 0,
+        "during": 0,
+        "after": 0
+      },
+      "forwarding4_6": {
+        "before": [
+          "0",
+          "0"
+        ],
+        "during": [
+          "0",
+          "0"
+        ],
+        "after": [
+          "0",
+          "0"
+        ]
+      },
+      "monitor_l3_addresses": null,
+      "frames": [
+        {
+          "record": 1,
+          "timestamp": 1795500311.513516,
+          "src": "10.77.20.20",
+          "dst": "10.77.30.20",
+          "type": 8,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 1,
+          "payload_sha256": "2a1b6c19f7e0059ccdd0746f15debd3192194995c9dd9009463dc136dcdb2bd2",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:1f:df:5a",
+          "dst_mac": "00:0c:29:92:fa:65",
+          "frame_sha256": "ff488e1be095c2f8a40a511e2af7e5020597017a29fa0d7352696d44c1d95449",
+          "ip_id": 20735,
+          "ttl": 63,
+          "ip_total_length": 92,
+          "ip_checksum": 41952,
+          "icmp_checksum": 40353,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 2,
+          "timestamp": 1795500311.513547,
+          "src": "10.77.30.20",
+          "dst": "10.77.20.20",
+          "type": 0,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 1,
+          "payload_sha256": "2a1b6c19f7e0059ccdd0746f15debd3192194995c9dd9009463dc136dcdb2bd2",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:92:fa:65",
+          "dst_mac": "00:0c:29:1f:df:5a",
+          "frame_sha256": "1af269365451c3632b41b2b76abc3a1991b1b83375ac8b1c81fae9e59c65dc71",
+          "ip_id": 30804,
+          "ttl": 64,
+          "ip_total_length": 92,
+          "ip_checksum": 48011,
+          "icmp_checksum": 42401,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 3,
+          "timestamp": 1795500312.514852,
+          "src": "10.77.20.20",
+          "dst": "10.77.30.20",
+          "type": 8,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 2,
+          "payload_sha256": "1e14defe492978cc9c29e6bbd26ae53ca187925c11dae9cf4ecbd6ac0e3a540c",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:1f:df:5a",
+          "dst_mac": "00:0c:29:92:fa:65",
+          "frame_sha256": "67543c70631bcf718b1e65ae7cd579c83596f440146bad12b2d2e896b19f644f",
+          "ip_id": 20822,
+          "ttl": 63,
+          "ip_total_length": 92,
+          "ip_checksum": 41865,
+          "icmp_checksum": 9372,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 4,
+          "timestamp": 1795500312.514896,
+          "src": "10.77.30.20",
+          "dst": "10.77.20.20",
+          "type": 0,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 2,
+          "payload_sha256": "1e14defe492978cc9c29e6bbd26ae53ca187925c11dae9cf4ecbd6ac0e3a540c",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:92:fa:65",
+          "dst_mac": "00:0c:29:1f:df:5a",
+          "frame_sha256": "940ea2fc6031a477c8e22eb7c622be4c4e4085ac2015c9ef37e771d2717a2a96",
+          "ip_id": 31194,
+          "ttl": 64,
+          "ip_total_length": 92,
+          "ip_checksum": 47621,
+          "icmp_checksum": 11420,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 5,
+          "timestamp": 1795500313.517068,
+          "src": "10.77.20.20",
+          "dst": "10.77.30.20",
+          "type": 8,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 3,
+          "payload_sha256": "bfdbebb51a9c48331f687d0d7184a113de1caa9283217bfbbcb097e464b04076",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:1f:df:5a",
+          "dst_mac": "00:0c:29:92:fa:65",
+          "frame_sha256": "7e05d092f1439e1e5b6c7e0583401b3fb4542efde688bb8daaf1e85e30a0b1e7",
+          "ip_id": 20856,
+          "ttl": 63,
+          "ip_total_length": 92,
+          "ip_checksum": 41831,
+          "icmp_checksum": 64660,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        },
+        {
+          "record": 6,
+          "timestamp": 1795500313.517233,
+          "src": "10.77.30.20",
+          "dst": "10.77.20.20",
+          "type": 0,
+          "code": 0,
+          "icmp_id": 49320,
+          "seq": 3,
+          "payload_sha256": "bfdbebb51a9c48331f687d0d7184a113de1caa9283217bfbbcb097e464b04076",
+          "payload_bytes": 64,
+          "src_mac": "00:0c:29:92:fa:65",
+          "dst_mac": "00:0c:29:1f:df:5a",
+          "frame_sha256": "7d3f620307a910208ac8e001c8e46b9202dfeb988a4b692425a2491385303636",
+          "ip_id": 32181,
+          "ttl": 64,
+          "ip_total_length": 92,
+          "ip_checksum": 46634,
+          "icmp_checksum": 1173,
+          "ipv4_checksum_result": "PASS",
+          "icmp_checksum_result": "PASS"
+        }
+      ]
+    }
+  },
+  "correlation": {
+    "matching_frames": 6,
+    "duplicates": {
+      "victim": [],
+      "sensor": []
+    },
+    "full_frame_differences": [],
+    "cross_guest_clock_offsets_seconds": {
+      "min": -0.02434992790222168,
+      "median": -0.024170875549316406,
+      "max": -0.023990869522094727,
+      "synchronized_clock_independently_verified": false
+    },
+    "all_ipv4_and_icmp_checksums": "PASS",
+    "full_pcap_eof_and_original_remote_local_sha": "PASS"
+  },
+  "first_attempt": {
+    "run_id": "net20261124-01",
+    "result": "FAIL",
+    "supervisor_result": "BLOCKED",
+    "error": "Incomplete/duplicate measured frames: victim",
+    "captures": {
+      "victim": {
+        "record_count": 4,
+        "type_sequence": [
+          [
+            8,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "statistics": {
+          "captured": 4,
+          "received_by_filter": 6,
+          "dropped_by_kernel": 0
+        }
+      },
+      "sensor": {
+        "record_count": 4,
+        "type_sequence": [
+          [
+            8,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "statistics": {
+          "captured": 4,
+          "received_by_filter": 6,
+          "dropped_by_kernel": 0
+        }
+      }
+    },
+    "probe_statistics": {
+      "transmitted": 3,
+      "received": 3,
+      "loss_percent": 0
+    },
+    "single_change_for_retry": "Coordinator only: 1.2s bounded post-FINISHED drain before STOP; <=2s stop bound and all guest/parser/verifier pins unchanged.",
+    "causality_limit": "Immediate stop plus incomplete user-space capture is consistent with buffered capture not drained. Internal libpcap/kernel timing was not separately instrumented. The incomplete victim capture does not prove sensor-only delivery loss.",
+    "original_fail_preserved": true
+  },
+  "limits": [
+    "Only three benign canonical ICMP echo pairs at this time and profile; no all-protocol, load or long-term losslessness claim.",
+    "Sensor promiscuity references were 2 -> 3 -> 2; ownership of the pre-existing two was not identified or cleared.",
+    "No IDS/rule/EVE/Snort/Wazuh/SIEM/E2E success follows. No ATT&CK mapping for benign connectivity.",
+    "Subsequent ONLINE restoration is a separate reviewed record; this publication does not relabel capture time as ONLINE."
+  ],
+  "publication_validation": {
+    "offline_recheck_of_actual_artifacts": "PASS",
+    "pcap_copy_bytes_equal_originals": true,
+    "new_guest_or_network_commands_during_publication": false
+  },
+  "source_artifacts": {
+    "runtime/visibility-2026-11-24/capture-prerequisites.json": {
+      "sha256": "c3003ef8c88436f1ea9ff69ce2a5302a1a7def38e0172ad3075eb53b7fe0e1a3",
+      "bytes": 1072
+    },
+    "runtime/visibility-2026-11-24/net20261124-02/supervisor.json": {
+      "sha256": "3a6106c23e87ac3a81e03ac8d4aa3e1683baefbeb91d4fc3437ea362a257632d",
+      "bytes": 6844
+    },
+    "runtime/visibility-2026-11-24/net20261124-02/comparison.json": {
+      "sha256": "735b0edf2c3b309893e845f9cdaa712dd5d2b711f0b74640959370c511413523",
+      "bytes": 13112
+    },
+    "runtime/visibility-2026-11-24/net20261124-02/ready-proof.json": {
+      "sha256": "901ac5b75e27a9e2218373dea88ced458f1e32c60e3ebe3a700d183ae469945c",
+      "bytes": 1024
+    },
+    "runtime/visibility-2026-11-24/net20261124-02/sensor.json": {
+      "sha256": "316223b7ff64eaed217300b0de452c508b252fb5a2a1f6e11e7dfd56268514fe",
+      "bytes": 39156
+    },
+    "runtime/visibility-2026-11-24/net20261124-02/victim.json": {
+      "sha256": "5db976a320ccf1b779efe82a7e69094e93c56f708fac10cff1b0f7043a5c3ce9",
+      "bytes": 35054
+    },
+    "runtime/visibility-2026-11-24/net20261124-02/probe.json": {
+      "sha256": "0b154006481392b5cf0813a86256ec8e6c3f8600cda75413b3c04ac0069a7b34",
+      "bytes": 11458
+    },
+    "runtime/visibility-2026-11-24/net20261124-01/supervisor.json": {
+      "sha256": "cd27b032401c43d717102d8114a77f1e48d3dde73aa6e8377b49452d755b8518",
+      "bytes": 6560
+    },
+    "runtime/visibility-2026-11-24/net20261124-01/comparison.json": {
+      "sha256": "58e0d6bf50d4cc2bea7c5bb7e5baf84676464b5cafef7695e0456ad6829937c0",
+      "bytes": 8790
+    },
+    "runtime/visibility-2026-11-24/net20261124-01/sensor.json": {
+      "sha256": "716aa0fffd7d2c7827ef1c489a8875be2e5791d3218bfa02e9697ae83d558481",
+      "bytes": 38833
+    },
+    "runtime/visibility-2026-11-24/net20261124-01/victim.json": {
+      "sha256": "2e7486c37a79ba6dc573f4f520a8a369dc851e4cfd67e9b48a12e4a1cf8f08cb",
+      "bytes": 34713
+    },
+    "runtime/visibility-2026-11-24/net20261124-01/probe.json": {
+      "sha256": "b0636760330b52ea06784d517583b78db8d6844c0645b16aaacc8df37b7c5f7d",
+      "bytes": 11458
+    },
+    "runtime/visibility-2026-11-24/coordinate-passive.py": {
+      "sha256": "4dd6a9702ba88c9d5596a4117262b479d42e220e8691a500e3e5812d7109baf3",
+      "bytes": 15359
+    },
+    "runtime/visibility-2026-11-24/coordinate-passive-run-02.py": {
+      "sha256": "e00da19a3745dd2f797227e858b94f24ebffbe32798cda6b7d150d3ae351231f",
+      "bytes": 15664
+    },
+    "runtime/visibility-2026-11-24/guest-capture.py": {
+      "sha256": "6fe40f3647cb0026a9e3b98e696e135b1b90a1169cc82ea5ac526e0eb93a447d",
+      "bytes": 13176
+    },
+    "runtime/visibility-2026-11-24/guest-probe.py": {
+      "sha256": "beded593aa1fc056ce96aa4b82f9bedac7e86c351474c8461f737c9fe6ac355c",
+      "bytes": 5803
+    },
+    "runtime/visibility-2026-11-24/verify-passive.py": {
+      "sha256": "41f8ea1795f01e4582364502ac05f3f74631bc3a2f9570644bf44f026b3a9cab",
+      "bytes": 19432
+    },
+    "dashboard/pcap_carver.py": {
+      "sha256": "c2c5ec18a6b954736562eda84eeb7fde1d3619c1179bce92166342e3d507eaee",
+      "bytes": 21349
+    },
+    "runtime/vmware-web-2026-11-24/gateway-web-validation-finalize.json": {
+      "sha256": "d723799a53092f8376d9cacf1f32f8729b0bd6b50f793702c7b41d3497e4cf1e",
+      "bytes": 360254
+    },
+    "runtime/vmware-web-2026-11-24/sensor-web-validation-finalize.json": {
+      "sha256": "82c2f30fe2b7530ed831d6822f016edb2ba9de18802c117076c25cf18dec580c",
+      "bytes": 157127
+    },
+    "runtime/vmware-web-2026-11-24/validation-proof.json": {
+      "sha256": "a029e3fa49f2eab0a83bc50b6a74b8490cfc53174f76df06a4d33ce02a29853f",
+      "bytes": 5601
+    },
+    "runtime/visibility-2026-11-24/current-pvn.json": {
+      "sha256": "cf781aee102c73f30f350fb31d98699412202a80f965e9a7765ca0f80a001db4",
+      "bytes": 1087
+    },
+    "runtime/vmware-canonical-2026-11-24/canonical-final-proof.json": {
+      "sha256": "8cd6fcb335f799b7b8dafd8377640659abf10ce60562c7eb763e9c3d927052fa",
+      "bytes": 4070
+    }
+  }
+}

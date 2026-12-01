@@ -1,0 +1,97 @@
+{
+  "data_provenance": "RUNTIME",
+  "representation": "PARSED_ALERT_OBJECTS_FROM_ACTUAL_NATIVE_REPORT_NOT_RAW_ALERT_JSONL",
+  "cases": {
+    "syn-negative": {
+      "events": [],
+      "guest_original_alert_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syn-positive": {
+      "events": [
+        {
+          "timestamp": "11/24-10:33:50.653596",
+          "seconds": 1795516430,
+          "pkt_num": 7,
+          "proto": "TCP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "src_port": 45132,
+          "dst_port": 443,
+          "ip_id": 54532,
+          "tcp_seq": 1397703426,
+          "tcp_ack": 0,
+          "tcp_flags": "******S*",
+          "tcp_len": 20,
+          "gid": 1,
+          "sid": 9100023,
+          "rev": 1,
+          "rule": "1:9100023:1",
+          "msg": "SNORT-RECON: TCP SYN Burst Pattern"
+        }
+      ],
+      "guest_original_alert_file_sha256": "37578117dc85d087e91ae04d78a2156a3f671604d93462012ee712647081b5cd"
+    },
+    "diagnostic": {
+      "events": [
+        {
+          "timestamp": "11/24-10:37:54.915853",
+          "seconds": 1795516674,
+          "pkt_num": 1,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "ip_id": 43356,
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49520,
+          "icmp_seq": 1,
+          "b64_data": "AmkFawAAAADPRA0AAAAAAFNPQy1SRUNPTi1OT1JNQUxTT0MtUkVDT04tTk9STUFMU09DLVJFQ09OLU5PUk1BTA==",
+          "gid": 1,
+          "sid": 9100001,
+          "rev": 2,
+          "rule": "1:9100001:2",
+          "msg": "SNORT-INFO: ICMP Ping Echo Diagnostic"
+        },
+        {
+          "timestamp": "11/24-10:37:55.917675",
+          "seconds": 1795516675,
+          "pkt_num": 3,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "ip_id": 43364,
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49520,
+          "icmp_seq": 2,
+          "b64_data": "A2kFawAAAAAISQ0AAAAAAFNPQy1SRUNPTi1OT1JNQUxTT0MtUkVDT04tTk9STUFMU09DLVJFQ09OLU5PUk1BTA==",
+          "gid": 1,
+          "sid": 9100001,
+          "rev": 2,
+          "rule": "1:9100001:2",
+          "msg": "SNORT-INFO: ICMP Ping Echo Diagnostic"
+        },
+        {
+          "timestamp": "11/24-10:37:56.919914",
+          "seconds": 1795516676,
+          "pkt_num": 5,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "ip_id": 43560,
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49520,
+          "icmp_seq": 3,
+          "b64_data": "BGkFawAAAAC1Tw0AAAAAAFNPQy1SRUNPTi1OT1JNQUxTT0MtUkVDT04tTk9STUFMU09DLVJFQ09OLU5PUk1BTA==",
+          "gid": 1,
+          "sid": 9100001,
+          "rev": 2,
+          "rule": "1:9100001:2",
+          "msg": "SNORT-INFO: ICMP Ping Echo Diagnostic"
+        }
+      ],
+      "guest_original_alert_file_sha256": "96007e110e22b7970b9e38b678b8d134785d958777da197d6a2bb78968d6a02c"
+    }
+  }
+}

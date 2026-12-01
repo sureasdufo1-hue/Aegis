@@ -1,0 +1,305 @@
+{
+  "recorded_at_utc": "2026-11-26T23:19:00.915820+00:00",
+  "kind": "ACTUAL_BROWSER_AUDIT",
+  "result": "PASS",
+  "acceptance_scope": "READ_ONLY_REGISTERED_SOURCE_UI_REPORT_AND_PRESERVED_SOC_HANDOFF_ONLY",
+  "native_asset_ai_result": "FAIL_NOT_PUBLISHED_NOT_REVIEWABLE",
+  "native_asset_failure_basis": "Parent execution record: HTTP503 after native completion; exact exception NOT VERIFIED. Parsed output shape separately accepted offline, semantic review FAIL. Browser does not establish native failure cause.",
+  "browser_session": "integrated-assets-20261127",
+  "browser_closed": true,
+  "source_filter_checks": {
+    "default_measured": {
+      "registered_assets": 3,
+      "soc_cases_visible": 4,
+      "assessment_findings_visible": 0,
+      "patch_responses_visible": 1,
+      "product_assessments_visible": 2
+    },
+    "unverified": {
+      "kind": "ACTUAL_BROWSER_OBSERVATION",
+      "origin_filter": "unverified",
+      "title": "Debian 점검 자산 · DEBIAN-1ec96d5f",
+      "finding_cards": 332,
+      "result_origins": [
+        "출처 미확인"
+      ],
+      "ai_generate_buttons": 0,
+      "ai_review_forms": 0,
+      "readonly_ai_note": "이 출처 범위는 읽기 전용입니다. 합성·미확인 자료로 모델 생성이나 검토 저장을 요청하지 않습니다.",
+      "viewport": 1280,
+      "document_width": 1265,
+      "active_element": "integrated-asset-title"
+    },
+    "synthetic": {
+      "kind": "ACTUAL_BROWSER_OBSERVATION",
+      "origin_filter": "synthetic",
+      "visible_counts": [
+        "0건",
+        "0건",
+        "0건",
+        "0건",
+        "0건",
+        "0건",
+        "0건",
+        "0건",
+        "0건"
+      ],
+      "readonly_ai_note": "이 출처 범위는 읽기 전용입니다. 합성·미확인 자료로 모델 생성이나 검토 저장을 요청하지 않습니다.",
+      "viewport": 390,
+      "document_width": 375
+    },
+    "all": {
+      "kind": "ACTUAL_BROWSER_OBSERVATION",
+      "origin_filter": "all",
+      "cards": [
+        {
+          "asset_id": "assessment-debian-1ec96d5f",
+          "origin": "출처 미확인",
+          "counts": [
+            "0건",
+            "332건",
+            "0건"
+          ]
+        },
+        {
+          "asset_id": "patch-demo-web",
+          "origin": "실측 · 보존 자료",
+          "counts": [
+            "0건",
+            "0건",
+            "1건"
+          ]
+        },
+        {
+          "asset_id": "soc-victim",
+          "origin": "실측 · 보존 자료",
+          "counts": [
+            "4건",
+            "0건",
+            "0건"
+          ]
+        }
+      ],
+      "viewport": 390,
+      "document_width": 375
+    }
+  },
+  "patch_source_authority": {
+    "kind": "ACTUAL_BROWSER_OBSERVATION",
+    "origin_filter": "measured",
+    "asset_title": "demo-web · 격리 패치 대상",
+    "viewport": 1280,
+    "document_width": 1280,
+    "facts": [
+      {
+        "label": "대응 사건 ID",
+        "value": "GHSA-xvch-5gv4-984h"
+      },
+      {
+        "label": "보존 실행 이미지의 구성 버전",
+        "value": "1.2.6"
+      },
+      {
+        "label": "보존 실행 이미지 SHA-256",
+        "value": "72a8f5824b722a534a44e45dbff1afaa2bc986ab5ef2da6e841f1d918da6ddc6"
+      },
+      {
+        "label": "이전 영향 판정의 일치 버전 · 설치 증거 아님",
+        "value": "별도 기록 없음"
+      },
+      {
+        "label": "취약점 ID",
+        "value": "GHSA-xvch-5gv4-984h · CVE-2021-44906"
+      },
+      {
+        "label": "원천 취약점 판정",
+        "value": "unaffected"
+      },
+      {
+        "label": "패치 대응 단계",
+        "value": "resolved"
+      },
+      {
+        "label": "패치 운영 승인 · 원천 기록",
+        "value": "CONSUMED_RECORD_NOT_REUSABLE"
+      },
+      {
+        "label": "이미지 SHA-256",
+        "value": "72a8f5824b722a534a44e45dbff1afaa2bc986ab5ef2da6e841f1d918da6ddc6"
+      },
+      {
+        "label": "이미지의 취약점 판정 · 원천 기록",
+        "value": "fixed"
+      },
+      {
+        "label": "이미지 SHA-256",
+        "value": "79ad91fb1e87b8dd5112ced26726a507d8c868ad3293aca4c519861e4adba22d"
+      },
+      {
+        "label": "이미지의 취약점 판정 · 원천 기록",
+        "value": "affected"
+      }
+    ],
+    "ai_summary_count": 0,
+    "ai_review_form_count": 0,
+    "generation_disabled": true,
+    "report_sha256": "62e5a92678afe1e020abe417efc3a6705021dc65870156cb8cb5bc402df1ee58",
+    "report_has_asset_draft": false,
+    "active_element": "integrated-asset-title"
+  },
+  "asset_report": {
+    "kind": "ACTUAL_HTTP_AND_BROWSER_DOWNLOAD_COMPARISON",
+    "method": "GET",
+    "path": "/api/console/integrated-assets/patch-demo-web/report?origin=measured",
+    "status": 200,
+    "asset_id": "patch-demo-web",
+    "origin": "measured",
+    "context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "download_sha256": "62e5a92678afe1e020abe417efc3a6705021dc65870156cb8cb5bc402df1ee58",
+    "api_report_sha256": "62e5a92678afe1e020abe417efc3a6705021dc65870156cb8cb5bc402df1ee58",
+    "ui_report_sha256": "62e5a92678afe1e020abe417efc3a6705021dc65870156cb8cb5bc402df1ee58",
+    "download_equals_api_bytes": true,
+    "all_three_hashes_equal": true,
+    "asset_draft_present": false,
+    "actions_created": 0,
+    "approval_requests": []
+  },
+  "mobile": {
+    "debian": {
+      "scope": "unverified",
+      "viewport": 390,
+      "document_width": 375,
+      "detail_width": 347,
+      "overflowing_badges": 0
+    },
+    "patch": {
+      "kind": "ACTUAL_BROWSER_OBSERVATION",
+      "scope": "measured",
+      "viewport": 390,
+      "document_width": 375,
+      "detail_width": 347,
+      "overflowing_badges": 0,
+      "ai_generation_disabled": true,
+      "review_form_count": 0
+    }
+  },
+  "canonical_soc_handoff": {
+    "kind": "ACTUAL_BROWSER_OBSERVATION",
+    "origin_filter": "measured",
+    "soc_handoff_ids": [
+      "web-sql-20261124",
+      "diagnostic-20261124",
+      "recon-20261124",
+      "web-sql-20261126-01"
+    ],
+    "asset_id": "soc-victim · 보존 탐지 자산",
+    "viewport": 1280,
+    "document_width": 1265
+  },
+  "preserved_case_native_history": {
+    "kind": "ACTUAL_CACHED_HTTP_PLUS_BROWSER_HASH_COMPARISON",
+    "canonical_case_id": "web-sql-20261126-01",
+    "helper": "analyzer.investigation._md",
+    "summary_sha256": "77672e0afef008b7b6b189c6f6a92d2d2977a9f39be77dc2377c7af2467bd305",
+    "browser_summary_sha256": "77672e0afef008b7b6b189c6f6a92d2d2977a9f39be77dc2377c7af2467bd305",
+    "browser_and_cached_native_summary_equal_by_sha256": true,
+    "same_md_exact_summary_in_same_case_report": true,
+    "review_decision": "ACCEPT",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "review_id": "99574e6a-38f8-4aed-ab97-08bd803db883",
+    "new_review_written": false,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/console/cases/web-sql-20261126-01/ai-briefing",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/console/cases/web-sql-20261126-01",
+        "status": 200
+      }
+    ]
+  },
+  "write_activity_observed_actions": {
+    "generate_clicks": 0,
+    "model_generation_posts": 0,
+    "review_posts": 0,
+    "patch_approval_calls": 0,
+    "patch_deploy_calls": 0,
+    "scope": "All commanded browser actions were scope selection, asset/case opens, screenshots, report download and read-only inspection; no server-global request-count claim."
+  },
+  "cached_browser_network": {
+    "coverage": "Last page context after about:blank/reopen only; earlier contexts are not included in this five-request cache.",
+    "method_counts": {
+      "GET": 5
+    },
+    "model_generation_post_count": 0,
+    "review_post_count": 0,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/console/overview",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/console/integrated-assets?origin=measured",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/console/integrated-assets/soc-victim?origin=measured",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/console/cases/web-sql-20261126-01",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/console/cases/web-sql-20261126-01/ai-briefing",
+        "status": 200
+      }
+    ]
+  },
+  "supplemental_readonly_http": {
+    "report_comparison_gets": 1,
+    "exact_md_comparison_gets": 2,
+    "posts": 0
+  },
+  "browser_console": {
+    "final_context_errors": 0,
+    "final_context_warnings": 0,
+    "earlier_context_errors": "One favicon 404 observed, no application error seen."
+  },
+  "retained_observation_corrections": [
+    "05-stale-ref-attempt-observation.json retains scope unverified after two stale element-ref attempts; fresh snapshot and 05-synthetic-observation.json verify synthetic.",
+    "10-preserved-case-observation.json retains initial literal report comparison false; exact _md comparison confirms original summary preserved.",
+    "During resize browser context was observed at about:blank; navigated the same source-only local URL, then completed canonical SOC handoff. Earlier context request cache was unavailable."
+  ],
+  "existing_review_form": {
+    "present": true,
+    "used": false,
+    "note": "Old SOC LOCAL_SELF_REPORTED ACCEPT and separate correction were inspected without overwrite; this is not patch operator approval."
+  },
+  "primary_screenshots": [
+    {
+      "path": "02-patch-measured-desktop.png",
+      "sha256": "1fda75b95d062efc6a92c3aceafe37c69f358e64b53d7fdd999770cf4f274a00"
+    },
+    {
+      "path": "06-all-cards-mobile.png",
+      "sha256": "ccef7893bea902f197931940ea411537d72ee56ca69378b1ea2e371d11ab4e0d"
+    },
+    {
+      "path": "07-patch-vex-mobile.png",
+      "sha256": "ba444176be19cdeaf69b7130acd71ff02883c08b7a1e331ffce88f3a7c57a11f"
+    },
+    {
+      "path": "10-preserved-case-native-history.png",
+      "sha256": "b9f35b872c615438afe159bd515c725dab1ffcbb35c8b89437b2324bbaa9b6c9"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "result": "FAIL",
+  "scope": "ORIGINAL1515_APPROVED_CA_AND_IP_ACCEPTANCE_ONLY",
+  "data_provenance": "RUNTIME",
+  "certificate": {
+    "subject": "CN=soc-wazuh-manager",
+    "issuer": "CN=soc-wazuh-manager",
+    "serial_number_hex": "2ccf469a14eb86e203d0ebd8424ab6f260621ece",
+    "not_before_utc": "2026-08-24T12:37:59+00:00",
+    "not_after_utc": "2036-08-21T12:37:59+00:00",
+    "currently_valid": true,
+    "subject_alt_names": [],
+    "basic_constraints_ca": true,
+    "key_cert_sign": null,
+    "public_key_type": "RSAPublicKey",
+    "public_key_bits": 4096,
+    "der_sha256": "aef7e9f3708ce4b5ce0dc41863e81ac83cdde42a4da91cce37592cb1f873858d",
+    "signature_hash": "sha256"
+  },
+  "approved_ca_chain_result": "FAIL",
+  "approved_ca_and_ip_result": "FAIL",
+  "actual_rejections": [
+    {
+      "label": "EXISTING_APPROVED_LAB_CA_CHAIN_ONLY",
+      "endpoint": "10.77.10.10:1515",
+      "source_address": "10.77.10.10",
+      "check_hostname": false,
+      "verify_mode": 2,
+      "application_bytes_sent": 0,
+      "observed_at_utc": "2026-11-24T11:28:44.296390+00:00",
+      "result": "FAIL",
+      "certificate_verification_rejected": true,
+      "verify_code": 18,
+      "verify_message": "self-signed certificate"
+    },
+    {
+      "label": "EXISTING_APPROVED_LAB_CA_AND_EXPECTED_IP_IDENTITY",
+      "endpoint": "10.77.10.10:1515",
+      "source_address": "10.77.10.10",
+      "check_hostname": true,
+      "verify_mode": 2,
+      "application_bytes_sent": 0,
+      "observed_at_utc": "2026-11-24T11:28:44.332259+00:00",
+      "result": "FAIL",
+      "certificate_verification_rejected": true,
+      "verify_code": 18,
+      "verify_message": "self-signed certificate"
+    }
+  ],
+  "limitation": "Both reject at chain verification code18 self-signed. The identity validation stage was not reached.",
+  "source_sha256": "ccc156531c974384e298a2e133d845147aeb5e649116afad787e2246bd0a7393"
+}

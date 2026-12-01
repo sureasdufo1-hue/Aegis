@@ -1,0 +1,154 @@
+{
+  "scope": "TASK_ONLY_SOURCE_PREIMAGES_TEST_EXECUTION_AND_FIXTURE_REFERENCES",
+  "sources": [
+    {
+      "path": "analyzer/ai/tools/siem_tool.py",
+      "bytes": 20793,
+      "sha256": "853bbe328871b9aa03a06edda81eac44adb00d00307109c771a5c45e5cf97e6d",
+      "before_sha256": "14ce691c3cba5169274dcc8d3da1dc73780dca6411102585f9e0fda4ddfb02b8"
+    },
+    {
+      "path": "tests/test_ai_siem_tool.py",
+      "bytes": 21181,
+      "sha256": "de3b0a88f7c7ad7cb6a325676d06825110aadbc12f594c4e27e5c2a146112f50",
+      "before_sha256": null
+    },
+    {
+      "path": "docs/ai/SIEM_QUERY_TOOL_CONTRACT.md",
+      "bytes": 6285,
+      "sha256": "5a34d56243826f78b695e6a4065d0f0a5a9687497f06fad46c80f08181bf522e",
+      "before_sha256": null
+    },
+    {
+      "path": "docs/ai/03-ai-architecture.md",
+      "bytes": 12044,
+      "sha256": "6c87f8d9f547b3de0192d252d81cbdc2a785cf253f54ade3a1664600355b4054",
+      "before_sha256": "24f86e7bf9250ad47a65b24f38e492eee518d7134edb32d5162859058ad648e2"
+    },
+    {
+      "path": "docs/ai/05-tool-permission-model.md",
+      "bytes": 4440,
+      "sha256": "925a485fdad33ac54bb57cd955d05c0fab49d224b618b4793888012c954aa1c4",
+      "before_sha256": "a34a57f9dcb3c0313ee9e762fa2079f40dcc8896dbaf47ab085241e837774314"
+    }
+  ],
+  "private_references": [
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-siem-tool-fix-20261125-01/before-manifest.json",
+      "bytes": 1991,
+      "sha256": "9d4c6ab377c66eb41c3b35e42993e205ea01946fee5903794a8305f478eb7f86"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-siem-tool-fix-20261125-01/existing-before.patch",
+      "bytes": 4385,
+      "sha256": "c898cbc7a89368bd46a16e5dc206444f430fe338788bd8bd6573623595e296d6"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-siem-tool-fix-20261125-01/test_before_behavior.py",
+      "bytes": 1376,
+      "sha256": "d785074880c6845148495c3b0b608e94062a3b85f5c5205ef6ba20ed9563e426"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-siem-tool-fix-20261125-01/before-reproduction-result.json",
+      "bytes": 555,
+      "sha256": "c3263223a9cbd0d44f059039ef7d492eb448a8cca37ec05a1184afa25ef6f959"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-siem-tool-fix-20261125-01/review-projection-before-result.json",
+      "bytes": 680,
+      "sha256": "0be5d8c455fcf4eb4eaad763cab4ea38af7917686407cb1e82c53ae0085c296c"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-siem-tool-fix-20261125-01/after-final-boundaries-result.json",
+      "bytes": 851,
+      "sha256": "dacdf1453977b67b5cb3d24f6aa15ef822bacb102b97f452941d0caa7e33486d"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-siem-tool-fix-20261125-01/after-dependent-result.json",
+      "bytes": 1324,
+      "sha256": "1a118d1ff98d10eea3f9f62875fe97f8d89e7bcdffcbe9ac6e4e553128e34d74"
+    }
+  ],
+  "protected_sources_before_and_after": [
+    {
+      "path": "analyzer/ai/orchestrator.py",
+      "sha256": "956d1e83c6350a4f600c6f2313d1bf7e55b506ef181ac38b16660d9744df55d3"
+    },
+    {
+      "path": "analyzer/ai/schemas/evidence.py",
+      "sha256": "ed4b551bc0fecf4dd71a690a55904ca9daf79f372d64a60da159355d77e5df64"
+    },
+    {
+      "path": "analyzer/models.py",
+      "sha256": "b150c3316d30625d3bfcc68c74811d75a609de96a408d9b01fc0529d1754b1d0"
+    },
+    {
+      "path": "tests/test_ai_tools.py",
+      "sha256": "c70eb7edb33de3b6add3c5e4cc88824956854f9bfd79817f746632a8923eb9dd"
+    }
+  ],
+  "original_public_record_references": [
+    {
+      "path": "evidence/EV-SIEM-003/syn-manager.ndjson",
+      "bytes": 2595,
+      "sha256": "91ac47db273b210142ddfff87bfa83f58ae062bc05010779486b35decf601428"
+    },
+    {
+      "path": "evidence/EV-SIEM-003/diagnostic-manager.ndjson",
+      "bytes": 7370,
+      "sha256": "bfba1559e2a2e21d96d7c34a4c1b6daa00b012251eb6122b8190163b98d25441"
+    },
+    {
+      "path": "evidence/EV-SIEM-003/selected-documents.json",
+      "bytes": 10097,
+      "sha256": "efd1e30b36783b7706c4d184a4543472181c3b6ff3a5c6c967d2a94290d0f778"
+    }
+  ],
+  "fixture_boundary": "Manager records plus exact document identities were combined only as SYNTHETIC_CONSTRUCTED in memory; not a captured complete Indexer HTTP response.",
+  "preimages": [
+    {
+      "path": "analyzer/ai/tools/siem_tool.py",
+      "preimage": "analyzer__ai__tools__siem_tool.py.before",
+      "bytes": 6075,
+      "sha256": "14ce691c3cba5169274dcc8d3da1dc73780dca6411102585f9e0fda4ddfb02b8"
+    },
+    {
+      "path": "tests/test_ai_tools.py",
+      "preimage": "tests__test_ai_tools.py.before",
+      "bytes": 2821,
+      "sha256": "c70eb7edb33de3b6add3c5e4cc88824956854f9bfd79817f746632a8923eb9dd"
+    },
+    {
+      "path": "docs/ai/03-ai-architecture.md",
+      "preimage": "docs__ai__03-ai-architecture.md.before",
+      "bytes": 11810,
+      "sha256": "24f86e7bf9250ad47a65b24f38e492eee518d7134edb32d5162859058ad648e2"
+    },
+    {
+      "path": "docs/ai/05-tool-permission-model.md",
+      "preimage": "docs__ai__05-tool-permission-model.md.before",
+      "bytes": 4171,
+      "sha256": "a34a57f9dcb3c0313ee9e762fa2079f40dcc8896dbaf47ab085241e837774314"
+    },
+    {
+      "path": "analyzer/ai/orchestrator.py",
+      "preimage": "analyzer__ai__orchestrator.py.before",
+      "bytes": 8045,
+      "sha256": "956d1e83c6350a4f600c6f2313d1bf7e55b506ef181ac38b16660d9744df55d3"
+    },
+    {
+      "path": "analyzer/ai/schemas/evidence.py",
+      "preimage": "analyzer__ai__schemas__evidence.py.before",
+      "bytes": 2783,
+      "sha256": "ed4b551bc0fecf4dd71a690a55904ca9daf79f372d64a60da159355d77e5df64"
+    },
+    {
+      "path": "analyzer/models.py",
+      "preimage": "analyzer__models.py.before",
+      "bytes": 3463,
+      "sha256": "b150c3316d30625d3bfcc68c74811d75a609de96a408d9b01fc0529d1754b1d0"
+    }
+  ],
+  "rollback": "Restore task-owned sources only from preimages when current hashes exactly match final task-owned hashes; preserve existing orchestrator/evidence/models changes.",
+  "stage_commit_push": false
+}

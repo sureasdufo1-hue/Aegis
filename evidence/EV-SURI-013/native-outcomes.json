@@ -1,0 +1,288 @@
+{
+  "acceptance_source_sha256": "f3fc26f8db186392a077ca9b83ee86171c3fa445e20f6500aecb87f664ffdbc4",
+  "actual_authentication_outcome": "NOT ESTABLISHED",
+  "actual_engine_version": "NOT VERIFIED IN THIS ATTEMPT",
+  "attack_mapping": "NOT VERIFIED",
+  "attempted_case_count": 1,
+  "case_execution_result": "BLOCKED",
+  "collection_operation": "PASS",
+  "completed_at_utc": "2026-11-25T16:59:41.146753+00:00",
+  "completed_native_case_count": 0,
+  "corpus_manifest_sha256": "dbe75eb0d5d7c46a8572c821c81efadb66b690f1e1a9a67fcf11f2bc805bf211",
+  "effective_rule_inventory": {
+    "inventory_sha256": "48e48fae61093429bf0e95fb14625974ce7328a0d2d8b3e388e00f0629146dbe",
+    "rule_files": 5,
+    "source_sid_count": 52602
+  },
+  "evidence_id": "EV-SURI-013",
+  "failure": {
+    "available_deficit_bytes": 13889536,
+    "memory_threshold_bytes": 2147483648,
+    "observed_sample": {
+      "at_utc": "2026-11-25T16:59:35.374309+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "630874"
+      },
+      "meminfo": {
+        "MemAvailable": 2133594112,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 65933312,
+      "owned_memory_peak": 132247552
+    },
+    "parent_input_buffer_hypothesis": "NOT VERIFIED; no paired causal measurement",
+    "reason": "INITIAL_MEMORY_RESERVE",
+    "rss_causality": "NOT VERIFIED",
+    "sample_basis": "ACTUAL_CHILD_PROC_MEMINFO_AND_OWN_CGROUP_SAMPLE"
+  },
+  "final_online15_guard": {
+    "checks": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    },
+    "frozen_guard": "PASS",
+    "frozen_guard_error": null,
+    "state_selected": {
+      "armed": false,
+      "current": "online",
+      "generation": 15,
+      "generator_sha": "b278a1bcde97010e46592fa78ea64f2b2c61fe47e42f4dbff775d24d58ef86a4",
+      "hashes": {
+        "base": "4677f6faeca526919fe306113fd09732b9706670f8cb7c56c91d88083a8e9a89",
+        "online": "a20d355e224209d4efdafe8e67842e3fa1b8f608d0101f8ec50ac347102f594e",
+        "validation": "1b448a42719cbce90c093565b17c76bfa5da835e7e4d05e75f63fc88231d9947"
+      },
+      "include_meta": {
+        "gid": 0,
+        "mode": 384,
+        "uid": 0
+      },
+      "main_sha": "d016b3165875f553e54c2b0ae076438b5fcf8574125e7051ca43d22aff8c442f",
+      "netplan_sha": "249f681e6c397cc58a4f205c22cdbfd98510870ebd9a362b024cbec998bd2d9e",
+      "other_semantic": "3a8604b8ed3a3a1451547886f16320c56f07968f32b242f9a0519535f7588989",
+      "phase": "finalized",
+      "role": "sensor",
+      "self_sha": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+      "semantics": {
+        "base": "6f66d97cee390fc9d1b7a6a3916e7cf7f4609655e8ae0f27daf5e29bc2007dca",
+        "online": "488aa5720b9eb5547973d575c1b835e1abec680a48dc7fdc631381b2b6edb59d",
+        "validation": "da779a8685bb07ff1822776f87d9ab3207683cf372f0a29595ba7e844f843c9b"
+      }
+    },
+    "state_sha256": "d7badcbdae3bc5f4d60339e2436696fcfa6f3b35e89ea706f482330c430892d9"
+  },
+  "fresh_checkout_helper_packaging": "NOT VERIFIED",
+  "frozen_cases": 14,
+  "frozen_pcap_records": 643,
+  "full_fourteen_case_validation": "BLOCKED",
+  "full_rule_native_load": "BLOCKED",
+  "git_commit": "No new commit",
+  "global_gates": "BLOCKED",
+  "go_present": false,
+  "guards": {
+    "cache_socket_pid_equal": true,
+    "cgroup_scope": "Terminal ControlGroup empty and pinned parent gate; raw cgroup.procs was not separately exported",
+    "normalization": "Only /run ancestor mtime_ns/ctime_ns ignored for socket/pid guards, matching pinned parent contract",
+    "online15_finalized_unarmed_equal": true,
+    "six_saved_phase_probes_equal": true,
+    "snort_prefix_canonical_equal": true,
+    "source7_support2_and_ancestors_equal": true
+  },
+  "historical_links": [
+    "EV-SURI-010",
+    "EV-SURI-011",
+    "EV-SURI-012"
+  ],
+  "inventory_basis": "STATIC_SOURCE_INVENTORY_NOT_NATIVE_ENGINE_LOAD",
+  "ledger_result": "UNCHANGED_9_PASS_5_BLOCKED",
+  "native_commands": 0,
+  "native_pass_accepted": false,
+  "native_streams": 0,
+  "new_traffic": 0,
+  "owned_unit_cleanup": {
+    "load_state": "not-found",
+    "main_pid": "0",
+    "production_actions": 0,
+    "result": "PASS",
+    "source_files_deleted": 0
+  },
+  "parent_full_guard": "PASS",
+  "plan_sha256": "e1369c082532e6c33dba096d904a9b823b538c3f370b47d9f41184e1040e58e4",
+  "private_artifacts": [
+    {
+      "bytes": 0,
+      "path": "job.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "job.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 65,
+      "path": "native-job.claim",
+      "sha256": "6652291141bf781c5a062fc5bd557af6e7fbcea172b9e6826b3fa8dc76a7c888"
+    },
+    {
+      "bytes": 27012,
+      "path": "result.json",
+      "sha256": "181907adbbea27c5a339e99ec2a5b087f6eee83c1804b91cd98bc97876d83933"
+    }
+  ],
+  "private_record_pins": [
+    {
+      "bytes": 5900,
+      "path": "runtime/auth-full-bundle-2026-11-26/prepared-pins-02.private.json",
+      "sha256": "79b74d8716d5859dfd4d842206d3fbd541fcd0e4b0e80e65f49be3bc76cfba53"
+    },
+    {
+      "bytes": 13102,
+      "path": "runtime/auth-full-bundle-2026-11-26/frozen-case-matrix-02.private.json",
+      "sha256": "bb4c2ca9d0e99a26d4e08abf1df1f112fd51212b1420e2c4532f865bc700bd6f"
+    },
+    {
+      "bytes": 785767,
+      "path": "runtime/auth-full-bundle-2026-11-26/master-template-02.private.json",
+      "sha256": "c2444c1b7758aa344eea1281e79ba148e814d11cf3994eed821c72abeac4eacf"
+    },
+    {
+      "bytes": 1069,
+      "path": "runtime/auth-full-bundle-2026-11-26/master-transfer-01.private.json",
+      "sha256": "082906c70aba3e80b10633a826b1318577311865758e29e838dc0096acec1f61"
+    },
+    {
+      "bytes": 150113,
+      "path": "runtime/auth-full-bundle-2026-11-26/master-transfer-01.private.gz",
+      "sha256": "af6eddbd7997daeaeb23d6d902806a0b746683343a64906c4fd1612a5f728890"
+    },
+    {
+      "bytes": 6403,
+      "path": "runtime/auth-full-bundle-2026-11-26/suite-execution-01.private.json",
+      "sha256": "a71d1b1366166d6773fcf343bdb8ea46101151313fd42a1b8c781b730148dc25"
+    },
+    {
+      "bytes": 570,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-execution-01.private.json",
+      "sha256": "338053e39bc59fc72d6cb43e5359d52171a28dfd10980b86fc797d14f1f0d4cf"
+    },
+    {
+      "bytes": 223,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-host-resource-01.private.json",
+      "sha256": "f93f3e37b1d7ecc47fafd227c89dc2bf1c631f7c5c03865dd2a4b4d13d734ef4"
+    },
+    {
+      "bytes": 1220894,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-stage-01.json",
+      "sha256": "bd06f5d01efa56eec83c21dbb2b9f5487374336566e838070f6f696221b5c0a2"
+    },
+    {
+      "bytes": 47723,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-launch-01.json",
+      "sha256": "4d134b9e946b9f1c3894ca046af7784c7ca6d910af7f14622474eca58721832a"
+    },
+    {
+      "bytes": 44335,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-reconcile-status-001.json",
+      "sha256": "8896107745fe686dd13bb441b94499af586316fbb176bc7190de1aa2d0ae4429"
+    },
+    {
+      "bytes": 1312703,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-reconcile-collect-01.json",
+      "sha256": "e84a350024679dfefe06dd8152447ef6951fa3e94e24faac1000126cbac0199a"
+    },
+    {
+      "bytes": 1202809,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-cleanup-01.json",
+      "sha256": "107f670b90fe093fb3ce808f6173bf86dcb8d7603173d1dbd8d7ecc6173e1b9f"
+    },
+    {
+      "bytes": 2064,
+      "path": "runtime/auth-full-bundle-2026-11-26/c00-final-guard-01.json",
+      "sha256": "c242f5def1cb0cf4ea7d8d766c7e8c6a737b008f7822357a76bbcb81010efe08"
+    }
+  ],
+  "production_changes": 0,
+  "production_deployment": "BLOCKED",
+  "profile": "FULL_RULE_BUNDLE_SINGLE_CASE",
+  "ready_present": false,
+  "result": "BLOCKED",
+  "run_dir": "/var/lib/soc-lab-web-auth/20261126-auth-suri-05",
+  "scope": "FIRST_FULL_RULE_BUNDLE_SINGLE_CASE_SUITE_ATTEMPT_PRE_READY_FAILURE_ONLY",
+  "selected_case_id": "syn-4-below",
+  "selected_case_index": 0,
+  "source7": [
+    {
+      "bytes": 11458,
+      "path": "/etc/suricata/suricata.yaml",
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    {
+      "bytes": 11935312,
+      "path": "/usr/bin/suricata",
+      "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    {
+      "bytes": 45352269,
+      "path": "/var/lib/suricata/rules/suricata.rules",
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    },
+    {
+      "bytes": 698,
+      "path": "/etc/suricata/rules/9039-lab-validation.rules",
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "bytes": 741,
+      "path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    {
+      "bytes": 2998,
+      "path": "/etc/suricata/rules/9010-web-validation.rules",
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "bytes": 374,
+      "path": "/etc/suricata/rules/9020-auth-validation.rules",
+      "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+    }
+  ],
+  "ssh_clients_closed": true,
+  "ssh_close_errors": [],
+  "started_at_utc": "2026-11-25T16:59:20.817182+00:00",
+  "support2": [
+    {
+      "bytes": 3327,
+      "path": "/etc/suricata/classification.config",
+      "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    {
+      "bytes": 1701,
+      "path": "/etc/suricata/reference.config",
+      "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    }
+  ],
+  "synthetic": true,
+  "unit_invocation_id": "196a7ce9a8df4e63ac5c676d30ecd3e4",
+  "unit_name": "soc-auth-suri-20261126-05.service",
+  "unit_terminal": {
+    "ControlGroup": "",
+    "ExecMainStatus": "2",
+    "InvocationID": "196a7ce9a8df4e63ac5c676d30ecd3e4",
+    "LoadState": "loaded",
+    "MainPID": "0",
+    "Result": "exit-code",
+    "SubState": "failed"
+  },
+  "unstarted_case_count": 13,
+  "uploaded_child_sha256": "3dd8ae4016a7549962e0d2360fc17b02217dd0778b1c812948257369fc5067a1",
+  "uploaded_parent_sha256": "4810f5f235c148d84424f4eb86ad6f2a755f38f1e36f294c74c66de1080981c8"
+}

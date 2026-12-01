@@ -1,0 +1,1228 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/helper/{preflight/anchor,launch/fresh_admission,postflight,cleanup}",
+  "selected": {
+    "production": {
+      "native": {
+        "pid": 1312,
+        "ppid": 1,
+        "start_ticks": 1872,
+        "exe": "/usr/bin/suricata",
+        "real_uid": 110,
+        "effective_uid": 110,
+        "argv_sha256": "73eb5155ed7ddf4ff406f4f9e40dece2f5349abb0f831edb10d1b16297d6a087",
+        "cgroup_sha256": "8bb403c8d8314e2a57a6ede53c684e61224547a66a63be97a4f656695a3a226d",
+        "installed_binary_metadata": {
+          "observation": "OBSERVED",
+          "path": "/usr/bin/suricata",
+          "device": 64512,
+          "inode": 12739,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o755",
+          "nlink": 1,
+          "bytes": 11935312,
+          "mtime_ns": 1783452845000000000,
+          "ctime_ns": 1787576694014424004,
+          "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+        },
+        "service_units": [
+          "suricata.service"
+        ]
+      },
+      "service": {
+        "unit": "suricata.service",
+        "Type": "simple",
+        "MainPID": "1312",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "FragmentPath": "/usr/lib/systemd/system/suricata.service",
+        "UnitFileState": "enabled",
+        "Job": ""
+      }
+    },
+    "sources": [
+      {
+        "path": "/etc/suricata/suricata.yaml",
+        "device": 64512,
+        "inode": 527188,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o644",
+        "nlink": 1,
+        "bytes": 11361,
+        "mtime_ns": 1795514987542878017,
+        "ctime_ns": 1795514987544878066,
+        "sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020"
+      },
+      {
+        "path": "/usr/bin/suricata",
+        "device": 64512,
+        "inode": 12739,
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "nlink": 1,
+        "bytes": 11935312,
+        "mtime_ns": 1783452845000000000,
+        "ctime_ns": 1787576694014424004,
+        "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+      },
+      {
+        "path": "/var/lib/suricata/rules/suricata.rules",
+        "device": 64512,
+        "inode": 37160,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o644",
+        "nlink": 1,
+        "bytes": 45352269,
+        "mtime_ns": 1787623009370845167,
+        "ctime_ns": 1787623009371845099,
+        "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+      },
+      {
+        "path": "/etc/suricata/rules/9039-lab-validation.rules",
+        "device": 64512,
+        "inode": 527203,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o644",
+        "nlink": 1,
+        "bytes": 698,
+        "mtime_ns": 1795505158796989397,
+        "ctime_ns": 1795505158796989397,
+        "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+      },
+      {
+        "path": "/etc/suricata/rules/9000-recon-validation.rules",
+        "device": 64512,
+        "inode": 527174,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o644",
+        "nlink": 1,
+        "bytes": 741,
+        "mtime_ns": 1795514987538877919,
+        "ctime_ns": 1795514987538877919,
+        "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+      },
+      {
+        "path": "/etc/suricata/rules/9010-web-validation.rules",
+        "device": 64512,
+        "inode": 526022,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o644",
+        "nlink": 1,
+        "bytes": 2998,
+        "mtime_ns": 1795555743172374938,
+        "ctime_ns": 1795555743172374938,
+        "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+      },
+      {
+        "path": "/etc/suricata/rules/9020-auth-validation.rules",
+        "device": 64512,
+        "inode": 526150,
+        "uid": 0,
+        "gid": 110,
+        "mode": "0o644",
+        "nlink": 1,
+        "bytes": 374,
+        "mtime_ns": 1795555743298374205,
+        "ctime_ns": 1795555743298374205,
+        "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+      }
+    ],
+    "full_frozen_web": {
+      "result": "PASS",
+      "controller_sha256": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+      "state_sha256": "86c1297925c575cc53879b7997a728097dd32221b5cac44d137539b31b12596c",
+      "current": "online",
+      "phase": "finalized",
+      "armed": false,
+      "generation": 11,
+      "readonly_guard_command_count": 9,
+      "state_writes": 0
+    },
+    "windows": [
+      {
+        "window": "preflight",
+        "observed_at_utc": "2026-11-24T21:32:05.535607+00:00",
+        "socket": {
+          "path": "/run/suricata/suricata-command.socket",
+          "exists": true,
+          "metadata": {
+            "type": "socket",
+            "device": 25,
+            "inode": 2156,
+            "uid": 110,
+            "gid": 110,
+            "mode": "0o660",
+            "nlink": 1,
+            "bytes": 0,
+            "mtime_ns": 1795531306900425624,
+            "ctime_ns": 1795531306900425624
+          },
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795555925346882595,
+                "ctime_ns": 1795555925346882595
+              }
+            },
+            {
+              "path": "/run/suricata",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1220,
+                "uid": 110,
+                "gid": 110,
+                "mode": "0o750",
+                "nlink": 2,
+                "bytes": 60,
+                "mtime_ns": 1795531306900425624,
+                "ctime_ns": 1795531306900425624
+              }
+            }
+          ]
+        },
+        "pid_file": {
+          "path": "/run/suricata.pid",
+          "exists": true,
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795555925346882595,
+                "ctime_ns": 1795555925346882595
+              }
+            }
+          ],
+          "metadata": {
+            "type": "regular",
+            "device": 25,
+            "inode": 1912,
+            "uid": 0,
+            "gid": 0,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 5,
+            "mtime_ns": 1795531239653691169,
+            "ctime_ns": 1795531239653691169
+          },
+          "bytes": 5,
+          "sha256": "4ef426186a3a7877619140ab826697fd9e7cde85427c932ff22a6bfc56e21fcf"
+        },
+        "raw_observation_canonical_sha256": "e30504ae7621a8eda9ab423f32bdfb552915785640e160e10706e670e4b66641",
+        "named_projection_canonical_sha256": "3d824063fe95d49f42f6f9145da390c49b21f2f7d8d49aac262b99b95c841f0b",
+        "cache_canonical_sha256": "00ea38b4276041f96b22ded46661fa8595bed9f4d9337dae98a02abb3521db37"
+      },
+      {
+        "window": "launch",
+        "observed_at_utc": "2026-11-24T21:33:47.543596+00:00",
+        "socket": {
+          "path": "/run/suricata/suricata-command.socket",
+          "exists": true,
+          "metadata": {
+            "type": "socket",
+            "device": 25,
+            "inode": 2156,
+            "uid": 110,
+            "gid": 110,
+            "mode": "0o660",
+            "nlink": 1,
+            "bytes": 0,
+            "mtime_ns": 1795531306900425624,
+            "ctime_ns": 1795531306900425624
+          },
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795556027286824235,
+                "ctime_ns": 1795556027286824235
+              }
+            },
+            {
+              "path": "/run/suricata",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1220,
+                "uid": 110,
+                "gid": 110,
+                "mode": "0o750",
+                "nlink": 2,
+                "bytes": 60,
+                "mtime_ns": 1795531306900425624,
+                "ctime_ns": 1795531306900425624
+              }
+            }
+          ]
+        },
+        "pid_file": {
+          "path": "/run/suricata.pid",
+          "exists": true,
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795556027286824235,
+                "ctime_ns": 1795556027286824235
+              }
+            }
+          ],
+          "metadata": {
+            "type": "regular",
+            "device": 25,
+            "inode": 1912,
+            "uid": 0,
+            "gid": 0,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 5,
+            "mtime_ns": 1795531239653691169,
+            "ctime_ns": 1795531239653691169
+          },
+          "bytes": 5,
+          "sha256": "4ef426186a3a7877619140ab826697fd9e7cde85427c932ff22a6bfc56e21fcf"
+        },
+        "raw_observation_canonical_sha256": "f29c8cf0ad509fec7fe94cff1f0a3106f9a703d109eedc795a296299ea694f75",
+        "named_projection_canonical_sha256": "3d824063fe95d49f42f6f9145da390c49b21f2f7d8d49aac262b99b95c841f0b",
+        "cache_canonical_sha256": "00ea38b4276041f96b22ded46661fa8595bed9f4d9337dae98a02abb3521db37"
+      },
+      {
+        "window": "terminal",
+        "observed_at_utc": "2026-11-24T21:36:35.784222+00:00",
+        "socket": {
+          "path": "/run/suricata/suricata-command.socket",
+          "exists": true,
+          "metadata": {
+            "type": "socket",
+            "device": 25,
+            "inode": 2156,
+            "uid": 110,
+            "gid": 110,
+            "mode": "0o660",
+            "nlink": 1,
+            "bytes": 0,
+            "mtime_ns": 1795531306900425624,
+            "ctime_ns": 1795531306900425624
+          },
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795556195573936998,
+                "ctime_ns": 1795556195573936998
+              }
+            },
+            {
+              "path": "/run/suricata",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1220,
+                "uid": 110,
+                "gid": 110,
+                "mode": "0o750",
+                "nlink": 2,
+                "bytes": 60,
+                "mtime_ns": 1795531306900425624,
+                "ctime_ns": 1795531306900425624
+              }
+            }
+          ]
+        },
+        "pid_file": {
+          "path": "/run/suricata.pid",
+          "exists": true,
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795556195573936998,
+                "ctime_ns": 1795556195573936998
+              }
+            }
+          ],
+          "metadata": {
+            "type": "regular",
+            "device": 25,
+            "inode": 1912,
+            "uid": 0,
+            "gid": 0,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 5,
+            "mtime_ns": 1795531239653691169,
+            "ctime_ns": 1795531239653691169
+          },
+          "bytes": 5,
+          "sha256": "4ef426186a3a7877619140ab826697fd9e7cde85427c932ff22a6bfc56e21fcf"
+        },
+        "raw_observation_canonical_sha256": "7edeefea03c64d075f7941924b7afbb12b50a467c8571953ce636dc240a72ecd",
+        "named_projection_canonical_sha256": "3d824063fe95d49f42f6f9145da390c49b21f2f7d8d49aac262b99b95c841f0b",
+        "cache_canonical_sha256": "00ea38b4276041f96b22ded46661fa8595bed9f4d9337dae98a02abb3521db37"
+      },
+      {
+        "window": "postcleanup",
+        "observed_at_utc": "2026-11-24T21:38:41.920876+00:00",
+        "socket": {
+          "path": "/run/suricata/suricata-command.socket",
+          "exists": true,
+          "metadata": {
+            "type": "socket",
+            "device": 25,
+            "inode": 2156,
+            "uid": 110,
+            "gid": 110,
+            "mode": "0o660",
+            "nlink": 1,
+            "bytes": 0,
+            "mtime_ns": 1795531306900425624,
+            "ctime_ns": 1795531306900425624
+          },
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795556321731492195,
+                "ctime_ns": 1795556321731492195
+              }
+            },
+            {
+              "path": "/run/suricata",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1220,
+                "uid": 110,
+                "gid": 110,
+                "mode": "0o750",
+                "nlink": 2,
+                "bytes": 60,
+                "mtime_ns": 1795531306900425624,
+                "ctime_ns": 1795531306900425624
+              }
+            }
+          ]
+        },
+        "pid_file": {
+          "path": "/run/suricata.pid",
+          "exists": true,
+          "ancestor_metadata": [
+            {
+              "path": "/",
+              "metadata": {
+                "type": "directory",
+                "device": 64512,
+                "inode": 2,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 23,
+                "bytes": 4096,
+                "mtime_ns": 1790737284556297761,
+                "ctime_ns": 1790737284556297761
+              }
+            },
+            {
+              "path": "/run",
+              "metadata": {
+                "type": "directory",
+                "device": 25,
+                "inode": 1,
+                "uid": 0,
+                "gid": 0,
+                "mode": "0o755",
+                "nlink": 41,
+                "bytes": 1140,
+                "mtime_ns": 1795556321731492195,
+                "ctime_ns": 1795556321731492195
+              }
+            }
+          ],
+          "metadata": {
+            "type": "regular",
+            "device": 25,
+            "inode": 1912,
+            "uid": 0,
+            "gid": 0,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 5,
+            "mtime_ns": 1795531239653691169,
+            "ctime_ns": 1795531239653691169
+          },
+          "bytes": 5,
+          "sha256": "4ef426186a3a7877619140ab826697fd9e7cde85427c932ff22a6bfc56e21fcf"
+        },
+        "raw_observation_canonical_sha256": "1636ede819e77712602969310e42e965d183d12d019364410095cd2ec3f8133f",
+        "named_projection_canonical_sha256": "3d824063fe95d49f42f6f9145da390c49b21f2f7d8d49aac262b99b95c841f0b",
+        "cache_canonical_sha256": "00ea38b4276041f96b22ded46661fa8595bed9f4d9337dae98a02abb3521db37"
+      }
+    ],
+    "cache_selected": {
+      "path": "/var/lib/suricata/cache/sgh",
+      "exists": true,
+      "root_metadata": {
+        "type": "directory",
+        "device": 64512,
+        "inode": 12391,
+        "uid": 110,
+        "gid": 110,
+        "mode": "0o2750",
+        "nlink": 2,
+        "bytes": 57344,
+        "mtime_ns": 1795544813724007902,
+        "ctime_ns": 1795544813724007902
+      },
+      "ancestor_metadata": [
+        {
+          "path": "/",
+          "metadata": {
+            "type": "directory",
+            "device": 64512,
+            "inode": 2,
+            "uid": 0,
+            "gid": 0,
+            "mode": "0o755",
+            "nlink": 23,
+            "bytes": 4096,
+            "mtime_ns": 1790737284556297761,
+            "ctime_ns": 1790737284556297761
+          }
+        },
+        {
+          "path": "/var",
+          "metadata": {
+            "type": "directory",
+            "device": 64512,
+            "inode": 32770,
+            "uid": 0,
+            "gid": 0,
+            "mode": "0o755",
+            "nlink": 15,
+            "bytes": 4096,
+            "mtime_ns": 1795509957524905649,
+            "ctime_ns": 1795509957524905649
+          }
+        },
+        {
+          "path": "/var/lib",
+          "metadata": {
+            "type": "directory",
+            "device": 64512,
+            "inode": 37841,
+            "uid": 0,
+            "gid": 0,
+            "mode": "0o755",
+            "nlink": 94,
+            "bytes": 4096,
+            "mtime_ns": 1795542443934980509,
+            "ctime_ns": 1795542443934980509
+          }
+        },
+        {
+          "path": "/var/lib/suricata",
+          "metadata": {
+            "type": "directory",
+            "device": 64512,
+            "inode": 12942,
+            "uid": 110,
+            "gid": 110,
+            "mode": "0o2770",
+            "nlink": 5,
+            "bytes": 4096,
+            "mtime_ns": 1787623007652963148,
+            "ctime_ns": 1787623007652963148
+          }
+        },
+        {
+          "path": "/var/lib/suricata/cache",
+          "metadata": {
+            "type": "directory",
+            "device": 64512,
+            "inode": 12382,
+            "uid": 110,
+            "gid": 110,
+            "mode": "0o2750",
+            "nlink": 3,
+            "bytes": 4096,
+            "mtime_ns": 1787576706981831585,
+            "ctime_ns": 1787576706981831585
+          }
+        }
+      ],
+      "entry_count": 457,
+      "regular_file_count": 457,
+      "total_content_bytes": 129153512
+    },
+    "cache_full_entries_canonical_sha256": "32bd975b477f59ad7e1639a8e0798d45bbacddd494467d488949c557db68ab8b",
+    "terminal_checks": [
+      {
+        "observed_at_utc": "2026-11-24T21:36:35.784222+00:00",
+        "result": "PASS",
+        "scope": "TERMINAL_READONLY_FULL_SOURCE_PRODUCTION_AND_FROZEN_WEB_ANCHOR_JOIN_ONLY",
+        "handle": {
+          "run_id": "20261125-suri-predeploy-t-01",
+          "run_dir": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+          "unit_name": "soc-suri-predeploy-t-20261125-01.service",
+          "plan_sha256": "96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744",
+          "root_owned_intent": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01/intent.json",
+          "automatic_relaunch": false
+        },
+        "source_metadata_equal": true,
+        "full_frozen_web_guard_equal": true,
+        "production_identity_equal": true,
+        "production_SC_PID_cache_projected_metadata_equal": true,
+        "actual_stage_before": {
+          "result": "PASS",
+          "scope": "ACTUAL_EXISTING_STAGE_ARTIFACTS_AND_UNLOADED_NEW_TWO_RULE_RECEIPTS_ONLY",
+          "artifact_commitments": [
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/stage-complete.json",
+              "bytes": 26583,
+              "sha256": "d7faeea0f1196ecf766b11483eb03e8c67d0a56d695500fa12299cf3b04f18bf"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-1.json",
+              "bytes": 347,
+              "sha256": "19890f3c6d2bf554a16ea260dc0d36f0582d23ecd2fca6aeeff97f8fdf8c756e"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-2.json",
+              "bytes": 347,
+              "sha256": "2fb7f5e4a24f9dc1b8c6948acf83728a4b3f4d3dcb87fdf578e748098072e36c"
+            }
+          ],
+          "runtime_sources": [
+            {
+              "bytes": 2998,
+              "ctime_ns": 1795555743172374938,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526022,
+              "mode": "0o644",
+              "mtime_ns": 1795555743172374938,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049",
+              "type": "regular",
+              "uid": 0
+            },
+            {
+              "bytes": 374,
+              "ctime_ns": 1795555743298374205,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526150,
+              "mode": "0o644",
+              "mtime_ns": 1795555743298374205,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+              "type": "regular",
+              "uid": 0
+            }
+          ],
+          "production_yaml_replacement": 0,
+          "current_runtime_sources": [
+            {
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526022,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 2998,
+              "mtime_ns": 1795555743172374938,
+              "ctime_ns": 1795555743172374938,
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+            },
+            {
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526150,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 374,
+              "mtime_ns": 1795555743298374205,
+              "ctime_ns": 1795555743298374205,
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+            }
+          ]
+        },
+        "actual_stage_after": {
+          "result": "PASS",
+          "scope": "ACTUAL_EXISTING_STAGE_ARTIFACTS_AND_UNLOADED_NEW_TWO_RULE_RECEIPTS_ONLY",
+          "artifact_commitments": [
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/stage-complete.json",
+              "bytes": 26583,
+              "sha256": "d7faeea0f1196ecf766b11483eb03e8c67d0a56d695500fa12299cf3b04f18bf"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-1.json",
+              "bytes": 347,
+              "sha256": "19890f3c6d2bf554a16ea260dc0d36f0582d23ecd2fca6aeeff97f8fdf8c756e"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-2.json",
+              "bytes": 347,
+              "sha256": "2fb7f5e4a24f9dc1b8c6948acf83728a4b3f4d3dcb87fdf578e748098072e36c"
+            }
+          ],
+          "runtime_sources": [
+            {
+              "bytes": 2998,
+              "ctime_ns": 1795555743172374938,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526022,
+              "mode": "0o644",
+              "mtime_ns": 1795555743172374938,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049",
+              "type": "regular",
+              "uid": 0
+            },
+            {
+              "bytes": 374,
+              "ctime_ns": 1795555743298374205,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526150,
+              "mode": "0o644",
+              "mtime_ns": 1795555743298374205,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+              "type": "regular",
+              "uid": 0
+            }
+          ],
+          "production_yaml_replacement": 0,
+          "current_runtime_sources": [
+            {
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526022,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 2998,
+              "mtime_ns": 1795555743172374938,
+              "ctime_ns": 1795555743172374938,
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+            },
+            {
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526150,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 374,
+              "mtime_ns": 1795555743298374205,
+              "ctime_ns": 1795555743298374205,
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+            }
+          ]
+        },
+        "actual_stage_commitment_equal": true,
+        "production_files_cross_window_comparison": "Exact raw metadata except the named run-ancestor timestamps; raw observations retained",
+        "cross_window_anchor_policy": {
+          "policy_id": "EXACT_RUN_ANCESTOR_TIMESTAMPS_ONLY_V1",
+          "scope": "CROSS_WINDOW_ONLY",
+          "containers": [
+            "production_files.socket.ancestor_metadata",
+            "production_files.pid_file.ancestor_metadata"
+          ],
+          "exact_ancestor_path": "/run",
+          "excluded_metadata_fields": [
+            "mtime_ns",
+            "ctime_ns"
+          ],
+          "in_window_comparison": "FULL_RAW_EQUALITY",
+          "raw_snapshots_preserved": true,
+          "all_other_ancestor_and_target_metadata": "EXACT_UNCHANGED"
+        },
+        "native_offline_validation": "PASS",
+        "live_rule_deployment_detection_or_global_acceptance": "NOT VERIFIED; no live change performed"
+      },
+      {
+        "observed_at_utc": "2026-11-24T21:38:41.920876+00:00",
+        "result": "PASS",
+        "scope": "TERMINAL_READONLY_FULL_SOURCE_PRODUCTION_AND_FROZEN_WEB_ANCHOR_JOIN_ONLY",
+        "handle": {
+          "run_id": "20261125-suri-predeploy-t-01",
+          "run_dir": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+          "unit_name": "soc-suri-predeploy-t-20261125-01.service",
+          "plan_sha256": "96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744",
+          "root_owned_intent": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01/intent.json",
+          "automatic_relaunch": false
+        },
+        "source_metadata_equal": true,
+        "full_frozen_web_guard_equal": true,
+        "production_identity_equal": true,
+        "production_SC_PID_cache_projected_metadata_equal": true,
+        "actual_stage_before": {
+          "result": "PASS",
+          "scope": "ACTUAL_EXISTING_STAGE_ARTIFACTS_AND_UNLOADED_NEW_TWO_RULE_RECEIPTS_ONLY",
+          "artifact_commitments": [
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/stage-complete.json",
+              "bytes": 26583,
+              "sha256": "d7faeea0f1196ecf766b11483eb03e8c67d0a56d695500fa12299cf3b04f18bf"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-1.json",
+              "bytes": 347,
+              "sha256": "19890f3c6d2bf554a16ea260dc0d36f0582d23ecd2fca6aeeff97f8fdf8c756e"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-2.json",
+              "bytes": 347,
+              "sha256": "2fb7f5e4a24f9dc1b8c6948acf83728a4b3f4d3dcb87fdf578e748098072e36c"
+            }
+          ],
+          "runtime_sources": [
+            {
+              "bytes": 2998,
+              "ctime_ns": 1795555743172374938,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526022,
+              "mode": "0o644",
+              "mtime_ns": 1795555743172374938,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049",
+              "type": "regular",
+              "uid": 0
+            },
+            {
+              "bytes": 374,
+              "ctime_ns": 1795555743298374205,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526150,
+              "mode": "0o644",
+              "mtime_ns": 1795555743298374205,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+              "type": "regular",
+              "uid": 0
+            }
+          ],
+          "production_yaml_replacement": 0,
+          "current_runtime_sources": [
+            {
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526022,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 2998,
+              "mtime_ns": 1795555743172374938,
+              "ctime_ns": 1795555743172374938,
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+            },
+            {
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526150,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 374,
+              "mtime_ns": 1795555743298374205,
+              "ctime_ns": 1795555743298374205,
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+            }
+          ]
+        },
+        "actual_stage_after": {
+          "result": "PASS",
+          "scope": "ACTUAL_EXISTING_STAGE_ARTIFACTS_AND_UNLOADED_NEW_TWO_RULE_RECEIPTS_ONLY",
+          "artifact_commitments": [
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/stage-complete.json",
+              "bytes": 26583,
+              "sha256": "d7faeea0f1196ecf766b11483eb03e8c67d0a56d695500fa12299cf3b04f18bf"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-1.json",
+              "bytes": 347,
+              "sha256": "19890f3c6d2bf554a16ea260dc0d36f0582d23ecd2fca6aeeff97f8fdf8c756e"
+            },
+            {
+              "path": "/var/lib/soc-lab-web-auth/20261125-suri-stage-01/runtime-receipt-2.json",
+              "bytes": 347,
+              "sha256": "2fb7f5e4a24f9dc1b8c6948acf83728a4b3f4d3dcb87fdf578e748098072e36c"
+            }
+          ],
+          "runtime_sources": [
+            {
+              "bytes": 2998,
+              "ctime_ns": 1795555743172374938,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526022,
+              "mode": "0o644",
+              "mtime_ns": 1795555743172374938,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049",
+              "type": "regular",
+              "uid": 0
+            },
+            {
+              "bytes": 374,
+              "ctime_ns": 1795555743298374205,
+              "device": 64512,
+              "gid": 110,
+              "inode": 526150,
+              "mode": "0o644",
+              "mtime_ns": 1795555743298374205,
+              "nlink": 1,
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+              "type": "regular",
+              "uid": 0
+            }
+          ],
+          "production_yaml_replacement": 0,
+          "current_runtime_sources": [
+            {
+              "path": "/etc/suricata/rules/9010-web-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526022,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 2998,
+              "mtime_ns": 1795555743172374938,
+              "ctime_ns": 1795555743172374938,
+              "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+            },
+            {
+              "path": "/etc/suricata/rules/9020-auth-validation.rules",
+              "type": "regular",
+              "device": 64512,
+              "inode": 526150,
+              "uid": 0,
+              "gid": 110,
+              "mode": "0o644",
+              "nlink": 1,
+              "bytes": 374,
+              "mtime_ns": 1795555743298374205,
+              "ctime_ns": 1795555743298374205,
+              "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+            }
+          ]
+        },
+        "actual_stage_commitment_equal": true,
+        "production_files_cross_window_comparison": "Exact raw metadata except the named run-ancestor timestamps; raw observations retained",
+        "cross_window_anchor_policy": {
+          "policy_id": "EXACT_RUN_ANCESTOR_TIMESTAMPS_ONLY_V1",
+          "scope": "CROSS_WINDOW_ONLY",
+          "containers": [
+            "production_files.socket.ancestor_metadata",
+            "production_files.pid_file.ancestor_metadata"
+          ],
+          "exact_ancestor_path": "/run",
+          "excluded_metadata_fields": [
+            "mtime_ns",
+            "ctime_ns"
+          ],
+          "in_window_comparison": "FULL_RAW_EQUALITY",
+          "raw_snapshots_preserved": true,
+          "all_other_ancestor_and_target_metadata": "EXACT_UNCHANGED"
+        },
+        "native_offline_validation": "PASS",
+        "live_rule_deployment_detection_or_global_acceptance": "NOT VERIFIED; no live change performed"
+      }
+    ],
+    "cleanup": {
+      "result": "PASS",
+      "scope": "EXACT_TERMINATED_OWNED_UNIT_CLEANUP_ONLY_FILES_PRESERVED",
+      "handle": {
+        "run_id": "20261125-suri-predeploy-t-01",
+        "run_dir": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+        "unit_name": "soc-suri-predeploy-t-20261125-01.service",
+        "plan_sha256": "96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744",
+        "root_owned_intent": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01/intent.json",
+        "automatic_relaunch": false
+      },
+      "before_unit": {
+        "Type": "exec",
+        "TimeoutStopUSec": "10s",
+        "RuntimeMaxUSec": "3min",
+        "RemainAfterExit": "yes",
+        "MainPID": "0",
+        "Result": "success",
+        "OOMPolicy": "stop",
+        "ExecMainPID": "21818",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -B /var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01/job.py --run-dir /var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01 --plan-sha256 96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744 --self-sha256 dfd492eb24c5844963bc4bc0898161a0d4b298b324d7c6fdc39cac5a0cf0f4c4 ; ignore_errors=no ; start_time=[Tue 2026-11-24 21:33:59 UTC] ; stop_time=[Tue 2026-11-24 21:35:08 UTC] ; pid=21818 ; code=exited ; status=0 }",
+        "ControlGroup": "",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryAccounting": "yes",
+        "MemoryHigh": "939524096",
+        "MemoryMax": "1073741824",
+        "MemorySwapMax": "0",
+        "TasksMax": "64",
+        "UMask": "0077",
+        "LimitCPU": "120",
+        "LimitCPUSoft": "120",
+        "LimitFSIZE": "8388608",
+        "LimitCORE": "0",
+        "StandardOutput": "append",
+        "StandardError": "append",
+        "User": "root",
+        "Group": "root",
+        "ReadWritePaths": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+        "ProtectSystem": "strict",
+        "NoNewPrivileges": "yes",
+        "KillMode": "control-group",
+        "Description": "SOC-LAB-SURI-PREDEPLOY-T:96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "Transient": "yes",
+        "InvocationID": "f1476d34697541eb967379ff2a3f0940"
+      },
+      "after_unit": {
+        "Type": "",
+        "TimeoutStopUSec": "1min 30s",
+        "RuntimeMaxUSec": "infinity",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "success",
+        "OOMPolicy": "",
+        "ExecMainPID": "0",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "CPUQuotaPerSecUSec": "infinity",
+        "MemoryAccounting": "yes",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemorySwapMax": "infinity",
+        "TasksMax": "4535",
+        "UMask": "0022",
+        "LimitCPU": "infinity",
+        "LimitCPUSoft": "infinity",
+        "LimitFSIZE": "infinity",
+        "LimitCORE": "infinity",
+        "StandardOutput": "inherit",
+        "StandardError": "inherit",
+        "User": "",
+        "Group": "",
+        "ReadWritePaths": "",
+        "ProtectSystem": "no",
+        "NoNewPrivileges": "no",
+        "KillMode": "control-group",
+        "Description": "soc-suri-predeploy-t-20261125-01.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Transient": "no",
+        "InvocationID": ""
+      },
+      "production_service_actions": 0,
+      "artifact_files_deleted": 0,
+      "at_utc": "2026-11-24T21:38:19.665655+00:00"
+    }
+  },
+  "result": "PASS",
+  "scope": "PROTECTED7_SOURCE_PRIMARY_IDENTITY_FULL_WEB_AND_SELECTED_SC_PID_CACHE_OBSERVED_WINDOWS_ONLY",
+  "no_claim": "Earlier cache effects remain NOT VERIFIED; not an all-time filesystem syscall proof"
+}

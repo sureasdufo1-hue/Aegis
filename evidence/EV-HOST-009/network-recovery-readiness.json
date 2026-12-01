@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-009",
+  "artifact": "network-recovery-readiness",
+  "scope": "Current preservation of four existing network source/copy pairs plus retained registry export and manifest digests only",
+  "data_provenance": "RUNTIME_READONLY_FILE_HASHES",
+  "requirement": "Parent-delegated read-only recheck of EV-HOST-005 network recovery materials; AGENTS.md 9/16/17/18/28",
+  "design": "Approved Hyper-V topology, CIDRs, passive sensor and pinned technology baseline unchanged",
+  "implementation_phase": "Native Apply execution-path observation segment; independent file-readiness check only",
+  "test": "Four source/copy length/SHA-256 comparisons and two retained-file SHA-256 comparisons",
+  "scenario": "Verify retained network recovery materials without modifying the blocked GUI or any configuration",
+  "started_at": "2026-11-23T22:30:00.851884+09:00",
+  "completed_at": "2026-11-23T22:30:00.854920+09:00",
+  "component": "VMnet10 retained network configuration files, exact registry export, manifest",
+  "expected": "Existing files match the prior recorded lengths/digests, with no configuration writes",
+  "actual": {
+    "checks": 6,
+    "passed": 6,
+    "failed": 0,
+    "blocked": 0
+  },
+  "result": "PASS",
+  "file_preservation_result": "PASS",
+  "restore_result": "BLOCKED",
+  "import_result": "BLOCKED",
+  "undo_result": "BLOCKED",
+  "pcap": "Not applicable; no packet generation or capture",
+  "rule": "Not applicable; no firewall/detection changes",
+  "incident": "Not applicable",
+  "attack_mapping": "Not applicable",
+  "backup_directory": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config",
+  "checks": [
+    {
+      "check": "existing source/copy length and SHA-256",
+      "source": "C:\\ProgramData\\VMware\\netmap.conf",
+      "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\netmap.conf",
+      "expected_bytes": 1207,
+      "expected_sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+      "result": "PASS",
+      "source_bytes_before": 1207,
+      "source_bytes_after": 1207,
+      "copy_bytes": 1207,
+      "source_sha256_before": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+      "source_sha256_after": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+      "copy_sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254"
+    },
+    {
+      "check": "existing source/copy length and SHA-256",
+      "source": "C:\\ProgramData\\VMware\\vmnetdhcp.conf",
+      "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnetdhcp.conf",
+      "expected_bytes": 1739,
+      "expected_sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+      "result": "PASS",
+      "source_bytes_before": 1739,
+      "source_bytes_after": 1739,
+      "copy_bytes": 1739,
+      "source_sha256_before": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+      "source_sha256_after": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+      "copy_sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b"
+    },
+    {
+      "check": "existing source/copy length and SHA-256",
+      "source": "C:\\ProgramData\\VMware\\vmnetnat.conf",
+      "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnetnat.conf",
+      "expected_bytes": 2826,
+      "expected_sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+      "result": "PASS",
+      "source_bytes_before": 2826,
+      "source_bytes_after": 2826,
+      "copy_bytes": 2826,
+      "source_sha256_before": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+      "source_sha256_after": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+      "copy_sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541"
+    },
+    {
+      "check": "existing source/copy length and SHA-256",
+      "source": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\wp04-recovery-2026-11-23\\vmnet10\\network-impact-raw.json",
+      "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\network-impact-raw.json",
+      "expected_bytes": 27162,
+      "expected_sha256": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+      "result": "PASS",
+      "source_bytes_before": 27162,
+      "source_bytes_after": 27162,
+      "copy_bytes": 27162,
+      "source_sha256_before": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+      "source_sha256_after": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+      "copy_sha256": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8"
+    },
+    {
+      "check": "existing registry_export SHA-256",
+      "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10.reg",
+      "expected_sha256": "c62c3e81d64888425d45e01bb50b630ff91a3f3b12bad859e782ec2d57e69a2c",
+      "result": "PASS",
+      "sha256": "c62c3e81d64888425d45e01bb50b630ff91a3f3b12bad859e782ec2d57e69a2c",
+      "bytes": 752
+    },
+    {
+      "check": "existing manifest SHA-256",
+      "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10-recovery-manifest.json",
+      "expected_sha256": "e30bb8310296e59cbfc987297b7bbed5b51fd1595bc5882fe42223c71e48e446",
+      "result": "PASS",
+      "sha256": "e30bb8310296e59cbfc987297b7bbed5b51fd1595bc5882fe42223c71e48e446",
+      "bytes": 3316
+    }
+  ],
+  "source_reference": {
+    "path": "evidence/EV-HOST-005/vmnet10-recovery-copy.json",
+    "sha256": "01145c1676accc664b3817486b132ac7558e08a9d886ce8998af990b21262b2a"
+  },
+  "raw_evidence": {
+    "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/recovery/network-recovery-readonly-20261123T223000851884.json",
+    "sha256": "58cc68861643a1ab4f46932f1d804a70072e10913f8aeb71a61d88c74bace436",
+    "git_ignored": true
+  },
+  "verifier": {
+    "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/recovery/check_network_recovery_readonly.py",
+    "sha256": "47849c52ea4c2a8f468c1c97dce7dc3461eaad7bdaa33ae61c1fd03a41d7eb88",
+    "method_reference": "runtime/wp04-editor-precheck-2026-11-23/build_editor_evidence.py existing retained-network-backup hash section"
+  },
+  "source_configuration_changes": [],
+  "new_backup_writes": [],
+  "gui_actions": [],
+  "provider_queries": [],
+  "excluded_checks": [
+    "32 VM source/copy files",
+    "Source/backup ACL enumeration",
+    "VHD chain usability",
+    "Current registry content",
+    "Actual import/restore/undo",
+    "VM runtime/boot",
+    "Packet visibility"
+  ],
+  "limits": "PASS is preservation of the six checked network-file references only. This is not a restore/import/undo or GUI/host-readiness PASS. Existing backup remains on I: on the same physical Disk0 as C:; no independent disaster-recovery claim.",
+  "git": {
+    "branch": "main",
+    "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit_created": false
+  }
+}

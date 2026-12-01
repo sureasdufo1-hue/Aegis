@@ -1,0 +1,22 @@
+{
+  "scope": "V6_ACTUAL_NATIVE_COMPLETION_WITH_INDEPENDENT_CONTENT_FAIL",
+  "mechanical_generation": "PASS",
+  "independent_content_quality": "FAIL",
+  "original_file_sha256": "eefba5abb4efa79b080aa9238061fbaa4659f2f869cb4d9cd3085fa69fed1ce3",
+  "raw_output_sha256": "7d8e7d55468d936f82f36cc505d2ec8ab942291d9b44c9d64507037bbcfe6328",
+  "projection": "Unchanged selected decoded native fields. Context token IDs and private paths omitted; not HTTP wire bytes.",
+  "native_observation": {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "created_at": "2026-11-27T00:43:15.1065492Z",
+    "response": "{\n  \"summary\": {\n    \"text\": \"제공된 보존 대응 사례는 버전 1.2.6의 minimist 패키지에서 GHSA-xvch-5gv4-984h 사례와 CVE-2021-44906 취약점 식별자를 포함한다. OpenVEX 문서는 CVE-2021-44906만을 언급한다.\",\n    \"evidence_refs\": [\"A1\", \"A2\"]\n  },\n  \"comparison_question\": {\n    \"question\": \"보존 대응 사례와 OpenVEX 문서의 관측을 비교해보세요. 이 두 자료는 각각 어떤 취약점 식별자를 포함하고 있습니까?\",\n    \"reason\": \"보존 대응 사례는 두 취약점 식별자를 포함하지만, OpenVEX 문서는 하나만 언급한다.\",\n    \"evidence_refs\": [\"A1\",\"A2\"]\n  },\n  \"evidence_question\": {\n    \"question\": \"현재 배포 상태를 확인하기 위해 어떤 기록을 확인해야 하나요? 현재 배포 상태는 어떻게 확인할 수 있습니까?\",\n    \"reason\": \"현재 배포 상태는 원문/PCAP를 확인해야 하지만, 이 정보는 제공되지 않았습니다.\",\n    \"evidence_refs\": [\"A1\", \"A2\"]\n  },\n  \"unknowns\": [\n    \"SOC 사례와 취약점 평가 결과는 미제공 자료로, 현재 배포 상태를 확인하는데 필요한 정보가 없습니다.\"\n  ]\n}",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 346,
+    "prompt_eval_count": 1571,
+    "prompt_eval_cached_count": 0,
+    "eval_duration": 71490748000,
+    "prompt_eval_duration": 61055991000,
+    "total_duration": 203979105500,
+    "load_duration": 71180054000
+  }
+}

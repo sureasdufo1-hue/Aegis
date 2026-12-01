@@ -1,0 +1,2648 @@
+{
+  "publication_mode": "SELECTED_ORIGINAL_FIELDS_NEW_JSON_BYTES_NOT_EXACT_HOST_OR_GUEST_FILE",
+  "source_json_pointer": "/helper/status/native_result",
+  "selected": {
+    "automatic_retry_fallback_or_restart": false,
+    "data_provenance": "RUNTIME",
+    "ended_at_utc": "2026-11-24T17:48:05.374883+00:00",
+    "error_type": "RuntimeError",
+    "global_gates": "BLOCKED",
+    "go_unit_properties_sha256": "e5be7f2b9eed9ec97d397b51eb50cd817b0eb7855ad0ad09debe44d32cdfc1ad",
+    "hardcap_before": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-suri-fullt-20261125-fullt-01.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "inputs_before": {
+      "duplicate_source_sids": 0,
+      "native_loaded_count": "NOT VERIFIED by source inventory alone",
+      "production_sources": [
+        {
+          "bytes": 11361,
+          "ctime_ns": 1795514987544878066,
+          "device": 64512,
+          "gid": 110,
+          "inode": 527188,
+          "mode": "0o644",
+          "mtime_ns": 1795514987542878017,
+          "nlink": 1,
+          "path": "/etc/suricata/suricata.yaml",
+          "sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+          "uid": 0
+        },
+        {
+          "bytes": 11935312,
+          "ctime_ns": 1787576694014424004,
+          "device": 64512,
+          "gid": 0,
+          "inode": 12739,
+          "mode": "0o755",
+          "mtime_ns": 1783452845000000000,
+          "nlink": 1,
+          "path": "/usr/bin/suricata",
+          "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+          "uid": 0
+        },
+        {
+          "bytes": 45352269,
+          "ctime_ns": 1787623009371845099,
+          "device": 64512,
+          "gid": 110,
+          "inode": 37160,
+          "mode": "0o644",
+          "mtime_ns": 1787623009370845167,
+          "nlink": 1,
+          "path": "/var/lib/suricata/rules/suricata.rules",
+          "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5",
+          "uid": 0
+        },
+        {
+          "bytes": 698,
+          "ctime_ns": 1795505158796989397,
+          "device": 64512,
+          "gid": 110,
+          "inode": 527203,
+          "mode": "0o644",
+          "mtime_ns": 1795505158796989397,
+          "nlink": 1,
+          "path": "/etc/suricata/rules/9039-lab-validation.rules",
+          "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+          "uid": 0
+        },
+        {
+          "bytes": 741,
+          "ctime_ns": 1795514987538877919,
+          "device": 64512,
+          "gid": 110,
+          "inode": 527174,
+          "mode": "0o644",
+          "mtime_ns": 1795514987538877919,
+          "nlink": 1,
+          "path": "/etc/suricata/rules/9000-recon-validation.rules",
+          "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+          "uid": 0
+        }
+      ],
+      "source_sid_count": 52595,
+      "stage_sources": [
+        {
+          "bytes": 11506,
+          "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/stage-full.yaml",
+          "sha256": "80734777db088533d354c0cbdc2146d374c5b32b3e8ab1e19098cfbb2d74d756"
+        },
+        {
+          "bytes": 417,
+          "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/9010-web-validation.rules",
+          "sha256": "898445ebca5a99d14e35b572b389dfa8103862070d611480f7af496ce7934beb"
+        },
+        {
+          "bytes": 374,
+          "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/9020-auth-validation.rules",
+          "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+        }
+      ],
+      "whole_rule_file_count": 5
+    },
+    "invocation_id": "3b939c60e18640ffa49a878ef0a97a13",
+    "job_handle": {
+      "argv_sha256": "04ceb3e78da9422bf92bba56320e33cd4ce730dd227819cb6c69aebd2fb2df2c",
+      "cgroup": "0::/system.slice/soc-suri-fullt-20261125-fullt-01.service\n",
+      "cgroup_path": "/sys/fs/cgroup/system.slice/soc-suri-fullt-20261125-fullt-01.service",
+      "cgroup_sha256": "0a29b27820f840d64dbb5bfbd217a4bf3cc43a2c3ca609debffefb0067ff1d89",
+      "exe": "/usr/bin/python3.12",
+      "invocation_id": "3b939c60e18640ffa49a878ef0a97a13",
+      "pid": 9263,
+      "ppid": 1,
+      "start_ticks": 1122455
+    },
+    "limits": {
+      "bad_resource_consecutive_samples": 2,
+      "child_term_grace_seconds": 5,
+      "combined_output_max": 8388608,
+      "cpu_seconds": 120,
+      "file_output_max": 8388608,
+      "memory_high": 939524096,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "psi_full_avg10_max": "1.00",
+      "ready_wait_seconds": 60,
+      "reserve_bytes": 1073741824,
+      "runtime_seconds": 180,
+      "tasks_max": 64
+    },
+    "native_commands": [
+      {
+        "argv": [
+          "/usr/bin/suricata",
+          "-V"
+        ],
+        "ended_at_utc": "2026-11-24T17:47:26.862110+00:00",
+        "ended_monotonic": 11227.427730703,
+        "exit_code": 0,
+        "native_handle": {
+          "argv_sha256": "2d912ecf8ddae5608020cf50b9f7e4500deef465a9cf0462c0ddfd9688c2d361",
+          "cgroup": "0::/system.slice/soc-suri-fullt-20261125-fullt-01.service\n",
+          "cgroup_sha256": "0a29b27820f840d64dbb5bfbd217a4bf3cc43a2c3ca609debffefb0067ff1d89",
+          "exe": "/usr/bin/suricata",
+          "pid": 9280,
+          "ppid": 9263,
+          "start_ticks": 1122641
+        },
+        "pid": 9280,
+        "started_at_utc": "2026-11-24T17:47:25.854155+00:00",
+        "started_monotonic": 11226.419742856,
+        "tag": "version"
+      },
+      {
+        "argv": [
+          "/usr/bin/suricata",
+          "-T",
+          "--init-errors-fatal",
+          "-v",
+          "-c",
+          "/var/lib/soc-lab-web-auth/20261125-fullt-01/stage-full.yaml",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-logs"
+        ],
+        "ended_at_utc": "2026-11-24T17:48:05.372602+00:00",
+        "ended_monotonic": 11265.938165153,
+        "exit_code": 1,
+        "native_handle": {
+          "argv_sha256": "671aff0304138b5136896ca5e9a41f71cc98fd26adde5b1594fe78427008e10f",
+          "cgroup": "0::/system.slice/soc-suri-fullt-20261125-fullt-01.service\n",
+          "cgroup_sha256": "0a29b27820f840d64dbb5bfbd217a4bf3cc43a2c3ca609debffefb0067ff1d89",
+          "exe": "/usr/bin/suricata",
+          "pid": 9281,
+          "ppid": 9263,
+          "start_ticks": 1122743
+        },
+        "pid": 9281,
+        "started_at_utc": "2026-11-24T17:47:26.867166+00:00",
+        "started_monotonic": 11227.432766397,
+        "tag": "T"
+      }
+    ],
+    "outputs": [
+      {
+        "bytes": 0,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/job.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/job.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 39,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-version.stdout",
+        "sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1"
+      },
+      {
+        "bytes": 0,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 652,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-T.stdout",
+        "sha256": "b13bde851b9da5a2eaf82ee7d0defcd25a42e627c436b1952984722f0213a946"
+      },
+      {
+        "bytes": 708,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-T.stderr",
+        "sha256": "84432d7d3d8477a45a2c1834a99cd0ae7e42c13707faf9c4086746c7893a8ea9"
+      },
+      {
+        "bytes": 1919,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-logs/suricata.log",
+        "sha256": "8505c39477916ba755ebb1c5a1098882da1c962f9eecc304ee1861b90ba33992"
+      },
+      {
+        "bytes": 0,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-logs/stats.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-logs/eve.json",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "/var/lib/soc-lab-web-auth/20261125-fullt-01/native-logs/fast.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "plan_sha256": "ff0a41c7bb63a1362aa0728140c80ae47b825383d50a7a474f1f304a1d3cd469",
+    "production_after": null,
+    "production_before": {
+      "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+      "native": {
+        "argv_sha256": "73eb5155ed7ddf4ff406f4f9e40dece2f5349abb0f831edb10d1b16297d6a087",
+        "cgroup_sha256": "8bb403c8d8314e2a57a6ede53c684e61224547a66a63be97a4f656695a3a226d",
+        "effective_uid": 110,
+        "exe": "/usr/bin/suricata",
+        "installed_binary_metadata": {
+          "bytes": 11935312,
+          "ctime_ns": 1787576694014424004,
+          "device": 64512,
+          "gid": 0,
+          "inode": 12739,
+          "mode": "0o755",
+          "mtime_ns": 1783452845000000000,
+          "nlink": 1,
+          "observation": "OBSERVED",
+          "path": "/usr/bin/suricata",
+          "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+          "uid": 0
+        },
+        "pid": 1312,
+        "ppid": 1,
+        "real_uid": 110,
+        "service_units": [
+          "suricata.service"
+        ],
+        "start_ticks": 1872
+      },
+      "unit": {
+        "ActiveState": "active",
+        "FragmentPath": "/usr/lib/systemd/system/suricata.service",
+        "Job": "",
+        "LoadState": "loaded",
+        "MainPID": "1312",
+        "SubState": "running",
+        "Type": "simple",
+        "UnitFileState": "enabled",
+        "unit": "suricata.service"
+      }
+    },
+    "production_service_config_rule_network_or_account_changes": 0,
+    "ready_sha256": "410cbef91da0043d6a5b353e7e97d77dcaf7b84349778ed5df83fec34a4ed6b4",
+    "reason": "NATIVE_COMMAND_NONZERO_EXIT",
+    "resource_samples": [
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700728832,
+          "MemAvailable_bytes": 2227011584,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178757632,
+          "Shmem_bytes": 13979648,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:24.811657+00:00",
+        "owned_cgroup": {
+          "memory.current": 66682880,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 124948480,
+          "memory.swap.current": 0,
+          "pids.current": 1
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 15634432,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 540640256,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "bad3811a05e2d010ce765a9fd29b096d8e237ef27a3549031aefb2935bde4922"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700757504,
+          "MemAvailable_bytes": 2249089024,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178761728,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:25.860703+00:00",
+        "owned_cgroup": {
+          "memory.current": 67411968,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 124948480,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 15331328,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 540466176,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "15fdcefb0121280124da3ec3f88bf5113d75c67f9d467873e7776c53589348aa"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700761600,
+          "MemAvailable_bytes": 2249093120,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178761728,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:26.882090+00:00",
+        "owned_cgroup": {
+          "memory.current": 67854336,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 124948480,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 15265792,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 540431360,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "b39f0d6227889a3fbd471c1835dcda47197652a22eb50889bfee21b3350633b5"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700769792,
+          "MemAvailable_bytes": 2232614912,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178778112,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:27.903101+00:00",
+        "owned_cgroup": {
+          "memory.current": 106295296,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 124948480,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535625728,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "6ecde81d95cf41adf714b2b510591800961a02377ca96b44f0d718f967cf8e28"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700769792,
+          "MemAvailable_bytes": 2224373760,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178794496,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:28.913260+00:00",
+        "owned_cgroup": {
+          "memory.current": 114159616,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 124948480,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535625728,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "6ecde81d95cf41adf714b2b510591800961a02377ca96b44f0d718f967cf8e28"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700769792,
+          "MemAvailable_bytes": 2216116224,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178794496,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:29.926757+00:00",
+        "owned_cgroup": {
+          "memory.current": 121499648,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 124948480,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535625728,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "6ecde81d95cf41adf714b2b510591800961a02377ca96b44f0d718f967cf8e28"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700769792,
+          "MemAvailable_bytes": 2216116224,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178794496,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:30.940712+00:00",
+        "owned_cgroup": {
+          "memory.current": 128315392,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 128315392,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535625728,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "6ecde81d95cf41adf714b2b510591800961a02377ca96b44f0d718f967cf8e28"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700769792,
+          "MemAvailable_bytes": 2220273664,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178794496,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:31.959891+00:00",
+        "owned_cgroup": {
+          "memory.current": 137752576,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 137752576,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535625728,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "6ecde81d95cf41adf714b2b510591800961a02377ca96b44f0d718f967cf8e28"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700786176,
+          "MemAvailable_bytes": 2209525760,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178794496,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:32.969184+00:00",
+        "owned_cgroup": {
+          "memory.current": 148238336,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 148238336,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535625728,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "6ecde81d95cf41adf714b2b510591800961a02377ca96b44f0d718f967cf8e28"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700786176,
+          "MemAvailable_bytes": 2206302208,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178794496,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:33.977478+00:00",
+        "owned_cgroup": {
+          "memory.current": 155840512,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 155840512,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535625728,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "6ecde81d95cf41adf714b2b510591800961a02377ca96b44f0d718f967cf8e28"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700786176,
+          "MemAvailable_bytes": 2203451392,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178794496,
+          "Shmem_bytes": 13971456,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:35.048597+00:00",
+        "owned_cgroup": {
+          "memory.current": 163172352,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 163176448,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535630848,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "76cb7a4fedd8efe5a9318d24ba3497bf8af2c33bb8cf140cb5f3ee6d8c44e934"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700659200,
+          "MemAvailable_bytes": 2243702784,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:36.061701+00:00",
+        "owned_cgroup": {
+          "memory.current": 176300032,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 176304128,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700659200,
+          "MemAvailable_bytes": 2227703808,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:37.070606+00:00",
+        "owned_cgroup": {
+          "memory.current": 189399040,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 189399040,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700651008,
+          "MemAvailable_bytes": 2211446784,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:38.080675+00:00",
+        "owned_cgroup": {
+          "memory.current": 204562432,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 204562432,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700659200,
+          "MemAvailable_bytes": 2199330816,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178708480,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:39.098890+00:00",
+        "owned_cgroup": {
+          "memory.current": 213655552,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 213655552,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700659200,
+          "MemAvailable_bytes": 2191585280,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:40.111592+00:00",
+        "owned_cgroup": {
+          "memory.current": 220733440,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 220733440,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700679680,
+          "MemAvailable_bytes": 2183102464,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:41.126813+00:00",
+        "owned_cgroup": {
+          "memory.current": 229908480,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 229908480,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700683776,
+          "MemAvailable_bytes": 2174849024,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:42.134147+00:00",
+        "owned_cgroup": {
+          "memory.current": 236322816,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 236322816,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700683776,
+          "MemAvailable_bytes": 2166591488,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:43.147040+00:00",
+        "owned_cgroup": {
+          "memory.current": 243400704,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 243400704,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700683776,
+          "MemAvailable_bytes": 2158592000,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:44.173323+00:00",
+        "owned_cgroup": {
+          "memory.current": 253931520,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 253931520,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700683776,
+          "MemAvailable_bytes": 2148786176,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:45.182128+00:00",
+        "owned_cgroup": {
+          "memory.current": 263442432,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 263442432,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700683776,
+          "MemAvailable_bytes": 2133307392,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:46.190901+00:00",
+        "owned_cgroup": {
+          "memory.current": 273326080,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 273326080,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700683776,
+          "MemAvailable_bytes": 2125049856,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:47.203895+00:00",
+        "owned_cgroup": {
+          "memory.current": 284090368,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 284090368,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700683776,
+          "MemAvailable_bytes": 2117824512,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:48.213220+00:00",
+        "owned_cgroup": {
+          "memory.current": 292446208,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 292446208,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2109583360,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:49.225984+00:00",
+        "owned_cgroup": {
+          "memory.current": 301756416,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 301756416,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2099261440,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:50.236243+00:00",
+        "owned_cgroup": {
+          "memory.current": 312918016,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 312918016,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2086879232,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:51.244368+00:00",
+        "owned_cgroup": {
+          "memory.current": 321671168,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 321671168,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2078621696,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:52.256996+00:00",
+        "owned_cgroup": {
+          "memory.current": 330059776,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 330059776,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2070364160,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:53.266388+00:00",
+        "owned_cgroup": {
+          "memory.current": 336416768,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 336416768,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2070364160,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:54.275772+00:00",
+        "owned_cgroup": {
+          "memory.current": 341839872,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 341839872,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2058502144,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:55.283385+00:00",
+        "owned_cgroup": {
+          "memory.current": 352763904,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 352763904,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700700160,
+          "MemAvailable_bytes": 2046115840,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:56.291180+00:00",
+        "owned_cgroup": {
+          "memory.current": 362373120,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 362373120,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 2037624832,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:57.300247+00:00",
+        "owned_cgroup": {
+          "memory.current": 368930816,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 368930816,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 2037624832,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:58.309923+00:00",
+        "owned_cgroup": {
+          "memory.current": 374558720,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 374558720,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 2029367296,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:47:59.320787+00:00",
+        "owned_cgroup": {
+          "memory.current": 381435904,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 381435904,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 2021109760,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:48:00.329653+00:00",
+        "owned_cgroup": {
+          "memory.current": 387928064,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 387928064,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 2018017280,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:48:01.340422+00:00",
+        "owned_cgroup": {
+          "memory.current": 392925184,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 392925184,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 2013888512,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:48:02.351365+00:00",
+        "owned_cgroup": {
+          "memory.current": 397230080,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 397230080,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 2005630976,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:48:03.362920+00:00",
+        "owned_cgroup": {
+          "memory.current": 405618688,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 405618688,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      },
+      {
+        "guest_memory_PSI": [
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "some",
+            "total": "413"
+          },
+          {
+            "avg10": "0.00",
+            "avg300": "0.00",
+            "avg60": "0.00",
+            "kind": "full",
+            "total": "69"
+          }
+        ],
+        "meminfo": {
+          "Cached_bytes": 1700712448,
+          "MemAvailable_bytes": 1989115904,
+          "MemTotal_bytes": 4055896064,
+          "SReclaimable_bytes": 178704384,
+          "Shmem_bytes": 13840384,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0
+        },
+        "observed_at_utc": "2026-11-24T17:48:04.370648+00:00",
+        "owned_cgroup": {
+          "memory.current": 419250176,
+          "memory.events": {
+            "high": "0",
+            "low": "0",
+            "max": "0",
+            "oom": "0",
+            "oom_group_kill": "0",
+            "oom_kill": "0"
+          },
+          "memory.peak": 419250176,
+          "memory.swap.current": 0,
+          "pids.current": 2
+        },
+        "production_process_memory": {
+          "RssAnon_bytes": 524308480,
+          "RssFile_bytes": 22339584,
+          "RssShmem_bytes": 0,
+          "VmPeak_bytes": 1067364352,
+          "VmRSS_bytes": 546648064,
+          "VmSize_bytes": 1067364352,
+          "VmSwap_bytes": 0,
+          "rollup_Private_Clean_bytes": 5791744,
+          "rollup_Private_Dirty_bytes": 524414976,
+          "rollup_Pss_bytes": 535631872,
+          "rollup_Rss_bytes": 546648064,
+          "rollup_SwapPss_bytes": 0,
+          "rollup_Swap_bytes": 0,
+          "smaps_rollup_sha256": "3e7159e3f57989e3f9b1ce68cc056a0836d6f09a3fd813d732b2968d36e9a802"
+        }
+      }
+    ],
+    "result": "FAIL",
+    "run_id": "20261125-fullt-01",
+    "scope": "ONE_NATIVE_PRIVATE_WHOLE_CONFIGURATION_TEST_ONLY",
+    "self_sha256": "018b8ffd1b26280b6c19ef8efaae5df69673cbee49379086cd0f4c0e0dfaba7f",
+    "started_at_utc": "2026-11-24T17:47:24.146543+00:00",
+    "traffic_capture_replay_or_model_calls": 0,
+    "unit_cleanup": "CONTROLLER_OWNED; no unit stop/reset/delete or production service action by native job",
+    "unit_name": "soc-suri-fullt-20261125-fullt-01.service",
+    "unit_properties_sha256": "e5be7f2b9eed9ec97d397b51eb50cd817b0eb7855ad0ad09debe44d32cdfc1ad"
+  },
+  "result": "FAIL",
+  "guest_result_recorded_metadata": {
+    "path": "result.json",
+    "bytes": 77088,
+    "sha256": "8a3c6f6f7f50ef606a697096ab44d4db4569326ba15d484ff129779a69c89664"
+  },
+  "byte_equivalence_to_guest_result_file": "NOT CLAIMED; parsed full native object reserialized, not an independently collected result.json chunk"
+}

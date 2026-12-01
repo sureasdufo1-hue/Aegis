@@ -1,0 +1,63 @@
+{
+  "evidence_id": "EV-REPO-019",
+  "result": "PASS",
+  "scope": "EXECUTED_LOCAL_SCHEMA_POLICY_TARGET_JOURNAL_AND_STORE_CONTRACT_CASES_ONLY",
+  "schema_decision": "ADR-017-A; explicit user approval, no historical artifact migration",
+  "final_run": {
+    "reference": "runtime/store-contract-2026-11-25/pytest-02.xml",
+    "started_at": "2026-11-25T17:02:47.429844+09:00",
+    "tests": 372,
+    "passed": 370,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "junit_duration_seconds": 11.799,
+    "stdout_duration_seconds": 11.95,
+    "exit_code": 0
+  },
+  "initial_run": {
+    "reference": "runtime/store-contract-2026-11-25/pytest-01.xml",
+    "stdout_passed": 369,
+    "stdout_skipped": 2,
+    "stdout_errors": 2,
+    "result": "FAIL",
+    "reason": "One existing large parameter auto-ID exceeded Windows 32767-character environment limit during setup/teardown; explicit short IDs retained the identical payload and expectation"
+  },
+  "not_verified": [
+    "Two existing symlink-creation tests skipped by Windows environment",
+    "Actual backend/product/alias/mapping/effective privileges and field-level security",
+    "Actual CA/TLS/credentials and original create/readback",
+    "Current dashboard collection and new native packet/IDS/Wazuh execution",
+    "Complete source profiles and AI extensions",
+    "Repository-wide regression, final secret review and Release"
+  ],
+  "source_sha256": {
+    "tests/test_store_execution.py": "1d15446607694869dcf035a8c361f6fc969a89ba6fd6dbee19a6d8812418004d",
+    "analyzer/ecs_store.py": "b0add1f9d8e7a4edf38dff2f4a4e865b81ac895a320cc6ef8c6943f4e9024b9a",
+    "analyzer/store_execution.py": "8ca66948992a0d47afa5ec41aaf5999bfeedc62f379561cdd31023fb97407595",
+    "tests/test_store_target.py": "86dcde37ca64331933aed2ab97c9e09ee70766c5cfa64eedad659a6344a0dd4d",
+    "tests/test_store_policy.py": "ed995a59b4d42b0fc8dc8e3ee39ef4194c196c0e523a657d8219badd106d7d86",
+    "analyzer/store_policy.py": "23450233e6568f594f1a382f7d02355e48fb22af55374b24be5384391a7e069b",
+    "analyzer/store_journal.py": "52bdc1f2a1ee27f16e36c97724abd59155a70ee0a0849bf27daf81d9f9b67d0e",
+    "tests/test_ecs_transport.py": "70beee9e049635565988e3d1eec9fd77bebb15c62617165383b49e1c8b7da009",
+    "tests/test_store_journal.py": "565b42d8a0eea619dbbf0583c8aa3b6454f70731cb89071fa70fa9c7e280aa89",
+    "analyzer/store_target.py": "6b1984f43593c8b5bdfa2b5e09ffedfa85fd3d213b6eb14ce7883d0f670189e7",
+    "analyzer/ecs_pipeline.py": "da63d8de24ac289825e92aebcecf54360cc8b8b23bb639ee27b0b4d5f7c13f4a",
+    "tests/test_unified_event.py": "031fffdf47e5d586e92a0aecf94895fbc3b8a469b0d1dfc33bdfd8b14451e5ba",
+    "analyzer/unified_event.py": "34db2b07fe4c4ec95e0e50899f170a26325d4ec7486b25e9467b2583d50dd9e1"
+  },
+  "artifact_sha256": {
+    "runtime/store-contract-2026-11-25/pytest-02.log": "a6833c32c44fbe9c93b83e20b0a664475f3d71006f665bda48e26dc7fa76b1cf",
+    "runtime/store-contract-2026-11-25/pytest-01.xml": "dafc1b6f53f39d616ed488b4379dc31b73567163d386e8878d0944f9d3bcb1ee",
+    "evidence/runtime-gates.json": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+    "runtime/store-contract-2026-11-25/pytest-02.xml": "081aa626b3a9da05321a9cb1fe6eb74061888756b6ca9b7c24a428437c664883",
+    "runtime/store-contract-2026-11-25/pytest-01.log": "21037511c4fe9cfc79b81b54d484541e4128f62bd654eb9f8d66d884b30d42dc"
+  },
+  "runtime_gate_ledger_unchanged": true,
+  "global_siem_e2e_release": "BLOCKED",
+  "git": {
+    "branch": "main",
+    "head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  }
+}

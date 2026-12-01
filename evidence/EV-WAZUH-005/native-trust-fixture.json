@@ -1,0 +1,160 @@
+{
+  "result": "PASS",
+  "scope": "ISOLATED_NATIVE_4_14_7_CA_DNS_TRUST_FIXTURE_ONLY",
+  "processing": "RUNTIME_NATIVE_EXECUTION_WITH_FIXED_SYNTHETIC_REQUEST_IDENTITY",
+  "native_runtime_provenance": "RUNTIME",
+  "application_input_provenance": "SYNTHETIC",
+  "global_gates": "BLOCKED",
+  "run_id": "native1515-20261124-06",
+  "native_version": "4.14.7",
+  "native_binary_sha256": "365b98582fa0790ff6acdc82887d05aa70f741cf7c41da961155eab2351b8987",
+  "native_image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+  "approved_DEB_sha256": "5276281b62e887065ecc14d4463cea529cf418529538c8edd6769c9ec550213f",
+  "fixture_source_sha256": "2b59503a51c39fa9ba932ae370e6df9cdbfd3942ac979dbaeaba9be4b7b80efc",
+  "host_source_sha256": "fdec7e179b030de3d4b31e01e885fff5a298e6c8f2b5027400fa697932423492",
+  "actual_report_sha256": "7f984738d5869dd80ca1a89a8418bcb124a9890a4397371890ef17dee70c7fd5",
+  "public_server_leaf_der_sha256": "b6d9ae15587bf7ff319664ed050d8b7e4a7879693337739c3ebbb61fb22f5c75",
+  "public_ca_sha256": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f",
+  "actual_case_count": 3,
+  "cases": [
+    {
+      "case": "correct-ca-and-dns",
+      "result": "PASS",
+      "application_bytes_received": 42,
+      "server_key_reply_sent": false,
+      "denial_reply_sent": true,
+      "native_exit_code": 1,
+      "native_verified_success_message": true,
+      "native_verification_error": false,
+      "native_ssl_rejection": false,
+      "server_tls_completed": true,
+      "server_error_type": null,
+      "server_error_errno": null,
+      "expected_negative_close_admitted": null,
+      "expected_negative_close_reason": null,
+      "native_cwd_admitted_before_error_reply": true
+    },
+    {
+      "case": "wrong-ca",
+      "result": "PASS",
+      "application_bytes_received": 0,
+      "server_key_reply_sent": false,
+      "denial_reply_sent": null,
+      "native_exit_code": 1,
+      "native_verified_success_message": false,
+      "native_verification_error": false,
+      "native_ssl_rejection": true,
+      "server_tls_completed": null,
+      "server_error_type": null,
+      "server_error_errno": null,
+      "expected_negative_close_admitted": null,
+      "expected_negative_close_reason": null,
+      "native_cwd_admitted_before_error_reply": null
+    },
+    {
+      "case": "wrong-identity",
+      "result": "PASS",
+      "application_bytes_received": 0,
+      "server_key_reply_sent": false,
+      "denial_reply_sent": null,
+      "native_exit_code": 1,
+      "native_verified_success_message": false,
+      "native_verification_error": true,
+      "native_ssl_rejection": false,
+      "server_tls_completed": true,
+      "server_error_type": "BrokenPipeError",
+      "server_error_errno": 32,
+      "expected_negative_close_admitted": true,
+      "expected_negative_close_reason": "MEASURED_WRONG_IDENTITY_BROKEN_PIPE32_AFTER_TLS_ZERO_ENROLLMENT_BYTES",
+      "native_cwd_admitted_before_error_reply": null
+    }
+  ],
+  "isolation": {
+    "network": "none",
+    "interfaces": [
+      [
+        1,
+        "lo"
+      ]
+    ],
+    "published_ports": 0,
+    "production_or_anonymous_volumes": 0,
+    "readonly_root": true,
+    "readonly_binds": 6,
+    "private_output_bind": 1,
+    "memory_bytes": 402653184,
+    "memory_swap_bytes": 0,
+    "private_exec_tmpfs_bytes": 100663296,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      "CAP_SETGID"
+    ],
+    "no_new_privileges": true,
+    "actual_capability_status_before_admission": {
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000040",
+      "CapEff": "0000000000000040",
+      "CapBnd": "0000000000000040",
+      "CapAmb": "0000000000000000",
+      "NoNewPrivs": "1"
+    },
+    "post_case_capability_resampling": "NOT VERIFIED; final guest field repeats initial actual snapshot"
+  },
+  "key_registration_scope": {
+    "real_agents_or_registered_keys_mounted": false,
+    "live1515_contacted": false,
+    "synthetic_identity": "native-fixture-only",
+    "fixed_denial_reply_only": true,
+    "isolated_package_client_keys_unchanged": true,
+    "fresh_real_registration": "NOT VERIFIED",
+    "production_registered_keys_or_identity_changes": 0
+  },
+  "cleanup": {
+    "owned_clone_removed": true,
+    "source_input_recheck": "Completed by pinned host helper before its final PASS; this closure independently rehashed listed small references only."
+  },
+  "prior_actual_failures_preserved": [
+    {
+      "run_id": "native1515-20261124-03",
+      "result": "BLOCKED",
+      "report_sha256": "0e8a4675ada386b72d4d0990fcee8b8f0f319d0075140841a9841a526ec71e24",
+      "reason": "Native group switch EPERM measured; zero accepted trust cases."
+    },
+    {
+      "run_id": "native1515-20261124-04",
+      "result": "BLOCKED",
+      "report_sha256": "78f41a338eca8c4487514525625c47bfdbde0761b1448306c74a22cd3ac79743",
+      "reason": "Two cases accepted; third row/error details not retained, so no three-case acceptance."
+    },
+    {
+      "run_id": "native1515-20261124-05",
+      "result": "BLOCKED",
+      "report_sha256": "4154577c2623258c0720c7a52f1e38dca0cccbc9fdc1aae83a3d65ee06cf74fe",
+      "reason": "Two cases accepted; actual wrong-identity BrokenPipe32 retained, unchanged strict harness still blocked."
+    }
+  ],
+  "limits": [
+    "This fixed synthetic request reaches only isolated loopback, not the deployed Manager1515 endpoint.",
+    "The correct CA/DNS trust case is intentionally denied by the stub, so native exit1 is expected; no Agent key is issued.",
+    "Wrong-identity close exception is solely the measured BrokenPipe32 conjunction; other server errors/cases/bytes remain failure.",
+    "Native cwd/key checks are not file-open syscall tracing.",
+    "Actual Guest1515 Python TLS/effective Agent config/autostart/1514/EVE/Indexer/Dashboard proofs are separate.",
+    "No fresh enrollment, full SIEM recovery, overall E2E/release or unrestricted trust/security claim."
+  ],
+  "primary_references": [
+    {
+      "title": "Wazuh v4.14.7 privilege separation",
+      "url": "https://raw.githubusercontent.com/wazuh/wazuh/v4.14.7/src/shared/privsep_op.c"
+    },
+    {
+      "title": "Linux capabilities",
+      "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+    },
+    {
+      "title": "Docker runtime capabilities",
+      "url": "https://docs.docker.com/engine/containers/run/"
+    }
+  ]
+}

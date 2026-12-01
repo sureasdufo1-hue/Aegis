@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="14" time="1.300" timestamp="2026-11-25T02:06:35.188198+09:00" hostname="DESKTOP-QIFELML"><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[None]" time="0.071"><failure message="AssertionError: Startup must not probe a model daemon">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x0000025998530EA0&gt;, {'health': 1, 'network': 0})
+choice = None
+
+    @pytest.mark.parametrize("choice", [None, "", "unknown", "auto", "qwen3.5:4b", "mock", "MOCK"])
+    def test_default_and_unknown_start_as_mock_without_model_probe(load_dashboard, choice):
+        load, calls = load_dashboard
+&gt;       module = load(choice)
+                 ^^^^^^^^^^^^
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:48: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:1023: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\dashboard\app.py:164: in &lt;module&gt;
+    if auto_provider.health_check():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (&lt;analyzer.ai.providers.ollama_provider.OllamaProvider object at 0x00000259986A4830&gt;,)
+kwargs = {}
+
+    def no_health(*args, **kwargs):
+        calls["health"] += 1
+&gt;       raise AssertionError("Startup must not probe a model daemon")
+E       AssertionError: Startup must not probe a model daemon
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:33: AssertionError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[]" time="0.014"><failure message="AssertionError: Startup must not probe a model daemon">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x00000259986FC0E0&gt;, {'health': 1, 'network': 0})
+choice = ''
+
+    @pytest.mark.parametrize("choice", [None, "", "unknown", "auto", "qwen3.5:4b", "mock", "MOCK"])
+    def test_default_and_unknown_start_as_mock_without_model_probe(load_dashboard, choice):
+        load, calls = load_dashboard
+&gt;       module = load(choice)
+                 ^^^^^^^^^^^^
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:48: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:1023: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\dashboard\app.py:164: in &lt;module&gt;
+    if auto_provider.health_check():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (&lt;analyzer.ai.providers.ollama_provider.OllamaProvider object at 0x000002599874DF90&gt;,)
+kwargs = {}
+
+    def no_health(*args, **kwargs):
+        calls["health"] += 1
+&gt;       raise AssertionError("Startup must not probe a model daemon")
+E       AssertionError: Startup must not probe a model daemon
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:33: AssertionError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[unknown]" time="0.013"><failure message="AssertionError: Startup must not probe a model daemon">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x0000025998531A80&gt;, {'health': 1, 'network': 0})
+choice = 'unknown'
+
+    @pytest.mark.parametrize("choice", [None, "", "unknown", "auto", "qwen3.5:4b", "mock", "MOCK"])
+    def test_default_and_unknown_start_as_mock_without_model_probe(load_dashboard, choice):
+        load, calls = load_dashboard
+&gt;       module = load(choice)
+                 ^^^^^^^^^^^^
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:48: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:1023: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\dashboard\app.py:164: in &lt;module&gt;
+    if auto_provider.health_check():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (&lt;analyzer.ai.providers.ollama_provider.OllamaProvider object at 0x000002599874F110&gt;,)
+kwargs = {}
+
+    def no_health(*args, **kwargs):
+        calls["health"] += 1
+&gt;       raise AssertionError("Startup must not probe a model daemon")
+E       AssertionError: Startup must not probe a model daemon
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:33: AssertionError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[auto]" time="0.013"><failure message="AssertionError: Startup must not probe a model daemon">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x00000259986FE340&gt;, {'health': 1, 'network': 0})
+choice = 'auto'
+
+    @pytest.mark.parametrize("choice", [None, "", "unknown", "auto", "qwen3.5:4b", "mock", "MOCK"])
+    def test_default_and_unknown_start_as_mock_without_model_probe(load_dashboard, choice):
+        load, calls = load_dashboard
+&gt;       module = load(choice)
+                 ^^^^^^^^^^^^
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:48: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:1023: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\dashboard\app.py:164: in &lt;module&gt;
+    if auto_provider.health_check():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (&lt;analyzer.ai.providers.ollama_provider.OllamaProvider object at 0x000002599870F820&gt;,)
+kwargs = {}
+
+    def no_health(*args, **kwargs):
+        calls["health"] += 1
+&gt;       raise AssertionError("Startup must not probe a model daemon")
+E       AssertionError: Startup must not probe a model daemon
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:33: AssertionError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[qwen3.5:4b]" time="0.013"><failure message="AssertionError: Startup must not probe a model daemon">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x00000259986F40E0&gt;, {'health': 1, 'network': 0})
+choice = 'qwen3.5:4b'
+
+    @pytest.mark.parametrize("choice", [None, "", "unknown", "auto", "qwen3.5:4b", "mock", "MOCK"])
+    def test_default_and_unknown_start_as_mock_without_model_probe(load_dashboard, choice):
+        load, calls = load_dashboard
+&gt;       module = load(choice)
+                 ^^^^^^^^^^^^
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:48: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:1023: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\dashboard\app.py:164: in &lt;module&gt;
+    if auto_provider.health_check():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (&lt;analyzer.ai.providers.ollama_provider.OllamaProvider object at 0x000002599879A650&gt;,)
+kwargs = {}
+
+    def no_health(*args, **kwargs):
+        calls["health"] += 1
+&gt;       raise AssertionError("Startup must not probe a model daemon")
+E       AssertionError: Startup must not probe a model daemon
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:33: AssertionError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[mock]" time="0.070" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[MOCK]" time="0.049" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_does_not_parse_unselected_live_settings" time="0.015"><failure message="ValueError: could not convert string to float: 'not-a-number'">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x00000259986FFE20&gt;, {'health': 0, 'network': 0})
+
+    def test_default_does_not_parse_unselected_live_settings(load_dashboard):
+        load, calls = load_dashboard
+&gt;       module = load(LLM_TIMEOUT="not-a-number", LLM_BASE_URL="http://127.0.0.1:1")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:48: in load
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:1023: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:488: in _call_with_frames_removed
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import asyncio
+    from contextlib import asynccontextmanager
+    import json
+    import hashlib
+    import os
+    import time
+    from collections import Counter
+    from datetime import UTC, datetime
+    from pathlib import Path
+    from typing import Any
+    
+    from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+    from fastapi.middleware.cors import CORSMiddleware
+    from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
+    from fastapi.staticfiles import StaticFiles
+    from pydantic import BaseModel, Field
+    
+    from dashboard.pcap_carver import PcapIntegrityError, pcap_carver_engine
+    from dashboard.xai_engine import xai_engine
+    from dashboard.hypothesis_engine import hypothesis_engine
+    from dashboard.quarantine_manager import (
+        quarantine_manager,
+        QuarantineApplyRequest,
+        QuarantineRollbackRequest,
+    )
+    from dashboard.mitre_matrix import mitre_matrix_engine
+    from dashboard.incident_report_generator import incident_report_engine
+    from dashboard.attack_simulator import attack_simulator_engine, LaunchRequest
+    from dashboard.cti_engine import cti_engine
+    
+    
+    
+    
+    from analyzer.ai.actions.executor import ActionExecutor
+    from analyzer.ai.approvals.repository import ApprovalRepository
+    from analyzer.ai.localization import (
+        ACTION_TYPE_MAP,
+        APPROVAL_STATUS_MAP,
+        ATTACK_STAGE_MAP,
+        COMMON_UI_KO,
+        ENGINE_MAP,
+        EXECUTION_MODE_MAP,
+        MITRE_TECHNIQUE_MAP,
+        POLICY_VERDICT_MAP,
+        SEVERITY_MAP,
+        SIGNATURE_MAP,
+        SecurityEventInterpreter,
+    )
+    from analyzer.ai.approvals.dual_control import DualApprovalStatus, DualControlManager, UserRole
+    from analyzer.ai.orchestrator import AIOrchestrator
+    from analyzer.ai.policy.protected_assets import PROTECTED_IPS, PROTECTED_NETWORKS
+    from analyzer.ai.schemas.actions import (
+        ActionType,
+        ApprovalStatus,
+        ExecutionMode,
+        PolicyValidationResult,
+        PolicyVerdict,
+        ProposedAction,
+    )
+    from analyzer.alerting.dispatcher import NotificationDispatcher
+    from analyzer.detection.correlation_engine import CorrelationEngine, Incident
+    from analyzer.models import DataProvenance, NormalizedAlert, Severity
+    from analyzer.parsers.eve_parser import stream_eve_log
+    from analyzer.parsers.snort_parser import stream_snort_log
+    from dashboard.audit import get_audit_logs, record_audit_log
+    from dashboard.telemetry import (
+        get_asset_detail_telemetry,
+        get_assets_telemetry,
+        get_dashboard_summary_telemetry,
+        get_network_interfaces_telemetry,
+        get_security_policies_telemetry,
+        get_sensors_telemetry,
+        get_threats_countries_data,
+        get_traffic_analysis_data,
+        load_normalized_alerts,
+    )
+    from dashboard.rules_manager import get_all_detection_rules
+    from dashboard.elk_client import (
+        get_elk_cluster_health,
+        get_elk_events,
+        get_elk_stats,
+        get_elk_timeline,
+    )
+    from dashboard.websocket_manager import ws_manager
+    
+    
+    # Background Broadcaster Task
+    async def background_telemetry_broadcaster():
+        while True:
+            try:
+                await asyncio.sleep(3.0)
+                if any(len(conns) &gt; 0 for conns in ws_manager.active_connections.values()):
+                    summary = get_dashboard_summary_telemetry()
+                    await ws_manager.broadcast({
+                        "type": "TICK",
+                        "timestamp": datetime.now(UTC).isoformat(),
+                        "kpis": summary["kpis"],
+                        "system": summary["system_telemetry"],
+                    }, "stream")
+            except asyncio.CancelledError:
+                break
+            except (RuntimeError, OSError):
+                await asyncio.sleep(1.0)
+    
+    
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        task = asyncio.create_task(background_telemetry_broadcaster())
+        yield
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+    
+    
+    app = FastAPI(
+        title="SOC Lab - Suricata, Snort &amp; AI Copilot Monitoring Center",
+        lifespan=lifespan,
+    )
+    
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    
+    STATIC_DIR = Path(__file__).parent / "static"
+    if STATIC_DIR.exists():
+        app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+    
+    SURICATA_LOG = Path(os.getenv("SURICATA_EVE_PATH", "logs/suricata/eve.json"))
+    SNORT_LOG = Path(os.getenv("SNORT_ALERT_PATH", "logs/snort/alert_json.txt"))
+    
+    from analyzer.ai.providers.mock_provider import MockLLMProvider
+    from analyzer.ai.providers.ollama_provider import OllamaProvider
+    
+    # Core AI Components
+    approval_repo = ApprovalRepository()
+    action_executor = ActionExecutor(mode=ExecutionMode.DRY_RUN)
+    notification_dispatcher = NotificationDispatcher()
+    dual_control_manager = DualControlManager()
+    
+    llm_provider_env = os.getenv("LLM_PROVIDER", "").lower()
+    if llm_provider_env in ("ollama", "live", "real"):
+        initial_provider = OllamaProvider(
+            endpoint=os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434"),
+            model=os.getenv("LLM_MODEL", "qwen3.5:4b"),
+            timeout_seconds=float(os.getenv("LLM_TIMEOUT", "240.0")),
+            enable_fallback=os.getenv("LLM_ENABLE_FALLBACK", "false").lower() in ("true", "1"),
+        )
+    elif llm_provider_env == "mock":
+        initial_provider = MockLLMProvider()
+    else:
+        # Auto-detection: If local Ollama daemon is reachable and model is installed, use real LLM!
+        auto_provider = OllamaProvider(
+            endpoint=os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434"),
+            model=os.getenv("LLM_MODEL", "qwen3.5:4b"),
+&gt;           timeout_seconds=float(os.getenv("LLM_TIMEOUT", "240.0")),
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            enable_fallback=False,
+        )
+E       ValueError: could not convert string to float: 'not-a-number'
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\dashboard\app.py:161: ValueError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_preserves_existing_operator_settings_without_probe[ollama]" time="0.057" /><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_preserves_existing_operator_settings_without_probe[live]" time="0.069" /><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_preserves_existing_operator_settings_without_probe[REAL]" time="0.061" /><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_existing_defaults_are_unchanged" time="0.093" /><testcase classname="tests.test_dashboard_provider_startup" name="test_mock_health_api_keeps_the_simulation_label" time="0.100" /><testcase classname="tests.test_dashboard_provider_startup" name="test_provider_api_explicit_selection_remains_a_separate_fake_health_check" time="0.063"><failure message="assert 200 == 503&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x0000025998E21260&gt;, {'health': 0, 'network': 0})
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025998BFB950&gt;
+
+    def test_provider_api_explicit_selection_remains_a_separate_fake_health_check(load_dashboard, monkeypatch):
+        load, calls = load_dashboard
+        module = load("mock")
+        probes = []
+    
+        def fake_health(provider):
+            probes.append((provider.model, provider.timeout, provider.enable_fallback))
+            return provider.model != "unavailable-synthetic-model"
+    
+        monkeypatch.setattr(OllamaProvider, "health_check", fake_health)
+        client = TestClient(module.app)
+        response = client.post("/api/ai/provider/select", json={
+            "provider_type": "real", "model_name": "operator-test-model", "timeout_seconds": 7.5,
+        })
+        assert response.status_code == 200
+        assert response.json()["is_mock_provider"] is False
+        assert probes == [("operator-test-model", 7.5, False)]
+        selected = module.orchestrator.provider
+        refused = client.post("/api/ai/provider/select", json={
+            "provider": "ollama", "model": "unavailable-synthetic-model",
+        })
+&gt;       assert refused.status_code == 503
+E       assert 200 == 503
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:131: AssertionError</failure></testcase></testsuite></testsuites>

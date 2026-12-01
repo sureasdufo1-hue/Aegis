@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="17" time="0.526" timestamp="2026-11-25T00:58:31.138701+09:00" hostname="DESKTOP-QIFELML"><testcase classname="tests.test_rag_document_bytes" name="test_source_digest_matches_original_document_bytes[lf]" time="0.018" /><testcase classname="tests.test_rag_document_bytes" name="test_source_digest_matches_original_document_bytes[crlf]" time="0.007"><failure message="AssertionError: assert {'ec199ec8feb...705f000cfcb6'} == {'7ab924c7c97...179c5c1bb857'}&#10;  &#10;  Extra items in the left set:&#10;  'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'&#10;  Extra items in the right set:&#10;  '7ab924c7c97cab6a0a255057d014545baef01bce14d73ecb860b179c5c1bb857'&#10;  Use -v to get more diff">tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ops-validation-2026-11-24/rag-bytehash-fix-20261125-01/pytest-before/test_source_digest_matches_ori1')
+raw = b'# Response\r\nIntro scanner.\r\n## Verify\r\nNmap alert bytes.\r\n## Decide\r\nRecord verdict.\r\n'
+title = 'Response'
+sections = ['# Response\nIntro scanner.', '## Verify\nNmap alert bytes.', '## Decide\nRecord verdict.']
+
+    @pytest.mark.parametrize(
+        "raw,title,sections",
+        [
+            (TEXT.encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r\n").encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r").encode(), "Response", SECTIONS),
+            (
+                b"# Response\r\nIntro scanner.\r## Verify\nNmap alert bytes.\r\n## Decide\rRecord verdict.\n",
+                "Response",
+                SECTIONS,
+            ),
+            (
+                UNICODE.encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                UNICODE.replace("\n", "\r\n").encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                b"\xef\xbb\xbf" + TEXT.replace("\n", "\r\n").encode(),
+                "guide",
+                ["\ufeff# Response\nIntro scanner.", *SECTIONS[1:]],
+            ),
+        ],
+        ids=("lf", "crlf", "cr", "mixed-newlines", "unicode-lf", "unicode-crlf", "utf8-bom-crlf"),
+    )
+    def test_source_digest_matches_original_document_bytes(tmp_path, raw, title, sections):
+        store = load_document(tmp_path, raw)
+    
+        assert [chunk.content for chunk in store.chunks] == sections
+        assert [chunk.chunk_id for chunk in store.chunks] == [
+            f"guide-sec{index + 1}" for index in range(len(sections))
+        ]
+        assert {chunk.document_title for chunk in store.chunks} == {title}
+&gt;       assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
+E       AssertionError: assert {'ec199ec8feb...705f000cfcb6'} == {'7ab924c7c97...179c5c1bb857'}
+E         
+E         Extra items in the left set:
+E         'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'
+E         Extra items in the right set:
+E         '7ab924c7c97cab6a0a255057d014545baef01bce14d73ecb860b179c5c1bb857'
+E         Use -v to get more diff
+
+tests\test_rag_document_bytes.py:63: AssertionError</failure></testcase><testcase classname="tests.test_rag_document_bytes" name="test_source_digest_matches_original_document_bytes[cr]" time="0.006"><failure message="AssertionError: assert {'ec199ec8feb...705f000cfcb6'} == {'c6518b7ec84...90c3aae3c273'}&#10;  &#10;  Extra items in the left set:&#10;  'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'&#10;  Extra items in the right set:&#10;  'c6518b7ec84d9910fccc91752cd3f4fe7e923a638e99771413d690c3aae3c273'&#10;  Use -v to get more diff">tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ops-validation-2026-11-24/rag-bytehash-fix-20261125-01/pytest-before/test_source_digest_matches_ori2')
+raw = b'# Response\rIntro scanner.\r## Verify\rNmap alert bytes.\r## Decide\rRecord verdict.\r'
+title = 'Response'
+sections = ['# Response\nIntro scanner.', '## Verify\nNmap alert bytes.', '## Decide\nRecord verdict.']
+
+    @pytest.mark.parametrize(
+        "raw,title,sections",
+        [
+            (TEXT.encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r\n").encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r").encode(), "Response", SECTIONS),
+            (
+                b"# Response\r\nIntro scanner.\r## Verify\nNmap alert bytes.\r\n## Decide\rRecord verdict.\n",
+                "Response",
+                SECTIONS,
+            ),
+            (
+                UNICODE.encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                UNICODE.replace("\n", "\r\n").encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                b"\xef\xbb\xbf" + TEXT.replace("\n", "\r\n").encode(),
+                "guide",
+                ["\ufeff# Response\nIntro scanner.", *SECTIONS[1:]],
+            ),
+        ],
+        ids=("lf", "crlf", "cr", "mixed-newlines", "unicode-lf", "unicode-crlf", "utf8-bom-crlf"),
+    )
+    def test_source_digest_matches_original_document_bytes(tmp_path, raw, title, sections):
+        store = load_document(tmp_path, raw)
+    
+        assert [chunk.content for chunk in store.chunks] == sections
+        assert [chunk.chunk_id for chunk in store.chunks] == [
+            f"guide-sec{index + 1}" for index in range(len(sections))
+        ]
+        assert {chunk.document_title for chunk in store.chunks} == {title}
+&gt;       assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
+E       AssertionError: assert {'ec199ec8feb...705f000cfcb6'} == {'c6518b7ec84...90c3aae3c273'}
+E         
+E         Extra items in the left set:
+E         'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'
+E         Extra items in the right set:
+E         'c6518b7ec84d9910fccc91752cd3f4fe7e923a638e99771413d690c3aae3c273'
+E         Use -v to get more diff
+
+tests\test_rag_document_bytes.py:63: AssertionError</failure></testcase><testcase classname="tests.test_rag_document_bytes" name="test_source_digest_matches_original_document_bytes[mixed-newlines]" time="0.006"><failure message="AssertionError: assert {'ec199ec8feb...705f000cfcb6'} == {'a5bbdcc558a...4ba1558f7d27'}&#10;  &#10;  Extra items in the left set:&#10;  'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'&#10;  Extra items in the right set:&#10;  'a5bbdcc558aa48796c6d11b71af0e49416266469a4a676d941704ba1558f7d27'&#10;  Use -v to get more diff">tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ops-validation-2026-11-24/rag-bytehash-fix-20261125-01/pytest-before/test_source_digest_matches_ori3')
+raw = b'# Response\r\nIntro scanner.\r## Verify\nNmap alert bytes.\r\n## Decide\rRecord verdict.\n'
+title = 'Response'
+sections = ['# Response\nIntro scanner.', '## Verify\nNmap alert bytes.', '## Decide\nRecord verdict.']
+
+    @pytest.mark.parametrize(
+        "raw,title,sections",
+        [
+            (TEXT.encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r\n").encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r").encode(), "Response", SECTIONS),
+            (
+                b"# Response\r\nIntro scanner.\r## Verify\nNmap alert bytes.\r\n## Decide\rRecord verdict.\n",
+                "Response",
+                SECTIONS,
+            ),
+            (
+                UNICODE.encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                UNICODE.replace("\n", "\r\n").encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                b"\xef\xbb\xbf" + TEXT.replace("\n", "\r\n").encode(),
+                "guide",
+                ["\ufeff# Response\nIntro scanner.", *SECTIONS[1:]],
+            ),
+        ],
+        ids=("lf", "crlf", "cr", "mixed-newlines", "unicode-lf", "unicode-crlf", "utf8-bom-crlf"),
+    )
+    def test_source_digest_matches_original_document_bytes(tmp_path, raw, title, sections):
+        store = load_document(tmp_path, raw)
+    
+        assert [chunk.content for chunk in store.chunks] == sections
+        assert [chunk.chunk_id for chunk in store.chunks] == [
+            f"guide-sec{index + 1}" for index in range(len(sections))
+        ]
+        assert {chunk.document_title for chunk in store.chunks} == {title}
+&gt;       assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
+E       AssertionError: assert {'ec199ec8feb...705f000cfcb6'} == {'a5bbdcc558a...4ba1558f7d27'}
+E         
+E         Extra items in the left set:
+E         'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'
+E         Extra items in the right set:
+E         'a5bbdcc558aa48796c6d11b71af0e49416266469a4a676d941704ba1558f7d27'
+E         Use -v to get more diff
+
+tests\test_rag_document_bytes.py:63: AssertionError</failure></testcase><testcase classname="tests.test_rag_document_bytes" name="test_source_digest_matches_original_document_bytes[unicode-lf]" time="0.005" /><testcase classname="tests.test_rag_document_bytes" name="test_source_digest_matches_original_document_bytes[unicode-crlf]" time="0.007"><failure message="AssertionError: assert {'6e7d865ab1e...138e428b205e'} == {'a2ebfc3c59a...9b09aaebca3e'}&#10;  &#10;  Extra items in the left set:&#10;  '6e7d865ab1edcfa4c1a90dad4d15d9d0d2a68eb370176fa2b79c138e428b205e'&#10;  Extra items in the right set:&#10;  'a2ebfc3c59a2120aebbaa41e266fde738ee3a7e14e85d7c65d7a9b09aaebca3e'&#10;  Use -v to get more diff">tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ops-validation-2026-11-24/rag-bytehash-fix-20261125-01/pytest-before/test_source_digest_matches_ori5')
+raw = b'# \xeb\x8c\x80\xec\x9d\x91\r\n\xec\xa1\xb0\xec\x82\xac \xe2\x9c\x93 alpha.\r\n## Verify\r\nNmap \xeb\xb0\x94\xec\x9d\xb4\xed\x8a\xb8 alert.\r\n'
+title = '대응', sections = ['# 대응\n조사 ✓ alpha.', '## Verify\nNmap 바이트 alert.']
+
+    @pytest.mark.parametrize(
+        "raw,title,sections",
+        [
+            (TEXT.encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r\n").encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r").encode(), "Response", SECTIONS),
+            (
+                b"# Response\r\nIntro scanner.\r## Verify\nNmap alert bytes.\r\n## Decide\rRecord verdict.\n",
+                "Response",
+                SECTIONS,
+            ),
+            (
+                UNICODE.encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                UNICODE.replace("\n", "\r\n").encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                b"\xef\xbb\xbf" + TEXT.replace("\n", "\r\n").encode(),
+                "guide",
+                ["\ufeff# Response\nIntro scanner.", *SECTIONS[1:]],
+            ),
+        ],
+        ids=("lf", "crlf", "cr", "mixed-newlines", "unicode-lf", "unicode-crlf", "utf8-bom-crlf"),
+    )
+    def test_source_digest_matches_original_document_bytes(tmp_path, raw, title, sections):
+        store = load_document(tmp_path, raw)
+    
+        assert [chunk.content for chunk in store.chunks] == sections
+        assert [chunk.chunk_id for chunk in store.chunks] == [
+            f"guide-sec{index + 1}" for index in range(len(sections))
+        ]
+        assert {chunk.document_title for chunk in store.chunks} == {title}
+&gt;       assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
+E       AssertionError: assert {'6e7d865ab1e...138e428b205e'} == {'a2ebfc3c59a...9b09aaebca3e'}
+E         
+E         Extra items in the left set:
+E         '6e7d865ab1edcfa4c1a90dad4d15d9d0d2a68eb370176fa2b79c138e428b205e'
+E         Extra items in the right set:
+E         'a2ebfc3c59a2120aebbaa41e266fde738ee3a7e14e85d7c65d7a9b09aaebca3e'
+E         Use -v to get more diff
+
+tests\test_rag_document_bytes.py:63: AssertionError</failure></testcase><testcase classname="tests.test_rag_document_bytes" name="test_source_digest_matches_original_document_bytes[utf8-bom-crlf]" time="0.006"><failure message="AssertionError: assert {'4095b8fe558...cc9ab5e82cec'} == {'01d73edc519...b5d8e528217c'}&#10;  &#10;  Extra items in the left set:&#10;  '4095b8fe558fb5dbdef7ec3a6c17d9c8e60e704797148a21d949cc9ab5e82cec'&#10;  Extra items in the right set:&#10;  '01d73edc51914842435f2f3acbaf65c94af1cce360dbe52ae881b5d8e528217c'&#10;  Use -v to get more diff">tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ops-validation-2026-11-24/rag-bytehash-fix-20261125-01/pytest-before/test_source_digest_matches_ori6')
+raw = b'\xef\xbb\xbf# Response\r\nIntro scanner.\r\n## Verify\r\nNmap alert bytes.\r\n## Decide\r\nRecord verdict.\r\n'
+title = 'guide'
+sections = ['\ufeff# Response\nIntro scanner.', '## Verify\nNmap alert bytes.', '## Decide\nRecord verdict.']
+
+    @pytest.mark.parametrize(
+        "raw,title,sections",
+        [
+            (TEXT.encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r\n").encode(), "Response", SECTIONS),
+            (TEXT.replace("\n", "\r").encode(), "Response", SECTIONS),
+            (
+                b"# Response\r\nIntro scanner.\r## Verify\nNmap alert bytes.\r\n## Decide\rRecord verdict.\n",
+                "Response",
+                SECTIONS,
+            ),
+            (
+                UNICODE.encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                UNICODE.replace("\n", "\r\n").encode(),
+                "대응",
+                ["# 대응\n조사 ✓ alpha.", "## Verify\nNmap 바이트 alert."],
+            ),
+            (
+                b"\xef\xbb\xbf" + TEXT.replace("\n", "\r\n").encode(),
+                "guide",
+                ["\ufeff# Response\nIntro scanner.", *SECTIONS[1:]],
+            ),
+        ],
+        ids=("lf", "crlf", "cr", "mixed-newlines", "unicode-lf", "unicode-crlf", "utf8-bom-crlf"),
+    )
+    def test_source_digest_matches_original_document_bytes(tmp_path, raw, title, sections):
+        store = load_document(tmp_path, raw)
+    
+        assert [chunk.content for chunk in store.chunks] == sections
+        assert [chunk.chunk_id for chunk in store.chunks] == [
+            f"guide-sec{index + 1}" for index in range(len(sections))
+        ]
+        assert {chunk.document_title for chunk in store.chunks} == {title}
+&gt;       assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
+E       AssertionError: assert {'4095b8fe558...cc9ab5e82cec'} == {'01d73edc519...b5d8e528217c'}
+E         
+E         Extra items in the left set:
+E         '4095b8fe558fb5dbdef7ec3a6c17d9c8e60e704797148a21d949cc9ab5e82cec'
+E         Extra items in the right set:
+E         '01d73edc51914842435f2f3acbaf65c94af1cce360dbe52ae881b5d8e528217c'
+E         Use -v to get more diff
+
+tests\test_rag_document_bytes.py:63: AssertionError</failure></testcase><testcase classname="tests.test_rag_document_bytes" name="test_newline_only_change_updates_digest_without_changing_search" time="0.010"><failure message="AssertionError: assert 'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6' != 'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'&#10; +  where 'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6' = KnowledgeChunk(chunk_id='guide-sec1', document_title='Response', file_path='C:/Users/user/Documents/ChatGPT/Suricata-S..., sha256='ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6', keywords=['intro', 'scanner', 'response']).sha256&#10; +  and   'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6' = KnowledgeChunk(chunk_id='guide-sec1', document_title='Response', file_path='C:/Users/user/Documents/ChatGPT/Suricata-S..., sha256='ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6', keywords=['intro', 'scanner', 'response']).sha256">tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ops-validation-2026-11-24/rag-bytehash-fix-20261125-01/pytest-before/test_newline_only_change_updat0')
+
+    def test_newline_only_change_updates_digest_without_changing_search(tmp_path):
+        lf_dir = tmp_path / "lf"
+        crlf_dir = tmp_path / "crlf"
+        lf_dir.mkdir()
+        crlf_dir.mkdir()
+        lf = load_document(lf_dir, TEXT.encode())
+        crlf = load_document(crlf_dir, TEXT.replace("\n", "\r\n").encode())
+    
+        assert [chunk.content for chunk in lf.chunks] == [chunk.content for chunk in crlf.chunks]
+        assert [set(chunk.keywords) for chunk in lf.chunks] == [
+            set(chunk.keywords) for chunk in crlf.chunks
+        ]
+&gt;       assert lf.chunks[0].sha256 != crlf.chunks[0].sha256
+E       AssertionError: assert 'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6' != 'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6'
+E        +  where 'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6' = KnowledgeChunk(chunk_id='guide-sec1', document_title='Response', file_path='C:/Users/user/Documents/ChatGPT/Suricata-S..., sha256='ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6', keywords=['intro', 'scanner', 'response']).sha256
+E        +  and   'ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6' = KnowledgeChunk(chunk_id='guide-sec1', document_title='Response', file_path='C:/Users/user/Documents/ChatGPT/Suricata-S..., sha256='ec199ec8feb4309364aabd66f29fe3caf704b41b950a9245d2d6705f000cfcb6', keywords=['intro', 'scanner', 'response']).sha256
+
+tests\test_rag_document_bytes.py:78: AssertionError</failure></testcase><testcase classname="tests.test_rag_document_bytes" name="test_sha_is_for_whole_document_not_each_normalized_chunk" time="0.006"><failure message="AssertionError: assert {'6d76774bd44...2cb5158560b1'} == {'1271f091fa1...c116cf6114c5'}&#10;  &#10;  Extra items in the left set:&#10;  '6d76774bd44c20961eae550e793dc25afc837fcfe5d5d7590ae02cb5158560b1'&#10;  Extra items in the right set:&#10;  '1271f091fa140369423c63ff4f9cfa83e92ca523f8e827d684dbc116cf6114c5'&#10;  Use -v to get more diff">tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ops-validation-2026-11-24/rag-bytehash-fix-20261125-01/pytest-before/test_sha_is_for_whole_document0')
+
+    def test_sha_is_for_whole_document_not_each_normalized_chunk(tmp_path):
+        raw = b"# Full document\r\nfirst text\r\n## Second\r\nother content\r\n"
+        store = load_document(tmp_path, raw)
+    
+        assert len(store.chunks) == 2
+        assert len({chunk.content for chunk in store.chunks}) == 2
+&gt;       assert {chunk.sha256 for chunk in store.chunks} == {hashlib.sha256(raw).hexdigest()}
+E       AssertionError: assert {'6d76774bd44...2cb5158560b1'} == {'1271f091fa1...c116cf6114c5'}
+E         
+E         Extra items in the left set:
+E         '6d76774bd44c20961eae550e793dc25afc837fcfe5d5d7590ae02cb5158560b1'
+E         Extra items in the right set:
+E         '1271f091fa140369423c63ff4f9cfa83e92ca523f8e827d684dbc116cf6114c5'
+E         Use -v to get more diff
+
+tests\test_rag_document_bytes.py:93: AssertionError</failure></testcase><testcase classname="tests.test_rag_document_bytes" name="test_empty_or_whitespace_document_remains_unindexed[]" time="0.005" /><testcase classname="tests.test_rag_document_bytes" name="test_empty_or_whitespace_document_remains_unindexed[\r\n\t \r]" time="0.022" /><testcase classname="tests.test_rag_document_bytes" name="test_empty_or_whitespace_document_remains_unindexed[ \n\n]" time="0.007" /><testcase classname="tests.test_rag_document_bytes" name="test_invalid_utf8_skips_only_that_document" time="0.008" /><testcase classname="tests.test_rag_document_bytes" name="test_read_error_skips_only_unreadable_document" time="0.007" /><testcase classname="tests.test_rag_document_bytes" name="test_markdown_directory_is_not_indexed_as_a_file" time="0.006" /><testcase classname="tests.test_rag_document_bytes" name="test_missing_knowledge_directories_remain_empty" time="0.004" /><testcase classname="tests.test_rag_document_bytes" name="test_repository_documents_use_exact_source_file_hashes" time="0.015"><failure message="AssertionError: PLAYBOOKS.md&#10;assert {'2a837077d4d...b3eaf3dedc42'} == {'86f8c9cc7e9...42b6297a1598'}&#10;  &#10;  Extra items in the left set:&#10;  '2a837077d4d654d2130acbc7403eafd38b041d69cf34fb7f23d8b3eaf3dedc42'&#10;  Extra items in the right set:&#10;  '86f8c9cc7e9fb25ca8024455dc11acdad0b8a7e62f3946c4d13d42b6297a1598'&#10;  Use -v to get more diff">def test_repository_documents_use_exact_source_file_hashes():
+        """Existing local files are observed, never treated as approved knowledge."""
+        root = Path(__file__).resolve().parents[1]
+        books = root / "playbooks"
+        documents = root / "docs/06-detection"
+        paths = sorted([*books.glob("*.md"), *documents.glob("*.md")])
+        store = KnowledgeStore(playbooks_dir=books, docs_dir=documents)
+    
+        assert paths
+        assert {Path(chunk.file_path).resolve() for chunk in store.chunks} == set(paths)
+        for path in paths:
+            actual = {chunk.sha256 for chunk in store.chunks if Path(chunk.file_path) == path}
+&gt;           assert actual == {hashlib.sha256(path.read_bytes()).hexdigest()}, path.name
+E           AssertionError: PLAYBOOKS.md
+E           assert {'2a837077d4d...b3eaf3dedc42'} == {'86f8c9cc7e9...42b6297a1598'}
+E             
+E             Extra items in the left set:
+E             '2a837077d4d654d2130acbc7403eafd38b041d69cf34fb7f23d8b3eaf3dedc42'
+E             Extra items in the right set:
+E             '86f8c9cc7e9fb25ca8024455dc11acdad0b8a7e62f3946c4d13d42b6297a1598'
+E             Use -v to get more diff
+
+tests\test_rag_document_bytes.py:173: AssertionError</failure></testcase></testsuite></testsuites>

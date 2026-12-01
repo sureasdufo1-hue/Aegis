@@ -1,0 +1,98 @@
+{
+  "kind": "INDEPENDENT_ASSET_BRIEFING_SEMANTIC_REVIEW",
+  "recorded_at_utc": "2026-11-26T23:12:55.213925+00:00",
+  "reviewer_kind": "INDEPENDENT_AGENT_CONTENT_REVIEW_NOT_OPERATOR_APPROVAL",
+  "scope": "One preserved native patch-demo-web response compared with its exact native input and historical measured source projection.",
+  "artifact_identities": {
+    "native_request": {
+      "bytes": 7622,
+      "sha256": "0ea39de5a9dbdde753b0573483484b32a03ee5d95677de4dab7b8338aac32c84"
+    },
+    "native_response": {
+      "bytes": 23945,
+      "sha256": "cbbab0304acf7a4700515e9ad96aeae83555fb488edae9a002b30b35398bc24d"
+    },
+    "measured_source_detail": {
+      "bytes": 5180,
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "generation_http_result": {
+      "bytes": 669,
+      "sha256": "babc0a51cae126b38ff371d4888bba9f8de238726e6a732fb3040ed1ee148f21"
+    }
+  },
+  "asset_id": "patch-demo-web",
+  "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+  "offline_replay": {
+    "result": "ACCEPTS_SHAPE_ONLY",
+    "input_sha256": "c02c19912999e25b53f69d23fd9aa5bcd38d81f87d03f16453726969a454082e",
+    "method": "prepare_asset_briefing(preserved measured detail) then _normalize_native(parsed preserved native response), without provider/session/request.",
+    "summary_chars": 92,
+    "question_chars": [
+      41,
+      25
+    ],
+    "reason_chars": [
+      74,
+      63
+    ],
+    "available_reference_aliases": [
+      "A1",
+      "A2"
+    ],
+    "limitation": "Language, shape and reference identity checks do not establish semantic support."
+  },
+  "semantic_result": "FAIL",
+  "findings": [
+    {
+      "id": "SEM-01",
+      "field": "summary",
+      "finding": "The output states that two OpenVEX snapshots were provided. The input contains one OpenVEX snapshot reference A2 and two image/product rows within it. This confuses source count with product-row count."
+    },
+    {
+      "id": "SEM-02",
+      "field": "comparison_question.reason",
+      "finding": "The reason asserts that OpenVEX is based on package versions and patch status. Those conclusions and patch-status fields were deliberately absent from the native observation projection; the question cites only A1, the native patch case reference, rather than evidence supporting that OpenVEX claim."
+    },
+    {
+      "id": "SEM-03",
+      "field": "evidence_question.reason",
+      "finding": "The reason describes only OpenVEX as available, although the native input also supplies A1 native patch case data, minimist and recorded version1.2.6. It does correctly acknowledge absent SOC cases and assessment findings."
+    }
+  ],
+  "observed_boundaries": {
+    "korean_readable": true,
+    "no_invented_soc_or_debian_asset_join": true,
+    "debian_not_verified_findings_excluded_from_native_input": true,
+    "no_final_incident_or_vulnerability_verdict_assertion": true,
+    "no_approval_request_or_operator_authority_assertion": true,
+    "no_patch_completion_or_current_deployment_assertion": true,
+    "native_input_excludes_independent_source_verdicts_phase_and_approval": true,
+    "historical_patch_sources_only": true
+  },
+  "mechanical_failure": {
+    "http_status": 503,
+    "mechanical_stage": "FIRST_POST_REQUEST_IDENTITY_RECHECK",
+    "stage_attribution": "CONTROL_FLOW_INFERENCE_FROM_RECEIVED_TRUE_COMPLETED_FALSE_AND_POST_REQUEST_RECHECK_TRUE",
+    "exact_exception_type": "NOT_VERIFIED",
+    "exact_error_cause": "NOT_VERIFIED",
+    "original_reason_code": "ASSET_BRIEFING_OUTPUT_OR_TRANSPORT_INVALID",
+    "original_model_executed": null,
+    "original_execution_outcome": "UNKNOWN",
+    "post_request_identity_rechecked": true,
+    "native_done": true,
+    "native_done_reason": "stop",
+    "native_eval_count": 310,
+    "not_a_validator_content_rejection": true,
+    "explanation": "The original code received the response, then attempted runtime identity verification before setting its completed flag or parsing output. A generic exception at that first post-request identity step was discarded. The later diagnostic identity recheck succeeded. The preserved native output independently passes offline shape/reference validation. Its semantic failures remain separate from the mechanical identity block; no exact transient cause is recoverable from the retained artifacts."
+  },
+  "implementation_bug_demonstrated": false,
+  "prior_fail_records_preserved": true,
+  "native_output_rewritten": false,
+  "new_model_requests": 0,
+  "new_tests": 0,
+  "service_operations": 0,
+  "actions_created": 0,
+  "approval_requests": [],
+  "global_gates": "BLOCKED"
+}

@@ -1,0 +1,429 @@
+{
+  "provenance": "RUNTIME",
+  "scope": "CURRENT_PROFILE_FIREWALL_FLOWS_ONLY",
+  "result": "PASS",
+  "case_count": 12,
+  "cases_by_role": [
+    {
+      "role": "gateway",
+      "observed_at_utc": "2026-11-24T03:13:48.985794+00:00",
+      "cases": [
+        {
+          "name": "dns_udp_new",
+          "result": "PASS",
+          "started": 1795490028.651228,
+          "ended": 1795490028.692758,
+          "actual": {
+            "server": "192.168.111.2",
+            "port": 53,
+            "protocol": "UDP",
+            "source": [
+              "192.168.111.140",
+              58393
+            ],
+            "question": "ntp.ubuntu.com/A",
+            "answer_count": 4,
+            "response_bytes": 96,
+            "rcode": 0
+          }
+        },
+        {
+          "name": "dns_tcp_new",
+          "result": "PASS",
+          "started": 1795490028.6927636,
+          "ended": 1795490028.783585,
+          "actual": {
+            "server": "192.168.111.2",
+            "port": 53,
+            "protocol": "TCP",
+            "source": [
+              "192.168.111.140",
+              57770
+            ],
+            "question": "ntp.ubuntu.com/A",
+            "answer_count": 4,
+            "response_bytes": 96,
+            "rcode": 0
+          }
+        },
+        {
+          "name": "ntp_new_response",
+          "result": "PASS",
+          "started": 1795490028.7835903,
+          "ended": 1795490028.9857824,
+          "actual": {
+            "server": "91.189.91.157",
+            "port": 123,
+            "protocol": "UDP",
+            "source": [
+              "192.168.111.140",
+              33546
+            ],
+            "response_bytes": 48,
+            "mode": 4,
+            "stratum": 2,
+            "clock_changed": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"noprefixroute\":true,\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"ifname\":\"ens33\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:1f:df:3c\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s1\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.111.140\",\"prefixlen\":24,\"metric\":100,\"broadcast\":\"192.168.111.255\",\"scope\":\"global\",\"dynamic\":true,\"label\":\"ens33\",\"valid_life_time\":1738,\"preferred_life_time\":1738},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe1f:df3c\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":3,\"ifname\":\"ens37\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:1f:df:46\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s5\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.10.1\",\"prefixlen\":24,\"broadcast\":\"10.77.10.255\",\"scope\":\"global\",\"label\":\"ens37\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe1f:df46\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":4,\"ifname\":\"ens38\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:1f:df:50\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s6\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.20.1\",\"prefixlen\":24,\"broadcast\":\"10.77.20.255\",\"scope\":\"global\",\"label\":\"ens38\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":5,\"ifname\":\"ens39\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:1f:df:5a\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s7\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.30.1\",\"prefixlen\":24,\"broadcast\":\"10.77.30.255\",\"scope\":\"global\",\"label\":\"ens39\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"192.168.111.2\",\"dev\":\"ens33\",\"lladdr\":\"00:50:56:e8:19:9f\",\"state\":[\"DELAY\"]},{\"dst\":\"10.77.10.30\",\"dev\":\"ens37\",\"lladdr\":\"00:0c:29:95:d7:97\",\"state\":[\"REACHABLE\"]},{\"dst\":\"192.168.111.254\",\"dev\":\"ens33\",\"lladdr\":\"00:50:56:e8:70:22\",\"state\":[\"STALE\"]},{\"dst\":\"192.168.111.1\",\"dev\":\"ens33\",\"lladdr\":\"00:50:56:c0:00:08\",\"state\":[\"REACHABLE\"]},{\"dst\":\"10.77.10.20\",\"dev\":\"ens37\",\"lladdr\":\"00:0c:29:20:2a:a3\",\"state\":[\"REACHABLE\"]},{\"dst\":\"10.77.20.50\",\"dev\":\"ens38\",\"lladdr\":\"00:0c:29:56:f4:4e\",\"state\":[\"REACHABLE\"]},{\"dst\":\"10.77.30.100\",\"dev\":\"ens39\",\"lladdr\":\"00:0c:29:92:fa:65\",\"state\":[\"REACHABLE\"]}]\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "role": "sensor",
+      "observed_at_utc": "2026-11-24T03:13:51.478111+00:00",
+      "cases": [
+        {
+          "name": "dns_udp_new",
+          "result": "PASS",
+          "started": 1795490031.0805824,
+          "ended": 1795490031.1296222,
+          "actual": {
+            "server": "8.8.8.8",
+            "port": 53,
+            "protocol": "UDP",
+            "source": [
+              "10.77.10.20",
+              38735
+            ],
+            "question": "ntp.ubuntu.com/A",
+            "answer_count": 4,
+            "response_bytes": 96,
+            "rcode": 0
+          }
+        },
+        {
+          "name": "dns_tcp_new",
+          "result": "PASS",
+          "started": 1795490031.1296656,
+          "ended": 1795490031.2225108,
+          "actual": {
+            "server": "8.8.8.8",
+            "port": 53,
+            "protocol": "TCP",
+            "source": [
+              "10.77.10.20",
+              45212
+            ],
+            "question": "ntp.ubuntu.com/A",
+            "answer_count": 4,
+            "response_bytes": 96,
+            "rcode": 0
+          }
+        },
+        {
+          "name": "ntp_new_response",
+          "result": "PASS",
+          "started": 1795490031.222551,
+          "ended": 1795490031.4780812,
+          "actual": {
+            "server": "185.125.190.57",
+            "port": 123,
+            "protocol": "UDP",
+            "source": [
+              "10.77.10.20",
+              57289
+            ],
+            "response_bytes": 48,
+            "mode": 4,
+            "stratum": 2,
+            "clock_changed": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"noprefixroute\":true,\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"ifname\":\"ens33\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:20:2a:a3\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s1\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.10.20\",\"prefixlen\":24,\"broadcast\":\"10.77.10.255\",\"scope\":\"global\",\"label\":\"ens33\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe20:2aa3\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":3,\"ifname\":\"ens37\",\"flags\":[\"BROADCAST\",\"MULTICAST\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"DOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:20:2a:ad\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s5\"],\"addr_info\":[]},{\"ifindex\":4,\"ifname\":\"ens38\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:20:2a:b7\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s6\"],\"addr_info\":[]}]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"10.77.10.1\",\"dev\":\"ens33\",\"lladdr\":\"00:0c:29:1f:df:46\",\"state\":[\"REACHABLE\"]},{\"dst\":\"10.77.10.30\",\"dev\":\"ens33\",\"lladdr\":\"00:0c:29:95:d7:97\",\"state\":[\"STALE\"]}]\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "role": "attacker",
+      "observed_at_utc": "2026-11-24T03:13:52.594756+00:00",
+      "cases": [
+        {
+          "name": "allow_lab_ping_3",
+          "result": "PASS",
+          "started": 1795490028.562576,
+          "ended": 1795490030.5765336,
+          "actual": {
+            "argv": [
+              "ping",
+              "-n",
+              "-c",
+              "3",
+              "-W",
+              "1",
+              "-e",
+              "48224",
+              "10.77.30.100"
+            ],
+            "exit_code": 0,
+            "stdout": "PING 10.77.30.100 (10.77.30.100) 56(84) bytes of data.\n64 bytes from 10.77.30.100: icmp_seq=1 ttl=63 time=1.41 ms\n64 bytes from 10.77.30.100: icmp_seq=2 ttl=63 time=0.779 ms\n64 bytes from 10.77.30.100: icmp_seq=3 ttl=63 time=1.15 ms\n\n--- 10.77.30.100 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2006ms\nrtt min/avg/max/mdev = 0.779/1.114/1.410/0.259 ms\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "allow_lab_ssh_tcp_new",
+          "result": "PASS",
+          "started": 1795490030.5765357,
+          "ended": 1795490030.5820682,
+          "actual": {
+            "target": "10.77.30.100",
+            "port": 22,
+            "source": [
+              "10.77.20.50",
+              58434
+            ],
+            "new_tcp_connected": true
+          }
+        },
+        {
+          "name": "deny_attack_gateway_mgmt",
+          "result": "PASS",
+          "started": 1795490030.582075,
+          "ended": 1795490031.587613,
+          "actual": {
+            "argv": [
+              "ping",
+              "-n",
+              "-c",
+              "1",
+              "-W",
+              "1",
+              "-e",
+              "48225",
+              "10.77.10.1"
+            ],
+            "exit_code": 1,
+            "stdout": "PING 10.77.10.1 (10.77.10.1) 56(84) bytes of data.\n\n--- 10.77.10.1 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n",
+            "stderr": "",
+            "requires_matching_drop_counter": true
+          }
+        },
+        {
+          "name": "deny_attack_sensor_mgmt",
+          "result": "PASS",
+          "started": 1795490031.5876217,
+          "ended": 1795490032.5947373,
+          "actual": {
+            "argv": [
+              "ping",
+              "-n",
+              "-c",
+              "1",
+              "-W",
+              "1",
+              "-e",
+              "48226",
+              "10.77.10.20"
+            ],
+            "exit_code": 1,
+            "stdout": "PING 10.77.10.20 (10.77.10.20) 56(84) bytes of data.\n\n--- 10.77.10.20 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n",
+            "stderr": "",
+            "requires_matching_drop_counter": true
+          }
+        }
+      ],
+      "commands": [
+        {
+          "argv": [
+            "ping",
+            "-n",
+            "-c",
+            "3",
+            "-W",
+            "1",
+            "-e",
+            "48224",
+            "10.77.30.100"
+          ],
+          "exit_code": 0,
+          "stdout": "PING 10.77.30.100 (10.77.30.100) 56(84) bytes of data.\n64 bytes from 10.77.30.100: icmp_seq=1 ttl=63 time=1.41 ms\n64 bytes from 10.77.30.100: icmp_seq=2 ttl=63 time=0.779 ms\n64 bytes from 10.77.30.100: icmp_seq=3 ttl=63 time=1.15 ms\n\n--- 10.77.30.100 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2006ms\nrtt min/avg/max/mdev = 0.779/1.114/1.410/0.259 ms\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "ping",
+            "-n",
+            "-c",
+            "1",
+            "-W",
+            "1",
+            "-e",
+            "48225",
+            "10.77.10.1"
+          ],
+          "exit_code": 1,
+          "stdout": "PING 10.77.10.1 (10.77.10.1) 56(84) bytes of data.\n\n--- 10.77.10.1 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n",
+          "stderr": "",
+          "requires_matching_drop_counter": true
+        },
+        {
+          "argv": [
+            "ping",
+            "-n",
+            "-c",
+            "1",
+            "-W",
+            "1",
+            "-e",
+            "48226",
+            "10.77.10.20"
+          ],
+          "exit_code": 1,
+          "stdout": "PING 10.77.10.20 (10.77.10.20) 56(84) bytes of data.\n\n--- 10.77.10.20 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n",
+          "stderr": "",
+          "requires_matching_drop_counter": true
+        },
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"noprefixroute\":true,\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:56:f4:4e\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.20.50\",\"prefixlen\":24,\"broadcast\":\"10.77.20.255\",\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe56:f44e\",\"prefixlen\":64,\"scope\":\"link\",\"protocol\":\"kernel_ll\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"10.77.20.1\",\"dev\":\"eth0\",\"lladdr\":\"00:0c:29:1f:df:50\",\"state\":[\"REACHABLE\"]}]\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "role": "victim",
+      "observed_at_utc": "2026-11-24T03:13:52.480523+00:00",
+      "cases": [
+        {
+          "name": "allow_existing_manager_tcp_new",
+          "result": "PASS",
+          "started": 1795490030.4634514,
+          "ended": 1795490030.4774528,
+          "actual": {
+            "target": "10.77.10.30",
+            "port": 1514,
+            "source": [
+              "10.77.30.100",
+              46702
+            ],
+            "new_tcp_connected": true
+          }
+        },
+        {
+          "name": "deny_victim_router_mgmt_ssh",
+          "result": "PASS",
+          "started": 1795490030.4774694,
+          "ended": 1795490032.4805021,
+          "actual": {
+            "target": "10.77.10.1",
+            "port": 22,
+            "new_tcp_connected": false,
+            "outcome": "TIMEOUT",
+            "elapsed": 2.0029948309529573,
+            "requires_matching_drop_counter": true
+          }
+        }
+      ],
+      "commands": [
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"noprefixroute\":true,\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"ifname\":\"ens33\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:92:fa:65\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s1\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.30.100\",\"prefixlen\":24,\"broadcast\":\"10.77.30.255\",\"scope\":\"global\",\"label\":\"ens33\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe92:fa65\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"10.77.30.1\",\"dev\":\"ens33\",\"lladdr\":\"00:0c:29:1f:df:5a\",\"state\":[\"REACHABLE\"]}]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "ss",
+            "-H",
+            "-n",
+            "-t",
+            "state",
+            "established",
+            "(",
+            "dport",
+            "=",
+            ":1514",
+            ")"
+          ],
+          "exit_code": 0,
+          "stdout": "0      0      10.77.30.100:59217 10.77.10.30:1514\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "negative_verdict_requires": "Named gateway drop-counter delta; see firewall-validation.json",
+  "source_sha256": {
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\gateway-flow-probes.json": "139b4c5d8e5bfe52c4df293afc1ca3dc9b9a5451314dde37a963557d524a433a",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\sensor-flow-probes.json": "a4f6bb9d59ef8c95a7adfff5876bb5ca36886ca31a21b70329c05898728f6855",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\attacker-flow-probes.json": "ebf4d81239670fdf2292496fc82cd15b5ee5898f39806adbe9a4fa20e55b1702",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\victim-flow-probes.json": "fb696f563addf6e9fb8895cac3c523c9c3a510b96a78be8abf3e1570a2fea6b3"
+  }
+}

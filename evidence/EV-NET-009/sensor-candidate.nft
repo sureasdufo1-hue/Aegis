@@ -1,0 +1,64 @@
+# Current-profile transition policy; verification status is recorded separately.
+# Fresh dependency record: sensor-dependencies.json, 2026-11-24 02:30:10 UTC.
+# Add this owned table only; do not change forwarding, addresses, or capture flags.
+# ens37 is unused/DOWN; ens38 is a no-L3 passive monitor, not an IP endpoint.
+# The baseline Agent destination rule does not prove an installed Agent or SIEM.
+table inet soc_fw_sensor_20261124 {
+    counter allow_input_loopback { }
+    counter deny_monitor_input { }
+    counter deny_crosszone_input { }
+    counter deny_input_invalid { }
+    counter allow_input_established { }
+    counter allow_gateway_ssh { }
+    counter allow_canonical_admin_ssh { }
+    counter allow_gateway_icmp { }
+    counter allow_input_nd { }
+    counter drop_input_default { }
+    counter drop_forward_default { }
+    counter allow_output_loopback { }
+    counter deny_monitor_output { }
+    counter deny_output_invalid { }
+    counter allow_output_established { }
+    counter allow_baseline_agent { }
+    counter allow_sensor_dns { }
+    counter allow_sensor_ntp { }
+    counter allow_gateway_diagnostic_icmp { }
+    counter allow_output_nd { }
+    counter drop_output_default { }
+
+    chain input {
+        type filter hook input priority -10; policy drop;
+        iifname "lo" counter name allow_input_loopback accept
+        iifname { "ens37", "ens38" } counter name deny_monitor_input drop
+        # Reject routed Lab-zone sources; public DNS/NTP reply sources remain valid.
+        iifname "ens33" ip saddr { 10.77.20.0/24, 10.77.30.0/24 } counter name deny_crosszone_input drop
+        ct state invalid counter name deny_input_invalid drop
+        meta nfproto ipv4 ct state { established, related } counter name allow_input_established accept
+        iifname "ens33" ip saddr 10.77.10.1 ip daddr 10.77.10.20 tcp dport 22 counter name allow_gateway_ssh accept
+        # Future canonical management path; not evidence of host reachability.
+        iifname "ens33" ip saddr 10.77.10.10 ip daddr 10.77.10.20 tcp dport 22 counter name allow_canonical_admin_ssh accept
+        iifname "ens33" ip saddr 10.77.10.1 ip daddr 10.77.10.20 icmp type echo-request counter name allow_gateway_icmp accept
+        iifname "ens33" ip6 saddr { ::, fe80::/10 } ip6 daddr { fe80::/10, ff02::/16 } ip6 hoplimit 255 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } icmpv6 code 0 counter name allow_input_nd accept
+        counter name drop_input_default drop
+    }
+
+    chain forward {
+        type filter hook forward priority -10; policy drop;
+        counter name drop_forward_default drop
+    }
+
+    chain output {
+        type filter hook output priority -10; policy drop;
+        oifname "lo" counter name allow_output_loopback accept
+        oifname { "ens37", "ens38" } counter name deny_monitor_output drop
+        ct state invalid counter name deny_output_invalid drop
+        meta nfproto ipv4 ct state { established, related } counter name allow_output_established accept
+        oifname "ens33" ip saddr 10.77.10.20 ip daddr 10.77.10.10 tcp dport { 1514, 1515 } counter name allow_baseline_agent accept
+        oifname "ens33" ip saddr 10.77.10.20 ip daddr { 1.1.1.1, 8.8.8.8 } udp dport 53 counter name allow_sensor_dns accept
+        oifname "ens33" ip saddr 10.77.10.20 ip daddr { 1.1.1.1, 8.8.8.8 } tcp dport 53 counter name allow_sensor_dns accept
+        oifname "ens33" ip saddr 10.77.10.20 ip daddr 185.125.190.57 udp dport 123 counter name allow_sensor_ntp accept
+        oifname "ens33" ip saddr 10.77.10.20 ip daddr 10.77.10.1 icmp type echo-request counter name allow_gateway_diagnostic_icmp accept
+        oifname "ens33" ip6 saddr { ::, fe80::/10 } ip6 daddr { fe80::/10, ff02::/16 } ip6 hoplimit 255 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } icmpv6 code 0 counter name allow_output_nd accept
+        counter name drop_output_default drop
+    }
+}

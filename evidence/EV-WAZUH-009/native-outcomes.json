@@ -1,0 +1,457 @@
+{
+  "result": "PASS",
+  "scope": "ISOLATED_NATIVE_WAZUH_CANDIDATE_SYNTHETIC_REPLAY_ONLY",
+  "input_data_provenance": "SYNTHETIC",
+  "native_execution": "ACTUALLY_MEASURED",
+  "started_at": "2026-11-25T15:28:52.717780+00:00",
+  "completed_at": "2026-11-25T15:29:15.746401+00:00",
+  "case_count": 11,
+  "event_count": 20,
+  "rule_counts": {
+    "100103": 7,
+    "100100": 1,
+    "5760": 6,
+    "5715": 6
+  },
+  "cases": [
+    {
+      "case_id": "syn-volume-only",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 1,
+      "events": [
+        {
+          "event_kind": "syn-volume",
+          "decoder": "json",
+          "rule_id": "100103",
+          "level": 8,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "post-volume-only",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 1,
+      "events": [
+        {
+          "event_kind": "post-volume",
+          "decoder": "json",
+          "rule_id": "100103",
+          "level": 8,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-sid-only",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 1,
+      "events": [
+        {
+          "event_kind": "unknown-volume",
+          "decoder": "json",
+          "rule_id": "100100",
+          "level": 3,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "host-failure-only",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 1,
+      "events": [
+        {
+          "event_kind": "host-failure",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "level": 5,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_failed"
+          ],
+          "authentication_outcome": "failure",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1110.001', 'T1021.004']",
+            "mitre.tactic": "['Credential Access', 'Lateral Movement']",
+            "mitre.technique": "['Password Guessing', 'SSH']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "host-success-only",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 1,
+      "events": [
+        {
+          "event_kind": "host-success",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "level": 3,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_success"
+          ],
+          "authentication_outcome": "success",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1078', 'T1021']",
+            "mitre.tactic": "['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']",
+            "mitre.technique": "['Valid Accounts', 'Remote Services']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "syn-then-failure",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 2,
+      "events": [
+        {
+          "event_kind": "syn-volume",
+          "decoder": "json",
+          "rule_id": "100103",
+          "level": 8,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-failure",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "level": 5,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_failed"
+          ],
+          "authentication_outcome": "failure",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1110.001', 'T1021.004']",
+            "mitre.tactic": "['Credential Access', 'Lateral Movement']",
+            "mitre.technique": "['Password Guessing', 'SSH']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "syn-then-success",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 2,
+      "events": [
+        {
+          "event_kind": "syn-volume",
+          "decoder": "json",
+          "rule_id": "100103",
+          "level": 8,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-success",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "level": 3,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_success"
+          ],
+          "authentication_outcome": "success",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1078', 'T1021']",
+            "mitre.tactic": "['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']",
+            "mitre.technique": "['Valid Accounts', 'Remote Services']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "syn-failure-success",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 3,
+      "events": [
+        {
+          "event_kind": "syn-volume",
+          "decoder": "json",
+          "rule_id": "100103",
+          "level": 8,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-failure",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "level": 5,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_failed"
+          ],
+          "authentication_outcome": "failure",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1110.001', 'T1021.004']",
+            "mitre.tactic": "['Credential Access', 'Lateral Movement']",
+            "mitre.technique": "['Password Guessing', 'SSH']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-success",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "level": 3,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_success"
+          ],
+          "authentication_outcome": "success",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1078', 'T1021']",
+            "mitre.tactic": "['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']",
+            "mitre.technique": "['Valid Accounts', 'Remote Services']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "post-then-success",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 2,
+      "events": [
+        {
+          "event_kind": "post-volume",
+          "decoder": "json",
+          "rule_id": "100103",
+          "level": 8,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-success",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "level": 3,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_success"
+          ],
+          "authentication_outcome": "success",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1078', 'T1021']",
+            "mitre.tactic": "['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']",
+            "mitre.technique": "['Valid Accounts', 'Remote Services']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "three-failures-then-success",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 4,
+      "events": [
+        {
+          "event_kind": "host-failure",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "level": 5,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_failed"
+          ],
+          "authentication_outcome": "failure",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1110.001', 'T1021.004']",
+            "mitre.tactic": "['Credential Access', 'Lateral Movement']",
+            "mitre.technique": "['Password Guessing', 'SSH']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-failure",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "level": 5,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_failed"
+          ],
+          "authentication_outcome": "failure",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1110.001', 'T1021.004']",
+            "mitre.tactic": "['Credential Access', 'Lateral Movement']",
+            "mitre.technique": "['Password Guessing', 'SSH']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-failure",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "level": 5,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_failed"
+          ],
+          "authentication_outcome": "failure",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1110.001', 'T1021.004']",
+            "mitre.tactic": "['Credential Access', 'Lateral Movement']",
+            "mitre.technique": "['Password Guessing', 'SSH']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "host-success",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "level": 3,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_success"
+          ],
+          "authentication_outcome": "success",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1078', 'T1021']",
+            "mitre.tactic": "['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']",
+            "mitre.technique": "['Valid Accounts', 'Remote Services']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    },
+    {
+      "case_id": "success-then-syn",
+      "result": "PASS",
+      "input_data_provenance": "SYNTHETIC",
+      "event_count": 2,
+      "events": [
+        {
+          "event_kind": "host-success",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "level": 3,
+          "groups": [
+            "syslog",
+            "sshd",
+            "authentication_success"
+          ],
+          "authentication_outcome": "success",
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {
+            "mitre.id": "['T1078', 'T1021']",
+            "mitre.tactic": "['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']",
+            "mitre.technique": "['Valid Accounts', 'Remote Services']"
+          },
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        },
+        {
+          "event_kind": "syn-volume",
+          "decoder": "json",
+          "rule_id": "100103",
+          "level": 8,
+          "groups": [
+            "suricata",
+            "ids",
+            "soc_correlation"
+          ],
+          "authentication_outcome": null,
+          "input_binding": "EXACT_NATIVE_FULL_EVENT_TEXT",
+          "vendor_mitre_metadata": {},
+          "mitre_scope": "NATIVE_RULE_METADATA_NOT_VERIFIED_BEHAVIOR_MAPPING"
+        }
+      ]
+    }
+  ],
+  "production_identity_preserved": true,
+  "owned_clone_absence_verified": true,
+  "global_gates": "BLOCKED"
+}

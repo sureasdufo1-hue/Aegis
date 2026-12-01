@@ -1,0 +1,62 @@
+Starting wazuh-logtest v4.14.7
+Type one log per line
+
+**Phase 1: Completed pre-decoding.
+	full event: '{"timestamp":"2026-11-25T00:00:00.000000Z","event_type":"alert","src_ip":"10.77.20.20","src_port":45130,"dest_ip":"10.77.30.20","dest_port":22,"proto":"TCP","data_provenance":"SYNTHETIC","alert":{"gid":1,"signature_id":9020001,"rev":3,"signature":"SYNTHETIC offline volume fixture","category":"Misc activity","severity":3}}'
+
+**Phase 2: Completed decoding.
+	name: 'json'
+	alert.category: 'Misc activity'
+	alert.gid: '1'
+	alert.rev: '3'
+	alert.severity: '3'
+	alert.signature: 'SYNTHETIC offline volume fixture'
+	alert.signature_id: '9020001'
+	data_provenance: 'SYNTHETIC'
+	dest_ip: '10.77.30.20'
+	dest_port: '22'
+	event_type: 'alert'
+	proto: 'TCP'
+	src_ip: '10.77.20.20'
+	src_port: '45130'
+	timestamp: '2026-11-25T00:00:00.000000Z'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '8'
+	description: 'SOC-ANOMALY: Network SYN or HTTP login-request volume threshold matched; authentication outcome not established [SYNTHETIC offline volume fixture]'
+	groups: '['suricata', 'ids', 'soc_correlation']'
+	firedtimes: '1'
+	mail: 'True'
+**Alert to be generated.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Nov 25 00:00:02 soc-victim sshd[12346]: Accepted password for fixture_user from 10.77.20.20 port 45130 ssh2'
+	timestamp: 'Nov 25 00:00:02'
+	hostname: 'soc-victim'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'fixture_user'
+	srcip: '10.77.20.20'
+	srcport: '45130'
+
+**Phase 3: Completed filtering (rules).
+	id: '5715'
+	level: '3'
+	description: 'sshd: authentication success.'
+	groups: '['syslog', 'sshd', 'authentication_success']'
+	firedtimes: '1'
+	gdpr: '['IV_32.2']'
+	gpg13: '['7.1', '7.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	mitre.id: '['T1078', 'T1021']'
+	mitre.tactic: '['Defense Evasion', 'Persistence', 'Privilege Escalation', 'Initial Access', 'Lateral Movement']'
+	mitre.technique: '['Valid Accounts', 'Remote Services']'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.5']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.

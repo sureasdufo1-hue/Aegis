@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-SURI-011",
+  "result": "BLOCKED",
+  "scope": "FULL_FIVE_RULE_FILE_OFFLINE_PROFILE_PARTIAL_NATIVE_EXECUTION_ONLY",
+  "execution_provenance": "RUNTIME",
+  "input_data_provenance": "SYNTHETIC",
+  "run_id": "20261126-auth-suri-03",
+  "started_at_utc": "2026-11-25T16:24:02.836537+00:00",
+  "completed_at_utc": "2026-11-25T16:27:13.482844+00:00",
+  "reason": "JOB_WALL_DEADLINE",
+  "native_version_result": "PASS",
+  "native_version": "8.0.6",
+  "full_five_rule_file_configuration_validation": "PASS",
+  "configuration_validation_scope": "PRIVATE_DERIVED_OFFLINE_YAML_WITH_CANDIDATE_AUTH_RULES; NOT OPERATING_INSTALLATION",
+  "static_rule_inventory": {
+    "inventory_sha256": "48e48fae61093429bf0e95fb14625974ce7328a0d2d8b3e388e00f0629146dbe",
+    "rule_files": 5,
+    "source_sid_count": 52602
+  },
+  "native_rule_load_counters": {
+    "rule_files": 5,
+    "loaded": 52602,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native_signatures_processed": 52607,
+  "native_signatures_processed_scope": "SEPARATE_NATIVE_COUNTER; NOT_SOURCE_SID_COUNT",
+  "native_commands_planned": 16,
+  "native_commands_attempted": 4,
+  "native_commands_completed_exit0": 3,
+  "native_commands_interrupted": 1,
+  "native_commands": [
+    {
+      "tag": "version",
+      "argv": [
+        "/usr/bin/suricata",
+        "-V"
+      ],
+      "started_at_utc": "2026-11-25T16:24:20.570083+00:00",
+      "ended_at_utc": "2026-11-25T16:24:20.678161+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 0.108078,
+      "stdout_bytes": 39,
+      "stdout_sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "PASS"
+    },
+    {
+      "tag": "T",
+      "argv": [
+        "/usr/bin/suricata",
+        "--init-errors-fatal",
+        "-v",
+        "-c",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/inputs/effective.yaml",
+        "--pidfile",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/offline.pid",
+        "-T",
+        "-l",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/logs/T"
+      ],
+      "started_at_utc": "2026-11-25T16:24:23.135637+00:00",
+      "ended_at_utc": "2026-11-25T16:25:22.193576+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 59.057939,
+      "stdout_bytes": 1637,
+      "stdout_sha256": "019e5c90b0ff8d99cfeff6071e132278449778a8c5e5ea59bae150a64bec2a85",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_rule_load_counters": {
+        "rule_files": 5,
+        "loaded": 52602,
+        "failed": 0,
+        "skipped": 0
+      },
+      "warning_categories": [
+        "EXISTING_9010001_DUPLICATE_HTTP_URI_INSTANCE",
+        "EXISTING_9000005_SYN_ONLY_TOCLIENT_DIRECTION_DISABLED"
+      ],
+      "configuration_validation_result": "PASS",
+      "result": "PASS"
+    },
+    {
+      "tag": "pcap-00",
+      "argv": [
+        "/usr/bin/suricata",
+        "--init-errors-fatal",
+        "-v",
+        "-c",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/inputs/effective.yaml",
+        "--pidfile",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/offline.pid",
+        "-r",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/inputs/syn-4-below.synthetic.pcap",
+        "--runmode",
+        "single",
+        "-l",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/logs/pcap-00"
+      ],
+      "started_at_utc": "2026-11-25T16:25:25.318404+00:00",
+      "ended_at_utc": "2026-11-25T16:26:17.309241+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 51.990837,
+      "stdout_bytes": 2003,
+      "stdout_sha256": "302c1acb72f390e44421d7333828ebaf4afe0f5287e5a8eee525fec424312630",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_rule_load_counters": {
+        "rule_files": 5,
+        "loaded": 52602,
+        "failed": 0,
+        "skipped": 0
+      },
+      "warning_categories": [
+        "EXISTING_9010001_DUPLICATE_HTTP_URI_INSTANCE",
+        "EXISTING_9000005_SYN_ONLY_TOCLIENT_DIRECTION_DISABLED"
+      ],
+      "native_read_completion": "PASS",
+      "behavior_acceptance": "BLOCKED; WHOLE14CASE_RUN_NOT_COMPLETED"
+    },
+    {
+      "tag": "pcap-01",
+      "argv": [
+        "/usr/bin/suricata",
+        "--init-errors-fatal",
+        "-v",
+        "-c",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/inputs/effective.yaml",
+        "--pidfile",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/offline.pid",
+        "-r",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/inputs/syn-5-threshold.synthetic.pcap",
+        "--runmode",
+        "single",
+        "-l",
+        "/var/lib/soc-lab-web-auth/20261126-auth-suri-03/logs/pcap-01"
+      ],
+      "started_at_utc": "2026-11-25T16:26:19.565597+00:00",
+      "ended_at_utc": "2026-11-25T16:27:06.927070+00:00",
+      "exit_code": -9,
+      "elapsed_seconds": 47.361473,
+      "stdout_bytes": 1511,
+      "stdout_sha256": "96457d574b7c670f4da0d4822058669d1abd0707d9a5c91b75f960cf716e7468",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_rule_load_counters": {
+        "rule_files": 5,
+        "loaded": 52602,
+        "failed": 0,
+        "skipped": 0
+      },
+      "warning_categories": [
+        "EXISTING_9010001_DUPLICATE_HTTP_URI_INSTANCE",
+        "EXISTING_9000005_SYN_ONLY_TOCLIENT_DIRECTION_DISABLED"
+      ],
+      "result": "BLOCKED",
+      "owned_native_stop": true,
+      "reason": "JOB_WALL_DEADLINE; OWNED STOP ENDED WITH SIGKILL",
+      "pcap_eof_observed": false,
+      "completed_packet_count": null,
+      "alert_counts": null
+    }
+  ],
+  "planned_pcap_cases": 14,
+  "pcap_cases_completed": 1,
+  "pcap_cases_interrupted": 1,
+  "pcap_cases_not_attempted": 12,
+  "planned_pcap_packets": 643,
+  "independently_verified_completed_pcap_packets": 4,
+  "remaining_planned_packet_completion": "NOT VERIFIED",
+  "whole_14case_behavior_result": "BLOCKED",
+  "positive_auth_volume_detection": "NOT VERIFIED",
+  "retransmission_characterization_result": "BLOCKED",
+  "cases": [
+    {
+      "index": 0,
+      "case_id": "syn-4-below",
+      "pcap_bytes": 328,
+      "pcap_sha256": "db9f3a24bbe9e28fb3ef4310e45b11ed7a63bf8a8db964889f2efd1895fc2ac4",
+      "planned_packet_count": 4,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "PASS",
+      "decoder_packets": 4,
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {
+        "9000005:1": 1
+      },
+      "eve_bytes": 11854,
+      "eve_sha256": "eda4d053348f7db591e404003d10ce26d189ae3ecbefdea1282700cdf3b3291a",
+      "scope": "ONLY_THIS_COMPLETED_FOUR_PACKET_READ; NOT A POSITIVE AUTH_VOLUME_DETECTION"
+    },
+    {
+      "index": 1,
+      "case_id": "syn-5-threshold",
+      "pcap_bytes": 404,
+      "pcap_sha256": "a424ed464345c6471fd2b741372edb49a675021054bc6f80936a42644fd9de23",
+      "planned_packet_count": 5,
+      "expected_target_alert_counts": {
+        "9020001": 1,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "OWNED_PROCESS_STOPPED_AT_JOB_DEADLINE",
+      "exit_code": -9,
+      "eve_bytes": 0,
+      "completed_packet_count": null,
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 2,
+      "case_id": "syn-split-source-3-2",
+      "pcap_bytes": 404,
+      "pcap_sha256": "93b88170e2aa1246fec15cb993c85a07e1a0efb35151fb8e9b585b0836dd4570",
+      "planned_packet_count": 5,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 3,
+      "case_id": "synack-5",
+      "pcap_bytes": 404,
+      "pcap_sha256": "0156b134f50f11194f73a9f49a0da9c1342a316ca6852ff839a1dd0a2ddd9615",
+      "planned_packet_count": 5,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 4,
+      "case_id": "syn-other-port-5",
+      "pcap_bytes": 404,
+      "pcap_sha256": "24d48d20bc72e17e803405407b8906f870b2c5f1c22918fc30dd2e3340b870db",
+      "planned_packet_count": 5,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 5,
+      "case_id": "syn-window-separated-4-1",
+      "pcap_bytes": 404,
+      "pcap_sha256": "4515c729d0b83ee157ae0c8e4ec83d810ebcbc95f0ae1a717321cc55a9512e17",
+      "planned_packet_count": 5,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 6,
+      "case_id": "post-9-below",
+      "pcap_bytes": 9879,
+      "pcap_sha256": "bc67f2f70568378c1dfb2f5b42e7aef4cf4869ce365b9a24ff7e73e88c43dc80",
+      "planned_packet_count": 90,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 7,
+      "case_id": "post-10-threshold",
+      "pcap_bytes": 10974,
+      "pcap_sha256": "51b20334fbd46d65efc3a94ce63d52b4f7df6fec73449730aa1c72532712cd3e",
+      "planned_packet_count": 100,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 1
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 8,
+      "case_id": "get-login-10",
+      "pcap_bytes": 10614,
+      "pcap_sha256": "1803ef43c55cf9dea6f98d12d548bdeec25825756bd6fef8f5ff62a44358c3da",
+      "planned_packet_count": 100,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 9,
+      "case_id": "post-other-uri-10",
+      "pcap_bytes": 10984,
+      "pcap_sha256": "ddcbe90c8d81dc69db0d9a05b195c7d7977052841eff2cc932bedca9e2d68452",
+      "planned_packet_count": 100,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 10,
+      "case_id": "post-window-separated-9-1",
+      "pcap_bytes": 10974,
+      "pcap_sha256": "3be2b8b1bf7479b1e9a1a69acae172de56b4f76227d61243918ca015d1598519",
+      "planned_packet_count": 100,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 11,
+      "case_id": "post-split-source-5-5",
+      "pcap_bytes": 10974,
+      "pcap_sha256": "7f27e48db1ac62994a1e06f8bcf4084a13c6362dec1a1696d41fcc4ce1c1a077",
+      "planned_packet_count": 100,
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 12,
+      "case_id": "syn-retransmit-5-characterization",
+      "pcap_bytes": 404,
+      "pcap_sha256": "1b46b31ee08061c1945cdabc8d94d6a5f15bbbfd7e5c00e8d185a9a6b8f99d8d",
+      "planned_packet_count": 5,
+      "expected_target_alert_counts": null,
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    },
+    {
+      "index": 13,
+      "case_id": "http-retransmit-10-characterization",
+      "pcap_bytes": 3540,
+      "pcap_sha256": "3cf48332005c93407065a4e5c2f15d29814d52e8e81fe5edc3c805a10218c336",
+      "planned_packet_count": 19,
+      "expected_target_alert_counts": null,
+      "result": "BLOCKED",
+      "whole_profile_behavior_accepted": false,
+      "native_read_completion": "BLOCKED",
+      "reason": "NOT ATTEMPTED AFTER JOB DEADLINE",
+      "actual_target_alert_counts": null
+    }
+  ],
+  "parent_preservation": {
+    "result": "PASS",
+    "before_observed_at_utc": "2026-11-25T16:24:09.446363+00:00",
+    "after_observed_at_utc": "2026-11-25T16:27:09.596269+00:00",
+    "comparison_checks": {
+      "production": true,
+      "support_files": true,
+      "source_ancestors": true,
+      "snort_manifest": true,
+      "snort_prefix_files": true,
+      "snort_default_files": true,
+      "web_guard": true,
+      "normalized_source_cache_socket_pid_files": true
+    },
+    "child_complete_postflight": "NOT COMPLETED; PRIVILEGED_PARENT_POSTFLIGHT_MEASURED"
+  },
+  "terminal_unit": {
+    "MainPID": "0",
+    "ExecMainStatus": "2",
+    "Result": "exit-code",
+    "SubState": "failed",
+    "InvocationID": "aaf613907a394ad1b8359e434a418f26"
+  },
+  "collection_result": "PASS",
+  "independent_native_acceptance": {
+    "native_pass_accepted": false,
+    "reason": "PRODUCER_OR_TERMINAL_NOT_PASS",
+    "result": "BLOCKED"
+  },
+  "owned_unit_cleanup": {
+    "result": "PASS",
+    "LoadState": "not-found",
+    "MainPID": "0",
+    "source_files_deleted": 0
+  },
+  "final_online_guard": {
+    "result": "PASS",
+    "mode": "online",
+    "generation": 15,
+    "phase": "finalized",
+    "armed": false,
+    "checks": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    }
+  },
+  "new_lab_traffic": 0,
+  "production_configuration_changes": 0,
+  "ssh_clients_closed": true,
+  "ssh_close_errors": [],
+  "source_pins": {
+    "actual_transferred_parent_sha256": "80d20599ccddf372494de47fde40222bb2d66c6351fcf770890745ef7575b348",
+    "actual_child_sha256": "b5e8483c03d7f7266d59e82bcb53b8ee31186452c564c6c03ecc82251d82919a",
+    "discovery_sha256": "8b58fa9c34bb00ad13b09252c7bb31309c2d93dd22fdb860245dfa066478168b",
+    "support_sha256": "002e468e298bcd18f32307fa35996d46c64a0d8c77cd4a5479423d8eb5720b8d",
+    "acceptance_sha256": "1ada7eba09d15bb85014ad712fcfb5cb67505c7830fff1361c7519c9ddadf016",
+    "actual_packed_transfer_sha256": "8736b9cb1c8df1adddb23ab4635ef1cfcf301b04dec4e28faa21cb2ee5edaaec",
+    "plan_sha256": "11c1ac2900fda73b9a17da7c59bd23bc5887029dadf85ae7dd70dad54ce0a0f1",
+    "candidate_sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+    "corpus_manifest_sha256": "dbe75eb0d5d7c46a8572c821c81efadb66b690f1e1a9a67fcf11f2bc805bf211"
+  },
+  "source_files": [
+    {
+      "path": "/etc/suricata/suricata.yaml",
+      "bytes": 11458,
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    {
+      "path": "/usr/bin/suricata",
+      "bytes": 11935312,
+      "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    {
+      "path": "/var/lib/suricata/rules/suricata.rules",
+      "bytes": 45352269,
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    },
+    {
+      "path": "/etc/suricata/rules/9039-lab-validation.rules",
+      "bytes": 698,
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "bytes": 741,
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    {
+      "path": "/etc/suricata/rules/9010-web-validation.rules",
+      "bytes": 2998,
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "path": "/etc/suricata/rules/9020-auth-validation.rules",
+      "bytes": 374,
+      "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+    }
+  ],
+  "support_files": [
+    {
+      "path": "/etc/suricata/classification.config",
+      "bytes": 3327,
+      "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    {
+      "path": "/etc/suricata/reference.config",
+      "bytes": 1701,
+      "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    }
+  ],
+  "raw_yaml_rule_binary_pcap_or_log_bodies_published": false,
+  "authentication_failures": null,
+  "account_compromise": "NOT ESTABLISHED",
+  "actual_attack_mapping": "NOT VERIFIED",
+  "candidate_operating_deployment": false,
+  "followup_auth_rules_only_profile": "SEPARATE_NARROW_TEST; DOES_NOT_REPLACE_FULL_ET_FIVE_FILE_FOURTEEN_CASE_VALIDATION",
+  "canonical_ledger_changed": false,
+  "canonical_ledger_counts": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "global_gates": "BLOCKED",
+  "fresh_checkout_helper_packaging": "NOT VERIFIED",
+  "new_git_commit": false
+}

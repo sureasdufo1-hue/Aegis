@@ -1,0 +1,195 @@
+{
+  "records": [
+    {
+      "phase": "before",
+      "tests": 16,
+      "failures": 8,
+      "errors": 2,
+      "skipped": 0,
+      "failures_selected": [
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[None]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[unknown]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[auto]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[qwen3.5:4b]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_does_not_parse_unselected_live_settings",
+          "message": "ValueError: could not convert string to float: 'not-a-number'"
+        },
+        {
+          "test": "test_mock_health_api_keeps_the_simulation_label",
+          "message": "AssertionError: Network I/O is forbidden in this synthetic startup test"
+        },
+        {
+          "test": "test_provider_api_explicit_selection_remains_a_separate_fake_health_check",
+          "message": "AssertionError: Network I/O is forbidden in this synthetic startup test"
+        }
+      ],
+      "source_sha256": "aea581e2ed1e258ffceef802f5db21170074bfbb99ca7105b7b50b917517fe5c",
+      "test_source_sha256": "842c9c5e95136475b08d5762f69c698a8ca845fc8d72522d82f44198f1bf1277",
+      "fake_wrapper_health_calls": 0,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "before02",
+      "tests": 14,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[None]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[unknown]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[auto]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_and_unknown_start_as_mock_without_model_probe[qwen3.5:4b]",
+          "message": "AssertionError: Startup must not probe a model daemon"
+        },
+        {
+          "test": "test_default_does_not_parse_unselected_live_settings",
+          "message": "ValueError: could not convert string to float: 'not-a-number'"
+        },
+        {
+          "test": "test_provider_api_explicit_selection_remains_a_separate_fake_health_check",
+          "message": "assert 200 == 503\n +  where 200 = <Response [200 OK]>.status_code"
+        }
+      ],
+      "source_sha256": "aea581e2ed1e258ffceef802f5db21170074bfbb99ca7105b7b50b917517fe5c",
+      "test_source_sha256": "f6746d1d5b02fbb8e01763c8de450725fdd38fb844f7b40e075ff13cc34cf845",
+      "fake_wrapper_health_calls": 0,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "after",
+      "tests": 14,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [
+        {
+          "test": "test_provider_api_explicit_selection_remains_a_separate_fake_health_check",
+          "message": "assert 200 == 503\n +  where 200 = <Response [200 OK]>.status_code"
+        }
+      ],
+      "source_sha256": "aa305659b6f351f746c9b41602f9ab88e05c429bbeef6974bc4b8bcda0be65d2",
+      "test_source_sha256": "f6746d1d5b02fbb8e01763c8de450725fdd38fb844f7b40e075ff13cc34cf845",
+      "fake_wrapper_health_calls": 0,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "after02",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [],
+      "source_sha256": "aa305659b6f351f746c9b41602f9ab88e05c429bbeef6974bc4b8bcda0be65d2",
+      "test_source_sha256": "1b80e2dcc205023c3764548e5a3406c89b26c5323cbdea2acf61999015e2248e",
+      "fake_wrapper_health_calls": 0,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "api-before",
+      "tests": 19,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [
+        {
+          "test": "test_provider_api_explicit_selection_remains_a_separate_fake_health_check",
+          "message": "assert 200 == 503\n +  where 200 = <Response [200 OK]>.status_code"
+        },
+        {
+          "test": "test_api_explicit_provider_preserves_requested_model_and_timeout[ollama]",
+          "message": "AssertionError: assert 'ollama' == 'operator-test-model'\n  \n  - operator-test-model\n  + ollama"
+        }
+      ],
+      "source_sha256": "aa305659b6f351f746c9b41602f9ab88e05c429bbeef6974bc4b8bcda0be65d2",
+      "test_source_sha256": "0d8ce422f2b696fd171ee32e3cc660afa9675312116ec7bffac1251369ced3ad",
+      "fake_wrapper_health_calls": 0,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "after03",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [],
+      "source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+      "test_source_sha256": "0d8ce422f2b696fd171ee32e3cc660afa9675312116ec7bffac1251369ced3ad",
+      "fake_wrapper_health_calls": 0,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "consumers",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [],
+      "source_sha256": "aa305659b6f351f746c9b41602f9ab88e05c429bbeef6974bc4b8bcda0be65d2",
+      "test_source_sha256": "1b80e2dcc205023c3764548e5a3406c89b26c5323cbdea2acf61999015e2248e",
+      "fake_wrapper_health_calls": 4,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "consumers02",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [],
+      "source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+      "test_source_sha256": "0d8ce422f2b696fd171ee32e3cc660afa9675312116ec7bffac1251369ced3ad",
+      "fake_wrapper_health_calls": 4,
+      "trapped_network_attempts": 0
+    },
+    {
+      "phase": "after04",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failures_selected": [],
+      "source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+      "test_source_sha256": "94ed218aa04cddfd1f8ba336bfb4602337a0c9791eb90f0b4fccda5ed7befebb",
+      "fake_wrapper_health_calls": 0,
+      "trapped_network_attempts": 0
+    }
+  ],
+  "before_startup_interpretation": "before02: six startup regressions + one genuine explicit-ollama API model-alias defect; seven failures are not all startup failures.",
+  "initial_harness_issue": "before: two API checks and their two teardown errors were caused by globally trapping Windows TestClient asyncio self-pipe socket.connect; preserved, not product failures or Lab traffic.",
+  "intermediate_api_fixture": "after02 temporarily used explicit real for the negative case; root expanded scope to fix the actual ollama alias defect. That result is superseded, not final acceptance.",
+  "explicit_API_reproduction": "api-before: two actual failures with exact frozen19-test revision: requested model overwritten with ollama and invalid model accepted by fake health. No real daemon request occurred.",
+  "removed_default_snapshot": "after03:19+consumer5 passed, then one literal default-model/timeout snapshot was removed to avoid treating unresolved values as an approved baseline. Final18+5=23.",
+  "preservation_limit": "Intermediate14-test real-negative fixture bytes were not independently snapshotted; its actual result/sourceSHA/stdout/JUnit are preserved. Do not claim a complete intermediate source preimage.",
+  "no_failed_result_rewritten": true
+}

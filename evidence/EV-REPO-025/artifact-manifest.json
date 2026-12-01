@@ -1,0 +1,120 @@
+{
+  "evidence_id": "EV-REPO-025",
+  "result": "PASS",
+  "scope": "LOCAL_SYNTHETIC_CORRELATION_AND_STATIC_CANDIDATE_PREPARATION_ONLY",
+  "published_at": "2026-11-25T14:20:38.934308+00:00",
+  "test_case_counts": {
+    "pytest-auth-python-01.xml": 31,
+    "consumer-regressions-01.xml": 78
+  },
+  "before_after_synthetic_cases": 3,
+  "static_candidate_checks": 9,
+  "source_files": {
+    "analyzer/detection/correlation_engine.py": {
+      "bytes": 6681,
+      "sha256": "aefdd6aa1394fc458c04976bb283e5d09981d73f99726af92e274645dec44674"
+    },
+    "tests/test_correlation.py": {
+      "bytes": 15729,
+      "sha256": "beea98d8fb797f29158538d5674aae343c3884bac0aa6a85b01d5a76dacaa34b"
+    }
+  },
+  "public_files": {
+    "evidence/EV-REPO-025/metadata.md": {
+      "bytes": 4712,
+      "sha256": "9230fcdafa98b2d246997259f32c49405a83c7e523b5892964deed331f6f6676"
+    },
+    "docs/02-architecture/DESIGN-ISSUE-009-AUTH-VOLUME-CORRELATION.md": {
+      "bytes": 4899,
+      "sha256": "221b0cf8184ad34dfe1f1f0ae83b6ef8b347978c17680ceab5f36be304cae405"
+    },
+    "docs/04-deployment/AUTH_CORRELATION_AND_GUI_EXECUTION_2026-11-25.md": {
+      "bytes": 3676,
+      "sha256": "7d2a1e80c7433924328538b42ee3e4b13993f467abf965c331ef8180aba925c1"
+    },
+    "README.md": {
+      "bytes": 40749,
+      "sha256": "2974a839669377a1665e6a3acdd2d01475720fdec09a80e302aa2c62c01c13d5"
+    },
+    "docs/04-deployment/NEXT_EXECUTION_PLAN_2026-11-25.md": {
+      "bytes": 56178,
+      "sha256": "41d39c285aad83ae5c1e6bcbd1425320ed0f2674476d4d5e5b8fd558b2129642"
+    }
+  },
+  "private_artifact_pins": {
+    "preimages-01.private.json": {
+      "bytes": 882,
+      "sha256": "02315cba16180ac9db86a8837b5cf5119e1b57b34feaba2f227a4559b47bf1d4"
+    },
+    "pytest-auth-python-01.private.json": {
+      "bytes": 1341,
+      "sha256": "fec8ab37c108acada3e52d546419f4d710b0397c410b75dcf20434d589b2dc66"
+    },
+    "pytest-auth-python-01.stdout.bin": {
+      "bytes": 101,
+      "sha256": "0e60a458f342c199265890c2dda629487743549ad80e2dc83d6f0c1806a97941"
+    },
+    "pytest-auth-python-01.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pytest-auth-python-01.xml": {
+      "bytes": 5037,
+      "sha256": "787e84dd1b4769247ab69d6405080b2260ebf3e5feb6519e9cdf3d68af406c17"
+    },
+    "consumer-regressions-01.xml": {
+      "bytes": 10674,
+      "sha256": "5825e0d646a419bb686d818a9bb15288d60b780e6316978d99bd6519e44b9a71"
+    },
+    "consumer-regressions-01.txt": {
+      "bytes": 697,
+      "sha256": "0650e889bf0455807027ddc4e8e065e798abfca1618d34f58c06b832acf4e031"
+    },
+    "before-after-01.private.json": {
+      "bytes": 1138,
+      "sha256": "47a81ca3c09e6f4af9c6d76eb048a7e70c1bdd08d4705b2828011c136d2e5052"
+    },
+    "candidate-preparation-01.private.json": {
+      "bytes": 4007,
+      "sha256": "7176dadac8a3dec93dfd4c7fe92ff4bffc520db6b3380972e06bdc38c0a0f209"
+    },
+    "prepare_candidates_01.py": {
+      "bytes": 15714,
+      "sha256": "729ca60cd0ae67ee0134e06d0b956be8e4277db4de43369f7b487abffc222bac"
+    },
+    "run_consumer_regressions_01.py": {
+      "bytes": 809,
+      "sha256": "85b42166d261b6e9e55674baa1475d524f64366c96425260cfbf9768837c30eb"
+    },
+    "compare_auth_promotion_01.py": {
+      "bytes": 4110,
+      "sha256": "a790e229a310ba6deb9ca935ab3ccc51f2b610448cf206b1e0ad9034b47769f6"
+    }
+  },
+  "candidate_pins": [
+    {
+      "bytes": 1161,
+      "path": "runtime/auth-correlation-2026-11-25/candidates-01/9020-auth-volume-candidate.rules",
+      "sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469"
+    },
+    {
+      "bytes": 1813,
+      "path": "runtime/auth-correlation-2026-11-25/candidates-01/9020-auth-volume-candidate.rules.patch",
+      "sha256": "1f628054bfab1fb108ae39b4a8ad23fe04e2b38d1f0f29376b332d0541c19f51"
+    },
+    {
+      "bytes": 3312,
+      "path": "runtime/auth-correlation-2026-11-25/candidates-01/local_rules.auth-volume-candidate.xml",
+      "sha256": "b911deaf8225f4e84cce53541a7881e0d178e32d59b0358917eb5560e1b9c9be"
+    },
+    {
+      "bytes": 2379,
+      "path": "runtime/auth-correlation-2026-11-25/candidates-01/local_rules.auth-volume-candidate.xml.patch",
+      "sha256": "2dd06f4f3fdda8dfc08e2dfef1e67320e3f02b23da251cbb0bd140669903bfac"
+    }
+  ],
+  "local_links_broken": [],
+  "canonical_ledger_unchanged_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "native_auth_rules_and_gui_and_global_gates": "BLOCKED",
+  "commit_created": false
+}

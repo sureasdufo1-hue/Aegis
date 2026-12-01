@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "scope": "ASSET_RUNTIME_COLLECTION_ONLY",
+  "status": "AVAILABLE",
+  "asset_id": "soc-victim",
+  "registry_context_sha256": "aee58893b374c55918c846c347d6d565a6048b5732c11b5b547c6e3a4438fadf",
+  "collected_at_utc": "2026-11-28T21:32:17.507020+00:00",
+  "binding": {
+    "vmx_sha256": "ab6ec8c51d455d2c73596f3233d309cbd4b98c6968eee8e86392c9b15eda45fd",
+    "vmware_bios_uuid": "564d9ea4-347f-2d0c-5670-cf5a1392fa65",
+    "guest_dmi_uuid": "a49e4d56-7f34-0c2d-5670-cf5a1392fa65",
+    "ssh_host_key_sha256": "a239a78e8491ef34d433dec898b80d3461af3127092b127c35e0f183d6ec8633",
+    "verified_at_collection": true
+  },
+  "boot": {
+    "boot_id": "509f1f72-75ea-43f4-8e06-f69afdb5e762",
+    "stable": true
+  },
+  "service": {
+    "name": "ssh.service",
+    "exe_sha256": "95b291d957f87dd200796c4986c97b6f4d970e26ad620ec9174e69c13ec5c137",
+    "pid": 1509,
+    "start_ticks": 21501,
+    "stable": true
+  },
+  "packages": [
+    {
+      "name": "openssh-server",
+      "status": "install ok installed",
+      "full_version": "1:9.6p1-3ubuntu13.20",
+      "architecture": "amd64",
+      "installed": true
+    },
+    {
+      "name": "openssl",
+      "status": "install ok installed",
+      "full_version": "3.0.13-0ubuntu3.16",
+      "architecture": "amd64",
+      "installed": true
+    }
+  ],
+  "loaded_libraries": [
+    {
+      "file_name": "libcrypto.so.3",
+      "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+      "mapping_verified": true,
+      "package_owner": {
+        "name": "libssl3t64:amd64",
+        "status": "install ok installed",
+        "full_version": "3.0.13-0ubuntu3.16",
+        "architecture": "amd64",
+        "installed": true
+      }
+    }
+  ],
+  "gaps": [],
+  "limitations": [
+    "등록 자산과 명시한 VM·SSH·부팅·프로세스의 수집 시점 결속만 확인한 자료입니다.",
+    "현재 실행 상태나 사건 발생 시점의 자산 신원을 증명하지 않습니다.",
+    "설치 패키지와 프로세스에 매핑된 라이브러리 관측은 별도 자료입니다.",
+    "라이브러리 SHA는 수집한 파일의 SHA이며 메모리 전체의 동일성을 증명하지 않습니다.",
+    "CVE 영향·패치 완료·침해·조치 승인·기존 AI 검토 범위를 판정하지 않습니다."
+  ],
+  "source_receipt_sha256": "e41adba623d9f3b557675e5cb6951968b47754cd69fb0214b6b37fb55c9a3cc8",
+  "reference": {
+    "id": "host-runtime-e41adba623d9f3b557675e5c",
+    "sha256": "e41adba623d9f3b557675e5cb6951968b47754cd69fb0214b6b37fb55c9a3cc8",
+    "hash_scope": "PINNED_COLLECTION_RECEIPT",
+    "origin": "measured"
+  },
+  "current_identity_verified": false,
+  "cve_impact": "NOT_EVALUATED",
+  "patch_status": "NOT_EVALUATED",
+  "incident_verdict": "UNRESOLVED",
+  "counts_as_accepted_alert": false,
+  "actions_created": 0,
+  "model_calls": 0,
+  "context_sha256": "af3773803935fc2679371701952db7b52554b90c902dff978ed06b817c16dc9c"
+}

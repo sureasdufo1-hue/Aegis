@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "scope": "PRESERVATION_AND_CAUSAL_CLASSIFICATION_ONLY_NOT_RETROACTIVE_SUCCESS",
+  "original_sensor_disabled_boot": {
+    "result": "FAIL",
+    "actual_startonly_report_sha256": "344d4691513c957bdbc2da14dfb71e6aef78556dcdf2ee7c86b1c4c1a5fabfdc",
+    "later_enable_does_not_change_original_failure": true
+  },
+  "MainPID0_observer_error": "Forking units had MainPID0 with actual live native daemons. New exactly-one/exe/start/cgroup readiness proved liveness; old false-failure remains unchanged.",
+  "api_observer_failures": [
+    {
+      "result": "BLOCKED",
+      "report": "effective-enrollment-postapply-20261124-01/result.json",
+      "sha256": "cf9d6f5f4b37fd59e84f3b38bf3cbd0332299b1f3b8894ad181df7ee5edcfdfd",
+      "cause": "Observer expected XML field name in native API; failed before retaining selected row.",
+      "production_changes": 0
+    },
+    {
+      "result": "BLOCKED",
+      "report": "effective-enrollment-postapply-20261124-02/result.json",
+      "sha256": "9e9eac95aa56942e210535b3af95b1fc257a85a8a4c766843a7c648a7c1d84d6",
+      "cause": "Both safe rows retained; XML-named API field absent. Native API serializer uses server_certificate_path. No production trust relaxation.",
+      "production_changes": 0
+    }
+  ],
+  "prior_native_attempts_preserved": [
+    {
+      "run_id": "native1515-20261124-03",
+      "result": "BLOCKED",
+      "report_sha256": "0e8a4675ada386b72d4d0990fcee8b8f0f319d0075140841a9841a526ec71e24",
+      "reason": "Native group switch EPERM measured; zero accepted trust cases."
+    },
+    {
+      "run_id": "native1515-20261124-04",
+      "result": "BLOCKED",
+      "report_sha256": "78f41a338eca8c4487514525625c47bfdbde0761b1448306c74a22cd3ac79743",
+      "reason": "Two cases accepted; third row/error details not retained, so no three-case acceptance."
+    },
+    {
+      "run_id": "native1515-20261124-05",
+      "result": "BLOCKED",
+      "report_sha256": "4154577c2623258c0720c7a52f1e38dca0cccbc9fdc1aae83a3d65ee06cf74fe",
+      "reason": "Two cases accepted; actual wrong-identity BrokenPipe32 retained, unchanged strict harness still blocked."
+    }
+  ],
+  "earlier_failures": "EV-WAZUH-004 retains original Manager prepare, isolated noexec/native-startup failures. New closure does not rewrite its bytes or manifest.",
+  "regression_tests": "Local synthetic guards/classifiers are recorded separately and do not establish runtime trust or registration."
+}

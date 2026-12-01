@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-SURI-012",
+  "result": "PASS",
+  "acceptance_scope": "AUTH_RULES_ONLY_FIXED_TWELVE_SYNTHETIC_BOUNDARY_CASES_ONLY",
+  "profile": "AUTH_RULES_ONLY",
+  "source_copies_role": "REFERENCE_SNAPSHOT_NOT_EFFECTIVE_INPUT",
+  "execution_provenance": "RUNTIME",
+  "input_data_provenance": "SYNTHETIC",
+  "run_id": "20261126-auth-suri-04",
+  "started_at_utc": "2026-11-25T16:33:37.522106+00:00",
+  "completed_at_utc": "2026-11-25T16:33:57.859966+00:00",
+  "native_version": "8.0.6",
+  "native_configuration_result": "PASS",
+  "native_rule_inventory": {
+    "inventory_sha256": "6c3d398c452924adefe6b5c3772e0a793c53b0ca3d14280507b4e453d4ed4a5d",
+    "rule_files": 1,
+    "source_sid_count": 2
+  },
+  "native_commands": [
+    {
+      "tag": "version",
+      "exit_code": 0,
+      "stdout_bytes": 39,
+      "stdout_sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:45.209295+00:00",
+      "ended_at_utc": "2026-11-25T16:33:45.318085+00:00"
+    },
+    {
+      "tag": "T",
+      "exit_code": 0,
+      "stdout_bytes": 1028,
+      "stdout_sha256": "c9d17f8e7e0fa8b50a321da2092334c5443e35933c5c329003d11d016c141f8e",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:45.508031+00:00",
+      "ended_at_utc": "2026-11-25T16:33:45.727570+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-00",
+      "exit_code": 0,
+      "stdout_bytes": 1394,
+      "stdout_sha256": "d4ffe2f0289f7e899bb571fda98983748735f290cfaca76fc927dd907b2ba17e",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:45.888662+00:00",
+      "ended_at_utc": "2026-11-25T16:33:46.101010+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-01",
+      "exit_code": 0,
+      "stdout_bytes": 1402,
+      "stdout_sha256": "2626521dfca64291c8fdb87530fce84f31d6e80659fabce951ea33cbee17376a",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:46.303613+00:00",
+      "ended_at_utc": "2026-11-25T16:33:46.628874+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-02",
+      "exit_code": 0,
+      "stdout_bytes": 1412,
+      "stdout_sha256": "6bbab6ad2c8944e448e3247aa5788c3e9c9e985ebc69763890ae7719c9d6630f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:46.829147+00:00",
+      "ended_at_utc": "2026-11-25T16:33:47.043326+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-03",
+      "exit_code": 0,
+      "stdout_bytes": 1388,
+      "stdout_sha256": "cc8b64fbdf515dfec3b1743e95705da1eae5d0222a818d060429de7227209d17",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:47.196891+00:00",
+      "ended_at_utc": "2026-11-25T16:33:47.408159+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-04",
+      "exit_code": 0,
+      "stdout_bytes": 1404,
+      "stdout_sha256": "8f5f26b6569c69612436c0dc08b3acb1ae2a98ef1f4c29072918381c133d1da0",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:47.593954+00:00",
+      "ended_at_utc": "2026-11-25T16:33:47.811937+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-05",
+      "exit_code": 0,
+      "stdout_bytes": 1420,
+      "stdout_sha256": "e009ee59357c37a94e60c8572de4370dd3dac911300da2a18b53da2db99943cb",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:47.971127+00:00",
+      "ended_at_utc": "2026-11-25T16:33:48.283746+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-06",
+      "exit_code": 0,
+      "stdout_bytes": 1398,
+      "stdout_sha256": "03c6afa2586447c87525f723a673e720ca00354076eb85890bf36650ef61fb65",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:48.444171+00:00",
+      "ended_at_utc": "2026-11-25T16:33:48.659453+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-07",
+      "exit_code": 0,
+      "stdout_bytes": 1409,
+      "stdout_sha256": "82e35af9d1d0483b28eec7ae153292a425dde0cfcc4d71d32be823803e6caade",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:48.820719+00:00",
+      "ended_at_utc": "2026-11-25T16:33:49.148927+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-08",
+      "exit_code": 0,
+      "stdout_bytes": 1399,
+      "stdout_sha256": "080b3eb67b9ecc236016b119f0623b26010b500570d8e2a19f5826404204d7fc",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:49.302298+00:00",
+      "ended_at_utc": "2026-11-25T16:33:49.619582+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-09",
+      "exit_code": 0,
+      "stdout_bytes": 1409,
+      "stdout_sha256": "8d128bdca792dca2edf0aee5c0d3ec44fe8308ffd763b83a8d207827b6875abd",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:49.822824+00:00",
+      "ended_at_utc": "2026-11-25T16:33:50.047490+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-10",
+      "exit_code": 0,
+      "stdout_bytes": 1425,
+      "stdout_sha256": "78586cecb7d4aca648ce9c70b47f71a78140489171b3a78f59e4975d60bac5f5",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:50.200720+00:00",
+      "ended_at_utc": "2026-11-25T16:33:50.417358+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-11",
+      "exit_code": 0,
+      "stdout_bytes": 1417,
+      "stdout_sha256": "09b29719b0dc79ce8109864bd513b4d0dbbff8762ba521e33ae44ce76bcde55f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:50.616062+00:00",
+      "ended_at_utc": "2026-11-25T16:33:50.844689+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-12",
+      "exit_code": 0,
+      "stdout_bytes": 1438,
+      "stdout_sha256": "196ca9cba14c92c1bba9f267814ee2018abce1ba97cacfcdbe2a031018bd4ed5",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:51.016783+00:00",
+      "ended_at_utc": "2026-11-25T16:33:51.236572+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tag": "pcap-13",
+      "exit_code": 0,
+      "stdout_bytes": 1444,
+      "stdout_sha256": "983f20d5ff42a8cf78df11b969899b51412d2b5de1f8ae2f9749fc2301522d13",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_at_utc": "2026-11-25T16:33:51.423948+00:00",
+      "ended_at_utc": "2026-11-25T16:33:51.662780+00:00",
+      "native_rule_load_counters": {
+        "rule_files": 1,
+        "loaded": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "verified_native_commands": 16,
+  "verified_raw_native_streams": 32,
+  "verified_rule_load_counter_sets": 15,
+  "verified_eve_files": 14,
+  "verified_native_decoder_packet_total": 643,
+  "verified_original_pcap_eof_and_checksum_frames": 643,
+  "raw_native_warning_line_count": 0,
+  "collected_artifact_count": 99,
+  "collected_bytes": 517811,
+  "case_result_counts": {
+    "PASS": 12,
+    "BLOCKED": 2
+  },
+  "cases": [
+    {
+      "case_id": "syn-4-below",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 4,
+      "pcap_bytes": 328,
+      "pcap_sha256": "db9f3a24bbe9e28fb3ef4310e45b11ed7a63bf8a8db964889f2efd1895fc2ac4",
+      "eve_bytes": 10931,
+      "eve_sha256": "6ac79bee3bbbded1e679325427fb2d37c87d9ace45324666e96c75f385fca10d",
+      "native_http_event_count": 0,
+      "unique_tcp_connection_tuples": 4,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "syn-5-threshold",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 1,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 1,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 5,
+      "pcap_bytes": 404,
+      "pcap_sha256": "a424ed464345c6471fd2b741372edb49a675021054bc6f80936a42644fd9de23",
+      "eve_bytes": 12451,
+      "eve_sha256": "bd81f7df6a86b7a3a0bc67de11a8799b88ab7b1a02117026cef05d7110257279",
+      "native_http_event_count": 0,
+      "unique_tcp_connection_tuples": 5,
+      "target_packet_links": [
+        {
+          "sid": 9020001,
+          "rev": 3,
+          "timestamp": "2020-09-14T02:25:04.000000+0000",
+          "original_pcap_frame": 5,
+          "packet_sha256": "491b398464fc930435abc798c3b7b2c8ecc43bfe3d47f714dada579067dce9ec",
+          "src_ip": "10.77.20.20",
+          "src_port": 45004,
+          "dest_ip": "10.77.30.20",
+          "dest_port": 22,
+          "tcp_flags": 2,
+          "packet_payload_bytes": 0,
+          "binding": "EXACT_TIMESTAMP_PLUS_FULL_PACKET_SHA_PLUS_TUPLE"
+        }
+      ],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "syn-split-source-3-2",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 5,
+      "pcap_bytes": 404,
+      "pcap_sha256": "93b88170e2aa1246fec15cb993c85a07e1a0efb35151fb8e9b585b0836dd4570",
+      "eve_bytes": 11533,
+      "eve_sha256": "289e8c09e0a85645aa961b6911e06b23defcc76f26f09d52a5dc86f1a0be7cbc",
+      "native_http_event_count": 0,
+      "unique_tcp_connection_tuples": 5,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "synack-5",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 5,
+      "pcap_bytes": 404,
+      "pcap_sha256": "0156b134f50f11194f73a9f49a0da9c1342a316ca6852ff839a1dd0a2ddd9615",
+      "eve_bytes": 11541,
+      "eve_sha256": "406e1728687b9b63b3ded966e54e4577026017c279f73d0c81cabacc934767fb",
+      "native_http_event_count": 0,
+      "unique_tcp_connection_tuples": 5,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "syn-other-port-5",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 5,
+      "pcap_bytes": 404,
+      "pcap_sha256": "24d48d20bc72e17e803405407b8906f870b2c5f1c22918fc30dd2e3340b870db",
+      "eve_bytes": 11533,
+      "eve_sha256": "86487a41b8e2901af62ebe773fc1ea107fba4093b86852baed27ee3210cdc4ad",
+      "native_http_event_count": 0,
+      "unique_tcp_connection_tuples": 5,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "syn-window-separated-4-1",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 5,
+      "pcap_bytes": 404,
+      "pcap_sha256": "4515c729d0b83ee157ae0c8e4ec83d810ebcbc95f0ae1a717321cc55a9512e17",
+      "eve_bytes": 11541,
+      "eve_sha256": "238ef0afe003f43efd92b1797b8dbfc1ee15469b557b151358cd2ee128ac0b84",
+      "native_http_event_count": 0,
+      "unique_tcp_connection_tuples": 5,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "post-9-below",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 90,
+      "pcap_bytes": 9879,
+      "pcap_sha256": "bc67f2f70568378c1dfb2f5b42e7aef4cf4869ce365b9a24ff7e73e88c43dc80",
+      "eve_bytes": 28398,
+      "eve_sha256": "de9131c6bb1cb4c659d67feda210264742a49771d04ecc24e07aebdc34930c89",
+      "native_http_event_count": 9,
+      "unique_tcp_connection_tuples": 9,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "post-10-threshold",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 1
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 1
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 100,
+      "pcap_bytes": 10974,
+      "pcap_sha256": "51b20334fbd46d65efc3a94ce63d52b4f7df6fec73449730aa1c72532712cd3e",
+      "eve_bytes": 31929,
+      "eve_sha256": "929765f6951aede1582cbf87b2f9c0e0034000864db3b96a360c6a86f555a88a",
+      "native_http_event_count": 10,
+      "unique_tcp_connection_tuples": 10,
+      "target_packet_links": [
+        {
+          "sid": 9020010,
+          "rev": 3,
+          "timestamp": "2020-09-14T02:55:09.006000+0000",
+          "original_pcap_frame": 97,
+          "packet_sha256": "ee0b71518b2fa9fd7a9693e118304db43da160a94c7333c06d94d847e3332886",
+          "src_ip": "10.77.20.20",
+          "src_port": 46010,
+          "dest_ip": "10.77.30.20",
+          "dest_port": 80,
+          "tcp_flags": 16,
+          "packet_payload_bytes": 0,
+          "binding": "EXACT_TIMESTAMP_PLUS_FULL_PACKET_SHA_PLUS_TUPLE",
+          "http_method": "POST",
+          "http_url": "/login",
+          "request_frame_numbers": [
+            94
+          ],
+          "scope": "HTTP_METADATA_AND_FULL_PCAP_FLOW; ALERT_PACKET_NEED_NOT_CONTAIN_REQUEST_PAYLOAD"
+        }
+      ],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "get-login-10",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 100,
+      "pcap_bytes": 10614,
+      "pcap_sha256": "1803ef43c55cf9dea6f98d12d548bdeec25825756bd6fef8f5ff62a44358c3da",
+      "eve_bytes": 25105,
+      "eve_sha256": "983e5e1e63f732986e920e6a3e2f1475665fe65bbe0159d16c4df2b899436d45",
+      "native_http_event_count": 10,
+      "unique_tcp_connection_tuples": 10,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "post-other-uri-10",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 100,
+      "pcap_bytes": 10984,
+      "pcap_sha256": "ddcbe90c8d81dc69db0d9a05b195c7d7977052841eff2cc932bedca9e2d68452",
+      "eve_bytes": 30706,
+      "eve_sha256": "786bd796878c762756f2603854f01bd98d01abb0e5f631505449806d5bbf506c",
+      "native_http_event_count": 10,
+      "unique_tcp_connection_tuples": 10,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "post-window-separated-9-1",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 100,
+      "pcap_bytes": 10974,
+      "pcap_sha256": "3be2b8b1bf7479b1e9a1a69acae172de56b4f76227d61243918ca015d1598519",
+      "eve_bytes": 30633,
+      "eve_sha256": "9599a7bbd32c42245966bc1d7c507a758d630352f0d73f6c11f03b49d721a660",
+      "native_http_event_count": 10,
+      "unique_tcp_connection_tuples": 10,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "post-split-source-5-5",
+      "result": "PASS",
+      "expectation_status": "FROZEN_BEFORE_NATIVE_EXECUTION",
+      "expected_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 100,
+      "pcap_bytes": 10974,
+      "pcap_sha256": "7f27e48db1ac62994a1e06f8bcf4084a13c6362dec1a1696d41fcc4ce1c1a077",
+      "eve_bytes": 30657,
+      "eve_sha256": "bf80a739c434f42f5606470c10662dd96f0eb6cf35bbca721872c96a53878627",
+      "native_http_event_count": 10,
+      "unique_tcp_connection_tuples": 10,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "syn-retransmit-5-characterization",
+      "result": "BLOCKED",
+      "expectation_status": "UNKNOWN",
+      "expected_target_alert_counts": null,
+      "actual_target_alert_counts": {
+        "9020001": 1,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 5,
+      "pcap_bytes": 404,
+      "pcap_sha256": "1b46b31ee08061c1945cdabc8d94d6a5f15bbbfd7e5c00e8d185a9a6b8f99d8d",
+      "eve_bytes": 10045,
+      "eve_sha256": "ad27ef62e42ec715b4b8e8199cbb41929095b569b99da756755a8bccbea904f2",
+      "native_http_event_count": 0,
+      "unique_tcp_connection_tuples": 1,
+      "target_packet_links": [
+        {
+          "sid": 9020001,
+          "rev": 3,
+          "timestamp": "2020-09-14T03:20:04.000000+0000",
+          "original_pcap_frame": 5,
+          "packet_sha256": "724438f32acf5ffdeb1db4eb8b7859d59e6a9d269ae0554ce942203f402711ac",
+          "src_ip": "10.77.20.20",
+          "src_port": 45000,
+          "dest_ip": "10.77.30.20",
+          "dest_port": 22,
+          "tcp_flags": 2,
+          "packet_payload_bytes": 0,
+          "binding": "EXACT_TIMESTAMP_PLUS_FULL_PACKET_SHA_PLUS_TUPLE"
+        }
+      ],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    },
+    {
+      "case_id": "http-retransmit-10-characterization",
+      "result": "BLOCKED",
+      "expectation_status": "UNKNOWN",
+      "expected_target_alert_counts": null,
+      "actual_target_alert_counts": {
+        "9020001": 0,
+        "9020010": 0
+      },
+      "other_sid_counts": {},
+      "native_decoder_packets": 19,
+      "pcap_bytes": 3540,
+      "pcap_sha256": "3cf48332005c93407065a4e5c2f15d29814d52e8e81fe5edc3c805a10218c336",
+      "eve_bytes": 10755,
+      "eve_sha256": "17650a75901d5e93ad16dd59a2c412f5b3cf49c58e7507b45b9abff9fe17946c",
+      "native_http_event_count": 1,
+      "unique_tcp_connection_tuples": 1,
+      "target_packet_links": [],
+      "data_provenance": "SYNTHETIC",
+      "authentication_failures": null,
+      "account_compromise": "NOT ESTABLISHED",
+      "actual_attack_mapping": "NOT VERIFIED"
+    }
+  ],
+  "observed_other_sid_counts": {},
+  "other_sid_scope": "OBSERVED_ONLY_IN_THIS_AUTH_RULES_ONLY_SYNTHETIC_RUN; NOT_WHOLE_ET_PROFILE",
+  "retransmission_characterization_result": "BLOCKED",
+  "whole_fourteen_case_behavior_result": "BLOCKED; TWO_EXPECTATIONS_REMAIN_UNKNOWN",
+  "full_et_five_file_interaction_result": "BLOCKED; NOT_TESTED_BY_THIS_PROFILE",
+  "native_deployment_result": "BLOCKED; NO_OPERATING_INSTALL_PERFORMED",
+  "source_timestamp_policy": "ORIGINAL_SYNTHETIC_2020_PCAP_EVENT_TIMES_PRESERVED; 2026_NATIVE_EXECUTION_TIMES_SEPARATE",
+  "parent_source_preservation": {
+    "result": "PASS",
+    "before_observed_at_utc": "2026-11-25T16:33:41.427421+00:00",
+    "after_observed_at_utc": "2026-11-25T16:33:53.584705+00:00",
+    "comparison_checks": {
+      "production": true,
+      "support_files": true,
+      "source_ancestors": true,
+      "snort_manifest": true,
+      "snort_prefix_files": true,
+      "snort_default_files": true,
+      "web_guard": true,
+      "normalized_source_cache_socket_pid_files": true
+    }
+  },
+  "child_input_before_after_equal": true,
+  "child_installed_source_probe_before_after_equal": true,
+  "actual_unit": {
+    "MainPID": "0",
+    "ExecMainStatus": "0",
+    "Result": "success",
+    "SubState": "exited",
+    "InvocationID": "918cf52ddd4f4a8bb868fd90d21fc524"
+  },
+  "owned_unit_cleanup": {
+    "result": "PASS",
+    "LoadState": "not-found",
+    "MainPID": "0",
+    "source_files_deleted": 0
+  },
+  "final_online_guard": {
+    "result": "PASS",
+    "mode": "online",
+    "generation": 15,
+    "phase": "finalized",
+    "armed": false,
+    "checks": {
+      "finalized": true,
+      "known_mode": true,
+      "other_semantic_equal": true,
+      "owned_semantic_equal": true,
+      "recorded_network_equal": true,
+      "unarmed": true
+    }
+  },
+  "new_lab_traffic": 0,
+  "production_configuration_changes": 0,
+  "ssh_clients_closed": true,
+  "ssh_close_errors": [],
+  "source_pins": {
+    "actual_transferred_parent_sha256": "80d20599ccddf372494de47fde40222bb2d66c6351fcf770890745ef7575b348",
+    "actual_child_sha256": "e004606584e454aba24bad010cec64eb306eb2e675d60a912b68a73d7cff1b47",
+    "discovery_sha256": "8b58fa9c34bb00ad13b09252c7bb31309c2d93dd22fdb860245dfa066478168b",
+    "support_sha256": "002e468e298bcd18f32307fa35996d46c64a0d8c77cd4a5479423d8eb5720b8d",
+    "acceptance_sha256": "8a2fc02962c22160596e26dc6ff6799b239fc1e596c93b44f43aa3377de2a05a",
+    "packed_transfer_sha256": "0b11b87aa2db4f24922ca4b28ab09a130ef1943596a1bdf122764df5bdba0498",
+    "plan_sha256": "b218feda5cc45dc8a9f7b7fd92db0ada23f8672c7b8871198d3406db6076dcdd",
+    "candidate_sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+    "corpus_manifest_sha256": "dbe75eb0d5d7c46a8572c821c81efadb66b690f1e1a9a67fcf11f2bc805bf211"
+  },
+  "source_files": [
+    {
+      "path": "/etc/suricata/suricata.yaml",
+      "bytes": 11458,
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    {
+      "path": "/usr/bin/suricata",
+      "bytes": 11935312,
+      "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    {
+      "path": "/var/lib/suricata/rules/suricata.rules",
+      "bytes": 45352269,
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    },
+    {
+      "path": "/etc/suricata/rules/9039-lab-validation.rules",
+      "bytes": 698,
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "bytes": 741,
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    {
+      "path": "/etc/suricata/rules/9010-web-validation.rules",
+      "bytes": 2998,
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "path": "/etc/suricata/rules/9020-auth-validation.rules",
+      "bytes": 374,
+      "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+    }
+  ],
+  "support_files": [
+    {
+      "path": "/etc/suricata/classification.config",
+      "bytes": 3327,
+      "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    {
+      "path": "/etc/suricata/reference.config",
+      "bytes": 1701,
+      "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    }
+  ],
+  "previous_attempts": {
+    "EV-SURI-010": "ATTEMPTS01_02_PRE_GO_RESOURCE_BLOCKED",
+    "EV-SURI-011": "ATTEMPT03_OVERALL_BLOCKED; FULL5FILE_T_SUBSCOPE_PASS_ONLY"
+  },
+  "raw_payload_or_secret_bodies_published": false,
+  "authentication_failures": null,
+  "account_compromise": "NOT ESTABLISHED",
+  "actual_attack_mapping": "NOT VERIFIED",
+  "canonical_gate_ledger_changed": false,
+  "canonical_gate_counts": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "global_gates": "BLOCKED",
+  "project_status": "IMPLEMENTATION IN PROGRESS",
+  "fresh_checkout_helper_packaging": "NOT VERIFIED",
+  "new_git_commit": false
+}

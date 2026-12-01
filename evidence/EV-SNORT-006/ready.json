@@ -1,0 +1,88 @@
+{
+  "cgroup": "/system.slice/soc-snort-raw-diagnostic-20261125-03.service",
+  "filesystem_isolation": {
+    "mount_namespace_id": "mnt:[4026532788]",
+    "mountinfo_bytes": 5788,
+    "mountinfo_sha256": "d63e2a3546db1f1dd0b17a20e8c3cc88da437112260f802191941ff33105afe1",
+    "pid1_mount_namespace_id": "mnt:[4026531841]",
+    "production_write_probe": false,
+    "readonly_paths": [
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/etc/suricata",
+        "path": "/etc/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/usr/bin/suricata",
+        "path": "/usr/bin/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/lib/suricata",
+        "path": "/var/lib/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/log/suricata",
+        "path": "/var/log/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/run/suricata",
+        "path": "/run/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4111
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/run/suricata.pid",
+        "path": "/run/suricata.pid",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4111
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/opt/soc-lab/snort-3.12.2.0",
+        "path": "/opt/soc-lab/snort-3.12.2.0",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      }
+    ],
+    "result": "PASS",
+    "scope": "Observed visible-path VFS read-only flags; not an adversarial escape proof or pseudo-filesystem write exclusion.",
+    "writable_path": {
+      "ancestor_symlink_free": true,
+      "effective_filesystem_path": "/var/lib/soc-lab-web-auth/20261125-snort-raw-diagnostic-03",
+      "path": "/var/lib/soc-lab-web-auth/20261125-snort-raw-diagnostic-03",
+      "path_state": "PRESENT",
+      "st_rdonly": false,
+      "statvfs_flags": 4098
+    }
+  },
+  "inputs_verified": true,
+  "invocation_id": "c3666cc7ed404405a7adcf2de05afb9e",
+  "kind": "NATIVE_SNORT_OFFLINE_READY",
+  "pid": 19218,
+  "plan_sha256": "8b9405212eba41fce05f92f2edb8baeb1ddceadb8a1193193598c1259737f601",
+  "result": "PASS",
+  "run_id": "20261125-snort-raw-diagnostic-03",
+  "self_sha256": "d8e8e4612ec4fac5a73dc3578e2c0047357ecdf0b9c47a5cf510c4b9f0eb3d3e",
+  "start_ticks": 2066693,
+  "unit_name": "soc-snort-raw-diagnostic-20261125-03.service"
+}

@@ -1,0 +1,81 @@
+{
+  "recorded_at_utc": "2026-11-27T14:21:39.301501+00:00",
+  "scope": "READ_ONLY_LOCAL_RUNTIME_INVENTORY_NOT_REGISTERED_ASSET_IDENTITY_PROOF",
+  "container_count": 48,
+  "running_containers": [
+    {
+      "id": "5e2d96ae7626",
+      "name": "soc-wazuh-dashboard",
+      "image": "wazuh/wazuh-dashboard:4.14.7",
+      "state": "running"
+    },
+    {
+      "id": "7982490735da",
+      "name": "soc-wazuh-manager",
+      "image": "wazuh/wazuh-manager:4.14.7",
+      "state": "running"
+    },
+    {
+      "id": "03a8f564d700",
+      "name": "soc-wazuh-indexer",
+      "image": "wazuh/wazuh-indexer:4.14.7",
+      "state": "running"
+    }
+  ],
+  "disposable_debian_name_candidates": [],
+  "previous_observations": {
+    "recorded_at_utc": "2026-11-27T14:20:49Z",
+    "commands_actually_run": [
+      [
+        "docker",
+        "ps",
+        "--format",
+        "{{json .}}"
+      ],
+      [
+        "wsl",
+        "--list",
+        "--verbose"
+      ],
+      [
+        "docker",
+        "ps",
+        "-a",
+        "--format",
+        "{{.ID}}|{{.Names}}|{{.Image}}|{{.State}}"
+      ],
+      [
+        "C:/Program Files (x86)/VMware/VMware Workstation/vmrun.exe",
+        "list"
+      ]
+    ],
+    "wsl_running": [
+      {
+        "name": "docker-desktop",
+        "version": 2
+      }
+    ],
+    "vmware_running_names": [
+      "soc-attacker",
+      "soc-siem",
+      "soc-gateway",
+      "soc-victim",
+      "soc-sensor"
+    ],
+    "registered_debian_identity_inferred": false
+  },
+  "final_status": "NOT_IDENTIFIED_IN_OBSERVED_RUNTIME",
+  "current_loaded_openssl_capture_status": "UNAVAILABLE_IDENTITY_NOT_ESTABLISHED",
+  "current_loaded_openssl_version": null,
+  "current_loaded_openssl_observed_at": null,
+  "network_name_count": 23,
+  "network_subnet_inspection_status": "NOT_PERFORMED_NO_ASSESSMENT_BRIEF_VERIFICATION_NAME_CANDIDATE",
+  "historical_ip_reuse_or_deletion_conclusion": "NOT_EVALUATED_NO_HISTORICAL_CONTAINER_ID",
+  "guest_or_container_execs": 0,
+  "ssh_requests": 0,
+  "start_stop_restart_mutations": 0,
+  "network_changes": 0,
+  "model_calls": 0,
+  "product_code_tests_rerun": 0,
+  "limitation": "Only observed local runtimes; no current endpoint identity linked to registered asset, no conclusion historical target was deleted."
+}

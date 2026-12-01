@@ -1,0 +1,66 @@
+{
+  "schema": "SOC_EVIDENCE_ARTIFACT_MANIFEST_V1",
+  "evidence_id": "EV-HOST-016",
+  "scope": "COLD_ARCHIVE_PRESERVATION_ONLY",
+  "data_provenance": "RUNTIME",
+  "files": [
+    {
+      "path": "evidence/EV-HOST-016/metadata.md",
+      "bytes": 9577,
+      "sha256": "d957b36be1149309e19fb4d39da933e58e4d3f593af8bb65c77700d86bb2d87f"
+    },
+    {
+      "path": "evidence/EV-HOST-016/recovery-summary.json",
+      "bytes": 19884,
+      "sha256": "37942fbcdcc0a74a2fb6a7b93013a7d461e867fc79310c121434bed9d87078c5"
+    }
+  ],
+  "private_source_references": [
+    {
+      "path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-04\\result.json",
+      "sha256": "78735f917c4c7a221ed15b02f7f3c521acce5a998fefabdf69568b17a346e6f6",
+      "bytes": 91663
+    },
+    {
+      "private_path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\recovery-evidence-sources-20261124-01\\disk-map.json",
+      "sha256": "5d022c23c8b1b192067ce2d1b243b1ca67d5bfec189c6666f132e9efb5865319",
+      "bytes": 625,
+      "same_physical_disk": true,
+      "partitions": [
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 3,
+          "DriveLetter": "C",
+          "Size": 1891237888000
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 5,
+          "DriveLetter": "I",
+          "Size": 107373133824
+        }
+      ],
+      "observed_at_utc": "2026-11-24T12:26:09.100955+00:00"
+    },
+    {
+      "path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-01\\result.json",
+      "sha256": "c0b13daab9c67dfaf3c89ea70c3b8c8f6084932920e14c03fb26b4a55ec9553c",
+      "bytes": 23687,
+      "result": "BLOCKED"
+    },
+    {
+      "path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-02\\result.json",
+      "sha256": "ecdc2115f40ebad2e5bb495a5cf6724cf2d3982e8f2d3f23b6c760b85e9248a0",
+      "bytes": 24520,
+      "result": "BLOCKED"
+    },
+    {
+      "path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-03\\result.json",
+      "sha256": "476881b583e450a5d60fe0195d772b3917aa843c925e95190175e3cb3a0aa418",
+      "bytes": 25932,
+      "result": "BLOCKED"
+    }
+  ],
+  "large_sensitive_archives_committed": false,
+  "global_gates": "BLOCKED"
+}

@@ -1,0 +1,159 @@
+--------------------------------------------------
+o")~   Snort++ 3.12.2.0
+--------------------------------------------------
+Loading /var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/snort-http.lua:
+Loading snort_defaults.lua:
+Finished snort_defaults.lua:
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	packets
+	process
+	search_engine
+	classifications
+	references
+	stream
+	stream_ip
+	stream_tcp
+	stream_udp
+	stream_icmp
+	http_inspect
+	wizard
+	binder
+	output
+	event_filter
+	alert_json
+	ips
+Finished /var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/snort-http.lua:
+Loading /var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/candidate-9100-local-r4.rules:
+Finished /var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/candidate-9100-local-r4.rules:
+--------------------------------------------------
+pcre counts
+               pcre_rules: 2
+              pcre_native: 2
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               1      10       0      10    /var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/snort-http.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 10
+               text rules: 10
+            option chains: 10
+            chain headers: 5
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any       4       0       2       0
+     dst       3       0       0       0
+   total       7       0       2       0
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                     http:        1       0
+                    http2:        1       0
+                    http3:        1       0
+                    total:        3       0
+--------------------------------------------------
+fast pattern groups
+                      dst: 2
+                      any: 2
+                to_server: 3
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 5
+                 patterns: 5
+            pattern chars: 41
+               num states: 41
+         num match states: 5
+             memory scale: KB
+             total memory: 6.77344
+           pattern memory: 0.230469
+        match list memory: 0.476562
+        transition memory: 5.44141
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/normal.pcap
+-- [0] /var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/normal.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 1
+                 received: 10
+                 analyzed: 10
+                    allow: 10
+                 rx_bytes: 1004
+--------------------------------------------------
+codec
+                    total: 10          	(100.000%)
+                      eth: 10          	(100.000%)
+                     ipv4: 10          	(100.000%)
+                      tcp: 10          	(100.000%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 1
+                    bytes: 48
+--------------------------------------------------
+binder
+                new_flows: 1
+                 inspects: 1
+--------------------------------------------------
+detection
+                 analyzed: 10
+               hard_evals: 15
+             pdu_searches: 1
+--------------------------------------------------
+http_inspect
+                    flows: 1
+                    scans: 4
+              reassembles: 4
+              inspections: 4
+                 requests: 1
+                responses: 1
+            head_requests: 1
+  max_concurrent_sessions: 1
+              total_bytes: 316
+--------------------------------------------------
+search_engine
+     non_qualified_events: 15
+--------------------------------------------------
+stream
+                    flows: 1
+             total_prunes: 1
+             flows_closed: 1
+--------------------------------------------------
+stream_tcp
+                 sessions: 1
+                      max: 1
+                  created: 1
+                 released: 1
+             instantiated: 1
+                   setups: 1
+             syn_trackers: 1
+              segs_queued: 2
+            segs_released: 2
+                segs_used: 2
+          rebuilt_packets: 4
+            rebuilt_bytes: 328
+                     syns: 1
+                 syn_acks: 1
+                     fins: 2
+                 max_segs: 1
+                max_bytes: 185
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.035036
+                 pkts/sec: 285
+o")~   Snort exiting

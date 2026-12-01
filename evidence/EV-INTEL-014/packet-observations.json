@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-014",
+  "scope": "READ_ONLY_REVIEW_OF_RETAINED_LAB_TRAFFIC",
+  "observed_at_utc": "2026-11-28T05:15:27.399389+00:00",
+  "cases": [
+    {
+      "case_id": "web-sql-20261124",
+      "sensor_pcap": {
+        "bytes": 1203,
+        "sha256": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5",
+        "record_count": 10
+      },
+      "victim_pcap": {
+        "bytes": 600,
+        "sha256": "5b6c710b545581a674d808c12ce42f12a418a0a6526f6d53d3588022d21df637",
+        "record_count": 5
+      },
+      "selected_eve": {
+        "bytes": 1301,
+        "sha256": "3d13a5d8d18a28ff0b54b30773557293fb9a599186cbf4a8d2a341e1fd94f0dc",
+        "timestamp": "2026-11-24T23:20:13.448538+0000",
+        "signature_id": 9010001,
+        "rev": 3,
+        "attachment_bytes": 66,
+        "attachment_sha256": "a1391442f3157e8757452c327a72bffffa92c4ae8738d85ae970835574cce7dc"
+      },
+      "request": {
+        "method": "HEAD",
+        "path": "/index.html",
+        "query_keys": [
+          "lab",
+          "q"
+        ],
+        "query_q": "union select",
+        "lab_marker": "DIFFERENT_BY_RUN",
+        "protocol": "HTTP/1.1",
+        "sensor_record": 4,
+        "sensor_timestamp": "2026-11-24T23:20:13.446346Z",
+        "payload_bytes": 158,
+        "payload_sha256": "483a106773fdcfc7e9906d7f95a5a61c7a6c0cd9bfa65ea528e4071a6a682531",
+        "victim_request_matches": true
+      },
+      "response": {
+        "status_line": "HTTP/1.0 200 OK",
+        "sensor_record": 6,
+        "sensor_timestamp": "2026-11-24T23:20:13.447873Z",
+        "body_bytes_after_header": 0,
+        "response_payload_sha256": "6e7c6266c26b11c2dcdc00748a92d66bcb60eb939ee15197d8d618767befd951",
+        "server_header": [
+          "Server: SimpleHTTP/0.6 Python/3.12.3"
+        ]
+      },
+      "eve_attachment_sensor_records": [
+        8
+      ]
+    },
+    {
+      "case_id": "web-sql-20261126-01",
+      "sensor_pcap": {
+        "bytes": 1203,
+        "sha256": "95bda8fb3b74790e58fb78c3e36f02064e8ad68e286d378c0373c3088e9eb2ad",
+        "record_count": 10
+      },
+      "victim_pcap": {
+        "bytes": 600,
+        "sha256": "5f2c1ecbfca95c0184a9894f994efcbe343927e285615f62ee75e1db0a6bde1a",
+        "record_count": 5
+      },
+      "selected_eve": {
+        "bytes": 1301,
+        "sha256": "89a6a2a66eeecf74aac97d44736d123f7b9b13209be861ec6a0619100f500d76",
+        "timestamp": "2026-11-26T10:53:43.474708+0000",
+        "signature_id": 9010001,
+        "rev": 3,
+        "attachment_bytes": 66,
+        "attachment_sha256": "4eb82b2f3934a06a6365b0614a6b18392b1ab204788b15d2dcb8b77e1517234a"
+      },
+      "request": {
+        "method": "HEAD",
+        "path": "/index.html",
+        "query_keys": [
+          "lab",
+          "q"
+        ],
+        "query_q": "union select",
+        "lab_marker": "DIFFERENT_BY_RUN",
+        "protocol": "HTTP/1.1",
+        "sensor_record": 4,
+        "sensor_timestamp": "2026-11-26T10:53:43.472603Z",
+        "payload_bytes": 158,
+        "payload_sha256": "8c1d4a256b9485af257aede4e4c167ebb0b83df2946e3b0fb342224dd0bdf2c3",
+        "victim_request_matches": true
+      },
+      "response": {
+        "status_line": "HTTP/1.0 200 OK",
+        "sensor_record": 6,
+        "sensor_timestamp": "2026-11-26T10:53:43.474112Z",
+        "body_bytes_after_header": 0,
+        "response_payload_sha256": "957bf0864f8be12dfddd22f17bcef8bb7edd213d5f49a17d9231d56f391699f2",
+        "server_header": [
+          "Server: SimpleHTTP/0.6 Python/3.12.3"
+        ]
+      },
+      "eve_attachment_sensor_records": [
+        7
+      ]
+    }
+  ],
+  "comparison": {
+    "method_same": true,
+    "path_same": true,
+    "protocol_same": true,
+    "q_same": true,
+    "lab_value_same": false,
+    "timestamps_same": false,
+    "sql_execution": "NOT_VERIFIED",
+    "service_compromise": "NOT_VERIFIED",
+    "server_or_db_audit_logs_in_reviewed_set": false
+  },
+  "new_traffic": 0,
+  "model_calls": 0,
+  "vm_changes": 0,
+  "source_mutations": 0,
+  "previous_fail_preserved": true,
+  "limitations": [
+    "Historical two-flow comparison only; not current state or whole-network detection quality.",
+    "Response body observed as 0 bytes; Content-Length is a header value, not observed body bytes.",
+    "HTTP 200, SQL marker, and Server header do not establish SQL execution, compromise, or running process identity.",
+    "Prior EV-E2E-005 UTF8 FAIL is independent and retained."
+  ]
+}

@@ -1,0 +1,1633 @@
+{
+  "evidence_id": "EV-HOST-005",
+  "schema_version": 1,
+  "scope": "readonly_vmnet10_change_impact",
+  "observed_at": "2026-11-23T12:01:53.717301+00:00",
+  "data_provenance": "RUNTIME",
+  "result": "BLOCKED",
+  "read_only": true,
+  "metadata": {
+    "requirement": "AGENTS.md network baseline, runtime/evidence rules and approved transition unit B",
+    "design": "docs/03-design/08_LOW_LEVEL_DESIGN.md; approved fixed IP/vSwitch baseline; unresolved DESIGN-ISSUE-002 preserved",
+    "implementation_phase": "Phase 0 Host Readiness / WP-04 transition preparation",
+    "test": "Bounded known-VMX scan, exact-interface state/binding/socket reads, selected VMware registry/config hashes, administrator ActiveStore firewall-filter reads",
+    "scenario": "Determine VMnet10 impact without changing runtime state",
+    "component": "Windows host / VMware VMnet10 / known VMX sources",
+    "expected": "Identify observed host attachments and scoped configuration references; retain unknown owners and runtime bindings",
+    "actual": "20 known VMX files read with zero explicit VMnet10 references; host IPv4/IPv6, routes, bindings and seven exact-local-address sockets observed; global ownership/effective authorization unverified",
+    "PCAP": "NOT APPLICABLE; no packets generated or captured",
+    "rule": "Windows firewall metadata only; no IDS rule validation",
+    "incident": "NOT APPLICABLE",
+    "ATTACK": "NOT APPLICABLE",
+    "git_branch": "main",
+    "git_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "working_tree": "Uncommitted evidence/document additions; no commit created"
+  },
+  "coverage": {
+    "known_roots": [
+      {
+        "root_id": "VMWARE-DOCUMENTS-ROOT",
+        "source_path_preserved_in_ignored_raw": true,
+        "observed_at": "2026-11-23T11:51:44.748696+00:00",
+        "max_depth": 5,
+        "entry_limit": 5000,
+        "time_limit_seconds": 20,
+        "vmx_limit": 100,
+        "entries_seen": 1217,
+        "vmx_files": 20,
+        "reparse_points_skipped": 0,
+        "depth_limit_directories": 0,
+        "finished_within_bounds": true,
+        "elapsed_seconds": 0.381,
+        "query_result": "PASS"
+      }
+    ],
+    "current_user_inventory_snapshot": {
+      "source_sha256": "a5d1ba7753b2f64151ac1af09879a31e16092d34477f13439647535935f5ceaa",
+      "declared_encoding": "windows-949-2000",
+      "decoder": "cp949 strict",
+      "nonempty_references": 9,
+      "empty_assignments": 27,
+      "same_live_hash_at_report": true,
+      "live_hash_at_report": "a5d1ba7753b2f64151ac1af09879a31e16092d34477f13439647535935f5ceaa",
+      "previous_EV_HOST_004_nonempty_references": 11,
+      "previous_references_no_longer_listed": [
+        {
+          "known_root_record_id": "VMX-004",
+          "still_readable_in_known_root": true
+        },
+        {
+          "known_root_record_id": "VMX-005",
+          "still_readable_in_known_root": true
+        }
+      ],
+      "new_reference_count": 0,
+      "interpretation": "Inventory membership changed from 11 to 9 between snapshots. No cause is inferred; the two omitted references still exist in the bounded known root. This is not evidence of guest deletion."
+    },
+    "unique_vmx_read": 20,
+    "in_current_user_inventory": 9,
+    "known_root_not_in_current_inventory": 11,
+    "explicit_vmnet10_vnet_or_networkName": 0,
+    "ethernet_setting_groups": [
+      {
+        "present": "TRUE",
+        "connectionType": "custom",
+        "vnet": "VMnet8",
+        "networkName": "NOT SPECIFIED",
+        "count": 7
+      },
+      {
+        "present": "TRUE",
+        "connectionType": "NOT SPECIFIED",
+        "vnet": "NOT SPECIFIED",
+        "networkName": "NOT SPECIFIED",
+        "count": 1
+      },
+      {
+        "present": "TRUE",
+        "connectionType": "hostonly",
+        "vnet": "NOT SPECIFIED",
+        "networkName": "NOT SPECIFIED",
+        "count": 1
+      },
+      {
+        "present": "NOT SPECIFIED",
+        "connectionType": "bridged",
+        "vnet": "NOT SPECIFIED",
+        "networkName": "NOT SPECIFIED",
+        "count": 1
+      },
+      {
+        "present": "TRUE",
+        "connectionType": "bridged",
+        "vnet": "NOT SPECIFIED",
+        "networkName": "NOT SPECIFIED",
+        "count": 2
+      },
+      {
+        "present": "TRUE",
+        "connectionType": "pvn",
+        "vnet": "NOT SPECIFIED",
+        "networkName": "NOT SPECIFIED",
+        "count": 7
+      },
+      {
+        "present": "TRUE",
+        "connectionType": "nat",
+        "vnet": "NOT SPECIFIED",
+        "networkName": "NOT SPECIFIED",
+        "count": 5
+      }
+    ],
+    "interpretation": "The 11 VMX files outside the currently observed inventory are configuration files, not proven running/unregistered guests. Default, omitted, hostonly, bridged, nat and pvn mappings are not promoted to an absence-of-dependency assertion.",
+    "not_scanned": [
+      "Other user profiles",
+      "Whole disks",
+      "Unrelated folders",
+      "Unregistered VMX outside known roots"
+    ],
+    "per_file_verification": [
+      {
+        "record_id": "VMX-001",
+        "query_result": "PASS",
+        "sha256": "1e882c32160cbae23293582cff314b541b887ef97818d8246fa9b71f976f061c",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "custom",
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "vnet": "VMnet8"
+            },
+            "source_lines": {
+              "connectiontype": 53,
+              "virtualdev": 55,
+              "present": 58,
+              "vnet": 114
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-002",
+        "query_result": "PASS",
+        "sha256": "867ae7bf743564f097093170a3ee83befd2657901649ab38f965f7a587f13a38",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "UTF-8",
+        "decoder": "UTF-8 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet1",
+            "fields": {
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "virtualdev": 95,
+              "present": 97
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-003",
+        "query_result": "PASS",
+        "sha256": "f380272157a09fa654ae7ad70d1a026f5eaea98f40f083a759bb1a7d177de1f9",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "UTF-8",
+        "decoder": "UTF-8 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "present": "TRUE",
+              "virtualdev": "e1000",
+              "connectiontype": "hostonly"
+            },
+            "source_lines": {
+              "present": 29,
+              "virtualdev": 30,
+              "connectiontype": 31
+            }
+          },
+          {
+            "adapter": "ethernet1",
+            "fields": {
+              "virtualdev": "e1000",
+              "connectiontype": "bridged",
+              "startconnected": "TRUE"
+            },
+            "source_lines": {
+              "virtualdev": 34,
+              "connectiontype": 35,
+              "startconnected": 36
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-004",
+        "query_result": "PASS",
+        "sha256": "3c29e9aab667b2beb0571ca2b3a8b2d6831c5bf2297a4c67fd1ff39080bba6cc",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "connectiontype": "bridged",
+              "startconnected": "TRUE"
+            },
+            "source_lines": {
+              "virtualdev": 50,
+              "present": 51,
+              "connectiontype": 111,
+              "startconnected": 117
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-005",
+        "query_result": "PASS",
+        "sha256": "e58eb85bb5c7d403aba2b008c080eba3d472ece9cdf8d39ee535b25a32743faf",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "connectiontype": "bridged",
+              "startconnected": "TRUE"
+            },
+            "source_lines": {
+              "virtualdev": 50,
+              "present": 51,
+              "connectiontype": 60,
+              "startconnected": 61
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-006",
+        "query_result": "PASS",
+        "sha256": "3869089fb52d0c1577a0408085e36dcd01573b52a8fe700db2ad45dd4920207d",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "custom",
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "vnet": "VMnet8"
+            },
+            "source_lines": {
+              "connectiontype": 52,
+              "virtualdev": 54,
+              "present": 57,
+              "vnet": 118
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-007",
+        "query_result": "PASS",
+        "sha256": "7e1668e1efe61841c7073782e62302fdf1456c861254e72e60bd669aa5c7576e",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "custom",
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "vnet": "VMnet8"
+            },
+            "source_lines": {
+              "connectiontype": 53,
+              "virtualdev": 55,
+              "present": 58,
+              "vnet": 119
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-008",
+        "query_result": "PASS",
+        "sha256": "1678d3aa589c0461291e1b94f9097fa508e4b79cd669632e1c6cee59664523b7",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "custom",
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "vnet": "VMnet8"
+            },
+            "source_lines": {
+              "connectiontype": 50,
+              "virtualdev": 52,
+              "present": 53,
+              "vnet": 111
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-009",
+        "query_result": "PASS",
+        "sha256": "92635fcfc222274b9c6e12d7ef603d98dca6c10d6437291434e7bf7e4021a6b6",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "custom",
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "vnet": "VMnet8"
+            },
+            "source_lines": {
+              "connectiontype": 52,
+              "virtualdev": 54,
+              "present": 57,
+              "vnet": 118
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-010",
+        "query_result": "PASS",
+        "sha256": "384f581dfa6ad4116117d98afd8d19edf09fb5d95560c4458bafc9d127521fff",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "pvn",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 49,
+              "virtualdev": 51,
+              "present": 52
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-011",
+        "query_result": "PASS",
+        "sha256": "991b4ae30899baab89d0c42a2d13595fe4dd4c8edd32c58133a76f8538aca3c8",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "nat",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 49,
+              "virtualdev": 51,
+              "present": 52
+            }
+          },
+          {
+            "adapter": "ethernet1",
+            "fields": {
+              "connectiontype": "pvn",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 112,
+              "virtualdev": 114,
+              "present": 116
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-012",
+        "query_result": "PASS",
+        "sha256": "e04ffa34ea8ce97eaee7e066927101db508d473765e41cc5d6daf501a02a7d11",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "pvn",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 49,
+              "virtualdev": 51,
+              "present": 52
+            }
+          },
+          {
+            "adapter": "ethernet1",
+            "fields": {
+              "connectiontype": "pvn",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 112,
+              "virtualdev": 115,
+              "present": 117
+            }
+          },
+          {
+            "adapter": "ethernet2",
+            "fields": {
+              "connectiontype": "pvn",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 120,
+              "virtualdev": 123,
+              "present": 125
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-013",
+        "query_result": "PASS",
+        "sha256": "df46fb647047cc2049fd566286086da7b52ae75bd44e7f1a64cfa0d20428be90",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "pvn",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 49,
+              "virtualdev": 51,
+              "present": 52
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-014",
+        "query_result": "PASS",
+        "sha256": "38bd163f0bba27d4d7c6160be8074eb575696445f63468004f29243e38b9257f",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "pvn",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 49,
+              "virtualdev": 51,
+              "present": 52
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-015",
+        "query_result": "PASS",
+        "sha256": "ee9cca11c35078c2ecef2ffbfc3099300a14b94c106186bdc87b88b1a230618d",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "custom",
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "vnet": "VMnet8"
+            },
+            "source_lines": {
+              "connectiontype": 53,
+              "virtualdev": 55,
+              "present": 58,
+              "vnet": 118
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-016",
+        "query_result": "PASS",
+        "sha256": "09617e4361f8403dcb9ea82612ddad7f10d226d073e69f36ec4e9b2262e9a947",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "nat",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 49,
+              "virtualdev": 51,
+              "present": 52
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-017",
+        "query_result": "PASS",
+        "sha256": "011858ce36e37e8da7fc4b930ed524cf4d72c0a06da751b0df3dde090f6797b1",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "nat",
+              "virtualdev": "e1000",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 53,
+              "virtualdev": 55,
+              "present": 58
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-018",
+        "query_result": "PASS",
+        "sha256": "03f5274d7ebb447ebe0538c2fbf7e4868f1b6c4b7633794370427afb6c6e92a2",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "virtualdev": "e1000",
+              "present": "TRUE",
+              "connectiontype": "custom",
+              "vnet": "VMnet8"
+            },
+            "source_lines": {
+              "virtualdev": 50,
+              "present": 51,
+              "connectiontype": 115,
+              "vnet": 116
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-019",
+        "query_result": "PASS",
+        "sha256": "07739f809f0301d7fc06a34e0f4f11e983a2611ebd02f7cec8f3081b66464739",
+        "in_current_user_inventory": true,
+        "scope_sources": [
+          "current-user-inventory",
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "UTF-8",
+        "decoder": "UTF-8 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "present": "TRUE",
+              "virtualdev": "e1000",
+              "connectiontype": "nat",
+              "startconnected": "TRUE"
+            },
+            "source_lines": {
+              "present": 36,
+              "virtualdev": 37,
+              "connectiontype": 38,
+              "startconnected": 39
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "VMX-020",
+        "query_result": "PASS",
+        "sha256": "7d59d8f044afb658dd91dbb0cdc608350b52d9a8eb8f95e6538a877fd5981401",
+        "in_current_user_inventory": false,
+        "scope_sources": [
+          "VMWARE-DOCUMENTS-ROOT"
+        ],
+        "declared_encoding": "windows-949-2000",
+        "decoder": "cp949 strict",
+        "explicit_vmnet10_adapters": 0,
+        "ethernet": [
+          {
+            "adapter": "ethernet0",
+            "fields": {
+              "connectiontype": "nat",
+              "virtualdev": "e1000e",
+              "present": "TRUE"
+            },
+            "source_lines": {
+              "connectiontype": 49,
+              "virtualdev": 51,
+              "present": 52
+            }
+          }
+        ],
+        "source_path_preserved_in_ignored_raw": true
+      }
+    ]
+  },
+  "host_attachments": {
+    "adapter": [
+      {
+        "Name": "VMware Network Adapter VMnet10",
+        "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+        "ifIndex": 10,
+        "InterfaceGuid": "{4CD5D71B-918B-43AA-A812-7E1FBC21880A}",
+        "MacAddress": "00-50-56-C0-00-0A",
+        "Status": "Up",
+        "AdminStatus": "Up"
+      }
+    ],
+    "ip_addresses": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "IPAddress": "fe80::ea33:2596:9224:f88d%10",
+        "PrefixLength": 64,
+        "AddressState": "Preferred",
+        "PrefixOrigin": "WellKnown",
+        "SuffixOrigin": "Link",
+        "SkipAsSource": false
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "IPAddress": "10.77.10.1",
+        "PrefixLength": 24,
+        "AddressState": "Preferred",
+        "PrefixOrigin": "Manual",
+        "SuffixOrigin": "Manual",
+        "SkipAsSource": false
+      }
+    ],
+    "ip_interface": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "ConnectionState": "Connected",
+        "Dhcp": "Enabled",
+        "Forwarding": "Disabled",
+        "WeakHostSend": "Disabled",
+        "WeakHostReceive": "Disabled",
+        "InterfaceMetric": 35,
+        "NlMtu": 1500,
+        "RouterDiscovery": "Enabled"
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "ConnectionState": "Connected",
+        "Dhcp": "Disabled",
+        "Forwarding": "Disabled",
+        "WeakHostSend": "Disabled",
+        "WeakHostReceive": "Disabled",
+        "InterfaceMetric": 35,
+        "NlMtu": 1500,
+        "RouterDiscovery": "ControlledByDHCP"
+      }
+    ],
+    "routes": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "255.255.255.255/32",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "224.0.0.0/4",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "10.77.10.255/32",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "10.77.10.1/32",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "10.77.10.0/24",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "DestinationPrefix": "ff00::/8",
+        "NextHop": "::",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "DestinationPrefix": "fe80::ea33:2596:9224:f88d/128",
+        "NextHop": "::",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "DestinationPrefix": "fe80::/64",
+        "NextHop": "::",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive",
+        "PolicyStore": null
+      }
+    ],
+    "bindings": [
+      {
+        "component_id": "ms_msclient",
+        "enabled": true
+      },
+      {
+        "component_id": "INSECURE_NPCAP",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_pppoe",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_server",
+        "enabled": true
+      },
+      {
+        "component_id": "vmware_bridge",
+        "enabled": false
+      },
+      {
+        "component_id": "ms_tcpip",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_rdma_ndk",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_implat",
+        "enabled": false
+      },
+      {
+        "component_id": "ms_lldp",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_ndisuio",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_tcpip6",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_rspndr",
+        "enabled": true
+      },
+      {
+        "component_id": "vms_pp",
+        "enabled": false
+      },
+      {
+        "component_id": "ms_lltdio",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_netbt",
+        "enabled": true
+      },
+      {
+        "component_id": "ms_netbios",
+        "enabled": true
+      }
+    ],
+    "binding_count": 16,
+    "enabled_binding_count": 13,
+    "localized_binding_display_names_omitted": true,
+    "connection_profile": {
+      "query_result": "BLOCKED",
+      "error_id": "CmdletizationQuery_NotFound_InterfaceIndex,Get-NetConnectionProfile",
+      "actual": "NOT VERIFIED; provider returned no matching profile, so no network category is assumed."
+    },
+    "exact_ipv4_local_endpoints": [
+      {
+        "transport": "TCP",
+        "observed_at": "2026-11-23T20:55:27.8688574+09:00",
+        "local_address": "10.77.10.1",
+        "local_port": 139,
+        "state": "Listen",
+        "owning_process": 4,
+        "process_name": "System",
+        "mapped_service_names": []
+      },
+      {
+        "transport": "UDP",
+        "observed_at": "2026-11-23T20:55:29.9233795+09:00",
+        "local_address": "10.77.10.1",
+        "local_port": 55427,
+        "state": null,
+        "owning_process": 12072,
+        "process_name": "svchost",
+        "mapped_service_names": [
+          "SSDPSRV"
+        ]
+      },
+      {
+        "transport": "UDP",
+        "observed_at": "2026-11-23T20:55:29.9233795+09:00",
+        "local_address": "10.77.10.1",
+        "local_port": 53744,
+        "state": null,
+        "owning_process": 9760,
+        "process_name": "chrome",
+        "mapped_service_names": []
+      },
+      {
+        "transport": "UDP",
+        "observed_at": "2026-11-23T20:55:29.9233795+09:00",
+        "local_address": "10.77.10.1",
+        "local_port": 2177,
+        "state": null,
+        "owning_process": 2628,
+        "process_name": "svchost",
+        "mapped_service_names": [
+          "QWAVE"
+        ]
+      },
+      {
+        "transport": "UDP",
+        "observed_at": "2026-11-23T20:55:29.9233795+09:00",
+        "local_address": "10.77.10.1",
+        "local_port": 1900,
+        "state": null,
+        "owning_process": 12072,
+        "process_name": "svchost",
+        "mapped_service_names": [
+          "SSDPSRV"
+        ]
+      },
+      {
+        "transport": "UDP",
+        "observed_at": "2026-11-23T20:55:29.9233795+09:00",
+        "local_address": "10.77.10.1",
+        "local_port": 138,
+        "state": null,
+        "owning_process": 4,
+        "process_name": "System",
+        "mapped_service_names": []
+      },
+      {
+        "transport": "UDP",
+        "observed_at": "2026-11-23T20:55:29.9233795+09:00",
+        "local_address": "10.77.10.1",
+        "local_port": 137,
+        "state": null,
+        "owning_process": 4,
+        "process_name": "System",
+        "mapped_service_names": []
+      }
+    ],
+    "socket_scope": "LocalAddress=10.77.10.1 only; remote addresses and process command lines were not collected. These are local bindings/listeners, not proof of sessions or traffic. Wildcard and IPv6 socket bindings remain NOT VERIFIED.",
+    "change_implication": "Disabling the adapter affects its IPv4 and IPv6 stack, associated routes, enabled protocol/capture bindings and address-bound socket endpoints. This is broader than resolving one IPv4 address reservation."
+  },
+  "vmware_configuration_scope": {
+    "observed_at": "2026-11-23T20:54:35.9258759+09:00",
+    "vmnet10_registry": [
+      {
+        "key_scope": "VMnetConfig/vmnet10",
+        "query_result": "PASS",
+        "values": {
+          "IPSubnetAddress": "10.77.10.0",
+          "DisplayName": "VMnet10",
+          "IPSubnetMask": "255.255.255.0"
+        },
+        "children": [
+          "Adapter"
+        ]
+      },
+      {
+        "key_scope": "VMnetConfig/vmnet10/Adapter",
+        "query_result": "PASS",
+        "values": {
+          "AdapterInstalled": 1,
+          "UseAdapter": 1
+        },
+        "children": []
+      }
+    ],
+    "dhcp_registered_segments": [
+      {
+        "segment": "1",
+        "ListenTo": 1
+      },
+      {
+        "segment": "11",
+        "ListenTo": 0
+      },
+      {
+        "segment": "12",
+        "ListenTo": 0
+      },
+      {
+        "segment": "8",
+        "ListenTo": 1
+      }
+    ],
+    "config_hashes": [
+      {
+        "filename": "netmap.conf",
+        "sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+        "same_as_EV_HOST_004": true
+      },
+      {
+        "filename": "vmnetdhcp.conf",
+        "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+        "same_as_EV_HOST_004": true
+      },
+      {
+        "filename": "vmnetnat.conf",
+        "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+        "same_as_EV_HOST_004": true
+      }
+    ],
+    "parsed_config_reference": "evidence/EV-HOST-004/vmnet10-followup.json; matching file SHA-256 retains the earlier selected parsing evidence",
+    "configured_nat_device": "vmnet8",
+    "configured_vmnet10_dhcp_subnet_count": 0,
+    "vmware_service_snapshot": [
+      {
+        "services": [
+          {
+            "Name": "VMnetDHCP",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4980
+          },
+          {
+            "Name": "VMware NAT Service",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4664
+          }
+        ],
+        "vmx_processes": [],
+        "limitation": "Service/PID presence and zero VMX process count do not establish adapter binding or absence of configured workloads."
+      }
+    ],
+    "actual_service_vmnet10_binding": "NOT VERIFIED",
+    "explicit_host_only_mode": "NOT VERIFIED",
+    "interpretation": "Service Running/PID snapshots, registry registration, immutable matching config text and guest VMX settings are separate observations. None proves live service-to-VMnet10 data-plane binding or zero active workload dependence."
+  },
+  "windows_firewall": {
+    "nonadmin_filter_queries": [
+      {
+        "id": "FIREWALL-EXPLICIT-INTERFACE",
+        "query_result": "BLOCKED",
+        "error_id": "Windows System Error 5,Get-NetFirewallInterfaceFilter"
+      },
+      {
+        "id": "FIREWALL-EXPLICIT-ADDRESS",
+        "query_result": "BLOCKED",
+        "error_id": "Windows System Error 5,Get-NetFirewallAddressFilter"
+      }
+    ],
+    "administrator": true,
+    "observed_at": "2026-11-23T20:57:04.6693038+09:00",
+    "interface_query_result": "PASS",
+    "interface_summary": {
+      "filters_examined": 650,
+      "explicit_vmnet10_filters": 0,
+      "generic_any_interface_filters": 645
+    },
+    "address_query_result": "PASS",
+    "address_summary": {
+      "filters_examined": 650,
+      "explicit_target_address_filters": 1,
+      "generic_any_or_local_subnet_filters": 650,
+      "limitation": "Generic rules can still apply. This metadata does not establish effective traffic authorization or safe removal."
+    },
+    "broad_address_candidate": {
+      "local_address": [
+        "Any"
+      ],
+      "remote_address": [
+        "0.0.0.0-126.255.255.255",
+        "128.0.0.0-255.255.255.255",
+        "::",
+        "::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+      ],
+      "associated_rule_conditions": [
+        {
+          "name": "{F884C040-F992-4304-BEDA-8568AA157F7C}",
+          "enabled": "True",
+          "direction": "Outbound",
+          "action": "Block",
+          "profile": "Any",
+          "ports": [
+            {
+              "Protocol": "Any",
+              "LocalPort": "Any",
+              "RemotePort": "Any"
+            }
+          ]
+        }
+      ],
+      "is_vmnet10_specific": false,
+      "missing_effective_conditions": [
+        "Application filter",
+        "Service filter",
+        "Security filter",
+        "Other interface/effective policy conditions"
+      ],
+      "interpretation": "One broad remote-address range includes 10.77.10.1. LocalAddress=Any and no explicit VMnet10 interface filter do not make this a VMnet10-specific rule. The observed Outbound/Block/Any-profile/Any-port conditions do not prove all outbound or approved Lab traffic is blocked."
+    },
+    "profile_defaults": [
+      {
+        "Name": "Domain",
+        "Enabled": "True",
+        "DefaultInboundAction": "Block",
+        "DefaultOutboundAction": "Allow",
+        "AllowInboundRules": "True",
+        "AllowLocalFirewallRules": "True"
+      },
+      {
+        "Name": "Private",
+        "Enabled": "True",
+        "DefaultInboundAction": "Block",
+        "DefaultOutboundAction": "Allow",
+        "AllowInboundRules": "True",
+        "AllowLocalFirewallRules": "True"
+      },
+      {
+        "Name": "Public",
+        "Enabled": "True",
+        "DefaultInboundAction": "Block",
+        "DefaultOutboundAction": "Allow",
+        "AllowInboundRules": "True",
+        "AllowLocalFirewallRules": "True"
+      }
+    ],
+    "effective_authorization": "NOT VERIFIED; no network probes or flow tests were performed; generic Any/LocalSubnet policy can still apply."
+  },
+  "lab_source_scope": {
+    "files_examined": 20,
+    "files_with_management_baseline_references": 13,
+    "direct_vmnet10_references": 0,
+    "runtime_application": "NOT VERIFIED; source references are not proof of applied runtime configuration",
+    "files": [
+      {
+        "path": "docker-compose.yml",
+        "sha256": "a2603192019d445fa838c5e4f2dc2265b35e41bc5c83d080adddd18cff658c96",
+        "related_lines": [
+          15
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/docker/docker-compose.wazuh.yml",
+        "sha256": "c82c4044d7530c6f7dfee26cd9aa75530a89e0b4d3260d09b806465c9c1c2f80",
+        "related_lines": [],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/00_rollback_vms.ps1",
+        "sha256": "84292e02d8849dc9794d1c53fd107fe1292c2fcf782711feb8127d9654598c42",
+        "related_lines": [],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/00_rollback_vswitches.ps1",
+        "sha256": "abf65796b36c552e24adeea4c4a77c238b4a2eeca472ae6c735f054c2e1b23da",
+        "related_lines": [
+          21
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/01_create_vswitches.ps1",
+        "sha256": "a337951e5297fe7c780df03e7440fcb37b034284465a390eb36af6245ec38a1d",
+        "related_lines": [
+          7,
+          10,
+          33,
+          34,
+          35,
+          37,
+          56,
+          57,
+          58,
+          63,
+          71,
+          75,
+          76,
+          78,
+          92,
+          95
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/02_configure_port_mirroring.ps1",
+        "sha256": "497e31ab37f809ef4c5d1dcb2317cd58320adec43a8fe69bc3b3552d0f2d4161",
+        "related_lines": [],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/03_provision_vms.ps1",
+        "sha256": "7abcbe62eddf49dc647865e28716afd0cbc34051f781f3ba1960301c25df74f9",
+        "related_lines": [
+          71,
+          73,
+          133,
+          135
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/04_configure_host_route.ps1",
+        "sha256": "b607b91331dbbb9049f23edaab0cdc6ee702d58d7d14c2e7e1a4531b4ad3c8e7",
+        "related_lines": [
+          5,
+          14,
+          16
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/deploy_all.ps1",
+        "sha256": "df0c7bed07ff7f7efc7b9cbdb408b2e6d1d989168387461726dc353babbf06cf",
+        "related_lines": [
+          6,
+          9,
+          36,
+          65,
+          66,
+          70,
+          189
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/Test-SocHyperVPrerequisites.ps1",
+        "sha256": "6008f7657fbfc132baefa3b56765700ac7b7269fd05b58da82831c861a93ff58",
+        "related_lines": [
+          136,
+          137
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/Test-SocHyperVTopology.ps1",
+        "sha256": "1807deb4904a1ff1e8d76fb2761ae312a8fd491152eb07eb266c899a2b5b72ed",
+        "related_lines": [
+          36,
+          60,
+          61,
+          69,
+          72,
+          73,
+          88
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/hyper-v/Test-SocPortMirroring.ps1",
+        "sha256": "b10ba878426204d45307fb9d709fdfac0b1aef5f384ac62d0acb5118c7b43032",
+        "related_lines": [
+          72
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/network/gateway_nftables.conf",
+        "sha256": "9802d8b04175fbef4f53581e604987a34fb2ce4ed7cba377c6c702a06b017b1e",
+        "related_lines": [
+          25,
+          40,
+          43,
+          46
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/network/netplan_gateway.yaml",
+        "sha256": "676f3cb5e35b2bd05003692015f92bd6cdf4ae0129d817af351f2553d88fb24a",
+        "related_lines": [
+          7,
+          12
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/network/netplan_sensor.yaml",
+        "sha256": "d0b2b17b0f6abfb86d8a91209adee87cd9cb731835e4e0141ca2920b7e00a009",
+        "related_lines": [
+          7,
+          12,
+          15
+        ],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/network/netplan_victim.yaml",
+        "sha256": "f4ac94a6967e3170d0a274a6147dae96b7a0f6e9d000e62644a0dfd2790bc4bc",
+        "related_lines": [],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "infrastructure/network/setup_attacker.sh",
+        "sha256": "db783f7c185f29fab4a4938d7d12d99789376fc1b81a030ab5560980eda43c39",
+        "related_lines": [],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "snort/config/snort.lua",
+        "sha256": "4ca8e3df2d7b095a72c63b05c4ece06e42d582642afc9f81648fa60b26260f35",
+        "related_lines": [],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "suricata/config/suricata.yaml",
+        "sha256": "ce1f8f113141638067b65463689bb4b81fe817fd453dce11a45f2b76bb873f52",
+        "related_lines": [],
+        "direct_vmnet10_references": 0
+      },
+      {
+        "path": "wazuh/docker/docker-compose.yml",
+        "sha256": "6e4256e76a51656369b4ead0bb2435814a2932d9e6e7281446fbf3d7b2076a86",
+        "related_lines": [
+          77,
+          78,
+          144
+        ],
+        "direct_vmnet10_references": 0
+      }
+    ],
+    "approved_profile_impact": "10.77.10.1 is the approved gateway MGMT address while currently owned by VMnet10. The existing VMnet10 connected route also covers the approved 10.77.10.0/24 management subnet. Planned host 10.77.10.10 and static route via soc-vsw-mgmt are source requirements, not observed deployed state."
+  },
+  "impact_targets": [
+    {
+      "id": "IMPACT-01",
+      "classification": "OBSERVED_HOST_ATTACHMENT",
+      "target": "VMnet10 IPv4/IPv6 address, interface and 8 local routes",
+      "actual": "Up interface index 10; manual 10.77.10.1/24 plus link-local IPv6; current connected management-subnet route",
+      "impact": "Adapter disable/address change must account for these exact existing values and a reconnect/undo path."
+    },
+    {
+      "id": "IMPACT-02",
+      "classification": "OBSERVED_HOST_ATTACHMENT",
+      "target": "16 Windows adapter bindings / 13 enabled",
+      "actual": "IPv4, IPv6, Windows client/server, NetBT and Npcap bindings enabled; VMware Bridge and Hyper-V switch protocol bindings disabled",
+      "impact": "Enabled bindings establish attachment to the interface; actual file sharing or capture sessions are not proven."
+    },
+    {
+      "id": "IMPACT-03",
+      "classification": "OBSERVED_LOCAL_SOCKET_BINDING",
+      "target": "System, SSDPSRV, QWAVE and chrome local endpoints",
+      "actual": "One TCP listener and six UDP endpoints bind exactly 10.77.10.1",
+      "impact": "Owner must accept or schedule disruption/rebinding. Peer sessions, wildcard/IPv6 endpoints and business use remain untested."
+    },
+    {
+      "id": "IMPACT-04",
+      "classification": "NO_EXPLICIT_REFERENCE_WITHIN_SCOPE",
+      "target": "20 VMX files in one known root, including 11 outside current-user inventory",
+      "actual": "Zero explicit ethernet vnet/networkName VMnet10 values",
+      "impact": "Scope improved beyond one inventory; default mappings and out-of-root guests prevent a zero-dependency claim."
+    },
+    {
+      "id": "IMPACT-05",
+      "classification": "CONFIGURED_OTHER_SEGMENTS",
+      "target": "VMware NAT/DHCP registration and unchanged config sources",
+      "actual": "NAT selects vmnet8; DHCP registered segments 1/11/12/8 and no VMnet10 subnet in known config",
+      "impact": "Shared services also serve other configured segments; do not stop/restart them as a generic VMnet10 cleanup step."
+    },
+    {
+      "id": "IMPACT-06",
+      "classification": "BROAD_POLICY_CONDITIONS_NOT_EFFECTIVE_FLOW_PROOF",
+      "target": "ActiveStore firewall metadata",
+      "actual": "650 interface/address filters; no explicit VMnet10 interface; one broad remote-range candidate, generic filters present",
+      "impact": "Application/service/security/effective conditions incomplete. No rule removal or effective traffic verdict is authorized."
+    },
+    {
+      "id": "IMPACT-07",
+      "classification": "APPROVED_SOURCE_ADDRESS_CONFLICT",
+      "target": "Approved Hyper-V gateway/management subnet and future host services",
+      "actual": "Gateway MGMT fixed 10.77.10.1 collides with current VMnet10 ownership; management subnet prefixes overlap",
+      "impact": "Resolve existing ownership before approved profile activation; keep approved CIDRs/IPs/vSwitch names unchanged."
+    },
+    {
+      "id": "IMPACT-08",
+      "classification": "NOT_VERIFIED",
+      "target": "Other users, VMX outside known roots, manual/static guests and operator workflows",
+      "actual": "Not scanned or tested under this authorized bounded scope",
+      "impact": "Authoritative owner/scope information is still needed before runtime transition."
+    }
+  ],
+  "owner_information_needed": [
+    {
+      "question": "이 PC에서 VMnet10을 사용하는 다른 사용자·알려진 VMware 폴더 밖의 VM·수동 고정 IP 게스트·파일공유/캡처 작업이 있는지, 그리고 확인된 Windows System·SSDPSRV·QWAVE·Chrome 로컬 바인딩의 일시 재연결 영향을 허용할 수 있는지 확인이 필요합니다.",
+      "why": "Known VMX explicit-reference absence cannot establish ownership or accept disruption of observed host bindings.",
+      "ask_after_observation": true
+    }
+  ],
+  "change_conditions": [
+    "Identify the owner and permitted disruption/reconnect scope for observed endpoints and any out-of-scope workloads.",
+    "Use evidence/EV-HOST-005/vmnet10-recovery-copy.json for the separately verified three config-file copies, original network metadata copy and exact VMnet10 registry-subtree export. Retain precise undo operations and distinguish configuration-copy PASS from restore/import/undo BLOCKED and from VM disk/Saved-state preservation.",
+    "Choose one bounded address-ownership transition while retaining approved Lab addresses and unrelated VMware segments; no blanket service shutdown or adapter deletion.",
+    "Verify the Windows management reconnect path and effective boundary policy before any authorized change.",
+    "After a separately authorized transition, validate Connectivity -> Routing -> Default Deny Firewall -> Mirroring -> Sensor tcpdump; keep downstream IDS/SIEM work blocked until required evidence exists."
+  ],
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED",
+    "reason": "Ownership, effective service/policy scope and runtime transition/packet visibility are not established by read-only metadata."
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/known-vmx-impact-raw.json",
+      "sha256": "5fe870c5bccc10a98835ab6d1d2fd3f26c603762f61c32c6d91bd7340e7ec747",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/network-impact-raw.json",
+      "sha256": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/vmware-config-scope-raw.json",
+      "sha256": "1d6662a344fe52438c151a03177bd98d413d9bf46d2832219a8e2df9c7dec183",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/local-endpoints-raw.json",
+      "sha256": "a275ed30d9480df218346d6a84db3027a3cf4561f305266b0a9469e5a3cad811",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/local-endpoint-process-names-raw.json",
+      "sha256": "7f6d513310a72fed81ad10f8c77a6eeaa8cda2bbb3b5e5ec5b4fd742f10aa22a",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/local-endpoint-service-names-raw.json",
+      "sha256": "98f21d4d6cae3b434bc93f4f44a5f8d70bfe6d45b4fd2cc4dc59aab6244baa94",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/lab-config-references-raw.json",
+      "sha256": "17b42aeaaa460410ba577fc4b593b680551ee29f9709ddef73636a2d0ea14b23",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/collect_known_vmx.py",
+      "sha256": "13fe7a358392ea61f75c79f5e6f918097fd14491479c3156b56723fbb60f3545",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/collect_network_impact.ps1",
+      "sha256": "09db6899dcf97157760575e1524c7aa10cd73a80460a47cb9e92ac6958c37d84",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/vmnet10/collect_config_scope.ps1",
+      "sha256": "2205f368d8d4bcaa55a13878b419541c53079379edb39cead88f92e703af7354",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-recovery-2026-11-23/admin-20261123T205641/firewall-impact.json",
+      "sha256": "4f8a648c1dc43c1342d4a03aa2459d181b62325ef6357e79b2af1b81e9710a8b",
+      "local_only": true
+    },
+    {
+      "path": "evidence/EV-HOST-004/vmnet10-followup.json",
+      "sha256": "adcdfee7712f47688245321afe7069c3b9bbd4a88b6b43c3a0c848dba7564bab",
+      "local_only": false
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/storage/storage-readonly-raw.json",
+      "sha256": "bfcd58770570bfb6b3f47e756a873d5825db93aefbbc13c1ebc7e64b9251edd3",
+      "local_only": true
+    },
+    {
+      "path": "evidence/EV-HOST-005/vmnet10-recovery-copy.json",
+      "sha256": "01145c1676accc664b3817486b132ac7558e08a9d886ce8998af990b21262b2a",
+      "local_only": false
+    }
+  ],
+  "executed_changes": [],
+  "prohibited_actions_not_performed": [
+    "Adapter disable/delete",
+    "Address/route/binding/firewall change",
+    "Service restart/stop",
+    "VM start/resume/stop",
+    "Network probes",
+    "Other-user profile or whole-disk traversal"
+  ],
+  "note": "Runtime metadata and scoped file configuration evidence only. No safe-disable, no active-traffic, no complete dependency, no restore and no packet-visibility PASS is claimed.",
+  "updated_at": "2026-11-23T12:05:37.218816+00:00",
+  "recovery_copy_followup": {
+    "reference": "evidence/EV-HOST-005/vmnet10-recovery-copy.json",
+    "source_sha256": "01145c1676accc664b3817486b132ac7558e08a9d886ce8998af990b21262b2a",
+    "started_at": "2026-11-23T21:04:09.022602+09:00",
+    "completed_at": "2026-11-23T21:04:09.534661+09:00",
+    "file_copy_result": "PASS",
+    "copied_files": 4,
+    "scope": "Three known VMware config files plus one original adapter/IP/routes/bindings metadata JSON; separate exact VMnet10 registry-subtree export",
+    "registry_export": {
+      "key": "HKLM\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+      "result": "PASS",
+      "sha256": "c62c3e81d64888425d45e01bb50b630ff91a3f3b12bad859e782ec2d57e69a2c",
+      "exit_code": 0
+    },
+    "restore_result": "BLOCKED",
+    "source_configuration_changes": [],
+    "limits": "Configuration copies/export only. No registry import, adapter/IP/route/binding/firewall/service changes. Same physical Disk0, not independent disaster recovery.",
+    "interpretation": "The earlier read-only survey collected selected metadata/hashes only. This later independent copy/export evidence now satisfies configuration-copy availability, while restore/import/undo application, owner scope and permitted disruption remain unverified."
+  }
+}

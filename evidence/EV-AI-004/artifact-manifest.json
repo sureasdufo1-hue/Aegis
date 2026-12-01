@@ -1,0 +1,920 @@
+{
+  "evidence_id": "EV-AI-004",
+  "observed_at_utc": "2026-11-26T14:31:25.334127+00:00",
+  "scope": "SINGLE_V4_GROUNDED_BRIEFING_AND_REVIEW_REPORT_WITH_PRESERVED_V1_V2_V3_FAILURES",
+  "native_response_hash_scope": "DECODED_API_RESPONSE_JSON_NOT_HTTP_WIRE_BYTES",
+  "excluded": [
+    "active runtime/ai-investigation-briefing-2026-11-26/briefing-reviews.json",
+    "mutable model server logs",
+    "model weights/cache/executable binaries",
+    "full raw log/PCAP datasets"
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/EV-AI-004/briefing-accepted.png",
+      "bytes": 166737,
+      "sha256": "425522ac03c3c41bb7366edc532ab65e2daaab0a3fa79fd792c3b3ed0a2cc9f0",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "evidence/EV-AI-004/briefing-and-review.json",
+      "bytes": 11367,
+      "sha256": "a6f3fe35c1e7d0343eb0114106363f74486d301a7fb18b1c183a6bd021611f56",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "evidence/EV-AI-004/briefing-rejected.png",
+      "bytes": 193657,
+      "sha256": "0df2b8052f4330192956885b89bb8a04e40c24366fe0a51fc9e9e78796cff097",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "evidence/EV-AI-004/briefing-v4-and-review.json",
+      "bytes": 9622,
+      "sha256": "dc4fd7ff6ca5900fc4e7d8f6364b3a9dbeb7c3734411ca1a1fc8d284011a284d",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "evidence/EV-AI-004/failed-runs.json",
+      "bytes": 5361,
+      "sha256": "de6601e78155d4152aaa4ae65c1beeaea0704a23bdc1a7348e800e745831fab7",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "evidence/EV-AI-004/metadata.md",
+      "bytes": 5181,
+      "sha256": "05c8f05c0091377c81d7aa04bb2e4304394b677e323bf95a33f3dbdb32a6bcbd",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "evidence/EV-AI-004/selected-observations-02.json",
+      "bytes": 4134,
+      "sha256": "adf9574065db47a4d657a144a14d6d1d7562742a87d6981a2f8de6d77876807c",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "evidence/EV-AI-004/selected-observations.json",
+      "bytes": 4732,
+      "sha256": "511dacd724e07d4787b30d963e6449b1374fa7510a6fdd7b763c2aca4dc7dd22",
+      "publication": "PUBLIC_SANITIZED"
+    },
+    {
+      "path": "output/playwright/ai-briefing-04.md",
+      "bytes": 39171,
+      "sha256": "945f37e4221139a5653e66bb6e733460e38ff48b66205bb6ebd6e7d2512b7a92",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "output/playwright/ai-briefing-05-report.md",
+      "bytes": 52715,
+      "sha256": "d6ac99b70385d4cd340e8df05ef4402f88458bd6c9d55ac0c44aa7681547ad0e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "output/playwright/ai-briefing-v4-03-draft.yml",
+      "bytes": 35144,
+      "sha256": "61f5648f5aa3ef0be56ebc4ca141225cb5e144faf36584d3b18099ac2ffeb517",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "output/playwright/ai-briefing-v4-04-proof-before-review.yml",
+      "bytes": 36020,
+      "sha256": "16bae461241dc4e069bd604d2f1067d5bf64a75476476f2ae09727f5213cec63",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "output/playwright/ai-briefing-v4-05-accepted.yml",
+      "bytes": 36920,
+      "sha256": "07ab03765c186af68c26a90a886a81cb8367ac14ed72cd6caa848960e26c0984",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "output/playwright/ai-briefing-v4-06-report.yml",
+      "bytes": 49995,
+      "sha256": "b0267ba35c99cb6047c74bb302773e00d84a378d051ea6bd4e07e12f6139ebd2",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/app-lint-comparison.private.json",
+      "bytes": 2394,
+      "sha256": "cff07a65b1327eb3dcdb1c38130a8288182b9db533148ce785edd06678eefe84",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/implementation-bundle-01.txt",
+      "bytes": 3552,
+      "sha256": "55c3387ad2cc7e11b7c7ed6a6df76f463894fa7b315790ee567af694adf12a77",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/implementation-bundle-01.xml",
+      "bytes": 43743,
+      "sha256": "e6d91e87de6dc45d2fe037db4ead93363aa5d223eb918eade31d288b2208403e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/implementation-lint-01.txt",
+      "bytes": 592,
+      "sha256": "bc979630a91fca15bc64abd36c18e1d21b412999cf10d84d5ccb3ea414b998e3",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/implementation-lint-02.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/listeners-before-01.private.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/native-file-pin-results-01.private.json",
+      "bytes": 3147,
+      "sha256": "686a480074561aebacfdf37e3c85fb2421d939ae0269edb67a7191fdfab0c632",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/native-request-001.private.json",
+      "bytes": 7831,
+      "sha256": "464c8d2d6d3439e49f61b0b14a9a94759573001170f22a5191b797d5a42a1d07",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/native-response-001.private.json",
+      "bytes": 28890,
+      "sha256": "390e8ea290d3881a264424233d7d30a07926c69d67c94e98f61bad0882289c79",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/native-server-version-01.private.json",
+      "bytes": 29,
+      "sha256": "d5529397c85f18cdbfe4aae6e5fe26055e4dd70ace75f50e2db759a94998f59b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/native-session-receipt-01.private.json",
+      "bytes": 1536,
+      "sha256": "778f44e5d830858f918bd74c7d95b367fcd2233fe3a61d57b817b6f373f458ce",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/resources-before-inference-01.private.json",
+      "bytes": 136,
+      "sha256": "96874f0c17cef46179a2f8caa9b0bdb2e1087c5b4a81e742fa3c93494135ef46",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/resources-before-start-01.private.json",
+      "bytes": 136,
+      "sha256": "eecc573eaa8e6fa39b0dfbbded22392854fd33a00e166c2abd8c35ca4dece1e9",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/runtime-identity-01.private.json",
+      "bytes": 864,
+      "sha256": "5b427f52320176f07c99c32eeebd9c2d95b1341236fbf416e039d4278ff39b09",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-132138-94de10f6/session-started-01.private.json",
+      "bytes": 1229,
+      "sha256": "0d0efbe72960fd5648843bb9522a8fc87470d9f199c270c81ec77cba24715e86",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/listeners-before-01.private.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/native-file-pin-results-01.private.json",
+      "bytes": 3147,
+      "sha256": "686a480074561aebacfdf37e3c85fb2421d939ae0269edb67a7191fdfab0c632",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/native-file-pin-results-before-serving-01.private.json",
+      "bytes": 3147,
+      "sha256": "686a480074561aebacfdf37e3c85fb2421d939ae0269edb67a7191fdfab0c632",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/native-request-001.private.json",
+      "bytes": 11529,
+      "sha256": "5295424cf2ab337d91bd6da06af5981342270ab549e7e1492eca277b6b5cd8d1",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/native-response-001.private.json",
+      "bytes": 32678,
+      "sha256": "adb5e54f8ed9f77bbb82ff47a6665d2cb59dca15600ccb69950928c9c975a864",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/native-server-version-01.private.json",
+      "bytes": 29,
+      "sha256": "d5529397c85f18cdbfe4aae6e5fe26055e4dd70ace75f50e2db759a94998f59b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/native-session-receipt-01.private.json",
+      "bytes": 1533,
+      "sha256": "dc6700058217d47229622a34fdfba728827aa4aaf7264738d2317cec79620179",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/resources-before-inference-01.private.json",
+      "bytes": 136,
+      "sha256": "a2c4d4473d2021a498bbe83e6653b38d790aad8a9c9397e1e10e812f670657e9",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/resources-before-start-01.private.json",
+      "bytes": 136,
+      "sha256": "04e1fe96f27aba9b3a39f4c2a120fc4546fec837f713bcdc63519bb3e390376f",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/runtime-identity-01.private.json",
+      "bytes": 863,
+      "sha256": "53550bea80e12b95d80e070a9c4edbef60a3fbb732f73befca0db1bd16509968",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-133259-45b8dfd5/session-started-01.private.json",
+      "bytes": 1227,
+      "sha256": "377be652027a149b3b1eb00681fa854cf197be33edc6375c3cd0b1fb0f4edf9a",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/listeners-before-01.private.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/native-file-pin-results-01.private.json",
+      "bytes": 3147,
+      "sha256": "686a480074561aebacfdf37e3c85fb2421d939ae0269edb67a7191fdfab0c632",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/native-file-pin-results-before-serving-01.private.json",
+      "bytes": 3147,
+      "sha256": "686a480074561aebacfdf37e3c85fb2421d939ae0269edb67a7191fdfab0c632",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/native-request-001.private.json",
+      "bytes": 8969,
+      "sha256": "59ac4278a64f1eeae1c5768c8a4cdd161e3816134a3a7dd2c983a60862b506bb",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/native-response-001.private.json",
+      "bytes": 28748,
+      "sha256": "aa12c6eeced64d1198fc63c3b028213e91a136f024f7b01c0018d5021e05dd07",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/native-server-version-01.private.json",
+      "bytes": 29,
+      "sha256": "d5529397c85f18cdbfe4aae6e5fe26055e4dd70ace75f50e2db759a94998f59b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/native-session-receipt-01.private.json",
+      "bytes": 1533,
+      "sha256": "30d15c6873414459a725203585b348c4309df40a01e6860ab10793dd29ac3d76",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/resources-before-inference-01.private.json",
+      "bytes": 136,
+      "sha256": "b1db439eca5c8554a7c2bf049c0de886f15d8e71bca212cb454486e430b2d867",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/resources-before-start-01.private.json",
+      "bytes": 136,
+      "sha256": "30e410a39cb08d275693a6b12ae9818c3f02ee241c7099db20eb609c2783d5df",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/runtime-identity-01.private.json",
+      "bytes": 863,
+      "sha256": "8209d12994d511abcf4018b7cb476c29244c50a8d14626a23b926c966facb6ef",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-140029-aad5fa84/session-started-01.private.json",
+      "bytes": 1227,
+      "sha256": "360c1449abb63b48f7387febfad62efd22ef69fcf285aaeba95bf702265d05a2",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/listeners-before-01.private.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/native-file-pin-results-before-serving-01.private.json",
+      "bytes": 3147,
+      "sha256": "686a480074561aebacfdf37e3c85fb2421d939ae0269edb67a7191fdfab0c632",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/native-request-001.private.json",
+      "bytes": 7875,
+      "sha256": "cfa152f4bd444504f323cc30f41264ab2acc03c790509bca905fab4769c8e00f",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/native-response-001.private.json",
+      "bytes": 23147,
+      "sha256": "313595fbdd96e00deaee14f6734d1d98026f6ffd2e1a34ef21fe51c4fa4c0de0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/native-server-version-01.private.json",
+      "bytes": 29,
+      "sha256": "d5529397c85f18cdbfe4aae6e5fe26055e4dd70ace75f50e2db759a94998f59b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/resources-before-inference-01.private.json",
+      "bytes": 136,
+      "sha256": "947645303ad73c5911f54a31a880420ada7b69e57aacfae14f2a9b891796ac8e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/resources-before-start-01.private.json",
+      "bytes": 136,
+      "sha256": "f77c88312c8e84f975c091dd4cd91de040282e57305e296a2a6ca213ab2fe8e7",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/runtime-identity-01.private.json",
+      "bytes": 862,
+      "sha256": "5d28b744cfa1ae52b434545213af9bc9145dea177c8252b6daa1bc93db512677",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/model-session-20261126-141543-b2d2d658/session-started-01.private.json",
+      "bytes": 1225,
+      "sha256": "deaa13562b5168797dd868d21c641651c62d63a88fdd16ff1cb34bfcb196b4fb",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-first-failure-review-01.private.json",
+      "bytes": 5535,
+      "sha256": "bbb535372973e8f06cef86f33b7a45ec6cd87e25c7aa05905a2969c4c28cdd5a",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/analyzer__ai__investigation_briefing.py",
+      "bytes": 24954,
+      "sha256": "2189ba510babb8ef835274314c39b11de48a46b3e6d1252dc2ae9f89a10ae9e4",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/dashboard__app.py",
+      "bytes": 102449,
+      "sha256": "e0645b2135548455ceacc6239e6e0da6c4449ba964d3c7edcc36508fdb0f1097",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/dashboard__case_ai_review.py",
+      "bytes": 14186,
+      "sha256": "69be5c8f0a497ed5844d6343b6c74abeca365977cf842ca373cd7745632504cd",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/dashboard__case_briefing.py",
+      "bytes": 10260,
+      "sha256": "7baf183e445e26b6e2d69ad0ddb057c1621fabc85a37bd700dd934dbf2064a5e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/dashboard__static__console.js",
+      "bytes": 167578,
+      "sha256": "beb5ee80d5889671882f3ab6ff640665fb8bb677bd0beebb276767741abf0362",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/runtime__ai-investigation-briefing-2026-11-26__configure_briefing_01.py",
+      "bytes": 1116,
+      "sha256": "a19bd06871b4b759c537322f5535ccebd6011efb4e750bad73b21b09f8821cfa",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/runtime__ai-investigation-briefing-2026-11-26__runtime_factory_01.py",
+      "bytes": 11919,
+      "sha256": "0275f8bf23d72e46ea64357af5b9d98875c28d468ff0893e46a2bdb756cd54ba",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-01/runtime__ai-investigation-briefing-2026-11-26__start_preview_01.py",
+      "bytes": 7899,
+      "sha256": "c0866da925f0f0678dbb2b1931c5766273c1b80e2ed5c443467c3680d08c9b7b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/analyzer__ai__investigation_briefing.py",
+      "bytes": 26567,
+      "sha256": "802c68dc6cc3f22e935f6b08831d6983b4c270dc2a5a872a193bbe5374ff9058",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/dashboard__app.py",
+      "bytes": 102449,
+      "sha256": "e0645b2135548455ceacc6239e6e0da6c4449ba964d3c7edcc36508fdb0f1097",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/dashboard__case_ai_review.py",
+      "bytes": 14186,
+      "sha256": "69be5c8f0a497ed5844d6343b6c74abeca365977cf842ca373cd7745632504cd",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/dashboard__case_briefing.py",
+      "bytes": 10260,
+      "sha256": "7baf183e445e26b6e2d69ad0ddb057c1621fabc85a37bd700dd934dbf2064a5e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/dashboard__static__console.js",
+      "bytes": 167578,
+      "sha256": "beb5ee80d5889671882f3ab6ff640665fb8bb677bd0beebb276767741abf0362",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/runtime__ai-investigation-briefing-2026-11-26__configure_briefing_01.py",
+      "bytes": 1116,
+      "sha256": "a19bd06871b4b759c537322f5535ccebd6011efb4e750bad73b21b09f8821cfa",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/runtime__ai-investigation-briefing-2026-11-26__runtime_factory_01.py",
+      "bytes": 12012,
+      "sha256": "b1ed4b17c9f73784fdaefc3d019a9a36fc978e4f973b88a980a18c6b54703f50",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-02/runtime__ai-investigation-briefing-2026-11-26__start_preview_01.py",
+      "bytes": 7899,
+      "sha256": "c0866da925f0f0678dbb2b1931c5766273c1b80e2ed5c443467c3680d08c9b7b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/analyzer__ai__investigation_briefing.py",
+      "bytes": 30143,
+      "sha256": "2d79f748fe074cf87c593785f199af069d3630848178937e6de4a49a555caddc",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/dashboard__app.py",
+      "bytes": 102449,
+      "sha256": "e0645b2135548455ceacc6239e6e0da6c4449ba964d3c7edcc36508fdb0f1097",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/dashboard__case_ai_review.py",
+      "bytes": 14186,
+      "sha256": "69be5c8f0a497ed5844d6343b6c74abeca365977cf842ca373cd7745632504cd",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/dashboard__case_briefing.py",
+      "bytes": 10260,
+      "sha256": "7baf183e445e26b6e2d69ad0ddb057c1621fabc85a37bd700dd934dbf2064a5e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/dashboard__static__console.js",
+      "bytes": 167578,
+      "sha256": "beb5ee80d5889671882f3ab6ff640665fb8bb677bd0beebb276767741abf0362",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/runtime__ai-investigation-briefing-2026-11-26__configure_briefing_01.py",
+      "bytes": 1116,
+      "sha256": "a19bd06871b4b759c537322f5535ccebd6011efb4e750bad73b21b09f8821cfa",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/runtime__ai-investigation-briefing-2026-11-26__runtime_factory_01.py",
+      "bytes": 12012,
+      "sha256": "b1ed4b17c9f73784fdaefc3d019a9a36fc978e4f973b88a980a18c6b54703f50",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-03/runtime__ai-investigation-briefing-2026-11-26__start_preview_01.py",
+      "bytes": 7899,
+      "sha256": "c0866da925f0f0678dbb2b1931c5766273c1b80e2ed5c443467c3680d08c9b7b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/analyzer__ai__investigation_briefing.py",
+      "bytes": 32654,
+      "sha256": "0be2d40463ee8683a44319d911e8e6818d020edacb24d99f3a525cb96beea2f0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/dashboard__app.py",
+      "bytes": 102449,
+      "sha256": "e0645b2135548455ceacc6239e6e0da6c4449ba964d3c7edcc36508fdb0f1097",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/dashboard__case_ai_review.py",
+      "bytes": 14186,
+      "sha256": "69be5c8f0a497ed5844d6343b6c74abeca365977cf842ca373cd7745632504cd",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/dashboard__case_briefing.py",
+      "bytes": 10260,
+      "sha256": "7baf183e445e26b6e2d69ad0ddb057c1621fabc85a37bd700dd934dbf2064a5e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/dashboard__static__console.js",
+      "bytes": 167578,
+      "sha256": "beb5ee80d5889671882f3ab6ff640665fb8bb677bd0beebb276767741abf0362",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/runtime__ai-investigation-briefing-2026-11-26__configure_briefing_01.py",
+      "bytes": 1116,
+      "sha256": "a19bd06871b4b759c537322f5535ccebd6011efb4e750bad73b21b09f8821cfa",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/runtime__ai-investigation-briefing-2026-11-26__runtime_factory_01.py",
+      "bytes": 12012,
+      "sha256": "b1ed4b17c9f73784fdaefc3d019a9a36fc978e4f973b88a980a18c6b54703f50",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-04/runtime__ai-investigation-briefing-2026-11-26__start_preview_01.py",
+      "bytes": 7899,
+      "sha256": "c0866da925f0f0678dbb2b1931c5766273c1b80e2ed5c443467c3680d08c9b7b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-manifest-01.private.json",
+      "bytes": 2779,
+      "sha256": "187798674b6e214189a07a899e339aff3b7217056d24a15d43a011a75314f94c",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-manifest-02.private.json",
+      "bytes": 3085,
+      "sha256": "5bf5437ef070d4bd0145a3cd7a3f3ef9e8cc8165b1b52168f6847cfa98360bca",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-manifest-03.private.json",
+      "bytes": 3057,
+      "sha256": "ade354f551dc505e2ba054d38d20679519b1394ced1006779b014090efa2956a",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-source-manifest-04.private.json",
+      "bytes": 3004,
+      "sha256": "2044332178ec38177bf1f1b4fabbd8e20238d3e1398d40fae2de55f03f5979f7",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v2-followup-03.txt",
+      "bytes": 608,
+      "sha256": "bcccc9aaa6614f4fb3faa4826a36956d3d9f31ce899a38e179c6893d83ea3a76",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v2-followup-03.xml",
+      "bytes": 6642,
+      "sha256": "2cbdeaa769fbe8c00f76e538d01c7186c70be2345ff52aa6a6a8424120774934",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v2-lint-03.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v2-semantic-review-01.private.json",
+      "bytes": 7104,
+      "sha256": "1f784943cf0e3169b21f1d4f3daed18752fdcb0a2ae86e5b877d8685495c7180",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v3-engine-followup-05.txt",
+      "bytes": 101,
+      "sha256": "58eddbfb3432770e384853ac350b594ff4b243b49e916a702d1a54703a7b8997",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v3-engine-followup-05.xml",
+      "bytes": 3962,
+      "sha256": "caba368c6ca4b3516fd5b066665cdd790e771eda6383f29ab5742e324200ee74",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v3-followup-04.txt",
+      "bytes": 12679,
+      "sha256": "66a26c46f5fbc7e125fa5c535145443ac475b40262ca5d83ca9b9cae42dad5a6",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v3-followup-04.xml",
+      "bytes": 18913,
+      "sha256": "4ae4a376f1b1635213b3a7025d25ab1825c8a2b71279b3c23c2e2a7545bff619",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v3-lint-04.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v3-lint-05.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v3-semantic-review-01.private.json",
+      "bytes": 6640,
+      "sha256": "437a81bfdf897cb128ccda1ded9302e133b7200669cf426291e2af505b04105d",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v4-followup-06.txt",
+      "bytes": 607,
+      "sha256": "2cab6634408094e88a48c59ab4932a5ac77cb1e9b3d59d6609a482f31639080e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v4-followup-06.xml",
+      "bytes": 10120,
+      "sha256": "36dc9709927f256f6e100a75b1d762c15db8fff4fc7960dedd1b5741246e057c",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v4-lint-06.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/native-v4-semantic-review-01.private.json",
+      "bytes": 7577,
+      "sha256": "0da486cd23dd9ed00097d9cf022aa3e51914a9b08a3fe28c955c5387a4ed17bd",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preimages-manifest.json",
+      "bytes": 2618,
+      "sha256": "a0285d9ad842a1f2c75d7f1dc87a2666ef0ad53b77b363212a4d82ac23c1b3b8",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preimages-review-store-supplement.private.json",
+      "bytes": 319,
+      "sha256": "20a269c60a4915f54e22fdffdb96037289b705204bc6bb2a5f66c3235c3b3e0b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-132137-2f6aa427/actual-briefing-response-01.private.json",
+      "bytes": 580,
+      "sha256": "4e9824fc82b0b4c451566bc4083e2bee46587f12d08bf122246912d031d69aaa",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-132137-2f6aa427/preview-session-receipt-01.private.json",
+      "bytes": 1443,
+      "sha256": "da9428cb254a61365735e806ef87b233f95944959b70c8c689d8063139e59c05",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-132137-2f6aa427/source-case-before-01.private.json",
+      "bytes": 23479,
+      "sha256": "a49aef8df01b48e07c1288cd9b754982099da6538d30a3c054040864193beab8",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/actual-briefing-response-01.private.json",
+      "bytes": 22594,
+      "sha256": "8728c1e3bcab2616c5834ec163383a7806a366e8b464988aaaa2974c7b1d7548",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/actual-report-01.private.json",
+      "bytes": 38725,
+      "sha256": "51565ef06bdf2203bb5488a933022b0a7f8c503acb8459b77a623449f4265389",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/after-browser-briefing-01.private.json",
+      "bytes": 11799,
+      "sha256": "4e99c36866b3cea7f236bb1ce7848eb65c6c140621a29f966e1e5df009c12bb7",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/after-browser-case-01.private.json",
+      "bytes": 41670,
+      "sha256": "86da97beb46f4ff3bc19c3dc39391453975c05f7ac36ca76f1762705e894a704",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/after-browser-report-01.private.json",
+      "bytes": 41837,
+      "sha256": "3369d1fbba6836f00bdede2dad38b2b3f2028ef075a729005a77b4e9e1b20a01",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/briefing-reviews-after-browser-01.private.json",
+      "bytes": 1724,
+      "sha256": "275a53ed129878bea311928313a02a071e927d589c274997e96292820194b0d0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/browser-flow-observation-01.private.json",
+      "bytes": 1361,
+      "sha256": "0b6d02db74db43c7a7aba6b0509238587d76c4a23b445175660c89080d871944",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/browser-flow-observation-02.private.json",
+      "bytes": 1555,
+      "sha256": "75810444127a0d35a80da713373624936dbc5f43d0f83a8a8fc077571dd43ddd",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/preview-session-receipt-01.private.json",
+      "bytes": 1919,
+      "sha256": "1503d9982eaa1799252d15f673c3bf89c31de08544fdc17b473ab53d7f6b4e34",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/ready-for-browser-01.private.json",
+      "bytes": 1861,
+      "sha256": "a6afdf8c650d90999a24f7194951c819ed6f2f3c1b556a0f5621da9a98e574f7",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/source-case-after-01.private.json",
+      "bytes": 38558,
+      "sha256": "55a397730ed1039a8efe22a35decb15efca0c036a1f2c7d0a93c4e231c80bb5c",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-133254-b7cc47f6/source-case-before-01.private.json",
+      "bytes": 23479,
+      "sha256": "a49aef8df01b48e07c1288cd9b754982099da6538d30a3c054040864193beab8",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-140028-d64a7e8a/actual-briefing-response-01.private.json",
+      "bytes": 574,
+      "sha256": "132c5fa89868fca9539edde4c59e0dda2a4ebdead352a64d0962f20dce135486",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-140028-d64a7e8a/preview-session-receipt-01.private.json",
+      "bytes": 1442,
+      "sha256": "936412a735f18934d7c5a0507a5f9f24be914ba6fe9905c40b718cbaf72cb1e5",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-140028-d64a7e8a/source-case-before-01.private.json",
+      "bytes": 23479,
+      "sha256": "a49aef8df01b48e07c1288cd9b754982099da6538d30a3c054040864193beab8",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/actual-briefing-response-01.private.json",
+      "bytes": 19134,
+      "sha256": "b66384f35c02e900b8d24d0c8f5e1baff579870d5929b61671e6c016b29b1522",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/actual-report-01.private.json",
+      "bytes": 35171,
+      "sha256": "34a7e02a3a6d0772cdb6efc74cef2dbcb1c753adac16626a76959598d6d455e2",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/after-browser-binding-observation-01.private.json",
+      "bytes": 834,
+      "sha256": "51c628c001c8bd74b681466ff8993d8ebf111fd47c71bb3a090efd9cdbb42a41",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/after-browser-briefing-01.private.json",
+      "bytes": 9915,
+      "sha256": "451d3df8d0128489e8a5cc380a7cf89cce3a1277fb530f5b8a2f6db867a9a454",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/after-browser-case-01.private.json",
+      "bytes": 38308,
+      "sha256": "b526f1d460147c8747733cb33b41c6fd5bf182e03eb635d7820f5d30c23bfec0",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/after-browser-report-01.private.json",
+      "bytes": 38475,
+      "sha256": "150bef29c1ff8e5dac1410e94fa057a0bbc8f5cfc81d0acb629e2599baf96e53",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/briefing-reviews-after-browser-01.private.json",
+      "bytes": 3546,
+      "sha256": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/browser-v4-flow-observation-01.private.json",
+      "bytes": 4524,
+      "sha256": "5f5d8770adf78305b1fd3883dad36bf949c665ef5d1b63f2cbce5aca9e44de0b",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/ready-for-browser-01.private.json",
+      "bytes": 1860,
+      "sha256": "92a7d8cd24979f027371f1cd7e7e3aff550cb0060cf8844d2c5d796ffd0c5c9d",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/source-case-after-01.private.json",
+      "bytes": 35004,
+      "sha256": "4e9b08629234cc207560af94dee29c24b17f299eb14ed76b9d8bc9c956b5a965",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/source-case-before-01.private.json",
+      "bytes": 23479,
+      "sha256": "a49aef8df01b48e07c1288cd9b754982099da6538d30a3c054040864193beab8",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/publication-source-01/dashboard__static__console.css",
+      "bytes": 40309,
+      "sha256": "737baf40daf630231a3c7b8efd0d1f878b6fd6b560ca0b77a2966d270e4f34e7",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/publication-source-01/tests__test_case_ai_review_store.py",
+      "bytes": 12202,
+      "sha256": "46033c1bdc4d0274adfc14fa328d7c99d2ba7dd5a95ad190110e17b86320cf08",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/publication-source-01/tests__test_case_briefing_api.py",
+      "bytes": 9225,
+      "sha256": "4d3465eb1fdf369d938e29e08898c4f88aa22443c10e83fb9f34f67883ca163e",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/publication-source-01/tests__test_case_briefing_service.py",
+      "bytes": 11327,
+      "sha256": "e1c6fc780c1dd3f62fa64fef69fe838823332a19d106f2d0151f7f9f0ec72e00",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/publication-source-01/tests__test_case_briefing_shell.py",
+      "bytes": 9778,
+      "sha256": "8d1b4a15af8f7449cfb7007d5eb50d19fca182897ac49c023e844645c1c6ccf7",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/publication-source-01/tests__test_investigation_briefing.py",
+      "bytes": 21809,
+      "sha256": "84048f8ae3e62b50f0222849146617177d8e5eb4cc89c4bc230572da57bb6c87",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/scoped-followup-02.txt",
+      "bytes": 699,
+      "sha256": "4dc7219909388cac913260a0d87f7e4d0708e6737e287ace3b4c5d9c1e13a0b4",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    },
+    {
+      "path": "runtime/ai-investigation-briefing-2026-11-26/scoped-followup-02.xml",
+      "bytes": 13626,
+      "sha256": "1807832d0ec136b2be25a226fdf9ee62d33d036efa3898f34daa5eaabd630d90",
+      "publication": "PRIVATE_LOCAL_ARTIFACT_NOT_FOR_GIT"
+    }
+  ]
+}

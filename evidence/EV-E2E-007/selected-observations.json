@@ -1,0 +1,215 @@
+{
+  "evidence_id": "EV-E2E-007",
+  "result": "PASS",
+  "scope": "ONE_NEW_CONTROLLED_WEB_SOURCE_CURRENT_READER_TO_PRESERVED_INVESTIGATION_ONLY",
+  "recorded_at_utc": "2026-11-26T11:07:43.271963+00:00",
+  "source_timestamp": "2026-11-26T10:53:43.474708+0000",
+  "source_received_at": "2026-11-26T10:53:51.570526+00:00",
+  "source": {
+    "admission_observed_at": "2026-11-26T10:54:57.758855Z",
+    "captures": {
+      "sensor_pcap": {
+        "bytes": 1203,
+        "matched_record_ordinal": 7,
+        "matched_record_timestamp": "2026-11-26T10:53:43.474708Z",
+        "records": 10,
+        "sha256": "95bda8fb3b74790e58fb78c3e36f02064e8ad68e286d378c0373c3088e9eb2ad"
+      },
+      "victim_pcap": {
+        "bytes": 600,
+        "matched_record_ordinal": 4,
+        "matched_record_timestamp": "2026-11-26T10:53:43.903055Z",
+        "records": 5,
+        "sha256": "5f2c1ecbfca95c0184a9894f994efcbe343927e285615f62ee75e1db0a6bde1a"
+      }
+    },
+    "ecs_event_original_storage": "NOT VERIFIED",
+    "evidence_id": "EV-E2E-007",
+    "evidence_manifest_sha256": "36f988113bc2e7e5b8af5e546798411294da5025626d49149aabf8d503e2987a",
+    "global_gates": "BLOCKED",
+    "ingest_mode": "ONLINE",
+    "investigation_available": false,
+    "manager_original_utf8_equal": "NOT VERIFIED",
+    "online_freshness_basis": "SOURCE_RECEIVER_OBSERVATION_ONLY_NOT_NTP_OR_QUERY_TIME",
+    "original_hash_scope": "INPUT_RECORD_BYTES_INCLUDING_FRAMING",
+    "original_record_bytes": 1301,
+    "original_retained_artifact_integrity": "PASS",
+    "packet": {
+      "bytes": 66,
+      "payload_bytes": 0,
+      "scope": "MATCHED_ALERT_PACKET_MAY_BE_ACK_NOT_COMPLETE_REQUEST",
+      "sha256": "4eb82b2f3934a06a6365b0614a6b18392b1ab204788b15d2dcb8b77e1517234a",
+      "tcp_flags": 16
+    },
+    "raw_event_ref": "sha256:89a6a2a66eeecf74aac97d44736d123f7b9b13209be861ec6a0619100f500d76",
+    "rule": {
+      "rev": 3,
+      "sid": 9010001,
+      "signature": "SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"
+    },
+    "runtime_verified": false,
+    "same_event_metadata_join": "PASS",
+    "siem": {
+      "document_id": "lWJ9F6IBdv-_rbnYfkFy",
+      "index": "wazuh-alerts-4.x-2026.11.26",
+      "manager_alert_id": "1795690423.268366",
+      "manager_timestamp": "2026-11-26T10:53:43.701+0000"
+    },
+    "source": {
+      "dst_ip": "10.77.30.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "src_ip": "10.77.20.20",
+      "src_port": 45130
+    },
+    "source_received_at": "2026-11-26T10:53:51.570526Z",
+    "source_review_basis": "EXTERNAL_CALLER_PIN_AND_EXPLICIT_ACTUAL_SOURCE_REVIEW_REQUIRED",
+    "source_timestamp": "2026-11-26T10:53:43.474708Z",
+    "verdict": "UNRESOLVED",
+    "visibility": {
+      "clock_synchronization": "NOT VERIFIED",
+      "sensor_request_frame_count": 5,
+      "victim_request_frame_count": 5,
+      "victim_request_frames_visible": "PASS"
+    }
+  },
+  "current_http": {
+    "result": "PASS",
+    "scope": "ACTUAL_CURRENT_READER_ONE_EXACT_SOURCE_ALERT_TO_PRESERVED_CASE_AND_REPORT",
+    "observed_at_utc": "2026-11-26T10:56:49.353335+00:00",
+    "case_id": "web-sql-20261126-01",
+    "document": {
+      "document_id": "lWJ9F6IBdv-_rbnYfkFy",
+      "index": "wazuh-alerts-4.x-2026.11.26",
+      "manager_alert_id": "1795690423.268366"
+    },
+    "binding": {
+      "basis": "EXACT_CURRENT_SOURCE_TO_REVERIFIED_RETAINED_CASE",
+      "case_id": "web-sql-20261126-01",
+      "index": "wazuh-alerts-4.x-2026.11.26",
+      "document_id": "lWJ9F6IBdv-_rbnYfkFy",
+      "metadata_sha256": "e0b177b69e200234b52f0074fb1f9dde56322c6518b0c41ecbf41a83766f5543",
+      "raw_event_ref": "sha256:89a6a2a66eeecf74aac97d44736d123f7b9b13209be861ec6a0619100f500d76",
+      "evidence_manifest_sha256": "36f988113bc2e7e5b8af5e546798411294da5025626d49149aabf8d503e2987a",
+      "source_timestamp": "2026-11-26T10:53:43.474708Z"
+    },
+    "query": {
+      "admitted_count": 1,
+      "authentication_response_sha256": "a6a8a67d610b8bfbebcb2898d5e720e9d1090d2ac661d6730e92386178a8855b",
+      "complete": true,
+      "end": "2026-11-26T10:56:49.218000Z",
+      "index_rollover_scope": "NO_AUTOMATIC_NEW_INDEX_DISCOVERY_OR_GRANT",
+      "indices": [
+        "wazuh-alerts-4.x-2026.11.26"
+      ],
+      "observed_at": "2026-11-26T10:56:49.281767Z",
+      "profile_scope": "EXACT_REVIEWED_INDICES_AND_SENSOR_SURICATA_FILTER_ONLY",
+      "requested_at": "2026-11-26T10:56:49.218085Z",
+      "response_sha256": "3a6436a5cc4c7950af3376525988008e9d0fd736c784532408b851e6fdea2432",
+      "returned_count": 5,
+      "start": "2026-11-26T10:41:49.218000Z",
+      "total": 5,
+      "window_time_basis": "WAZUH_MANAGER_TIMESTAMP_NOT_SOURCE_OCCURRED_OR_NTP_PROOF",
+      "withheld_count": 4
+    },
+    "query_expires_at": "2026-11-26T10:57:49.218000Z",
+    "review_expires_at": "2026-11-27T00:00:00Z",
+    "current_alerts": 1,
+    "retained_steps": 14,
+    "case_verdict": "BENIGN",
+    "scope_handoff": "CURRENT_ROW_TO_SAME_PRESERVED_HISTORICAL_MEASURED_CASE",
+    "same_report_markdown": true,
+    "report_sha256": "349c9c587a7b1333ddda161fe1adb452881fce0448db3fef09cf0a979d2c8d0b",
+    "model_calls": 0,
+    "actions_created": 0,
+    "global_gates": "BLOCKED"
+  },
+  "reader": {
+    "username": "aegis_console_reader_20261125_01",
+    "role_name": "aegis_console_metadata_20261125_01",
+    "application_indices": [
+      "wazuh-alerts-4.x-2026.11.26"
+    ],
+    "application_review_expires_at": "2026-11-27T00:00:00Z",
+    "backend_new_index": "wazuh-alerts-4.x-2026.11.26",
+    "new_index_uuid": "VGL2PUx4RsWX5iaherxXIg",
+    "new_fls_fields": [
+      "timestamp",
+      "id",
+      "agent.id",
+      "agent.name",
+      "manager.name",
+      "decoder.name",
+      "location",
+      "rule.id",
+      "rule.level",
+      "rule.description",
+      "data.timestamp",
+      "data.event_type",
+      "data.src_ip",
+      "data.dest_ip",
+      "data.src_port",
+      "data.dest_port",
+      "data.proto",
+      "data.alert.signature_id",
+      "data.alert.rev",
+      "data.alert.signature",
+      "data.alert.category",
+      "data.alert.severity",
+      "data.flow_id"
+    ],
+    "old_index_permissions_preserved": true,
+    "mapping_preserved": true,
+    "security_mutation_requests": 1,
+    "data_write_probe_requests": 0,
+    "raw_source_filtered": true,
+    "management_status": 403,
+    "security_api_status": 403,
+    "next_date_status": 403,
+    "other_source_status": 404
+  },
+  "actual_browser": {
+    "current_link_click": true,
+    "same_preserved_case_opened": true,
+    "ttl60_expiry_cleared_current": true,
+    "preserved_case_and_report_after_ttl": true,
+    "download_completed_event": true,
+    "download_file_full_byte_sha": "NOT VERIFIED",
+    "session_closed": true,
+    "copy_and_schema_regression_fixed": true
+  },
+  "last_restoration": {
+    "generation": 23,
+    "guards": {
+      "gateway": "d8e7d26590cf583411a08331ac43d430b9ac9501c5594c11e604dbeda8bb9ef7",
+      "sensor": "fd7cb4a9600b3df12162588ebca6984ea0ba28013a0ce02ebeafe6fdc7d615a0"
+    },
+    "mode": "online",
+    "proof": "runtime\\current-reader-capture-20261126-r05\\fresh-online-proof.json",
+    "proof_sha256": "35211b2bd1af98c6239402a18ac7fbe9c250aacada54c2df33a65d67a42ea5e4",
+    "sensor_engine_context": {
+      "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+      "controller_sha256": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+      "guard_state_sha256": "fd7cb4a9600b3df12162588ebca6984ea0ba28013a0ce02ebeafe6fdc7d615a0",
+      "pid": 48708,
+      "start_monotonic": "56080935307",
+      "start_ticks": 5608092
+    }
+  },
+  "model_calls": 0,
+  "actions_created": 0,
+  "software_tests": {
+    "implementation_bundle_passed": 370,
+    "scoped_link_fix_passed": 17,
+    "overlap_not_summed": true
+  },
+  "formal_gate_ledger_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "formal_gate_counts": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "release_result": "BLOCKED",
+  "manager_full_log_utf8_this_new_event": "NOT VERIFIED",
+  "snort_this_new_pcap": "NOT VERIFIED",
+  "ecs_event_original_store": "BLOCKED"
+}

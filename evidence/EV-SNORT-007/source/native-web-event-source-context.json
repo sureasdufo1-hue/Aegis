@@ -1,0 +1,216 @@
+{
+  "actions_by_preparer": {
+    "SSH": 0,
+    "native_IDS_commands": 0,
+    "new_metadata_files": 1,
+    "product_imports": 0,
+    "production_mutations": 0,
+    "tests": 0
+  },
+  "created_at_utc": "2026-11-25T02:56:20.772037+00:00",
+  "not_established_by_this_source_review": [
+    "Exact runtime trigger PCAP ordinal",
+    "Exact executed pseudo/rebuilt branch",
+    "Which wire packet supplied detection-context5",
+    "Runtime packet flags or pkt_gen not recorded in this event",
+    "Exact payload substring offset or timestamp uniqueness (Root measures separately)",
+    "New packet checksum or flow verification",
+    "Live IDS operation or new traffic delivery",
+    "General rule equivalence beyond frozen two-PCAP comparison"
+  ],
+  "observed_event_metadata_only": {
+    "artifact_path": "logs/sql/alert_json.txt",
+    "b64_decoded_bytes": 75,
+    "b64_decoded_sha256": "b0686aa2d6552cf3f242a70ccf96c2d8ab8c8aa812bc291e6120257da4f750c2",
+    "bytes": 466,
+    "gid": 1,
+    "parent_collection_path": "runtime/ops-validation-2026-11-24/root-20261124-01/snort-web-uri-collect-01.json",
+    "parent_collection_whole_sha256": "fca57cc6d603c4e3288fffcd255b6a975c1fb986b7fb274f44d6056a8417dd4d",
+    "pkt_num": 5,
+    "proto": "TCP",
+    "raw_event_or_payload_duplicated": false,
+    "rev": 4,
+    "rule": "1:9100010:4",
+    "runtime_flags_or_pkt_gen_in_record": false,
+    "seconds_original": 1795562413,
+    "service": "unknown",
+    "sha256": "16bf07afb398d4178429f8dc0d1319e90dfe9bfeb1bf3a04b85bf9a8f34c7eca",
+    "sid": 9100010,
+    "timestamp_original": "11/24-23:20:13.446346"
+  },
+  "primary_source_excerpts": [
+    {
+      "excerpts": [
+        {
+          "first_line": 117,
+          "last_line": 145,
+          "text": "static bool ff_b64_data(const Args& a)\n{\n    if ( !a.pkt->dsize )\n        return false;\n\n    const unsigned block_size = 2048;\n    char out[2*block_size];\n    const uint8_t* in = a.pkt->data;\n\n    unsigned nin = 0;\n    Base64Encoder b64;\n\n    print_label(a, \"b64_data\");\n    TextLog_Putc(json_log, '\"');\n\n    while ( nin < a.pkt->dsize )\n    {\n        unsigned kin = min(a.pkt->dsize-nin, block_size);\n        unsigned kout = b64.encode(in+nin, kin, out);\n        TextLog_Write(json_log, out, kout);\n        nin += kin;\n    }\n\n    if ( unsigned kout = b64.finish(out) )\n        TextLog_Write(json_log, out, kout);\n\n    TextLog_Putc(json_log, '\"');\n    return true;\n}"
+        },
+        {
+          "first_line": 420,
+          "last_line": 425,
+          "text": "static bool ff_pkt_num(const Args& a)\n{\n    print_label(a, \"pkt_num\");\n    TextLog_Print(json_log, STDu64, a.pkt->context->packet_number);\n    return true;\n}"
+        },
+        {
+          "first_line": 458,
+          "last_line": 463,
+          "text": "\nstatic bool ff_seconds(const Args& a)\n{\n    print_label(a, \"seconds\");\n    TextLog_Print(json_log, \"%ld\",  a.pkt->pkth->ts.tv_sec);\n    return true;"
+        },
+        {
+          "first_line": 488,
+          "last_line": 498,
+          "text": "static bool ff_service(const Args& a)\n{\n    const char* svc = \"unknown\";\n\n    if ( a.pkt->flow and a.pkt->flow->service )\n        svc = a.pkt->flow->service;\n\n    print_label(a, \"service\");\n    TextLog_Quote(json_log, svc);\n    return true;\n}"
+        },
+        {
+          "first_line": 635,
+          "last_line": 641,
+          "text": "static bool ff_timestamp(const Args& a)\n{\n    print_label(a, \"timestamp\");\n    TextLog_Putc(json_log, '\"');\n    LogTimeStamp(json_log, a.pkt);\n    TextLog_Putc(json_log, '\"');\n    return true;"
+        }
+      ],
+      "path_in_archive": "src/loggers/alert_json.cc",
+      "purpose": "b64_data uses current Packet payload data/dsize; pkt_num is detection context number; timestamp/seconds use current Packet timestamp; service unknown is a fallback",
+      "whole_file_sha256": "109460cd0ea1593c7616df2f08ab5dfc651e0759cb373fb88b3ae1ca55e3d3d5"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 159,
+          "last_line": 165,
+          "text": "    const DAQ_PktHdr_t* pkth = nullptr;   // packet meta data\n    const uint8_t* pkt = nullptr;         // raw packet data\n    uint32_t pktlen = 0;        // raw packet data length\n\n    // These are both set before PacketManager::decode() returns\n    const uint8_t* data = nullptr;  /* packet payload pointer */\n    uint16_t dsize = 0;             /* packet payload size */"
+        }
+      ],
+      "path_in_archive": "src/protocols/packet.h",
+      "purpose": "Packet raw frame pkt/pktlen is separate from payload data/dsize",
+      "whole_file_sha256": "4ecfb1fc1b59a3a187da832aea599e2033974e24b368fa4619d439582a81fb6a"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 406,
+          "last_line": 420,
+          "text": "void Analyzer::process_daq_pkt_msg(DAQ_Msg_h msg, bool retry)\n{\n    const DAQ_PktHdr_t* pkthdr = daq_msg_get_pkthdr(msg);\n\n    pc.analyzed_pkts++;\n\n    if (!retry)\n        packet_time_update(&pkthdr->ts);\n\n    DetectionEngine::wait_for_context();\n    switcher->start();\n\n    Packet* p = switcher->get_context()->packet;\n    p->context->wire_packet = p;\n    p->context->packet_number = pc.analyzed_pkts;"
+        }
+      ],
+      "path_in_archive": "src/main/analyzer.cc",
+      "purpose": "DAQ processing increments analyzed_pkts and assigns current context packet_number",
+      "whole_file_sha256": "ca511e27946899623c42425ce071c50ac7411ca24fe11417886f1bfd1a3893f6"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 173,
+          "last_line": 198,
+          "text": "// we need to stay in the current context until rebuild is successful\n// any events while rebuilding will be logged against the current packet\n// however, rebuild is always in the next context, not current.\nPacket* DetectionEngine::set_next_packet(const Packet* parent, Flow* flow)\n{\n    static THREAD_LOCAL Active shutdown_active;\n    static THREAD_LOCAL ActiveAction* shutdown_action = nullptr;\n\n    wait_for_context();\n    IpsContext* c = Analyzer::get_switcher()->get_next();\n\n    Packet* p = c->packet;\n\n    if ( parent )\n    {\n        if ( parent->flow )\n            c->snapshot_flow(parent->flow);\n        c->packet_number = parent->context->packet_number;\n        c->wire_packet = parent->context->wire_packet;\n    }\n    else\n    {\n        if ( flow )\n            p->context->snapshot_flow(flow);\n        c->packet_number = pc.analyzed_pkts;\n        c->wire_packet = nullptr;"
+        }
+      ],
+      "path_in_archive": "src/detection/detection_engine.cc",
+      "purpose": "Rebuilt next context may inherit parent packet number and wire packet reference; this is not a guarantee of PCAP ordinal identity for logged payload",
+      "whole_file_sha256": "712d5c83928f388eaa261cd7161f9973e4b41702870c760640e405114109bd32"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 153,
+          "last_line": 161,
+          "text": "        unsigned bytes_copied = 0;\n        const StreamBuffer sb = splitter->reassemble(seglist.session->flow, flush_len, total_flushed,\n            tsn->paf_data(), bytes_to_copy, flags, bytes_copied);\n\n        if ( sb.data )\n        {\n            pdu->data = sb.data;\n            pdu->dsize = sb.length;\n        }"
+        },
+        {
+          "first_line": 241,
+          "last_line": 255,
+          "text": "Packet* TcpReassemblerBase::initialize_pdu(Packet* p, uint32_t pkt_flags, struct timeval tv)\n{\n    // partial flushes already set the pdu for http_inspect splitter processing\n    Packet* pdu = p->was_set() ? p : DetectionEngine::set_next_packet(p);\n    assert( pdu->daq_msg == p->daq_msg and pdu->daq_instance == p->daq_instance );\n\n    EncodeFlags enc_flags = 0;\n    DAQ_PktHdr_t pkth;\n    seglist.session->get_packet_header_foo(&pkth, p->pkth, pkt_flags);\n    PacketManager::format_tcp(enc_flags, p, pdu, PSEUDO_PKT_TCP, &pkth, pkth.opaque);\n    prep_pdu(seglist.session->flow, p, pkt_flags, pdu);\n    assert(pdu->pkth == pdu->context->pkth);\n    pdu->context->pkth->ts = tv;\n    pdu->dsize = 0;\n    pdu->data = nullptr;"
+        },
+        {
+          "first_line": 276,
+          "last_line": 280,
+          "text": "    TcpSegmentNode* tsn = seglist.cur_rseg;\n    assert( seglist.seglist_base_seq == tsn->scan_seq());\n\n    Packet* pdu = initialize_pdu(p, pkt_flags, tsn->tv);\n    int32_t flushed_bytes = flush_data_segments(bytes, pdu);"
+        },
+        {
+          "first_line": 285,
+          "last_line": 298,
+          "text": "    if ( pdu->data )\n    {\n        if ( p->packet_flags & PKT_PDU_TAIL )\n            pdu->packet_flags |= ( PKT_REBUILT_STREAM | PKT_STREAM_EST | PKT_PDU_TAIL );\n        else\n            pdu->packet_flags |= ( PKT_REBUILT_STREAM | PKT_STREAM_EST );\n\n        show_rebuilt_packet(pdu);\n        tcpStats.rebuilt_packets++;\n        tcpStats.rebuilt_bytes += flushed_bytes;\n\n        DetectionEngine de;\n\n        if ( !de.inspect(pdu) )"
+        }
+      ],
+      "path_in_archive": "src/stream/tcp/tcp_reassembler.cc",
+      "purpose": "TCP stream PDU can use splitter-returned payload and segment timestamp while being inspected as rebuilt stream",
+      "whole_file_sha256": "f50a92d4b8656f0d77992181209f6484871401dba66bdad8f05342c654df11fd"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 715,
+          "last_line": 724,
+          "text": "int PacketManager::format_tcp(\n    EncodeFlags, const Packet* p, Packet* c, PseudoPacketType type,\n    const DAQ_PktHdr_t* phdr, uint32_t opaque)\n{\n    uint32_t cflags = c->packet_flags;\n    c->reset();\n    init_daq_pkthdr(p, c, phdr, opaque);\n\n    c->packet_flags = cflags | PKT_PSEUDO;\n    c->pseudo_type = type;"
+        },
+        {
+          "first_line": 732,
+          "last_line": 738,
+          "text": "    // setup pkt capture header\n    c->pktlen = 0;\n    assert(c->pkth == c->context->pkth);\n    c->context->pkth->pktlen = 0;\n    c->context->pkth->ts = p->pkth->ts;\n\n    return 0;"
+        }
+      ],
+      "path_in_archive": "src/protocols/packet_manager.cc",
+      "purpose": "format_tcp marks a pseudo packet and sets raw frame length zero; reconstruction has separate packet timestamp handling",
+      "whole_file_sha256": "dcbfca32f1998036ff78b82b0a223d6706ccaf9a481eb2193522c86875385d8c"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 58,
+          "last_line": 63,
+          "text": "void LogTimeStamp(TextLog* log, Packet* p)\n{\n    char timestamp[TIMEBUF_SIZE];\n    ts_print((const struct timeval*)&p->pkth->ts, timestamp);\n    TextLog_Puts(log, timestamp);\n}"
+        }
+      ],
+      "path_in_archive": "src/log/log_text.cc",
+      "purpose": "Timestamp text is formatted from p->pkth->ts",
+      "whole_file_sha256": "5a5e6ac46aa96da56bde3dfe919384dc75ae4590e609ab38b179edc7b4b90ce0"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 164,
+          "last_line": 173,
+          "text": "    const HttpBufferInfo& cur_buf_info = (p->packet_flags & PKT_FAST_PAT_EVAL) ? fp_buffer_info : buffer_info;\n    const Field& http_buffer = hi->http_get_buf(p, cur_buf_info);\n\n    if (http_buffer.length() <= 0)\n        return NO_MATCH;\n\n    if (idx != BUFFER_PSI_JS_DATA)\n    {\n        c.set(key, http_buffer.start(), http_buffer.length());\n        c.set_accumulation(http_buffer.is_accumulated());"
+        }
+      ],
+      "path_in_archive": "src/service_inspectors/http_inspect/ips_http_buffer.cc",
+      "purpose": "http_uri detection buffer cursor is obtained separately from Packet payload serialized by alert_json",
+      "whole_file_sha256": "98c235f86693371914e729ec44e3f7a61b155e35f17ec7a17eb8a4532bbca504"
+    }
+  ],
+  "record_status": "SOURCE_CONTEXT_PREPARED; NO_ADDITIONAL_NATIVE_EXECUTION",
+  "schema_version": 1,
+  "scope": "READ_ONLY_PINNED_PRIMARY_SOURCE_REASONING_FOR_ACTUAL_OFFLINE_HTTP_URI_ALERT_FIELDS",
+  "source_archive": {
+    "bytes": 3736679,
+    "commit": "14aeb09f5a0856812dbe08ead3c21f99e8860aa0",
+    "path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source.tar.gz",
+    "sha256": "13031c090768b8321ed2a8d49bd550e10bbaacf6358d7474709379d7d20128c0",
+    "version": "3.12.2.0"
+  },
+  "source_inferences": [
+    {
+      "basis": "ff_b64_data uses a.pkt->data for exactly a.pkt->dsize bytes; raw frame members pkt/pktlen are distinct.",
+      "field": "b64_data",
+      "implication": "This field does not promise an Ethernet/IP/TCP frame, a complete request, or the rule-matched normalized http_uri buffer. Preserve original bytes and describe only the actual payload/PCAP relationship separately measured by Root."
+    },
+    {
+      "basis": "ff_pkt_num uses a.pkt->context->packet_number. DAQ sets this from analyzed_pkts; DetectionEngine next contexts can inherit parent context number.",
+      "field": "pkt_num",
+      "implication": "Treat5 as the native detection-context number. Do not equate it to preserved PCAP record5, a payload origin ordinal, or a uniquely proved trigger packet without further trace evidence."
+    },
+    {
+      "basis": "ff_timestamp/LogTimeStamp use current Packet pkth timestamp. TCP reassembly can create a next-context pseudo packet and set timestamp from a segment while using splitter-returned data.",
+      "field": "timestamp",
+      "implication": "A source-supported possible explanation exists for context number, emitted payload and timestamp referring to different processing aspects. Exact runtime rebuild/flush path and wire trigger are NOT VERIFIED from this alert alone. Root owns actual timestamp-to-PCAP joins."
+    },
+    {
+      "basis": "ff_service defaults to unknown and substitutes flow->service only when both pointers exist.",
+      "field": "service",
+      "implication": "Actual unknown must remain unknown. It does not independently establish that HTTP inspection failed or that the rule examined an unknown-protocol stream."
+    },
+    {
+      "basis": "HttpBufferIpsOption sets cursor from http_get_buf result, while JSON b64_data reads Packet data.",
+      "field": "http_uri_cursor_vs_log_data",
+      "implication": "An HTTP URI match does not require b64_data to contain the matched URI. Do not manufacture missing URI bytes or relabel logged payload as matched URI."
+    }
+  ]
+}

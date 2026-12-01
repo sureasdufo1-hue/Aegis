@@ -1,0 +1,22 @@
+{
+  "scope": "FIRST_V2_NATIVE_ATTEMPT_FAIL_PRESERVED_NOT_REGISTERED_DRAFT",
+  "identity_before": "PASS",
+  "identity_after": "PASS",
+  "browser_generation_http_status": 503,
+  "post_body_retained": false,
+  "drafts": 0,
+  "reviews": 0,
+  "result": "FAIL",
+  "native_observation": {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "created_at": "2026-11-26T23:42:07.2423954Z",
+    "response": "{\n  \"summary\": {\n    \"text\": \"이 자료는 2개의 제품 상태 평가를 포함하고 있으며, 각 평가에는 CVE-2021-44906 취약성이 포함되어 있습니다. 그러나 SOC 사례와 취약성 발견 자료는 제공되지 않았습니다.\",\n    \"evidence_refs\": [\"A1\", \"A2\"]\n  },\n  \"comparison_question\": {\n    \"question\": \"이 자료의 관측 범위는 제품 상태 평가를 포함하지만, SOC 사례와 취약성 발견 자료는 미제공입니다. 이 두 자료의 관측 범위는 어떻게 다를 수 있을까요?\",\n    \"reason\": \"SOC 사례와 취약성 발견 자료는 제품 상태 평가와는 다른 종류의 정보를 제공하므로, 관측 범위가 다를 수 있습니다.\",\n    \"evidence_refs\": [\"A1\",\"A2\"]\n  },\n  \"evidence_question\": {\n    \"question\": \"이 자료는 제품 상태 평가를 제공하지만, SOC 사례와 취약성 발견 자料는 미제공입니다. 이 두 자료의 관측 범圍是如何翻译成中文的？\",\n    \"reason\": \"提供的证据仅包括产品状态评估，而SOC案例和漏洞发现证据未提供，因此需要其他证据来区分它们的观察范围。\",\n    \"evidence_refs\": [\"A1\", \"A2\"]\n  },\n  \"unknowns\": [\n    \"SOC案例和漏洞发现证据未提供。\",\n    \"产品状态评估的具体内容和范围未详述。\"\n  ],\n  \"coverage\": {\n    \"source_units\": [\"A1:PATCH_STATE_DOCUMENT=1\",\"A2:OPENVEX_DOCUMENT=1\"],\n    \"result_rows\": [\"A1:response_cases=1\",\"A2:product_assessments=2\"],\n    \"missing_groups\": [\"soc_cases\",\"vulnerability_findings\"]\n  }\n}",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 427,
+    "prompt_eval_count": 1904,
+    "eval_duration": 90232017000,
+    "prompt_eval_duration": 80010047000
+  },
+  "response_projection": "Selected fields; original full decoded response retained privately, not wire bytes."
+}

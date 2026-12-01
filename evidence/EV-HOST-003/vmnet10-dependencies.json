@@ -1,0 +1,364 @@
+{
+  "evidence_id": "EV-HOST-003",
+  "collected_at": "2026-11-23T10:57:59.817869+00:00",
+  "scope": "readonly_vmnet10_dependency_followup",
+  "data_provenance": "RUNTIME",
+  "read_only": true,
+  "before_reference": "evidence/EV-HOST-002/host-readonly-inventory.json",
+  "expected": "Discover actual VMnet10 ownership/configuration and guest dependencies before any address/adapter change",
+  "result": "BLOCKED",
+  "observations": [
+    {
+      "id": "VMNET10-ADAPTER",
+      "command": "Get-NetAdapter -IncludeHidden | filter VMnet10 | select Name,InterfaceDescription,ifIndex,Status,MacAddress,LinkSpeed",
+      "observed_at": "2026-11-23T19:55:29.5150647+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "VMware Network Adapter VMnet10",
+          "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+          "ifIndex": 10,
+          "Status": "Up",
+          "MacAddress": "00-50-56-C0-00-0A",
+          "LinkSpeed": "100 Mbps"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "VMNET10-IP",
+      "command": "Get-NetIPAddress for observed VMnet10 ifIndex; IPv4 only",
+      "observed_at": "2026-11-23T19:55:44.6381805+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "IPAddress": "10.77.10.1",
+          "PrefixLength": 24,
+          "AddressState": 4,
+          "PrefixOrigin": 1,
+          "SuffixOrigin": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "VMNET10-INTERFACE",
+      "command": "Get-NetIPInterface for observed VMnet10 ifIndex; IPv4 only",
+      "observed_at": "2026-11-23T19:55:46.6665298+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "ConnectionState": 1,
+          "Dhcp": 0,
+          "Forwarding": 0,
+          "InterfaceMetric": 35,
+          "NlMtu": 1500
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "VMNET10-ROUTES",
+      "command": "Get-NetRoute for observed VMnet10 ifIndex; IPv4 only",
+      "observed_at": "2026-11-23T19:55:46.7431453+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "255.255.255.255/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256,
+          "State": 0,
+          "Protocol": 2,
+          "PolicyStore": null
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "224.0.0.0/4",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256,
+          "State": 0,
+          "Protocol": 2,
+          "PolicyStore": null
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "10.77.10.255/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256,
+          "State": 0,
+          "Protocol": 2,
+          "PolicyStore": null
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "10.77.10.1/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256,
+          "State": 0,
+          "Protocol": 2,
+          "PolicyStore": null
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "10.77.10.0/24",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256,
+          "State": 0,
+          "Protocol": 2,
+          "PolicyStore": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "VMNET10-NEIGHBORS-CACHED",
+      "command": "Get-NetNeighbor for observed VMnet10 ifIndex; only 10.77.* cached records",
+      "observed_at": "2026-11-23T19:55:47.0826816+09:00",
+      "query_result": "PASS",
+      "actual": [],
+      "error": null
+    },
+    {
+      "id": "VMWARE-PROCESSES",
+      "command": "Get-Process | filter exact VMware executable names | select ProcessName,Id",
+      "observed_at": "2026-11-23T19:55:47.3045024+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "ProcessName": "vmnat",
+          "Id": 4664
+        },
+        {
+          "ProcessName": "vmnetdhcp",
+          "Id": 4980
+        },
+        {
+          "ProcessName": "vmware",
+          "Id": 7944
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "VMWARE-SERVICES",
+      "command": "Get-Service | filter VMware DHCP/NAT services | select Name,DisplayName,Status,StartType",
+      "observed_at": "2026-11-23T19:55:47.3251883+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "VMnetDHCP",
+          "DisplayName": "VMware DHCP Service",
+          "Status": "Running",
+          "StartType": "Automatic"
+        },
+        {
+          "Name": "VMware NAT Service",
+          "DisplayName": "VMware NAT Service",
+          "Status": "Running",
+          "StartType": "Automatic"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "known_config_findings": [
+    {
+      "filename": "vmnetdhcp.conf",
+      "location": "ProgramData/VMware",
+      "exists": true,
+      "query_result": "PASS",
+      "observed_at": "2026-11-23T19:55:58.6101078+09:00",
+      "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+      "scope_lines": [],
+      "error": null,
+      "interpretation": "Configuration text only; not proof of active service binding or guest dependency"
+    },
+    {
+      "filename": "vmnetnat.conf",
+      "location": "ProgramData/VMware",
+      "exists": true,
+      "query_result": "PASS",
+      "observed_at": "2026-11-23T19:55:58.6874158+09:00",
+      "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+      "scope_lines": [],
+      "error": null,
+      "interpretation": "Configuration text only; not proof of active service binding or guest dependency"
+    },
+    {
+      "filename": "networking",
+      "location": "ProgramData/VMware",
+      "exists": false,
+      "query_result": "BLOCKED",
+      "observed_at": "2026-11-23T19:55:58.7136387+09:00",
+      "sha256": null,
+      "scope_lines": [],
+      "error": "Known candidate file was not present; alternate config location NOT VERIFIED.",
+      "interpretation": "Configuration text only; not proof of active service binding or guest dependency"
+    },
+    {
+      "filename": "netmap.conf",
+      "location": "ProgramData/VMware",
+      "exists": true,
+      "query_result": "PASS",
+      "observed_at": "2026-11-23T19:55:58.7145093+09:00",
+      "sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+      "scope_lines": [
+        {
+          "line_number": 23,
+          "text": "network10.name = \"VMNet10\""
+        },
+        {
+          "line_number": 24,
+          "text": "network10.device = \"vmnet10\""
+        }
+      ],
+      "error": null,
+      "interpretation": "Configuration text only; not proof of active service binding or guest dependency"
+    },
+    {
+      "filename": "vmnetdhcp.leases",
+      "location": "ProgramData/VMware",
+      "exists": true,
+      "query_result": "BLOCKED",
+      "observed_at": "2026-11-23T19:55:58.9614554+09:00",
+      "sha256": null,
+      "scope_lines": [],
+      "error": "The process cannot access the file 'C:\\ProgramData\\VMware\\vmnetdhcp.leases' because it is being used by another process.",
+      "interpretation": "Configuration text only; not proof of active service binding or guest dependency"
+    }
+  ],
+  "vmware_inventory_scope": {
+    "observed_at": "2026-11-23T19:56:57.9784535+09:00",
+    "command": "Read known VMware inventory config references, then only ethernet settings for VMnet10 attachments",
+    "query_result": "PASS",
+    "known_inventory_present": true,
+    "config_references": 11,
+    "checked_vmx_files": 9,
+    "missing_or_unreadable_references": 2,
+    "configured_vmnet10_attachments": [],
+    "limitation": "Only current user known inventory and existing referenced VMX files were checked. Other inventories, unregistered guests and historical/cached configurations remain NOT VERIFIED.",
+    "per_file_verification": [
+      {
+        "record_id": "KNOWN-VMX-01",
+        "sha256": "991b4ae30899baab89d0c42a2d13595fe4dd4c8edd32c58133a76f8538aca3c8",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-02",
+        "sha256": "38bd163f0bba27d4d7c6160be8074eb575696445f63468004f29243e38b9257f",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-03",
+        "sha256": "e04ffa34ea8ce97eaee7e066927101db508d473765e41cc5d6daf501a02a7d11",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-04",
+        "sha256": "384f581dfa6ad4116117d98afd8d19edf09fb5d95560c4458bafc9d127521fff",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-05",
+        "sha256": "df46fb647047cc2049fd566286086da7b52ae75bd44e7f1a64cfa0d20428be90",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-06",
+        "sha256": "867ae7bf743564f097093170a3ee83befd2657901649ab38f965f7a587f13a38",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-07",
+        "sha256": "07739f809f0301d7fc06a34e0f4f11e983a2611ebd02f7cec8f3081b66464739",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-08",
+        "sha256": "e58eb85bb5c7d403aba2b008c080eba3d472ece9cdf8d39ee535b25a32743faf",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      },
+      {
+        "record_id": "KNOWN-VMX-09",
+        "sha256": "3c29e9aab667b2beb0571ca2b3a8b2d6831c5bf2297a4c67fd1ff39080bba6cc",
+        "observed_vmnet10_settings": 0,
+        "source_path_preserved_in_ignored_raw": true
+      }
+    ],
+    "verification_observed_at": "2026-11-23T19:58:54.4372468+09:00"
+  },
+  "findings": [
+    {
+      "id": "VMNET10-ADDRESS-CONFLICT",
+      "status": "PASS",
+      "meaning": "Observation only",
+      "actual": "Observed host adapter/address arrays are preserved above; an occupied 10.77.10.1 conflicts with the approved gateway MGMT address if the approved profile is activated."
+    },
+    {
+      "id": "VMX-PROCESS-SNAPSHOT",
+      "status": "PASS",
+      "observed_process_count": 0,
+      "meaning": "Process query only; zero returned VMX processes does not prove zero registered or dependent guests."
+    },
+    {
+      "id": "GUEST-DEPENDENCY-COMPLETENESS",
+      "status": "BLOCKED",
+      "actual": "Guest dependency is not established from process presence, cached neighbor state, config text or one user inventory."
+    }
+  ],
+  "unknowns": [
+    "Hyper-V VM/vSwitch/adapter inventory was verified separately in evidence/EV-HOST-003/admin-hyperv-inventory.json; this VMnet10 observation does not replace that administrative inventory.",
+    "Whether an unregistered/other-user VMware VM depends on VMnet10 is NOT VERIFIED.",
+    "Whether the currently running NAT/DHCP service actively uses this configured subnet is NOT VERIFIED without an explicit service-binding observation.",
+    "Guest NO L3 monitor state and same-flow packet visibility are NOT VERIFIED."
+  ],
+  "change_boundary": {
+    "executed_changes": [],
+    "proposed_action_now": "Keep VMnet10 unchanged while completing authoritative VM/adapter inventory and identifying all affected workloads.",
+    "rollback_material_observed": [
+      "Adapter Name/ifIndex/description/status/MAC/link",
+      "IPv4 address/prefix/origin",
+      "IPv4 routes/metrics/protocol/interface",
+      "IPv4 interface DHCP/forwarding/metric",
+      "Known NAT/DHCP config hashes and scoped subnet text",
+      "Cached lab neighbors and exact process/service snapshot"
+    ],
+    "before_any_future_change": [
+      "Resolve the exact owner of 10.77.10.1 and every workload dependency",
+      "Record the exact adapter, current IP/prefix, route values and reconnect path",
+      "Back up the full affected config locally and define precise undo operations",
+      "Verify guest power/state and available administrative access",
+      "Validate approved host MGMT/gateway address ownership and default-deny boundaries"
+    ],
+    "warning": "No Disable-NetAdapter, IP/route edits, service restarts, VM starts/stops or firewall changes were performed."
+  },
+  "raw_artifacts": [
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/vmnet10/vmnet10-readonly-raw.json",
+      "sha256": "31df47b5812114b007a52c9190d69adbfec2b9a3b2ee16dda4a7a337e0da31c0"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/vmnet10/vmware-inventory-network-raw.json",
+      "sha256": "f38348bfe11015fa494b75804faf1e45d2685854d97c0711efc068cc85e335e0"
+    }
+  ],
+  "git_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d + uncommitted changes; no commit created"
+}

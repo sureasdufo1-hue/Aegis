@@ -1,0 +1,134 @@
+{
+  "recorded_at": "2026-11-25T10:34:56.306208+00:00",
+  "global_gates": "BLOCKED",
+  "canonical_ledger_unchanged": {
+    "path": "evidence/runtime-gates.json",
+    "bytes": 54325,
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "architecture_network_version_change": false,
+  "new_lab_test_traffic_generated": 0,
+  "current_console_admissions_modified": false,
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_stage_commit_push": false
+  },
+  "evidence_id": "EV-ANALYSIS-004",
+  "result": "PASS",
+  "scope": "ACTUAL_RETAINED_EVE_PAIRED_PCAP_AND_CURRENT_READ_OF_OLD_WAZUH_DOCUMENT_ONLY",
+  "detail": {
+    "admission_observed_at": "2026-11-25T10:27:25.968857Z",
+    "captures": {
+      "sensor_pcap": {
+        "bytes": 1203,
+        "matched_record_ordinal": 8,
+        "matched_record_timestamp": "2026-11-24T23:20:13.448538Z",
+        "records": 10,
+        "sha256": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5"
+      },
+      "victim_pcap": {
+        "bytes": 600,
+        "matched_record_ordinal": 4,
+        "matched_record_timestamp": "2026-11-24T23:20:13.619375Z",
+        "records": 5,
+        "sha256": "5b6c710b545581a674d808c12ce42f12a418a0a6526f6d53d3588022d21df637"
+      }
+    },
+    "ecs_event_original_storage": "NOT VERIFIED",
+    "evidence_id": "EV-ANALYSIS-004",
+    "evidence_manifest_sha256": "1d42e1b0c988e1d4fb3b575b1f500b1277684cea615f7041c4a549fbb27000e8",
+    "global_gates": "BLOCKED",
+    "ingest_mode": "OFFLINE_REPLAY",
+    "investigation_available": false,
+    "manager_original_utf8_equal": "NOT VERIFIED",
+    "online_freshness_basis": "SOURCE_RECEIVER_OBSERVATION_ONLY_NOT_NTP_OR_QUERY_TIME",
+    "original_hash_scope": "INPUT_RECORD_BYTES_INCLUDING_FRAMING",
+    "original_record_bytes": 1301,
+    "original_retained_artifact_integrity": "PASS",
+    "packet": {
+      "bytes": 66,
+      "payload_bytes": 0,
+      "scope": "MATCHED_ALERT_PACKET_MAY_BE_ACK_NOT_COMPLETE_REQUEST",
+      "sha256": "a1391442f3157e8757452c327a72bffffa92c4ae8738d85ae970835574cce7dc",
+      "tcp_flags": 16
+    },
+    "raw_event_ref": "sha256:3d13a5d8d18a28ff0b54b30773557293fb9a599186cbf4a8d2a341e1fd94f0dc",
+    "rule": {
+      "rev": 3,
+      "sid": 9010001,
+      "signature": "SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"
+    },
+    "runtime_verified": false,
+    "same_event_metadata_join": "PASS",
+    "siem": {
+      "document_id": "UmLcD6IBdv-_rbnYJSdL",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "manager_alert_id": "1795562413.2404187",
+      "manager_timestamp": "2026-11-24T23:20:13.870+0000"
+    },
+    "source": {
+      "dst_ip": "10.77.30.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "src_ip": "10.77.20.20",
+      "src_port": 45130
+    },
+    "source_received_at": "2026-11-25T10:27:25.966603Z",
+    "source_review_basis": "EXTERNAL_CALLER_PIN_AND_EXPLICIT_ACTUAL_SOURCE_REVIEW_REQUIRED",
+    "source_timestamp": "2026-11-24T23:20:13.448538Z",
+    "verdict": "UNRESOLVED",
+    "visibility": {
+      "clock_synchronization": "NOT VERIFIED",
+      "sensor_request_frame_count": 5,
+      "victim_request_frame_count": 5,
+      "victim_request_frames_visible": "PASS"
+    }
+  },
+  "source_context": "OFFLINE_REPLAY",
+  "fresh_event_created": false,
+  "actual_current_metadata_query": {
+    "started_at": "2026-11-25T10:26:45.398018+00:00",
+    "observed_at": "2026-11-25T10:26:45.483327+00:00",
+    "response_sha256": "7a11ea4280093657e5b53699062f7866d71e3153594716b427fdb08ed98d584c",
+    "response_bytes": 1982,
+    "returned_rows": 2,
+    "selected_index": "wazuh-alerts-4.x-2026.11.24",
+    "selected_document_id": "UmLcD6IBdv-_rbnYJSdL",
+    "exact_row_sha256": "678819569c086cfefbd4f9205f6b780182911af622efe7ebc834aa6bbab85a5e",
+    "request_window": {
+      "end": "2026-11-24T23:20:16+00:00",
+      "start": "2026-11-24T23:20:11+00:00"
+    },
+    "ca_hostname_leaf_verified": true
+  },
+  "selected_documents": 1,
+  "source_original_bytes_including_framing": 1301,
+  "source_reference": {
+    "evidence_id": "EV-E2E-005",
+    "manifest_sha256": "a47419fc413c73dfb49fc9c22c8d620fb7a80712877eda6c908aa0bf8a034fd2"
+  },
+  "source_artifacts_modified": false,
+  "private_receipt_commitments": [
+    {
+      "path": "runtime/source-admission-2026-11-25/historical-row-observation-01.private.json",
+      "bytes": 1040,
+      "sha256": "c7daf82251f4639a8526cc370a21013633e7817409a7a42d98774a3df4c3b9e9"
+    },
+    {
+      "path": "runtime/source-admission-2026-11-25/actual-source-manifest-01.private.json",
+      "bytes": 848,
+      "sha256": "1d42e1b0c988e1d4fb3b575b1f500b1277684cea615f7041c4a549fbb27000e8"
+    },
+    {
+      "path": "runtime/source-admission-2026-11-25/actual-source-join-01.private.json",
+      "bytes": 3603,
+      "sha256": "a92dcba4822ae279e5c43bdd0bbb3c92015f620dcd2c55cca53aace8d778acd6"
+    }
+  ],
+  "retained_manifest_public_copy_bytes_equal": true,
+  "current_runtime_promotion": false,
+  "manager_original_utf8": "FAIL_HISTORICAL_EVIDENCE_PRESERVED",
+  "event_original_store_acceptance": "BLOCKED",
+  "independent_actual_review": "Original bundle hashes, complete PCAP checksums, unique ACK and all5forward frames independently matched"
+}

@@ -1,0 +1,122 @@
+# Current-profile transition policy; verification status is recorded separately.
+# Fresh dependency record: gateway-dependencies.json, 2026-11-24 02:30:10 UTC.
+# Add this owned table only; preserve existing tables, NAT, routes, and services.
+# Bootstrap SSH remains conditional on the sole observed management path.
+# Remove that exact exception only after replacement management is verified.
+# Endpoint .50/.100 and legacy Agent .10.30 are transition values, not baseline approval.
+table inet soc_fw_gateway_20261124 {
+    counter allow_input_loopback { }
+    counter deny_spoof_red { }
+    counter deny_spoof_blue { }
+    counter deny_spoof_mgmt { }
+    counter deny_attack_router_mgmt { }
+    counter deny_victim_router_mgmt { }
+    counter deny_input_invalid { }
+    counter allow_input_established { }
+    counter allow_bootstrap_ssh { }
+    counter allow_canonical_admin_ssh { }
+    counter allow_dhcp_reply { }
+    counter allow_input_zone_icmp { }
+    counter allow_input_nd { }
+    counter drop_input_default { }
+
+    counter deny_attack_forward_mgmt { }
+    counter deny_attack_forward_nat { }
+    counter deny_victim_forward_nat { }
+    counter deny_forward_invalid { }
+    counter allow_legacy_agent { }
+    counter allow_baseline_agent { }
+    counter deny_victim_forward_mgmt { }
+    counter allow_sensor_dns { }
+    counter allow_sensor_ntp { }
+    counter deny_other_mgmt_nat { }
+    counter allow_forward_established { }
+    counter allow_lab_tcp { }
+    counter allow_lab_icmp { }
+    counter drop_forward_default { }
+
+    counter allow_output_loopback { }
+    counter deny_output_invalid { }
+    counter allow_output_established { }
+    counter allow_sensor_ssh { }
+    counter allow_new_attacker_ssh { }
+    counter allow_new_victim_ssh { }
+    counter allow_output_zone_icmp { }
+    counter allow_dhcp_request { }
+    counter allow_gateway_dns { }
+    counter allow_gateway_ntp { }
+    counter allow_output_nd { }
+    counter drop_output_default { }
+
+    chain input {
+        type filter hook input priority -10; policy drop;
+        iifname "lo" counter name allow_input_loopback accept
+        iifname "ens38" ip saddr != 10.77.20.0/24 counter name deny_spoof_red drop
+        iifname "ens39" ip saddr != 10.77.30.0/24 counter name deny_spoof_blue drop
+        iifname "ens37" ip saddr != 10.77.10.0/24 counter name deny_spoof_mgmt drop
+        iifname "ens38" ip daddr 10.77.10.0/24 counter name deny_attack_router_mgmt drop
+        iifname "ens39" ip daddr 10.77.10.0/24 counter name deny_victim_router_mgmt drop
+        ct state invalid counter name deny_input_invalid drop
+        meta nfproto ipv4 ct state { established, related } counter name allow_input_established accept
+
+        # Current authenticated NAT peer only; no subnet-wide management exception.
+        iifname "ens33" ip saddr 192.168.111.1 ip daddr 192.168.111.140 tcp dport 22 counter name allow_bootstrap_ssh accept
+        # Future canonical management path; its reachability is not verified here.
+        iifname "ens37" ip saddr 10.77.10.10 ip daddr 10.77.10.1 tcp dport 22 counter name allow_canonical_admin_ssh accept
+        iifname "ens33" ip saddr 192.168.111.254 udp sport 67 udp dport 68 counter name allow_dhcp_reply accept
+        iifname "ens38" ip saddr 10.77.20.50 ip daddr 10.77.20.1 icmp type echo-request counter name allow_input_zone_icmp accept
+        iifname "ens39" ip saddr 10.77.30.100 ip daddr 10.77.30.1 icmp type echo-request counter name allow_input_zone_icmp accept
+        iifname "ens37" ip saddr 10.77.10.20 ip daddr 10.77.10.1 icmp type echo-request counter name allow_input_zone_icmp accept
+        # Preserve only observed link-local ND scope; no RA, routed IPv6, or zone ND.
+        iifname { "ens33", "ens37" } ip6 saddr { ::, fe80::/10 } ip6 daddr { fe80::/10, ff02::/16 } ip6 hoplimit 255 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } icmpv6 code 0 counter name allow_input_nd accept
+        counter name drop_input_default drop
+    }
+
+    chain forward {
+        type filter hook forward priority -10; policy drop;
+        iifname "ens38" ip saddr != 10.77.20.0/24 counter name deny_spoof_red drop
+        iifname "ens39" ip saddr != 10.77.30.0/24 counter name deny_spoof_blue drop
+        iifname "ens37" ip saddr != 10.77.10.0/24 counter name deny_spoof_mgmt drop
+        # Boundaries precede established acceptance, including pre-existing flows.
+        iifname "ens38" oifname "ens37" counter name deny_attack_forward_mgmt drop
+        iifname "ens38" oifname "ens33" counter name deny_attack_forward_nat drop
+        ct state invalid counter name deny_forward_invalid drop
+        # Legacy delivery only: do not add legacy .10.30 enrollment/1515.
+        iifname "ens39" oifname "ens37" ip saddr 10.77.30.100 ip daddr 10.77.10.30 tcp dport 1514 counter name allow_legacy_agent accept
+        iifname "ens39" oifname "ens37" ip saddr 10.77.30.100 ip daddr 10.77.10.10 tcp dport { 1514, 1515 } counter name allow_baseline_agent accept
+        iifname "ens39" oifname "ens37" counter name deny_victim_forward_mgmt drop
+        # Sensor dependencies traverse forward, not this gateway's output hook.
+        iifname "ens37" oifname "ens33" ip saddr 10.77.10.20 ip daddr { 1.1.1.1, 8.8.8.8 } udp dport 53 counter name allow_sensor_dns accept
+        iifname "ens37" oifname "ens33" ip saddr 10.77.10.20 ip daddr { 1.1.1.1, 8.8.8.8 } tcp dport 53 counter name allow_sensor_dns accept
+        iifname "ens37" oifname "ens33" ip saddr 10.77.10.20 ip daddr 185.125.190.57 udp dport 123 counter name allow_sensor_ntp accept
+        # Do not constrain NAT ingress replies to the NAT subnet source prefix.
+        meta nfproto ipv4 ct state { established, related } counter name allow_forward_established accept
+        # Reject other new NAT flows while retaining unrelated existing conntrack.
+        iifname "ens39" oifname "ens33" counter name deny_victim_forward_nat drop
+        iifname "ens37" oifname "ens33" counter name deny_other_mgmt_nat drop
+        iifname "ens38" oifname "ens39" ip saddr 10.77.20.50 ip daddr 10.77.30.100 tcp dport { 22, 80, 443, 3000, 8080 } counter name allow_lab_tcp accept
+        iifname "ens38" oifname "ens39" ip saddr 10.77.20.50 ip daddr 10.77.30.100 icmp type echo-request counter name allow_lab_icmp accept
+        counter name drop_forward_default drop
+    }
+
+    chain output {
+        type filter hook output priority -10; policy drop;
+        oifname "lo" counter name allow_output_loopback accept
+        ct state invalid counter name deny_output_invalid drop
+        # Includes SSH replies, ICMP errors, and replies to permitted diagnostics.
+        meta nfproto ipv4 ct state { established, related } counter name allow_output_established accept
+        oifname "ens37" ip saddr 10.77.10.1 ip daddr 10.77.10.20 tcp dport 22 counter name allow_sensor_ssh accept
+        oifname "ens38" ip saddr 10.77.20.1 ip daddr 10.77.20.50 tcp dport 22 counter name allow_new_attacker_ssh accept
+        oifname "ens39" ip saddr 10.77.30.1 ip daddr 10.77.30.100 tcp dport 22 counter name allow_new_victim_ssh accept
+        oifname "ens37" ip saddr 10.77.10.1 ip daddr 10.77.10.20 icmp type echo-request counter name allow_output_zone_icmp accept
+        oifname "ens38" ip saddr 10.77.20.1 ip daddr 10.77.20.50 icmp type echo-request counter name allow_output_zone_icmp accept
+        oifname "ens39" ip saddr 10.77.30.1 ip daddr 10.77.30.100 icmp type echo-request counter name allow_output_zone_icmp accept
+        # Renewal, broadcast rebinding, and initial DHCP acquisition on ens33 only.
+        oifname "ens33" ip daddr { 192.168.111.254, 255.255.255.255 } udp sport 68 udp dport 67 counter name allow_dhcp_request accept
+        oifname "ens33" ip saddr 192.168.111.140 ip daddr 192.168.111.2 udp dport 53 counter name allow_gateway_dns accept
+        oifname "ens33" ip saddr 192.168.111.140 ip daddr 192.168.111.2 tcp dport 53 counter name allow_gateway_dns accept
+        oifname "ens33" ip saddr 192.168.111.140 ip daddr 91.189.91.157 udp dport 123 counter name allow_gateway_ntp accept
+        oifname { "ens33", "ens37" } ip6 saddr { ::, fe80::/10 } ip6 daddr { fe80::/10, ff02::/16 } ip6 hoplimit 255 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } icmpv6 code 0 counter name allow_output_nd accept
+        counter name drop_output_default drop
+    }
+}

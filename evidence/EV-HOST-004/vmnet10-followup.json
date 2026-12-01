@@ -1,0 +1,320 @@
+{
+  "evidence_id": "EV-HOST-004",
+  "schema_version": 1,
+  "scope": "readonly_vmnet10_pretransition_dependency_followup",
+  "observed_at": "2026-11-23T11:41:43.679948+00:00",
+  "data_provenance": "RUNTIME",
+  "administrator": false,
+  "result": "BLOCKED",
+  "read_only": true,
+  "before_reference": "evidence/EV-HOST-003/vmnet10-dependencies.json",
+  "expected": "Narrow the exact unresolved current-user inventory references and configured VMware NAT/DHCP ownership before proposing any VMnet10 transition.",
+  "completed_observations": {
+    "inventory_encoding_correction": {
+      "declared_encoding": "windows-949-2000",
+      "decoder": "cp949 strict",
+      "source_sha256": "857c007053f121d99b97b9ef07511024bbf06299d9a3a0f79401f492fe67e1ee",
+      "total_config_assignments": 36,
+      "empty_config_assignments": 25,
+      "nonempty_vmx_references": 11,
+      "prior_unresolved_replacement_character_counts": [
+        6,
+        3
+      ],
+      "actual": "Both prior unresolved references contained decoding replacement characters. Strict decoding using the declared Windows code page recovered two existing readable VMX files.",
+      "reason_classification": "PRIOR_PATH_DECODING_LOSS",
+      "superseded_interpretation": "PathNotFound on a previously corrupted path is not proof that the correctly decoded VMX file or its parent is absent. The initial same-path recheck in raw was diagnostic only.",
+      "current_user_coverage": {
+        "previously_verified_unchanged_vmx": 9,
+        "newly_recovered_readable_vmx": 2,
+        "accounted_nonempty_references": 11,
+        "explicit_vmnet10_settings": 0
+      },
+      "per_file_verification": [
+        {
+          "record_id": "KNOWN-VMX-01",
+          "query_result": "PASS",
+          "sha256": "991b4ae30899baab89d0c42a2d13595fe4dd4c8edd32c58133a76f8538aca3c8",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-02",
+          "query_result": "PASS",
+          "sha256": "38bd163f0bba27d4d7c6160be8074eb575696445f63468004f29243e38b9257f",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-03",
+          "query_result": "PASS",
+          "sha256": "e04ffa34ea8ce97eaee7e066927101db508d473765e41cc5d6daf501a02a7d11",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-04",
+          "query_result": "PASS",
+          "sha256": "384f581dfa6ad4116117d98afd8d19edf09fb5d95560c4458bafc9d127521fff",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-05",
+          "query_result": "PASS",
+          "sha256": "df46fb647047cc2049fd566286086da7b52ae75bd44e7f1a64cfa0d20428be90",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-06",
+          "query_result": "PASS",
+          "sha256": "867ae7bf743564f097093170a3ee83befd2657901649ab38f965f7a587f13a38",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-07",
+          "query_result": "PASS",
+          "sha256": "07739f809f0301d7fc06a34e0f4f11e983a2611ebd02f7cec8f3081b66464739",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-08",
+          "query_result": "PASS",
+          "sha256": "e58eb85bb5c7d403aba2b008c080eba3d472ece9cdf8d39ee535b25a32743faf",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "KNOWN-VMX-09",
+          "query_result": "PASS",
+          "sha256": "3c29e9aab667b2beb0571ca2b3a8b2d6831c5bf2297a4c67fd1ff39080bba6cc",
+          "matches_prior_sha256": true,
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "EV-HOST-003 unchanged VMX hash"
+        },
+        {
+          "record_id": "RECOVERED-VMX-01",
+          "query_result": "PASS",
+          "sha256": "3869089fb52d0c1577a0408085e36dcd01573b52a8fe700db2ad45dd4920207d",
+          "declared_encoding": "windows-949-2000",
+          "decoder": "cp949",
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "Recovered current inventory path; selected ethernet settings in ignored raw"
+        },
+        {
+          "record_id": "RECOVERED-VMX-02",
+          "query_result": "PASS",
+          "sha256": "7e1668e1efe61841c7073782e62302fdf1456c861254e72e60bd669aa5c7576e",
+          "declared_encoding": "windows-949-2000",
+          "decoder": "cp949",
+          "explicit_vmnet10_settings": 0,
+          "ethernet_scope_source": "Recovered current inventory path; selected ethernet settings in ignored raw"
+        }
+      ],
+      "scope_limit": "Exactly one known current-user inventory and its 11 nonempty references; no other-user or unregistered VM enumeration."
+    },
+    "vmnet10_registry": {
+      "key": "HKLM/SOFTWARE/WOW6432Node/VMware, Inc./VMnetLib/VMnetConfig/vmnet10",
+      "display_name": "VMnet10",
+      "IPSubnetAddress": "10.77.10.0",
+      "IPSubnetMask": "255.255.255.0",
+      "UseAdapter": 1,
+      "AdapterInstalled": 1,
+      "observed_child_keys": [
+        "Adapter"
+      ],
+      "host_only_mode": "NOT VERIFIED; an explicit network type was not exposed by the selected registry values.",
+      "snapshot_sha256": "e94ae3ee064bdebdf1988c9c68ef7f3fc7ff87d9ade42d3dc351197dafe3eb34",
+      "snapshot_hash_meaning": "SHA-256 of canonical JSON for the three selected registry observations, not a hash of the live registry hive."
+    },
+    "configured_dhcp": {
+      "query_result": "PASS",
+      "registered_segment_ids": [
+        "1",
+        "11",
+        "12",
+        "8"
+      ],
+      "vmnet10_segment_present": false,
+      "listen_to_enabled_segment_ids": [
+        "1",
+        "8"
+      ],
+      "config_subnet_count": 2,
+      "vmnet10_config_subnet_count": 0,
+      "config_or_service_path": "ConfFile/LeaseFile registry values match the known ProgramData VMware DHCP config/lease files.",
+      "lease_scope": {
+        "length": 6243,
+        "sha256": "588f6378e5e5895e269c63782c3e271c7511e85f11bb7a8067987fca21f17607",
+        "vmnet10_lease_address_count": 0,
+        "meaning": "Historical lease text is not proof of current service binding or guest dependency."
+      },
+      "interpretation": "The observed registered/configured DHCP targets exclude VMnet10. This does not establish the service currently loaded those settings or prove zero dependent guests."
+    },
+    "configured_nat": {
+      "query_result": "PASS",
+      "configured_host_device": "vmnet8",
+      "configured_host_ip_matches_vmnet10_subnet": false,
+      "vmnet10_scoped_config_matches": 0,
+      "registry_config_path_matches_known_programdata_location": true,
+      "interpretation": "The known NAT configuration selects vmnet8, with no VMnet10-scoped settings observed. Configured device identity is not proof of current runtime binding."
+    },
+    "service_state_and_binding": {
+      "services": [
+        {
+          "Name": "VMnetDHCP",
+          "DisplayName": "VMware DHCP Service",
+          "Status": "Running",
+          "StartType": "Automatic"
+        },
+        {
+          "Name": "VMware NAT Service",
+          "DisplayName": "VMware NAT Service",
+          "Status": "Running",
+          "StartType": "Automatic"
+        }
+      ],
+      "service_process_mapping": [
+        {
+          "Name": "VMnetDHCP",
+          "State": "Running",
+          "StartMode": "Auto",
+          "ProcessId": 4980
+        },
+        {
+          "Name": "VMware NAT Service",
+          "State": "Running",
+          "StartMode": "Auto",
+          "ProcessId": 4664
+        }
+      ],
+      "service_process_mapping_verified": true,
+      "udp_observations": [
+        {
+          "id": "UDP-ENDPOINTS-vmnat",
+          "observed_at": "2026-11-23T20:37:03.1678572+09:00",
+          "query_result": "BLOCKED",
+          "error_type": "Microsoft.PowerShell.Cmdletization.Cim.CimJobException",
+          "error_id": "CmdletizationQuery_NotFound_OwningProcess,Get-NetUDPEndpoint",
+          "actual": []
+        },
+        {
+          "id": "UDP-ENDPOINTS-vmnetdhcp",
+          "observed_at": "2026-11-23T20:37:08.3679858+09:00",
+          "query_result": "BLOCKED",
+          "error_type": "Microsoft.PowerShell.Cmdletization.Cim.CimJobException",
+          "error_id": "CmdletizationQuery_NotFound_OwningProcess,Get-NetUDPEndpoint",
+          "actual": []
+        }
+      ],
+      "actual_vmnet10_binding": "NOT VERIFIED",
+      "interpretation": "Both services are Running and their process IDs are mapped. PID-scoped UDP queries returned provider NotFound rather than permission denied; no exposed socket record is not proof that VMware services do not use VMnet10.",
+      "additional_admin_query_required": false
+    },
+    "vmnet10_host_state": {
+      "query_result": "PASS",
+      "observed_at": "2026-11-23T20:37:08.5677385+09:00",
+      "actual": [
+        {
+          "adapter": {
+            "Name": "VMware Network Adapter VMnet10",
+            "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+            "ifIndex": 10,
+            "Status": "Up",
+            "MacAddress": "00-50-56-C0-00-0A"
+          },
+          "ipv4": [
+            {
+              "IPAddress": "10.77.10.1",
+              "PrefixLength": 24,
+              "InterfaceIndex": 10
+            }
+          ]
+        }
+      ],
+      "approved_profile_conflict": "The observed 10.77.10.1/24 host adapter still overlaps the approved gateway MGMT address."
+    },
+    "config_source_hashes": [
+      {
+        "filename": "vmnetdhcp.conf",
+        "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+        "matches_EV_HOST_003": true
+      },
+      {
+        "filename": "vmnetnat.conf",
+        "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+        "matches_EV_HOST_003": true
+      },
+      {
+        "filename": "netmap.conf",
+        "sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+        "matches_EV_HOST_003": true
+      }
+    ]
+  },
+  "unknowns": [
+    "Other-user inventories, unregistered guests and moved or external VMX configurations remain NOT VERIFIED.",
+    "Exact workload owner and whether any workload relies on VMnet10 remain NOT VERIFIED outside the checked current-user inventory.",
+    "Active NAT/DHCP VMnet10 data-plane binding and explicit host-only network type remain NOT VERIFIED.",
+    "Safe service reload, host/guest reconnect path and VMnet10 rollback have not been exercised.",
+    "Guest monitor NO L3 and same-flow sensor tcpdump remain NOT VERIFIED; this followup does not advance the packet visibility gate."
+  ],
+  "change_allowance_requirements": [
+    "Obtain an authoritative scope/owner decision for workloads outside this one inventory; zero explicit VMnet10 settings in 11 known VMX files is insufficient to authorize disabling or deleting the adapter.",
+    "Confirm the exact runtime service binding or document an explicit ownership-approved transition with bounded impact, preserving all unrelated VMware networks/services.",
+    "Back up the affected full configuration locally and preserve adapter identity, address/prefix, routes/interface settings and exact undo operations before any approved change.",
+    "Resolve the approved host/gateway address ownership without changing approved CIDRs/topology, and validate the management reconnect path and default-deny boundaries.",
+    "Keep Hyper-V Saved/checkpoint/disk-chain/storage transition requirements separate; no VM, service or address change is authorized by this evidence."
+  ],
+  "gate_effect": {
+    "VMNET10_DEPENDENCY_COMPLETENESS": "BLOCKED",
+    "note": "Current-user inventory coverage improved; unresolved global dependency and runtime binding prevent readiness PASS.",
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED"
+  },
+  "executed_changes": [],
+  "raw_artifacts_and_source_hashes": [
+    {
+      "path": "evidence/EV-HOST-003/vmnet10-dependencies.json",
+      "sha256": "410bdff6d1b8f2e4c098ed686561501eddda3a40dee7ba520001b9dde06a9b71",
+      "local_only": false
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/vmnet10/vmware-inventory-network-raw.json",
+      "sha256": "f38348bfe11015fa494b75804faf1e45d2685854d97c0711efc068cc85e335e0",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-pretransition-2026-11-23/vmnet10/collect_vmnet10_followup.ps1",
+      "sha256": "659a8dc6246d7b64447754140df7bb0aaee2a9f6c68a2cf72897b82e898a6318",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-pretransition-2026-11-23/vmnet10/vmnet10-followup-raw.json",
+      "sha256": "3cb5a4a50bc5578e52fd50efeced9088dc9bb53891cae3abb727b93fe0168f6c",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-pretransition-2026-11-23/vmnet10/inventory-corrected-reference-map-v2.json",
+      "sha256": "f48f72904381820a68437624b874a2b727e8586dd3b45ddc01d7a46b2ba56e35",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-pretransition-2026-11-23/vmnet10/known-nine-source-recheck.json",
+      "sha256": "6455875cebabcb7e8b9d2a334477ab2617b9ad68a6b9641ebb3f76b91cc195b3",
+      "local_only": true
+    }
+  ],
+  "note": "Only evidence/runtime artifacts were created. No adapter/address/route/service/VM/firewall changes, network probes, other-user traversal or whole-disk scans were performed."
+}

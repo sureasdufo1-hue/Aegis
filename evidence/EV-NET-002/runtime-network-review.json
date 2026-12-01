@@ -1,0 +1,598 @@
+{
+  "evidence_id": "EV-NET-002",
+  "observed_at": "2026-11-24T06:29:08.397985+09:00",
+  "data_provenance": "RUNTIME",
+  "scope": "Read-only SSH inventory of user-identified running VMware Lab; not approved Hyper-V acceptance",
+  "collection_result": "PASS",
+  "approved_profile_result": "BLOCKED",
+  "hosts": [
+    {
+      "role": "gateway",
+      "ssh_authentication": "PASS",
+      "uid": 1000,
+      "observed_at": "2026-11-23T21:20:40.224772+00:00",
+      "hostname": "gateway",
+      "virtualization": "vmware",
+      "interfaces": [
+        {
+          "name": "ens33",
+          "addresses": [
+            "192.168.111.140/24",
+            "fe80::20c:29ff:fe1f:df3c/64"
+          ]
+        },
+        {
+          "name": "ens37",
+          "addresses": [
+            "10.77.10.1/24",
+            "fe80::20c:29ff:fe1f:df46/64"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.111.2",
+          "dev": "ens33",
+          "protocol": "dhcp",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        },
+        {
+          "dst": "10.77.10.0/24",
+          "dev": "ens37",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.10.1",
+          "flags": []
+        },
+        {
+          "dst": "10.77.20.0/24",
+          "gateway": "10.77.10.20",
+          "dev": "ens37",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "10.77.30.0/24",
+          "gateway": "10.77.10.20",
+          "dev": "ens37",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "192.168.111.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        },
+        {
+          "dst": "192.168.111.2",
+          "dev": "ens33",
+          "protocol": "dhcp",
+          "scope": "link",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        }
+      ],
+      "ip_forward": 1,
+      "firewall": {
+        "read_uid": 0,
+        "read_exit_code": 0,
+        "base_chains": [
+          {
+            "family": "ip",
+            "table": "filter",
+            "name": "input",
+            "hook": "input",
+            "policy": "accept"
+          },
+          {
+            "family": "ip",
+            "table": "filter",
+            "name": "forward",
+            "hook": "forward",
+            "policy": "accept"
+          },
+          {
+            "family": "ip",
+            "table": "filter",
+            "name": "output",
+            "hook": "output",
+            "policy": "accept"
+          },
+          {
+            "family": "ip",
+            "table": "nat",
+            "name": "postrouting",
+            "hook": "postrouting",
+            "policy": "accept"
+          }
+        ],
+        "total_rules": 3,
+        "filter_rules": 0,
+        "nat_rules": 3,
+        "default_deny_result": "FAIL"
+      }
+    },
+    {
+      "role": "sensor",
+      "ssh_authentication": "PASS",
+      "uid": 1000,
+      "observed_at": "2026-11-23T21:22:40.625171+00:00",
+      "hostname": "sensor",
+      "virtualization": "vmware",
+      "interfaces": [
+        {
+          "name": "ens33",
+          "addresses": [
+            "10.77.10.20/24",
+            "fe80::20c:29ff:fe20:2aa3/64"
+          ]
+        },
+        {
+          "name": "ens37",
+          "addresses": [
+            "10.77.20.1/24",
+            "fe80::20c:29ff:fe20:2aad/64"
+          ]
+        },
+        {
+          "name": "ens38",
+          "addresses": [
+            "10.77.30.1/24",
+            "fe80::20c:29ff:fe20:2ab7/64"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "10.77.10.1",
+          "dev": "ens33",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "10.77.10.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.10.20",
+          "flags": []
+        },
+        {
+          "dst": "10.77.20.0/24",
+          "dev": "ens37",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.20.1",
+          "flags": []
+        },
+        {
+          "dst": "10.77.30.0/24",
+          "dev": "ens38",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.30.1",
+          "flags": []
+        }
+      ],
+      "ip_forward": 1,
+      "firewall": {
+        "read_uid": 0,
+        "read_exit_code": 0,
+        "base_chains": [
+          {
+            "family": "ip",
+            "table": "filter",
+            "name": "input",
+            "hook": "input",
+            "policy": "accept"
+          },
+          {
+            "family": "ip",
+            "table": "filter",
+            "name": "forward",
+            "hook": "forward",
+            "policy": "accept"
+          },
+          {
+            "family": "ip",
+            "table": "filter",
+            "name": "output",
+            "hook": "output",
+            "policy": "accept"
+          }
+        ],
+        "total_rules": 0,
+        "filter_rules": 0,
+        "nat_rules": 0,
+        "default_deny_result": "FAIL"
+      }
+    },
+    {
+      "role": "victim",
+      "ssh_authentication": "PASS",
+      "uid": 1000,
+      "observed_at": "2026-11-23T21:22:36.668362+00:00",
+      "hostname": "victim",
+      "virtualization": "vmware",
+      "interfaces": [
+        {
+          "name": "ens33",
+          "addresses": [
+            "10.77.30.100/24",
+            "fe80::20c:29ff:fe92:fa65/64"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "10.77.30.1",
+          "dev": "ens33",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "10.77.30.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.30.100",
+          "flags": []
+        }
+      ],
+      "ip_forward": 0
+    },
+    {
+      "role": "attacker",
+      "ssh_authentication": "PASS",
+      "uid": 1000,
+      "observed_at": "2026-11-23T21:22:36.925110+00:00",
+      "hostname": "soc-attacker",
+      "virtualization": "vmware",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "addresses": [
+            "10.77.20.50/24",
+            "fe80::20c:29ff:fe56:f44e/64"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "10.77.20.1",
+          "dev": "eth0",
+          "flags": [
+            "onlink"
+          ]
+        },
+        {
+          "dst": "10.77.20.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.20.50",
+          "flags": []
+        }
+      ],
+      "ip_forward": 0
+    }
+  ],
+  "sources": [
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/gateway-firewall-readonly-v2.txt",
+      "sha256": "a481a1c758efb821cc164a6c49f3b4eef1df88afd7b91c3fc42c340cb8a7dc50",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/gateway-readonly.json",
+      "sha256": "362d14f21b44aa7503b38b70ed146a2aa7ec0c001cbc40bf9618132af81ca6dd",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/sensor-firewall-readonly-v2.txt",
+      "sha256": "fb115bda2c875d81fefbdd4c9fe3a5a9a6af4913df1ceeaa3a086618126f5b54",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/sensor-readonly.json",
+      "sha256": "11680ab039fe841c647437756380c62baabf7fb89275f99ec5fe4c50a586adbf",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/victim-readonly.json",
+      "sha256": "9cff9fd95870325864955a701c664402de2caab4e10c7031b08ac21b3bb34625",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/attacker-readonly.json",
+      "sha256": "b447e2d7ca191e51011e99cc4d24d3ec150332730d35d8f7fcb25f545f54b954",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/host-route-observation.json",
+      "sha256": "79e91798709469541b1a6b3ad35909674c8ca285769a367ddb97b034b1dc6c40",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/admin-current/inventory.json",
+      "sha256": "fba8ecd51e4e827bf15b0f3aceaea57dc4815b7ecdff74efa7cae06affd02975",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/admin-launch.json",
+      "sha256": "43fff6cb0eddf220bd35459e522736f835b98ae903131c00e981344fa3b01f09",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/recovery-recheck.json",
+      "sha256": "d4f1f8d78d4d22dd2bc709585fb1692654571d463de9c89336e15c01863bcb37",
+      "local_only": true
+    },
+    {
+      "path": "evidence/EV-HOST-006/p0-budget.json",
+      "sha256": "3bde55499d0d41b77685d46acb076bb5016cbf909656e8d7f91da14c0ca84c79",
+      "local_only": false,
+      "scope": "Prior DRAFT budget model, not current runtime observation"
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/gateway-address-ownership.json",
+      "sha256": "abe7adcf08c1245e190750beb1922dc58dc5660b3956a3024603373cf2daf157",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/gateway-address-stores.json",
+      "sha256": "59380e43dfc6f27d8e99f1668eaf3b427cb9b5e8d5c1fc00b2587a7dd4dc092e",
+      "local_only": true
+    }
+  ],
+  "management_path": {
+    "gateway_tools_discovered_address": "192.168.111.140",
+    "gateway_user_provided_address": "10.77.10.1",
+    "host_also_owns_gateway_address": true,
+    "connection_path": "Windows -> same soc-gateway VMware VM secondary address -> localhost-only temporary SSH forwarding -> sensor/victim/attacker",
+    "forwarding_listen_address": "127.0.0.1",
+    "temporary_client_ports": [
+      22022,
+      22023,
+      22024
+    ],
+    "host_key_policy": "TOFU accept-new into task-local known_hosts files; no changed-key bypass; independent fingerprint verification NOT VERIFIED",
+    "credential_storage": "NOT STORED in files or command-line arguments; interactive SSH/sudo prompt input only",
+    "temporary_tunnel_status": "CLOSED after successful inventory; listener removal observed"
+  },
+  "checks": [
+    {
+      "check": "virtualization",
+      "expected": "Hyper-V",
+      "actual": "vmware on all four guests",
+      "result": "FAIL"
+    },
+    {
+      "check": "attacker_address",
+      "expected": "10.77.20.20",
+      "actual": "10.77.20.50",
+      "result": "FAIL"
+    },
+    {
+      "check": "victim_address",
+      "expected": "10.77.30.20",
+      "actual": "10.77.30.100",
+      "result": "FAIL"
+    },
+    {
+      "check": "routing_role",
+      "expected": "gateway owns management/attack/victim gateway addresses; sensor passive",
+      "actual": "sensor owns attack/victim gateway addresses and forwards IPv4; gateway routes both zones through sensor",
+      "result": "FAIL"
+    },
+    {
+      "check": "passive_monitor_no_l3",
+      "expected": "dedicated monitor has no IPv4/IPv6 address",
+      "actual": "all three observed sensor NICs have IPv4 and IPv6 link-local; no unaddressed monitor observed",
+      "result": "FAIL"
+    },
+    {
+      "check": "default_deny",
+      "expected": "default deny with explicit allowed Lab traffic",
+      "actual": "gateway and sensor filter input/forward/output accept; zero filter rules",
+      "result": "FAIL"
+    }
+  ],
+  "gates": {
+    "GATE-FW-01": {
+      "result": "FAIL",
+      "scope": "Observed VMware runtime configuration; not approved Hyper-V firewall certification"
+    },
+    "GATE-MIRROR-01": {
+      "result": "FAIL",
+      "scope": "Approved Hyper-V mirror configuration",
+      "reason": "Source and Destination flags exist but both adapters have SwitchName=null; no approved victim switch exists"
+    },
+    "GATE-NET-01": {
+      "result": "BLOCKED",
+      "reason": "Approved Hyper-V network disconnected; same-flow capture was not attempted; no visibility acceptance evidence"
+    },
+    "downstream_IDS_SIEM": {
+      "result": "BLOCKED",
+      "reason": "Preceding profile/firewall/mirroring/packet gates not satisfied"
+    },
+    "GATE-HOST-01": {
+      "result": "BLOCKED",
+      "reason": "Collection succeeded; source/runtime profile conflict and restoration/startup readiness remain; resource snapshots and backup hashes alone do not pass the host gate"
+    }
+  },
+  "configuration_changes": [],
+  "not_performed": [
+    "VMnet/IP/route/interface/forwarding/firewall changes",
+    "VM start/stop/topology changes",
+    "packet capture or attack traffic",
+    "IDS/SIEM deployment/restart/configuration changes",
+    "credential file creation",
+    "commit/staging/push"
+  ],
+  "limitations": [
+    "Route lookup proves selected next hop, not successful packet forwarding",
+    "No connection test or attack targeted external systems",
+    "Observed VMware records cannot pass approved Hyper-V gates",
+    "Host-key fingerprints were collected by first use, not independently attested"
+  ],
+  "hyperv_review": {
+    "administrator": true,
+    "observed_at": "2026-11-24T06:28:25.1209795+09:00",
+    "collection_result": "PASS",
+    "vms": [
+      {
+        "Name": "soc-attacker",
+        "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+        "State": "Saved",
+        "Generation": 2,
+        "ProcessorCount": 2,
+        "MemoryStartup": 4294967296,
+        "MemoryAssigned": 0
+      },
+      {
+        "Name": "soc-gateway",
+        "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "State": "Saved",
+        "Generation": 2,
+        "ProcessorCount": 1,
+        "MemoryStartup": 1073741824,
+        "MemoryAssigned": 0
+      },
+      {
+        "Name": "soc-sensor",
+        "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "State": "Saved",
+        "Generation": 2,
+        "ProcessorCount": 4,
+        "MemoryStartup": 8589934592,
+        "MemoryAssigned": 0
+      },
+      {
+        "Name": "soc-victim",
+        "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+        "State": "Saved",
+        "Generation": 2,
+        "ProcessorCount": 2,
+        "MemoryStartup": 4294967296,
+        "MemoryAssigned": 0
+      }
+    ],
+    "approved_switches": [],
+    "nics": [
+      {
+        "VMName": "soc-attacker",
+        "Name": "nic-attack",
+        "SwitchName": null,
+        "MacAddress": "00155D469707",
+        "PortMirroringMode": "None"
+      },
+      {
+        "VMName": "soc-gateway",
+        "Name": "nic-attack",
+        "SwitchName": null,
+        "MacAddress": "00155D469702",
+        "PortMirroringMode": "None"
+      },
+      {
+        "VMName": "soc-gateway",
+        "Name": "nic-mgmt",
+        "SwitchName": null,
+        "MacAddress": "00155D469701",
+        "PortMirroringMode": "None"
+      },
+      {
+        "VMName": "soc-gateway",
+        "Name": "nic-victim",
+        "SwitchName": null,
+        "MacAddress": "00155D469703",
+        "PortMirroringMode": "None"
+      },
+      {
+        "VMName": "soc-victim",
+        "Name": "nic-victim",
+        "SwitchName": null,
+        "MacAddress": "00155D469704",
+        "PortMirroringMode": "Source"
+      },
+      {
+        "VMName": "soc-sensor",
+        "Name": "nic-mgmt",
+        "SwitchName": null,
+        "MacAddress": "00155D469705",
+        "PortMirroringMode": "None"
+      },
+      {
+        "VMName": "soc-sensor",
+        "Name": "nic-monitor",
+        "SwitchName": null,
+        "MacAddress": "00155D469706",
+        "PortMirroringMode": "Destination"
+      }
+    ],
+    "host_management": [],
+    "host_victim_route": [],
+    "host_resources": [
+      {
+        "free_memory_kib": 20205004,
+        "total_memory_kib": 66945364
+      },
+      {
+        "DeviceID": "C:",
+        "FreeSpace": 44894208000,
+        "Size": 1891237883904
+      },
+      {
+        "DeviceID": "I:",
+        "FreeSpace": 87879196672,
+        "Size": 107373129728
+      }
+    ],
+    "configuration_result": "FAIL",
+    "reason": "All three approved switches are absent; all seven expected VM NICs have no switch binding; expected management address and route absent",
+    "packet_visibility": "NOT VERIFIED"
+  },
+  "recovery_review": {
+    "result": "PASS",
+    "manifest_matches_previous": true,
+    "pairs": 32,
+    "source_and_copy_unchanged": 32,
+    "restore_result": "NOT VERIFIED",
+    "scope": "Byte/length verification of existing copies only; no restore/import/boot"
+  },
+  "capacity_review": {
+    "data_kind": "Fresh resource snapshot compared to unchanged DRAFT session proposal; not deployment approval or universal minimum",
+    "c_free_gib": 41.81098937988281,
+    "i_free_gib": 81.84387969970703,
+    "free_ram_gib": 19.268993377685547,
+    "single_gateway_proposed_c_gib": 27.3125,
+    "single_gateway_proposed_ram_gib": 12.25,
+    "single_gateway_model_headroom_c_gib": 14.498489379882812,
+    "single_gateway_model_headroom_ram_gib": 7.018993377685547,
+    "four_vm_proposed_c_gib": 65.25,
+    "four_vm_proposed_ram_gib": 29,
+    "four_vm_model_gap_c_gib": 23.439010620117188,
+    "four_vm_model_gap_ram_gib": 9.731006622314453,
+    "c_space_reclamation_performed_bytes": 0,
+    "storage_or_vm_changes": false
+  },
+  "next_address_change": {
+    "status": "PASS",
+    "applied": true,
+    "reason": "User excluded VMnet setting changes; exact host-address removal requires an explicit exception",
+    "review": "docs/04-deployment/HOST_GATEWAY_ADDRESS_CHANGE_REVIEW_2026-11-24.md",
+    "completed_evidence": "evidence/EV-NET-003/address-change-result.json",
+    "scope": "Address-conflict unit only; prior collection remains a historical read-only snapshot"
+  }
+}

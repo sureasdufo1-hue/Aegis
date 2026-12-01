@@ -1,0 +1,180 @@
+{
+  "evidence_id": "EV-NET-012",
+  "result": "PASS",
+  "scope": "ATTACKER_GATEWAY_GUEST_REBOOT_PERSISTENCE_AND_SOURCE_BOUND_ONLINE_HTTPS_ONLY",
+  "data_provenance": "RUNTIME",
+  "roles": [
+    {
+      "role": "attacker",
+      "result": "PASS",
+      "scope": "CHANGED_GUEST_BOOT_CONFIG_PACKAGE_STATIC_STATE_AND_ONE_ONLINE_HTTPS_REQUEST",
+      "pre_boot_id": "683cadca-000f-4c18-910d-a960c547daff",
+      "post_boot_id": "5b3755aa-a613-4445-8419-ca691e3736d2",
+      "post_observed_at_utc": "2026-11-24T13:10:01.252191+00:00",
+      "manifest_sha256": "85e1bd94927fa5c8932a1528e0e35c5487f86a39c92a73f181dbf0db2e9d085c",
+      "post_comparison_checks": {
+        "changed_actual_boot_id": true,
+        "manifest_path_set_equal": true,
+        "logical_config_content_owner_mode_and_targets_equal": true,
+        "full_exact_manifest_equal": true,
+        "package_inventory_equal": true,
+        "holds_equal": true,
+        "selected_package_versions_equal": true,
+        "package_audit_empty": true,
+        "stable_runtime_addresses_routes_forwarding_equal": true,
+        "static_service_states_enablement_equal": true
+      },
+      "package_inventory_sha256": "6e0d776f501e5ef675cca7fc9713e76b94e05e11365ce17b49caebedfb32bafc",
+      "package_holds": [],
+      "package_audit_empty": true,
+      "reboot_requested_at_utc": "2026-11-24T13:09:16.011543+00:00",
+      "reboot_request_scope": "OWNED_GRACEFUL_REBOOT_REQUEST_ACCEPTED_ONLY",
+      "HTTPS": {
+        "scope": "ONE_BENIGN_SOURCE_BOUND_HTTPS_REQUEST_ONLY",
+        "mode": "online",
+        "interface": "eth0",
+        "source_ip": "10.77.20.20",
+        "curl_exit_code": 0,
+        "http_code": "200",
+        "TLS_verify_result": "0",
+        "started_at_utc": "2026-11-24T13:15:53.414452+00:00",
+        "ended_at_utc": "2026-11-24T13:15:53.884274+00:00",
+        "configuration_or_service_changes": 0
+      }
+    },
+    {
+      "role": "gateway",
+      "result": "PASS",
+      "scope": "CHANGED_GUEST_BOOT_CONFIG_PACKAGE_STATIC_STATE_AND_ONE_ONLINE_HTTPS_REQUEST",
+      "pre_boot_id": "56e7f5a9-26b1-47e3-ad24-e017df672673",
+      "post_boot_id": "30400a86-364a-41ab-b782-9a994e8c2127",
+      "post_observed_at_utc": "2026-11-24T13:12:24.526602+00:00",
+      "manifest_sha256": "65b9401a5fe7cc6d8e75bd7a0842bf79ee088e3964121b29047831dc60e2bb77",
+      "post_comparison_checks": {
+        "changed_actual_boot_id": true,
+        "manifest_path_set_equal": true,
+        "logical_config_content_owner_mode_and_targets_equal": true,
+        "full_exact_manifest_equal": true,
+        "package_inventory_equal": true,
+        "holds_equal": true,
+        "selected_package_versions_equal": true,
+        "package_audit_empty": true,
+        "stable_runtime_addresses_routes_forwarding_equal": true,
+        "static_service_states_enablement_equal": true,
+        "persistent_web_state_unchanged": true,
+        "web_nonidentity_checks_equal": true,
+        "web_delta_only_eight_approved_identity_fields": true
+      },
+      "package_inventory_sha256": "fa4c9c0f5cdfe4a88c3f9723f897a6a503a06d92b83f01749ab7072d2216127f",
+      "package_holds": [],
+      "package_audit_empty": true,
+      "reboot_requested_at_utc": "2026-11-24T13:10:38.183095+00:00",
+      "reboot_request_scope": "OWNED_GRACEFUL_REBOOT_REQUEST_ACCEPTED_ONLY",
+      "HTTPS": {
+        "scope": "ONE_BENIGN_SOURCE_BOUND_HTTPS_REQUEST_ONLY",
+        "mode": "online",
+        "interface": "ens33",
+        "source_ip": "192.168.111.140",
+        "curl_exit_code": 0,
+        "http_code": "200",
+        "TLS_verify_result": "0",
+        "started_at_utc": "2026-11-24T13:15:52.904048+00:00",
+        "ended_at_utc": "2026-11-24T13:15:53.785280+00:00",
+        "configuration_or_service_changes": 0
+      }
+    }
+  ],
+  "gateway_network_supplement": {
+    "result": "PASS",
+    "checks": {
+      "pinned_actual_observers": true,
+      "same_role": true,
+      "changed_guest_boot_id": true,
+      "manifest_content_hashes": true,
+      "persistent_source_bytes_and_all_recorded_metadata_equal": true,
+      "selected_runtime_sysctls_equal": true,
+      "persistent_selected_statements_equal": true,
+      "generated_unit_bytes_owner_mode_and_selected_settings_equal": true
+    },
+    "persistent_members": 24,
+    "regular_bytes": 14692,
+    "manifest_sha256": "35d0f240929adcc690846414992cc2891ffd277c4b062c970dfc2d24d85f4a76"
+  },
+  "gateway_web_measurement_refresh": {
+    "result": "PASS",
+    "scope": "EIGHT_EXISTING_SERVICE_IDENTITY_FIELDS_AFTER_PROVEN_REBOOT",
+    "allowed_identity_fields": 8,
+    "actual_changed_fields": [
+      {
+        "unit": "nftables.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "33220732",
+        "actual": "12065311"
+      },
+      {
+        "unit": "systemd-networkd.service",
+        "field": "MainPID",
+        "before": "730",
+        "actual": "769"
+      },
+      {
+        "unit": "systemd-networkd.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "37123094",
+        "actual": "15534131"
+      },
+      {
+        "unit": "ssh.service",
+        "field": "MainPID",
+        "before": "985",
+        "actual": "1155"
+      },
+      {
+        "unit": "ssh.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "41337104",
+        "actual": "56726062"
+      }
+    ],
+    "actual_changed_field_count": 5,
+    "state_sha256": "58ed351b7b6c3e1219fe925061c6269d71256279aa6ed2b9e6ffddeac4464a5d",
+    "previous_state_sha256": "e399c72e6f2b6376dce1ce5d1146201124e9fa5f102867e1d7b1b5d699cc7977",
+    "refresh_helper_sha256": "858db76dd1ec6e12525b244780d5738fb5cc5cdfc4271b131c99b04312391c8a",
+    "full_frozen_guard": "PASS",
+    "state_owner_group_mode_preserved": true,
+    "firewall_network_service_package_changes": 0,
+    "policy_mode_phase_generation_armed_preserved": true,
+    "previous_observed_policy_state": {
+      "current": "online",
+      "phase": "finalized",
+      "generation": 9,
+      "armed": false
+    }
+  },
+  "sensor_victim_boot": {
+    "result": "BLOCKED",
+    "required_post_boot_proofs": "NOT VERIFIED",
+    "preserved_normal_start_report": {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/sensor-victim-normal-start-01.json",
+      "bytes": 853,
+      "sha256": "03b1350a09a7504d9e11d5b38d1fcc954209c8cc465fdd11354409b0a6135aff"
+    },
+    "actual_recorded_start_attempts": [
+      {
+        "target": "soc-sensor",
+        "exit_code": 4294967295,
+        "stdout": "Error: The file is already in use\n"
+      }
+    ],
+    "limitation": "Recorded sequence failed at Sensor start; no separately failed Victim start is inferred. Normal manual power-on and actual POST proofs remain required."
+  },
+  "limitations": [
+    "No fresh Sensor/Victim boot, capture visibility, IDS/EVE/Snort/SIEM or four-role end-to-end readiness is proven.",
+    "One approved benign HTTPS HEAD per available role proves only those source-bound requests, not unrestricted internet use or deny-policy coverage.",
+    "Reboot requests alone were not accepted as boot proof; changed actual boot IDs and POST comparisons were required.",
+    "Comparison snapshots do not prove future absence of package writers; actual separate writer/lock checks protected the reboot request.",
+    "Gateway bookkeeping changed only measured service identities plus its provenance journal; policy bytes, addressing, routes and owned/foreign nft semantics were not relaxed."
+  ],
+  "four_role_operations_and_fresh_IDS_SIEM_gate": "BLOCKED",
+  "global_gates": "BLOCKED"
+}

@@ -1,0 +1,46 @@
+{
+  "evidence_id": "EV-HOST-008",
+  "recorded_at": "2026-11-23T22:06:38.059204+09:00",
+  "data_provenance": "RUNTIME_READONLY_GETTERS_WITH_SEPARATE_SOURCE_REVIEW_REPORT",
+  "scope": "Read-only collector preparation for the proposed native Apply unit; no actual Apply",
+  "result": "BLOCKED",
+  "collector_execution_result": "PASS",
+  "observed_at": "2026-11-23T22:04:46.4059112+09:00",
+  "query_count": 13,
+  "successful_queries": 13,
+  "current_target_scope": "ONE_CURRENT_ADAPTER_RESOLVED",
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/apply-review/observe_native_apply.ps1",
+      "sha256": "a5ca33d7f2448f253435f76ae44b341f698ffe4d752abb33afc61b8e2ba19491",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/apply-review/before-review-before.json",
+      "sha256": "1d65c4406449a1efae22c12d2c01c844351a650da3318ebb081643696eab5bc2",
+      "local_only": true
+    }
+  ],
+  "source_review": {
+    "provenance": "AGENT_REVIEW_REPORT",
+    "parse_errors": 0,
+    "forbidden_commands": 0,
+    "forbidden_members": 0,
+    "reviewed_commands": 18,
+    "reviewed_members": 15,
+    "dynamic_read_calls": 1,
+    "create_new_output": true,
+    "note": "AST review stdout was returned to the reviewing agent but not saved as a file; these values are its review report, distinct from the retained runtime getter output."
+  },
+  "limits": [
+    "No actual adapter-removal branch was exercised",
+    "Bounded SCM event query returned no matching event; not proof that no restart occurred",
+    "No apply/undo/GUI/service/registry/network changes",
+    "Snapshot is preparation only; refresh before any authorized actual Apply"
+  ],
+  "authorization": "PROPOSED_NOT_AUTHORIZED for shared-service disruption",
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED"
+  }
+}

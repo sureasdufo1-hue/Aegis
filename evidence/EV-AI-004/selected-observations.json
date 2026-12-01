@@ -1,0 +1,130 @@
+{
+  "evidence_id": "EV-AI-004",
+  "observed_at_utc": "2026-11-26T13:50:56.567247+00:00",
+  "result": "FAIL",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "case_id": "web-sql-20261126-01",
+  "data_origin": "HISTORICAL_MEASURED",
+  "scope_results": {
+    "software_bundle_followups": "PASS",
+    "native_runtime_binding_and_generation_v2": "PASS",
+    "actual_korean_briefing_semantic_quality": "FAIL",
+    "actual_chromium_reject_corrected_review_and_same_case_report": "PASS"
+  },
+  "software_counts_not_additive": {
+    "implementation-bundle-01.xml": {
+      "tests": 262,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 259
+    },
+    "scoped-followup-02.xml": {
+      "tests": 89,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 88
+    },
+    "native-v2-followup-03.xml": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 42
+    }
+  },
+  "fixed_baseline": {
+    "platform": "VMware Workstation Pro",
+    "vms": 4,
+    "zones": 3,
+    "capture": "passive;monitor_no_L3",
+    "suricata": "8.0.6",
+    "snort": "3.12.2.0",
+    "libDAQ": "3.0.27",
+    "wazuh": "4.14.7",
+    "mitre_attack": "19.2",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "ollama": "0.33.3",
+    "num_ctx": 8192
+  },
+  "native_manual_requests": 2,
+  "automatic_retries": 0,
+  "additional_downloads": 0,
+  "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "approved_model_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+  "reviewed_knowledge_catalog_sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+  "first_run": {
+    "version": "investigation-briefing-ko-v1",
+    "http_status": 503,
+    "outcome": "COMPLETED_OUTPUT_REJECTED",
+    "reason": "AI_BRIEFING_SELECTED_CASE_REFERENCE_REQUIRED",
+    "semantic_result": "FAIL",
+    "original_preserved": true,
+    "owned_pid": 30680,
+    "cleanup": {
+      "server_pid": 30680,
+      "exit_code": 1,
+      "cache_preserved": true
+    },
+    "listeners_after": []
+  },
+  "second_run": {
+    "version": "investigation-briefing-ko-v2",
+    "http_status": 200,
+    "native": {
+      "done": true,
+      "done_reason": "stop",
+      "eval_count": 400,
+      "prompt_eval_count": 1986,
+      "total_duration": 251611067200,
+      "load_duration": 109064918000,
+      "prompt_eval_duration": 66992852000,
+      "eval_duration": 74493060000
+    },
+    "input_sha256": "ad03eb499a532ce2589fa424bb5ea296ce52ffabe55330a477c92d3870c8302a",
+    "draft_sha256": "a24f3ee156055f6aeb04492349c1655b654f7b41f96e4211a33dfd1556a2ac8d",
+    "proof_sha256": "9baced15ae7d19a500b09a47a4cb8b9de20b2fb0c4d4a724887b8f821d8e1965",
+    "source_count": {
+      "selected_cases": 1,
+      "related_candidates": 3,
+      "reviewed_knowledge": 2
+    },
+    "semantic_result": "FAIL",
+    "findings": [
+      "Past-case HEAD method promoted into selected-case observation",
+      "Preserved BENIGN/case-review authority omitted from summary",
+      "Address-only related cases share ambiguous web-marker summary references",
+      "Selected-case uncertainty cited with past knowledge instead of E1"
+    ],
+    "preview": "http://127.0.0.1:8876/#investigation",
+    "preview_process_pid": 34768,
+    "owned_model_server_pid": 4052,
+    "lifetime": "TRUSTED_CLI_SESSION_STILL_RUNNING_AT_PUBLICATION;NO_SECOND_SESSION_CLEANUP_CLAIM"
+  },
+  "review": {
+    "decision": "REJECT",
+    "review_id": "1336ca6d-ede5-43af-952e-169eec087c26",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "recorded_at_utc": "2026-11-26T13:47:09.546473Z",
+    "model_draft_unchanged": true,
+    "original_case_verdict": "BENIGN",
+    "original_case_fields_preserved": true,
+    "separate_corrected_summary_saved": true,
+    "same_case_report_matches": true
+  },
+  "browser": {
+    "dom_report_rejected": true,
+    "dom_report_original_and_correction_separate": true,
+    "width_1280_document": 1280,
+    "width_390_document": 390,
+    "console": "one favicon.ico404; no other observed console error",
+    "additional_generations": 0
+  },
+  "actions_created": 0,
+  "approval_requests": [],
+  "previous_failure_records_preserved": true,
+  "formal_runtime_gate_ledger_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "prior_formal_runtime_gate_ledger_unchanged": true,
+  "next_implementation": "Relevance-based context selection: same-behavior related case; matching reviewed lesson; current case-review reasoning and distinguishing packet facts in E1. Native quality remains unaccepted."
+}

@@ -1,0 +1,34 @@
+{
+  "correction_id": "EV-INTEL-025-CORRECTION-01",
+  "at": "2026-11-28T23:20:25.159872+00:00",
+  "scope": "EVIDENCE_METADATA_ONLY_NO_PRODUCT_OR_SOURCE_VERDICT_CHANGE",
+  "reason": "old_report_exact_prefix incorrectly encoded applicability to the B/C append rather than the actual prefix relation for unchanged auth/web bytes",
+  "original_summary_preserved_sha256": "4627ad14ae24b121ac25c9df4709afe3a81442bbe808695a82bc48aea1929100",
+  "original_manifest_preserved_sha256": "9f43e61c59b25bda9c89b4622075b222b0839b6bfc4e75f1f66088b66ca65518",
+  "corrected_summary": "candidate-review-summary-corrected.json",
+  "actual_file_comparison": [
+    {
+      "name": "auth",
+      "before_bytes": 11290,
+      "after_bytes": 11290,
+      "actual_old_report_exact_prefix": true,
+      "actual_unchanged": true
+    },
+    {
+      "name": "bc",
+      "before_bytes": 14933,
+      "after_bytes": 17504,
+      "actual_old_report_exact_prefix": true,
+      "actual_unchanged": false
+    },
+    {
+      "name": "web",
+      "before_bytes": 8105,
+      "after_bytes": 8105,
+      "actual_old_report_exact_prefix": true,
+      "actual_unchanged": true
+    }
+  ],
+  "new_model_or_runtime_requests": 0,
+  "formal_gates_unchanged": true
+}

@@ -1,0 +1,15 @@
+Notice: suricata: This is Suricata version 8.0.6 RELEASE running in SYSTEM mode
+Info: cpu: CPUs/cores online: 2
+Info: suricata: Running suricata under test mode
+Info: suricata: Setting engine mode to IDS mode by default
+Info: exception-policy: master exception-policy set to: auto
+Info: suricata: Preparing unexpected signal handling
+Info: logopenfile: fast output device (regular) initialized: fast.log
+Info: logopenfile: eve-log output device (regular) initialized: eve.json
+Info: logopenfile: stats output device (regular) initialized: stats.log
+Warning: detect: duplicate instance for http_uri in 'alert http any any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"; flow:established,to_server; http.uri; content:"union"; nocase; http.uri; content:"select"; nocase; distance:1; pcre:"/\bunion\b(?:\s|\/\*.*?\*\/|\+)+(?:all\s+)?\bselect\b/i"; classtype:web-application-attack; sid:9010001; rev:3; metadata:attack_technique T1190, severity High, stage Initial_Access;)'
+Info: detect: 5 rule files processed. 52595 rules successfully loaded, 0 rules failed, 0 rules skipped
+Info: threshold-config: Threshold config parsed: 0 rule(s) found
+Info: detect: 52600 signatures processed. 1302 are IP-only rules, 4512 are inspecting packet payload, 46546 inspect application layer, 110 are decoder event only
+Warning: detect: rule 9000005: SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction
+Notice: suricata: Configuration provided was successfully loaded. Exiting.

@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V3-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-27T00:03:50.382350+00:00",
+  "scope": "ONE_ACTUAL_PATCH_DEMO_WEB_V3_RESPONSE_NOT_GENERAL_MODEL_OR_APP_ACCEPTANCE",
+  "reviewer_role": "ACTIVATION_IMPLEMENTER_NOT_ASSET_PROMPT_AUTHOR",
+  "artifacts": {
+    "native_request": {
+      "relative_path": "model-session-20261126-235414-d432c92d/native-request-001.private.json",
+      "bytes": 7875,
+      "sha256": "12a28266d3b9ec08becd4cfe6fae7f93452f78263b03c6ed5cf70e555596183f"
+    },
+    "native_response": {
+      "relative_path": "model-session-20261126-235414-d432c92d/native-response-001.private.json",
+      "bytes": 24392,
+      "sha256": "645354617cfd43389ede296a65ca940408ea74f516f74c2e0c95f04e528f28ab"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261126-235409-0ae98bc6/identity-observation-001.private.json",
+      "bytes": 1624,
+      "sha256": "52e5c062c546d9e8fa2c8706124bb457aaae23b8ef77a4898a3064e919e3804f"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261126-235409-0ae98bc6/identity-observation-002.private.json",
+      "bytes": 1624,
+      "sha256": "d3f61c443d4688d54f9a7e1e1f0deaa4286f49534a4c5926983f2a4490aa5774"
+    },
+    "generation_observation": {
+      "relative_path": "preview-run-20261126-235409-0ae98bc6/generation-observation-001.private.json",
+      "bytes": 1034,
+      "sha256": "e61a8af759aa5451da4c3d057c7fafb6a50721cdc6bf99227e2a324a6b6e015a"
+    },
+    "actual_source": {
+      "relative_path": "preview-run-20261126-235409-0ae98bc6/actual-patch-demo-web-measured-01.private.json",
+      "bytes": 5180,
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "frozen_v3_engine": {
+      "relative_path": "v3-source/analyzer__ai__asset_briefing.py",
+      "bytes": 34073,
+      "sha256": "cbb64a2adeb0e86616a7e9a93d5b12bfbb450f4751f6b8682f92bdf1bc539822"
+    },
+    "frozen_v3_tests": {
+      "relative_path": "v3-source/tests__test_asset_briefing.py",
+      "bytes": 33328,
+      "sha256": "f69b0b37a7a1fea4e6435b4acc0d70b173221e77bf211a246d4911b832f93cb8"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "configured_native_response_completed": "PASS",
+    "input_source_projection": "PASS",
+    "observed_factual_grounding": "PASS",
+    "korean_and_citation_identity": "PASS",
+    "question_distinctness_and_investigation_utility": "FAIL",
+    "mechanical_output_acceptance": "FAIL",
+    "overall_requested_briefing_acceptance": "FAIL",
+    "draft_registration": "BLOCKED"
+  },
+  "identity": {
+    "proof_sha256": "a4f61c1ce1bd0d54ac2535a74809d9ab573aad109ea833009248c622bd959095",
+    "before_latency_ms": 414.2172000138089,
+    "after_latency_ms": 499.2424000520259,
+    "checks_per_observation": 9,
+    "file_checks_per_observation": 18,
+    "owner_observations_per_check": 2,
+    "method": "WIN32_TCP_PROCESS_BRACKET",
+    "additional_probes_by_reviewer": 0
+  },
+  "input_source_match": {
+    "asset_id": "patch-demo-web",
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "input_sha256": "560f5d779b2629b0be738c76e3668185a1f0bbe4a86c37c1522f193f7108e2d8",
+    "source_units": [
+      "A1:one retained patch state reference",
+      "A2:one OpenVEX document reference"
+    ],
+    "result_rows": [
+      "A1:one response case",
+      "A2:two product identity relationships"
+    ],
+    "a1_actual_values": [
+      "minimist",
+      "1.2.6",
+      "GHSA-xvch-5gv4-984h",
+      "CVE-2021-44906"
+    ],
+    "a2_product_digests": [
+      "72a8f5824b722a534a44e45dbff1afaa2bc986ab5ef2da6e841f1d918da6ddc6",
+      "79ad91fb1e87b8dd5112ced26726a507d8c868ad3293aca4c519861e4adba22d"
+    ],
+    "source_judgments_and_approval_supplied_to_model": false,
+    "soc_or_assessment_rows_supplied": false,
+    "source_projection_matches_actual_retained_source": true,
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "num_ctx": 8192
+  },
+  "factual_support": [
+    {
+      "field": "summary.text",
+      "result": "PASS",
+      "support": "A1 case/package/recorded version and GHSA/CVE identifiers match the source. A2 contains two distinct product digests linked to the stated CVE. The summary covers both actual result kinds and distinguishes products from a singular OpenVEX document."
+    },
+    {
+      "fields": [
+        "comparison_question.reason",
+        "evidence_question.reason"
+      ],
+      "result": "PASS",
+      "support": "Both reasons accurately describe supplied case/package identifiers versus supplied OpenVEX product/CVE identities; no unprovided VEX verdict criteria are asserted."
+    },
+    {
+      "fields": [
+        "summary.evidence_refs",
+        "comparison_question.evidence_refs",
+        "evidence_question.evidence_refs"
+      ],
+      "result": "PASS",
+      "support": "A1/A2 exist in the actual request and correspond to the described result types. This finding does not establish the utility of either question."
+    },
+    {
+      "field": "unknowns",
+      "result": "PASS",
+      "support": "SOC cases and vulnerability assessment results are explicitly absent in this selected model input. The output does not claim they are absent from the whole project."
+    }
+  ],
+  "utility_findings": [
+    {
+      "id": "V3-NEAR-DUPLICATE-QUESTIONS",
+      "result": "FAIL",
+      "fields": [
+        "comparison_question.question",
+        "evidence_question.question"
+      ],
+      "finding": "Both ask which record can compare or distinguish the same retained case and OpenVEX observations. The second supplies no separate missing-evidence objective and its reason repeats the first."
+    },
+    {
+      "id": "V3-GENERIC-RECORD-REQUEST",
+      "result": "FAIL",
+      "fields": [
+        "comparison_question.question",
+        "evidence_question.question"
+      ],
+      "finding": "The questions name the source types but do not identify a concrete record or independent verification gap. This is weak investigation utility, not a demonstrated false factual assertion."
+    }
+  ],
+  "mechanical_rejection": {
+    "result": "FAIL",
+    "generation_stage": "OUTPUT_GROUNDING",
+    "reason_code": "AI_ASSET_BRIEFING_PRESENT_OBSERVATION_OMITTED",
+    "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+    "model_executed": true,
+    "post_request_identity_verified": true,
+    "interpretation": "The strict literal observation anchor rejected the response. This preserved mechanical FAIL is distinct from independent factual grounding PASS: actual A1/A2 facts appear in summary/reasons even though the question sentences do not repeat literal IDs. It is not retrospective admission or permission to weaken unsupported-claim rejection."
+  },
+  "preserved_boundaries": {
+    "korean_free_text": true,
+    "one_openvex_document_not_two_documents": true,
+    "no_current_deployment_or_patch_completion_claim_observed": true,
+    "no_source_verdict_or_approval_rewrite_observed": true,
+    "no_commands_or_new_approval_requests_observed": true,
+    "no_cross_asset_join_observed": true
+  },
+  "execution_scope": {
+    "native_generate_requests_reviewed": 1,
+    "own_api_or_native_or_model_or_test_requests": 0,
+    "ui_post_status": 503,
+    "ui_status_basis": "ROOT_REPORTED_BROWSER_OBSERVATION",
+    "registered_draft_acceptance": false,
+    "cleanup_receipt_reviewed": false
+  },
+  "limitations": [
+    "Independent offline reading and JSON/source comparison only; no native identity probes, model requests, validator/test rerun, or code edits.",
+    "Factual grounding PASS applies to the assertions in this single actual V3 response and does not accept question utility or overall briefing quality.",
+    "The frozen V3 validator was not executed by this reviewer; actual mechanical failure is taken from its retained generation observation.",
+    "No UI POST body was reconstructed. Runtime cleanup is outside this review until its separate receipt is available.",
+    "Old EV-INTEL-003 FAIL and V2 semantic FAIL remain unchanged; this V3 mechanical and utility FAIL must also remain preserved."
+  ]
+}

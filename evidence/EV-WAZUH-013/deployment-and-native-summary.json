@@ -1,0 +1,60 @@
+{
+  "at": "2026-11-28T23:07:29.144845+00:00",
+  "scope": "C2_INDICATOR_SOURCE_AND_MANAGER_DEPLOYMENT_SYNTHETIC_SANDBOX_ONLY",
+  "result": "PASS",
+  "rules_bytes": 3329,
+  "rules_sha256": "b00f402eb89bb3f92fdd9bded947382449297164fcaefb0e7b53f023b2b7c746",
+  "manager_analysisd_pid_changed": true,
+  "container_id_image_ports_mounts_networks_started_at_unchanged": true,
+  "required_daemons_running": 10,
+  "active_agents": [
+    "001",
+    "002"
+  ],
+  "protected_file_hashes_and_modes_unchanged": true,
+  "allowed_client_keys_inode_changes": [
+    {
+      "file": "/var/ossec/etc/client.keys",
+      "before": "2112354",
+      "after": "565432"
+    }
+  ],
+  "synthetic_cases": [
+    {
+      "case": "c2-long-dns-indicator",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100104",
+      "level": 13,
+      "exit": 0
+    },
+    {
+      "case": "benign-pipeline-canary",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100120",
+      "level": 3,
+      "exit": 0
+    },
+    {
+      "case": "neutral-auth-volume",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100103",
+      "level": 8,
+      "exit": 0
+    },
+    {
+      "case": "benign-diagnostic",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100121",
+      "level": 3,
+      "exit": 0
+    }
+  ],
+  "same_c2_input_as_before": true,
+  "real_network_or_c2_activity_test": false,
+  "new_eve_agent_manager_indexer_dashboard_chain_verified": false,
+  "open_issues": [
+    "ACTUAL_C2_BEHAVIOR_AND_COMPROMISE_NOT_VERIFIED",
+    "AUTH_CORRELATION_WINDOW_KEYS_REDIS",
+    "OVERALL_RELEASE"
+  ]
+}

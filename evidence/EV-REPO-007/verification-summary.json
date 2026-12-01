@@ -1,0 +1,146 @@
+{
+  "result": "PASS",
+  "scope": "STATIC_REPOSITORY_RELEASE_PROFILE_CONTRACT_AND_LOCAL_TEST_EXECUTION_ONLY",
+  "execution_provenance": "RUNTIME",
+  "test_input_provenance": "SYNTHETIC",
+  "live_lab_tests_executed": 0,
+  "global_lab_gates": "BLOCKED",
+  "approved_profile": {
+    "hypervisor": "VMware Workstation Pro",
+    "platform_decision": "ADR-013",
+    "sensor_mode": "passive",
+    "monitor_has_l3": false,
+    "attacker_ip": "10.77.20.20",
+    "victim_ip": "10.77.30.20"
+  },
+  "decision": "AGENTS current-platform exception and approved ADR-013 supersede only the old Hyper-V platform requirement.",
+  "preserved_guards": [
+    "passive sensor",
+    "monitor no L3 with exact JSON boolean type",
+    "fixed attacker/victim addresses with exact JSON string type",
+    "artifact source/provenance/whole SHA/PCAP integrity",
+    "execution record fields and timestamps",
+    "all existing gate dependencies",
+    "missing registry/evidence remain BLOCKED"
+  ],
+  "implementation_scope": "Verifier AST differs only in APPROVED_PROFILE and the source-conflict reason; preexisting unrelated dirty changes preserved.",
+  "test_runs": [
+    {
+      "files": [
+        "tests/test_evidence_gates.py"
+      ],
+      "passed": 68,
+      "failed": 0,
+      "exit_code": 0,
+      "elapsed_seconds_reported_by_pytest": 1.78,
+      "command": ".venv/Scripts/python.exe -B -m pytest tests/test_evidence_gates.py -q --basetemp runtime/ops-validation-2026-11-24/recovery-release-platform-fix-20261124-01/pytest-tmp-01",
+      "artifact": "gate-contract-pytest-output.txt",
+      "capture_scope": "Bounded text returned by exec_command during this task, line endings normalized; not a new pytest execution or a raw process-byte capture.",
+      "execution_start_timestamp": "NOT RECORDED; not invented"
+    },
+    {
+      "files": [
+        "tests/test_docs_runtime_claims.py",
+        "tests/test_final_portfolio_reporting.py",
+        "tests/test_release_pcap_validation.py"
+      ],
+      "passed": 52,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "command": ".venv/Scripts/python.exe -B -m pytest tests/test_docs_runtime_claims.py tests/test_final_portfolio_reporting.py tests/test_release_pcap_validation.py -q --basetemp runtime/ops-validation-2026-11-24/recovery-release-platform-fix-20261124-01/pytest-tmp-02 --junitxml runtime/ops-validation-2026-11-24/recovery-release-platform-fix-20261124-01/direct-consumers-junit.xml",
+      "artifact": "direct-consumers-junit.xml",
+      "actual_junit_timestamp": "2026-11-24T23:40:07.950724+09:00",
+      "actual_junit_sha256": "075dac0782f3b731af31c723d8980fe1afb7f37ddfae034728c56ba5f61b1794"
+    }
+  ],
+  "total_targeted_passed": 120,
+  "coverage": [
+    "Exact current VMware Workstation Pro+ADR-013 accepted only when evidence declarations and hashes meet the existing offline contract.",
+    "Current profile alone with empty gates remains BLOCKED.",
+    "Historical Hyper-V, ambiguous VMware aliases, unknown platforms and missing/wrong ADR rejected.",
+    "Inline/IPS, L3, wrong addresses and malformed JSON value types rejected.",
+    "Integrity/provenance/dependency and offline-report claim boundaries retained."
+  ],
+  "default_registry_review": {
+    "status": "BLOCKED",
+    "gates": {
+      "GATE-HOST-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-NET-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-FW-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-MIRROR-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-SURI-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-DETECT-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-PCAP-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-SNORT-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-WAZUH-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-SIEM-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-ANALYSIS-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-TUNE-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-E2E-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      },
+      "GATE-PORTFOLIO-01": {
+        "status": "BLOCKED",
+        "reason": "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+      }
+    },
+    "reasons": [
+      "Runtime evidence registry not supplied; live validation is NOT VERIFIED"
+    ]
+  },
+  "repository_runtime_registry_created": false,
+  "temporary_fixture_scope": "Temporary pytest registries are synthetic unit-test fixtures under the ignored basetemp; none is adopted as collected Lab evidence.",
+  "working_tree_sha256": {
+    "scripts/verify_master_release_gate.py": "19a05668673ec7a0d5b7a8c5553adc4f1a403a9eae8ad3acdf172ba1d6572bef",
+    "tests/test_evidence_gates.py": "d7d2b4e73d4c5699da79dc216cdaf894d0166d51838dad2a9e9f1bd942a845a5",
+    "docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md": "e119f048345c29e71238b1deb8cb35ad8aab2506977c67e8afe3d068d09528ff",
+    "AGENTS.md": "87110a0dd1eeac8f08ea10b6aa48dd1e506a7cb60646d2acdaa64dae2c0a0118",
+    "docs/02-architecture/ADR-013-VMWARE-WORKSTATION-PLATFORM.md": "1c48e2bf9c02c585d67ffddba2a8e033f8a87ada053deb7aca8d66f731628149"
+  },
+  "git": {
+    "branch": "main",
+    "head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false,
+    "staged_or_pushed_by_task": false
+  },
+  "publication_utc": "2026-11-24T14:48:01.431344+00:00"
+}

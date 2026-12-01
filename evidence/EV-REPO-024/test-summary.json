@@ -1,0 +1,80 @@
+{
+  "result": "PASS",
+  "scope": "LOCAL_CONSTRUCTED_OR_MOCKED_TESTS_ONLY",
+  "groups": [
+    {
+      "scope": "LOCAL_SNORT_JOB_VERIFIER_AND_DRIVER",
+      "junit_entries": 46,
+      "junit": {
+        "path": "runtime/fresh-snort-case-2026-11-25/native-bundle-01.xml",
+        "bytes": 7480,
+        "sha256": "cbbf2f4a7cff1a42320137cb1d5c763b34e870baa3aeb6be82285f5167e5e65f"
+      }
+    },
+    {
+      "scope": "LOCAL_RETAINED_SOURCE_AND_API",
+      "junit_entries": 84,
+      "junit": {
+        "path": "runtime/fresh-snort-case-2026-11-25/retained-api-01.xml",
+        "bytes": 12865,
+        "sha256": "858299beab89d542b3153a6e2e473deea77008b80f723fdfd28ac28fd29e186e"
+      }
+    },
+    {
+      "scope": "LOCAL_JS_RENDERING_AND_CONSOLE_SHELL",
+      "junit_entries": 48,
+      "junit": {
+        "path": "runtime/fresh-snort-case-2026-11-25/shell-01.xml",
+        "bytes": 7933,
+        "sha256": "06b556f59ed0b49193b521ad437fed3e18493bdf3a9c8e991d1aae788c13f91e"
+      }
+    }
+  ],
+  "native_terminal_report": {
+    "passed": 41,
+    "subtests_passed": 5,
+    "junit_entries": 46
+  },
+  "api_terminal_report": {
+    "passed": 84,
+    "known_dependency_warnings": 1
+  },
+  "shell_terminal_report": {
+    "passed": 48,
+    "known_dependency_warnings": 1
+  },
+  "counts_are_not_project_runtime_gate_totals": true,
+  "sources": [
+    {
+      "path": "dashboard/retained_cases.py",
+      "bytes": 15408,
+      "sha256": "5a58ab2e2cc257bce4fa74648e666b23a7d63417d79dd34a1bcb45ae4b82d603"
+    },
+    {
+      "path": "dashboard/app.py",
+      "bytes": 71333,
+      "sha256": "b57447ba6bdaeab95d4cb2ba499b66d42ac9743aaee25027bb302b179ed05d97"
+    },
+    {
+      "path": "dashboard/static/console.js",
+      "bytes": 57478,
+      "sha256": "00d6c354312c719b422fbcbee06e249f8994537e987150bdb8e62f36f4e695e5"
+    },
+    {
+      "path": "tests/test_retained_cases.py",
+      "bytes": 15875,
+      "sha256": "4a2463c4aaeb2e80c13a7474256f9a897710eaf92e857f20b163b26110680c1e"
+    },
+    {
+      "path": "tests/test_retained_cases_api.py",
+      "bytes": 4568,
+      "sha256": "b62861410326c6b7d19c4cfb8c86c782a024501463d2dd5efe083a5e4ffe4915"
+    },
+    {
+      "path": "tests/test_retained_case_steps_shell.py",
+      "bytes": 3347,
+      "sha256": "f5e0bb8a529f48a6025a557982b523f46c28f9b3192638f24046f2036da463e8"
+    }
+  ],
+  "global_gates": "BLOCKED"
+}

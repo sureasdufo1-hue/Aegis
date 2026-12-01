@@ -1,0 +1,47 @@
+{
+  "schema": "SOC_RECON_NATIVE_SNORT_PLAN_V1",
+  "data_provenance": "RUNTIME",
+  "capture_acceptance_sha256": "3e1b3de44b989829b96a5ec52de5dc30931cf2095f9920558f1d74ada9450f13",
+  "suricata_eve_correlation_sha256": "6365cba841b2de852f8a394ef310e5b74533e8279775335c0b04df6673038a96",
+  "cases": [
+    {
+      "kind": "syn",
+      "tcp_count": 2,
+      "source_port_base": 45520,
+      "ip_id_base": 55520,
+      "icmp_id": 49620,
+      "marker": "534f432d4f50532d4e45472d30303031",
+      "name": "syn-negative",
+      "pcap_path": "/var/lib/soc-lab-recon/recon-ops-syn-neg-20261124-01/capture.pcap",
+      "pcap_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+      "expected_primary_probe_count": 2,
+      "expected_alert_count": 0
+    },
+    {
+      "kind": "syn",
+      "tcp_count": 3,
+      "source_port_base": 45530,
+      "ip_id_base": 55530,
+      "icmp_id": 49621,
+      "marker": "534f432d4f50532d504f532d30303031",
+      "name": "syn-positive",
+      "pcap_path": "/var/lib/soc-lab-recon/recon-ops-syn-pos-20261124-01/capture.pcap",
+      "pcap_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+      "expected_primary_probe_count": 3,
+      "expected_alert_count": 1
+    },
+    {
+      "kind": "icmp",
+      "tcp_count": 3,
+      "source_port_base": 45540,
+      "ip_id_base": 55540,
+      "icmp_id": 49622,
+      "marker": "534f432d4f50532d4449412d30303031",
+      "name": "diagnostic",
+      "pcap_path": "/var/lib/soc-lab-recon/recon-ops-diag-20261124-01/capture.pcap",
+      "pcap_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+      "expected_primary_probe_count": 3,
+      "expected_alert_count": 3
+    }
+  ]
+}

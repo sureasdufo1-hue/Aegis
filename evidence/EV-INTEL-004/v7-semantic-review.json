@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V7-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-27T01:07:39.757406+00:00",
+  "scope": "ONE_ACTUAL_V7_SOURCE_SELECTION_AND_GENERATED_QUESTIONS_RESPONSE",
+  "artifacts": {
+    "request": {
+      "relative_path": "model-session-20261127-005850-e5971e02/native-request-001.private.json",
+      "sha256": "64251c60532d2c19889dea06073076deab4e708be4271a33f9a0026e60b18784"
+    },
+    "response": {
+      "relative_path": "model-session-20261127-005850-e5971e02/native-response-001.private.json",
+      "sha256": "60241930fb88a0eea4e62d4c74583c735ba2b74710907bf423d1dbf85f01100b"
+    },
+    "source": {
+      "relative_path": "preview-run-20261127-005845-42e1042c/actual-patch-demo-web-measured-01.private.json",
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "generation": {
+      "relative_path": "preview-run-20261127-005845-42e1042c/generation-observation-001.private.json",
+      "sha256": "b83a3a022b0be624c1054aa891e321ee2d10421f20b1c542f9de90e03dc511e6"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261127-005845-42e1042c/identity-observation-001.private.json",
+      "sha256": "6cc59bbcf755ca7ba65562c7d74d5623454d6502a04a534fd5bdc636ae4a8e19"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261127-005845-42e1042c/identity-observation-002.private.json",
+      "sha256": "ccfbc6aa047ef93fab982c2e530fa5b793eae0b51aacf5447555a08823884de1"
+    },
+    "v7_engine": {
+      "relative_path": "v7-source/analyzer__ai__asset_briefing.py",
+      "sha256": "3defb8d929d0b3a80117436fa725995a8a8602c2135cb88da52959d652ddc050"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "native_completion_and_mechanical_generation": "PASS",
+    "exact_source_choice_membership": "PASS",
+    "selected_facts_scope_and_counts": "PASS",
+    "selection_mode_disclosure_in_native_contract_and_metadata": "PASS",
+    "korean_and_actual_citations": "PASS",
+    "generated_question_semantics_and_usefulness": "FAIL",
+    "overall_briefing_content_acceptance": "FAIL"
+  },
+  "identity": {
+    "proof_sha256": "14c3a9ddf4588709929c9281fefc95eb53f9ced483286483be5b5b4ab1a38c38",
+    "before_ms": 258.7995999492705,
+    "after_ms": 342.587000108324,
+    "checks_each": 9,
+    "file_checks_each": 18,
+    "owner_observations_each": 2
+  },
+  "selection_contract": {
+    "generation_mode": "SOURCE_FACT_SCOPE_SELECTION_AND_GENERATED_READ_ONLY_QUESTIONS",
+    "summary_mode": "SOURCE_FACT_SELECTION",
+    "reason_mode": "SOURCE_SCOPE_SELECTION",
+    "unknowns_mode": "SOURCE_SCOPE_SELECTION",
+    "questions_mode": "GENERATED_READ_ONLY_QUESTIONS",
+    "source_choices_sha256": "4dd4db86bcef39c57a02f11b0bc09f3299f3cb1d0cf34da357dfe3c45fac8324",
+    "selected_choice_ids": {
+      "summary": "S1",
+      "comparison_reason": "C2",
+      "evidence_reason": "E1",
+      "unknowns": [
+        "U1",
+        "U2"
+      ]
+    },
+    "exact_emitted_text_membership_independently_compared": true,
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "input_sha256": "77272cd40306de80b245606afe4a21ca24e251cd869ff95d560bdcde03969bb1",
+    "free_generated_fields_only": [
+      "comparison_question.question",
+      "evidence_question.question"
+    ],
+    "free_summary_generation_quality_claimed": false
+  },
+  "findings": [
+    {
+      "id": "V7-SELECTED-FACTS",
+      "result": "PASS",
+      "fields": [
+        "summary.text",
+        "comparison_question.reason",
+        "evidence_question.reason",
+        "unknowns"
+      ],
+      "finding": "The emitted text exactly matches S1/C2/E1/U1/U2 from the actual native request. One retained minimist1.2.6 case, two product observation rows and one unique supplied CVE identifier match the actual source. Missing SOC/assessment is scoped to the model excerpt; current runtime remains unknown. These are selected source statements, not independently authored factual prose."
+    },
+    {
+      "id": "V7-CURRENT-QUESTION-UNCLEAR",
+      "result": "FAIL",
+      "field": "evidence_question.question",
+      "excerpt": "현재 배포 버전이나 관측 시각은 이 보존 발췌의 사실로 확정할 수 없는 기록은 어디에 있나요?",
+      "finding": "The topic/relative-clause construction asks where a record that cannot be established as a fact of this historical excerpt is, rather than asking for a clearly identified current version/time observation record. It reuses a scope-limit sentence as an awkward noun modifier. The analyst cannot identify a concrete verification objective without rewriting the question."
+    },
+    {
+      "id": "V7-LINKAGE-QUESTION-WEAK",
+      "result": "FAIL",
+      "field": "comparison_question.question",
+      "excerpt": "인용한 발췌의 관측 필드를 구분해 기록 관계를 대조하는 기록은 어디에 있나요?",
+      "finding": "The question refers generically to a record for comparing record relationships. It does not clarify the package/version-to-product/reference linkage or a concrete record that would resolve it; it largely restates the supplied scope explanation."
+    },
+    {
+      "id": "V7-FORMAL-VS-SEMANTIC",
+      "result": "PASS",
+      "finding": "Both generated strings have one interrogative ending and valid A1/A2 references. They contain no explicit command, new deployment/affectedness verdict, patch approval or mandatory PCAP prerequisite. These boundary successes do not establish question utility."
+    }
+  ],
+  "registration_observation": {
+    "mechanical_result": "PASS",
+    "ui_http_status": 200,
+    "ui_status_basis": "ROOT_REPORTED_BROWSER_OBSERVATION",
+    "content_acceptance": "FAIL",
+    "own_api_native_model_test_requests": 0
+  },
+  "limits": [
+    "Independent offline reading, exact choice membership comparison and source comparison only; no validator/model/API/native rerun or code edits.",
+    "This one-case factual PASS is for source-selected statements under the disclosed V7 contract. It is not evidence of free generated summary quality.",
+    "The original native questions must remain unchanged; any later analyst correction or further contract revision must be separate.",
+    "Prior EV-INTEL-003 and V2-V6 failures remain unchanged, and this V7 content FAIL must remain preserved."
+  ]
+}

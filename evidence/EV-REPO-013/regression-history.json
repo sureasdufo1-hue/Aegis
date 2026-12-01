@@ -1,0 +1,829 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "Actual JUnit testsuite/testcase selected attributes and verbatim failure text",
+  "selected": {
+    "before": {
+      "source_sha256": "d70df734829f77ce2279c8400055b7abf336cb9f5c826355e04ce6b1b40e3ca1",
+      "suite_attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "36",
+        "skipped": "0",
+        "tests": "38",
+        "time": "1.147",
+        "timestamp": "2026-11-25T03:58:27.937280+09:00",
+        "hostname": "DESKTOP-QIFELML"
+      },
+      "cases": [
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_engine_rejects_unknown_keys_before_reading_any_original[extra0]",
+            "time": "0.005"
+          },
+          "failure_attributes": {
+            "message": "AssertionError: Unsupported query must be rejected before original access"
+          },
+          "failure_text_verbatim_selected": "tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/pcap-carver-runtime-review-20261125-01/fix-01/pytest-before-temp/test_engine_rejects_unknown_ke0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object ",
+          "full_failure_text_characters": 1755,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_engine_rejects_unknown_keys_before_reading_any_original[extra1]",
+            "time": "0.004"
+          },
+          "failure_attributes": {
+            "message": "AssertionError: Unsupported query must be rejected before original access"
+          },
+          "failure_text_verbatim_selected": "tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/pcap-carver-runtime-review-20261125-01/fix-01/pytest-before-temp/test_engine_rejects_unknown_ke1')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object ",
+          "full_failure_text_characters": 1753,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_engine_rejects_unknown_keys_before_reading_any_original[extra2]",
+            "time": "0.003"
+          },
+          "failure_attributes": {
+            "message": "AssertionError: Unsupported query must be rejected before original access"
+          },
+          "failure_text_verbatim_selected": "tmp_path = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/pcap-carver-runtime-review-20261125-01/fix-01/pytest-before-temp/test_engine_rejects_unknown_ke2')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object ",
+          "full_failure_text_characters": 1747,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_rejects_unknown_fields[extra0]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE5B7100>)\nextra = {'start_time': '2000-01-01T00:00:00Z'}\n\n    @pytest.mark.parametrize('extra', [\n        {'start_time': '2000-01-01T00:00:00Z'}, {'e",
+          "full_failure_text_characters": 630,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_rejects_unknown_fields[extra1]",
+            "time": "0.016"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE5B7740>)\nextra = {'end_time': '2000-01-01T00:00:00Z'}\n\n    @pytest.mark.parametrize('extra', [\n        {'start_time': '2000-01-01T00:00:00Z'}, {'end",
+          "full_failure_text_characters": 628,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_rejects_unknown_fields[extra2]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE5F4360>)\nextra = {'unexpected_filter': 'value'}\n\n    @pytest.mark.parametrize('extra', [\n        {'start_time': '2000-01-01T00:00:00Z'}, {'end_time'",
+          "full_failure_text_characters": 622,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_retains_existing_engine_port_and_proto_aliases",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "AssertionError: assert {'filename': ...ional': False} == {'filename': ...ional': False}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 2 more items:\n  {'port': '22', 'proto': 6}\n  Use -v to get more diff"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE621E40>)\n\n    def test_api_model_retains_existing_engine_port_and_proto_aliases(request_boundary):\n        Request, _ = request_boundary\n        mod",
+          "full_failure_text_characters": 778,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-src_port]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE622160>)\nfield = 'src_port', value = True\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', ",
+          "full_failure_text_characters": 650,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-dest_port]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6227A0>)\nfield = 'dest_port', value = True\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto',",
+          "full_failure_text_characters": 651,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-dst_port]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE622CA0>)\nfield = 'dst_port', value = True\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', ",
+          "full_failure_text_characters": 650,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-port]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE623240>)\nfield = 'port', value = True\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'sid",
+          "full_failure_text_characters": 646,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-protocol]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE623740>)\nfield = 'protocol', value = True\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', ",
+          "full_failure_text_characters": 650,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-proto]",
+            "time": "0.016"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE623BA0>)\nfield = 'proto', value = True\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'si",
+          "full_failure_text_characters": 647,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-sid]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE623CE0>)\nfield = 'sid', value = True\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'sid'",
+          "full_failure_text_characters": 645,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-src_port]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE623380>)\nfield = 'src_port', value = False\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto',",
+          "full_failure_text_characters": 651,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-dest_port]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F0B80>)\nfield = 'dest_port', value = False\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto'",
+          "full_failure_text_characters": 652,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-dst_port]",
+            "time": "0.020"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE623380>)\nfield = 'dst_port', value = False\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto',",
+          "full_failure_text_characters": 651,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-port]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE5B7740>)\nfield = 'port', value = False\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'si",
+          "full_failure_text_characters": 647,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-protocol]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F0CC0>)\nfield = 'protocol', value = False\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto',",
+          "full_failure_text_characters": 651,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-proto]",
+            "time": "0.017"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F1260>)\nfield = 'proto', value = False\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 's",
+          "full_failure_text_characters": 648,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-sid]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F1A80>)\nfield = 'sid', value = False\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'sid",
+          "full_failure_text_characters": 646,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-src_port]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F20C0>)\nfield = 'src_port', value = 22.0\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', ",
+          "full_failure_text_characters": 650,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-dest_port]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F2700>)\nfield = 'dest_port', value = 22.0\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto',",
+          "full_failure_text_characters": 651,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-dst_port]",
+            "time": "0.016"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F2CA0>)\nfield = 'dst_port', value = 22.0\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', ",
+          "full_failure_text_characters": 650,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-port]",
+            "time": "0.017"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F32E0>)\nfield = 'port', value = 22.0\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'sid",
+          "full_failure_text_characters": 646,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-protocol]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F37E0>)\nfield = 'protocol', value = 22.0\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', ",
+          "full_failure_text_characters": 650,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-proto]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F3D80>)\nfield = 'proto', value = 22.0\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'si",
+          "full_failure_text_characters": 647,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-sid]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F3EC0>)\nfield = 'sid', value = 22.0\n\n    @pytest.mark.parametrize('field', ['src_port', 'dest_port', 'dst_port', 'port', 'protocol', 'proto', 'sid'",
+          "full_failure_text_characters": 645,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[0]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F3EC0>)\nvalue = 0\n\n    @pytest.mark.parametrize('value', [0, 1, 'true', 'false'])\n    def test_api_bidirectional_requires_an_actual_boolean(request",
+          "full_failure_text_characters": 495,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[1]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F0B80>)\nvalue = 1\n\n    @pytest.mark.parametrize('value', [0, 1, 'true', 'false'])\n    def test_api_bidirectional_requires_an_actual_boolean(request",
+          "full_failure_text_characters": 495,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[true]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE5F4040>)\nvalue = 'true'\n\n    @pytest.mark.parametrize('value', [0, 1, 'true', 'false'])\n    def test_api_bidirectional_requires_an_actual_boolean(re",
+          "full_failure_text_characters": 500,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[false]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE ValidationError"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6F1A80>)\nvalue = 'false'\n\n    @pytest.mark.parametrize('value', [0, 1, 'true', 'false'])\n    def test_api_bidirectional_requires_an_actual_boolean(r",
+          "full_failure_text_characters": 501,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_retained_alias_conflicts_still_reach_existing_handler_400[query0]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE HTTPException"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6D0A40>)\nquery = {'dest_port': 22, 'port': 80}\n\n    @pytest.mark.parametrize('query', [\n        {'dest_port': 22, 'port': 80},\n        {'dst_port': ",
+          "full_failure_text_characters": 638,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_retained_alias_conflicts_still_reach_existing_handler_400[query1]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE HTTPException"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6D1080>)\nquery = {'dst_port': '22', 'port': '80'}\n\n    @pytest.mark.parametrize('query', [\n        {'dest_port': 22, 'port': 80},\n        {'dst_port",
+          "full_failure_text_characters": 641,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_retained_alias_conflicts_still_reach_existing_handler_400[query2]",
+            "time": "0.021"
+          },
+          "failure_attributes": {
+            "message": "Failed: DID NOT RAISE HTTPException"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6D1580>)\nquery = {'protocol': 'TCP', 'proto': 'UDP'}\n\n    @pytest.mark.parametrize('query', [\n        {'dest_port': 22, 'port': 80},\n        {'dst_p",
+          "full_failure_text_characters": 644,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_valid_declared_integer_string_and_boolean_types_remain_unchanged[query0]",
+            "time": "0.023"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_valid_declared_integer_string_and_boolean_types_remain_unchanged[query1]",
+            "time": "0.020"
+          },
+          "failure_attributes": {
+            "message": "KeyError: 'port'"
+          },
+          "failure_text_verbatim_selected": "request_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000020CCE6D1B20>)\nquery = {'port': '22', 'proto': 6, 'bidirectional': True}\n\n    @pytest.mark.parametrize('query', [\n        {'src_port': 22, 'dest_port': '8",
+          "full_failure_text_characters": 1200,
+          "selected_text_is_full": false
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_valid_declared_integer_string_and_boolean_types_remain_unchanged[query2]",
+            "time": "0.020"
+          }
+        }
+      ]
+    },
+    "intermediate_harness": {
+      "source_sha256": "552e50255742d7b2526e6318e798d1fb7159f678f5e6efc94b7c3cca4c8f015c",
+      "suite_attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "3",
+        "skipped": "0",
+        "tests": "38",
+        "time": "1.117",
+        "timestamp": "2026-11-25T04:00:14.554591+09:00",
+        "hostname": "DESKTOP-QIFELML"
+      },
+      "cases": [
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_engine_rejects_unknown_keys_before_reading_any_original[extra0]",
+            "time": "0.006"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_engine_rejects_unknown_keys_before_reading_any_original[extra1]",
+            "time": "0.018"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_engine_rejects_unknown_keys_before_reading_any_original[extra2]",
+            "time": "0.003"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_rejects_unknown_fields[extra0]",
+            "time": "0.035"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_rejects_unknown_fields[extra1]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_rejects_unknown_fields[extra2]",
+            "time": "0.015"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_retains_existing_engine_port_and_proto_aliases",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-src_port]",
+            "time": "0.025"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-dest_port]",
+            "time": "0.017"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-dst_port]",
+            "time": "0.015"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-port]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-protocol]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-proto]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[True-sid]",
+            "time": "0.015"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-src_port]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-dest_port]",
+            "time": "0.023"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-dst_port]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-port]",
+            "time": "0.015"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-protocol]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-proto]",
+            "time": "0.017"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[False-sid]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-src_port]",
+            "time": "0.015"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-dest_port]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-dst_port]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-port]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-protocol]",
+            "time": "0.017"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-proto]",
+            "time": "0.015"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_model_does_not_coerce_boolean_or_float_to_integer_filter[22.0-sid]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[0]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[1]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[true]",
+            "time": "0.016"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_api_bidirectional_requires_an_actual_boolean[false]",
+            "time": "0.014"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_retained_alias_conflicts_still_reach_existing_handler_400[query0]",
+            "time": "0.014"
+          },
+          "failure_attributes": {
+            "message": "NameError: name 'PcapIntegrityError' is not defined"
+          },
+          "failure_text_verbatim_selected": "req = PcapCarveRequest(filename=None, scenario=None, query=None, signature=None, sid=None, src_ip=None, src_port=None, dest_ip=None, dest_port=22, dst_ip=None, dst_port=None, port=80, protocol=None, proto=None, bidirectional=False)\n\n    def carve_pcap_session(req: PcapCarveRequest):\n        \"\"\"Carve session packet evidence based on 5-Tuple, signature, or scenario.\"\"\"\n        try:\n>           return pcap_carver_engine.carve_by_query(req.model_dump(exclude_none=True))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ndashboard\\app.py:441: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ndashboard\\pcap_carver.py:359: in carve_by_query\n    filters = self._filters(query)\n              ^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nquery = {'dest_port': 22, 'port': 80, 'bidirectional': False}\n\n    @staticmethod\n    def _filters(query: dict[str, Any]) -> dict[str, Any]:\n        filters = {}\n        aliases = {\"src_ip\": (\"src_ip\",), \"dst_ip\": (\"dest_ip\", \"dst_ip\"),\n                   \"src_port\": (\"src_port\",), \"dst_port\": (\"dest_port\", \"dst_port\", \"port\"),\n                   \"transport_protocol\": (\"protocol\", \"proto\")}\n        for name, keys in aliases.items():\n            values = [query[key] for key in keys if query.get(key) not in (None, \"\")]\n            if not values:\n                continue\n            normalized = []\n            for value in values:\n                if name.endswith(\"ip\"):\n                    try:\n                        value = str(ipaddress.ip_address(value))\n                    except ValueError as exc:\n                        raise ValueError(f\"Invalid {name} address.\") from exc\n                elif name.endswith(\"port\"):\n                    if isinstance(value, bool) or not re.fullmatch(r\"\\d{1,5}\", str(value)):\n                        raise ValueError(f\"Invalid {name}; use an integer from 0 to 65535.\")\n                    value = int(value)\n                    if value > 65535:\n                        raise ValueError(f\"Invalid {name}; use an integer from 0 to 65535.\")\n                else:\n                    protocol = str(value).upper()\n                    value = {\"6\": \"TCP\", \"17\": \"UDP\", \"1\": \"ICMP\", \"58\": \"ICMPV6\",\n                             \"HTTP\": \"TCP\", \"HTTPS\": \"TCP\", \"SSH\": \"TCP\", \"DNS\": \"UDP\"}.get(protocol, protocol)\n                    if value not in (\"TCP\", \"UDP\", \"ICMP\", \"ICMPV6\"):\n                        raise ValueError(\"Unsupported transport protocol.\")\n                normalized.append(value)\n            if len(set(normalized)) != 1:\n>               raise ValueError(f\"Conflicting aliases for {name}.\")\nE               ValueError: Conflicting aliases for dst_port.\n\ndashboard\\pcap_carver.py:327: ValueError\n\nDuring handling of the above exception, another exception occurred:\n\nrequest_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000021092C6DA80>)\nquery = {'dest_port': 22, 'port': 80}\n\n    @pytest.mark.parametrize('query', [\n        {'dest_port': 22, 'port': 80},\n        {'dst_port': '22', 'port': '80'},\n        {'protocol': 'TCP', 'proto': 'UDP'},\n    ])\n    def test_retained_alias_conflicts_still_reach_existing_handler_400(request_boundary, query):\n        Request, handler = request_boundary\n        with pytest.raises(HTTPException) as caught:\n>           handler(Request(**query))\n\ntests\\test_pcap_query_boundary.py:89: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreq = PcapCarveRequest(filename=None, scenario=None, query=None, signature=None, sid=None, src_ip=None, src_port=None, dest_ip=None, dest_port=22, dst_ip=None, dst_port=None, port=80, protocol=None, proto=None, bidirectional=False)\n\n    def carve_pcap_session(req: PcapCarveRequest):\n        \"\"\"Carve session packet evidence based on 5-Tuple, signature, or scenario.\"\"\"\n        try:\n            return pcap_carver_engine.carve_by_query(req.model_dump(exclude_none=True))\n        except FileNotFoundError as e:\n            raise HTTPException(status_code=404, detail=str(e))\n>       except PcapIntegrityError as e:\n               ^^^^^^^^^^^^^^^^^^\nE       NameError: name 'PcapIntegrityError' is not defined\n\ndashboard\\app.py:444: NameError",
+          "full_failure_text_characters": 4295,
+          "selected_text_is_full": true
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_retained_alias_conflicts_still_reach_existing_handler_400[query1]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "NameError: name 'PcapIntegrityError' is not defined"
+          },
+          "failure_text_verbatim_selected": "req = PcapCarveRequest(filename=None, scenario=None, query=None, signature=None, sid=None, src_ip=None, src_port=None, dest_ip=None, dest_port=None, dst_ip=None, dst_port='22', port='80', protocol=None, proto=None, bidirectional=False)\n\n    def carve_pcap_session(req: PcapCarveRequest):\n        \"\"\"Carve session packet evidence based on 5-Tuple, signature, or scenario.\"\"\"\n        try:\n>           return pcap_carver_engine.carve_by_query(req.model_dump(exclude_none=True))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ndashboard\\app.py:441: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ndashboard\\pcap_carver.py:359: in carve_by_query\n    filters = self._filters(query)\n              ^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nquery = {'dst_port': '22', 'port': '80', 'bidirectional': False}\n\n    @staticmethod\n    def _filters(query: dict[str, Any]) -> dict[str, Any]:\n        filters = {}\n        aliases = {\"src_ip\": (\"src_ip\",), \"dst_ip\": (\"dest_ip\", \"dst_ip\"),\n                   \"src_port\": (\"src_port\",), \"dst_port\": (\"dest_port\", \"dst_port\", \"port\"),\n                   \"transport_protocol\": (\"protocol\", \"proto\")}\n        for name, keys in aliases.items():\n            values = [query[key] for key in keys if query.get(key) not in (None, \"\")]\n            if not values:\n                continue\n            normalized = []\n            for value in values:\n                if name.endswith(\"ip\"):\n                    try:\n                        value = str(ipaddress.ip_address(value))\n                    except ValueError as exc:\n                        raise ValueError(f\"Invalid {name} address.\") from exc\n                elif name.endswith(\"port\"):\n                    if isinstance(value, bool) or not re.fullmatch(r\"\\d{1,5}\", str(value)):\n                        raise ValueError(f\"Invalid {name}; use an integer from 0 to 65535.\")\n                    value = int(value)\n                    if value > 65535:\n                        raise ValueError(f\"Invalid {name}; use an integer from 0 to 65535.\")\n                else:\n                    protocol = str(value).upper()\n                    value = {\"6\": \"TCP\", \"17\": \"UDP\", \"1\": \"ICMP\", \"58\": \"ICMPV6\",\n                             \"HTTP\": \"TCP\", \"HTTPS\": \"TCP\", \"SSH\": \"TCP\", \"DNS\": \"UDP\"}.get(protocol, protocol)\n                    if value not in (\"TCP\", \"UDP\", \"ICMP\", \"ICMPV6\"):\n                        raise ValueError(\"Unsupported transport protocol.\")\n                normalized.append(value)\n            if len(set(normalized)) != 1:\n>               raise ValueError(f\"Conflicting aliases for {name}.\")\nE               ValueError: Conflicting aliases for dst_port.\n\ndashboard\\pcap_carver.py:327: ValueError\n\nDuring handling of the above exception, another exception occurred:\n\nrequest_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000021092D4B4C0>)\nquery = {'dst_port': '22', 'port': '80'}\n\n    @pytest.mark.parametrize('query', [\n        {'dest_port': 22, 'port': 80},\n        {'dst_port': '22', 'port': '80'},\n        {'protocol': 'TCP', 'proto': 'UDP'},\n    ])\n    def test_retained_alias_conflicts_still_reach_existing_handler_400(request_boundary, query):\n        Request, handler = request_boundary\n        with pytest.raises(HTTPException) as caught:\n>           handler(Request(**query))\n\ntests\\test_pcap_query_boundary.py:89: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreq = PcapCarveRequest(filename=None, scenario=None, query=None, signature=None, sid=None, src_ip=None, src_port=None, dest_ip=None, dest_port=None, dst_ip=None, dst_port='22', port='80', protocol=None, proto=None, bidirectional=False)\n\n    def carve_pcap_session(req: PcapCarveRequest):\n        \"\"\"Carve session packet evidence based on 5-Tuple, signature, or scenario.\"\"\"\n        try:\n            return pcap_carver_engine.carve_by_query(req.model_dump(exclude_none=True))\n        except FileNotFoundError as e:\n            raise HTTPException(status_code=404, detail=str(e))\n>       except PcapIntegrityError as e:\n               ^^^^^^^^^^^^^^^^^^\nE       NameError: name 'PcapIntegrityError' is not defined\n\ndashboard\\app.py:444: NameError",
+          "full_failure_text_characters": 4309,
+          "selected_text_is_full": true
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_retained_alias_conflicts_still_reach_existing_handler_400[query2]",
+            "time": "0.015"
+          },
+          "failure_attributes": {
+            "message": "NameError: name 'PcapIntegrityError' is not defined"
+          },
+          "failure_text_verbatim_selected": "req = PcapCarveRequest(filename=None, scenario=None, query=None, signature=None, sid=None, src_ip=None, src_port=None, dest_ip=None, dest_port=None, dst_ip=None, dst_port=None, port=None, protocol='TCP', proto='UDP', bidirectional=False)\n\n    def carve_pcap_session(req: PcapCarveRequest):\n        \"\"\"Carve session packet evidence based on 5-Tuple, signature, or scenario.\"\"\"\n        try:\n>           return pcap_carver_engine.carve_by_query(req.model_dump(exclude_none=True))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ndashboard\\app.py:441: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ndashboard\\pcap_carver.py:359: in carve_by_query\n    filters = self._filters(query)\n              ^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nquery = {'protocol': 'TCP', 'proto': 'UDP', 'bidirectional': False}\n\n    @staticmethod\n    def _filters(query: dict[str, Any]) -> dict[str, Any]:\n        filters = {}\n        aliases = {\"src_ip\": (\"src_ip\",), \"dst_ip\": (\"dest_ip\", \"dst_ip\"),\n                   \"src_port\": (\"src_port\",), \"dst_port\": (\"dest_port\", \"dst_port\", \"port\"),\n                   \"transport_protocol\": (\"protocol\", \"proto\")}\n        for name, keys in aliases.items():\n            values = [query[key] for key in keys if query.get(key) not in (None, \"\")]\n            if not values:\n                continue\n            normalized = []\n            for value in values:\n                if name.endswith(\"ip\"):\n                    try:\n                        value = str(ipaddress.ip_address(value))\n                    except ValueError as exc:\n                        raise ValueError(f\"Invalid {name} address.\") from exc\n                elif name.endswith(\"port\"):\n                    if isinstance(value, bool) or not re.fullmatch(r\"\\d{1,5}\", str(value)):\n                        raise ValueError(f\"Invalid {name}; use an integer from 0 to 65535.\")\n                    value = int(value)\n                    if value > 65535:\n                        raise ValueError(f\"Invalid {name}; use an integer from 0 to 65535.\")\n                else:\n                    protocol = str(value).upper()\n                    value = {\"6\": \"TCP\", \"17\": \"UDP\", \"1\": \"ICMP\", \"58\": \"ICMPV6\",\n                             \"HTTP\": \"TCP\", \"HTTPS\": \"TCP\", \"SSH\": \"TCP\", \"DNS\": \"UDP\"}.get(protocol, protocol)\n                    if value not in (\"TCP\", \"UDP\", \"ICMP\", \"ICMPV6\"):\n                        raise ValueError(\"Unsupported transport protocol.\")\n                normalized.append(value)\n            if len(set(normalized)) != 1:\n>               raise ValueError(f\"Conflicting aliases for {name}.\")\nE               ValueError: Conflicting aliases for transport_protocol.\n\ndashboard\\pcap_carver.py:327: ValueError\n\nDuring handling of the above exception, another exception occurred:\n\nrequest_boundary = (<class 'PcapCarveRequest'>, <function carve_pcap_session at 0x0000021092D4BBA0>)\nquery = {'protocol': 'TCP', 'proto': 'UDP'}\n\n    @pytest.mark.parametrize('query', [\n        {'dest_port': 22, 'port': 80},\n        {'dst_port': '22', 'port': '80'},\n        {'protocol': 'TCP', 'proto': 'UDP'},\n    ])\n    def test_retained_alias_conflicts_still_reach_existing_handler_400(request_boundary, query):\n        Request, handler = request_boundary\n        with pytest.raises(HTTPException) as caught:\n>           handler(Request(**query))\n\ntests\\test_pcap_query_boundary.py:89: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreq = PcapCarveRequest(filename=None, scenario=None, query=None, signature=None, sid=None, src_ip=None, src_port=None, dest_ip=None, dest_port=None, dst_ip=None, dst_port=None, port=None, protocol='TCP', proto='UDP', bidirectional=False)\n\n    def carve_pcap_session(req: PcapCarveRequest):\n        \"\"\"Carve session packet evidence based on 5-Tuple, signature, or scenario.\"\"\"\n        try:\n            return pcap_carver_engine.carve_by_query(req.model_dump(exclude_none=True))\n        except FileNotFoundError as e:\n            raise HTTPException(status_code=404, detail=str(e))\n>       except PcapIntegrityError as e:\n               ^^^^^^^^^^^^^^^^^^\nE       NameError: name 'PcapIntegrityError' is not defined\n\ndashboard\\app.py:444: NameError",
+          "full_failure_text_characters": 4329,
+          "selected_text_is_full": true
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_valid_declared_integer_string_and_boolean_types_remain_unchanged[query0]",
+            "time": "0.016"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_valid_declared_integer_string_and_boolean_types_remain_unchanged[query1]",
+            "time": "0.015"
+          }
+        },
+        {
+          "attributes": {
+            "classname": "tests.test_pcap_query_boundary",
+            "name": "test_valid_declared_integer_string_and_boolean_types_remain_unchanged[query2]",
+            "time": "0.015"
+          }
+        }
+      ]
+    },
+    "final_dedicated_summary": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "38",
+      "time": "0.939",
+      "timestamp": "2026-11-25T04:00:46.116586+09:00",
+      "hostname": "DESKTOP-QIFELML"
+    },
+    "existing_direct_summary": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "70",
+      "time": "0.846",
+      "timestamp": "2026-11-25T04:01:14.455665+09:00",
+      "hostname": "DESKTOP-QIFELML"
+    }
+  },
+  "result": "PASS",
+  "scope": "HISTORICAL_FAILURE_PRESERVATION_AND_FINAL_LOCAL_REGRESSION_ACCEPTANCE_ONLY",
+  "fixture_data_provenance": "SYNTHETIC",
+  "execution": "Actual local pytest execution; not live Lab capture generation",
+  "final_distinct_tests": 108,
+  "intermediate_failure": "Missing PcapIntegrityError in the AST test fixture namespace; actual raw NameErrors preserved",
+  "counts_not_cumulative": "No before/middle results added to final 38+70 distinct checks"
+}

@@ -1,0 +1,89 @@
+<!-- ===================================================================== -->
+<!-- Wazuh 4.14.7 Custom Rules for Suricata 8.0.6 EVE JSON Integration     -->
+<!-- Reference: SOC Detection & Monitoring Lab LLD v1.0 (Phase 19)        -->
+<!-- ===================================================================== -->
+
+<group name="suricata,ids,soc_correlation,">
+  <!-- Parent rule for all Suricata EVE alerts (hooks into default 86601) -->
+  <rule id="100100" level="3">
+    <if_sid>86601</if_sid>
+    <description>Suricata: Security Alert Detected [$(alert.signature)]</description>
+  </rule>
+
+  <!-- Exact benign validation SID; no attack classification or ATT&CK mapping. -->
+  <rule id="100120" level="3">
+    <if_sid>100100</if_sid>
+    <field name="alert.signature_id" type="pcre2">^9039001$</field>
+    <description>SOC-LAB: Benign Suricata pipeline validation [$(alert.signature)]</description>
+    <group>soc_lab_validation,</group>
+  </rule>
+
+  <!-- Reconnaissance & Scans -->
+  <rule id="100101" level="6">
+    <if_sid>86601,100100</if_sid>
+    <field name="alert.signature_id">^9000</field>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <description>SOC-RECON: Network Scanning &amp; Reconnaissance Detected [$(alert.signature)] from $(src_ip)</description>
+  </rule>
+
+  <!-- Web Application Attacks (SQLi, XSS, Path Traversal, Log4j) -->
+  <rule id="100102" level="10">
+    <if_sid>86601,100100</if_sid>
+    <field name="alert.signature_id">^9010</field>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <description>SOC-WEB: Web Application Attack Exploitation Attempt [$(alert.signature)] targeting $(dest_ip):$(dest_port)</description>
+  </rule>
+
+  <!-- Authentication Brute Force -->
+  <rule id="100103" level="8">
+    <if_sid>86601,100100</if_sid>
+    <field name="alert.signature_id">^9020</field>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <description>SOC-AUTH: High-Frequency Brute Force Authentication Attempt [$(alert.signature)]</description>
+  </rule>
+
+  <!-- Critical Malware C2 & Reverse Shell Execution -->
+  <rule id="100104" level="13">
+    <if_sid>86601,100100</if_sid>
+    <field name="alert.signature_id">^9030</field>
+    <mitre>
+      <id>T1071</id>
+      <id>T1059.004</id>
+    </mitre>
+    <description>SOC-CRITICAL: Active Malware C2 Communication / Reverse Shell Established [$(alert.signature)]</description>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- Cross-Correlation Rules: Network Anomaly + Endpoint Host Telemetry    -->
+  <!-- ===================================================================== -->
+  <!-- High-Confidence SSH Brute Force: Network Connection Anomaly + Host Auth Failures -->
+  <rule id="100110" level="11" timeframe="120">
+    <if_matched_sid>100103</if_matched_sid>
+    <if_sid>5710, 5716, 5720</if_sid>
+    <same_source_ip />
+    <description>SOC-CORRELATION: Confirmed SSH Brute Force - Network Anomaly Correlated with Host Auth Failures [$(src_ip)]</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Critical Account Takeover: Successful Login Following Brute Force Anomaly -->
+  <rule id="100111" level="14" timeframe="180">
+    <if_matched_sid>100103</if_matched_sid>
+    <if_sid>5715</if_sid>
+    <same_source_ip />
+    <description>SOC-CRITICAL: Potential Account Takeover - Successful SSH Login Following Brute Force Anomaly [$(src_ip)]</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+</group>
+

@@ -1,0 +1,64 @@
+{
+  "evidence_id": "EV-HOST-005",
+  "scope": "VMnet10 recovery configuration files and metadata",
+  "started_at": "2026-11-23T21:04:09.022602+09:00",
+  "data_provenance": "RUNTIME",
+  "result": "PASS",
+  "backup_directory": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config",
+  "files": [
+    {
+      "source": "C:\\ProgramData\\VMware\\netmap.conf",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\netmap.conf",
+      "bytes": 1207,
+      "source_sha256_before": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+      "source_sha256_after": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+      "destination_sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+      "result": "PASS"
+    },
+    {
+      "source": "C:\\ProgramData\\VMware\\vmnetdhcp.conf",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnetdhcp.conf",
+      "bytes": 1739,
+      "source_sha256_before": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+      "source_sha256_after": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+      "destination_sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+      "result": "PASS"
+    },
+    {
+      "source": "C:\\ProgramData\\VMware\\vmnetnat.conf",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnetnat.conf",
+      "bytes": 2826,
+      "source_sha256_before": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+      "source_sha256_after": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+      "destination_sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+      "result": "PASS"
+    },
+    {
+      "source": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\wp04-recovery-2026-11-23\\vmnet10\\network-impact-raw.json",
+      "destination": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\network-impact-raw.json",
+      "bytes": 27162,
+      "source_sha256_before": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+      "source_sha256_after": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+      "destination_sha256": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+      "result": "PASS"
+    }
+  ],
+  "source_configuration_changes": [],
+  "restore_result": "BLOCKED",
+  "limits": "Configuration copies/export only. No registry import, adapter/IP/route/binding/firewall/service changes. Same physical Disk0, not independent disaster recovery.",
+  "registry_export": {
+    "key": "HKLM\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+    "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10.reg",
+    "exit_code": 0,
+    "sha256": "c62c3e81d64888425d45e01bb50b630ff91a3f3b12bad859e782ec2d57e69a2c",
+    "bytes": 752,
+    "exported_subkey_count": 2,
+    "result": "PASS",
+    "interpretation": "Registry configuration export, not an exercised import/undo operation."
+  },
+  "completed_at": "2026-11-23T21:04:09.534661+09:00",
+  "manifest": {
+    "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10-recovery-manifest.json",
+    "sha256": "e30bb8310296e59cbfc987297b7bbed5b51fd1595bc5882fe42223c71e48e446"
+  }
+}

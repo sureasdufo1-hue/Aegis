@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-25T03:19:02.192961+00:00",
+  "scope": "READ_ONLY_PINNED_SOURCE_REVIEW_OF_GENERAL_SNORT_CONFIG; NO_NATIVE_EXECUTION",
+  "record_status": "SOURCE_REVIEW_COMPLETE",
+  "general_native_validation": "NOT VERIFIED",
+  "general_gate": "BLOCKED",
+  "actions_by_reviewer": {
+    "native_IDS_commands": 0,
+    "SSH": 0,
+    "product_imports_or_tests": 0,
+    "canonical_mutations": 0,
+    "sealed_evidence_mutations": 0,
+    "new_metadata_files": 1
+  },
+  "source_archive": {
+    "path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source.tar.gz",
+    "version": "3.12.2.0",
+    "git_commit": "14aeb09f5a0856812dbe08ead3c21f99e8860aa0",
+    "sha256": "13031c090768b8321ed2a8d49bd550e10bbaacf6358d7474709379d7d20128c0",
+    "bytes": 3736679,
+    "digest_recomputed": true
+  },
+  "reviewed_snapshots": {
+    "canonical": {
+      "path": "snort/config/snort.lua",
+      "bytes": 1506,
+      "sha256": "1705dfabe35b49848dbb179ea91e91d1eebc010cff20952239b009c8c0cc748f"
+    },
+    "known_good_narrow_HTTP_profile": {
+      "path": "evidence/EV-SNORT-007/uri/snort-http.lua",
+      "bytes": 1084,
+      "sha256": "4aea63bee650387ef9461b5bf92490e738e96f86093fafde3aa032fc96b2a098"
+    },
+    "all_10_rules": {
+      "path": "snort/rules/9100-local.rules",
+      "bytes": 2455,
+      "sha256": "007aa03e29258565a75119e4a90ba62a3908bbd066506a42b558900e5c488524"
+    }
+  },
+  "findings": [
+    {
+      "id": "CFG01",
+      "kind": "PINNED_SCHEMA_INCOMPATIBILITY",
+      "actual": "alert_json.fields contains type",
+      "source": "src/loggers/alert_json.cc:702-710",
+      "change": "Remove type; use supported icmp_type/icmp_code if ICMP details are intended. All other canonical field names occur in json_range.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG02",
+      "kind": "MISSING_REQUIRED_FTP_DEPENDENCY",
+      "actual": "ftp_server and ftp_client configured without ftp_data",
+      "source": "src/service_inspectors/ftp_telnet/ft_main.cc:178-188",
+      "change": "Add ftp_data = {}; retain ftp_client; use ftp_server = default_ftp_server after loading pinned defaults.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG03",
+      "kind": "MISSING_RULE_VARIABLE_WIRING",
+      "actual": "HOME_NET/EXTERNAL_NET are Lua globals; no include snort_defaults.lua and no ips.variables table",
+      "source": [
+        "lua/snort.lua:22-30,185-198",
+        "lua/snort_defaults.lua:78-111",
+        "src/main/modules.cc:1307-1315",
+        "src/parser/parse_rule.cc:163-173"
+      ],
+      "change": "Set approved HOME_NET/EXTERNAL_NET first, include pinned snort_defaults.lua, set classifications/default_classifications and references/default_references, and ips.variables=default_variables. Preserve all10 rule headers and event_filter.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG04",
+      "kind": "BINDING_DISCOVERY_GAP",
+      "actual": "No explicit wizard or binder",
+      "source": [
+        "src/managers/inspector_manager.cc:771-775,1011-1049",
+        "src/network_inspectors/binder/binding.cc:103-140",
+        "lua/snort.lua:121-168"
+      ],
+      "change": "Do not claim absence of an automatic binder. Pinned source can instantiate a default binder and wizard mappings. Configure wizard=default_wizard and an explicit subset binder to make the intended seven service inspector families visible; include DNS tcp/udp53, HTTP80, service mappings http/http2/dns/ssl/ssh/ftp/ftp-data, and wizard fallback. Do not copy references to inspectors that are not configured.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG05",
+      "kind": "SOURCE_TIME_OBSERVABILITY",
+      "actual": "Canonical logger lacks seconds; known-good narrow profile has seconds",
+      "source": "src/loggers/alert_json.cc:458-464",
+      "change": "Add seconds so parser can use current packet epoch rather than invent year. Preserve native timestamp independently. Native packet context/pseudo packet caveats remain.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG06",
+      "kind": "VALID_BUT_BROAD_STATS_CONFIGURATION",
+      "actual": "perf_monitor.modules = {}",
+      "source": "src/network_inspectors/perf_monitor/perf_module.cc:462-478",
+      "change": "Not a schema error. Empty modules expands to all modules. Preserve stats intent; either retain and report actual outputs, or explicitly enumerate selected modules and finite max_file_size/output settings. An empty list must not be described as stats disabled.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG07",
+      "kind": "INCLUDE_ORDER_AND_PORT_REPRESENTATION",
+      "actual": "Canonical HTTP_PORTS/SSH_PORTS are currently disconnected globals; adding defaults overwrites HTTP_PORTS",
+      "source": [
+        "lua/snort_defaults.lua:53-111",
+        "src/network_inspectors/binder/bind_module.cc:87-97"
+      ],
+      "change": "If preserving declared HTTP ports, assign after include and update default_variables.ports.HTTP_PORTS. Use proper rules port-list expression separately from space-delimited binder bit list. Avoid forcing443/8443 to plaintext HTTP; wizard/service binding allows SSL inspection. Existing ten rule headers still control their actual port scope.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG08",
+      "kind": "DEFAULT_AND_RULE_COUNT_DIFFERENCE",
+      "actual": "Canonical builtins=true whereas EV007 narrow profile builtins=false; canonical raw TCP detection implicit false",
+      "source": "src/main/modules.cc:189-193,1205-1206",
+      "change": "Preserve builtins=true to retain existing intended scope; explicitly false raw detection documents pinned default. Require all10 custom rules, report builtin and total counts separately, and do not demand whole total10 or all-other-alert count0.",
+      "native_result": "NOT VERIFIED"
+    },
+    {
+      "id": "CFG09",
+      "kind": "DESIGN_PATH_VERSUS_PRIVATE_RUNTIME_PATH",
+      "actual": "Canonical rules include is /usr/local/etc/snort/rules/9100-local.rules; evidence prefix is /opt/soc-lab/snort-3.12.2.0 and known-good Lua uses per-run private candidate rules",
+      "source": [
+        "docs/04-deployment/10_IMPLEMENTATION_PLAN.md:183",
+        "evidence/EV-SNORT-007/metadata.md",
+        "evidence/EV-SNORT-007/uri/snort-http.lua"
+      ],
+      "change": "Do not infer canonical runtime installation/rules paths. Root should execute a frozen private candidate with explicit verified private rule path, preserving installation and primary services.",
+      "native_result": "NOT VERIFIED"
+    }
+  ],
+  "rollback": {
+    "canonical_restore_source_required": "Root must preserve exact current canonical bytes/hash above before any edit, because current uncommitted changes may exist. A HEAD restore is not an exact rollback for uncommitted work.",
+    "known_good_narrow_HTTP_profile": "evidence/EV-SNORT-007/uri/snort-http.lua",
+    "known_good_scope": "Previously validated normal/SQL two-PCAP HTTP-only profile; not a full general-config rollback.",
+    "rule_restore_source_required": "snort/rules/9100-local.rules",
+    "native_product_prefix_evidence": "/opt/soc-lab/snort-3.12.2.0; current liveness/state not re-observed by this reviewer."
+  },
+  "primary_source_excerpts": [
+    {
+      "path_in_archive": "lua/snort.lua",
+      "sha256": "663119c12ef40cc22eb83f0742f082b406c03dfc92c12cf71382b90a4b6f3d12",
+      "excerpts": [
+        {
+          "first_line": 22,
+          "last_line": 30,
+          "text": "-- HOME_NET and EXTERNAL_NET must be set now\n-- setup the network addresses you are protecting\nHOME_NET = 'any'\n\n-- set up the external network addresses.\n-- (leave as \"any\" in most situations)\nEXTERNAL_NET = 'any'\n\ninclude 'snort_defaults.lua'"
+        },
+        {
+          "first_line": 80,
+          "last_line": 90,
+          "text": "-- see snort_defaults.lua for default_*\ngtp_inspect = default_gtp\nport_scan = default_med_port_scan\nsmtp = default_smtp\n\nftp_server = default_ftp_server\nftp_client = { }\nftp_data = { }\n\nhttp_inspect = { }\nhttp2_inspect = { }"
+        },
+        {
+          "first_line": 121,
+          "last_line": 168,
+          "text": "wizard = default_wizard\n\nbinder =\n{\n    -- port bindings required for protocols without wizard support\n    { when = { proto = 'udp', ports = '53', role='server' },  use = { type = 'dns' } },\n    { when = { proto = 'tcp', ports = '53', role='server' },  use = { type = 'dns' } },\n    { when = { proto = 'tcp', ports = '111', role='server' }, use = { type = 'rpc_decode' } },\n    { when = { proto = 'tcp', ports = '502', role='server' }, use = { type = 'modbus' } },\n    { when = { proto = 'tcp', ports = '2123 2152 3386', role='server' }, use = { type = 'gtp_inspect' } },\n    { when = { proto = 'tcp', ports = '2404', role='server' }, use = { type = 'iec104' } },\n    { when = { proto = 'udp', ports = '2222', role = 'server' }, use = { type = 'cip' } },\n    { when = { proto = 'tcp', ports = '4840', role = 'server' }, use = { type = 'opcua' } },\n    { when = { proto = 'tcp', ports = '44818', role = 'server' }, use = { type = 'cip' } },\n\n    { when = { proto = 'tcp', service = 'dcerpc' },  use = { type = 'dce_tcp' } },\n    { when = { proto = 'udp', service = 'dcerpc' },  use = { type = 'dce_udp' } },\n    { when = { proto = 'udp', service = 'netflow' }, use = { type = 'netflow' } },\n\n    { when = { service = 'netbios-ssn' },      use = { type = 'dce_smb' } },\n    { when = { service = 'dce_http_server' },  use = { type = 'dce_http_server' } },\n    { when = { service = 'dce_http_proxy' },   use = { type = 'dce_http_proxy' } },\n\n    { when = { service = 'cip' },              use = { type = 'cip' } },\n    { when = { service = 'dnp3' },             use = { type = 'dnp3' } },\n    { when = { service = 'dns' },              use = { type = 'dns' } },\n    { when = { service = 'ftp' },              use = { type = 'ftp_server' } },\n    { when = { service = 'ftp-data' },         use = { type = 'ftp_data' } },\n    { when = { service = 'gtp' },              use = { type = 'gtp_inspect' } },\n    { when = { service = 'imap' },             use = { type = 'imap' } },\n    { when = { service = 'http' },             use = { type = 'http_inspect' } },\n    { when = { service = 'http2' },            use = { type = 'http2_inspect' } },\n    { when = { service = 'iec104' },           use = { type = 'iec104' } },\n    { when = { service = 'mms' },              use = { type = 'mms' } },\n    { when = { service = 'modbus' },           use = { type = 'modbus' } },\n    { when = { service = 'opcua' },            use = { type = 'opcua' } },\n    { when = { service = 'pop3' },             use = { type = 'pop' } },\n    { when = { service = 'ssh' },              use = { type = 'ssh' } },\n    { when = { service = 'sip' },              use = { type = 'sip' } },\n    { when = { service = 'smtp' },             use = { type = 'smtp' } },\n    { when = { service = 'socks' },            use = { type = 'socks' } },\n    { when = { service = 'ssl' },              use = { type = 'ssl' } },\n    { when = { service = 'sunrpc' },           use = { type = 'rpc_decode' } },\n    { when = { service = 's7commplus' },       use = { type = 's7commplus' } },\n    { when = { service = 'telnet' },           use = { type = 'telnet' } },\n\n    { use = { type = 'wizard' } }\n}"
+        },
+        {
+          "first_line": 185,
+          "last_line": 198,
+          "text": "references = default_references\nclassifications = default_classifications\n\nips =\n{\n    -- use this to enable decoder and inspector alerts\n    --enable_builtin_rules = true,\n\n    -- use include for rules files; be sure to set your path\n    -- note that rules files can include other rules files\n    -- (see also related path vars at the top of snort_defaults.lua)\n\n    variables = default_variables\n}"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "lua/snort_defaults.lua",
+      "sha256": "080c0ee5d9fdbe55ad0beec9cd406dc719aa87af193bbf768b229be6bd482eba",
+      "excerpts": [
+        {
+          "first_line": 5,
+          "last_line": 15,
+          "text": "-- this file defines the external defaults for Snort. all simple scalar\n-- types have a builtin default, including those in list items, however\n-- lists defaults are provided here instead of compiling them into the\n-- binary. this makes it easier to copy and paste or edit for your\n-- environment.\n\n-- include in your snort.lua\n-- after you set HOME_NET and EXTERNAL_NET\n\n-- use these by assignment, eg\n--     ftp_server = default_ftp_server"
+        },
+        {
+          "first_line": 35,
+          "last_line": 42,
+          "text": "DNS_SERVERS = HOME_NET\nFTP_SERVERS = HOME_NET\nHTTP_SERVERS = HOME_NET\nSIP_SERVERS = HOME_NET\nSMTP_SERVERS = HOME_NET\nSQL_SERVERS = HOME_NET\nSSH_SERVERS = HOME_NET\nTELNET_SERVERS = HOME_NET"
+        },
+        {
+          "first_line": 53,
+          "last_line": 111,
+          "text": "FTP_PORTS = ' 21 2100 3535'\n\nHTTP_PORTS =\n[[\n    80 81 311 383 591 593 901 1220 1414 1741 1830 2301 2381 2809 3037 3128\n    3702 4343 4848 5250 6988 7000 7001 7144 7145 7510 7777 7779 8000 8008\n    8014 8028 8080 8085 8088 8090 8118 8123 8180 8181 8243 8280 8300 8800\n    8888 8899 9000 9060 9080 9090 9091 9443 9999 11371 34443 34444 41080\n    50002 55555\n]]\n\nMAIL_PORTS = ' 110 143'\n\nORACLE_PORTS = ' 1024:'\n\nSIP_PORTS = ' 5060 5061 5600'\n\nSSH_PORTS = ' 22'\n\nFILE_DATA_PORTS = HTTP_PORTS .. MAIL_PORTS\n\n---------------------------------------------------------------------------\n-- default variables\n---------------------------------------------------------------------------\n\ndefault_variables =\n{\n    nets =\n    {\n        HOME_NET = HOME_NET,\n        EXTERNAL_NET = EXTERNAL_NET,\n        DNS_SERVERS = DNS_SERVERS,\n        FTP_SERVERS = FTP_SERVERS,\n        HTTP_SERVERS = HTTP_SERVERS,\n        SIP_SERVERS = SIP_SERVERS,\n        SMTP_SERVERS = SMTP_SERVERS,\n        SQL_SERVERS = SQL_SERVERS,\n        SSH_SERVERS = SSH_SERVERS,\n        TELNET_SERVERS = TELNET_SERVERS,\n    },\n    paths =\n    {\n        RULE_PATH = RULE_PATH,\n        BUILTIN_RULE_PATH = BUILTIN_RULE_PATH,\n        PLUGIN_RULE_PATH = PLUGIN_RULE_PATH,\n        WHITE_LIST_PATH = WHITE_LIST_PATH,\n        BLACK_LIST_PATH = BLACK_LIST_PATH,\n    },\n    ports =\n    {\n        FTP_PORTS = FTP_PORTS,\n        HTTP_PORTS = HTTP_PORTS,\n        MAIL_PORTS = MAIL_PORTS,\n        ORACLE_PORTS = ORACLE_PORTS,\n        SIP_PORTS = SIP_PORTS,\n        SSH_PORTS = SSH_PORTS,\n        FILE_DATA_PORTS = FILE_DATA_PORTS,\n    }\n}"
+        },
+        {
+          "first_line": 210,
+          "last_line": 222,
+          "text": "default_ftp_server =\n{\n    -- params not specified here get internal defaults\n    ftp_cmds = ftp_default_cmds,\n    data_chan_cmds = ftp_default_data_chan_cmds,\n    data_xfer_cmds = ftp_default_data_xfer_cmds,\n    file_put_cmds = ftp_default_file_put_cmds,\n    file_get_cmds = ftp_default_file_get_cmds,\n    login_cmds = ftp_default_login_cmds,\n    encr_cmds = ftp_default_encr_cmds,\n    chk_str_fmt = ftp_format_commands,\n    cmd_validity = ftp_command_specs\n}"
+        },
+        {
+          "first_line": 357,
+          "last_line": 365,
+          "text": "default_wizard =\n{\n    spells =\n    {\n        { service = 'ftp', proto = 'tcp',\n          to_client = { '220*FTP', '220*FileZilla' } },\n\n        { service = 'http', proto = 'tcp',\n          to_server = http_methods, to_client = { 'HTTP/' } },"
+        },
+        {
+          "first_line": 380,
+          "last_line": 381,
+          "text": "        { service = 'ssh', proto = 'tcp',\n          to_server = { 'SSH-' }, to_client = { 'SSH-' } },"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/loggers/alert_json.cc",
+      "sha256": "109460cd0ea1593c7616df2f08ab5dfc651e0759cb373fb88b3ae1ca55e3d3d5",
+      "excerpts": [
+        {
+          "first_line": 458,
+          "last_line": 464,
+          "text": "\nstatic bool ff_seconds(const Args& a)\n{\n    print_label(a, \"seconds\");\n    TextLog_Print(json_log, \"%ld\",  a.pkt->pkth->ts.tv_sec);\n    return true;\n}"
+        },
+        {
+          "first_line": 690,
+          "last_line": 724,
+          "text": "static const JsonFunc json_func[] =\n{\n    ff_action, ff_app_id,ff_class, ff_b64_data, ff_client_bytes, ff_client_pkts, ff_dir,\n    ff_dst_addr, ff_dst_ap, ff_dst_port, ff_eth_dst, ff_eth_len, ff_eth_src,\n    ff_eth_type, ff_flowstart_time, ff_geneve_vni, ff_gid, ff_icmp_code, ff_icmp_id, ff_icmp_seq,\n    ff_icmp_type, ff_iface, ff_ip_id, ff_ip_len, ff_msg, ff_mpls, ff_pkt_gen, ff_pkt_len,\n    ff_pkt_num, ff_priority, ff_proto, ff_rev, ff_rule, ff_seconds, ff_server_bytes,\n    ff_server_pkts, ff_service, ff_sgt, ff_sid, ff_src_addr, ff_src_ap, ff_src_port,\n    ff_target, ff_tcp_ack, ff_tcp_flags,ff_tcp_len, ff_tcp_seq, ff_tcp_win, ff_timestamp,\n    ff_tos, ff_ttl, ff_udp_len, ff_vlan\n};\n\n#define json_range \\\n    \"action | app_id | class | b64_data | client_bytes | client_pkts | dir | \" \\\n    \"dst_addr | dst_ap | dst_port | eth_dst | eth_len | eth_src | \" \\\n    \"eth_type | flowstart_time | geneve_vni | gid | icmp_code | icmp_id | icmp_seq | \" \\\n    \"icmp_type | iface | ip_id | ip_len | msg | mpls | pkt_gen | pkt_len | \" \\\n    \"pkt_num | priority | proto | rev | rule | seconds | server_bytes | \" \\\n    \"server_pkts | service | sgt| sid | src_addr | src_ap | src_port | \" \\\n    \"target | tcp_ack | tcp_flags | tcp_len | tcp_seq | tcp_win | timestamp | \" \\\n    \"tos | ttl | udp_len | vlan\"\n\n#define json_deflt \\\n    \"timestamp pkt_num proto pkt_gen pkt_len dir src_ap dst_ap rule action\"\n\nstatic const Parameter s_params[] =\n{\n    { \"file\", Parameter::PT_BOOL, nullptr, \"false\",\n      \"output to \" F_NAME \" instead of stdout\" },\n\n    { \"fields\", Parameter::PT_MULTI, json_range, json_deflt,\n      \"selected fields will be output in given order left to right\" },\n\n    { \"limit\", Parameter::PT_INT, \"0:maxSZ\", \"0\",\n      \"set maximum size in MB before rollover (0 is unlimited)\" },"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/main/modules.cc",
+      "sha256": "f811ea647db8729589a27d4fd6f7c3deffa11cef2c38cec7b6425ddfd977edfd",
+      "excerpts": [
+        {
+          "first_line": 189,
+          "last_line": 193,
+          "text": "    { \"max_queue_events\", Parameter::PT_INT, \"2:100\", \"5\",  // upper bound is MAX_EVENT_MATCH\n      \"maximum number of matching fast pattern states to queue per packet\" },\n\n    { \"detect_raw_tcp\", Parameter::PT_BOOL, nullptr, \"false\",\n      \"detect on TCP payload before reassembly\" },"
+        },
+        {
+          "first_line": 1205,
+          "last_line": 1218,
+          "text": "    { \"enable_builtin_rules\", Parameter::PT_BOOL, nullptr, \"false\",\n      \"enable events from builtin rules w/o stubs\" },\n\n    { \"id\", Parameter::PT_INT, \"1:max53\", \"1\",\n      \"correlate unified2 events with configuration\" },\n\n    { \"include\", Parameter::PT_STRING, nullptr, nullptr,\n      \"snort rules and includes\" },\n\n    // no default here; default behavior controlled by -Q; set this to override -Q for policy\n    // inline default causes a warning w/o -Q (but works correctly)\n    // inline-test default can't be overridden by -Q (also correct but usually undesirable)\n    { \"mode\", Parameter::PT_ENUM, \"tap | inline | inline-test\", nullptr,\n      \"set policy mode\" },"
+        },
+        {
+          "first_line": 1234,
+          "last_line": 1235,
+          "text": "    { \"variables\", Parameter::PT_TABLE, variable_params, nullptr,\n      \"defines IPS policy variables\" },"
+        },
+        {
+          "first_line": 1307,
+          "last_line": 1315,
+          "text": "    // FIXIT-M should only need one table with dynamically typed vars\n    else if ( strstr(fqn, \"variables.nets.\") )\n        ParseIpVar(get_var_name(fqn), v.get_string());\n\n    else if ( strstr(fqn, \"variables.paths.\") )\n        ParsePathVar(get_var_name(fqn), v.get_string());\n\n    else if ( strstr(fqn, \"variables.ports.\") )\n        ParsePortVar(get_var_name(fqn), v.get_string());"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/managers/inspector_manager.cc",
+      "sha256": "cdde5bfd6b60ad351f1b6237b5dda90d67ba9d81b2221f03607f1a08dbd25f24",
+      "excerpts": [
+        {
+          "first_line": 771,
+          "last_line": 775,
+          "text": "    for ( auto* p : ilist )\n        add_inspector_to_cache(p, sc);\n\n    if ( !binder and (!get_flow_tracking(sc).vec.empty() or wizard) )\n        instantiate_default_binder(sc, this);"
+        },
+        {
+          "first_line": 1011,
+          "last_line": 1049,
+          "text": "// create default binding for wizard and configured services\nstatic void instantiate_default_binder(SnortConfig* sc, ServicePig* fp)\n{\n    BinderModule* m = (BinderModule*)PluginManager::get_module(bind_id);\n\n    if ( !m )\n        return;\n\n    bool tcp = false, udp = false, pdu = false;\n\n    for ( const auto& p : fp->service.vec )\n    {\n        const InspectApi& api = *p->get_api();\n\n        const char* s = api.service;\n        const char* t = api.base.name;\n        m->add(s, t);\n\n        tcp = tcp or (api.proto_bits & PROTO_BIT__TCP);\n        udp = udp or (api.proto_bits & PROTO_BIT__UDP);\n        pdu = pdu or (api.proto_bits & PROTO_BIT__PDU);\n    }\n    if ( tcp or pdu )\n        m->add(PROTO_BIT__TCP, wiz_id);\n\n    if ( udp )\n        m->add(PROTO_BIT__UDP, wiz_id);\n\n    if ( tcp or udp or pdu )\n        m->add(PROTO_BIT__USER, wiz_id);\n\n    const InspectApi* api = (const InspectApi*)PluginManager::get_api(bind_id);\n    ::instantiate(api, m, sc, bind_id);\n\n    PHInstance* instance = get_instance(fp, bind_id);\n    assert(instance);\n\n    fp->binder = instance->get_handler();\n    fp->binder->configure(sc);"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/network_inspectors/binder/binding.cc",
+      "sha256": "648b4f56bec8f43cc895dbc0a1cc9170c1e1d3f67d3eb02e20565307bd119c28",
+      "excerpts": [
+        {
+          "first_line": 103,
+          "last_line": 140,
+          "text": "    if (use.ips_index || use.inspection_index)\n        return;\n\n    if (use.action != BindUse::BA_INSPECT)\n        return;\n\n    if (!use.name.empty())\n    {\n        const char* name = use.name.c_str();\n        Module::Usage muse = (use.global_type ? Module::GLOBAL : Module::INSPECT);\n        Inspector* ins = InspectorManager::get_inspector(name, muse);\n\n        if (ins)\n        {\n            switch (ins->get_api()->type)\n            {\n                case IT_STREAM:\n                    switch (when.role)\n                    {\n                        case BindWhen::BR_CLIENT: use.what = BindUse::BW_CLIENT; break;\n                        case BindWhen::BR_SERVER: use.what = BindUse::BW_SERVER; break;\n                        default: use.what = BindUse::BW_STREAM; break;\n                    }\n                    break;\n                case IT_SERVICE:\n                    if ( !strcmp(ins->get_name(), \"wizard\") )\n                        use.what = BindUse::BW_WIZARD;\n                    else\n                        use.what = BindUse::BW_GADGET;\n                    break;\n                case IT_PASSIVE: use.what = BindUse::BW_PASSIVE; break;\n                default: break;\n            }\n        }\n        if (use.what == BindUse::BW_NONE)\n            ParseError(\"Couldn't bind '%s'\", name);\n        else\n            use.inspector = ins;"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/network_inspectors/binder/bind_module.cc",
+      "sha256": "f58d46f44c6f616199fbfdeca468cc19f850e598133b0383101e5e2ed0889a33",
+      "excerpts": [
+        {
+          "first_line": 87,
+          "last_line": 97,
+          "text": "    { \"proto\", Parameter::PT_ENUM, \"any | ip | icmp | tcp | udp | user | file\", nullptr,\n      \"protocol\" },\n\n    { \"ports\", Parameter::PT_BIT_LIST, \"65535\", nullptr,\n      \"list of ports\" },\n\n    { \"src_ports\", Parameter::PT_BIT_LIST, \"65535\", nullptr,\n      \"list of source ports\" },\n\n    { \"dst_ports\", Parameter::PT_BIT_LIST, \"65535\", nullptr,\n      \"list of destination ports\" },"
+        },
+        {
+          "first_line": 123,
+          "last_line": 127,
+          "text": "    { \"role\", Parameter::PT_ENUM, \"client | server | any\", \"any\",\n      \"use the given configuration on one or any end of a session\" },\n\n    { \"service\", Parameter::PT_STRING, nullptr, nullptr,\n      \"name of service to match\" },"
+        },
+        {
+          "first_line": 501,
+          "last_line": 518,
+          "text": "void BinderModule::add(const char* svc, const char* type)\n{\n    binding.clear();\n    binding.when.svc = svc;\n    binding.when.add_criteria(BindWhen::Criteria::BWC_SVC);\n    binding.use.type = type;\n    binding.use.name = type;\n    commit_binding();\n}\n\nvoid BinderModule::add(unsigned proto, const char* type)\n{\n    binding.clear();\n    binding.when.protos = proto;\n    binding.when.add_criteria(BindWhen::Criteria::BWC_PROTO);\n    binding.use.type = type;\n    binding.use.name = type;\n    commit_binding();"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/network_inspectors/perf_monitor/perf_module.cc",
+      "sha256": "97d95cd91ae64561f951e9076fdd10366f89fec6a6c6fd340356919983f5ac7e",
+      "excerpts": [
+        {
+          "first_line": 48,
+          "last_line": 57,
+          "text": "static const Parameter module_params[] =\n{\n    { \"name\", Parameter::PT_STRING, nullptr, nullptr,\n      \"name of the module\" },\n\n    { \"pegs\", Parameter::PT_STRING, nullptr, nullptr,\n      \"list of statistics to track or empty for all counters\" },\n\n    { nullptr, Parameter::PT_MAX, nullptr, nullptr, nullptr },\n};"
+        },
+        {
+          "first_line": 76,
+          "last_line": 101,
+          "text": "    { \"packets\", Parameter::PT_INT, \"0:max32\", \"10000\",\n      \"minimum packets to report\" },\n\n    { \"seconds\", Parameter::PT_INT, \"0:max32\", \"60\",\n      \"report interval\" },\n\n    { \"flow_ip_memcap\", Parameter::PT_INT, \"236:maxSZ\", \"52428800\",\n      \"maximum memory in bytes for flow tracking\" },\n\n    { \"max_file_size\", Parameter::PT_INT, \"4096:max53\", \"1073741824\",\n      \"files will be rolled over if they exceed this size\" },\n\n    { \"flow_ports\", Parameter::PT_INT, \"0:65535\", \"1023\",\n      \"maximum ports to track\" },\n\n    { \"output\", Parameter::PT_ENUM, \"file | console\", \"file\",\n      \"output location for stats\" },\n\n    { \"modules\", Parameter::PT_LIST, module_params, nullptr,\n      \"gather statistics from the specified modules\" },\n\n    { \"format\", Parameter::PT_ENUM, \"csv | text | json\", \"csv\",\n      \"output format for stats\" },\n\n    { \"summary\", Parameter::PT_BOOL, nullptr, \"false\",\n      \"output summary at shutdown\" },"
+        },
+        {
+          "first_line": 462,
+          "last_line": 478,
+          "text": "bool PerfConfig::resolve()\n{\n    if ( modules.empty() )\n    {\n        auto all_modules = PluginManager::get_all_modules();\n        for ( auto& mod : all_modules )\n        {\n            ModuleConfig cfg;\n            cfg.set_name(mod->get_name());\n            modules.emplace_back(cfg);\n        }\n    }\n\n    for ( auto& mod : modules )\n    {\n        if ( !mod.resolve() )\n            return false;"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/service_inspectors/ftp_telnet/ft_main.cc",
+      "sha256": "09913911de74eb60c90efd8b8df92ad665a811e58237f2741c248ccc64d136c5",
+      "excerpts": [
+        {
+          "first_line": 160,
+          "last_line": 191,
+          "text": "}\n\n// FIXIT-L eliminate legacy void* cruft\nint FTPCheckConfigs(SnortConfig* sc, void* pData)\n{\n    FTP_SERVER_PROTO_CONF* config = (FTP_SERVER_PROTO_CONF*)pData;\n\n    if ( !config )\n    {\n        ErrorMessage(\"FTP configuration requires \"\n            \"default client and default server configurations.\\n\");\n        return -1;\n    }\n\n    int rval;\n    if ((rval = CheckFTPServerConfigs(sc, config)))\n        return rval;\n\n    //  Verify that FTP client and FTP data inspectors are initialized.\n    if(!PigPen::get_inspector(FTP_CLIENT_NAME, Module::INSPECT))\n    {\n        ParseError(\"ftp_server requires that %s also be configured.\", FTP_CLIENT_NAME);\n        return -1;\n    }\n\n    if(!PigPen::get_inspector(FTP_DATA_NAME, Module::INSPECT))\n    {\n        ParseError(\"ftp_server requires that %s also be configured.\", FTP_DATA_NAME);\n        return -1;\n    }\n\n    return 0;"
+        }
+      ]
+    },
+    {
+      "path_in_archive": "src/parser/parse_rule.cc",
+      "sha256": "f813ab65acfb869ee2ad18e23640b6424b50ba08d9db572541ec4c609f25e593",
+      "excerpts": [
+        {
+          "first_line": 163,
+          "last_line": 173,
+          "text": "        /* The function sfvt_add_to_var adds 'addr' to the variable 'rtn->sip' */\n        if ( ret == SFIP_LOOKUP_FAILURE and sc->dump_rule_info() )\n            ret = sfvt_add_to_var(ip_vartable, rtn->sip, \"any\");\n\n        if (ret != SFIP_SUCCESS)\n        {\n            if (ret == SFIP_LOOKUP_FAILURE)\n            {\n                ParseError(\"Undefined variable in the string: %s.\", addr);\n                return -1;\n            }"
+        }
+      ]
+    }
+  ],
+  "not_established": [
+    "Current guest state or paths",
+    "Native validation of canonical/general candidate",
+    "All supported inspector runtime operation",
+    "Additional web/body/segmentation/retransmission coverage",
+    "False-positive reduction",
+    "Whole GATE-SNORT-01 or SIEM/E2E/Release acceptance"
+  ]
+}

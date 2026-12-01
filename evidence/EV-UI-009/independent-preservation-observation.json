@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-27T07:09:52.435477+00:00",
+  "scope": "BOUNDED_OFFLINE_SOURCE_AND_SEALED_BYTE_PRESERVATION_NOT_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "result": "PASS",
+  "preimages_manifest": {
+    "path": "runtime/investigation-board-2026-11-27/enterprise-application/preimages-manifest.json",
+    "bytes": 5067,
+    "sha256": "09d3b1f2a81369f70b9d305014a53dbfa13415e8ff11cdd42363e6b77a103359"
+  },
+  "protected_pins": [
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "bytes": 1593,
+      "sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "matches": true
+    },
+    {
+      "path": "docs/ai/reviewed-knowledge-2026-11-26.json",
+      "bytes": 3142,
+      "sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "matches": true
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "bytes": 54325,
+      "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-007/artifact-manifest.json",
+      "bytes": 4717,
+      "sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-008/artifact-manifest.json",
+      "bytes": 3627,
+      "sha256": "fac45d90437dfdc8cc05488ac70f5d8f773d9dfd9a516534c972e6b6962690ed",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+      "bytes": 17805,
+      "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709",
+      "matches": true
+    },
+    {
+      "path": "docs/03-design/prototypes/enterprise-soc.snapshot.json",
+      "bytes": 24441,
+      "sha256": "b3b8faf473169565be3646f2dd36f15eb61e62188205bf283e4e8873bede55ac",
+      "matches": true
+    }
+  ],
+  "preimage_backups": {
+    "count": 12,
+    "matched": 12,
+    "mismatches": []
+  },
+  "sealed_evidence": [
+    {
+      "evidence_id": "EV-UI-007",
+      "manifest": {
+        "path": "evidence/EV-UI-007/artifact-manifest.json",
+        "bytes": 4717,
+        "sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2"
+      },
+      "listed_files": 27,
+      "matched_files": 27,
+      "mismatches": []
+    },
+    {
+      "evidence_id": "EV-UI-008",
+      "manifest": {
+        "path": "evidence/EV-UI-008/artifact-manifest.json",
+        "bytes": 3627,
+        "sha256": "fac45d90437dfdc8cc05488ac70f5d8f773d9dfd9a516534c972e6b6962690ed"
+      },
+      "listed_files": 20,
+      "matched_files": 20,
+      "mismatches": []
+    },
+    {
+      "evidence_id": "EV-INTEL-004",
+      "manifest": {
+        "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+        "bytes": 17805,
+        "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709"
+      },
+      "listed_files": 108,
+      "matched_files": 108,
+      "mismatches": []
+    }
+  ],
+  "listed_artifact_total": 155,
+  "listed_artifact_observations_sha256": "05f305f76e0ec8eaa6b0c7a8506741d2364b9750707250af6228fa026eb17a97",
+  "workspace_prefix": {
+    "bytes": 9526,
+    "before_sha256": "4175a2818060deb4ac088613bc19d7f76bdfd1ff47e7d26535d9b735f2f4c019",
+    "after_sha256": "4175a2818060deb4ac088613bc19d7f76bdfd1ff47e7d26535d9b735f2f4c019",
+    "matches": true
+  },
+  "controller": {
+    "before": {
+      "path": "runtime/investigation-board-2026-11-27/enterprise-application/preimages/dashboard__static__console.js",
+      "bytes": 244301,
+      "sha256": "1684a0d59aeeecf125e4919fdbc54ebf369ae7cdb095a9a3a2ceb4459db35bb6"
+    },
+    "after": {
+      "path": "dashboard/static/console.js",
+      "bytes": 246891,
+      "sha256": "cb9bb6cfccd0f11222417cb813a438c110bcb685f79c96d6e2ab5f72aa00c5b6"
+    },
+    "existing_function_sections_changed": [
+      "renderPersonalWorkspace",
+      "openWorkspaceAsset",
+      "downloadReport"
+    ],
+    "added_functions": [
+      "dashboardAnalytics",
+      "updateDashboardSearch"
+    ],
+    "existing_function_sections_unchanged": 121,
+    "fetch_call_lines_unchanged": true,
+    "fetch_call_count": 5,
+    "api_literal_sequence_unchanged": true,
+    "diff_sha256": "5a8e6f2fed70038c62e301ea1c82bdfb262145b2ff35d3e8aa4cb26b61a09786",
+    "manual_diff_review": "ONLY_APPROVED_OVERVIEW_DEFAULT_SCOPE_SEARCH_ADAPTER_AND_SAME_EPOCH_AI_DISCLOSURE_CHANGES",
+    "download_report_function_body_unchanged": true
+  },
+  "template": {
+    "before": {
+      "path": "runtime/investigation-board-2026-11-27/enterprise-application/preimages/dashboard__templates__console.html",
+      "bytes": 19160,
+      "sha256": "78b4c97028f4497409cb665b53104e993fdd3daf5d1d6d2e9c7307f900ccbea5"
+    },
+    "after": {
+      "path": "dashboard/templates/console.html",
+      "bytes": 19223,
+      "sha256": "36029a98daceb2d5997b12f178c2101c4682e0b083ed91a509e86f376ad16498"
+    },
+    "id_count": 75,
+    "id_set_unchanged": true,
+    "all_ids_exactly_once": true,
+    "duplicate_ids": [],
+    "scripts_unchanged": true,
+    "scripts": [
+      {
+        "src": "/static/workspace.js",
+        "defer": null
+      },
+      {
+        "src": "/static/console.js",
+        "defer": null
+      }
+    ],
+    "static_forms_unchanged": true,
+    "static_form_ids": [
+      "intelligence-filter-form"
+    ],
+    "dynamic_form_literal_counts": {
+      "ai-review-form": {
+        "before": 5,
+        "after": 5
+      },
+      "briefing-review-form": {
+        "before": 4,
+        "after": 4
+      },
+      "asset-briefing-review-form": {
+        "before": 2,
+        "after": 2
+      },
+      "case-improvement-form": {
+        "before": 2,
+        "after": 2
+      }
+    },
+    "inline_handlers": [],
+    "remote_resources": [],
+    "historical_option_selected": true,
+    "app_matches_prior_ui007_pin": {
+      "path": "dashboard/app.py",
+      "bytes": 114709,
+      "sha256": "1dacbb171acccef633e343a15d7afa8cd69bc98b63ae51cc5e8be92d7d122e50",
+      "matches": true
+    },
+    "source_csp": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+  },
+  "static_safety": {
+    "workspace_network_primitive_matches": [],
+    "unsafe_html_or_eval_matches": {
+      "console.js": [],
+      "workspace.js": []
+    },
+    "css_remote_or_import_matches": [],
+    "note": "SVG namespace URI is a local createElementNS identifier, not a network request."
+  },
+  "current_source_pins": [
+    {
+      "path": "dashboard/static/console.js",
+      "bytes": 246891,
+      "sha256": "cb9bb6cfccd0f11222417cb813a438c110bcb685f79c96d6e2ab5f72aa00c5b6"
+    },
+    {
+      "path": "dashboard/static/workspace.js",
+      "bytes": 35808,
+      "sha256": "9dfcb36ddfd634108b6d2b05d206fbe066d9a252468c934c0b2c6aabed061fe2"
+    },
+    {
+      "path": "dashboard/static/console.css",
+      "bytes": 74396,
+      "sha256": "545c1ec8e4c1410a919fdc41a01b17f07d3febd067444d96570e54693c69f11b"
+    },
+    {
+      "path": "dashboard/templates/console.html",
+      "bytes": 19223,
+      "sha256": "36029a98daceb2d5997b12f178c2101c4682e0b083ed91a509e86f376ad16498"
+    },
+    {
+      "path": "tests/test_enterprise_dashboard_transport.py",
+      "bytes": 6174,
+      "sha256": "71e6890ab1671877510f787a870d16203a387f79ab1269fb1921a56e4637842e"
+    }
+  ],
+  "manual_preservation_findings": [
+    "Existing validators, API paths/methods, current-alert exact-binding handoff, source and report hash checks, generation/review paths and operator approval boundaries have no controller diff.",
+    "New AI deep link only opens an already loaded measured asset disclosure after matching asset, origin, overview/detail epochs and current view.",
+    "Current event charts and case tables use the strict adapter. Registry origin distribution and asset/task panels remain separately labeled registered-source context.",
+    "Workspace charts are descriptive selected-row distributions, with unknown and unavailable states distinct from observed zero."
+  ],
+  "caveats": [
+    "No tests, lint, browser, HTTP/API, native model, services or operational probes executed in this audit.",
+    "Source parsing and hash equality prove only the observed local bytes, not accessibility, visual quality, runtime behavior, data admission or E2E/release gates.",
+    "Historical initial scope is a presentation default; retained rows do not establish current collection, deployment, risk or successful remediation.",
+    "Review forms are rendered dynamically; their existing source sections and identifiers were preserved, but no new review decision was submitted."
+  ]
+}

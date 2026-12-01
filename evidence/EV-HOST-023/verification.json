@@ -1,0 +1,326 @@
+{
+  "recorded_at": "2026-11-25T11:19:31.352754+00:00",
+  "global_gates": "BLOCKED",
+  "canonical_ledger_unchanged": {
+    "path": "evidence/runtime-gates.json",
+    "bytes": 54325,
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "new_lab_test_traffic_generated": 0,
+  "service_firewall_network_vm_or_version_changes": 0,
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_stage_commit_push": false
+  },
+  "evidence_id": "EV-HOST-023",
+  "result": "PASS",
+  "scope": "EXACT_FOUR_CONTROL_MEASUREMENTS_BACKUP_APPLY_AND_CURRENT_G_S_GUARD_ONLY",
+  "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+  "service_restart_requestor": "NOT VERIFIED",
+  "original_state_sha256": "b0d0d05d164aeb63526228e4e64f00ecbd04254aaf1ee4a061fe67c8ef1bf94d",
+  "original_state_bytes": 16515,
+  "proof_sha256": "b3258bbd268648faeac32a88322debafa1a5f1c27730e8c4ea2a959ff8c3d84b",
+  "candidate_sha256": "ec6280614bbf6c3ac00ec291eb1639197ac910de96606807786093caf3572175",
+  "candidate_bytes": 18399,
+  "prepare_observed_at": "2026-11-25T11:10:40.259692Z",
+  "prepare_writes": 0,
+  "apply_completed_at": "2026-11-25T11:13:04.470589Z",
+  "proof_age_at_completion_seconds": 144.326702,
+  "changes": [
+    {
+      "unit": "suricata.service",
+      "field": "MainPID",
+      "before": "25207",
+      "actual": "48708"
+    },
+    {
+      "unit": "suricata.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "30304822135",
+      "actual": "56080935307"
+    },
+    {
+      "unit": "systemd-networkd.service",
+      "field": "MainPID",
+      "before": "825",
+      "actual": "39564"
+    },
+    {
+      "unit": "systemd-networkd.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "13227266",
+      "actual": "55919616902"
+    }
+  ],
+  "actual_state_sha256": "ec6280614bbf6c3ac00ec291eb1639197ac910de96606807786093caf3572175",
+  "state_write_performed": true,
+  "state_replace_attempted": true,
+  "state_write_outcome": "COMPLETED",
+  "backup": {
+    "path": "/var/lib/soc-lab-web/20261124-01/state-before-identity-reconcile-sensor-id-20261125-01.json",
+    "bytes": 16515,
+    "sha256": "b0d0d05d164aeb63526228e4e64f00ecbd04254aaf1ee4a061fe67c8ef1bf94d",
+    "mode": "0600"
+  },
+  "owner_group_mode_preserved": true,
+  "rollback": "NOT_REQUIRED",
+  "candidate_original_frozen_guard": "PASS",
+  "post_original_frozen_guard": "PASS",
+  "post_source_process": "PASS",
+  "source_files": [
+    {
+      "path": "/etc/netplan/01-netcfg.yaml",
+      "bytes": 599,
+      "sha256": "249f681e6c397cc58a4f205c22cdbfd98510870ebd9a362b024cbec998bd2d9e"
+    },
+    {
+      "path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "bytes": 741,
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    {
+      "path": "/etc/suricata/rules/9010-web-validation.rules",
+      "bytes": 2998,
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "path": "/etc/suricata/rules/9020-auth-validation.rules",
+      "bytes": 374,
+      "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+    },
+    {
+      "path": "/etc/suricata/rules/9039-lab-validation.rules",
+      "bytes": 698,
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "path": "/etc/suricata/rules/local.rules",
+      "bytes": 2620,
+      "sha256": "bc6bf9c37423c27b07210c85999dc78f771df58c41751f0f660bb6158dfd19e7"
+    },
+    {
+      "path": "/etc/suricata/suricata.yaml",
+      "bytes": 11458,
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    {
+      "path": "/etc/tmpfiles.d/soc-suricata.conf",
+      "bytes": 41,
+      "sha256": "dcf4256185143c471f324ef661d5b2e91d50fa6213d24962f6e0beaae95cffeb"
+    },
+    {
+      "path": "/run/systemd/network/10-netplan-ens33.network",
+      "bytes": 140,
+      "sha256": "bcc30520e9ffd743b4dd65c84807fc0563715600802c7f7ed5e26fbb2ba4ea15"
+    },
+    {
+      "path": "/run/systemd/network/10-netplan-ens37.network",
+      "bytes": 133,
+      "sha256": "380608c28f24c8c4ec7181c9c56c2804ce7f1f42ff8e3b83917acb1f4f07a5c9"
+    },
+    {
+      "path": "/run/systemd/network/10-netplan-ens38.network",
+      "bytes": 96,
+      "sha256": "deb0640b5818387613c30707390932dfbdd535c472e6d794edaf2aa79955b33a"
+    },
+    {
+      "path": "/usr/lib/systemd/system/suricata.service",
+      "bytes": 691,
+      "sha256": "97ffbba3c966006bbf976ce11b7c91e4af14ac15027969fa28d359f7d28a0ef7"
+    },
+    {
+      "path": "/usr/lib/systemd/system/systemd-networkd.service",
+      "bytes": 2428,
+      "sha256": "38ab8b44491353e11502b1eab3a8e67cd1845845397ae09db36e211a6d8bfce7"
+    },
+    {
+      "path": "/var/lib/suricata/rules/suricata.rules",
+      "bytes": 45352269,
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    }
+  ],
+  "ipc": {
+    "version": "8.0.6 RELEASE",
+    "capture-mode": "AF_PACKET_DEV",
+    "running-mode": "workers",
+    "ruleset-stats": [
+      {
+        "id": 0,
+        "rules_loaded": 52601,
+        "rules_failed": 0,
+        "rules_skipped": 0
+      }
+    ],
+    "ruleset-failed-rules": [],
+    "iface-list": {
+      "count": 1,
+      "ifaces": [
+        "ens38"
+      ]
+    }
+  },
+  "listener": {
+    "canonical_path": "/run/suricata/suricata-command.socket",
+    "kernel_bind_path": "/var/run/suricata/suricata-command.socket",
+    "kernel_socket_inode": "775332",
+    "owner_pid": 48708,
+    "listener_flags": "00010000",
+    "listener_type": "0001",
+    "listener_state": "01",
+    "filesystem_socket_identity": {
+      "dev": 25,
+      "inode": 8821,
+      "uid": 110,
+      "gid": 110,
+      "type": 49152,
+      "mode": 432,
+      "nlink": 1,
+      "mtime_ns": 1795587353051276448,
+      "ctime_ns": 1795587353051276448
+    }
+  },
+  "current_processes": {
+    "suricata.service": {
+      "pid": 48708,
+      "start_monotonic": 56080935307,
+      "proc_start_ticks": 5608092,
+      "cgroup_unit": "suricata.service",
+      "loaded_exe_sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+      "installed_exe_sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    "systemd-networkd.service": {
+      "pid": 39564,
+      "start_monotonic": 55919616902,
+      "proc_start_ticks": 5591961,
+      "cgroup_unit": "systemd-networkd.service",
+      "loaded_exe_sha256": "e4ab77a36ee958f052b0100b60583716904a393159227e1e895469199e1fd8f9",
+      "installed_exe_sha256": "e4ab77a36ee958f052b0100b60583716904a393159227e1e895469199e1fd8f9"
+    }
+  },
+  "suricata": {
+    "version": "8.0.6",
+    "af_packet": true,
+    "monitor_iface": "ens38",
+    "monitor_l3": []
+  },
+  "final_guard_observed_at": "2026-11-25T11:14:57.827991+00:00",
+  "roles": {
+    "gateway": {
+      "frozen_guard": "PASS",
+      "checks": {
+        "finalized": true,
+        "unarmed": true,
+        "known_mode": true,
+        "owned_semantic_equal": true,
+        "other_semantic_equal": true,
+        "recorded_network_equal": true
+      },
+      "mode": "online",
+      "generation": 13,
+      "phase": "finalized",
+      "armed": false,
+      "state_sha256": "2d96e6e7444bcbd7850b962e1fc48172124171aade59f46e7fd204741b61257d"
+    },
+    "sensor": {
+      "frozen_guard": "PASS",
+      "checks": {
+        "finalized": true,
+        "unarmed": true,
+        "known_mode": true,
+        "owned_semantic_equal": true,
+        "other_semantic_equal": true,
+        "recorded_network_equal": true
+      },
+      "mode": "online",
+      "generation": 13,
+      "phase": "finalized",
+      "armed": false,
+      "state_sha256": "ec6280614bbf6c3ac00ec291eb1639197ac910de96606807786093caf3572175"
+    }
+  },
+  "first_prepare_failures": [
+    {
+      "attempt": 1,
+      "result": "BLOCKED",
+      "error_code": "SOURCE_OWNER_OR_PERMISSIONS_DIFFERS",
+      "state_write_performed": false,
+      "state_replace_attempted": false
+    },
+    {
+      "attempt": 2,
+      "result": "BLOCKED",
+      "error_code": "UNIQUE_SURICATA_SOCKET_REQUIRED",
+      "state_write_performed": false,
+      "state_replace_attempted": false
+    }
+  ],
+  "journal_scope": {
+    "networkd_managed_start_observed": true,
+    "suricata_graceful_stop_start_observed": true,
+    "current_invocation_engine_start_observed": true,
+    "requestor": "NOT VERIFIED",
+    "apt_causality": "NOT VERIFIED",
+    "hyperscan_cache_warning_retained": true
+  },
+  "private_receipt_commitments": [
+    {
+      "path": "runtime/sensor-identity-2026-11-25/identity-01.private.json",
+      "bytes": 28367,
+      "sha256": "9d235e0388309bea09fe4849cfeb4cdbc49515d91dcec1856468276ae089e323"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/lineage-02.private.json",
+      "bytes": 12699,
+      "sha256": "e311c0332a86a0e1343028634a3332fbf3016bb290c926a2df25dfb839acc6b8"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/socket-03.private.json",
+      "bytes": 2990,
+      "sha256": "e2f365bc99af384932bdc75850f364d336cc4d6933b60c90407f5f7d8c1c8169"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/ipc-04.private.json",
+      "bytes": 1917,
+      "sha256": "897dfccad4c4d6818378ecf3ac2232a48595b67dc844de0137532a3f3136c2e3"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/reconcile-prepare-01.private.json",
+      "bytes": 1541,
+      "sha256": "bd1cd71b5b45e2b8c1e0c8e004eced95fe3465837b4c1f5f8f3f5ead01de4351"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/reconcile-prepare-02.private.json",
+      "bytes": 1537,
+      "sha256": "c27fa8b293ce9c77adfb7c35c528df2e831b2467d28553883ad9e766baec84b1"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/reconcile-prepare-03.private.json",
+      "bytes": 35787,
+      "sha256": "dcfb957c44c1df9200c7c52597378174893c139b45e15b8765ca2edd814ded1d"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/intent-apply-01.private.json",
+      "bytes": 1333,
+      "sha256": "181ccd024c9f0ed7271ffe92600fbde07eccd81565c804a260341270fe8c0c48"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/reconcile-apply-01.private.json",
+      "bytes": 12037,
+      "sha256": "661a9b83d57aece947ef96fc049fc48a5514574ee32c484ef2db11fe50ae3897"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/final-guard-04.private.json",
+      "bytes": 5782,
+      "sha256": "8c9c9191b04a68caf1de0d6888ded4ec936dbf2a15190d6680dbe48390640f44"
+    },
+    {
+      "path": "runtime/sensor-identity-2026-11-25/sensor-state-before-01.private.bin",
+      "bytes": 16515,
+      "sha256": "b0d0d05d164aeb63526228e4e64f00ecbd04254aaf1ee4a061fe67c8ef1bf94d"
+    }
+  ],
+  "independent_review": "Exact original/proof/candidate/state and final receipts independently recomputed locally; not new remote capture evidence",
+  "actual_restore_or_physical_dr": "NOT VERIFIED",
+  "fresh_capture_event_original_store_and_e2e": "BLOCKED"
+}

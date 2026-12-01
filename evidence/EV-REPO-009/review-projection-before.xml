@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.509" timestamp="2026-11-25T01:11:24.310097+09:00" hostname="DESKTOP-QIFELML"><testcase classname="tests.test_ai_siem_tool" name="test_legacy_synthetic_origin_overrides_a_collector_runtime_declaration" time="0.057"><failure message="AssertionError: assert (True and &lt;DataProvenan...ME: 'RUNTIME'&gt; == &lt;DataProvenan...: 'SYNTHETIC'&gt;&#10; +  where True = ToolResult(success=True, tool_name='query_siem_alerts', data=[{'evidence_id': 'EV-SIEM-728886b49d24d74dc43a7a9a5f4f47f...0e3c1186912608560c0f750159e2e5cbec567a0e554'}}], error_message=None, records_returned=4, latency_ms=11.241599975619465).success&#10;  &#10;  - SYNTHETIC&#10;  + RUNTIME)">rig = {'body': b'{"timed_out": false, "_shards": {"failed": 0}, "hits": {"total": {"value": 4, "relation": "eq"}, "hits": [{...application/json'}, 'connections': [&lt;test_ai_siem_tool.rig.&lt;locals&gt;.FakeConnection object at 0x00000280482802F0&gt;], ...}
+
+    def test_legacy_synthetic_origin_overrides_a_collector_runtime_declaration(rig):
+        hits = source_copies(); first = hits[0]
+        first["_source"]["data_origin"] = "SYNTHETIC"
+        rig["apply_source_projection"] = True
+        rig["body"] = json.dumps(envelope(hits)).encode()
+        tool = siem.SiemQueryTool(**rig["config"], collector_provenance={(first["_index"], first["_id"]): DataProvenance.RUNTIME})
+        result = tool.execute(**ARGS)
+&gt;       assert result.success and result.data[0]["data_provenance"] == DataProvenance.SYNTHETIC
+E       AssertionError: assert (True and &lt;DataProvenan...ME: 'RUNTIME'&gt; == &lt;DataProvenan...: 'SYNTHETIC'&gt;
+E        +  where True = ToolResult(success=True, tool_name='query_siem_alerts', data=[{'evidence_id': 'EV-SIEM-728886b49d24d74dc43a7a9a5f4f47f...0e3c1186912608560c0f750159e2e5cbec567a0e554'}}], error_message=None, records_returned=4, latency_ms=11.241599975619465).success
+E         
+E         - SYNTHETIC
+E         + RUNTIME)
+
+tests\test_ai_siem_tool.py:337: AssertionError</failure></testcase></testsuite></testsuites>

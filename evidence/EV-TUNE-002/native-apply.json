@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "scope": "EXACT_HOST_BOUND_RULE_CHANGE_AND_OWNED_RESTART_ONLY",
+  "data_provenance": "RUNTIME",
+  "private_report_sha256": "1e60f222e99fbf63ae4ea327e3f81278ba511ad07d264767bac25ea7d04d2812",
+  "helper_sha256": "72859be817a8bf3ed0690611a77adf8214c72f919c787e2c81348da254e2094d",
+  "before_rules_sha256": "0628f05f1d80b281febb96f56dd052ca73e4f5ecc2d5471f357f7b7980c8ae18",
+  "after_rules_sha256": "da0fb41f32441ada34d674b94db1765c08a074998a06f52d0857f95d3ec754f7",
+  "native_config_test": "PASS",
+  "owned_manager_restart": true,
+  "host_bind_inode_preserved": true,
+  "config_and_key_bytes_and_permissions_preserved": true,
+  "client_keys_inode_identity": "Only the separately observed inode replacement is allowed after owned restart; bytes/permissions/device/nlink1 remain identical",
+  "observed_native_client_keys_inode_replacements": [
+    {
+      "path": "/var/ossec/etc/client.keys",
+      "before_inode": 100127,
+      "after_inode": 20056,
+      "uid": 0,
+      "gid": 999,
+      "mode": 416,
+      "device": 2096,
+      "link_count": 1,
+      "reason": "OWNED_WAZUH_RESTART_ATOMIC_CLIENT_KEYS_REPLACEMENT"
+    }
+  ],
+  "owned_clone_cleanup": {
+    "result": "PASS",
+    "owned_worker_absent": true,
+    "stop_performed": false
+  },
+  "completed_at_utc": "2026-11-24T10:53:58.691422+00:00",
+  "global_gates": "BLOCKED"
+}

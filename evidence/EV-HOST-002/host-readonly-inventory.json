@@ -1,0 +1,418 @@
+{
+  "evidence_id": "EV-HOST-002",
+  "schema_version": 1,
+  "scope": "readonly_host_inventory",
+  "data_provenance": "RUNTIME",
+  "collected_at": "2026-11-23T16:19:33.609807+09:00",
+  "expected_profile": {
+    "hypervisor": "Hyper-V",
+    "vms": [
+      "soc-attacker",
+      "soc-gateway",
+      "soc-victim",
+      "soc-sensor"
+    ],
+    "switches": [
+      "soc-vsw-mgmt",
+      "soc-vsw-attack",
+      "soc-vsw-victim"
+    ],
+    "host_mgmt_ip": "10.77.10.10/24",
+    "sensor_monitor_l3": "NONE"
+  },
+  "observations": [
+    {
+      "id": "HOST-OS",
+      "command": "Get-CimInstance Win32_OperatingSystem | Select Caption,Version,BuildNumber,OSArchitecture,LastBootUpTime",
+      "observed_at": "2026-11-23T16:16:02.2697614+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "Caption": "Microsoft Windows 11 Education",
+          "Version": "10.0.26100",
+          "BuildNumber": "26100",
+          "OSArchitecture": "64비트",
+          "LastBootUpTime": "2026-11-20T10:09:55.5+09:00"
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HOST-PRIVILEGE",
+      "command": "WindowsPrincipal.IsInRole(Administrator)",
+      "observed_at": "2026-11-23T16:16:04.4724461+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "administrator": false
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HOST-CPU",
+      "command": "Get-CimInstance Win32_Processor | Select Name,NumberOfCores,NumberOfLogicalProcessors,VirtualizationFirmwareEnabled,SecondLevelAddressTranslationExtensions,VMMonitorModeExtensions",
+      "observed_at": "2026-11-23T16:16:04.948362+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "Name": "Intel(R) Xeon(R) E-2374G CPU @ 3.70GHz",
+          "NumberOfCores": 4,
+          "NumberOfLogicalProcessors": 8,
+          "VirtualizationFirmwareEnabled": false,
+          "SecondLevelAddressTranslationExtensions": false,
+          "VMMonitorModeExtensions": false
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HOST-MEMORY",
+      "command": "Get-CimInstance Win32_ComputerSystem; Get-CimInstance Win32_OperatingSystem (memory fields only)",
+      "observed_at": "2026-11-23T16:16:11.2866244+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "total_ram_gib": 63.84,
+          "free_ram_gib": 34.3,
+          "hypervisor_present": true
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HOST-DISK",
+      "command": "Get-Volume | Select DriveLetter,DriveType,Size,SizeRemaining",
+      "observed_at": "2026-11-23T16:16:11.5967633+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "DriveLetter": "I",
+          "DriveType": "Fixed",
+          "size_gib": 100.0,
+          "free_gib": 81.98
+        },
+        {
+          "DriveLetter": "C",
+          "DriveType": "Fixed",
+          "size_gib": 1761.35,
+          "free_gib": 52.51
+        }
+      ],
+      "scope": "readonly_query",
+      "sanitization": "Fixed volume capacity fields only; labels and serial numbers were not collected."
+    },
+    {
+      "id": "HYPERV-FEATURES",
+      "command": "Get-WindowsOptionalFeature -Online | Where FeatureName -like Microsoft-Hyper-V*",
+      "observed_at": "2026-11-23T16:16:51.9568205+09:00",
+      "result": "BLOCKED",
+      "actual": null,
+      "scope": "readonly_query",
+      "error": "Administrator elevation required for this read-only Windows optional-feature query. Current feature state NOT VERIFIED.",
+      "error_category": "ACCESS_DENIED"
+    },
+    {
+      "id": "HYPERV-MODULE",
+      "command": "Get-Module -ListAvailable -Name Hyper-V",
+      "observed_at": "2026-11-23T16:16:54.0272819+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "Name": "Hyper-V",
+          "Version": "2.0.0.0"
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HYPERV-COMMANDS",
+      "command": "Get-Command Get-VM,Get-VMSwitch,Get-VMNetworkAdapter",
+      "observed_at": "2026-11-23T16:16:54.2029283+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "name": "Get-VM",
+          "available": true,
+          "source": "Hyper-V"
+        },
+        {
+          "name": "Get-VMSwitch",
+          "available": true,
+          "source": "Hyper-V"
+        },
+        {
+          "name": "Get-VMNetworkAdapter",
+          "available": true,
+          "source": "Hyper-V"
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HOST-SERVICES",
+      "command": "Get-Service vmms,vmcompute,hns,WslService,LxssManager,com.docker.service,VMAuthdService,VMnetDHCP,VMware NAT Service",
+      "observed_at": "2026-11-23T16:16:55.5935178+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "name": "vmms",
+          "found": true,
+          "state": "Running"
+        },
+        {
+          "name": "vmcompute",
+          "found": true,
+          "state": "Running"
+        },
+        {
+          "name": "hns",
+          "found": true,
+          "state": "Running"
+        },
+        {
+          "name": "WslService",
+          "found": true,
+          "state": "Running"
+        },
+        {
+          "name": "LxssManager",
+          "found": false,
+          "state": "NOT FOUND"
+        },
+        {
+          "name": "com.docker.service",
+          "found": true,
+          "state": "Stopped"
+        },
+        {
+          "name": "VMAuthdService",
+          "found": true,
+          "state": "Running"
+        },
+        {
+          "name": "VMnetDHCP",
+          "found": true,
+          "state": "Running"
+        },
+        {
+          "name": "VMware NAT Service",
+          "found": true,
+          "state": "Running"
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HYPERV-VMS",
+      "command": "Get-VM | Select Name,State,Generation,ProcessorCount,MemoryAssigned,MemoryStartup",
+      "observed_at": "2026-11-23T16:16:56.2240273+09:00",
+      "result": "BLOCKED",
+      "actual": null,
+      "scope": "readonly_query",
+      "error": "Current session lacks authorization to read Hyper-V inventory. Existence and configuration of approved VMs/switches NOT VERIFIED.",
+      "error_category": "ACCESS_DENIED"
+    },
+    {
+      "id": "HYPERV-SWITCHES",
+      "command": "Get-VMSwitch | Select Name,SwitchType",
+      "observed_at": "2026-11-23T16:17:03.4265785+09:00",
+      "result": "BLOCKED",
+      "actual": null,
+      "scope": "readonly_query",
+      "error": "Current session lacks authorization to read Hyper-V inventory. Existence and configuration of approved VMs/switches NOT VERIFIED.",
+      "error_category": "ACCESS_DENIED"
+    },
+    {
+      "id": "VMWARE-PROCESSES",
+      "command": "Get-Process vmware,vmware-vmx,vmnat,vmnetdhcp | Select ProcessName,Id (no command lines)",
+      "observed_at": "2026-11-23T16:17:04.0638769+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "ProcessName": "vmnat",
+          "Id": 4664
+        },
+        {
+          "ProcessName": "vmnetdhcp",
+          "Id": 4980
+        },
+        {
+          "ProcessName": "vmware",
+          "Id": 7944
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HOST-ADAPTERS",
+      "command": "Get-NetAdapter | Select Name,InterfaceDescription,ifIndex,Status,MacAddress,LinkSpeed",
+      "observed_at": "2026-11-23T16:17:04.0918096+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "Name": "VMware Network Adapter VMnet10",
+          "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+          "ifIndex": 10,
+          "Status": "Up",
+          "LinkSpeed": "100 Mbps"
+        }
+      ],
+      "scope": "readonly_query",
+      "sanitization": "Only approved-switch-related or conflicting VMnet10 adapters retained. MACs and unrelated adapters remain in ignored local raw evidence."
+    },
+    {
+      "id": "HOST-IPV4",
+      "command": "Get-NetIPAddress -AddressFamily IPv4 | Select InterfaceAlias,InterfaceIndex,IPAddress,PrefixLength,AddressState",
+      "observed_at": "2026-11-23T16:17:20.7831908+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "IPAddress": "10.77.10.1",
+          "PrefixLength": 24,
+          "AddressState": "Preferred"
+        }
+      ],
+      "scope": "readonly_query",
+      "sanitization": "Only lab CIDRs and VMnet10 records retained; unrelated host IP addresses omitted."
+    },
+    {
+      "id": "HOST-ROUTES",
+      "command": "Get-NetRoute -AddressFamily IPv4 | Select InterfaceAlias,DestinationPrefix,NextHop,RouteMetric",
+      "observed_at": "2026-11-23T16:17:27.8418435+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "DestinationPrefix": "10.77.10.255/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "DestinationPrefix": "10.77.10.1/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "DestinationPrefix": "10.77.10.0/24",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        }
+      ],
+      "scope": "readonly_query",
+      "sanitization": "Only lab destination prefixes retained."
+    },
+    {
+      "id": "HOST-LISTENERS",
+      "command": "Get-NetTCPConnection -State Listen (approved service ports only)",
+      "observed_at": "2026-11-23T16:17:27.9360369+09:00",
+      "result": "PASS",
+      "actual": [],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "DOCKER-VERSION",
+      "command": "docker version --format Client/Server Version, OS and Architecture (no env/config inspection)",
+      "observed_at": "2026-11-23T16:17:30.4477943+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "ClientVersion": "29.9.2",
+          "ServerVersion": "29.9.2",
+          "ServerOs": "linux",
+          "ServerArch": "amd64"
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "DOCKER-COMPOSE",
+      "command": "docker compose version --short",
+      "observed_at": "2026-11-23T16:17:30.6118233+09:00",
+      "result": "PASS",
+      "actual": [
+        "5.6.1"
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "HOST-ISO-EXISTENCE",
+      "command": "Test-Path C:/SOC-Lab and designated ISO files (no file contents)",
+      "observed_at": "2026-11-23T16:17:31.0602988+09:00",
+      "result": "PASS",
+      "actual": [
+        {
+          "soc_lab_root_exists": true,
+          "ubuntu_iso_expected_path_exists": true,
+          "kali_iso_expected_path_exists": true
+        }
+      ],
+      "scope": "readonly_query"
+    },
+    {
+      "id": "WSL-VERSION",
+      "command": "wsl.exe --version",
+      "observed_at": "2026-11-23T16:18:47.140310+09:00",
+      "result": "PASS",
+      "actual": [
+        "WSL 버전: 2.7.12.0\r\n커널 버전: 6.18.33.2-2\r\nWSLg 버전: 1.0.73.2\r\nMSRDC 버전: 1.2.7214\r\nDirect3D 버전: 1.611.1-81528511\r\nDXCore 버전: 10.0.26100.1-240331-1435.ge-release\r\nWindows 버전: 10.0.26100.9974"
+      ],
+      "native_exit_code": 0,
+      "note": "Native byte output decoded as UTF-16LE; no guest distribution launched.",
+      "scope": "readonly_query"
+    },
+    {
+      "id": "WSL-DISTROS",
+      "command": "wsl.exe --list --verbose",
+      "observed_at": "2026-11-23T16:18:47.213791+09:00",
+      "result": "PASS",
+      "actual": [
+        "NAME              STATE           VERSION\r\n* docker-desktop    Running         2"
+      ],
+      "native_exit_code": 0,
+      "note": "Native byte output decoded as UTF-16LE; no guest distribution launched.",
+      "scope": "readonly_query"
+    }
+  ],
+  "raw_evidence": {
+    "path": "runtime/wp03-host-2026-11-23/host-readonly-raw.json",
+    "gitignored": true,
+    "sha256": "a488c91956718a1754ec22236f13e4404472886ffa0d13c2faf98d74667c69b3"
+  },
+  "verified_findings": [
+    "Current session is not an administrator; optional-feature, Get-VM and Get-VMSwitch reads were denied.",
+    "vmms, vmcompute and hns services were observed Running; Hyper-V module 2.0.0.0 and three read cmdlets exist. Historical Disabled/NotFound cannot be reused as current facts.",
+    "VMnet10 is Up with 10.77.10.1/24 and the connected 10.77.10.0/24 host route. Host management 10.77.10.10 was not in the queried IPv4 inventory.",
+    "VMware UI/NAT/DHCP processes were observed; no vmware-vmx process was returned by the targeted query. Guest identity, NIC mapping and guest Linux interfaces were not queried.",
+    "C: free space was 52.51 GiB at collection, versus 166 GiB aggregate planned VM virtual-disk capacity in existing provisioning references. This is a storage-planning constraint, not proof existing VM disks are absent.",
+    "CPU WMI virtualization capability fields were false while HypervisorPresent was true. Firmware disabled is not inferred from those fields.",
+    "Only docker-desktop was returned by WSL list and was Running with WSL version 2; no WSL distro was launched.",
+    "No listeners on the queried approved service ports were returned by the Windows TCP snapshot. Container binding behavior and Wazuh health were not validated."
+  ],
+  "gates": {
+    "GATE-HOST-01": {
+      "status": "BLOCKED",
+      "reason": "Required Hyper-V feature/VM/switch inventory cannot be verified in the current session; capacity and subnet transition remain unresolved."
+    },
+    "GATE-NET-01": {
+      "status": "BLOCKED",
+      "reason": "No authorized traffic/capture or guest monitoring-interface L3 inspection performed; same-flow tcpdump visibility NOT VERIFIED."
+    }
+  },
+  "mutations_performed": [],
+  "limitations": [
+    "Read-only queries do not certify host/network readiness or an end-to-end pipeline.",
+    "No guest login, packet generation, capture, service control, VM power operation, network reconfiguration, feature change or elevation was attempted.",
+    "Initial WSL collection formatting failed; the error remains in ignored collector-normalization-error.json and native WSL outputs were re-read with UTF-16LE decoding."
+  ],
+  "required_followup": [
+    "Run the same Hyper-V feature/VM/switch read queries in an already authorized elevated context and record the current values before planning feature enablement or reboot.",
+    "Resolve intended ownership of 10.77.10.1 and preserve rollback for VMnet10 routes/adapter state. Confirm workload dependency before any adapter change.",
+    "Confirm existing VM disk placement and planned storage headroom; do not provision based on historical free-space claims.",
+    "Validate actual guest NIC/MAC mapping and NO L3 monitor condition, routing/firewall/mirror and same-flow tcpdump in gate order."
+  ]
+}

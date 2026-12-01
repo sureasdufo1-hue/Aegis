@@ -1,0 +1,323 @@
+{
+  "evidence_id": "EV-SNORT-002",
+  "result": "PASS",
+  "scope": "NATIVE_SENSOR_ONE_BENIGN_RULE_SAME_TWO_ACTUAL_PCAPS_ONLY",
+  "data_provenance": "RUNTIME",
+  "processing": "OFFLINE_PCAP_NATIVE_SENSOR",
+  "pcap_origin": "Actual authorized benign Lab traffic captured during separately evidenced live Suricata runs",
+  "verdict": "BENIGN",
+  "attack_mapping": "Not applicable",
+  "global_gates": "BLOCKED",
+  "wazuh_siem_e2e": "BLOCKED",
+  "runtime": {
+    "component": "soc-sensor",
+    "snort": "3.12.2.0",
+    "libdaq_api": "3.0.27",
+    "guest_glibc": "glibc 2.39",
+    "guest_libc_package": "2.39-0ubuntu8.12",
+    "prefix": "/opt/soc-lab/snort-3.12.2.0",
+    "execution_started_utc": "2026-11-24T08:19:04.660211+00:00",
+    "execution_completed_utc": "2026-11-24T08:19:07.452343+00:00",
+    "native_loader_elf_count": 34,
+    "native_commands_all_exit_zero": 42,
+    "native_config_test": "PASS; one rule, zero warnings; actual original stdout published",
+    "live_snort_service_started": false
+  },
+  "rule": {
+    "sid": 9199001,
+    "rev": 1,
+    "suricata_equivalent_sid": 9039001,
+    "marker_ascii": "SOC-LAB-EVE-TEST",
+    "runtime_inline_rule_sha256_without_linefeed": "2fde08d8dc2e437562ce288acfe45ad59016cc72f56f7f37bdf3ec8735c788eb",
+    "repository_source": {
+      "path": "snort/rules/9199-lab-validation.rules",
+      "bytes": 201,
+      "sha256": "10dde327cf72836f7e64cae8dae6dc130ff9899b17d1386e5052fe227a9cd25c"
+    },
+    "difference": "Repository/evidence .rules adds exactly one LF after the identical runtime RULE string. Lua embeds that original rule string; no detection predicate changed.",
+    "runtime_lua_sha256": "48aa7f1d316d31c34f5bd37240c4556e3ff7c52dfd13142cc38f7e26cde77d45",
+    "source_linter": {
+      "canonical_snort_rules": 11,
+      "unique_sids": 11,
+      "errors": 0
+    }
+  },
+  "comparison": {
+    "positive": {
+      "suricata_live_alerts": 3,
+      "snort_offline_alerts": 3,
+      "pcap_records": 6,
+      "icmp_id": 49330
+    },
+    "negative": {
+      "suricata_target_sid_alerts": 0,
+      "snort_offline_alerts": 0,
+      "pcap_records": 6,
+      "icmp_id": 49331
+    },
+    "same_positive_request_packets": [
+      {
+        "icmp_seq": 1,
+        "snort_packet_number": 1,
+        "capture_timestamp_utc": "2026-11-24T07:34:02.545040+00:00",
+        "actual_frame_sha256": "7a245a6f215fae8d25b4d06fa5772bfd02a6f6e597d7f981a05f724d42b0bc10",
+        "actual_payload_sha256": "003843678f186709c76441272cc063b858026d23c68fc55cfd8219ff38c1cee9",
+        "snort_raw_line_sha256": "012daafef7a5a409eb177f86a163b8bcb50eea1a26199241aceeb69308c85554",
+        "suricata_raw_line_sha256": "5c28e314128ff3378745e4ff5c6c3a8b3a4025d8292436aa88b45e1df9344f31",
+        "suricata_flow_id": 537180257785178
+      },
+      {
+        "icmp_seq": 2,
+        "snort_packet_number": 3,
+        "capture_timestamp_utc": "2026-11-24T07:34:03.547241+00:00",
+        "actual_frame_sha256": "da600bdc738d9da1575855aa9d81fba4130c8c0b86319ef0b1a67d0fba65981f",
+        "actual_payload_sha256": "338800c2770a18935b88bb72ebb9a2259ebc77ca8ce34e5c9f671abae0fc472f",
+        "snort_raw_line_sha256": "cca4804cfb3920ab3adc0fe5e191532777b64c83d93d645e477951ee00dd4649",
+        "suricata_raw_line_sha256": "89e46211d2dd8a022f1e3c629a5a4301da35c9dcf6c39c1d258f4eeaec3d821b",
+        "suricata_flow_id": 537180257785178
+      },
+      {
+        "icmp_seq": 3,
+        "snort_packet_number": 5,
+        "capture_timestamp_utc": "2026-11-24T07:34:04.549399+00:00",
+        "actual_frame_sha256": "ab4e5e93e35ad3c96f516d8b305f052e83d3f630d7a180cc524b69682218d694",
+        "actual_payload_sha256": "e294673e0c52a726cdb666e8e131b49c883e3fdfaa9038a2104be55311ec99df",
+        "snort_raw_line_sha256": "07dae0b8ae0f4700070edc555688dffa0697db7f657c6bc3f41fd04b2e7f9d2a",
+        "suricata_raw_line_sha256": "f0503d7f0c660f7cf699c78d8408ef0ae08c9cfe192c55606cade55118420e5e",
+        "suricata_flow_id": 537180257785178
+      }
+    ],
+    "snort_negative_alert_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "negative_raw_alert_file_exported": false,
+    "negative_proof": "Native report and six received/analyzed packets in original negative stdout; zero alerts pertains only to this rule/PCAP."
+  },
+  "pcaps": [
+    {
+      "role": "positive",
+      "path": "evidence/EV-PCAP-002/positive-sensor.pcap",
+      "bytes": 756,
+      "sha256": "97c7bdf69d53842b51acc6499b01a9007f547f763e70d429c86871ab33b348da",
+      "records": 6,
+      "icmp_id": 49330
+    },
+    {
+      "role": "negative",
+      "path": "evidence/EV-PCAP-002/negative-sensor.pcap",
+      "bytes": 756,
+      "sha256": "ea0f8dcc0869d5916c675c7afcbd44813bfbe6885d64c471372faaedbb6f5577",
+      "records": 6,
+      "icmp_id": 49331
+    }
+  ],
+  "public_artifacts": [
+    {
+      "file": "alerts-canary.jsonl",
+      "bytes": 1350,
+      "sha256": "75cd6d3fdd3ae941883a1a3acc5ee6b5a03c5a7e08a7c9b8bd401556ccb4dadc",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/positive/alert_json.txt",
+      "source_name": "positive/alert_json.txt",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "snort-canary.lua",
+      "bytes": 539,
+      "sha256": "48aa7f1d316d31c34f5bd37240c4556e3ff7c52dfd13142cc38f7e26cde77d45",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/snort-canary.lua",
+      "source_name": "snort-canary.lua",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "version.txt",
+      "bytes": 591,
+      "sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/version.stdout",
+      "source_name": "version.stdout",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "daq-api.txt",
+      "bytes": 7,
+      "sha256": "a50d6403fe8295f273a3df96d2c2f389adb3bf5dee5688c5dbf10e019ec8996d",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/daq-api.stdout",
+      "source_name": "daq-api.stdout",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "daq-list.txt",
+      "bytes": 467,
+      "sha256": "ade410dfd076f5191b14682a5f0c66482c625421d675dc40f490c982ddcfa658",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/daq-list.stdout",
+      "source_name": "daq-list.stdout",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "config-test.txt",
+      "bytes": 1485,
+      "sha256": "85c600bcfdd0fd80183ea144e5e179e584f6713b6c8d865c798148bec5e91140",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/config-test.stdout",
+      "source_name": "config-test.stdout",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "positive.txt",
+      "bytes": 3571,
+      "sha256": "af0ed40b2b4c1c0c5ec997ddf894b31072f67e3999ad939a5fcd2808c2ec924d",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/positive.stdout",
+      "source_name": "positive.stdout",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "negative.txt",
+      "bytes": 3124,
+      "sha256": "36a03d282739b74c8ec0679de947afb56b3d421713183cabcce70a873c8eb251",
+      "source_guest_path": "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/negative.stdout",
+      "source_name": "negative.stdout",
+      "bytes_preserved_exactly": true
+    },
+    {
+      "file": "native-validation.json",
+      "bytes": 41821,
+      "sha256": "861b95aa3e93da011ba38f7873d72b6d218cc4564ea6ef5d9a7d33648349a481"
+    },
+    {
+      "file": "canary.rules",
+      "bytes": 201,
+      "sha256": "10dde327cf72836f7e64cae8dae6dc130ff9899b17d1386e5052fe227a9cd25c"
+    }
+  ],
+  "build": {
+    "result": "PASS",
+    "scope": "PRIVATE_BUILD_ONLY",
+    "immutable_image": "sha256:7bc8c95e2183fe3df0cc3a8cf818e56519a1eeffb9b6da1b9c64e790256cd094",
+    "container_exit_code": 0,
+    "oom_killed": false,
+    "archive_bytes": 10253030,
+    "archive_sha256": "939f7ad49809a3e0bda9049b9ff92685d53978d146bf12509259dcc9cdde4412",
+    "manifest_sha256": "5f21c86f3e7136176b2304816e50cd0f5ebc04864b6649ad52b9e0c2c6316997",
+    "archive_members": 408,
+    "expanded_bytes": 31122437,
+    "native_deploy_run_id": "snort-deploy-20261124-03"
+  },
+  "preserved_failures": [
+    {
+      "attempt": "compile-run-01",
+      "reported_result": "BLOCKED",
+      "actual_container_exit_code": 1,
+      "phase": "snort-configure",
+      "observed_cause": "LIBLZMA_LIBRARY-NOTFOUND",
+      "remedy_scope": "Exact builder-only liblzma-dev dependency; no sensor build toolchain/APT modification by this deployment"
+    },
+    {
+      "attempt": "native-deploy-20261124-01",
+      "reported_result": "BLOCKED",
+      "changed_prefix": false,
+      "observed_cause": "tarfile.data_filter changed bin/appid_detector_builder.sh mode 0555 to 0755; size/hash equal; final prefix absent",
+      "remedy_scope": "New R03 installer retains data_filter path/link/ownership protections and restores only prevalidated member modes; original manifest checks unchanged; new run and original failed stage retained"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "runtime/snort-build-2026-11-24/native-proof.json",
+      "bytes": 41821,
+      "sha256": "861b95aa3e93da011ba38f7873d72b6d218cc4564ea6ef5d9a7d33648349a481"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/native-validate-20261124-01/result.json",
+      "bytes": 44729,
+      "sha256": "a4d5a64d58bd7d8cd311cb5194f0076f2eac1de2c1e42dea9b46ca24e8a609a9"
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/snort-native-selected-files.json",
+      "bytes": 34239,
+      "sha256": "ca5b52cb2f844b4f664731674a57d90401b73b148c500994ff3ff1200c84b96b"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/native-deploy-20261124-01/result.json",
+      "bytes": 3138,
+      "sha256": "977965fcee04bd7deab3338e3f7e7b6a38966cac9e0e8cee68c77132d3036bbc"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/native-deploy-20261124-01/mismatch-readonly.json",
+      "bytes": 643,
+      "sha256": "f0b054494efdb23acef3423ad290f047df85c9c8ef40c524338e37171af54684"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/native-deploy-20261124-02/result.json",
+      "bytes": 3112,
+      "sha256": "ee4b42b0af3083cc4ee19c98212695e7de2230183a1ef5f1d6203c148e724d76"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/compile-run-01/result.json",
+      "bytes": 5039,
+      "sha256": "1eee00c39c656c64695b9f38df01361540c353e041e1567cebb7d9dac1f36f9b"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/compile-run-01/export/build-result.json",
+      "bytes": 218,
+      "sha256": "e3c6ca3b2e850e3e73d536bc003b8c2b9425826e3adfc40e0839f51dbcd13eea"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/compile-run-01/export/build.stderr",
+      "bytes": 4173,
+      "sha256": "1c711757362e71d940d7ac0b83957f67b449ce5b4cd21440ee2b7327fac8bffd"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/compile-run-02/result.json",
+      "bytes": 4985,
+      "sha256": "37f3bd395b0e23b75d5278422891a268ae896a12410f0f8df7bab73e28512a29"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/compile-run-02/export/bundle.json",
+      "bytes": 527,
+      "sha256": "5cfab9ecbc260c5e454d6b6b1f7f58529422c750e99cd060c6950ff8804e2be1"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/compile-run-02/bundle-validation.json",
+      "bytes": 2963,
+      "sha256": "47d5e2cb85c935ad11d2dc79e932750d11cfbd0fc5cf04850ed43b993d4b0413"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/sensor-snort-offline.py",
+      "bytes": 14420,
+      "sha256": "5261fa766d4c8abad319977943ee58f99df45c5b8f9cf1696a72ef618f407806"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/deploy-snort-bundle.py",
+      "bytes": 11295,
+      "sha256": "04e39de808ec64f46772e02c4d0521210094530eb7f0331bd4a5c2cc77b82af7"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/deploy-snort-bundle-r03.py",
+      "bytes": 11699,
+      "sha256": "340285668422b13e94968b6039cf6a7ae944b7c7db13de8b056282d0b4d48858"
+    },
+    {
+      "path": "runtime/snort-build-2026-11-24/run-native-sensor-r03.py",
+      "bytes": 11560,
+      "sha256": "aee8c149a63559027ef9fc91b44d996e23022de423f5ddb7987dafa88f6890c1"
+    },
+    {
+      "path": "snort/rules/9199-lab-validation.rules",
+      "bytes": 201,
+      "sha256": "10dde327cf72836f7e64cae8dae6dc130ff9899b17d1386e5052fe227a9cd25c"
+    },
+    {
+      "path": "evidence/EV-SURI-002/eve-canary.jsonl",
+      "bytes": 2858,
+      "sha256": "c3778ba9d3e1fbd100d76aae15a61ce265c4806212e573be27ee4bb73dc413ca"
+    }
+  ],
+  "limitations": [
+    "One benign marker only; other repository Snort rules and attack coverage not validated.",
+    "Offline alert timestamps originate from the earlier captured packets, not new network traffic or Snort execution time.",
+    "No Wazuh/Indexer/Dashboard/E2E completion claim.",
+    "No long-term losslessness, throughput or false-positive rate claim."
+  ],
+  "publication_checks": {
+    "raw_selected_files_sha_bytes_verified": 8,
+    "all_native_commands_exit_zero": true,
+    "raw_alert_parsed_objects_equal_original_report": true,
+    "snort_payload_and_suricata_whole_frame_match_same_actual_request": true,
+    "all_artifacts_created_new": true
+  }
+}

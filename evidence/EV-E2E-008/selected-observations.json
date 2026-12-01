@@ -1,0 +1,532 @@
+{
+  "evidence_id": "EV-E2E-008",
+  "result": "PASS",
+  "scope": "SAME_TWO_PRESERVED_ACTUAL_PCAPS_NATIVE_SNORT_AND_ONE_NATIVE_MANAGER_EVE_BODY_COMPARISON_ONLY",
+  "recorded_at_utc": "2026-11-26T12:18:44.174148+00:00",
+  "case_id": "web-sql-20261126-01",
+  "upstream_evidence_id": "EV-E2E-007",
+  "source": {
+    "timestamp": "2026-11-26T10:53:43.474708Z",
+    "raw_event_ref": "sha256:89a6a2a66eeecf74aac97d44736d123f7b9b13209be861ec6a0619100f500d76",
+    "evidence_manifest_sha256": "36f988113bc2e7e5b8af5e546798411294da5025626d49149aabf8d503e2987a",
+    "metadata_sha256": "e0b177b69e200234b52f0074fb1f9dde56322c6518b0c41ecbf41a83766f5543",
+    "index": "wazuh-alerts-4.x-2026.11.26",
+    "document_id": "lWJ9F6IBdv-_rbnYfkFy",
+    "manager_id": "1795690423.268366",
+    "original_received_at": "2026-11-26T10:53:51.570526Z"
+  },
+  "snort": {
+    "result": "PASS",
+    "versions": {
+      "snort": "3.12.2.0",
+      "libdaq": "3.0.27"
+    },
+    "native_execution_provenance": "RUNTIME",
+    "commands": [
+      {
+        "tag": "loader",
+        "argv": [
+          "/lib64/ld-linux-x86-64.so.2",
+          "--list",
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort"
+        ],
+        "exit_code": 0,
+        "started_at_utc": "2026-11-26T12:16:19.670124+00:00",
+        "ended_at_utc": "2026-11-26T12:16:19.775655+00:00",
+        "canonical_deployed_files_unchanged_after_command": true
+      },
+      {
+        "tag": "version",
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "-V"
+        ],
+        "exit_code": 0,
+        "started_at_utc": "2026-11-26T12:16:19.781415+00:00",
+        "ended_at_utc": "2026-11-26T12:16:19.891569+00:00",
+        "canonical_deployed_files_unchanged_after_command": true
+      },
+      {
+        "tag": "daq",
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "--daq-list"
+        ],
+        "exit_code": 0,
+        "started_at_utc": "2026-11-26T12:16:19.901887+00:00",
+        "ended_at_utc": "2026-11-26T12:16:20.011586+00:00",
+        "canonical_deployed_files_unchanged_after_command": true
+      },
+      {
+        "tag": "T",
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "-c",
+          "/usr/local/etc/snort/snort.lua",
+          "-T",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261126-snort-current-01/logs/T"
+        ],
+        "exit_code": 0,
+        "started_at_utc": "2026-11-26T12:16:20.017676+00:00",
+        "ended_at_utc": "2026-11-26T12:16:20.123659+00:00",
+        "canonical_deployed_files_unchanged_after_command": true
+      },
+      {
+        "tag": "pcap-normal",
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "-c",
+          "/usr/local/etc/snort/snort.lua",
+          "-r",
+          "/var/lib/soc-lab-web-auth/20261126-snort-current-01/normal.pcap",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261126-snort-current-01/logs/pcap-normal"
+        ],
+        "exit_code": 0,
+        "started_at_utc": "2026-11-26T12:16:20.132330+00:00",
+        "ended_at_utc": "2026-11-26T12:16:20.342190+00:00",
+        "canonical_deployed_files_unchanged_after_command": true
+      },
+      {
+        "tag": "pcap-sql",
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "-c",
+          "/usr/local/etc/snort/snort.lua",
+          "-r",
+          "/var/lib/soc-lab-web-auth/20261126-snort-current-01/sql.pcap",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261126-snort-current-01/logs/pcap-sql"
+        ],
+        "exit_code": 0,
+        "started_at_utc": "2026-11-26T12:16:20.360006+00:00",
+        "ended_at_utc": "2026-11-26T12:16:20.573712+00:00",
+        "canonical_deployed_files_unchanged_after_command": true
+      }
+    ],
+    "rule_load_counters": {
+      "all_plan_custom_text_rules_verified": true,
+      "builtin_or_other_nontext_difference": 647,
+      "builtin_rules_reported": [
+        647
+      ],
+      "canonical_rules_loaded_once": true,
+      "canonical_rules_path": "/usr/local/etc/snort/rules/9100-local.rules",
+      "native_reported_builtin_count_verified": true,
+      "source_inventory": [
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100001
+        },
+        {
+          "gid": 1,
+          "rev": 3,
+          "sid": 9100002
+        },
+        {
+          "gid": 1,
+          "rev": 5,
+          "sid": 9100010
+        },
+        {
+          "gid": 1,
+          "rev": 3,
+          "sid": 9100011
+        },
+        {
+          "gid": 1,
+          "rev": 3,
+          "sid": 9100012
+        },
+        {
+          "gid": 1,
+          "rev": 3,
+          "sid": 9100013
+        },
+        {
+          "gid": 1,
+          "rev": 1,
+          "sid": 9100014
+        },
+        {
+          "gid": 1,
+          "rev": 1,
+          "sid": 9100015
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100020
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100021
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100022
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100030
+        }
+      ],
+      "text_rules": 12,
+      "total_rules_loaded": 659
+    },
+    "inputs": [
+      {
+        "key": "normal",
+        "data_provenance": "ACTUAL_LAB_CAPTURE",
+        "source": {
+          "bytes": 1188,
+          "sha256": "9375615bb451e1f24a4a772cece27fdfe97ab28194207313bacdcde0ab32435f"
+        },
+        "pcap": {
+          "captured_frame_bytes": 1004,
+          "checksums_verified_by_this_script": false,
+          "ethernet_padding_accepted": true,
+          "exact_EOF": true,
+          "records": 10
+        },
+        "native_packet_counters": {
+          "analyzed": 10,
+          "pcaps": 1,
+          "received": 10,
+          "rx_bytes": 1004
+        },
+        "result": "PASS",
+        "alerts": 0,
+        "all_rule_counts": {}
+      },
+      {
+        "key": "sql",
+        "data_provenance": "ACTUAL_LAB_CAPTURE",
+        "source": {
+          "bytes": 1203,
+          "sha256": "95bda8fb3b74790e58fb78c3e36f02064e8ad68e286d378c0373c3088e9eb2ad"
+        },
+        "pcap": {
+          "captured_frame_bytes": 1019,
+          "checksums_verified_by_this_script": false,
+          "ethernet_padding_accepted": true,
+          "exact_EOF": true,
+          "records": 10
+        },
+        "native_packet_counters": {
+          "analyzed": 10,
+          "pcaps": 1,
+          "received": 10,
+          "rx_bytes": 1019
+        },
+        "result": "PASS",
+        "alerts": 1,
+        "all_rule_counts": {
+          "1:9100010:5": 1
+        }
+      }
+    ],
+    "aggregate": {
+      "all_native_rule_counts": {
+        "1:9100010:5": 1
+      },
+      "builtin_or_other_rule_counts": {},
+      "case_count": 2,
+      "every_case_has_complete_readback": true,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "expected_selected_total": 1,
+      "failed_cases": 0,
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "observed_selected_sid_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0,
+        "9100014": 0,
+        "9100015": 0
+      },
+      "observed_selected_total": 1,
+      "passed_cases": 2,
+      "total_original_alert_records": 1,
+      "total_original_alert_records_complete": true
+    },
+    "event": {
+      "rule": "1:9100010:5",
+      "timestamp": "11/26-10:53:43.472603",
+      "epoch_us": 1795690423472603,
+      "record_sha256": "3983e775fe4f39d2f30d3efe04135f7e8a347ff7244aaa5cc81df82dacbf3b6f",
+      "record_bytes": 640,
+      "tuple": {
+        "src_addr": "10.77.20.20",
+        "src_port": 45130,
+        "dst_addr": "10.77.30.20",
+        "dst_port": 80,
+        "proto": "TCP"
+      },
+      "pkt_gen": "stream_tcp",
+      "pkt_num": 5,
+      "pkt_len": 75,
+      "b64_data_decoded_bytes": 75,
+      "b64_data_sha256": "b0686aa2d6552cf3f242a70ccf96c2d8ab8c8aa812bc291e6120257da4f750c2",
+      "packet_payload_not_published": true
+    },
+    "snort_output_is_not_capture_frame": "stream_tcp output buffer and internal pkt_num are not an original PCAP ordinal or full Ethernet frame",
+    "native_operation_pass_not_used_as_detection_pass": true,
+    "child_behavior_result_before_host_verifier": "BLOCKED",
+    "strict_acceptance": {
+      "path": "runtime/current-snort-case-2026-11-26/native-validation-01.private.json",
+      "bytes": 28774,
+      "sha256": "011ecf176d380c5242c217a6c8edd111e041729de017603d084f250b6a5a3dca"
+    }
+  },
+  "manager": {
+    "result": "PASS",
+    "observed_at_utc": "2026-11-26T12:12:12.777777+00:00",
+    "comparison": {
+      "decimal_semantic_equal": true,
+      "decimal_semantic_result": "PASS",
+      "eve_body_bytes": 1300,
+      "eve_body_sha256": "4025e28895ea6b4751c7fe7517efffea51aff3e197d1ee46b4a5b72065e4a3f2",
+      "eve_flow_id_exact_numeric": "2026091417263078",
+      "eve_line_bytes": 1301,
+      "eve_line_sha256": "89a6a2a66eeecf74aac97d44736d123f7b9b13209be861ec6a0619100f500d76",
+      "event_original_store_acceptance": "BLOCKED",
+      "flow_id_exact_numeric_equal": true,
+      "framing_removed": "EXACTLY_ONE_FINAL_LF",
+      "manager_full_log_flow_id_exact_numeric": "2026091417263078",
+      "manager_full_log_utf8_bytes": 1300,
+      "manager_full_log_utf8_sha256": "4025e28895ea6b4751c7fe7517efffea51aff3e197d1ee46b4a5b72065e4a3f2",
+      "manager_id": "1795690423.268366",
+      "manager_raw_line_bytes": 3430,
+      "manager_raw_line_sha256": "be2c0f6ae55621420627b290bf4b0c18d8d7d556175b9c21c1a31006cc490a47",
+      "raw_utf8_equal": true,
+      "raw_utf8_result": "PASS",
+      "semantic_difference_paths": [],
+      "semantic_differences_capped_at": 64
+    },
+    "native_record": {
+      "source_path": "/var/ossec/logs/alerts/alerts.json",
+      "source": {
+        "device": 2096,
+        "gid": 999,
+        "inode": 2170188,
+        "link_count": 2,
+        "mode": 416,
+        "uid": 999
+      },
+      "tail_limit_bytes": 8388608,
+      "tail_start": 0,
+      "tail_end": 532230,
+      "tail_bytes": 532230,
+      "fixed_tail_double_read_equal": true,
+      "head_anchor_double_read_equal": true,
+      "selected_count": 1,
+      "guest_files_written": 0,
+      "requests_generated_or_replayed": 0,
+      "selected_row": {
+        "offset_start": 488910,
+        "offset_end": 492340,
+        "line_bytes": 3430,
+        "line_sha256": "be2c0f6ae55621420627b290bf4b0c18d8d7d556175b9c21c1a31006cc490a47"
+      }
+    },
+    "read_only_commands": 4,
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "metadata_linkage": {
+      "result": "PASS",
+      "fields_compared": 23,
+      "all_fields_equal": true,
+      "basis": "NATIVE_MANAGER_WRAPPER_TO_PREVIOUSLY_RETAINED_EXACT_DOCUMENT_METADATA_NOT_A_NEW_INDEXER_RAW_QUERY"
+    },
+    "source": {
+      "path": "runtime/current-manager-compare-2026-11-26/manager-exact-web-20261126-01/result.json",
+      "bytes": 19003,
+      "sha256": "d61c655f15f6ba58e74d3979c7adc02b2c3707b1c63481cee4a20da0b0939ae0"
+    },
+    "linkage": {
+      "path": "runtime/current-manager-compare-2026-11-26/metadata-linkage-01.private.json",
+      "bytes": 6131,
+      "sha256": "bd4cd9355ba959c54d2fcb1a7e9dae6b48ffd1332b833553cf3ee067ac34607c"
+    },
+    "new_reader_permission_changes": 0,
+    "new_indexer_queries": 0,
+    "event_original_actual_storage": "BLOCKED",
+    "container_identity_unchanged": true,
+    "container_before": {
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "image_id": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "name": "/soc-wazuh-manager",
+      "pid": 42576,
+      "running": true,
+      "started_at": "2026-11-24T13:00:45.643727214Z"
+    },
+    "container_after": {
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "image_id": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "name": "/soc-wazuh-manager",
+      "pid": 42576,
+      "running": true,
+      "started_at": "2026-11-24T13:00:45.643727214Z"
+    }
+  },
+  "operating_boundary": {
+    "new_lab_traffic": 0,
+    "production_configuration_changes": 0,
+    "model_calls": 0,
+    "canonical_deployed_files": [
+      {
+        "bytes": 3975,
+        "metadata": {
+          "bytes": 3975,
+          "ctime_ns": 1795580042426119150,
+          "device": 64512,
+          "gid": 0,
+          "inode": 333054,
+          "mode": 420,
+          "mtime_ns": 1795580042426119150,
+          "nlink": 1,
+          "uid": 0
+        },
+        "path": "/usr/local/etc/snort/snort.lua",
+        "sha256": "fe462391de116b99f74bc7a9426e1cef4a2113d56e19228602bba1880a95cbd8"
+      },
+      {
+        "bytes": 55688,
+        "metadata": {
+          "bytes": 55688,
+          "ctime_ns": 1795580042430119142,
+          "device": 64512,
+          "gid": 0,
+          "inode": 333056,
+          "mode": 420,
+          "mtime_ns": 1795580042430119142,
+          "nlink": 1,
+          "uid": 0
+        },
+        "path": "/usr/local/etc/snort/snort_defaults.lua",
+        "sha256": "080c0ee5d9fdbe55ad0beec9cd406dc719aa87af193bbf768b229be6bd482eba"
+      },
+      {
+        "bytes": 3140,
+        "metadata": {
+          "bytes": 3140,
+          "ctime_ns": 1795580042428119146,
+          "device": 64512,
+          "gid": 0,
+          "inode": 333055,
+          "mode": 420,
+          "mtime_ns": 1795580042428119146,
+          "nlink": 1,
+          "uid": 0
+        },
+        "path": "/usr/local/etc/snort/rules/9100-local.rules",
+        "sha256": "d2eaee5d106c75cf78a47385104bb8404a9e22ea500971b1ae50cc6df1eb2117"
+      }
+    ],
+    "private_run_dir": "/var/lib/soc-lab-web-auth/20261126-snort-current-01",
+    "unit_name": "soc-snort-current-20261126-01.service",
+    "recovery_yaml_sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad",
+    "applied_unit_properties": {
+      "MemoryMax": "1073741824",
+      "MemorySwapMax": "0",
+      "TasksMax": "64",
+      "RuntimeMaxUSec": "3min",
+      "LimitCPU": "120",
+      "PrivateNetwork": "yes",
+      "CapabilityBoundingSet": "",
+      "ProtectSystem": "strict",
+      "ReadOnlyPaths": "/run/suricata /run/suricata.pid",
+      "ReadWritePaths": "/var/lib/soc-lab-web-auth/20261126-snort-current-01"
+    },
+    "owned_unit_cleanup": {
+      "result": "PASS",
+      "load_state": "not-found",
+      "main_pid": "0",
+      "source_files_deleted": 0,
+      "actions": [
+        {
+          "argv": [
+            "systemctl",
+            "stop",
+            "soc-snort-current-20261126-01.service"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "reset-failed",
+            "soc-snort-current-20261126-01.service"
+          ],
+          "exit_code": 1,
+          "stderr": "Failed to reset failed state of unit soc-snort-current-20261126-01.service: Unit soc-snort-current-20261126-01.service not loaded.\n",
+          "stdout": ""
+        }
+      ]
+    },
+    "final_original_online23_guard": "PASS",
+    "ssh_clients_closed": true,
+    "discovery_ssh_requests": 2,
+    "execution_ssh_requests": 9
+  },
+  "limits": [
+    "ONLY_THIS_NEW_ONE_HARMLESS_LAB_MARKER_AND_RETAINED_NORMAL_CONTROL;NOT_INTRUSION_SUCCESS_OR_GENERAL_ENGINE_EQUIVALENCE",
+    "PREVIOUS_UTF8_FAIL_AND_OTHER_FAIL_BLOCKED_RECORDS_PRESERVED",
+    "NO_NEW_NATIVE_WAZUH_GUI_OR_INDEXER_FULL_LOG_COMPARISON;ONLY_PREVIOUSLY_RETAINED_METADATA_LINKAGE",
+    "EXACTLY_ONE_FINAL_LF_IS_FRAMING;EVE_FULL_RECORD_AND_BODY_HAVE_DIFFERENT_HASHES",
+    "ECS_EVENT_ORIGINAL_STORE_AND_WHOLE_SIEM_ANALYSIS_TUNING_E2E_RELEASE_NOT_ACCEPTED",
+    "NO_REWRITE_OF_UPSTREAM_SEALED_CASE_FACTS_OR_PROMOTION_TO_CURRENT"
+  ],
+  "formal_gate_ledger": {
+    "path": "evidence/runtime-gates.json",
+    "bytes": 54325,
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "formal_gate_counts": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "release_result": "BLOCKED"
+}

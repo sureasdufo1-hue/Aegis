@@ -1,0 +1,147 @@
+{
+  "recorded_at_utc": "2026-11-27T11:55:16.886500+00:00",
+  "scope": "ACTUAL_LOOPBACK_APPLICATION_NOT_LAB_PIPELINE_OR_MODEL_GENERATION",
+  "http_requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "response_sha256": "5cc30629ff09a032041849deb97f7e0845242f7e3402edbd7c81e9278025cda6"
+    },
+    {
+      "method": "GET",
+      "path": "/api/threats/intel/198.51.100.44",
+      "status": 200,
+      "response_sha256": "4876346225d006a9b198d22191d0e94be40e0f9af45d977ae9739e19567b7f83"
+    },
+    {
+      "method": "GET",
+      "path": "/api/threats/intel/10.77.30.20",
+      "status": 200,
+      "response_sha256": "624be0f3f6fdb2c1b9d7a4f0518235f79b9c2f53944a8e586f4e80b8c209d354"
+    },
+    {
+      "method": "GET",
+      "path": "/api/threats/vulnerabilities/CVE-2021-44228",
+      "status": 200,
+      "response_sha256": "6d763ef3eecfd83ccd72fd461570b5740c82dc6722a9f3457ab99ab56080f1a7"
+    },
+    {
+      "method": "POST",
+      "path": "/api/audit/logs",
+      "status": 403,
+      "response_sha256": "8b17f3dbe167a00de9e488e867bb37b9374e831e39326ed7939bfd6146319f77"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/provider/select",
+      "status": 403,
+      "response_sha256": "8b17f3dbe167a00de9e488e867bb37b9374e831e39326ed7939bfd6146319f77"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/cases/web-sql-20261126-01",
+      "status": 200,
+      "response_sha256": "fc3bb65e9e6661a6a427378f7abb133b4ef45f6d9cf435098c35c398f577733b"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/patch-demo-web/report",
+      "status": 200,
+      "response_sha256": "2b5b0de52905a86a4b021df5e62eb28d63d8a2240242c605382d89353bea508b"
+    }
+  ],
+  "health": {
+    "status": "healthy",
+    "scope": "application_liveness",
+    "runtime_verified": false,
+    "pipeline_status": "NOT VERIFIED",
+    "service": "soc-dashboard",
+    "timestamp": "2026-11-27T11:55:16.507152+00:00",
+    "eve_log_exists": true,
+    "snort_log_exists": true,
+    "reader": {
+      "configured": false,
+      "cached_status": "NOT_CONFIGURED",
+      "review_status": "NOT_CONFIGURED",
+      "connected": false,
+      "cache_only": true,
+      "last_observed_at": null,
+      "review_expires_at": null,
+      "runtime_verified": false
+    },
+    "ai": {
+      "generation_configured": false,
+      "provider_kind": "DISABLED",
+      "model_readiness": "DISABLED",
+      "case_generation_configured": false,
+      "asset_generation_configured": false,
+      "retained_history": {
+        "case_cached_drafts": 1,
+        "asset_cached_drafts": 1,
+        "status": "CACHED_NOT_REVALIDATED"
+      },
+      "model_probed": false,
+      "model_executed": false
+    },
+    "ai_copilot_ready": false,
+    "readiness_scope": "CONFIGURATION_AND_CACHE_ONLY",
+    "legacy_writes_enabled": false
+  },
+  "cti": [
+    {
+      "indicator": "198.51.100.44",
+      "verdict": "UNKNOWN",
+      "reputation_score": null,
+      "data_provenance": "NOT_VERIFIED",
+      "runtime_verified": false,
+      "external_provider_queried": false
+    },
+    {
+      "indicator": "10.77.30.20",
+      "verdict": "UNKNOWN",
+      "reputation_score": null,
+      "data_provenance": "NOT_VERIFIED",
+      "runtime_verified": false,
+      "external_provider_queried": false
+    }
+  ],
+  "preserved_reports": [
+    {
+      "report": "web",
+      "bytes": 13670,
+      "sha256": "b71f4aa26e47ac2c16790ec13bd07447ab298361b2beab5984f2324433a090e8",
+      "unchanged": true
+    },
+    {
+      "report": "patch",
+      "bytes": 4158,
+      "sha256": "652739ce03ca1f372a89c401eb211d160eba8c0d1ce0ca800505354ec8c7c073",
+      "unchanged": true
+    }
+  ],
+  "model_calls": 0,
+  "state_mutations": 0,
+  "kev": {
+    "origin": "EXTERNAL_PUBLISHED_REFERENCE",
+    "catalog_membership": "IN_CATALOG",
+    "asset_applicability": "NOT_EVALUATED",
+    "incident_verdict": "NOT_EVALUATED",
+    "runtime_verified": false,
+    "source": {
+      "publisher": "CISA",
+      "repository": "https://github.com/cisagov/kev-data",
+      "commit": "51e0a777743fa06957afbaeb280f8735d292c1be",
+      "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/51e0a777743fa06957afbaeb280f8735d292c1be/known_exploited_vulnerabilities.json",
+      "catalog_version": "2026.11.25",
+      "date_released": "2026-11-25T19:48:12.4344Z",
+      "retrieved_at_utc": "2026-11-27T11:42:06.852820+00:00",
+      "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a",
+      "bytes": 1898186,
+      "count": 1805,
+      "license": "CC0-1.0",
+      "freshness": "PINNED_SNAPSHOT_NOT_LIVE",
+      "integrity": "SHA256_MATCH"
+    }
+  }
+}

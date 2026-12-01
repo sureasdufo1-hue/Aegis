@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "scope": "ALL_FOUR_RUNNING_SELECTED_HARDWARE_AND_CANONICAL_STACK_HOST_OBSERVATION_ONLY",
+  "source_sha256": "c9538e788683e55ae985cbb04fc13b33af8b9ae1570e178d8f4255b4a9345e74",
+  "sample_before": {
+    "storage": {
+      "at_utc": "2026-11-24T15:32:55.030783+00:00",
+      "monotonic_seconds": 397380.4231753,
+      "c_free_bytes": 29232492544,
+      "i_free_bytes": 65792487424,
+      "docker_vhd": {
+        "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+        "apparent_bytes": 133753208832,
+        "allocated_bytes": 133753208832
+      }
+    },
+    "host_memory": {
+      "total_bytes": 68552052736,
+      "available_bytes": 16004624384,
+      "load_percent": 76
+    }
+  },
+  "sample_after": {
+    "storage": {
+      "at_utc": "2026-11-24T15:32:56.583732+00:00",
+      "monotonic_seconds": 397381.9761519,
+      "c_free_bytes": 29231321088,
+      "i_free_bytes": 65792487424,
+      "docker_vhd": {
+        "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+        "apparent_bytes": 133753208832,
+        "allocated_bytes": 133753208832
+      }
+    },
+    "host_memory": {
+      "total_bytes": 68552052736,
+      "available_bytes": 15992332288,
+      "load_percent": 76
+    }
+  },
+  "all_four_approved_VMs_running": true,
+  "observed_running_vm_count": 5,
+  "selected_hardware_unchanged": true,
+  "configured_approved_VM_resources": {
+    "soc-gateway": {
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-sensor": {
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-victim": {
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    },
+    "soc-attacker": {
+      "configured_memory_MiB": 4096,
+      "configured_vcpus": 2
+    }
+  },
+  "canonical_stack_ids_images_mounts_ports_restart_policy_unchanged": true,
+  "new_full_restore_admitted": false,
+  "physical_storage_limitation": "C and I on the same previously observed physical disk; not independent DR.",
+  "global_gates": "BLOCKED"
+}

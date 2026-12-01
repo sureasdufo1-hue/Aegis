@@ -1,0 +1,9 @@
+Available DAQ modules:
+pcap(v4): readback live multi unpriv
+ Variables:
+  buffer_size <arg> - Packet buffer space to allocate in bytes
+  no_promiscuous - Disables opening the interface in promiscuous mode
+  no_immediate - Disables immediate mode for traffic capture (may cause unbounded blocking)
+  readback_timeout - Return timeout receive status in file readback mode
+  rewind - Resume reading at start of file upon reaching end
+savefile(v1): readback multi unpriv

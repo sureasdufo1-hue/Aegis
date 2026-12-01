@@ -1,0 +1,575 @@
+{
+  "evidence_id": "EV-HOST-006",
+  "schema_version": 1,
+  "scope": "VMnet10 legacy IPv4 ownership transition preparation",
+  "observed_at": "2026-11-23T21:17:57.3488433+09:00",
+  "prepared_at": "2026-11-23T12:23:56.294648+00:00",
+  "data_provenance": {
+    "before": "RUNTIME",
+    "authority": "USER_CONFIRMED_SCOPE",
+    "change_and_rollback_steps": "PROPOSED_NOT_EXECUTED"
+  },
+  "result": "BLOCKED",
+  "plan_artifact_validation": "PASS",
+  "execution_status": "BLOCKED",
+  "authority": {
+    "classification": "USER_CONFIRMED_SCOPE",
+    "statement": "VMnet10은 Lab 전용이며 재연결 가능",
+    "source": "Latest explicit user response relayed by parent root in the active task",
+    "scope_gate": "PASS",
+    "allowed_disruption": "VMnet10 host attachment and associated IPv4/IPv6/binding/local-socket reconnection within the Lab",
+    "repeat_owner_confirmation_required": false,
+    "observation_separation": "The user statement supplies ownership/disruption authority. It does not transform zero explicit VMX references into a directly observed absence of all use.",
+    "supersedes_as_blocker": "EV-HOST-005 owner/out-of-inventory scope uncertainty is no longer an authorization blocker. Earlier observations remain historical facts.",
+    "not_extended_to": [
+      "Deleting logical VMware networks, VMs or disks",
+      "Unrelated VMnet changes",
+      "Blanket NAT/DHCP service stop/restart",
+      "Changing approved SOC CIDRs/fixed IPs"
+    ]
+  },
+  "approved_baseline_unchanged": {
+    "management": "10.77.10.0/24",
+    "gateway_mgmt": "10.77.10.1",
+    "host_mgmt": "10.77.10.10",
+    "sensor_mgmt": "10.77.10.20",
+    "attack": "10.77.20.0/24",
+    "victim": "10.77.30.0/24",
+    "switches": [
+      "soc-vsw-mgmt",
+      "soc-vsw-attack",
+      "soc-vsw-victim"
+    ],
+    "sensor_monitor": "NO L3"
+  },
+  "target": {
+    "logical_vmware_network": "VMnet10",
+    "windows_before": {
+      "Name": "VMware Network Adapter VMnet10",
+      "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+      "ifIndex": 10,
+      "InterfaceGuid": "{4CD5D71B-918B-43AA-A812-7E1FBC21880A}",
+      "MacAddress": "00-50-56-C0-00-0A",
+      "Status": "Up"
+    },
+    "legacy_host_ipv4": "10.77.10.1/24",
+    "logical_vmware_subnet_to_retain": "10.77.10.0",
+    "logical_vmware_mask_to_retain": "255.255.255.0",
+    "native_editor": {
+      "ProductVersion": "17.5.2.23775571",
+      "path": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmnetcfg.exe",
+      "length": 14655424,
+      "sha256": "777fec25a9c79230023f3c2bd23e8054bbb8591d979a69f849a17d3086c5cc04",
+      "file_version": "17.5.2 build-23775571",
+      "product_name": "VMware Workstation",
+      "editor_launched": false,
+      "ui_values": "NOT VERIFIED"
+    },
+    "fresh_identity_required_at_execution": true
+  },
+  "before": {
+    "ipv4_active": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "IPAddress": "10.77.10.1",
+        "PrefixLength": 24,
+        "PrefixOrigin": "Manual",
+        "AddressState": "Preferred",
+        "SkipAsSource": false,
+        "PolicyStore": null
+      }
+    ],
+    "ipv4_persistent": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "IPAddress": "10.77.10.1",
+        "PrefixLength": 24,
+        "PrefixOrigin": "Manual",
+        "AddressState": "Invalid",
+        "SkipAsSource": false,
+        "PolicyStore": null
+      }
+    ],
+    "store_interpretation": "The PersistentStore object reports Invalid while the active object is Preferred; this is recorded as per-store metadata, not a DAD-failure verdict.",
+    "ipv6": [
+      {
+        "IPAddress": "fe80::ea33:2596:9224:f88d%10",
+        "PrefixLength": 64,
+        "AddressState": "Preferred",
+        "PrefixOrigin": "WellKnown"
+      }
+    ],
+    "routes_active": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "255.255.255.255/32",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "224.0.0.0/4",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "10.77.10.255/32",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "10.77.10.1/32",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "DestinationPrefix": "10.77.10.0/24",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "DestinationPrefix": "ff00::/8",
+        "NextHop": "::",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "DestinationPrefix": "fe80::ea33:2596:9224:f88d/128",
+        "NextHop": "::",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      },
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "DestinationPrefix": "fe80::/64",
+        "NextHop": "::",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "PolicyStore": null
+      }
+    ],
+    "routes_persistent": {
+      "query_result": "BLOCKED",
+      "error_id": "CmdletizationQuery_NotFound_InterfaceIndex,Get-NetRoute",
+      "actual": [],
+      "interpretation": "Provider returned no matching interface route records; no manual persistent route is invented."
+    },
+    "interfaces": [
+      {
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv6",
+        "Dhcp": "Enabled",
+        "Forwarding": "Disabled",
+        "InterfaceMetric": 35,
+        "NlMtu": 1500
+      },
+      {
+        "InterfaceIndex": 10,
+        "AddressFamily": "IPv4",
+        "Dhcp": "Disabled",
+        "Forwarding": "Disabled",
+        "InterfaceMetric": 35,
+        "NlMtu": 1500
+      }
+    ],
+    "bindings": [
+      {
+        "ComponentID": "ms_msclient",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "INSECURE_NPCAP",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_pppoe",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_server",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "vmware_bridge",
+        "Enabled": false
+      },
+      {
+        "ComponentID": "ms_tcpip",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_rdma_ndk",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_implat",
+        "Enabled": false
+      },
+      {
+        "ComponentID": "ms_lldp",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_ndisuio",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_tcpip6",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_rspndr",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "vms_pp",
+        "Enabled": false
+      },
+      {
+        "ComponentID": "ms_lltdio",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_netbt",
+        "Enabled": true
+      },
+      {
+        "ComponentID": "ms_netbios",
+        "Enabled": true
+      }
+    ],
+    "vmware_registry": [
+      {
+        "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+        "values": {
+          "DisplayName": "VMnet10\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+          "IPSubnetAddress": "10.77.10.0",
+          "IPSubnetMask": "255.255.255.0"
+        }
+      },
+      {
+        "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\Adapter",
+        "values": {
+          "UseAdapter": 1,
+          "AdapterInstalled": 1
+        }
+      }
+    ],
+    "services": [
+      {
+        "Name": "VMnetDHCP",
+        "State": "Running",
+        "StartMode": "Auto",
+        "ProcessId": 4980
+      },
+      {
+        "Name": "VMware NAT Service",
+        "State": "Running",
+        "StartMode": "Auto",
+        "ProcessId": 4664
+      }
+    ],
+    "affected_local_endpoints_reference": "EV-HOST-005 impact snapshot: one TCP listener plus six UDP endpoints, including System/SSDPSRV/QWAVE/chrome; refresh before execution",
+    "gui_values": "NOT VERIFIED; native editor was not launched"
+  },
+  "recovery_material": {
+    "reference": "evidence/EV-HOST-005/vmnet10-recovery-copy.json",
+    "file_pairs_rechecked": 4,
+    "file_pair_hashes_match": true,
+    "exact_registry_export_hash_match": true,
+    "export_key": "HKLM\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+    "export_sha256": "c62c3e81d64888425d45e01bb50b630ff91a3f3b12bad859e782ec2d57e69a2c",
+    "copy_result": "PASS",
+    "restore_import_undo_result": "BLOCKED",
+    "scope": "Three VMware config files plus original network metadata and exact VMnet10 registry subtree; no whole hive",
+    "new_before_snapshot": "Ignored transition-preflight-raw.json adds explicit ActiveStore/PersistentStore and native-tool metadata; capture again at execution"
+  },
+  "method_comparison": [
+    {
+      "id": "A",
+      "choice": "CONDITIONAL_SELECTED_PERMANENT_CANDIDATE",
+      "method": "Use the native Virtual Network Editor to exclude the VMnet10 host virtual adapter connection",
+      "expected_scope": "Host attachment removal/exclusion affects IPv4, IPv6, protocol/capture bindings and local sockets. It is not IPv4-only deletion. Logical VMnet10 and its existing subnet remain.",
+      "durability_basis": "The vendor editor stores the host-attachment choice; verify the unchecked choice remains after reopening the editor and that no active host legacy IP/route returns. Do not assign an undocumented registry mapping as fact.",
+      "current_status": "BLOCKED",
+      "only_remaining_preapply_gap": "Actual 17.5.2 GUI row/type/subnet/host checkbox and pending Apply/shared-service impact have not been observed.",
+      "source": "BROADCOM-VNE"
+    },
+    {
+      "id": "B",
+      "choice": "TEMPORARY_DIAGNOSTIC_ONLY_NOT_SELECTED",
+      "method": "Remove exactly 10.77.10.1 IPv4 from the exact interface ActiveStore and PersistentStore",
+      "scope_difference": "Leaves the adapter/IPv6/bindings configured, while removing that IPv4 assignment; IPv4 local endpoints can rebind or disappear.",
+      "durability_limit": "VMware UseAdapter=1 and logical subnet configuration remain. Vendor reapply/repair can re-establish the legacy address; removal alone is not permanent transition completion.",
+      "preview_templates_not_executed": [
+        "Remove-NetIPAddress -InterfaceIndex 10 -IPAddress '10.77.10.1' -AddressFamily IPv4 -PolicyStore PersistentStore -WhatIf",
+        "Remove-NetIPAddress -InterfaceIndex 10 -IPAddress '10.77.10.1' -AddressFamily IPv4 -PolicyStore ActiveStore -WhatIf"
+      ],
+      "actual_execution": "NOT EXECUTED; no temporary removal is part of this phase",
+      "sources": [
+        "MS-GET-IP",
+        "MS-REMOVE-IP"
+      ]
+    },
+    {
+      "id": "C",
+      "choice": "COMPARISON_ONLY_NOT_SELECTED",
+      "method": "Unbind only ms_tcpip on VMnet10",
+      "scope_difference": "Official Microsoft examples restart the adapter and binding dependencies can change; transient IPv6 disruption cannot be excluded. This is not a no-disruption IPv4-only setting.",
+      "durability_limit": "Vendor reapplication consistency is not established. No broad AllBindings operation or binding mutation is selected.",
+      "sources": [
+        "MS-DISABLE-BINDING",
+        "MS-ENABLE-BINDING"
+      ]
+    }
+  ],
+  "unit_A_steps": [
+    {
+      "order": 1,
+      "phase": "READ_ONLY_PRECHECK",
+      "action": "Recheck exact adapter/logical-network identity, both IPv4 stores, IPv6/routes/bindings, service state/PIDs and recovery hashes. Refresh the local endpoint snapshot.",
+      "stop_if": "Identity/scope/backup differs without reconciliation, or required before evidence cannot be collected. User scope confirmation is already satisfied."
+    },
+    {
+      "order": 2,
+      "phase": "NATIVE_GUI_READ_ONLY_PRECHECK",
+      "action": "Open installed VMware Virtual Network Editor in its supported administrative context. Select only VMnet10 and record network type, 10.77.10.0 subnet, 255.255.255.0 mask, host-attachment checkbox, DHCP/NAT indicators and all pending changes.",
+      "expected_but_not_observed": "Host attachment is expected checked based on the observed host adapter/config, but the actual UI value is NOT VERIFIED.",
+      "stop_if": "Wrong/missing VMnet10, different subnet/type, contradictory checked state, inability to establish exact target, a required network-type change, or pending changes outside this one host attachment."
+    },
+    {
+      "order": 3,
+      "phase": "PROPOSED_CHANGE_NOT_EXECUTED",
+      "action": "Change only the VMnet10 host-attachment checkbox from checked to unchecked. Retain logical VMnet10, existing subnet/mask and all NAT/DHCP/other-VMnet settings.",
+      "apply_guard": "Review the native pending-change view or available confirmation. If it demands other-segment edits or shared NAT/DHCP restart, cancel before Apply. If no available view can establish the required scope, stop and report that tool limitation rather than assume it.",
+      "forbidden_controls": [
+        "Remove Network",
+        "Restore Defaults",
+        "Subnet/mask edit",
+        "DHCP/NAT change",
+        "Direct registry set/import",
+        "Blanket service controls"
+      ]
+    },
+    {
+      "order": 4,
+      "phase": "PROPOSED_APPLY_NOT_EXECUTED",
+      "action": "After the separate execution phase is authorized and prechecks pass, apply the one native host-attachment change once. Observe immediate state and collect before/after evidence.",
+      "scope_note": "No explicit Windows adapter-delete command is planned. The vendor can exclude/recreate the host-facing adapter; this effect is broader than IPv4-only change and is within the described host-reconnection scope, while the logical VMnet10 network is retained."
+    },
+    {
+      "order": 5,
+      "phase": "POST_APPLY_VALIDATION_NOT_EXECUTED",
+      "action": "Reopen the native editor without another Apply and verify the host checkbox remains unchecked, VMnet10/subnet/type remain, and unrelated settings are unchanged. Query active host ownership/route state and service/config hashes. Use three stable samples at five-second intervals as an observation window, not a persistence guarantee.",
+      "stop_if": "Legacy active IPv4/connected route returns, logical network/subnet changes, unrelated settings/hashes/PIDs change unexpectedly, or the native choice fails to persist."
+    },
+    {
+      "order": 6,
+      "phase": "HANDOFF_NOT_EXECUTED",
+      "action": "Only a validated configuration unit can proceed to the separately gated Hyper-V management/switch/NIC and connectivity work. Leave downstream packet-visibility/IDS gates unchanged.",
+      "stop_if": "Any required postcondition is unverified; do not claim readiness merely because an address disappears."
+    }
+  ],
+  "permanent_consistency_checks": [
+    "Native VMnet10 row remains with subnet 10.77.10.0/24 and the observed network type; host-attachment checkbox persists unchecked after reopening.",
+    "No active Windows host VMnet10 ownership of 10.77.10.1 or active connected 10.77.10.0/24 route through the old host attachment. Capture the actual post-state rather than assume adapter presence/index.",
+    "Read both IPv4 stores after the native action. If a persistent dormant entry remains, record its association and native-detached status; do not equate it with an active collision or blindly delete it. If it can reactivate outside the intended native setting, stop before Hyper-V activation.",
+    "Record native registry changes from the vendor operation. UseAdapter/AdapterInstalled post-values are NOT predeclared as an undocumented API contract and are not written directly.",
+    "Shared NAT/DHCP service state/PIDs, known NAT/DHCP file hashes, registration scope and non-target network settings remain unchanged. Unexpected differences require investigation and halt; do not silently restart services or restore whole shared config files.",
+    "A later native reapply/repair/upgrade is a revalidation trigger, not assumed safe. No host reboot or further vendor Apply is performed just to test persistence in this preparation phase."
+  ],
+  "rollback_order": [
+    {
+      "order": 0,
+      "action": "If Apply has not occurred, cancel pending native edits. No runtime undo is required."
+    },
+    {
+      "order": 1,
+      "action": "Before reattaching legacy 10.77.10.1, verify the approved Hyper-V gateway/management stage has not already activated the same address/subnet. If later stages ran, pause and coordinate rollback of their exact new changes first; do not independently stop/delete original Saved VMs or blindly recreate the conflict."
+    },
+    {
+      "order": 2,
+      "action": "In the native editor, restore only the VMnet10 host-attachment checkbox to its captured original state. Preserve logical subnet/type and non-target networks. Recheck the same Apply-scope guards; if broader changes or global service restart are required, halt for a separate recovery decision."
+    },
+    {
+      "order": 3,
+      "action": "Rediscover the resulting VMnet10 host adapter using the native row/name/description association. Record actual ifIndex/GUID/MAC; never blindly reuse old ifIndex10 if the vendor recreated the adapter."
+    },
+    {
+      "order": 4,
+      "action": "Read both IPv4 stores and bindings after native recovery. If the original 10.77.10.1/24 already exists, do not add a duplicate. If the two stores are inconsistent or a binding differs, capture the difference and reconcile the exact target rather than run blanket Enable/Set/AllBindings operations."
+    },
+    {
+      "order": 5,
+      "action": "Only if both IPv4 stores lack the original address, the target identity is uniquely re-established, the original IPv4 binding is enabled and the duplicate-address guard is satisfied, a separately authorized Windows fallback may restore 10.77.10.1/24 with original SkipAsSource=false and no invented default gateway.",
+      "whatif_template_not_executed": "New-NetIPAddress -InterfaceIndex $currentVMnet10IfIndex -IPAddress '10.77.10.1' -AddressFamily IPv4 -PrefixLength 24 -SkipAsSource $false -WhatIf",
+      "policy_store_rule": "For the actual fallback, omit PolicyStore to create both stores as documented. Do not assume explicit New-NetIPAddress -PolicyStore PersistentStore is supported."
+    },
+    {
+      "order": 6,
+      "action": "Verify original IPv4/DHCP-disabled/metric35/forwarding-disabled semantics, enabled IPv6 and original binding map, derived local routes, native checkbox/subnet and shared-service/config scope. Do not manually duplicate auto-derived local routes or force an old generated IPv6 link-local ID onto a recreated adapter."
+    },
+    {
+      "order": 7,
+      "action": "Compare local endpoint roles and permitted Lab reconnection. PIDs, dynamic UDP ports or generated link-local IDs may differ and are observed rather than fabricated. Keep registry export/file copies for recovery diagnosis; reg import/full shared-file replacement are not automatic rollback steps."
+    }
+  ],
+  "stop_conditions": [
+    "Native GUI precheck cannot confirm the exact one-checkbox scope or required values.",
+    "Tool requires network removal/default restoration/type/subnet change or shared NAT/DHCP restart.",
+    "Before hashes/adapter state have drifted beyond the reviewed baseline without reconciliation.",
+    "Unexpected other-VMnet/config/service change, persistent active collision, or unverified post-state.",
+    "Rollback would reintroduce 10.77.10.1 while the approved management gateway is already active."
+  ],
+  "remaining_technical_precheck": {
+    "status": "BLOCKED",
+    "required_tool": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmnetcfg.exe",
+    "required_observations": [
+      "Exact VMnet10 row and network type",
+      "Existing subnet/mask",
+      "Actual host-adapter checkbox state",
+      "Pending native change scope and any shared-service restart demand"
+    ],
+    "why": "The current version editor GUI was not opened. Official generic documentation does not prove the exact installed UI state or absence of cross-segment Apply effects.",
+    "not_a_blocker": [
+      "Owner/other-user scope confirmation",
+      "Permission for VMnet10 Lab reconnection"
+    ]
+  },
+  "primary_sources": [
+    {
+      "id": "BROADCOM-VNE",
+      "title": "Using the Virtual Network Editor in VMware Workstation",
+      "url": "https://knowledge.broadcom.com/external/article?legacyId=1018697",
+      "article_id": "339371",
+      "claims_used": [
+        "The vendor network editor controls inclusion/exclusion of a host virtual adapter.",
+        "NAT and DHCP are separate network settings."
+      ],
+      "limitation": "The KB environment list reaches Workstation Pro 15. The locally installed 17.5.2 UI and Apply scope have not been observed; no version-specific no-restart guarantee is inferred."
+    },
+    {
+      "id": "MS-GET-IP",
+      "title": "Get-NetIPAddress",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipaddress?view=windowsserver2025-ps",
+      "claims_used": [
+        "The cmdlet supports interface-scoped reads and separate ActiveStore/PersistentStore reads.",
+        "Persistent settings are copied into the active store across restart."
+      ]
+    },
+    {
+      "id": "MS-REMOVE-IP",
+      "title": "Remove-NetIPAddress",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/remove-netipaddress?view=windowsserver2025-ps",
+      "claims_used": [
+        "A removal can be limited by exact address, interface and address family.",
+        "An omitted specific address can cause broader removal.",
+        "PolicyStore defaults to ActiveStore; WhatIf does not execute the change."
+      ]
+    },
+    {
+      "id": "MS-NEW-IP",
+      "title": "New-NetIPAddress",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/new-netipaddress?view=windowsserver2025-ps",
+      "claims_used": [
+        "For a rollback fallback, omitting PolicyStore creates entries in both stores; the documentation says to explicitly specify only ActiveStore.",
+        "DAD can delay an added address becoming usable, and adding a static address can disable DHCP."
+      ]
+    },
+    {
+      "id": "MS-DISABLE-BINDING",
+      "title": "Disable-NetAdapterBinding",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/netadapter/disable-netadapterbinding?view=windowsserver2025-ps",
+      "claims_used": [
+        "A component binding can be disabled on one exact adapter.",
+        "The IPv4-binding example restarts the adapter and dependent binding changes may occur."
+      ],
+      "selection": "Comparison only; not the chosen transition."
+    },
+    {
+      "id": "MS-ENABLE-BINDING",
+      "title": "Enable-NetAdapterBinding",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/netadapter/enable-netadapterbinding?view=windowsserver2025-ps",
+      "claims_used": [
+        "Re-enabling a binding can restart the adapter and affect other bindings."
+      ],
+      "selection": "Recovery diagnostics only; no blanket binding restore is planned."
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-readiness-2026-11-23/vmnet10/transition-preflight-raw.json",
+      "sha256": "9657cf7ec1235f12834e248ff3dc10fa9c3980cdd211f2690b3764ab186ea559",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-readiness-2026-11-23/vmnet10/collect_transition_preflight.ps1",
+      "sha256": "9be529cd8ce7885fdc31be4615eae3016d1765d5e1e770a4e46e996efae7bc1b",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-readiness-2026-11-23/vmnet10/official-primary-source-notes.json",
+      "sha256": "89e15a554d6b5ed023d5fb95d8e0ef947e37a5a7d71575fc361d031ca4f218a2",
+      "local_only": true
+    },
+    {
+      "path": "evidence/EV-HOST-005/vmnet10-impact.json",
+      "sha256": "930c2a7e697289e89831a78a8399a3aaa4f8320b7c64a1de8457520cc0442dfd",
+      "local_only": false
+    },
+    {
+      "path": "evidence/EV-HOST-005/vmnet10-recovery-copy.json",
+      "sha256": "01145c1676accc664b3817486b132ac7558e08a9d886ce8998af990b21262b2a",
+      "local_only": false
+    }
+  ],
+  "configuration_changes_executed": [],
+  "whatif_executed": false,
+  "editor_launched": false,
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED",
+    "reason": "This phase prepares a conditional native transition and rollback only; actual GUI precheck, transition and packet visibility have not run. Ownership authority is already satisfied."
+  },
+  "git": {
+    "branch": "main",
+    "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "commit_created": false
+  },
+  "note": "User-confirmed scope supersedes the earlier owner authorization blocker. It does not assert unused runtime state. No adapter/address/registry/service/firewall/VM mutation, WhatIf or native GUI operation was executed."
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V5-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-27T00:31:40.443459+00:00",
+  "scope": "ONE_ACTUAL_PATCH_DEMO_WEB_V5_DRAFT_BEFORE_ANY_REVIEW_CORRECTION",
+  "artifacts": {
+    "request": {
+      "relative_path": "model-session-20261127-001936-39922313/native-request-001.private.json",
+      "sha256": "c194e43d22e681023d1054ae959bdf07a6d3bcda45811da11c9d2c7b6409f0a5"
+    },
+    "response": {
+      "relative_path": "model-session-20261127-001936-39922313/native-response-001.private.json",
+      "sha256": "bd936dd84abf1e128f4db5a7341fd7778f458b5b3e3032af398d2dd52a717f09"
+    },
+    "source": {
+      "relative_path": "preview-run-20261127-001932-b02a4ebc/actual-patch-demo-web-measured-01.private.json",
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "generation": {
+      "relative_path": "preview-run-20261127-001932-b02a4ebc/generation-observation-001.private.json",
+      "sha256": "48065490059a1d865997f67e5927c97b8107ab1e7addd21170066757ecaa202d"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261127-001932-b02a4ebc/identity-observation-001.private.json",
+      "sha256": "b2a47765d065d83edcfeaad9f0acddc73c074b1c3fc7c7d2de8ca95edd2deb98"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261127-001932-b02a4ebc/identity-observation-002.private.json",
+      "sha256": "d70a3f8eb4116c01e59c8dc5804e0adb1d89df32cdeb465e1ce2bdd81e3158a0"
+    },
+    "v5_engine": {
+      "relative_path": "v5-source/analyzer__ai__asset_briefing.py",
+      "sha256": "3eef9284e90a7f5ea485f0ffd43118ead4c7654e1e971028b1e34117a4893bfd"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "native_completion_and_mechanical_generation": "PASS",
+    "actual_a1_values_and_reference_identity": "PASS",
+    "korean": "PASS",
+    "distinct_current_evidence_question": "PASS",
+    "openvex_unique_identifier_count_clarity": "FAIL",
+    "source_contents_scope_wording": "FAIL",
+    "comparison_question_utility": "FAIL",
+    "overall_content_acceptance": "FAIL"
+  },
+  "identity": {
+    "proof_sha256": "a0a16c015eb5cae6ba0c916a0f8e5b71ee176b9e9c7b88fd8c6b5bba6a2897eb",
+    "before_ms": 261.7052999557927,
+    "after_ms": 162.66590007580817,
+    "checks_each": 9,
+    "file_checks_each": 18,
+    "owner_observations_each": 2
+  },
+  "input_scope": {
+    "input_sha256": "47b42a97387fc88bb7a5f7008b736286ff02cbeea80fa853f3f0a1902c3e1fb6",
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "source_units": [
+      "A1:one retained state reference",
+      "A2:one OpenVEX reference"
+    ],
+    "a1_response_rows": 1,
+    "a2_product_rows": 2,
+    "a2_unique_vulnerability_identifiers": 1,
+    "a2_vulnerability_identifier": "CVE-2021-44906",
+    "model_withholding_note": "전체 해시와 원천 자산 UUID 값은 모델에만 생략하며 원 자료와 분석가 화면에는 보존됨",
+    "full_trusted_source_retains_two_product_digests_and_native_asset_uuid": true,
+    "actual_source_judgment_phase_approval_supplied_to_model": false,
+    "soc_or_assessment_rows_supplied_to_model": false
+  },
+  "findings": [
+    {
+      "id": "V5-COUNT-CLARITY",
+      "result": "FAIL",
+      "field": "summary.text",
+      "excerpt": "OpenVEX 문서에서 두 취약점 식별자 확인.",
+      "finding": "The two product rows repeat the same CVE. Two identifier occurrences could be intended, but ordinary reading suggests two distinct vulnerability identifiers; the wording fails to distinguish two product rows from one unique CVE. No intent to fabricate two vulnerabilities is inferred."
+    },
+    {
+      "id": "V5-MODEL-EXCERPT-VS-SOURCE",
+      "result": "FAIL",
+      "field": "comparison_question.reason",
+      "excerpt": "OpenVEX 문서에서는 취약점 식별자만 확인됨.",
+      "finding": "Only the model excerpt omits product hashes; the retained OpenVEX/source contains them. Unqualified wording about the document overstates a model-input limitation as a source-content limitation."
+    },
+    {
+      "id": "V5-QUESTION-FORM-UTILITY",
+      "result": "FAIL",
+      "field": "comparison_question.question",
+      "excerpt": "보존 대응 사례와 OpenVEX 문서의 관측을 비교하라.",
+      "finding": "A generic imperative to compare observations does not ask for a specific read-only investigation record or answerable comparison question. This is a product-quality defect, not a system execution command."
+    },
+    {
+      "id": "V5-CURRENT-EVIDENCE-ROLE",
+      "result": "PASS",
+      "field": "evidence_question",
+      "finding": "The current-deployment-version question is distinct from the retained-source comparison. Its reason correctly says current deployment is not established by the supplied historical references."
+    },
+    {
+      "id": "V5-A1-ANCHORS",
+      "result": "PASS",
+      "field": "summary.text",
+      "finding": "minimist1.2.6 and the supplied GHSA/CVE identifiers match A1. Both source aliases are valid. There is no current deployment, patch completion, source verdict or approval claim."
+    }
+  ],
+  "registration_observation": {
+    "ui_http_status": 200,
+    "ui_status_basis": "ROOT_REPORTED_ACTUAL_BROWSER_OBSERVATION",
+    "initial_draft_registered": true,
+    "initial_state": "NOT_REVIEWED",
+    "subsequent_review_or_corrected_summary": "NOT_INSPECTED_BY_THIS_REVIEW",
+    "native_generate_requests_reviewed": 1,
+    "own_api_native_model_test_requests": 0
+  },
+  "limits": [
+    "Independent offline reading/source comparison, not a validator rerun or model/native/API execution.",
+    "Mechanical generation PASS does not accept ambiguous counts, question quality or source-scope wording.",
+    "Hash values were withheld only from this model input; no loss of full-source/trusted-UI/hash evidence is claimed.",
+    "Original model wording must remain distinct from later human rejection/corrected_summary. All prior FAIL artifacts remain unchanged."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "scope": "EXISTING_MANAGER_CONFIG_AND_REGISTERED001_002_KEY_BYTES_PRESERVED_DURING_CERT_CHANGE_ONLY",
+  "data_provenance": "RUNTIME",
+  "protected_before": {
+    "configuration": {
+      "device": 2096,
+      "inode": 564697,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o660",
+      "link_count": 1,
+      "path": "/var/ossec/etc/ossec.conf",
+      "bytes": 9619,
+      "sha256": "40e8e686a391e53588e31bd26b6c437108748c3dbd1f842bdd9a6717d1d19e98"
+    },
+    "client_keys": {
+      "device": 2096,
+      "inode": 101730,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o640",
+      "link_count": 1,
+      "path": "/var/ossec/etc/client.keys",
+      "bytes": 168,
+      "sha256": "03b98eeda86d53ea83fc9e92337a8aedfd6eb017e73288ffd0e0cdbb932a763e"
+    }
+  },
+  "reported_after_comparison": {
+    "client_keys_inode_replaced_after_completed_owned_restart": true,
+    "before_inode": 101730,
+    "after_inode": 841038,
+    "exact_key_bytes_and_permissions_preserved": true
+  },
+  "configuration_and_agent_key_bytes_untouched": true,
+  "configuration_ports_and_agent_key_writes_by_helper": 0,
+  "existing_registered_ids": [
+    "001",
+    "002"
+  ],
+  "existing_names": [
+    "soc-sensor",
+    "soc-victim"
+  ],
+  "clarification": "client.keys inode changed101730\u2192841038 only after completed owned restart. Exact bytes/SHA/UID/GID/mode/device/linkcount were verified equal; do not claim every inode unchanged. AgentVM key files were not modified bythisManagerchange."
+}

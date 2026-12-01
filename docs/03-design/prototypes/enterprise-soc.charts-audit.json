@@ -1,0 +1,129 @@
+{
+  "scope": "Design prototype charts only; existing production console, native model, operational authority and sibling snapshot unchanged.",
+  "result": "PASS",
+  "url": "http://127.0.0.1:8879/enterprise-soc-2026-11-27.html",
+  "prototype_sha256": "d4381158e9c08d24fef0615af292ea36c6db604c9035b806b72097f34fde0889",
+  "snapshot_sha256": "b3b8faf473169565be3646f2dd36f15eb61e62188205bf283e4e8873bede55ac",
+  "syntax": "Inline JavaScript node --check PASS. Final narrow SVG stroke reset changed CSS only. No unit tests requested.",
+  "charts": {
+    "title": "통합 관제 대시보드",
+    "nav": "대시보드",
+    "dailyTable": [
+      [
+        "2026-11-24",
+        "5건"
+      ],
+      [
+        "2026-11-26",
+        "1건"
+      ]
+    ],
+    "sidTable": [
+      [
+        "SID 9000020 · SOC-INFO: ICMP Ping Echo Diagnostic Received",
+        "3건"
+      ],
+      [
+        "SID 9010001 · SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt",
+        "2건"
+      ],
+      [
+        "SID 9000005 · SOC-RECON: Bounded TCP SYN burst observed",
+        "1건"
+      ]
+    ],
+    "originTable": [
+      [
+        "보존 실측",
+        "2개"
+      ],
+      [
+        "출처 미확인",
+        "1개"
+      ]
+    ],
+    "metrics": [
+      "4",
+      "6",
+      "3",
+      "1"
+    ],
+    "chartBottom": 754.359375,
+    "caseHeaderTop": 774.359375,
+    "allThreeChartFigures": 3,
+    "svgStroke": "none",
+    "svgDonutStroke": "none",
+    "documentWidth": 1425,
+    "viewport": 1440,
+    "hasLoadError": false
+  },
+  "search_and_case_drawer": {
+    "query": "web-sql",
+    "caseRows": 2,
+    "assetRows": 0,
+    "drawerOpen": true,
+    "drawerTitle": "현재 조회에 연결된 승인 웹 표식 조사 · 2026-11-26",
+    "actualCase": true,
+    "nativeVerdict": true,
+    "prototypeLabel": "설계 시안 · 보존 스냅샷 · 실시간 운영 화면 아님"
+  },
+  "mobile": {
+    "viewport": 390,
+    "height": 844,
+    "documentWidth": 375,
+    "chartColumns": "343px",
+    "chartWidths": [
+      {
+        "client": 341,
+        "scroll": 341
+      },
+      {
+        "client": 341,
+        "scroll": 341
+      },
+      {
+        "client": 341,
+        "scroll": 341
+      }
+    ],
+    "chartFigures": 3,
+    "metrics": [
+      "4",
+      "6",
+      "3",
+      "1"
+    ],
+    "caseRows": 4,
+    "assetRows": 3,
+    "loadError": false
+  },
+  "accessibility": "All three figures have visible values/scoped captions; SVGs have title/description; each figure includes an expandable table with actual aggregated values. No chart animations.",
+  "network": {
+    "coverage": "All retained request events from this dedicated session, including reload. Not a global traffic claim.",
+    "events": 4,
+    "methods": {
+      "GET": 4
+    },
+    "statuses": {
+      "200": 4
+    },
+    "resources": "Prototype HTML and sibling JSON only. No live API, POST, model or operational requests observed."
+  },
+  "console": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "preserved_first_observation": "01-dashboard-charts-desktop.png shows inherited icon stroke on chart text; final CSS resets chart root stroke:none, explicitly styled grid/donut strokes retained.",
+  "primary_screenshots": [
+    {
+      "path": "01b-dashboard-charts-final.png",
+      "sha256": "069af42dd1e7911897379564fe37742a1e34b6a1d169d3377748925476ead98d"
+    },
+    {
+      "path": "03-dashboard-mobile.png",
+      "sha256": "312e52e419ce059ff7e60d8495e9b5fc3018da58cc0541b704e05153cccbd3db"
+    }
+  ],
+  "browser_closed": true,
+  "prototype_server_left_running": true
+}

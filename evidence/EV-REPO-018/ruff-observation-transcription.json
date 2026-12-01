@@ -1,0 +1,40 @@
+{
+  "record_kind": "TRANSCRIPTION_OF_PARENT_REPORTED_EXISTING_TOOL_OBSERVATION_NOT_NEW_EXECUTION",
+  "parent_tool_chunk_id": "e4431a",
+  "parent_reported_result": "PASS",
+  "raw_stdout_not_copied_by_child": true,
+  "source_paths": [
+    {
+      "path": "evidence/EV-REPO-018/sources/analyzer__parsers__snort_parser.py",
+      "bytes": 3416,
+      "sha256": "dcbf1d488d3924f5a2d0d1b2604a0d02bfb115256d967b6b0dfebd59a4138b16",
+      "origin_path": "analyzer/parsers/snort_parser.py"
+    },
+    {
+      "path": "evidence/EV-REPO-018/sources/analyzer__parsers__snort_identity.py",
+      "bytes": 2094,
+      "sha256": "24d7b793c299a13e73739484f9ce0a315999b8877799bb4c6e7a3e4242f3994c",
+      "origin_path": "analyzer/parsers/snort_identity.py"
+    },
+    {
+      "path": "evidence/EV-REPO-018/sources/tests__test_snort_identity.py",
+      "bytes": 7861,
+      "sha256": "3211cc6b16dc8520ae8c18faf22edfa24721f68b83d533afb61a67ca13592f40",
+      "origin_path": "tests/test_snort_identity.py"
+    }
+  ],
+  "additional_child_static_observation": {
+    "tool_chunk_id": "7cdcbc",
+    "argv": [
+      "ruff",
+      "check",
+      "analyzer/parsers/snort_identity.py",
+      "tests/test_snort_identity.py",
+      "analyzer/parsers/snort_parser.py"
+    ],
+    "observed_exit_code": 0,
+    "observed_output": "All checks passed!\n"
+  },
+  "rerun_install_upgrade_or_autofix": false,
+  "scope": "STATIC_LINT_ONLY_NOT_RUNTIME_OR_NATIVE_ACCEPTANCE"
+}

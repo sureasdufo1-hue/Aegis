@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-11-27T10:39:18.990827+00:00",
+  "scope": "SYNTHETIC_REVIEWED_CANDIDATE_AND_AFFECTED_API_UI_CONTRACTS_NOT_MODEL_OR_DETECTION_ACCEPTANCE",
+  "runs": [
+    {
+      "file": "implementation-checks-01.xml",
+      "counts": {
+        "PASS": 157,
+        "FAIL": 2
+      }
+    },
+    {
+      "file": "implementation-checks-02.xml",
+      "counts": {
+        "PASS": 10
+      }
+    }
+  ],
+  "latest_distinct_counts": {
+    "PASS": 159
+  },
+  "latest_distinct_testcases": 159,
+  "failure_resolution": "Two new UI fixtures read before the already dispatched GET refresh settled. Harness now waits one Node event-loop turn; product code unchanged; XML01 preserved.",
+  "import_lint": "Two I001 formatting issues corrected without behavior change.",
+  "app_lint": {
+    "before": 23,
+    "after": 23,
+    "existing_diagnostic_multiset_unchanged": true
+  },
+  "syntax": "Python affected modules/owned launcher and console.js passed",
+  "warnings": "Existing Starlette/httpx deprecation; dependencies unchanged"
+}

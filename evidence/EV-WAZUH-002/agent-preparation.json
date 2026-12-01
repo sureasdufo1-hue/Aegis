@@ -1,0 +1,68 @@
+{
+  "scope": "SELECTED_LOCAL_INSTALL_RETARGET_OBSERVATIONS_ONLY",
+  "agents": [
+    {
+      "role": "sensor",
+      "agent_id": "001",
+      "agent_name": "soc-sensor",
+      "manager_endpoint": "10.77.10.10",
+      "config_sha256": "d9f5c523378e9dd72dbbfe6c5e075ecbbb0efd62fbab72a213aa7f44e9e81108",
+      "service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "owned_processes": {
+        "wazuh-agentd": [
+          115458
+        ],
+        "wazuh-logcollector": [
+          115483
+        ]
+      },
+      "network_preserved": true,
+      "future_only_eve": true,
+      "helper_sha256": "ff31f2127a7269334dc56db0bece582d7886d622cc133c76cee5d31d022dae35",
+      "completed_epoch": 1795509981.3886247,
+      "source": {
+        "path": "runtime/wazuh-preparation-2026-11-24/agent-sensor-apply-01/result.json",
+        "bytes": 21537,
+        "sha256": "366c381d28f753ba2189bd1b0172120097f02b46221e79fad4fe0544725a8823"
+      }
+    },
+    {
+      "role": "victim",
+      "agent_id": "002",
+      "agent_name": "soc-victim",
+      "manager_endpoint": "10.77.10.10",
+      "config_sha256": "bf14d48b0af7aeb9ca2bf0892144c855baf8b2dc3577db9b9ff0b5888e4ad794",
+      "service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "owned_processes": {
+        "wazuh-agentd": [
+          84900
+        ],
+        "wazuh-logcollector": [
+          84926
+        ]
+      },
+      "network_preserved": true,
+      "future_only_eve": false,
+      "helper_sha256": "ff31f2127a7269334dc56db0bece582d7886d622cc133c76cee5d31d022dae35",
+      "completed_epoch": 1795510099.4950612,
+      "source": {
+        "path": "runtime/wazuh-preparation-2026-11-24/agent-victim-apply-01/result.json",
+        "bytes": 14704,
+        "sha256": "a70d1b230edbed20e724ae2ebac43c10d4d7695f8df7e5e5bccbdcc2edf1bdca"
+      }
+    }
+  ],
+  "enrollment_server_certificate_verification": "NOT VERIFIED; new API CA is not assumed to verify the distinct enrollment service",
+  "manager_active_confirmation": "Separate timestamped API snapshot in agent-status.json",
+  "secrets_or_client_keys_included": false
+}

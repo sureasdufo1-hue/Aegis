@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "scope": "LOCAL_ORIGINAL_PACKET_BYTES_AND_SELECTED_SOURCE_IDENTITY_CROSSCHECK_ONLY",
+  "reviewed_at_utc": "2026-11-24T16:30:26.590608+00:00",
+  "candidate": {
+    "path": "runtime/ops-validation-2026-11-24/core-gates-candidate-20261125-01.json",
+    "bytes": 53546,
+    "sha256": "8ff2ba4836336deab4cd0fdd6a76ad1ee237ed5737304e88997a67589cea771d"
+  },
+  "reference_count": 46,
+  "all_referenced_bytes_SHA_match": true,
+  "actual_original_pcaps": 6,
+  "all_original_record_count": 32,
+  "same_current_historical_Suricata_binary_SHA": true,
+  "case_checks": [
+    {
+      "case": "syn-negative",
+      "sensor_records": 6,
+      "victim_ingress_records": 4,
+      "all_IP_and_TCP_or_ICMP_checksums_EOF_lengths": "PASS",
+      "whole_frame_ingress_multiset": "PASS",
+      "sensor_not_ethernet_endpoint": "PASS",
+      "selected_EVE_and_native_Snort_packet_timestamp_line_flow_joins": 0
+    },
+    {
+      "case": "syn-positive",
+      "sensor_records": 8,
+      "victim_ingress_records": 5,
+      "all_IP_and_TCP_or_ICMP_checksums_EOF_lengths": "PASS",
+      "whole_frame_ingress_multiset": "PASS",
+      "sensor_not_ethernet_endpoint": "PASS",
+      "selected_EVE_and_native_Snort_packet_timestamp_line_flow_joins": 1
+    },
+    {
+      "case": "diagnostic",
+      "sensor_records": 6,
+      "victim_ingress_records": 3,
+      "all_IP_and_TCP_or_ICMP_checksums_EOF_lengths": "PASS",
+      "whole_frame_ingress_multiset": "PASS",
+      "sensor_not_ethernet_endpoint": "PASS",
+      "selected_EVE_and_native_Snort_packet_timestamp_line_flow_joins": 3
+    }
+  ],
+  "selected_joins": 4,
+  "new_guest_network_native_or_model_execution": false,
+  "review_wrapper": {
+    "path": "runtime/ops-validation-2026-11-24/core-gates-candidate-offline-review-20261125-02.json",
+    "bytes": 5004,
+    "sha256": "25642db005076fc77377f6ee306a8dc1d2c087884c8a9ccfed54e86dca9ebee1"
+  },
+  "limits": "Narrow original-byte/selected event join verification, not all traffic losslessness/general catalogue/UI/liveAI/global release acceptance. Nine gate acceptance scopes remain subject to Root semantic review."
+}

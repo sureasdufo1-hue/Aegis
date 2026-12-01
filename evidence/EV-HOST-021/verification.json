@@ -1,0 +1,41 @@
+{
+  "evidence_id": "EV-HOST-021",
+  "result": "PASS",
+  "scope": "STOPPED_LEGACY_VOLUME_BACKUP_BYTES_AND_SELECTED_FILE_RESTORE_ONLY",
+  "observed_at": "2026-11-25T17:42:51.145104+09:00",
+  "source_volume": "soc-es-data",
+  "source_volume_created_at": "2026-09-22T07:05:45Z",
+  "legacy_container": "soc-elasticsearch",
+  "legacy_image_version": "8.17.3",
+  "legacy_container_remained": "exited; running=false; exit_code=137",
+  "archive_path": "I:/SOC-Lab-Recovery/elasticsearch-preactivation-20261125-01/soc-es-data.cold.tar",
+  "entry_count": 1044,
+  "source_file_bytes": 15211773,
+  "archive_bytes": 17018880,
+  "archive_sha256": "555539e267113626e7810e3675584a76a5834752eaac8da0efd714432a5e8158",
+  "selected_restore_bytes": 115,
+  "selected_restore_sha256": "0ac62804c33b8ccf79c8be6d909f1de55e14f6cbf5bc126f15989b561e8baa11",
+  "all_source_and_tar_member_bytes_verified": true,
+  "windows_independent_tar_and_restore_sha_verified": true,
+  "initial_helper": {
+    "exit_code": 126,
+    "reason": "UID1000 could not traverse image Python directories; collector did not start"
+  },
+  "successful_helper": {
+    "image": "wazuh/wazuh-manager@sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+    "entrypoint": "Python collector only, no /init or Wazuh services",
+    "uid": 1000,
+    "gid": 0,
+    "observed_supplementary_gid": 999,
+    "source_mount": "read-only",
+    "network": "none",
+    "capabilities": "ALL dropped",
+    "memory_limit_bytes": 268435456,
+    "auto_removed": true
+  },
+  "c_and_i_same_physical_disk": true,
+  "independent_physical_dr": false,
+  "native_elasticsearch_recovery": "NOT VERIFIED",
+  "legacy_event_origins": "NOT VERIFIED_NOT_ADMITTED_AS_REAL_ALERTS",
+  "global_siem_e2e_release": "BLOCKED"
+}

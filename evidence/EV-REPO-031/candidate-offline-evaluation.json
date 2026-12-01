@@ -1,0 +1,76 @@
+{
+  "scope": "DECLARATION_HASH_STRUCTURE_DEPENDENCY_ONLY_NO_NEW_NATIVE_TEST",
+  "reviewed_at_utc": "2026-11-28T21:21:58.286864+00:00",
+  "candidate_sha256": "1343f5261a54cd4c90b87345900cc522430ed148e90e0df5c3f7dd78abcef2d0",
+  "counts": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "evaluation": {
+    "status": "BLOCKED",
+    "gates": {
+      "GATE-HOST-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-NET-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-FW-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-MIRROR-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-SURI-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-DETECT-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-PCAP-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-SNORT-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-WAZUH-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-SIEM-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-ANALYSIS-01": {
+        "status": "BLOCKED",
+        "reason": "Selected four-event SIEM minimum is accepted, but full approved investigation/source reconciliation and web/auth coverage remain incomplete. Existing single reconnaissance investigation and subsequent bounded cases retain only their recorded scopes."
+      },
+      "GATE-TUNE-01": {
+        "status": "BLOCKED",
+        "reason": "Depends on ANALYSIS; mandatory task-purpose Git commit is not created and full acceptance coverage is incomplete. Historical runtime improvement is preserved, not erased."
+      },
+      "GATE-E2E-01": {
+        "status": "BLOCKED",
+        "reason": "Full approved scenario/investigation/tuning acceptance, required task-purpose commit and remaining source-application acceptance remain open. The exact existing four-event native GUI waiting condition is closed only in GATE-SIEM-01 minimum scope."
+      },
+      "GATE-PORTFOLIO-01": {
+        "status": "BLOCKED",
+        "reason": "Depends on E2E; corpus/source-conflict/coverage/commit/final acceptance is incomplete. Legacy EV-PORTFOLIO-001 COMPLETE claims conflict with current actual evidence and cannot act as release proof."
+      }
+    },
+    "reasons": [
+      "GATE-ANALYSIS-01: Selected four-event SIEM minimum is accepted, but full approved investigation/source reconciliation and web/auth coverage remain incomplete. Existing single reconnaissance investigation and subsequent bounded cases retain only their recorded scopes.",
+      "GATE-TUNE-01: Depends on ANALYSIS; mandatory task-purpose Git commit is not created and full acceptance coverage is incomplete. Historical runtime improvement is preserved, not erased.",
+      "GATE-E2E-01: Full approved scenario/investigation/tuning acceptance, required task-purpose commit and remaining source-application acceptance remain open. The exact existing four-event native GUI waiting condition is closed only in GATE-SIEM-01 minimum scope.",
+      "GATE-PORTFOLIO-01: Depends on E2E; corpus/source-conflict/coverage/commit/final acceptance is incomplete. Legacy EV-PORTFOLIO-001 COMPLETE claims conflict with current actual evidence and cannot act as release proof."
+    ]
+  }
+}

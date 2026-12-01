@@ -1,0 +1,918 @@
+{
+  "evidence_id": "EV-HOST-007",
+  "schema_version": 1,
+  "scope": "Scoped host metadata comparison around the parent-owned read-only native Virtual Network Editor precheck",
+  "updated_at": "2026-11-23T12:46:29.353483+00:00",
+  "data_provenance": "RUNTIME",
+  "result": "PASS",
+  "authority": {
+    "classification": "USER_CONFIRMED_SCOPE",
+    "statement": "VMnet10은 Lab 전용이며 재연결 가능",
+    "repeat_owner_confirmation_required": false
+  },
+  "comparison_result_meaning": "PASS applies only to successful, unchanged queried facts. Repeated query limitations remain explicitly unverified. A before/after comparison is not continuous monitoring or proof that no transient change ever occurred.",
+  "before": {
+    "completed_at": "2026-11-23T21:34:32.9571480+09:00",
+    "administrator": false,
+    "observations": [
+      {
+        "id": "VMNET10-ADAPTER",
+        "scope": "Exact VMnet10 host adapter only",
+        "observed_at": "2026-11-23T21:34:27.9259807+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "Name": "VMware Network Adapter VMnet10",
+            "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+            "ifIndex": 10,
+            "InterfaceGuid": "{4CD5D71B-918B-43AA-A812-7E1FBC21880A}",
+            "MacAddress": "00-50-56-C0-00-0A",
+            "Status": "Up",
+            "AdminStatus": "Up"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-ActiveStore",
+        "scope": "Exact resolved VMnet10 interface; separate IPv4 policy stores",
+        "observed_at": "2026-11-23T21:34:29.3184773+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "PrefixOrigin": "Manual",
+            "AddressState": "Preferred",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-ROUTES-ActiveStore",
+        "scope": "Exact resolved VMnet10 interface; existing routes only",
+        "observed_at": "2026-11-23T21:34:30.6163931+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "10.77.10.0/24",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "10.77.10.1/32",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "10.77.10.255/32",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "224.0.0.0/4",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "255.255.255.255/32",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv6",
+            "DestinationPrefix": "fe80::/64",
+            "NextHop": "::",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv6",
+            "DestinationPrefix": "fe80::ea33:2596:9224:f88d/128",
+            "NextHop": "::",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv6",
+            "DestinationPrefix": "ff00::/8",
+            "NextHop": "::",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-PersistentStore",
+        "scope": "Exact resolved VMnet10 interface; separate IPv4 policy stores",
+        "observed_at": "2026-11-23T21:34:30.7098432+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "PrefixOrigin": "Manual",
+            "AddressState": "Invalid",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-ROUTES-PersistentStore",
+        "scope": "Exact resolved VMnet10 interface; existing routes only",
+        "observed_at": "2026-11-23T21:34:30.7361404+09:00",
+        "query_result": "BLOCKED",
+        "actual": [],
+        "error": {
+          "type": "Microsoft.PowerShell.Cmdletization.Cim.CimJobException",
+          "id": "CmdletizationQuery_NotFound_InterfaceIndex,Get-NetRoute"
+        }
+      },
+      {
+        "id": "VMNET10-IPV6",
+        "scope": "Exact resolved VMnet10 IPv6 active address only",
+        "observed_at": "2026-11-23T21:34:30.7742991+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "IPAddress": "fe80::ea33:2596:9224:f88d%10",
+            "PrefixLength": 64,
+            "AddressState": "Preferred",
+            "PrefixOrigin": "WellKnown"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IP-INTERFACE",
+        "scope": "Exact VMnet10 IPv4/IPv6 interface metadata",
+        "observed_at": "2026-11-23T21:34:30.8088384+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv4",
+            "Dhcp": "Disabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          },
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv6",
+            "Dhcp": "Enabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-BINDINGS",
+        "scope": "Exact resolved VMnet10 binding component IDs only",
+        "observed_at": "2026-11-23T21:34:30.9727973+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "ComponentID": "INSECURE_NPCAP",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_implat",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "ms_lldp",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_lltdio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_msclient",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_ndisuio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbios",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbt",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_pppoe",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rdma_ndk",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rspndr",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_server",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip6",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "vms_pp",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "vmware_bridge",
+            "Enabled": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMWARE-CONFIG-HASHES",
+        "scope": "Exactly the three previously preserved VMware config files, hashes only",
+        "observed_at": "2026-11-23T21:34:31.3837916+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "filename": "netmap.conf",
+            "path": "C:\\ProgramData\\VMware\\netmap.conf",
+            "bytes": 1207,
+            "sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254"
+          },
+          {
+            "filename": "vmnetdhcp.conf",
+            "path": "C:\\ProgramData\\VMware\\vmnetdhcp.conf",
+            "bytes": 1739,
+            "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b"
+          },
+          {
+            "filename": "vmnetnat.conf",
+            "path": "C:\\ProgramData\\VMware\\vmnetnat.conf",
+            "bytes": 2826,
+            "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-REGISTRY",
+        "scope": "Exactly VMnet10 and Adapter selected values, no writes or export/import",
+        "observed_at": "2026-11-23T21:34:31.7389191+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+            "values": {
+              "DisplayName": "VMnet10\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+              "IPSubnetAddress": "10.77.10.0",
+              "IPSubnetMask": "255.255.255.0"
+            }
+          },
+          {
+            "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\Adapter",
+            "values": {
+              "UseAdapter": 1,
+              "AdapterInstalled": 1
+            }
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "SHARED-VMWARE-SERVICES",
+        "scope": "Only VMware NAT/DHCP service names, state, start mode and PID",
+        "observed_at": "2026-11-23T21:34:31.7821984+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "Name": "VMnetDHCP",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4980
+          },
+          {
+            "Name": "VMware NAT Service",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4664
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "SCOPED-REPO-SOURCE-HASHES",
+        "scope": "Only explicitly scoped existing contract/docs/network sources/test/collector; no broad repository scan",
+        "observed_at": "2026-11-23T21:34:32.9051432+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "path": "AGENTS.md",
+            "bytes": 24371,
+            "sha256": "6ddaba0b259912b600c83be2e1841ac6863dd15ee54270fa7a57aee659773f6d"
+          },
+          {
+            "path": "README.md",
+            "bytes": 25295,
+            "sha256": "b11cc832a9b2616a02ab169cd7df66962a0efd0c1b979801d2171c7e2233c528"
+          },
+          {
+            "path": "scripts/collect_hyperv_readonly.ps1",
+            "bytes": 8080,
+            "sha256": "b5d07f42857f63baa15f30c8800029d36b0312c51fb21e2fa45326f3b3f6d853"
+          },
+          {
+            "path": "tests/test_hyperv_readonly_collector.py",
+            "bytes": 6766,
+            "sha256": "f177a840c57224cf35ebab14e4826e28cccf66df4762778b62cf3daac41bfb31"
+          },
+          {
+            "path": "docs/04-deployment/VMNET10_IPV4_TRANSITION_UNIT_2026-11-23.md",
+            "bytes": 13437,
+            "sha256": "1af25ab2b97a3d0a11a1b3492cf44d1774d00209be2580aff67ec2f9c3604d9d"
+          },
+          {
+            "path": "evidence/EV-HOST-006/vmnet10-transition-plan.json",
+            "bytes": 26216,
+            "sha256": "8657b388d30bceae7aaae940dffc384125155b1a1c7d2caccfe89929c59de48c"
+          },
+          {
+            "path": "infrastructure/hyper-v/01_create_vswitches.ps1",
+            "bytes": 5218,
+            "sha256": "a337951e5297fe7c780df03e7440fcb37b034284465a390eb36af6245ec38a1d"
+          },
+          {
+            "path": "infrastructure/hyper-v/04_configure_host_route.ps1",
+            "bytes": 1286,
+            "sha256": "b607b91331dbbb9049f23edaab0cdc6ee702d58d7d14c2e7e1a4531b4ad3c8e7"
+          },
+          {
+            "path": "infrastructure/network/netplan_gateway.yaml",
+            "bytes": 620,
+            "sha256": "676f3cb5e35b2bd05003692015f92bd6cdf4ae0129d817af351f2553d88fb24a"
+          },
+          {
+            "path": "infrastructure/network/netplan_sensor.yaml",
+            "bytes": 796,
+            "sha256": "d0b2b17b0f6abfb86d8a91209adee87cd9cb731835e4e0141ca2920b7e00a009"
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "after": {
+    "completed_at": "2026-11-23T21:45:37.3349016+09:00",
+    "administrator": false,
+    "observations": [
+      {
+        "id": "VMNET10-ADAPTER",
+        "scope": "Exact VMnet10 host adapter only",
+        "observed_at": "2026-11-23T21:45:32.2195527+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "Name": "VMware Network Adapter VMnet10",
+            "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+            "ifIndex": 10,
+            "InterfaceGuid": "{4CD5D71B-918B-43AA-A812-7E1FBC21880A}",
+            "MacAddress": "00-50-56-C0-00-0A",
+            "Status": "Up",
+            "AdminStatus": "Up"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-ActiveStore",
+        "scope": "Exact resolved VMnet10 interface; separate IPv4 policy stores",
+        "observed_at": "2026-11-23T21:45:33.9409162+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "PrefixOrigin": "Manual",
+            "AddressState": "Preferred",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-ROUTES-ActiveStore",
+        "scope": "Exact resolved VMnet10 interface; existing routes only",
+        "observed_at": "2026-11-23T21:45:34.8899527+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "10.77.10.0/24",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "10.77.10.1/32",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "10.77.10.255/32",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "224.0.0.0/4",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv4",
+            "DestinationPrefix": "255.255.255.255/32",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv6",
+            "DestinationPrefix": "fe80::/64",
+            "NextHop": "::",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv6",
+            "DestinationPrefix": "fe80::ea33:2596:9224:f88d/128",
+            "NextHop": "::",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          },
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "AddressFamily": "IPv6",
+            "DestinationPrefix": "ff00::/8",
+            "NextHop": "::",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-PersistentStore",
+        "scope": "Exact resolved VMnet10 interface; separate IPv4 policy stores",
+        "observed_at": "2026-11-23T21:45:35.0093647+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "PrefixOrigin": "Manual",
+            "AddressState": "Invalid",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-ROUTES-PersistentStore",
+        "scope": "Exact resolved VMnet10 interface; existing routes only",
+        "observed_at": "2026-11-23T21:45:35.0539015+09:00",
+        "query_result": "BLOCKED",
+        "actual": [],
+        "error": {
+          "type": "Microsoft.PowerShell.Cmdletization.Cim.CimJobException",
+          "id": "CmdletizationQuery_NotFound_InterfaceIndex,Get-NetRoute"
+        }
+      },
+      {
+        "id": "VMNET10-IPV6",
+        "scope": "Exact resolved VMnet10 IPv6 active address only",
+        "observed_at": "2026-11-23T21:45:35.0971842+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "IPAddress": "fe80::ea33:2596:9224:f88d%10",
+            "PrefixLength": 64,
+            "AddressState": "Preferred",
+            "PrefixOrigin": "WellKnown"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IP-INTERFACE",
+        "scope": "Exact VMnet10 IPv4/IPv6 interface metadata",
+        "observed_at": "2026-11-23T21:45:35.1550751+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv4",
+            "Dhcp": "Disabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          },
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv6",
+            "Dhcp": "Enabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-BINDINGS",
+        "scope": "Exact resolved VMnet10 binding component IDs only",
+        "observed_at": "2026-11-23T21:45:35.3102764+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "ComponentID": "INSECURE_NPCAP",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_implat",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "ms_lldp",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_lltdio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_msclient",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_ndisuio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbios",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbt",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_pppoe",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rdma_ndk",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rspndr",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_server",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip6",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "vms_pp",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "vmware_bridge",
+            "Enabled": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMWARE-CONFIG-HASHES",
+        "scope": "Exactly the three previously preserved VMware config files, hashes only",
+        "observed_at": "2026-11-23T21:45:35.5926300+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "filename": "netmap.conf",
+            "path": "C:\\ProgramData\\VMware\\netmap.conf",
+            "bytes": 1207,
+            "sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254"
+          },
+          {
+            "filename": "vmnetdhcp.conf",
+            "path": "C:\\ProgramData\\VMware\\vmnetdhcp.conf",
+            "bytes": 1739,
+            "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b"
+          },
+          {
+            "filename": "vmnetnat.conf",
+            "path": "C:\\ProgramData\\VMware\\vmnetnat.conf",
+            "bytes": 2826,
+            "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-REGISTRY",
+        "scope": "Exactly VMnet10 and Adapter selected values, no writes or export/import",
+        "observed_at": "2026-11-23T21:45:35.9458865+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+            "values": {
+              "DisplayName": "VMnet10\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+              "IPSubnetAddress": "10.77.10.0",
+              "IPSubnetMask": "255.255.255.0"
+            }
+          },
+          {
+            "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\Adapter",
+            "values": {
+              "UseAdapter": 1,
+              "AdapterInstalled": 1
+            }
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "SHARED-VMWARE-SERVICES",
+        "scope": "Only VMware NAT/DHCP service names, state, start mode and PID",
+        "observed_at": "2026-11-23T21:45:36.0056633+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "Name": "VMnetDHCP",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4980
+          },
+          {
+            "Name": "VMware NAT Service",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4664
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "SCOPED-REPO-SOURCE-HASHES",
+        "scope": "Only explicitly scoped existing contract/docs/network sources/test/collector; no broad repository scan",
+        "observed_at": "2026-11-23T21:45:37.2953507+09:00",
+        "query_result": "PASS",
+        "actual": [
+          {
+            "path": "AGENTS.md",
+            "bytes": 24371,
+            "sha256": "6ddaba0b259912b600c83be2e1841ac6863dd15ee54270fa7a57aee659773f6d"
+          },
+          {
+            "path": "README.md",
+            "bytes": 25295,
+            "sha256": "b11cc832a9b2616a02ab169cd7df66962a0efd0c1b979801d2171c7e2233c528"
+          },
+          {
+            "path": "scripts/collect_hyperv_readonly.ps1",
+            "bytes": 8080,
+            "sha256": "b5d07f42857f63baa15f30c8800029d36b0312c51fb21e2fa45326f3b3f6d853"
+          },
+          {
+            "path": "tests/test_hyperv_readonly_collector.py",
+            "bytes": 6766,
+            "sha256": "f177a840c57224cf35ebab14e4826e28cccf66df4762778b62cf3daac41bfb31"
+          },
+          {
+            "path": "docs/04-deployment/VMNET10_IPV4_TRANSITION_UNIT_2026-11-23.md",
+            "bytes": 13437,
+            "sha256": "1af25ab2b97a3d0a11a1b3492cf44d1774d00209be2580aff67ec2f9c3604d9d"
+          },
+          {
+            "path": "evidence/EV-HOST-006/vmnet10-transition-plan.json",
+            "bytes": 26216,
+            "sha256": "8657b388d30bceae7aaae940dffc384125155b1a1c7d2caccfe89929c59de48c"
+          },
+          {
+            "path": "infrastructure/hyper-v/01_create_vswitches.ps1",
+            "bytes": 5218,
+            "sha256": "a337951e5297fe7c780df03e7440fcb37b034284465a390eb36af6245ec38a1d"
+          },
+          {
+            "path": "infrastructure/hyper-v/04_configure_host_route.ps1",
+            "bytes": 1286,
+            "sha256": "b607b91331dbbb9049f23edaab0cdc6ee702d58d7d14c2e7e1a4531b4ad3c8e7"
+          },
+          {
+            "path": "infrastructure/network/netplan_gateway.yaml",
+            "bytes": 620,
+            "sha256": "676f3cb5e35b2bd05003692015f92bd6cdf4ae0129d817af351f2553d88fb24a"
+          },
+          {
+            "path": "infrastructure/network/netplan_sensor.yaml",
+            "bytes": 796,
+            "sha256": "d0b2b17b0f6abfb86d8a91209adee87cd9cb731835e4e0141ca2920b7e00a009"
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "waiting_for": null,
+    "unchanged_successful_query_ids": [
+      "SCOPED-REPO-SOURCE-HASHES",
+      "SHARED-VMWARE-SERVICES",
+      "VMNET10-ADAPTER",
+      "VMNET10-BINDINGS",
+      "VMNET10-IP-INTERFACE",
+      "VMNET10-IPV4-ActiveStore",
+      "VMNET10-IPV4-PersistentStore",
+      "VMNET10-IPV6",
+      "VMNET10-REGISTRY",
+      "VMNET10-ROUTES-ActiveStore",
+      "VMWARE-CONFIG-HASHES"
+    ],
+    "repeated_unverified_queries": [
+      {
+        "id": "VMNET10-ROUTES-PersistentStore",
+        "error_id": "CmdletizationQuery_NotFound_InterfaceIndex,Get-NetRoute",
+        "interpretation": "Same provider/query limitation in both snapshots; not promoted to a fully observed runtime fact."
+      }
+    ],
+    "changed_observations": [],
+    "missing_observation_ids": [],
+    "attribution": "No cause inferred for any difference."
+  },
+  "scope_limits": [
+    "Only VMnet10 adapter/IPv4 stores/IPv6/interface/routes/bindings, three known VMware config hashes, exact selected VMnet10 registry values, two shared service state/PIDs and ten explicitly named repository files.",
+    "No firewall-filter re-enumeration, VMX rescan, whole-disk scan, other-user access, network probes or GUI/service operations by this collector.",
+    "Source hash comparison is limited to the ten named files, not a whole-repository no-change assertion.",
+    "Observation timestamps and localized error messages are retained in raw evidence but excluded from state equality."
+  ],
+  "repository_source_watch": {
+    "paths": [
+      "AGENTS.md",
+      "README.md",
+      "scripts/collect_hyperv_readonly.ps1",
+      "tests/test_hyperv_readonly_collector.py",
+      "docs/04-deployment/VMNET10_IPV4_TRANSITION_UNIT_2026-11-23.md",
+      "evidence/EV-HOST-006/vmnet10-transition-plan.json",
+      "infrastructure/hyper-v/01_create_vswitches.ps1",
+      "infrastructure/hyper-v/04_configure_host_route.ps1",
+      "infrastructure/network/netplan_gateway.yaml",
+      "infrastructure/network/netplan_sensor.yaml"
+    ],
+    "count": 10,
+    "result": "PASS"
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/baseline/before-state-raw.json",
+      "sha256": "38d3709f781038bda222880b38e9ff6bb8081d7095c63ee546b95b84eb0a0301",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/baseline/collect_baseline.ps1",
+      "sha256": "6979e309ee3c6c928f48fbfea25aaa9693073acd5dd93c6d7d1cf6bf095bf5e2",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/baseline/after-state-raw.json",
+      "sha256": "c0033a6fc46cbaeb0f57cb3821a44a613935d0cb070f12cc2b997ef5cc5da548",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/baseline/editor-process-after-raw.json",
+      "sha256": "cc7138a50b02300fae849d71a96a41129446026963220d6e01e2b190eb5c59a9",
+      "local_only": true
+    }
+  ],
+  "configuration_changes_executed_by_collector": [],
+  "gui_operations_performed_by_collector": false,
+  "tests_executed": false,
+  "gui_completion_report": {
+    "parent_report": {
+      "checkbox_apply_ok_operated": false,
+      "user_cancel_confirmed": true,
+      "elevated_input_attempt": "UIPI permission_denied; no input sent; no retry"
+    },
+    "runtime_process_snapshot": {
+      "scope": "Exact native Virtual Network Editor executable process name/ID only; no GUI interaction or process command line",
+      "observed_at": "2026-11-23T21:45:31.9458460+09:00",
+      "query_result": "PASS",
+      "process_count": 0,
+      "processes": [],
+      "interpretation": "A process snapshot supports only whether this exact executable is present, not a broader window audit."
+    },
+    "authority_separation": "Cancel/control-operation/UIPI information is the parent/user report; executable process absence is the separately observed runtime fact."
+  },
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED",
+    "reason": "This checks snapshots surrounding a read-only GUI precheck. It does not execute or validate the address transition, VM boot, routing or packet visibility."
+  },
+  "note": "Final comparison concerns only the explicitly recorded fields and scope."
+}

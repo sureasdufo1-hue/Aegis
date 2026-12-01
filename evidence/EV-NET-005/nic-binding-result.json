@@ -1,0 +1,1482 @@
+{
+  "evidence_id": "EV-NET-005",
+  "data_provenance": "RUNTIME",
+  "observed_at": "2026-11-24T09:14:56.422788+09:00",
+  "scope": "Seven existing Hyper-V NIC switch bindings only; not network traffic or guest readiness",
+  "result": "PASS",
+  "started_at": "2026-11-24T09:08:18.8323381+09:00",
+  "completed_at": "2026-11-24T09:13:06.4304295+09:00",
+  "host_entry": {
+    "result": "PASS",
+    "scope": "Existing NIC binding configuration only, no VM startup/OS installation",
+    "checks": {
+      "HyperV": {
+        "VMMS": "Running",
+        "Result": "PASS",
+        "Feature": "Enabled"
+      },
+      "WSL2": {
+        "Result": "PASS",
+        "Version": "2.7.12.0",
+        "RunningDockerDesktop2": true
+      },
+      "Docker": {
+        "Endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+        "Context": "desktop-linux",
+        "Result": "PASS",
+        "ServerVersion": "29.9.2",
+        "InfoVersion": "29.9.2"
+      },
+      "Virtualization": {
+        "PhysicalCPUFlags": "NOT VERIFIED; previous raw false fields retained",
+        "Result": "PASS",
+        "HypervisorPresent": true,
+        "WSL2LinuxDockerObserved": true
+      },
+      "Git": {
+        "Version": "git version 2.55.0.windows.2",
+        "Result": "PASS"
+      },
+      "Storage": {
+        "Scope": "Existing NIC binding configuration only, no VM startup/OS installation",
+        "DurationSeconds": 65.5535257,
+        "Budget": {
+          "VMConfigAllowanceGiB": 0.25,
+          "Limit": "Operational allowances, not enforced global write quotas; no in-flight native cancellation",
+          "HostConfigAllowanceGiB": 0.25,
+          "CStartGiB": 24.5625,
+          "Scope": "Configuration-only; not VM startup/OS installation",
+          "RAMStartGiB": 11.25,
+          "RAMEarlyStopGiB": 9,
+          "CEarlyStopGiB": 22,
+          "EvidenceCapMiB": 64
+        },
+        "Result": "PASS",
+        "Count": 13
+      }
+    },
+    "entry": {
+      "count": 13,
+      "c_min_gib": 41.38414001464844,
+      "free_ram_min_gib": 17.58663558959961,
+      "duration_seconds": 65.5535257,
+      "max_gap_seconds": 5.718669,
+      "samples": [
+        {
+          "At": "2026-11-24T09:09:00.4937816+09:00",
+          "CBytes": 44436541440,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18765220
+        },
+        {
+          "At": "2026-11-24T09:09:06.1203562+09:00",
+          "CBytes": 44436312064,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18775112
+        },
+        {
+          "At": "2026-11-24T09:09:11.5270114+09:00",
+          "CBytes": 44436307968,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18787804
+        },
+        {
+          "At": "2026-11-24T09:09:17.1183233+09:00",
+          "CBytes": 44436246528,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18506248
+        },
+        {
+          "At": "2026-11-24T09:09:22.4324337+09:00",
+          "CBytes": 44436062208,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18440924
+        },
+        {
+          "At": "2026-11-24T09:09:27.9239986+09:00",
+          "CBytes": 44436193280,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18492372
+        },
+        {
+          "At": "2026-11-24T09:09:33.2345019+09:00",
+          "CBytes": 44436189184,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18612496
+        },
+        {
+          "At": "2026-11-24T09:09:38.6832768+09:00",
+          "CBytes": 44436189184,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18607240
+        },
+        {
+          "At": "2026-11-24T09:09:43.9967134+09:00",
+          "CBytes": 44436062208,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18547544
+        },
+        {
+          "At": "2026-11-24T09:09:49.4740245+09:00",
+          "CBytes": 44436025344,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18515376
+        },
+        {
+          "At": "2026-11-24T09:09:54.9211560+09:00",
+          "CBytes": 44435951616,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18561664
+        },
+        {
+          "At": "2026-11-24T09:10:00.6398254+09:00",
+          "CBytes": 44435951616,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18574964
+        },
+        {
+          "At": "2026-11-24T09:10:06.0473073+09:00",
+          "CBytes": 44435881984,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18572456
+        }
+      ]
+    },
+    "session": {
+      "count": 27,
+      "c_min_gib": 41.374977111816406,
+      "free_ram_min_gib": 16.925735473632812,
+      "note": "All 27 pre/post samples; not continuous monitoring during heavy metadata queries"
+    },
+    "native_max_pre_post_resource_gap_seconds": 0.522833
+  },
+  "before": {
+    "At": "2026-11-24T09:08:26.2197071+09:00",
+    "VMs": [
+      {
+        "Name": "soc-attacker",
+        "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 2,
+        "MemoryStartup": 4294967296,
+        "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "8a82d7a6-3023-430a-816b-968f66222242",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      },
+      {
+        "Name": "soc-gateway",
+        "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 1,
+        "MemoryStartup": 1073741824,
+        "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "3abe3567-f598-4c99-a34f-b5f28568eefb",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      },
+      {
+        "Name": "soc-sensor",
+        "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 4,
+        "MemoryStartup": 8589934592,
+        "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "d6ecfd9c-0a2b-4578-a132-012426679b7b",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      },
+      {
+        "Name": "soc-victim",
+        "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 2,
+        "MemoryStartup": 4294967296,
+        "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "98a37489-daa9-44df-8546-838d247a2dc2",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      }
+    ],
+    "NICs": [
+      {
+        "VM": "soc-attacker",
+        "VMId": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+        "Name": "nic-attack",
+        "Id": "Microsoft:E0150F88-E040-4AF3-A4A8-4983C06AA67F\\026691C2-7DAC-4DAF-8C17-CBA1EAB32835",
+        "MAC": "00155D469707",
+        "Mirror": "None",
+        "SwitchName": "",
+        "SwitchId": ""
+      },
+      {
+        "VM": "soc-gateway",
+        "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "Name": "nic-attack",
+        "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\DA66F921-D4FC-417E-8B2A-4D2406A90CF3",
+        "MAC": "00155D469702",
+        "Mirror": "None",
+        "SwitchName": "",
+        "SwitchId": ""
+      },
+      {
+        "VM": "soc-gateway",
+        "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "Name": "nic-mgmt",
+        "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\75A02E4F-25E1-4B11-BFE7-DE6DD7B3AE18",
+        "MAC": "00155D469701",
+        "Mirror": "None",
+        "SwitchName": "",
+        "SwitchId": ""
+      },
+      {
+        "VM": "soc-gateway",
+        "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "Name": "nic-victim",
+        "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\7F90C632-3258-4651-B781-71F8655E00CD",
+        "MAC": "00155D469703",
+        "Mirror": "None",
+        "SwitchName": "",
+        "SwitchId": ""
+      },
+      {
+        "VM": "soc-sensor",
+        "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "Name": "nic-mgmt",
+        "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\68ED9FE0-F8EA-4FF3-963C-D726442C2909",
+        "MAC": "00155D469705",
+        "Mirror": "None",
+        "SwitchName": "",
+        "SwitchId": ""
+      },
+      {
+        "VM": "soc-sensor",
+        "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "Name": "nic-monitor",
+        "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\8332B157-DDE0-4780-B324-C4C8137A828F",
+        "MAC": "00155D469706",
+        "Mirror": "Destination",
+        "SwitchName": "",
+        "SwitchId": ""
+      },
+      {
+        "VM": "soc-victim",
+        "VMId": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+        "Name": "nic-victim",
+        "Id": "Microsoft:90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E\\42B70CC4-B974-41B8-B996-52D76B922C3E",
+        "MAC": "00155D469704",
+        "Mirror": "Source",
+        "SwitchName": "",
+        "SwitchId": ""
+      }
+    ],
+    "Switches": [
+      {
+        "Name": "Default Switch",
+        "Id": "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+        "Type": "Internal"
+      },
+      {
+        "Name": "soc-vsw-attack",
+        "Id": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+        "Type": "Private"
+      },
+      {
+        "Name": "soc-vsw-mgmt",
+        "Id": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+        "Type": "Internal"
+      },
+      {
+        "Name": "soc-vsw-victim",
+        "Id": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+        "Type": "Private"
+      },
+      {
+        "Name": "WSL (Hyper-V firewall)",
+        "Id": "790e58b4-7939-4434-9358-89ae7ddbe87e",
+        "Type": "Internal"
+      }
+    ]
+  },
+  "after": {
+    "At": "2026-11-24T09:12:57.2082090+09:00",
+    "VMs": [
+      {
+        "Name": "soc-attacker",
+        "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 2,
+        "MemoryStartup": 4294967296,
+        "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "8a82d7a6-3023-430a-816b-968f66222242",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      },
+      {
+        "Name": "soc-gateway",
+        "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 1,
+        "MemoryStartup": 1073741824,
+        "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "3abe3567-f598-4c99-a34f-b5f28568eefb",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      },
+      {
+        "Name": "soc-sensor",
+        "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 4,
+        "MemoryStartup": 8589934592,
+        "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "d6ecfd9c-0a2b-4578-a132-012426679b7b",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      },
+      {
+        "Name": "soc-victim",
+        "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+        "State": "Saved",
+        "Generation": 2,
+        "CPU": 2,
+        "MemoryStartup": 4294967296,
+        "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "AutomaticCheckpointsEnabled": true,
+        "Checkpoints": [
+          {
+            "Id": "98a37489-daa9-44df-8546-838d247a2dc2",
+            "Type": "Standard"
+          }
+        ],
+        "Disks": [
+          {
+            "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+            "ControllerType": 1,
+            "ControllerNumber": 0,
+            "ControllerLocation": 0
+          }
+        ]
+      }
+    ],
+    "NICs": [
+      {
+        "VM": "soc-attacker",
+        "VMId": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+        "Name": "nic-attack",
+        "Id": "Microsoft:E0150F88-E040-4AF3-A4A8-4983C06AA67F\\026691C2-7DAC-4DAF-8C17-CBA1EAB32835",
+        "MAC": "00155D469707",
+        "Mirror": "None",
+        "SwitchName": "soc-vsw-attack",
+        "SwitchId": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb"
+      },
+      {
+        "VM": "soc-gateway",
+        "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "Name": "nic-attack",
+        "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\DA66F921-D4FC-417E-8B2A-4D2406A90CF3",
+        "MAC": "00155D469702",
+        "Mirror": "None",
+        "SwitchName": "soc-vsw-attack",
+        "SwitchId": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb"
+      },
+      {
+        "VM": "soc-gateway",
+        "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "Name": "nic-mgmt",
+        "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\75A02E4F-25E1-4B11-BFE7-DE6DD7B3AE18",
+        "MAC": "00155D469701",
+        "Mirror": "None",
+        "SwitchName": "soc-vsw-mgmt",
+        "SwitchId": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5"
+      },
+      {
+        "VM": "soc-gateway",
+        "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "Name": "nic-victim",
+        "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\7F90C632-3258-4651-B781-71F8655E00CD",
+        "MAC": "00155D469703",
+        "Mirror": "None",
+        "SwitchName": "soc-vsw-victim",
+        "SwitchId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8"
+      },
+      {
+        "VM": "soc-sensor",
+        "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "Name": "nic-mgmt",
+        "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\68ED9FE0-F8EA-4FF3-963C-D726442C2909",
+        "MAC": "00155D469705",
+        "Mirror": "None",
+        "SwitchName": "soc-vsw-mgmt",
+        "SwitchId": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5"
+      },
+      {
+        "VM": "soc-sensor",
+        "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "Name": "nic-monitor",
+        "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\8332B157-DDE0-4780-B324-C4C8137A828F",
+        "MAC": "00155D469706",
+        "Mirror": "Destination",
+        "SwitchName": "soc-vsw-victim",
+        "SwitchId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8"
+      },
+      {
+        "VM": "soc-victim",
+        "VMId": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+        "Name": "nic-victim",
+        "Id": "Microsoft:90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E\\42B70CC4-B974-41B8-B996-52D76B922C3E",
+        "MAC": "00155D469704",
+        "Mirror": "Source",
+        "SwitchName": "soc-vsw-victim",
+        "SwitchId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8"
+      }
+    ],
+    "Switches": [
+      {
+        "Name": "Default Switch",
+        "Id": "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+        "Type": "Internal"
+      },
+      {
+        "Name": "soc-vsw-attack",
+        "Id": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+        "Type": "Private"
+      },
+      {
+        "Name": "soc-vsw-mgmt",
+        "Id": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+        "Type": "Internal"
+      },
+      {
+        "Name": "soc-vsw-victim",
+        "Id": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+        "Type": "Private"
+      },
+      {
+        "Name": "WSL (Hyper-V firewall)",
+        "Id": "790e58b4-7939-4434-9358-89ae7ddbe87e",
+        "Type": "Internal"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "VM": "soc-gateway",
+      "Name": "nic-mgmt",
+      "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\75A02E4F-25E1-4B11-BFE7-DE6DD7B3AE18",
+      "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "TargetId": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+      "TargetName": "soc-vsw-mgmt",
+      "BeforeSwitchId": "",
+      "BeforeSwitchName": "",
+      "StartedAt": "2026-11-24T09:10:30.7875189+09:00",
+      "Result": "PASS",
+      "NativeReturned": true,
+      "After": [
+        {
+          "VM": "soc-gateway",
+          "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "Name": "nic-mgmt",
+          "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\75A02E4F-25E1-4B11-BFE7-DE6DD7B3AE18",
+          "MAC": "00155D469701",
+          "Mirror": "None",
+          "SwitchName": "soc-vsw-mgmt",
+          "SwitchId": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5"
+        }
+      ],
+      "Error": null,
+      "CompletedAt": "2026-11-24T09:10:37.9495865+09:00"
+    },
+    {
+      "VM": "soc-gateway",
+      "Name": "nic-attack",
+      "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\DA66F921-D4FC-417E-8B2A-4D2406A90CF3",
+      "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "TargetId": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+      "TargetName": "soc-vsw-attack",
+      "BeforeSwitchId": "",
+      "BeforeSwitchName": "",
+      "StartedAt": "2026-11-24T09:10:48.7910818+09:00",
+      "Result": "PASS",
+      "NativeReturned": true,
+      "After": [
+        {
+          "VM": "soc-gateway",
+          "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "Name": "nic-attack",
+          "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\DA66F921-D4FC-417E-8B2A-4D2406A90CF3",
+          "MAC": "00155D469702",
+          "Mirror": "None",
+          "SwitchName": "soc-vsw-attack",
+          "SwitchId": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb"
+        }
+      ],
+      "Error": null,
+      "CompletedAt": "2026-11-24T09:10:56.8182373+09:00"
+    },
+    {
+      "VM": "soc-gateway",
+      "Name": "nic-victim",
+      "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\7F90C632-3258-4651-B781-71F8655E00CD",
+      "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "TargetId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+      "TargetName": "soc-vsw-victim",
+      "BeforeSwitchId": "",
+      "BeforeSwitchName": "",
+      "StartedAt": "2026-11-24T09:11:09.6420939+09:00",
+      "Result": "PASS",
+      "NativeReturned": true,
+      "After": [
+        {
+          "VM": "soc-gateway",
+          "VMId": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "Name": "nic-victim",
+          "Id": "Microsoft:7A445086-3CAE-4864-ABD5-08F6608F2932\\7F90C632-3258-4651-B781-71F8655E00CD",
+          "MAC": "00155D469703",
+          "Mirror": "None",
+          "SwitchName": "soc-vsw-victim",
+          "SwitchId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8"
+        }
+      ],
+      "Error": null,
+      "CompletedAt": "2026-11-24T09:11:18.4825734+09:00"
+    },
+    {
+      "VM": "soc-attacker",
+      "Name": "nic-attack",
+      "Id": "Microsoft:E0150F88-E040-4AF3-A4A8-4983C06AA67F\\026691C2-7DAC-4DAF-8C17-CBA1EAB32835",
+      "VMId": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+      "TargetId": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+      "TargetName": "soc-vsw-attack",
+      "BeforeSwitchId": "",
+      "BeforeSwitchName": "",
+      "StartedAt": "2026-11-24T09:11:29.3020166+09:00",
+      "Result": "PASS",
+      "NativeReturned": true,
+      "After": [
+        {
+          "VM": "soc-attacker",
+          "VMId": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+          "Name": "nic-attack",
+          "Id": "Microsoft:E0150F88-E040-4AF3-A4A8-4983C06AA67F\\026691C2-7DAC-4DAF-8C17-CBA1EAB32835",
+          "MAC": "00155D469707",
+          "Mirror": "None",
+          "SwitchName": "soc-vsw-attack",
+          "SwitchId": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb"
+        }
+      ],
+      "Error": null,
+      "CompletedAt": "2026-11-24T09:11:38.1223073+09:00"
+    },
+    {
+      "VM": "soc-victim",
+      "Name": "nic-victim",
+      "Id": "Microsoft:90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E\\42B70CC4-B974-41B8-B996-52D76B922C3E",
+      "VMId": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+      "TargetId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+      "TargetName": "soc-vsw-victim",
+      "BeforeSwitchId": "",
+      "BeforeSwitchName": "",
+      "StartedAt": "2026-11-24T09:11:49.5774392+09:00",
+      "Result": "PASS",
+      "NativeReturned": true,
+      "After": [
+        {
+          "VM": "soc-victim",
+          "VMId": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+          "Name": "nic-victim",
+          "Id": "Microsoft:90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E\\42B70CC4-B974-41B8-B996-52D76B922C3E",
+          "MAC": "00155D469704",
+          "Mirror": "Source",
+          "SwitchName": "soc-vsw-victim",
+          "SwitchId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8"
+        }
+      ],
+      "Error": null,
+      "CompletedAt": "2026-11-24T09:11:58.1988267+09:00"
+    },
+    {
+      "VM": "soc-sensor",
+      "Name": "nic-mgmt",
+      "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\68ED9FE0-F8EA-4FF3-963C-D726442C2909",
+      "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "TargetId": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+      "TargetName": "soc-vsw-mgmt",
+      "BeforeSwitchId": "",
+      "BeforeSwitchName": "",
+      "StartedAt": "2026-11-24T09:12:09.5178272+09:00",
+      "Result": "PASS",
+      "NativeReturned": true,
+      "After": [
+        {
+          "VM": "soc-sensor",
+          "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "Name": "nic-mgmt",
+          "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\68ED9FE0-F8EA-4FF3-963C-D726442C2909",
+          "MAC": "00155D469705",
+          "Mirror": "None",
+          "SwitchName": "soc-vsw-mgmt",
+          "SwitchId": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5"
+        }
+      ],
+      "Error": null,
+      "CompletedAt": "2026-11-24T09:12:20.7266050+09:00"
+    },
+    {
+      "VM": "soc-sensor",
+      "Name": "nic-monitor",
+      "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\8332B157-DDE0-4780-B324-C4C8137A828F",
+      "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "TargetId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+      "TargetName": "soc-vsw-victim",
+      "BeforeSwitchId": "",
+      "BeforeSwitchName": "",
+      "StartedAt": "2026-11-24T09:12:33.7830825+09:00",
+      "Result": "PASS",
+      "NativeReturned": true,
+      "After": [
+        {
+          "VM": "soc-sensor",
+          "VMId": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "Name": "nic-monitor",
+          "Id": "Microsoft:CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB\\8332B157-DDE0-4780-B324-C4C8137A828F",
+          "MAC": "00155D469706",
+          "Mirror": "Destination",
+          "SwitchName": "soc-vsw-victim",
+          "SwitchId": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8"
+        }
+      ],
+      "Error": null,
+      "CompletedAt": "2026-11-24T09:12:46.3038506+09:00"
+    }
+  ],
+  "preservation": {
+    "VM_ID_Saved_NIC_ID_MAC_Mirror_CP_head_metadata": "PASS",
+    "source_disk_nodes": {
+      "result": "PASS",
+      "count": 8,
+      "before": [
+        {
+          "SHA256": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f",
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx"
+        },
+        {
+          "SHA256": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5",
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+        },
+        {
+          "SHA256": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d",
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx"
+        },
+        {
+          "SHA256": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30",
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+        },
+        {
+          "SHA256": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538",
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx"
+        },
+        {
+          "SHA256": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72",
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+        },
+        {
+          "SHA256": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0",
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx"
+        },
+        {
+          "SHA256": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f",
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+        }
+      ],
+      "after": [
+        {
+          "SHA256": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f",
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx"
+        },
+        {
+          "SHA256": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5",
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+        },
+        {
+          "SHA256": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d",
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx"
+        },
+        {
+          "SHA256": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30",
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+        },
+        {
+          "SHA256": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538",
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx"
+        },
+        {
+          "SHA256": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72",
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+        },
+        {
+          "SHA256": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0",
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx"
+        },
+        {
+          "SHA256": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f",
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+        }
+      ]
+    },
+    "primary_recovery_files": {
+      "result": "PASS",
+      "count": 32,
+      "before": [
+        {
+          "SHA256": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx"
+        },
+        {
+          "SHA256": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+        },
+        {
+          "SHA256": "604a65d4dd495e79c955953c1ca640c8af71f8c9cd0698f4710b38319e29b365",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx"
+        },
+        {
+          "SHA256": "85a866482c27407e2032e6951e307a65e4740fc90da3c27789c28dd34faf10e9",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs"
+        },
+        {
+          "SHA256": "ae6f9646671958d71759781206539d79396e9f6796c0d09f8bbd2b24143737ac",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS"
+        },
+        {
+          "SHA256": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx"
+        },
+        {
+          "SHA256": "4a654c5b55b169585bbe39fc898525c9797cd29be523daf0522cad71b0b038bd",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs"
+        },
+        {
+          "SHA256": "718c716ce027ade1b52ce0ac8532f2f11893dd3194ce254bc5c6541638a28fb9",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS"
+        },
+        {
+          "SHA256": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx"
+        },
+        {
+          "SHA256": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+        },
+        {
+          "SHA256": "50b712cb708919be4da71af57d2e0fd5fcdc3a84f1102936d985e4409aa5b9f2",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx"
+        },
+        {
+          "SHA256": "1d0100669feb121cae89c99124e906b0b504aa3a0fd29c8df5a9356ace343b47",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs"
+        },
+        {
+          "SHA256": "1ee01579754cf46c8800483a2026680aab15ff2b065f5a8b2f42ca84953a6d7c",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS"
+        },
+        {
+          "SHA256": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx"
+        },
+        {
+          "SHA256": "6a463a9c29ef91c3ff67090334c1d2c6a3a2fb57a7d29b48fe91e9212de4b970",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs"
+        },
+        {
+          "SHA256": "25761cf51a9fce2f93d3584be39255a95af1678d701a02b8d47e7fa844eb33a2",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS"
+        },
+        {
+          "SHA256": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx"
+        },
+        {
+          "SHA256": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+        },
+        {
+          "SHA256": "02a808d5f59899c118be13a8ac152dfda3851c39d2c79aaf84d01f012526bfb9",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx"
+        },
+        {
+          "SHA256": "b5e5146962472a3c46304e74d9e391409dd4d808971a0a3c94a0a70623c06d9c",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs"
+        },
+        {
+          "SHA256": "5c4751dd1faf759be1a7075c9c65ed3390d3d2b1a9db10765f44491b219ac3c5",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS"
+        },
+        {
+          "SHA256": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx"
+        },
+        {
+          "SHA256": "6fee3ee278b744ef32cdd59f253190a45c11d31d770e864fff41e40dd66d95ea",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs"
+        },
+        {
+          "SHA256": "9f82b18a74b092627c6238e15b54d5b61cc59d3d728f58d908ea0e48c988f27d",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS"
+        },
+        {
+          "SHA256": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx"
+        },
+        {
+          "SHA256": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+        },
+        {
+          "SHA256": "3d4fce231d5eb297142b9179a38992d557969a85f922c38e20adb9e07bdfd97e",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx"
+        },
+        {
+          "SHA256": "6dd928f64166ef3186022da3dbd99abef0fc477c7cc88a0f6ba900ef9e0f91ed",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs"
+        },
+        {
+          "SHA256": "e5157a7f33c26f57028ec743aceb691e379b0e4077ec640f6faf810f14b1619b",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS"
+        },
+        {
+          "SHA256": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx"
+        },
+        {
+          "SHA256": "e05f625335b3b76ec2ad1debd64f7f371ae560ce4951c6086e8406a02d3f9945",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs"
+        },
+        {
+          "SHA256": "77272f3ed8603f40fb6b777844d7d40b1445d738f02be65f7180afab8bf56d05",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS"
+        }
+      ],
+      "after": [
+        {
+          "SHA256": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx"
+        },
+        {
+          "SHA256": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+        },
+        {
+          "SHA256": "604a65d4dd495e79c955953c1ca640c8af71f8c9cd0698f4710b38319e29b365",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx"
+        },
+        {
+          "SHA256": "85a866482c27407e2032e6951e307a65e4740fc90da3c27789c28dd34faf10e9",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs"
+        },
+        {
+          "SHA256": "ae6f9646671958d71759781206539d79396e9f6796c0d09f8bbd2b24143737ac",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS"
+        },
+        {
+          "SHA256": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx"
+        },
+        {
+          "SHA256": "4a654c5b55b169585bbe39fc898525c9797cd29be523daf0522cad71b0b038bd",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs"
+        },
+        {
+          "SHA256": "718c716ce027ade1b52ce0ac8532f2f11893dd3194ce254bc5c6541638a28fb9",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS"
+        },
+        {
+          "SHA256": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx"
+        },
+        {
+          "SHA256": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+        },
+        {
+          "SHA256": "50b712cb708919be4da71af57d2e0fd5fcdc3a84f1102936d985e4409aa5b9f2",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx"
+        },
+        {
+          "SHA256": "1d0100669feb121cae89c99124e906b0b504aa3a0fd29c8df5a9356ace343b47",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs"
+        },
+        {
+          "SHA256": "1ee01579754cf46c8800483a2026680aab15ff2b065f5a8b2f42ca84953a6d7c",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS"
+        },
+        {
+          "SHA256": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx"
+        },
+        {
+          "SHA256": "6a463a9c29ef91c3ff67090334c1d2c6a3a2fb57a7d29b48fe91e9212de4b970",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs"
+        },
+        {
+          "SHA256": "25761cf51a9fce2f93d3584be39255a95af1678d701a02b8d47e7fa844eb33a2",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS"
+        },
+        {
+          "SHA256": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx"
+        },
+        {
+          "SHA256": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+        },
+        {
+          "SHA256": "02a808d5f59899c118be13a8ac152dfda3851c39d2c79aaf84d01f012526bfb9",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx"
+        },
+        {
+          "SHA256": "b5e5146962472a3c46304e74d9e391409dd4d808971a0a3c94a0a70623c06d9c",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs"
+        },
+        {
+          "SHA256": "5c4751dd1faf759be1a7075c9c65ed3390d3d2b1a9db10765f44491b219ac3c5",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS"
+        },
+        {
+          "SHA256": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx"
+        },
+        {
+          "SHA256": "6fee3ee278b744ef32cdd59f253190a45c11d31d770e864fff41e40dd66d95ea",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs"
+        },
+        {
+          "SHA256": "9f82b18a74b092627c6238e15b54d5b61cc59d3d728f58d908ea0e48c988f27d",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS"
+        },
+        {
+          "SHA256": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx"
+        },
+        {
+          "SHA256": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+        },
+        {
+          "SHA256": "3d4fce231d5eb297142b9179a38992d557969a85f922c38e20adb9e07bdfd97e",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx"
+        },
+        {
+          "SHA256": "6dd928f64166ef3186022da3dbd99abef0fc477c7cc88a0f6ba900ef9e0f91ed",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs"
+        },
+        {
+          "SHA256": "e5157a7f33c26f57028ec743aceb691e379b0e4077ec640f6faf810f14b1619b",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS"
+        },
+        {
+          "SHA256": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx"
+        },
+        {
+          "SHA256": "e05f625335b3b76ec2ad1debd64f7f371ae560ce4951c6086e8406a02d3f9945",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs"
+        },
+        {
+          "SHA256": "77272f3ed8603f40fb6b777844d7d40b1445d738f02be65f7180afab8bf56d05",
+          "Path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS"
+        }
+      ]
+    },
+    "host_network": {
+      "result": "PASS",
+      "before": {
+        "At": "2026-11-24T09:08:37.4306750+09:00",
+        "Adapters": [
+          {
+            "Name": "vEthernet (soc-vsw-mgmt)",
+            "ifIndex": 65,
+            "InterfaceGuid": "{CC09585E-04A0-4839-BB15-911CCFEB783A}",
+            "MacAddress": "00-15-5D-46-97-00"
+          }
+        ],
+        "Stores": {
+          "ActiveStore": [
+            {
+              "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+              "InterfaceIndex": 65,
+              "IPAddress": "10.77.10.10",
+              "PrefixLength": 24,
+              "AddressState": 4,
+              "PrefixOrigin": 1,
+              "SkipAsSource": false
+            }
+          ],
+          "PersistentStore": [
+            {
+              "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+              "InterfaceIndex": 65,
+              "IPAddress": "10.77.10.10",
+              "PrefixLength": 24,
+              "AddressState": 0,
+              "PrefixOrigin": 1,
+              "SkipAsSource": false
+            }
+          ]
+        },
+        "IPInterfaces": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "Dhcp": 0,
+            "ConnectionState": 1
+          }
+        ],
+        "Routes": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "DestinationPrefix": "10.77.10.0/24",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256
+          }
+        ],
+        "Switches": [
+          {
+            "Name": "Default Switch",
+            "Id": "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+            "SwitchType": 1
+          },
+          {
+            "Name": "soc-vsw-attack",
+            "Id": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+            "SwitchType": 0
+          },
+          {
+            "Name": "soc-vsw-mgmt",
+            "Id": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+            "SwitchType": 1
+          },
+          {
+            "Name": "soc-vsw-victim",
+            "Id": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+            "SwitchType": 0
+          },
+          {
+            "Name": "WSL (Hyper-V firewall)",
+            "Id": "790e58b4-7939-4434-9358-89ae7ddbe87e",
+            "SwitchType": 1
+          }
+        ]
+      },
+      "after": {
+        "At": "2026-11-24T09:13:02.0299615+09:00",
+        "Adapters": [
+          {
+            "Name": "vEthernet (soc-vsw-mgmt)",
+            "ifIndex": 65,
+            "InterfaceGuid": "{CC09585E-04A0-4839-BB15-911CCFEB783A}",
+            "MacAddress": "00-15-5D-46-97-00"
+          }
+        ],
+        "Stores": {
+          "ActiveStore": [
+            {
+              "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+              "InterfaceIndex": 65,
+              "IPAddress": "10.77.10.10",
+              "PrefixLength": 24,
+              "AddressState": 4,
+              "PrefixOrigin": 1,
+              "SkipAsSource": false
+            }
+          ],
+          "PersistentStore": [
+            {
+              "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+              "InterfaceIndex": 65,
+              "IPAddress": "10.77.10.10",
+              "PrefixLength": 24,
+              "AddressState": 0,
+              "PrefixOrigin": 1,
+              "SkipAsSource": false
+            }
+          ]
+        },
+        "IPInterfaces": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "Dhcp": 0,
+            "ConnectionState": 1
+          }
+        ],
+        "Routes": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "DestinationPrefix": "10.77.10.0/24",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256
+          }
+        ],
+        "Switches": [
+          {
+            "Name": "Default Switch",
+            "Id": "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+            "SwitchType": 1
+          },
+          {
+            "Name": "soc-vsw-attack",
+            "Id": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+            "SwitchType": 0
+          },
+          {
+            "Name": "soc-vsw-mgmt",
+            "Id": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+            "SwitchType": 1
+          },
+          {
+            "Name": "soc-vsw-victim",
+            "Id": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+            "SwitchType": 0
+          },
+          {
+            "Name": "WSL (Hyper-V firewall)",
+            "Id": "790e58b4-7939-4434-9358-89ae7ddbe87e",
+            "SwitchType": 1
+          }
+        ]
+      }
+    },
+    "prechange_config_copies": [
+      {
+        "ReadMode": "FileAccess.Read + FileShare.ReadWrite",
+        "Copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ssh-readiness-2026-11-24\\nic-binding-final-20261124T090816-a70e0465\\prechange-config\\soc-attacker.vmcx",
+        "Source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\e0150f88-e040-4af3-a4a8-4983c06aa67f.vmcx",
+        "SHA256": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872",
+        "Consistency": "Source-before/source-after/copy SHA256 identical; no semantic restore proof",
+        "VM": "soc-attacker",
+        "Bytes": 73728
+      },
+      {
+        "ReadMode": "FileAccess.Read + FileShare.ReadWrite",
+        "Copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ssh-readiness-2026-11-24\\nic-binding-final-20261124T090816-a70e0465\\prechange-config\\soc-gateway.vmcx",
+        "Source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7a445086-3cae-4864-abd5-08f6608f2932.vmcx",
+        "SHA256": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0",
+        "Consistency": "Source-before/source-after/copy SHA256 identical; no semantic restore proof",
+        "VM": "soc-gateway",
+        "Bytes": 77824
+      },
+      {
+        "ReadMode": "FileAccess.Read + FileShare.ReadWrite",
+        "Copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ssh-readiness-2026-11-24\\nic-binding-final-20261124T090816-a70e0465\\prechange-config\\soc-sensor.vmcx",
+        "Source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb.vmcx",
+        "SHA256": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43",
+        "Consistency": "Source-before/source-after/copy SHA256 identical; no semantic restore proof",
+        "VM": "soc-sensor",
+        "Bytes": 77824
+      },
+      {
+        "ReadMode": "FileAccess.Read + FileShare.ReadWrite",
+        "Copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ssh-readiness-2026-11-24\\nic-binding-final-20261124T090816-a70e0465\\prechange-config\\soc-victim.vmcx",
+        "Source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90aa5fa9-fc3d-4bd2-b365-8902fef33d0e.vmcx",
+        "SHA256": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f",
+        "Consistency": "Source-before/source-after/copy SHA256 identical; no semantic restore proof",
+        "VM": "soc-victim",
+        "Bytes": 73728
+      }
+    ],
+    "raw_artifact_bytes": 563820
+  },
+  "prior_attempts": [
+    {
+      "started_at": "2026-11-24T08:49:27.3868704+09:00",
+      "completed_at": "2026-11-24T08:50:05.3570927+09:00",
+      "result": "BLOCKED",
+      "action_count": 0,
+      "errors": [
+        {
+          "Message": "'C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\e0150f88-e040-4af3-a4a8-4983c06aa67f.vmcx' 파일을 읽을 수 없습니다. 'C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\e0150f88-e040-4af3-a4a8-4983c06aa67f.vmcx' 파일은 다른 프로세스에서 사용 중이므로 프로세스에서 액세스할 수 없습니다.",
+          "Type": "Microsoft.PowerShell.Commands.WriteErrorException",
+          "At": "2026-11-24T08:49:55.1455741+09:00"
+        }
+      ],
+      "metadata_unchanged_derived_from_before_after": "PASS",
+      "disk_integrity": "PASS",
+      "recovery_integrity": "PASS",
+      "source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-apply-20261124T084923-fd1e1bf9/result.json"
+    },
+    {
+      "started_at": "2026-11-24T09:00:53.2457311+09:00",
+      "completed_at": "2026-11-24T09:01:47.1956041+09:00",
+      "result": "BLOCKED",
+      "action_count": 0,
+      "errors": [
+        {
+          "Message": "Entry sample gap or clock invalid.",
+          "Type": "System.Management.Automation.RuntimeException",
+          "At": "2026-11-24T09:01:35.7113300+09:00"
+        }
+      ],
+      "metadata_unchanged_derived_from_before_after": "PASS",
+      "disk_integrity": "PASS",
+      "recovery_integrity": "PASS",
+      "source": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-retry-20261124T090050-6b02353f/result.json"
+    }
+  ],
+  "source_tests": {
+    "result": "PASS",
+    "passed": 23,
+    "scope": "AST-selected pure plan/preservation/light power functions; mocked Get-VM only; shared functions use generated64KiB temporary files. Main never executed, no actual Hyper-V/VM file/elevation/network operations.",
+    "main_executed": false,
+    "run_record": "runtime/nic-binding-tests-2026-11-24/power-run-20261124T090648198645.json"
+  },
+  "gate_results": {
+    "GATE-HOST-01_for_NIC_binding_entry": "PASS",
+    "NIC_binding_configuration": "PASS",
+    "GATE-NET-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED",
+    "guest_boot_installation_storage_budget": "BLOCKED"
+  },
+  "guest_boot": "NOT VERIFIED",
+  "sensor_monitor_no_L3": "NOT VERIFIED",
+  "packet_visibility": "NOT VERIFIED",
+  "Saved_resume_restore": "NOT VERIFIED",
+  "VM_Saved_file_bytes_unchanged": "NOT VERIFIED",
+  "overall_implementation": "IN PROGRESS",
+  "sources": [
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/nic-binding-launch.json",
+      "sha256": "5ec64dabd23e4bb321a9bf2f900e59a099b0ba5202d9c429f2cf7886e3b718b1",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-apply-20261124T084923-fd1e1bf9/result.json",
+      "sha256": "43a67d734d0f52393f48d8d9092c875bd02ca6481786701023dccf36b9f2ec0c",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-apply-20261124T084923-fd1e1bf9/helper-at-execution.ps1",
+      "sha256": "7cfbdcc1b516425616a5ca425b5a8fffd93c015c57945aa7920dd6d3a4fafa6d",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-apply-20261124T084923-fd1e1bf9/package-at-execution.md",
+      "sha256": "d31d891ba83a81a6578ad71e33502452f49c6b48715eccba6f6da951e8fffe45",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/nic-binding-retry-launch.json",
+      "sha256": "86e42fc659bcc8f1da7813f2b93cae2acdbf03ca3f6eff4f8961ae544e384614",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-retry-20261124T090050-6b02353f/result.json",
+      "sha256": "dfa23f83b0e41484cde95a9b970cd3948ca147987197e57986da5863f20607bb",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-retry-20261124T090050-6b02353f/helper-at-execution.ps1",
+      "sha256": "80c448fec3e4c2858d16bb99544bb288df8e19fac2f651d726830a79236b1dbc",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-retry-20261124T090050-6b02353f/package-at-execution.md",
+      "sha256": "ad0900044b98add74e30ce46ff2c9e517fea62498b51ea4625c832212eb06a02",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/nic-binding-final-launch.json",
+      "sha256": "86e94ce01197e99f7069a91f99765c13bdecddf22b25f6d1d59da7adf7594b77",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/result.json",
+      "sha256": "77802dfa79b20da89c24ebaa7b7b2cb92a0ab51b69b9ef94251affbe125a8657",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/helper-at-execution.ps1",
+      "sha256": "ff186567be72597306a6284109ef011d6a769702ec7958295d2eca06b5afb952",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/package-at-execution.md",
+      "sha256": "6525ca47e7f81ad794b3008b1799e086f1e36baac29a3fce2bfafa19883dc683",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/before.json",
+      "sha256": "2deac930882445e55e5b33d03e402064f0a8ba254e5a5c269b3a9a03f5681251",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/host-entry.json",
+      "sha256": "6d2d3f0b5202b59506b290f4a20d038eae6776e6e480629750a4050f7fc63b4e",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/action-1.json",
+      "sha256": "6a7802ec0221a76c1e6cfaeb265153223ed580375ac11da653fcce0ea9d52464",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/action-2.json",
+      "sha256": "c94e05673006bbaabb0368d3176c19acc01cf290fd3a815a5cc19ae406a7b65b",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/action-3.json",
+      "sha256": "41aa1f9a5e51318bd2f26383716419663f266dd0425c32a5b2cd920575d1da40",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/action-4.json",
+      "sha256": "96467c82535454dc35c32913ef0595e03cf6b2a549e32368761fb39d8bc815c8",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/action-5.json",
+      "sha256": "60465862297763466e783e88e21ca73f9fbaa0625b94548e97fcd70db832d6da",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/action-6.json",
+      "sha256": "0c158a0fafba41589955ca2742d39431740ff23ec48ea131713f04d0abf1fcf4",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/nic-binding-final-20261124T090816-a70e0465/action-7.json",
+      "sha256": "098e7d7527805e8627c11665339cc2de78762995a93af2562b11ee478ce2d04d",
+      "local_only": true
+    },
+    {
+      "path": "runtime/nic-binding-tests-2026-11-24/power-run-20261124T090648198645.json",
+      "sha256": "fb3b6d157fba3b911d3b7dfea7f3d502cf0afed531e1ce3d35aec07765acacae",
+      "local_only": true
+    },
+    {
+      "path": "runtime/nic-binding-tests-2026-11-24/power-output-20261124T090648198645.txt",
+      "sha256": "9c4770fb79f681a9bf649c3c5a3cf4c9c0e56b1e92e24f55e9115397459be703",
+      "local_only": true
+    },
+    {
+      "path": "runtime/nic-binding-tests-2026-11-24/test_nic_binding_helper.py",
+      "sha256": "6bb45f810e489baabfdc2324bed2e5f3372e762f5873af150e3a436977297548",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/apply-phase2-bounded.ps1",
+      "sha256": "a92bf8bf0ae66ec52abd7cd3e0b895341f45e5bba87f32e807a6b9392181361f",
+      "local_only": true
+    }
+  ]
+}

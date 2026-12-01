@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-11-24T10:14:33.022818+09:00",
+  "scope": "Artifact consistency only; does not pass passive/network/firewall/IDS/SIEM gates",
+  "result": "PASS",
+  "raw_source_sha256_matches": 17,
+  "evidence_pcaps_verified": 2,
+  "vmx_backup_copy_sha256_matches": 4,
+  "local_links_checked": 16,
+  "local_links_broken": 0,
+  "selected_document_diff_check_exit_code": 0,
+  "plan_sha256": "e4082b580bc8817cacfd29fb7beacfb7f18bc9634dcb48a7a2e8131848a3b6cb",
+  "secret_pattern_matches": 0,
+  "independent_pcap_review": "PASS: full bytes/envelope/record/checksum/ID/sequence/payload/time/SHA match; router scope only",
+  "independent_plan_review": "PASS: preservation/rollback/interface discovery/actual bounds/official references reviewed",
+  "runtime_gate_results": {
+    "GATE-NET-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED",
+    "GATE-FW-01": "FAIL",
+    "GATE-SURI-01": "BLOCKED"
+  },
+  "new_commit": null
+}

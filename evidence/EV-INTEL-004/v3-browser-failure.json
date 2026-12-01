@@ -1,0 +1,62 @@
+{
+  "utc": "2026-11-27T00:02:40.385055+00:00",
+  "result": "FAIL",
+  "scope": "Actual asset AI v3 browser generation only; failure retained without review or retry.",
+  "asset_id": "patch-demo-web",
+  "origin_filter": "measured",
+  "generation_posts": 1,
+  "generation_http_status": 503,
+  "review_posts": 0,
+  "patch_or_approval_calls": 0,
+  "ui_error": "자산 자료를 확인하지 못했습니다. 원천 상태를 다시 조회해 주세요.",
+  "draft_count": 0,
+  "review_form_count": 0,
+  "source_authority_preserved": true,
+  "source_authority_after": {
+    "원천 취약점 판정": "unaffected",
+    "패치 대응 단계": "resolved",
+    "패치 운영 승인 · 원천 기록": "CONSUMED_RECORD_NOT_REUSABLE"
+  },
+  "get_artifacts": [
+    {
+      "file": "actual-after-generation-envelope.private.json",
+      "method": "GET",
+      "status": 200,
+      "sha256": "488388598cc92ddb4f5983c2e4863f91580b8e4eaed4a06d51bbb6f2bb79a7e3",
+      "asset_id": "patch-demo-web",
+      "draft_present": false
+    },
+    {
+      "file": "actual-after-generation-source.private.json",
+      "method": "GET",
+      "status": 200,
+      "sha256": "f8cf4445efd95b5b6c6a4567b226eab9285fa1859181d68c82da4ef0b0506565",
+      "asset_id": "patch-demo-web",
+      "draft_present": false
+    },
+    {
+      "file": "actual-after-generation-report.private.json",
+      "method": "GET",
+      "status": 200,
+      "sha256": "c7608a1098f1fd75990a890c8dc3ff8844ff042bde9091ea43efc462fbbef689",
+      "asset_id": "patch-demo-web",
+      "draft_present": false
+    }
+  ],
+  "browser_cached_http": {
+    "GET": 3,
+    "POST": 1,
+    "coverage": "This V3 context through original response; no navigation/reload reset."
+  },
+  "supplemental_current_gets": 3,
+  "post_body_exported": false,
+  "native_failure_basis": "Parent independent trace/assessment; browser establishes HTTP503 only.",
+  "browser_closed": true,
+  "prior_v2_failure_modified": false,
+  "artifacts": [
+    "02-generation-pending.png",
+    "03-generation-result.png",
+    "03-generation-result.md",
+    "03-requests-after-generation.txt"
+  ]
+}

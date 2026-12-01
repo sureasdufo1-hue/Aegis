@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "scope": "AUTHORIZED_TASK_ONLY_SOURCE_DIFF",
+  "before": {
+    "app": {
+      "path": "runtime/pcap-carver-runtime-review-20261125-01/fix-01/app.py.before",
+      "sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9"
+    },
+    "engine": {
+      "path": "runtime/pcap-carver-runtime-review-20261125-01/fix-01/pcap_carver.py.before",
+      "sha256": "c2c5ec18a6b954736562eda84eeb7fde1d3619c1179bce92166342e3d507eaee"
+    }
+  },
+  "after": {
+    "app": {
+      "path": "dashboard/app.py",
+      "sha256": "da1fe56e5eaec82bf7120fece87f36cbe687a5c8a6977f3866651b07a11e1fcd"
+    },
+    "engine": {
+      "path": "dashboard/pcap_carver.py",
+      "sha256": "93aa68d9dfe06b04546407acde1f259f946ad21d65ca75c5e22d3f6b8acb492a"
+    }
+  },
+  "unrelated_app_AST_equal": true,
+  "engine_changed_method_only": "carve_by_query",
+  "existing_dirty_and_HEAD_preserved": true,
+  "historic_app_preimage": "1cefd600… is exact source from before this task; EV-REPO-012 remains immutable in its historical source scope",
+  "new_time_window_feature": false,
+  "original_record_timestamp_bytes_unchanged": true,
+  "new_commit": false
+}

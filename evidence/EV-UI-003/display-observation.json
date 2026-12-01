@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "scope": "LOCAL_EVIDENCE_CONSOLE_API_AND_OBSERVED_BROWSER_DISPLAY_ONLY",
+  "global_gates": "BLOCKED",
+  "preview_url": "http://127.0.0.1:8866/",
+  "listen": "127.0.0.1:8866",
+  "launch_pid_observed": 23620,
+  "api": {
+    "observation": {
+      "path": "runtime/fresh-web-chain-2026-11-25-r02/preview-query-01.private.json",
+      "bytes": 3338,
+      "sha256": "88f0d895a650a3787f259164a702ae42a9a94a74955277179dad3747646b11fb"
+    },
+    "response": {
+      "path": "runtime/fresh-web-chain-2026-11-25-r02/preview-overview-01.private.json",
+      "bytes": 12339,
+      "sha256": "cb10202c7b0c7b2b1a0ca2475a086347ba0ba1dc2ce951cf11cbd0c73318615b"
+    },
+    "observed_at": "2026-11-25T12:59:07.194314+00:00",
+    "admitted": 1,
+    "withheld": 2,
+    "returned": 3,
+    "metrics": {
+      "alerts": null,
+      "eps": null,
+      "active_sensors": null,
+      "blocked": null
+    }
+  },
+  "browser": {
+    "tool": "cua_repl",
+    "url": "http://127.0.0.1:8866/#overview",
+    "displayed_query_time_kst": "2026-11-25 21:59:38",
+    "observed_source_commitments": 1,
+    "observed_withheld": 2,
+    "observed_signature": "SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt",
+    "observed_tuple": "10.77.20.20:45130 -> 10.77.30.20:80 TCP",
+    "observed_rule": "9010001 rev3",
+    "observed_investigation_status": "현재 사건 조사 서비스 미연결",
+    "screenshot_local_file": "NOT CREATED; screenshot shown in conversation tool output"
+  },
+  "source": {
+    "evidence_id": "EV-E2E-006",
+    "index": "wazuh-alerts-4.x-2026.11.25",
+    "document_id": "L2LEEqIBdv-_rbnYkCyK",
+    "raw_event_ref": "sha256:b92b2d069556b618ebb01c5baee57bbc0d7ccec3789b93383aed894b5a0fa804",
+    "manifest_sha256": "09e8d87e8e65c512256334d402f15db0cbb62cd60f1b131f4c651619dc2f840c"
+  },
+  "launcher": {
+    "path": "runtime/fresh-web-chain-2026-11-25-r02/start_reviewed_preview_01.py",
+    "bytes": 2816,
+    "sha256": "0d0c2d2533cfaacecf6858ac1c0e2ba091f26658c5ba34ad0ed5a0aa19e2b595"
+  },
+  "native_wazuh_dashboard": "BLOCKED",
+  "new_case_registration": "BLOCKED",
+  "account_review_expires_at": "2026-11-26T00:00:00Z",
+  "automatic_backend_account_revocation": false
+}

@@ -1,0 +1,35 @@
+
+
+Starting wazuh-logtest v4.14.7
+Type one log per line
+
+**Phase 1: Completed pre-decoding.
+	full event: '{"timestamp":"2026-11-28T22:50:00.000000Z","event_type":"alert","src_ip":"10.77.20.20","src_port":45000,"dest_ip":"10.77.30.20","dest_port":22,"proto":"TCP","data_provenance":"SYNTHETIC","alert":{"signature_id":9000005,"signature":"SYNTHETIC classification replay recon","severity":2}}'
+
+**Phase 2: Completed decoding.
+	name: 'json'
+	alert.severity: '2'
+	alert.signature: 'SYNTHETIC classification replay recon'
+	alert.signature_id: '9000005'
+	data_provenance: 'SYNTHETIC'
+	dest_ip: '10.77.30.20'
+	dest_port: '22'
+	event_type: 'alert'
+	proto: 'TCP'
+	src_ip: '10.77.20.20'
+	src_port: '45000'
+	timestamp: '2026-11-28T22:50:00.000000Z'
+
+**Phase 3: Completed filtering (rules).
+	id: '100101'
+	level: '6'
+	description: 'SOC-RECON: Network Scanning &amp; Reconnaissance Detected [SYNTHETIC classification replay recon] from 10.77.20.20'
+	groups: '['suricata', 'ids', 'soc_correlation']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1046']'
+	mitre.tactic: '['Discovery']'
+	mitre.technique: '['Network Service Discovery']'
+**Alert to be generated.
+
+Unit test OK

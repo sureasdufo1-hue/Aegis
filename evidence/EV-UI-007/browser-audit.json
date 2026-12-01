@@ -1,0 +1,126 @@
+{
+  "scope": "Actual read-only UI redesign flow; no new model execution or review submission; not an end-to-end SOC gate.",
+  "result": "PASS",
+  "session": "workspace-ui-20261127",
+  "base_url": "http://127.0.0.1:8878/",
+  "home": {
+    "registered_assets": 3,
+    "historical_measured_producers": 2,
+    "unverified_producers": 1,
+    "synthetic_producers": 0,
+    "ai_confirmed": "1/2 assets; unavailable remains unknown",
+    "first_task": "soc-victim / measured; visible in first fold; fixed task-category order"
+  },
+  "assessment": {
+    "asset_id": "assessment-debian-1ec96d5f",
+    "origin": "unverified",
+    "count": 332,
+    "initial_visible": 12,
+    "bound_source": "assessment only",
+    "ai_write_controls": 0,
+    "reference": "actual reference opens one shared inspector with heading focus"
+  },
+  "patch": {
+    "asset_id": "patch-demo-web",
+    "origin": "measured",
+    "bound_source": "patch only; SOC/assessment disabled",
+    "response_phase": "resolved",
+    "vulnerability_verdict": "unaffected",
+    "approval_status": "CONSUMED_RECORD_NOT_REUSABLE",
+    "product_rows": 2,
+    "product_judgments": [
+      "fixed",
+      "affected"
+    ],
+    "selected_vex_reference": "asset-ref-e9bb44cb9b7b9b59d3c83b16",
+    "desktop_inspector": "side by side at 1440px"
+  },
+  "ai": {
+    "mode": "SOURCE_FACT_SELECTION",
+    "source_selection_label_observed": true,
+    "accepted": "LOCAL_SELF_REPORTED; separate from patch approval",
+    "generation_disabled": true,
+    "A1": "asset-ref-bd1608ee06e92753c6a19991",
+    "A2": "asset-ref-e9bb44cb9b7b9b59d3c83b16",
+    "both_reference_clicks": "correct actual source in same inspector, heading focused",
+    "review_submissions": 0,
+    "draft_equals_pinned_actual": true
+  },
+  "report": {
+    "ui_api_download_sha256": "652739ce03ca1f372a89c401eb211d160eba8c0d1ce0ca800505354ec8c7c073",
+    "bytes": 4158,
+    "download_api_exact_bytes_equal": true,
+    "original_native_and_review_unchanged": true,
+    "actions_created": 0,
+    "approval_requests": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentWidth": 375,
+    "menuExpanded": "false",
+    "backdropHidden": true,
+    "selectedReference": "asset-ref-bd1608ee06e92753c6a19991",
+    "focusedId": "asset-inspector-title",
+    "inspectorTitle": "패치 대응 · 보존 대응 기록",
+    "inspectorBelowMain": true,
+    "reducedMotion": true,
+    "referenceTransition": "0s",
+    "referenceAnimation": "0s",
+    "sourceNodeWidths": [
+      {
+        "client": 309,
+        "scroll": 309
+      },
+      {
+        "client": 309,
+        "scroll": 309
+      },
+      {
+        "client": 309,
+        "scroll": 309
+      }
+    ]
+  },
+  "requests": {
+    "coverage": "All 23 requests retained by dedicated CLI session, including initial load and final reload; supplemental exact GET receipts recorded separately. Not a claim about traffic outside this session.",
+    "browser_method_counts": {
+      "GET": 23
+    },
+    "browser_all_status_200": true,
+    "supplemental_direct_GETs": 4,
+    "model_POSTs_observed": 0,
+    "review_POSTs_observed": 0,
+    "console_final": "0 errors / 0 warnings",
+    "initial_inspection_script_error": "One metadata read used wrong backdrop selector; corrected to actual #navigation-backdrop; no application exception."
+  },
+  "initial_issues_preserved": {
+    "caption_contrast": "Initial dark caption on navy; CSS corrected, final rgb(185,201,226).",
+    "unavailable_ai": "Initial 2/2 and NO_DRAFT classification; parent corrected explicit unavailable to unknown/unavailable. Final 1/2 confirmed.",
+    "diagnostic_artifacts": [
+      "01-personal-workbench-desktop.png",
+      "01-workbench-observation.json",
+      "03-patch-investigation-desktop.png",
+      "03b-patch-desktop-first-fold.png"
+    ]
+  },
+  "primary_screenshots": [
+    {
+      "path": "01b-personal-workbench-final.png",
+      "sha256": "ad4fea1aa88ecf2e3a500f3199ff77e74ea1f1a39ee03eebd3dbd9573af89d94"
+    },
+    {
+      "path": "03c-patch-desktop-scroll-top.png",
+      "sha256": "ff894ae8a33c82cf5e8e9090bb7c37acbc9f00efc65f3cff81646fca83b7de61"
+    },
+    {
+      "path": "05-mobile-evidence-inspector.png",
+      "sha256": "9038986a29f93d091e768e550432466bc57627e6eecf54e7f30b96d4ac05fde4"
+    }
+  ],
+  "raw_receipts": "runtime/workspace-ui-2026-11-27/browser-actual-01/actual-patch-*.private.json",
+  "browser_closed": true,
+  "source_only_preview_left_running": true
+}

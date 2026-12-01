@@ -1,0 +1,124 @@
+{
+  "evidence_id": "EV-HOST-013",
+  "observed_at": "2026-11-24T08:09:52.255463+09:00",
+  "data_provenance": "RUNTIME",
+  "scope": "Installation media bytes, volume labels, official published checksums; no OS execution",
+  "existing_local_media": [
+    {
+      "path": "C:\\SOC-Lab\\iso\\kali-linux-2026.2-installer-amd64.iso",
+      "bytes": 4802531328,
+      "sha256": "6dbefacc95e3b556c19c48e8bae39b8b505e2d3a1aba0bfb7ab62b036c3d2ba3",
+      "iso_signature": "CD001",
+      "volume_id": "Kali Linux amd64 1",
+      "observed_at": "2026-11-24T07:53:37.428810+09:00",
+      "hash_seconds": 31.553,
+      "scope": "Existing local media bytes and ISO volume metadata; no execution or modification",
+      "expected_sha256": "6dbefacc95e3b556c19c48e8bae39b8b505e2d3a1aba0bfb7ab62b036c3d2ba3",
+      "byte_integrity_result": "PASS",
+      "signature_verification": "NOT VERIFIED"
+    },
+    {
+      "path": "C:\\SOC-Lab\\iso\\ubuntu-22.04.5-live-server-amd64.iso",
+      "bytes": 3405469696,
+      "sha256": "e907d92eeec9df64163a7e454cbc8d7755e8ddc7ed42f99dbc80c40f1a138433",
+      "iso_signature": "CD001",
+      "volume_id": "Ubuntu-Server 24.04.4 LTS amd64",
+      "observed_at": "2026-11-24T07:53:59.121480+09:00",
+      "hash_seconds": 21.692,
+      "scope": "Existing local media bytes and ISO volume metadata; no execution or modification",
+      "expected_sha256": "9bc6028870aef3f74f4e16b900008179e78b130e6b0b9a140635434a46aa98b0",
+      "byte_integrity_result": "FAIL",
+      "signature_verification": "NOT VERIFIED"
+    }
+  ],
+  "new_official_ubuntu": {
+    "observed_at": "2026-11-24T08:01:37.711918+09:00",
+    "source_url": "https://releases.ubuntu.com/22.04.5/ubuntu-22.04.5-live-server-amd64.iso",
+    "checksum_source": "https://releases.ubuntu.com/22.04.5/SHA256SUMS",
+    "expected_sha256": "9bc6028870aef3f74f4e16b900008179e78b130e6b0b9a140635434a46aa98b0",
+    "target": "I:\\SOC-Lab-Media\\ubuntu-22.04.5-live-server-amd64.iso",
+    "scope": "New official baseline media only; existing C: ISO preserved; no execution",
+    "result": "PASS",
+    "signature_verification": "NOT VERIFIED",
+    "partial_path": "I:\\SOC-Lab-Media\\ubuntu-22.04.5-live-server-amd64.iso.partial-a5036f29",
+    "resolved_source_url": "https://releases.ubuntu.com/22.04.5/ubuntu-22.04.5-live-server-amd64.iso",
+    "content_length_header": "2136926208",
+    "actual_sha256": "9bc6028870aef3f74f4e16b900008179e78b130e6b0b9a140635434a46aa98b0",
+    "bytes": 2136926208,
+    "seconds": 33.1,
+    "volume_id": "Ubuntu-Server 22.04.5 LTS amd64",
+    "completed_at": "2026-11-24T08:02:11.938740+09:00"
+  },
+  "official_checksum_observations": [
+    {
+      "observed_at": "2026-11-24T08:08:04.160052+09:00",
+      "url": "https://releases.ubuntu.com/22.04.5/SHA256SUMS",
+      "resolved_url": "https://releases.ubuntu.com/22.04.5/SHA256SUMS",
+      "sha256sums_content_sha256": "27f6d241533190adc90c332811dd9830bccc49a27e5f69f07242e1a6f7917848",
+      "selected_line": "9bc6028870aef3f74f4e16b900008179e78b130e6b0b9a140635434a46aa98b0 *ubuntu-22.04.5-live-server-amd64.iso",
+      "selected_filename": "ubuntu-22.04.5-live-server-amd64.iso",
+      "expected_sha256": "9bc6028870aef3f74f4e16b900008179e78b130e6b0b9a140635434a46aa98b0",
+      "signature_verification": "NOT VERIFIED"
+    },
+    {
+      "observed_at": "2026-11-24T08:08:06.314057+09:00",
+      "url": "https://cdimage.kali.org/kali-2026.2/SHA256SUMS",
+      "resolved_url": "https://mirror5.krfoss.org/kali-images/kali-2026.2/SHA256SUMS",
+      "sha256sums_content_sha256": "02db89de4624eac9e2eee0300956ae246e2f6236ba096087a68588d481a0221d",
+      "selected_line": "6dbefacc95e3b556c19c48e8bae39b8b505e2d3a1aba0bfb7ab62b036c3d2ba3  kali-linux-2026.2-installer-amd64.iso",
+      "selected_filename": "kali-linux-2026.2-installer-amd64.iso",
+      "expected_sha256": "6dbefacc95e3b556c19c48e8bae39b8b505e2d3a1aba0bfb7ab62b036c3d2ba3",
+      "signature_verification": "NOT VERIFIED"
+    }
+  ],
+  "post_media_capacity": {
+    "observed_at": "2026-11-24T08:08:03.0024335+09:00",
+    "volumes": [
+      {
+        "DriveLetter": "I",
+        "FileSystemType": "NTFS",
+        "HealthStatus": "Healthy",
+        "SizeRemaining": 85733879808,
+        "Size": 107373129728
+      },
+      {
+        "DriveLetter": "C",
+        "FileSystemType": "NTFS",
+        "HealthStatus": "Healthy",
+        "SizeRemaining": 44527325184,
+        "Size": 1891237883904
+      }
+    ],
+    "free_physical_memory_kib": 18612916,
+    "scope": "Read-only post-media host capacity sample; no cleanup or service change"
+  },
+  "changes": [
+    "New verified Ubuntu ISO on I:; prior C: media retained"
+  ],
+  "OSInstallation": "NOT VERIFIED",
+  "GuestBoot": "NOT VERIFIED",
+  "signature_verification": "NOT VERIFIED",
+  "host_gate": "BLOCKED",
+  "sources": [
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/installation-media-local-review.json",
+      "sha256": "446be324eb9f82c8cf7bc49f6ddea230b7c7bca2de0df6c31590516464d69c19",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/ubuntu-media-acquisition.json",
+      "sha256": "c4bb0d7cb304b7c5c84117edd6bee25088b3d9c5d213bd879692f8ca32e071dc",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/official-media-checksum-observation.json",
+      "sha256": "96aeb04d1f9ab1e7fc40e036eef19b8853b80fbfce59dfb89ee0e16abfd31042",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/post-media-capacity.json",
+      "sha256": "3b5d86b26694a50cc1de5209282e23e43b9ff697168a9cf637876252fc85b8ee",
+      "local_only": true
+    }
+  ]
+}

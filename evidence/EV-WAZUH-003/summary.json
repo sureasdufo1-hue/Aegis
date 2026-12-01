@@ -1,0 +1,150 @@
+{
+  "result": "PASS",
+  "scope": "BASELINE_AND_FRESH_POST_TUNING_SIEM_TRACE_EIGHT_SELECTED_LAB_EVENTS_ONLY",
+  "data_provenance": "RUNTIME",
+  "wazuh_version": "4.14.7",
+  "cases": [
+    {
+      "case": "syn-before",
+      "actual_count": 1,
+      "rule_id": "100101",
+      "rule_level": 6,
+      "manager_mitre_ids": [
+        "T1046"
+      ],
+      "manager_alert_ids": [
+        "1795516431.1380460"
+      ],
+      "document_ids": [
+        "WkoeDaIBhpH2XjaZhy8A"
+      ],
+      "pcap_refs": [
+        {
+          "role": "sensor",
+          "filename": "syn-positive-sensor.pcap",
+          "sha256": "c97adffa3951ba18d66421ff32e18391f2628e2b865eed0f3c3f154e0910c0d0",
+          "bytes": 632,
+          "capture_direction": "bidirectional"
+        },
+        {
+          "role": "victim",
+          "filename": "syn-positive-victim.pcap",
+          "sha256": "e0c70e0845b92b1e798b103a32c9e90de81a1f248897ee72b9fd642388bcaf11",
+          "bytes": 404,
+          "capture_direction": "ingress"
+        }
+      ]
+    },
+    {
+      "case": "diagnostic-before",
+      "actual_count": 3,
+      "rule_id": "100101",
+      "rule_level": 6,
+      "manager_mitre_ids": [
+        "T1046"
+      ],
+      "manager_alert_ids": [
+        "1795516675.1405642",
+        "1795516676.1407770",
+        "1795516677.1409902"
+      ],
+      "document_ids": [
+        "gUoiDaIBhpH2XjaZPC8z",
+        "gkoiDaIBhpH2XjaZQC8b",
+        "g0oiDaIBhpH2XjaZSy_V"
+      ],
+      "pcap_refs": [
+        {
+          "role": "sensor",
+          "filename": "diagnostic-sensor.pcap",
+          "sha256": "8d9157f90503fd45fbf0f8ad6238b9a0efdb75bcf8724cc044140f57dc9bc13f",
+          "bytes": 756,
+          "capture_direction": "bidirectional"
+        },
+        {
+          "role": "victim",
+          "filename": "diagnostic-victim.pcap",
+          "sha256": "f4c058fbe41e5fc6e31d503bc6d4dfb41df0d59ed385fc28083dd9913ced1712",
+          "bytes": 390,
+          "capture_direction": "ingress"
+        }
+      ]
+    },
+    {
+      "case": "syn-after",
+      "actual_count": 1,
+      "rule_id": "100101",
+      "rule_level": 6,
+      "manager_mitre_ids": [
+        "T1046"
+      ],
+      "manager_alert_ids": [
+        "1795517724.1447054"
+      ],
+      "document_ids": [
+        "ykoyDaIBhpH2XjaZRS9a"
+      ],
+      "pcap_refs": [
+        {
+          "role": "sensor",
+          "filename": "syn-retest-sensor.pcap",
+          "sha256": "090dcebf9311a14666527e6ec6f4208ca5163e92a63f129c3d5f6e37d6eff9a9",
+          "bytes": 632,
+          "capture_direction": "bidirectional"
+        },
+        {
+          "role": "victim",
+          "filename": "syn-retest-victim.pcap",
+          "sha256": "d05dfe654a87e7335a0fcdecda2b2a26037e47f07d882f1912ed8969d393c2e0",
+          "bytes": 404,
+          "capture_direction": "ingress"
+        }
+      ]
+    },
+    {
+      "case": "diagnostic-after",
+      "actual_count": 3,
+      "rule_id": "100121",
+      "rule_level": 3,
+      "manager_mitre_ids": [],
+      "manager_alert_ids": [
+        "1795517810.1467073",
+        "1795517812.1469181",
+        "1795517812.1471293"
+      ],
+      "document_ids": [
+        "50ozDaIBhpH2XjaZmS85",
+        "6EozDaIBhpH2XjaZmS85",
+        "6UozDaIBhpH2XjaZmS85"
+      ],
+      "pcap_refs": [
+        {
+          "role": "sensor",
+          "filename": "diagnostic-retest-sensor.pcap",
+          "sha256": "f5a2eb9341fbc190adfce8c472ccb05f6da9457c66482473752921127fb6b1cd",
+          "bytes": 756,
+          "capture_direction": "bidirectional"
+        },
+        {
+          "role": "victim",
+          "filename": "diagnostic-retest-victim.pcap",
+          "sha256": "b5a5d8efd134001d52debc5eb72ccd7fc313be4717bbe7a8104ed97556046177",
+          "bytes": 390,
+          "capture_direction": "ingress"
+        }
+      ]
+    }
+  ],
+  "total_selected_eve_events": 8,
+  "total_matching_manager_alerts": 8,
+  "total_matching_indexer_dashboard_documents": 8,
+  "ordinary_diagnostic_recon_false_classifications_before": 3,
+  "ordinary_diagnostic_recon_false_classifications_after": 0,
+  "diagnostic_events_retained_before": 3,
+  "diagnostic_events_retained_after": 3,
+  "syn_alerts_before": 1,
+  "syn_alerts_after": 1,
+  "dashboard_new_case_browser_gui": "NOT VERIFIED by these API checks",
+  "project_release": "BLOCKED",
+  "global_gates": "BLOCKED"
+}

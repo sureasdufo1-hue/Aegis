@@ -1,0 +1,64 @@
+{
+  "provenance": "ACTUAL_LOCKED_NATIVE_GENERATION_LOCAL_REVIEW_NOT_SOURCE_APPROVAL",
+  "source_origin": "NOT_VERIFIED",
+  "draft_sha256": "7cfd4dbef6503c4369febca1dda0fa03bd48e748f1976010c63bbab6c85addf0",
+  "input_sha256": "db3cc6fd0a78f1c81054868c98b295b83f5665cd01fdb0ebbc95394e4671466e",
+  "model_info": {
+    "provider": "ollama-local",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_executed": true,
+    "is_mock": false,
+    "generation_mode": "UNREVIEWED_OBSERVATION_GROUNDED_KOREAN_DRAFT",
+    "output_adapter": "STRUCTURAL_FIELD_PROJECTION_NO_TEXT_REWRITE",
+    "fallback_used": false
+  },
+  "briefing": {
+    "summary": "접수 당시 미검토 관측 O1은 Python SimpleHTTP 서버 배너 표시로, 소스 IP 10.77.30.20에서 목적지 IP 10.77.20.20으로 TCP 패킷 전송됨.",
+    "summary_refs": [
+      "O1"
+    ],
+    "questions": [
+      {
+        "question": "등록 주소 10.77.30.20과 연결된 자산의 현재 신원은 무엇인가요?",
+        "reason": "등록 주소와 연결된 자산의 신원은 미확인입니다.",
+        "evidence_refs": [
+          "O1",
+          "A1"
+        ]
+      },
+      {
+        "question": "O1의 원천 검토와 실제 침해 여부는 어떻게 확인할 수 있나요?",
+        "reason": "접수 관측의 원천 검토와 실제 침해 여부는 미확인입니다.",
+        "evidence_refs": [
+          "O1",
+          "R1"
+        ]
+      }
+    ],
+    "unknowns": [
+      "접수 관측의 원천 검토·실제 침해 여부는 미확인입니다.",
+      "등록 SOC 주소 일치는 후보 연결입니다. 현재 자산 신원·관측 시각의 일치는 별도 근거가 필요합니다."
+    ]
+  },
+  "review": {
+    "actions_created": 0,
+    "case_id": "obs-01fd838a23f342fa9d15c14dbd1ba872d33d6200121627729b521e4e3db59739",
+    "case_verdict_changed": false,
+    "corrected_summary": "접수 메타데이터에는 Python SimpleHTTP 서버 배너 서명과 10.77.30.20:80 → 10.77.20.20:54625/TCP 방향이 기록돼 있습니다. 이는 PCAP 직접 확인이나 현재 자산 신원·침해 판정이 아닙니다.",
+    "decision": "ACCEPT",
+    "draft_sha256": "7cfd4dbef6503c4369febca1dda0fa03bd48e748f1976010c63bbab6c85addf0",
+    "entry_sha256": "ad1c89fcee0d00cac5c1709f11d818c4ca06d53d0d52b4ba26ab942fb40e4a92",
+    "input_sha256": "db3cc6fd0a78f1c81054868c98b295b83f5665cd01fdb0ebbc95394e4671466e",
+    "knowledge_promoted": false,
+    "previous_entry_sha256": null,
+    "previous_review_id": null,
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "reason": "O1의 INFO 서명·통신 방향과 A1 등록 주소 후보를 대조했습니다. R1은 과거 조사 참고이며 현재 침해 근거가 아닙니다. 질문 초안으로 채택하고 원천·신원·영향은 미확인으로 유지합니다.",
+    "recorded_at_utc": "2026-11-28T14:49:31.874486Z",
+    "review_id": "39616627-95e5-4823-a229-f6d05e67f37c",
+    "reviewer": "Codex · 사용자 위임 로컬 검토",
+    "runtime_proof_sha256": "1defee1dc3f0380904b70867b053971cbdc0499f17f9ecf0d318fb8f170ec268",
+    "scope": "INVESTIGATION_DRAFT_REVIEW_ONLY",
+    "sequence": 1
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "previous_fail_records_retained": true,
+  "records": [
+    {
+      "status": "FAIL",
+      "scope": "PRE_FIX_STANDARD_INTELLIGENCE_READ",
+      "api_status": 503,
+      "cause": "HISTORICAL_CONSOLE_PIN_READ_MUTABLE_CANONICAL_LEDGER",
+      "observed_short_reports": [
+        {
+          "work_id": "50b41d07-a8ae-4058-805e-4ccac64b38cb",
+          "bytes": 6698,
+          "sha256": "b97c2ac446cbf30bddf80468b636f089fe660a652b600795cdec17811901fffc"
+        },
+        {
+          "work_id": "0fc17d18-2fc9-4631-9c6a-00c0edaff58e",
+          "bytes": 4092,
+          "sha256": "67a74c154ab24f6118f533c40fcbf4d2178b6a6de4c9a2b3cbe778173c438956"
+        },
+        {
+          "work_id": "2e236805-04ad-450c-94fb-2759323cb68b",
+          "bytes": 4298,
+          "sha256": "9550f1ada84958b9fabd62f5675bcae49ee5fdcf392a9362d893f499d6962557"
+        }
+      ],
+      "correction": "READ_EXACT_OLD_BYTES_FROM_EV_REPO_031_PREIMAGE",
+      "original_historical_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "current_canonical_sha256": "a719ee5bfe9ca0c711c766d139e11201afa81137901bc38b6da28d03fb985be7",
+      "recheck": "PASS_IN_STANDARD_EXECUTION_CHECK_SCOPED_REPORTS"
+    },
+    {
+      "status": "FAIL",
+      "scope": "FIRST_SOFTWARE_BUNDLE",
+      "passed": 156,
+      "failed": 35,
+      "skipped": 1,
+      "cause": "MISSING_CLOSING_PARENTHESIS_IN_NEW_LIBRARY_UI",
+      "junit_sha256": "b5853c4429fddd42ef3d7311a6dcc90e871496424817ed590bf2fe0ef64ccdf9",
+      "correction": "CLOSED_FOREACH_APPEND_AND_RECHECKED_SYNTAX_UI",
+      "recheck": "FINAL_BUNDLE_204_PASS_1_SKIP"
+    }
+  ]
+}

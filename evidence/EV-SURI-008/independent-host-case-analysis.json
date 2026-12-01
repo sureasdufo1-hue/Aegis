@@ -1,0 +1,2952 @@
+{
+  "result": "PASS",
+  "scope": "INDEPENDENT_SURICATA_PARTIAL_ONLY_SEVENTEEN_FROZEN_SYNTHETIC_OFFLINE_CASES",
+  "analyzed_at_utc": "2026-11-24T19:52:28.658191+00:00",
+  "data_provenance": "SYNTHETIC",
+  "execution_provenance": "RUNTIME",
+  "processing": "NATIVE_OFFLINE_PCAP",
+  "independent_processor": "stdlib parsing/checksums/record-byte and raw NDJSON joins; no prepared job/IDS/module imported or executed",
+  "original_capture_or_packet_transmission": 0,
+  "analysis_new_guest_native_model_network_or_packet_actions": 0,
+  "global_gates": "BLOCKED",
+  "canonical_registry_changed": false,
+  "overall_native_job": {
+    "result": "FAIL",
+    "reason": "NATIVE_COMMAND_NONZERO_EXIT",
+    "job_pid": 14918,
+    "job_start_ticks": 1711928,
+    "invocation_id": "52469fe852ad41b1af1ce1f3e3eab8b2",
+    "native_job_sha256": "934b37d96b863652d7f9d0cb840efce931070acd9d7654bc02afe9cbc54fa365",
+    "plan_sha256": "8430cd2ebeb833cca5111d5afc2f010e961566648f6ab2ab76eea0c40ccff283",
+    "snort_T_exit": 1,
+    "snort_readback": "NOT EXECUTED"
+  },
+  "native_Suricata": {
+    "version": "8.0.6",
+    "source_binary_sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+    "configuration_counts": {
+      "rule_files": 5,
+      "loaded": 52601,
+      "failed": 0,
+      "skipped": 0
+    },
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/suricata",
+          "-V"
+        ],
+        "ended_at_utc": "2026-11-24T19:25:40.256791+00:00",
+        "exit_code": 0,
+        "expected_exe": "/usr/bin/suricata",
+        "native_handle": {
+          "argv_sha256": "2d912ecf8ddae5608020cf50b9f7e4500deef465a9cf0462c0ddfd9688c2d361",
+          "cgroup": "0::/system.slice/soc-suri-offline-20261125-offline-01.service\n",
+          "cgroup_sha256": "c2fd35fe6720fee3a379a0e7b45f59600aaf31b5ca515dfcd4b80f11b013f924",
+          "exe": "/usr/bin/suricata",
+          "pid": 14932,
+          "ppid": 14918,
+          "start_ticks": 1712058
+        },
+        "pid": 14932,
+        "started_at_utc": "2026-11-24T19:25:40.018100+00:00",
+        "tag": "suri-version"
+      },
+      {
+        "argv": [
+          "/usr/bin/suricata",
+          "--init-errors-fatal",
+          "-v",
+          "-c",
+          "/var/lib/soc-lab-web-auth/20261125-offline-01/stage-full.yaml",
+          "--pidfile",
+          "/var/lib/soc-lab-web-auth/20261125-offline-01/native-logs/offline.pid",
+          "-T",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261125-offline-01/native-logs/suri-T"
+        ],
+        "ended_at_utc": "2026-11-24T19:26:41.699101+00:00",
+        "exit_code": 0,
+        "expected_exe": "/usr/bin/suricata",
+        "native_handle": {
+          "argv_sha256": "f5f2c855b7ed9fd0dcfcfbd60ab5399ddec43c7fa28a681a2d0fa2f77c69eba6",
+          "cgroup": "0::/system.slice/soc-suri-offline-20261125-offline-01.service\n",
+          "cgroup_sha256": "c2fd35fe6720fee3a379a0e7b45f59600aaf31b5ca515dfcd4b80f11b013f924",
+          "exe": "/usr/bin/suricata",
+          "pid": 14935,
+          "ppid": 14918,
+          "start_ticks": 1712084
+        },
+        "pid": 14935,
+        "started_at_utc": "2026-11-24T19:25:40.274675+00:00",
+        "tag": "suri-T"
+      },
+      {
+        "argv": [
+          "/usr/bin/suricata",
+          "--init-errors-fatal",
+          "-v",
+          "-c",
+          "/var/lib/soc-lab-web-auth/20261125-offline-01/stage-full.yaml",
+          "--pidfile",
+          "/var/lib/soc-lab-web-auth/20261125-offline-01/native-logs/offline.pid",
+          "-r",
+          "/var/lib/soc-lab-web-auth/20261125-offline-01/combined.synthetic.pcap",
+          "--runmode",
+          "single",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261125-offline-01/native-logs/suri-r"
+        ],
+        "ended_at_utc": "2026-11-24T19:27:32.789617+00:00",
+        "exit_code": 0,
+        "expected_exe": "/usr/bin/suricata",
+        "native_handle": {
+          "argv_sha256": "a808d4189dce7b709d85faf793515f2cc72e0a6b82fa395be57558e8bd80905f",
+          "cgroup": "0::/system.slice/soc-suri-offline-20261125-offline-01.service\n",
+          "cgroup_sha256": "c2fd35fe6720fee3a379a0e7b45f59600aaf31b5ca515dfcd4b80f11b013f924",
+          "exe": "/usr/bin/suricata",
+          "pid": 15020,
+          "ppid": 14918,
+          "start_ticks": 1718227
+        },
+        "pid": 15020,
+        "started_at_utc": "2026-11-24T19:26:41.713556+00:00",
+        "tag": "suri-r"
+      }
+    ]
+  },
+  "raw_EVE": {
+    "bytes": 48960,
+    "sha256": "7bba9821969d26a0eb5b715c7bd6793b45dc3d1573fc78dacc150702843e510c",
+    "complete_LF_lines": 53,
+    "event_type_counts": {
+      "http": 17,
+      "alert": 18,
+      "flow": 17,
+      "stats": 1
+    },
+    "catalogue_alerts": 9,
+    "other_alerts": 9
+  },
+  "input": {
+    "cases": 17,
+    "frames": 170,
+    "frame_bytes": 13449,
+    "PCAP_sha256": "b9fb9d60d9ed400eff0ccdc2a39860650335bfe1996285f15b3bd168bf596434",
+    "expectations_sha256": "bd116916b01f54e7f95bdea96f0a8fd28a59a027447a37467d1b9c05e59e8d6d",
+    "rules_sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049",
+    "before_guest_stage_hashes_match_local_frozen_inputs": true,
+    "guest_post_input_hashes": "NOT VERIFIED; native job stopped at Snort -T before its post-input pass"
+  },
+  "case_results": [
+    {
+      "case_id": "c01",
+      "label": "normal-basic",
+      "purpose": "NORMAL_CONTROL",
+      "result": "PASS",
+      "client_port": 42001,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 2790668329,
+      "http": {
+        "line_number": 1,
+        "line_sha256": "ab716d1633783a7a828ffde6006f2e9712e5f3dc8cbcc468cc5e6d731d79bc0a",
+        "raw_URI": "/?case=c01&q=welcome",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:26:40.060000+0000",
+        "pcap_frame": 7,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 4,
+        "sha256": "405790dcf9cdcce102f732ef6c69737a64b6f03c8b956c37fe5c6883238094b7"
+      },
+      "flow_log": {
+        "line_number": 22,
+        "line_sha256": "1961b6bd069a394cc5a02f6a357486a1196058b174311b20bbccabc9aefafa54",
+        "event_timestamp": "2020-09-13T12:32:40.040000+0000",
+        "start": "2020-09-13T12:26:40.000000+0000",
+        "end": "2020-09-13T12:26:40.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c02",
+      "label": "normal-static-path",
+      "purpose": "NORMAL_CONTROL",
+      "result": "PASS",
+      "client_port": 42002,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 493087766,
+      "http": {
+        "line_number": 2,
+        "line_sha256": "227510d4f4b7d441825a6ecb7d82384abeb31fe1455f6a0c7383377b293deb91",
+        "raw_URI": "/docs?case=c02&mode=read-only",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:27:20.060000+0000",
+        "pcap_frame": 17,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 14,
+        "sha256": "651974593cee4236b67008b11fefd214b6940bc37296e71ae252b10043069a9c"
+      },
+      "flow_log": {
+        "line_number": 52,
+        "line_sha256": "02168ef139cab22c7a4fb3c057385e7b74fa93f6f3d96df1dd99f1388eb66cb6",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:27:20.000000+0000",
+        "end": "2020-09-13T12:27:20.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c03",
+      "label": "union-select-pattern",
+      "purpose": "PATTERN_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42003,
+      "expected_counts": {
+        "9010001": 1
+      },
+      "actual_counts": {
+        "9010001": 1
+      },
+      "flow_id": 3492429534,
+      "http": {
+        "line_number": 4,
+        "line_sha256": "4a4e6253c09afc9736b4226c68e38bca4a6d23df5fa283cd45bd9c3994ee398f",
+        "raw_URI": "/?case=c03&q=UNION+SELECT+1",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:28:00.060000+0000",
+        "pcap_frame": 27,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 24,
+        "sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb"
+      },
+      "flow_log": {
+        "line_number": 23,
+        "line_sha256": "12fc6e3a1b13e8f5c9988a012771d027067d2ef2bb9011353099b708b7f83a00",
+        "event_timestamp": "2020-09-13T12:32:40.060000+0000",
+        "start": "2020-09-13T12:28:00.000000+0000",
+        "end": "2020-09-13T12:28:00.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 3,
+          "line_sha256": "132a1c1ebd8d8a30f32e619fb31ca60043c3d5819a96428f5432962e0f1eccd1",
+          "sid": 9010001,
+          "rev": 3,
+          "flow_id": 3492429534,
+          "timestamp": "2020-09-13T12:28:00.060000+0000",
+          "pcap_frame": 27,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        }
+      ],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c04",
+      "label": "boolean-pattern",
+      "purpose": "PATTERN_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42004,
+      "expected_counts": {
+        "9010002": 1
+      },
+      "actual_counts": {
+        "9010002": 1
+      },
+      "flow_id": 3729174376,
+      "http": {
+        "line_number": 6,
+        "line_sha256": "f37b7749a3cc7f90f5885d2e69d519b6d3f7a9a7602e8acd6b01c7ff0182cf24",
+        "raw_URI": "/?case=c04&q=%27%20OR%201%3D1",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:28:40.060000+0000",
+        "pcap_frame": 37,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 34,
+        "sha256": "fb074e17734913b736725a00e627fa23a24081e0997dc2294c244e78c7f3ee8c"
+      },
+      "flow_log": {
+        "line_number": 50,
+        "line_sha256": "8371ce199216511d092e29309941b08fa5c9645e4bd270f0a65fb6b3fbd81333",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:28:40.000000+0000",
+        "end": "2020-09-13T12:28:40.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 5,
+          "line_sha256": "b081bd404137561d71f130fcf08058d98a347f25607fb21ace7de3f8cdffb01c",
+          "sid": 9010002,
+          "rev": 2,
+          "flow_id": 3729174376,
+          "timestamp": "2020-09-13T12:28:40.060000+0000",
+          "pcap_frame": 37,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        }
+      ],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c05",
+      "label": "script-tag-pattern",
+      "purpose": "PATTERN_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42005,
+      "expected_counts": {
+        "9010010": 1
+      },
+      "actual_counts": {
+        "9010010": 1
+      },
+      "flow_id": 1616077554,
+      "http": {
+        "line_number": 8,
+        "line_sha256": "3b2ea5b52cda2c387c7076f134df95e37f854b3801ade2e230c3e001494abb66",
+        "raw_URI": "/?case=c05&q=%3Cscript%3E",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:29:20.060000+0000",
+        "pcap_frame": 47,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 44,
+        "sha256": "2075d0e0f16685f05c5d1ec943ab1df7ea018edd6d6004666e2768df48457348"
+      },
+      "flow_log": {
+        "line_number": 39,
+        "line_sha256": "7af95e943979043d662c731b19c0e1a0850e6d2031cb64acf2b6fd49491be668",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:29:20.000000+0000",
+        "end": "2020-09-13T12:29:20.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 7,
+          "line_sha256": "3e18a3ae4c502ecfbf71fd8ad7e9f11b0d9c9be48734e3a11e96c2fd1d593155",
+          "sid": 9010010,
+          "rev": 2,
+          "flow_id": 1616077554,
+          "timestamp": "2020-09-13T12:29:20.060000+0000",
+          "pcap_frame": 47,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        }
+      ],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c06",
+      "label": "event-handler-pattern",
+      "purpose": "PATTERN_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42006,
+      "expected_counts": {
+        "9010011": 1
+      },
+      "actual_counts": {
+        "9010011": 1
+      },
+      "flow_id": 4034892410,
+      "http": {
+        "line_number": 10,
+        "line_sha256": "f86c70df794b8af360d73ee3703365decdf327be378d54c09b0958ab11ac40e9",
+        "raw_URI": "/?case=c06&q=onerror=1",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:30:00.060000+0000",
+        "pcap_frame": 57,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 54,
+        "sha256": "60473d292dc7ff2100714a563435f681369d344c44437c547a81161e29de69e7"
+      },
+      "flow_log": {
+        "line_number": 47,
+        "line_sha256": "d803136cf7775f15e4289f41003b096663d0cf143b85007ae8c5919675d943c8",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:30:00.000000+0000",
+        "end": "2020-09-13T12:30:00.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 9,
+          "line_sha256": "b63852e6550dcc43c4868e0ee4628a882ec65065d76d9117e10dc9b2e7b68132",
+          "sid": 9010011,
+          "rev": 2,
+          "flow_id": 4034892410,
+          "timestamp": "2020-09-13T12:30:00.060000+0000",
+          "pcap_frame": 57,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        }
+      ],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c07",
+      "label": "traversal-pattern",
+      "purpose": "PATTERN_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42007,
+      "expected_counts": {
+        "9010020": 1
+      },
+      "actual_counts": {
+        "9010020": 1
+      },
+      "flow_id": 2618393072,
+      "http": {
+        "line_number": 12,
+        "line_sha256": "82c40888b55a91ad7d85745aa3f424223e7d2dd3ebcba65d88874faf6d2e3a17",
+        "raw_URI": "/?case=c07&file=../marker.txt",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:30:40.060000+0000",
+        "pcap_frame": 67,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 64,
+        "sha256": "0201042c9c50922fab0ddf1c43551ecb896a3e3fb45ac4b7d9f2d33eea02f9bd"
+      },
+      "flow_log": {
+        "line_number": 44,
+        "line_sha256": "822094b360b0b78a730e3cca2fdc89daaa029ff67bd9ca2d6ec17de5709aa657",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:30:40.000000+0000",
+        "end": "2020-09-13T12:30:40.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 11,
+          "line_sha256": "2d8fe064b6c5975a734bcbb2179b89456649600d0d58175e165504fc8c23d643",
+          "sid": 9010020,
+          "rev": 2,
+          "flow_id": 2618393072,
+          "timestamp": "2020-09-13T12:30:40.060000+0000",
+          "pcap_frame": 67,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        }
+      ],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c08",
+      "label": "credential-path-pattern",
+      "purpose": "PATTERN_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42008,
+      "expected_counts": {
+        "9010021": 1
+      },
+      "actual_counts": {
+        "9010021": 1
+      },
+      "flow_id": 3349236947,
+      "http": {
+        "line_number": 15,
+        "line_sha256": "693a03e63bc0a6c21731446275a36f8a9decd43e06de99b3154998629780544a",
+        "raw_URI": "/?case=c08&file=/etc/passwd",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:31:20.060000+0000",
+        "pcap_frame": 77,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 74,
+        "sha256": "2073d2c6427a2fd5a3c5b187c9827958b070351c6a7f23d6bed34fecde6ec310"
+      },
+      "flow_log": {
+        "line_number": 38,
+        "line_sha256": "449db1036c84976f6d526cfa74f0e4f630ecb1fe50b6fe302a28e1d29a5212bd",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:31:20.000000+0000",
+        "end": "2020-09-13T12:31:20.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 13,
+          "line_sha256": "92a6b026d3e98b290b34719155977594d7ca9ad8328c3cf9078352c4bc1549b0",
+          "sid": 9010021,
+          "rev": 2,
+          "flow_id": 3349236947,
+          "timestamp": "2020-09-13T12:31:20.060000+0000",
+          "pcap_frame": 77,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        }
+      ],
+      "other_alert_count": 1
+    },
+    {
+      "case_id": "c09",
+      "label": "jndi-header-pattern",
+      "purpose": "PATTERN_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42009,
+      "expected_counts": {
+        "9010040": 1
+      },
+      "actual_counts": {
+        "9010040": 1
+      },
+      "flow_id": 965426611,
+      "http": {
+        "line_number": 21,
+        "line_sha256": "44b2aaf2fa3bd300134c55cf0a6b5fb789dcf6c2e2c96f85700f372b041f101e",
+        "raw_URI": "/?case=c09",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:32:00.060000+0000",
+        "pcap_frame": 87,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 84,
+        "sha256": "34c078601fd80bf7a6e97ec542f1bb4e1d467513a1400a0dea6cb1ed90c76d8b"
+      },
+      "flow_log": {
+        "line_number": 41,
+        "line_sha256": "f704864eb788c2b2686ccf762b4fdd88d739fd9ea6f2b694fced68789eb0b17d",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:32:00.000000+0000",
+        "end": "2020-09-13T12:32:00.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 19,
+          "line_sha256": "e827154af22925c984eb8abb83b218c7b0866a29f838db39ee492c2d333efbd8",
+          "sid": 9010040,
+          "rev": 3,
+          "flow_id": 965426611,
+          "timestamp": "2020-09-13T12:32:00.060000+0000",
+          "pcap_frame": 87,
+          "app_proto": "http",
+          "tx_id_reported": "NOT REPORTED"
+        }
+      ],
+      "other_alert_count": 4
+    },
+    {
+      "case_id": "c10",
+      "label": "traversal-and-path-overlap",
+      "purpose": "OVERLAP_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42010,
+      "expected_counts": {
+        "9010020": 1,
+        "9010021": 1
+      },
+      "actual_counts": {
+        "9010020": 1,
+        "9010021": 1
+      },
+      "flow_id": 583506282,
+      "http": {
+        "line_number": 27,
+        "line_sha256": "87b813efa97253b1a712140c58b80cb84d9b9a7cd8e7c694a08b41f6f514001c",
+        "raw_URI": "/?case=c10&file=../../etc/passwd",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:32:40.060000+0000",
+        "pcap_frame": 97,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 94,
+        "sha256": "c89fb758b9511685b338a24dd1089d48b3c5529dc61537eb6569dda4965fb520"
+      },
+      "flow_log": {
+        "line_number": 49,
+        "line_sha256": "e238f67d438e5dd2d8ddcad0a9391ef7177170e1598a1ce91eb5f3cbe0516e57",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:32:40.000000+0000",
+        "end": "2020-09-13T12:32:40.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [
+        {
+          "line_number": 24,
+          "line_sha256": "d93898ec8164f4aba6c16e7701b09ce580892aeec36204c94ff0561c47230d53",
+          "sid": 9010020,
+          "rev": 2,
+          "flow_id": 583506282,
+          "timestamp": "2020-09-13T12:32:40.060000+0000",
+          "pcap_frame": 97,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        },
+        {
+          "line_number": 25,
+          "line_sha256": "b9a503315f36e5e2f320e0ad57deffa0316f71c8c7079aeda40b76524ea63775",
+          "sid": 9010021,
+          "rev": 2,
+          "flow_id": 583506282,
+          "timestamp": "2020-09-13T12:32:40.060000+0000",
+          "pcap_frame": 97,
+          "app_proto": "http",
+          "tx_id_reported": 0
+        }
+      ],
+      "other_alert_count": 1
+    },
+    {
+      "case_id": "c11",
+      "label": "union-word-boundary-near-miss",
+      "purpose": "NEAR_MISS_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42011,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 1496401293,
+      "http": {
+        "line_number": 28,
+        "line_sha256": "200b67ae6fb17304a0cc2c988ed689a6d099d23bf11f188af954103b7ef08aac",
+        "raw_URI": "/?case=c11&q=UNIONIZED+SELECT+1",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:33:20.060000+0000",
+        "pcap_frame": 107,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 104,
+        "sha256": "44c1e2bd632cbddbfb9585f354876a55864564da3eb3870f68522cdb7a8f210e"
+      },
+      "flow_log": {
+        "line_number": 42,
+        "line_sha256": "90ab3c85747ee22bb4f2c21609c2f45c6e3bbba1d04017f6ed47ba2ec1ed6b00",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:33:20.000000+0000",
+        "end": "2020-09-13T12:33:20.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c12",
+      "label": "boolean-nondigit-near-miss",
+      "purpose": "NEAR_MISS_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42012,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 1247645511,
+      "http": {
+        "line_number": 29,
+        "line_sha256": "2b76571394bfe50713196b123249eef8f9f718559494458577591109c3259349",
+        "raw_URI": "/?case=c12&q=%27%20OR%20one%3Done",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:34:00.060000+0000",
+        "pcap_frame": 117,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 114,
+        "sha256": "6a84dede9a450b1780ee0a30af6cf84961b665eae9ebe2e7dd0f7b58a18e159b"
+      },
+      "flow_log": {
+        "line_number": 45,
+        "line_sha256": "1e78ac8074b06fb39fdb5855931c1368d425c9fe69475ab30012dcc2b017f79d",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:34:00.000000+0000",
+        "end": "2020-09-13T12:34:00.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c13",
+      "label": "truncated-tag-near-miss",
+      "purpose": "NEAR_MISS_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42013,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 3911751263,
+      "http": {
+        "line_number": 30,
+        "line_sha256": "4e65a3a18ebd0efed56d178e6c75acf36e6c643fffa8a34daf5614e6f2476423",
+        "raw_URI": "/?case=c13&q=%3Cscrip%3E",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:34:40.060000+0000",
+        "pcap_frame": 127,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 124,
+        "sha256": "08149c76d5d7736984a9b85e056a9ece4855a083edb6af033f0fad21410b763f"
+      },
+      "flow_log": {
+        "line_number": 48,
+        "line_sha256": "5193b278c58e760494bfa6f1c7b68361284a62006ea7bd0f7bcb32385fce84a2",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:34:40.000000+0000",
+        "end": "2020-09-13T12:34:40.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c14",
+      "label": "handler-suffix-near-miss",
+      "purpose": "NEAR_MISS_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42014,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 2630927619,
+      "http": {
+        "line_number": 31,
+        "line_sha256": "584e3ecdc8e6eabab49fc851ab6e3722b49a3c42b22226845e60bcfe34bcde4d",
+        "raw_URI": "/?case=c14&q=onerror_code=1",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:35:20.060000+0000",
+        "pcap_frame": 137,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 134,
+        "sha256": "8d5c36bd95cb1b5b6194d6c89cc9c240f2f82ce609e717ad64fd678192e23056"
+      },
+      "flow_log": {
+        "line_number": 51,
+        "line_sha256": "3050b2ca44726be016205df683caf49c33307e18bbaf0b944342c8108876e961",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:35:20.000000+0000",
+        "end": "2020-09-13T12:35:20.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c15",
+      "label": "dot-semicolon-near-miss",
+      "purpose": "NEAR_MISS_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42015,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 161517841,
+      "http": {
+        "line_number": 33,
+        "line_sha256": "9139b6c6967f6bf0cbc5481401b8d92cea51c91b77f1b2755f350817a870b0e3",
+        "raw_URI": "/?case=c15&file=..;/marker.txt",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:36:00.060000+0000",
+        "pcap_frame": 147,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 144,
+        "sha256": "3194ac05753a698ebed260269b0edf4e260195e1bf07dabe4d3d0836ecc7eca4"
+      },
+      "flow_log": {
+        "line_number": 46,
+        "line_sha256": "a2b68db61529a3c5147d62ee9e163e6b477126c2d48f705b7600d7fc041dfed9",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:36:00.000000+0000",
+        "end": "2020-09-13T12:36:00.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 1
+    },
+    {
+      "case_id": "c16",
+      "label": "truncated-filename-near-miss",
+      "purpose": "NEAR_MISS_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42016,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 298716484,
+      "http": {
+        "line_number": 34,
+        "line_sha256": "e38ac6963f20edd5d85d61c41d564f3335f1315b032628d6dfd51ed7acf3c8f0",
+        "raw_URI": "/?case=c16&file=/etc/passw",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:36:40.060000+0000",
+        "pcap_frame": 157,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 154,
+        "sha256": "a953b378438a6b18d16d87ad57b668beb4f995678cd796059ced3fe7127924e8"
+      },
+      "flow_log": {
+        "line_number": 40,
+        "line_sha256": "95e11216e7f7ebb13028166939a70c9f3995b67bea6e6cfd2c386bf336c6c32b",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:36:40.000000+0000",
+        "end": "2020-09-13T12:36:40.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 0
+    },
+    {
+      "case_id": "c17",
+      "label": "jndi-scheme-near-miss",
+      "purpose": "NEAR_MISS_EXPECTATION",
+      "result": "PASS",
+      "client_port": 42017,
+      "expected_counts": {},
+      "actual_counts": {},
+      "flow_id": 2101508366,
+      "http": {
+        "line_number": 37,
+        "line_sha256": "79807421fca409f0d44e84e635235ab69badb109f55fcffd5f10cb538b9cf9c9",
+        "raw_URI": "/?case=c17",
+        "method": "HEAD",
+        "status": 200,
+        "tx_id": 0,
+        "timestamp": "2020-09-13T12:37:20.060000+0000",
+        "pcap_frame": 167,
+        "app_proto_field": "NOT REPORTED"
+      },
+      "original_request": {
+        "pcap_frame": 164,
+        "sha256": "0722092d3cd92524540866a189b52de21755ef4450a9d2e711a0a3ccae8a6af1"
+      },
+      "flow_log": {
+        "line_number": 43,
+        "line_sha256": "dd468a792afe2546401860a7e1661a7ed2accb670bc6c628ea65c1abe2e627c7",
+        "event_timestamp": "2020-09-13T12:37:20.090000+0000",
+        "start": "2020-09-13T12:37:20.000000+0000",
+        "end": "2020-09-13T12:37:20.090000+0000",
+        "event_timestamp_not_substituted_for_original_start": true
+      },
+      "catalogue_alerts": [],
+      "other_alert_count": 2
+    }
+  ],
+  "checks": [
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c01",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c02",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c03",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c04",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c05",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c06",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c07",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c08",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c09",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "actual_SID_revision_and_signature_match_frozen_source",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "catalogue_alert_reports_app_proto_HTTP",
+      "case_id": "c10",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c11",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c12",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c13",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c14",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c15",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c16",
+      "result": "PASS"
+    },
+    {
+      "name": "ten_original_frames_exact_case_port",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "per_case_original_bytes_equal_combined",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "one_exact_original_request_and_fabricated_response",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "frozen_catalogue_SID_counts",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "one_reported_HTTP_and_one_flow_event",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "same_measured_flow_id_for_HTTP_alerts_flow",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_raw_URI_HEAD_status200_match_frozen_packet",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP_tx_id_zero",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_start_end_match_original_first_last_record",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "flow_HTTP_protocol_and_complete_ten_packet_counts",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "reported_pcap_counter_present_and_bounded",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_packet_timestamp_exact_original_frame",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "EVE_exact_original_request_flow_tuple_and_TCP",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "alert_packet_exact_PCAPHASH_bytes_including_padding",
+      "case_id": "c17",
+      "result": "PASS"
+    },
+    {
+      "name": "decoder_observed170_TCP170_invalid0",
+      "case_id": null,
+      "result": "PASS"
+    },
+    {
+      "name": "actual_HTTP_flow_and_tx_counters17",
+      "case_id": null,
+      "result": "PASS"
+    },
+    {
+      "name": "native_whole_configuration_counts",
+      "case_id": null,
+      "result": "PASS"
+    },
+    {
+      "name": "all_HTTP_and_alert_flows_assigned_once",
+      "case_id": null,
+      "result": "PASS"
+    }
+  ],
+  "check_count": 315,
+  "alert_packet_original_byte_joins": [
+    {
+      "case_id": "c03",
+      "line_number": 3,
+      "pcap_frame": 27,
+      "packet_sha256": "b51706510ca14d51111cdfc9938074ef9bf01cd2509d6f0295d436a205d3349c",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c04",
+      "line_number": 5,
+      "pcap_frame": 37,
+      "packet_sha256": "682a7e5de970dfcc51744dab931ba1d814502e401a378619fb97d089ed820025",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c05",
+      "line_number": 7,
+      "pcap_frame": 47,
+      "packet_sha256": "aa5ab66758e63a7adbdb032d9a6460727c8ead2fabc75d03962a7fbdc1339ea4",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c06",
+      "line_number": 9,
+      "pcap_frame": 57,
+      "packet_sha256": "8680330f81079613cde855ce00f75006675b12e256e4642703af5904b301ae1b",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c07",
+      "line_number": 11,
+      "pcap_frame": 67,
+      "packet_sha256": "7d718060bdc0dabe8ab4d90210524636e48e3e124b12f02889b97ae419009220",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c08",
+      "line_number": 13,
+      "pcap_frame": 77,
+      "packet_sha256": "354a757d3448aa04bccc7baedd999d4c3406cd081ce1a531203d7f0f9b38faa5",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c08",
+      "line_number": 14,
+      "pcap_frame": 77,
+      "packet_sha256": "354a757d3448aa04bccc7baedd999d4c3406cd081ce1a531203d7f0f9b38faa5",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c09",
+      "line_number": 16,
+      "pcap_frame": 87,
+      "packet_sha256": "b40cdced7c5d8967f5d1d570031f274cbe164f4012f5fb0d589c3dc1b4680462",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c09",
+      "line_number": 17,
+      "pcap_frame": 87,
+      "packet_sha256": "b40cdced7c5d8967f5d1d570031f274cbe164f4012f5fb0d589c3dc1b4680462",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c09",
+      "line_number": 18,
+      "pcap_frame": 87,
+      "packet_sha256": "b40cdced7c5d8967f5d1d570031f274cbe164f4012f5fb0d589c3dc1b4680462",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c09",
+      "line_number": 19,
+      "pcap_frame": 87,
+      "packet_sha256": "b40cdced7c5d8967f5d1d570031f274cbe164f4012f5fb0d589c3dc1b4680462",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c09",
+      "line_number": 20,
+      "pcap_frame": 87,
+      "packet_sha256": "b40cdced7c5d8967f5d1d570031f274cbe164f4012f5fb0d589c3dc1b4680462",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c10",
+      "line_number": 24,
+      "pcap_frame": 97,
+      "packet_sha256": "7f38be7261c8313e4adb9052991fb8f1cf27eebc7b5a0d45bf475c85ae60f8f5",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c10",
+      "line_number": 25,
+      "pcap_frame": 97,
+      "packet_sha256": "7f38be7261c8313e4adb9052991fb8f1cf27eebc7b5a0d45bf475c85ae60f8f5",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c10",
+      "line_number": 26,
+      "pcap_frame": 97,
+      "packet_sha256": "7f38be7261c8313e4adb9052991fb8f1cf27eebc7b5a0d45bf475c85ae60f8f5",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c15",
+      "line_number": 32,
+      "pcap_frame": 147,
+      "packet_sha256": "dc706d3c0029bf4765216e0a174f6f53983f25456186889e67dd296afd72428c",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c17",
+      "line_number": 35,
+      "pcap_frame": 167,
+      "packet_sha256": "8149ba81722ca9e90b295d831d5ea7f828f46cdba006d52bbd8afe6e6e538d8b",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    },
+    {
+      "case_id": "c17",
+      "line_number": 36,
+      "pcap_frame": 167,
+      "packet_sha256": "8149ba81722ca9e90b295d831d5ea7f828f46cdba006d52bbd8afe6e6e538d8b",
+      "exact_equal": true,
+      "alert_packet_payload_bytes": 0
+    }
+  ],
+  "unassessed_other_SIDs": {
+    "2049400": 2,
+    "2034647": 1,
+    "2034649": 1,
+    "2034700": 2,
+    "2034661": 2,
+    "2058076": 1
+  },
+  "unassessed_other_events": [
+    {
+      "case_id": "c08",
+      "line_number": 14,
+      "line_sha256": "9102685076b63e69ea8a6a50c2a21f9e5feb0585788af32da542daa63ef6c3e5",
+      "signature_id": 2049400,
+      "revision": 1,
+      "signature": "ET WEB_SERVER /etc/passwd Detected in URI",
+      "flow_id": 3349236947,
+      "timestamp": "2020-09-13T12:31:20.060000+0000",
+      "pcap_frame": 77,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c09",
+      "line_number": 16,
+      "line_sha256": "0d13eaf18f55cdb1fb9f2e4cc29f40c7903296a3af0e7b276e79f2b1bda36a59",
+      "signature_id": 2034647,
+      "revision": 1,
+      "signature": "ET EXPLOIT Apache log4j RCE Attempt (http ldap) (CVE-2021-44228)",
+      "flow_id": 965426611,
+      "timestamp": "2020-09-13T12:32:00.060000+0000",
+      "pcap_frame": 87,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c09",
+      "line_number": 17,
+      "line_sha256": "e65746135a429ad806b9c2984c4673f1c42deea4b0f19420d0334227f0b7995b",
+      "signature_id": 2034649,
+      "revision": 1,
+      "signature": "ET EXPLOIT Apache log4j RCE Attempt (tcp ldap) (CVE-2021-44228)",
+      "flow_id": 965426611,
+      "timestamp": "2020-09-13T12:32:00.060000+0000",
+      "pcap_frame": 87,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c09",
+      "line_number": 18,
+      "line_sha256": "b408550f68e400715c6ed2654edc4038984def8b700570697958e5caa9396614",
+      "signature_id": 2034700,
+      "revision": 1,
+      "signature": "ET EXPLOIT Apache log4j RCE Attempt - lower/upper TCP Bypass M2 (CVE-2021-44228)",
+      "flow_id": 965426611,
+      "timestamp": "2020-09-13T12:32:00.060000+0000",
+      "pcap_frame": 87,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c09",
+      "line_number": 20,
+      "line_sha256": "b12a417e515259218360f7e829acbe2e5ab5789aff6f793a06298c2112802713",
+      "signature_id": 2034661,
+      "revision": 2,
+      "signature": "ET HUNTING Possible Apache log4j RCE Attempt - Any Protocol TCP (CVE-2021-44228)",
+      "flow_id": 965426611,
+      "timestamp": "2020-09-13T12:32:00.060000+0000",
+      "pcap_frame": 87,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c10",
+      "line_number": 26,
+      "line_sha256": "ef3e90abf4d9aff03788d30825342b57e60425273d401fb2d90e54d7a6db5c9a",
+      "signature_id": 2049400,
+      "revision": 1,
+      "signature": "ET WEB_SERVER /etc/passwd Detected in URI",
+      "flow_id": 583506282,
+      "timestamp": "2020-09-13T12:32:40.060000+0000",
+      "pcap_frame": 97,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c15",
+      "line_number": 32,
+      "line_sha256": "26754e531e71e3420ec2ba37c7c996c8d542ac370aeab8db17843d92643613c8",
+      "signature_id": 2058076,
+      "revision": 1,
+      "signature": "ET HUNTING HTTP URI Path Normalization Bypasses & Escapes M1",
+      "flow_id": 161517841,
+      "timestamp": "2020-09-13T12:36:00.060000+0000",
+      "pcap_frame": 147,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c17",
+      "line_number": 35,
+      "line_sha256": "4538024d736d47a8ec60d097343d9403d157a27df77bfa96b3c72442ebebb68f",
+      "signature_id": 2034700,
+      "revision": 1,
+      "signature": "ET EXPLOIT Apache log4j RCE Attempt - lower/upper TCP Bypass M2 (CVE-2021-44228)",
+      "flow_id": 2101508366,
+      "timestamp": "2020-09-13T12:37:20.060000+0000",
+      "pcap_frame": 167,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    },
+    {
+      "case_id": "c17",
+      "line_number": 36,
+      "line_sha256": "fb96ee849dfb48ebd3908a282d7a4e04b118581bc773d25d2fe7929c116c49e9",
+      "signature_id": 2034661,
+      "revision": 2,
+      "signature": "ET HUNTING Possible Apache log4j RCE Attempt - Any Protocol TCP (CVE-2021-44228)",
+      "flow_id": 2101508366,
+      "timestamp": "2020-09-13T12:37:20.060000+0000",
+      "pcap_frame": 167,
+      "evaluation": "NOT EVALUATED against frozen seven-SID contract; retained separately; no maliciousness/false-positive/ATTACK verdict"
+    }
+  ],
+  "decoder_and_HTTP_counts": {
+    "decoder_packets": 170,
+    "decoder_tcp": 170,
+    "decoder_invalid": 0,
+    "HTTP_flows": 17,
+    "HTTP_transactions": 17,
+    "stats_timestamp": "2026-11-24T19:27:32.310914+0000"
+  },
+  "limitations": [
+    "Only fixed SYNTHETIC fixture behavior, not real target responses, capture delivery, Wazuh, compromise, ATTACK mapping or general engine equivalence.",
+    "HTTP event app_proto is actually absent17/17; no value filled. Known prepared-job parser required that redundant field; this independent report tests the frozen actual URI/method/status/flow/packet contract. Existing job source is unchanged.",
+    "Flow-log event timestamps are retained separately from flow.start/end and original packet timestamps; delayed flow-log timestamps are not rewritten.",
+    "Alert pcap_cnt points to actual stream-trigger packet, often an ACK; full request is independently joined from same original flow rather than falsely requiring pattern bytes in the alert ACK.",
+    "Other nine alerts from six non-catalogue SIDs are retained and not evaluated or relabeled as benign/false-positive.",
+    "No runtime global gate promotion; Snort whole configuration remains FAIL and no Snort readback occurred."
+  ],
+  "operational_closure": {
+    "postflight_result": "PASS",
+    "postcleanup_result": "PASS",
+    "native_result_retained": "FAIL",
+    "exact_target_SC_PID_cache_and_other_source_guards": "PASS",
+    "run_ancestor_timestamp_policy": {
+      "policy_id": "EXACT_RUN_ANCESTOR_TIMESTAMPS_ONLY_V1",
+      "scope": "CROSS_WINDOW_ONLY",
+      "containers": [
+        "production_files.socket.ancestor_metadata",
+        "production_files.pid_file.ancestor_metadata"
+      ],
+      "exact_ancestor_path": "/run",
+      "excluded_metadata_fields": [
+        "mtime_ns",
+        "ctime_ns"
+      ],
+      "in_window_comparison": "FULL_RAW_EQUALITY",
+      "raw_snapshots_preserved": true,
+      "all_other_ancestor_and_target_metadata": "EXACT_UNCHANGED"
+    },
+    "owned_unit_after_cleanup": {
+      "LoadState": "not-found",
+      "MainPID": "0"
+    },
+    "production_service_actions": 0,
+    "artifact_files_deleted": 0
+  },
+  "source_references": [
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/expectations.json",
+      "bytes": 17592,
+      "sha256": "bd116916b01f54e7f95bdea96f0a8fd28a59a027447a37467d1b9c05e59e8d6d"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/combined.synthetic.pcap",
+      "bytes": 16193,
+      "sha256": "b9fb9d60d9ed400eff0ccdc2a39860650335bfe1996285f15b3bd168bf596434"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json",
+      "bytes": 11528,
+      "sha256": "5031c19004087cd6c0774d999aa936d666840c4f22225bfa87a1bf8af32a13db"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/9010-web-all-seven-candidate-02.rules",
+      "bytes": 2998,
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/suri-r-eve.synthetic.json",
+      "bytes": 48960,
+      "sha256": "7bba9821969d26a0eb5b715c7bd6793b45dc3d1573fc78dacc150702843e510c"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/collection-proof-complete.json",
+      "bytes": 7032,
+      "sha256": "e7a7386afab3e9df532a7533a6946a5968feafda2279b52ac0ac2b632d19e296"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-snort-T.stderr",
+      "bytes": 906,
+      "sha256": "dfa323315b9e8898d248fd8de527109cd03274fe94ab3643b1c5fa92c2ca934d"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-08.json",
+      "bytes": 8325,
+      "sha256": "462070d969bc6948265699f66a51b7d7f6ec7cec2c12bdc4a328aa59dfaf5f40"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-snort-T.stdout",
+      "bytes": 1761,
+      "sha256": "71aecfe4f72e4c88ae49f7470148b49417848075384cd420697d197f490c3f7f"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-09.json",
+      "bytes": 10609,
+      "sha256": "40d7fc6f3ba2096a875895c036b132ba6a4ad6960c99ebe32887900c6ea9d7d5"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/suri-r-eve.synthetic.json",
+      "bytes": 48960,
+      "sha256": "7bba9821969d26a0eb5b715c7bd6793b45dc3d1573fc78dacc150702843e510c"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-10.json",
+      "bytes": 136489,
+      "sha256": "d961ef3d394cbb1b18e5775d05cffd34a2d6ac5fff489d4c81b871581606c6c1"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/ready.json",
+      "bytes": 2981,
+      "sha256": "ffd0623588376744233924b497314348487667de54fde62a83eb2f78dc9a90f2"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-11.json",
+      "bytes": 13843,
+      "sha256": "9038dd0834a170244205697ca76f9bd37c64876bfbff69d48dc566171631ba6c"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/suri-r-stats.log",
+      "bytes": 4549,
+      "sha256": "7ef4ed9b23dd59a63b6fd7169b09d5aa54f00f13c3388fc2d3bbb073cfe798c7"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-12.json",
+      "bytes": 18063,
+      "sha256": "80797ad2b09440b496751d680b0918699b0855b1fe4e60d1f082f553d8a20214"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-suri-r.stdout",
+      "bytes": 1890,
+      "sha256": "8e848bd64b6b1f32082a1f9a1a7b38cc372346491119f4c19e3f69ea2a95e068"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-13.json",
+      "bytes": 10951,
+      "sha256": "5c801659385ec7b9c78ab77cf798bae9e7db686834ee419e64dbbad7ff146de5"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-suri-T.stdout",
+      "bytes": 1543,
+      "sha256": "0702c89ddc4ccc4c37024453dc56e3fcdc9c3e14b0c0c2e22b46ea63534c1c14"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-14.json",
+      "bytes": 10031,
+      "sha256": "37c58e516e2258c2775987f0cdab6c716d4fa0078f2476b06967ee40a7d4dcdd"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-snort-version.stdout",
+      "bytes": 591,
+      "sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-15.json",
+      "bytes": 7497,
+      "sha256": "6712738c945668b3212fa5d1c81109b019f64e4b12032f9cc8556521386db114"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-snort-daq.stdout",
+      "bytes": 467,
+      "sha256": "ade410dfd076f5191b14682a5f0c66482c625421d675dc40f490c982ddcfa658"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-16.json",
+      "bytes": 7161,
+      "sha256": "5daf411c6e51da51ccc9115e6e72b4b80ab273eae38b51f7fb41dedbfd89558f"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-snort-loader.stdout",
+      "bytes": 2389,
+      "sha256": "aa47e475160e8433ed48842ef4c20b76d4fd77fcfdf734e9c05ca1b75bc82df2"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-17.json",
+      "bytes": 12299,
+      "sha256": "d8eaafe46ae5a1d9696aa5307e5d0cc5ef99bb3137793ad7c27b243df9c6a005"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/suri-r-suricata.log",
+      "bytes": 2743,
+      "sha256": "d03b2f06316ad2e35d7d07f1b3fcda98946b8b1f8b8f53ee06e562e36e5c266c"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-18.json",
+      "bytes": 13253,
+      "sha256": "5b7980cf9ce2619cf65eaff7a85e2c21d2091bd93ab75c5fdff9c7890de03aad"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/suri-T-suricata.log",
+      "bytes": 2203,
+      "sha256": "4ca6e40efd30358496bb8cffec7748e6fb4ce25fbcaa5daf0591b568289dc304"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-19.json",
+      "bytes": 11813,
+      "sha256": "3b1c46294cd7a1d6629ee17b9900985d93f5f5bf1a9ca0078c64be00b795af66"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/actual-native-diagnostics-01/native-suri-version.stdout",
+      "bytes": 39,
+      "sha256": "cbe7e4c52703a26be185099c8cc97c9a82a4493d6cebcd06cc9b1bac212640d1"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-collect-20.json",
+      "bytes": 6019,
+      "sha256": "550bdcca0a14543c2c1e499805a4c4c83600471ee94b364fda9d9d29159b9775"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-status-07b.json",
+      "bytes": 436387,
+      "sha256": "6f9f0461c4b50464428fd3414db4008be275ddc6286b8f9b96403e3fbf3f5f5e"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/offline-plan-06.json",
+      "bytes": 6921,
+      "sha256": "8430cd2ebeb833cca5111d5afc2f010e961566648f6ab2ab76eea0c40ccff283"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-postflight-07.json",
+      "bytes": 1431851,
+      "sha256": "69bba1d694ecbd9af3dc02491bcc82d5a210a85fea66f2d52a3c2622b13f73b4"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-cleanup-07.json",
+      "bytes": 14637,
+      "sha256": "e72e92559437f63ad4ade61e33fde466130dee1e82153a6ec14ef6bf02a36c6c"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/root-20261124-01/offline-postcleanup-07.json",
+      "bytes": 1431849,
+      "sha256": "d3b7cce568ec859fce5dc360f185a3344841e58bbf5c9aa5d8fa2a1741aa9998"
+    }
+  ]
+}

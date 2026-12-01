@@ -1,0 +1,87 @@
+{
+  "acceptance": "Preserve any mismatch as FAIL; never revise these expectations to fit native observations.",
+  "actual_native_results": "NOT VERIFIED",
+  "data_provenance": "SYNTHETIC",
+  "deliberate_semantic_difference": "c11 UNIONIZED+SELECT matches existing raw TCP substring rule9100010; Suricata9010001 word-boundary PCRE expects no match.",
+  "expected_alert_count_by_case": {
+    "c01": {},
+    "c02": {},
+    "c03": {
+      "9100010": 1
+    },
+    "c04": {},
+    "c05": {
+      "9100011": 1
+    },
+    "c06": {},
+    "c07": {},
+    "c08": {
+      "9100012": 1
+    },
+    "c09": {
+      "9100013": 1
+    },
+    "c10": {
+      "9100012": 1
+    },
+    "c11": {
+      "9100010": 1
+    },
+    "c12": {},
+    "c13": {},
+    "c14": {},
+    "c15": {},
+    "c16": {},
+    "c17": {}
+  },
+  "general_engine_equivalence": "NOT VERIFIED; four Snort web signatures are not the seven Suricata catalogue signatures.",
+  "missing_counterparts": [
+    9010002,
+    9010011,
+    9010020
+  ],
+  "rule_inventory": [
+    {
+      "rev": 2,
+      "sid": 9100001
+    },
+    {
+      "rev": 2,
+      "sid": 9100002
+    },
+    {
+      "rev": 2,
+      "sid": 9100010
+    },
+    {
+      "rev": 2,
+      "sid": 9100011
+    },
+    {
+      "rev": 2,
+      "sid": 9100012
+    },
+    {
+      "rev": 2,
+      "sid": 9100013
+    },
+    {
+      "rev": 2,
+      "sid": 9100020
+    },
+    {
+      "rev": 2,
+      "sid": 9100021
+    },
+    {
+      "rev": 2,
+      "sid": 9100022
+    },
+    {
+      "rev": 2,
+      "sid": 9100030
+    }
+  ],
+  "rule_sha256": "7e7d661e4857869ee3134420a303e276b4f73da36c3bcf376d2c132aee499e12",
+  "scope": "PRE_NATIVE_SNORT_SOURCE_SEMANTICS_EXPECTATIONS_ONLY"
+}

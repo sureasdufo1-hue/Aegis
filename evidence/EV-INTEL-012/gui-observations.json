@@ -1,0 +1,70 @@
+{
+  "recorded_at_utc": "2026-11-28T02:30:13.283Z",
+  "method": "computer-use node_repl @oai/sky Windows UI",
+  "docker": {
+    "app_opened": true,
+    "engine_starting_then_running_observed": true,
+    "explicit_engine_restart_or_container_start_actions": 0,
+    "all_container_search_terms": [
+      "debian",
+      "brief"
+    ],
+    "search_results": "No containers found for both with running-only filter disabled",
+    "bookworm_images": [
+      {
+        "name": "node",
+        "tag": "22-bookworm-slim",
+        "id": "e9f565d32859",
+        "usage": "Unused"
+      },
+      {
+        "name": "python",
+        "tag": "3.12-slim-bookworm",
+        "id": "935c3c5b1235",
+        "usage": "Unused"
+      }
+    ],
+    "running_containers": [
+      {
+        "name": "soc-wazuh-dashboard",
+        "id": "5e2d96ae7626",
+        "image": "wazuh/wazuh-dashboard:4.14.7"
+      },
+      {
+        "name": "soc-wazuh-manager",
+        "id": "7982490735da",
+        "image": "wazuh/wazuh-manager:4.14.7"
+      },
+      {
+        "name": "soc-wazuh-indexer",
+        "id": "03a8f564d700",
+        "image": "wazuh/wazuh-indexer:4.14.7"
+      }
+    ],
+    "filters_restored": {
+      "search_empty": true,
+      "running_only": true,
+      "images_search_empty": true,
+      "stack_collapsed": true
+    },
+    "update_clicked": false
+  },
+  "vmware": {
+    "library_entry_count": 9,
+    "debian_named_entry_observed": false,
+    "selected": "soc-victim",
+    "selected_state": "Powered off",
+    "power_or_settings_changes": 0
+  },
+  "result": {
+    "target_identity": "NOT_VERIFIED",
+    "current_loaded_openssl_version": null,
+    "current_loaded_openssl_observed_at": null,
+    "asset_impact": "NOT_VERIFIED"
+  },
+  "limits": [
+    "Name/image search is bounded discovery, not proof of historical target deletion.",
+    "Unused Bookworm images do not identify the recorded asset or an existing workload.",
+    "No guest login, shell, terminal automation, package installation, version upgrade or model request was performed."
+  ]
+}

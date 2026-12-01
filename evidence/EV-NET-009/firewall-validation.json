@@ -1,0 +1,1574 @@
+{
+  "provenance": "RUNTIME",
+  "result": "PASS",
+  "scope": "CURRENT_PROFILE_DEFAULT_DENY_ONLY",
+  "run_id": "20261124-fw-02",
+  "roles": {
+    "gateway": {
+      "phases": {
+        "stage": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "staged",
+          "armed": false,
+          "started_at_epoch": 1795489946.3868952,
+          "ended_at_epoch": 1795489946.8183937,
+          "transport_sha256": "8b3cfd9226943a44bde20227874ad787bb3cda6db42ac51d0280b4a431d628b0"
+        },
+        "apply": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "applied",
+          "armed": true,
+          "started_at_epoch": 1795489985.884917,
+          "ended_at_epoch": 1795489986.1660984,
+          "transport_sha256": "1e6d83d18f1b0652e530ceac18e7f8edca0f52e88fbc2838a7d671a45992149a"
+        },
+        "audit": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "applied",
+          "armed": true,
+          "started_at_epoch": 1795490060.9015071,
+          "ended_at_epoch": 1795490061.0599866,
+          "transport_sha256": "6cfa6130a81efed8efb16ee53f665fedd593d122a41c68ad87e6ab1cdcb55bdb"
+        },
+        "persist": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "persisted",
+          "armed": true,
+          "started_at_epoch": 1795490131.7120242,
+          "ended_at_epoch": 1795490132.0195024,
+          "transport_sha256": "349e21fb19f1749bf6d9f5a72986ff54d3c5c295a49f081a181e647544780d9c"
+        },
+        "disarm": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "disarmed",
+          "armed": false,
+          "started_at_epoch": 1795490194.6801057,
+          "ended_at_epoch": 1795490195.1782749,
+          "transport_sha256": "eedc9b77c6c8a16b1c6d10dfae1053997e3b97aea32bf4bc84638f4c264d2aa5"
+        }
+      },
+      "owned_chains": [
+        {
+          "family": "inet",
+          "table": "soc_fw_gateway_20261124",
+          "name": "input",
+          "handle": 1,
+          "type": "filter",
+          "hook": "input",
+          "prio": -10,
+          "policy": "drop"
+        },
+        {
+          "family": "inet",
+          "table": "soc_fw_gateway_20261124",
+          "name": "forward",
+          "handle": 2,
+          "type": "filter",
+          "hook": "forward",
+          "prio": -10,
+          "policy": "drop"
+        },
+        {
+          "family": "inet",
+          "table": "soc_fw_gateway_20261124",
+          "name": "output",
+          "handle": 3,
+          "type": "filter",
+          "hook": "output",
+          "prio": -10,
+          "policy": "drop"
+        }
+      ],
+      "named_counters_before_probe": {
+        "allow_input_loopback": 0,
+        "deny_spoof_red": 0,
+        "deny_spoof_blue": 0,
+        "deny_spoof_mgmt": 0,
+        "deny_attack_router_mgmt": 0,
+        "deny_victim_router_mgmt": 0,
+        "deny_input_invalid": 0,
+        "allow_input_established": 1,
+        "allow_bootstrap_ssh": 0,
+        "allow_canonical_admin_ssh": 0,
+        "allow_dhcp_reply": 0,
+        "allow_input_zone_icmp": 0,
+        "allow_input_nd": 0,
+        "drop_input_default": 0,
+        "deny_attack_forward_mgmt": 0,
+        "deny_attack_forward_nat": 0,
+        "deny_victim_forward_nat": 0,
+        "deny_forward_invalid": 0,
+        "allow_legacy_agent": 0,
+        "allow_baseline_agent": 0,
+        "deny_victim_forward_mgmt": 0,
+        "allow_sensor_dns": 0,
+        "allow_sensor_ntp": 0,
+        "deny_other_mgmt_nat": 0,
+        "allow_forward_established": 0,
+        "allow_lab_tcp": 0,
+        "allow_lab_icmp": 0,
+        "drop_forward_default": 0,
+        "allow_output_loopback": 0,
+        "deny_output_invalid": 0,
+        "allow_output_established": 1,
+        "allow_sensor_ssh": 0,
+        "allow_new_attacker_ssh": 0,
+        "allow_new_victim_ssh": 0,
+        "allow_output_zone_icmp": 0,
+        "allow_dhcp_request": 0,
+        "allow_gateway_dns": 0,
+        "allow_gateway_ntp": 0,
+        "allow_output_nd": 0,
+        "drop_output_default": 0
+      },
+      "named_counters_after_probe": {
+        "allow_input_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_spoof_red": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_spoof_blue": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_spoof_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_router_mgmt": {
+          "packets": 1,
+          "bytes": 84
+        },
+        "deny_victim_router_mgmt": {
+          "packets": 2,
+          "bytes": 120
+        },
+        "deny_input_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_established": {
+          "packets": 482,
+          "bytes": 140918
+        },
+        "allow_bootstrap_ssh": {
+          "packets": 2,
+          "bytes": 104
+        },
+        "allow_canonical_admin_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_dhcp_reply": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_zone_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_input_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_attack_forward_mgmt": {
+          "packets": 1,
+          "bytes": 84
+        },
+        "deny_attack_forward_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_victim_forward_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_forward_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_legacy_agent": {
+          "packets": 121,
+          "bytes": 33144
+        },
+        "allow_baseline_agent": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_victim_forward_mgmt": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_dns": {
+          "packets": 7,
+          "bytes": 354
+        },
+        "allow_sensor_ntp": {
+          "packets": 1,
+          "bytes": 76
+        },
+        "deny_other_mgmt_nat": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_forward_established": {
+          "packets": 131,
+          "bytes": 7768
+        },
+        "allow_lab_tcp": {
+          "packets": 1,
+          "bytes": 60
+        },
+        "allow_lab_icmp": {
+          "packets": 1,
+          "bytes": 84
+        },
+        "drop_forward_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_output_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_established": {
+          "packets": 513,
+          "bytes": 130076
+        },
+        "allow_sensor_ssh": {
+          "packets": 2,
+          "bytes": 120
+        },
+        "allow_new_attacker_ssh": {
+          "packets": 1,
+          "bytes": 60
+        },
+        "allow_new_victim_ssh": {
+          "packets": 1,
+          "bytes": 60
+        },
+        "allow_output_zone_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_dhcp_request": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_gateway_dns": {
+          "packets": 2,
+          "bytes": 120
+        },
+        "allow_gateway_ntp": {
+          "packets": 1,
+          "bytes": 76
+        },
+        "allow_output_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_output_default": {
+          "packets": 0,
+          "bytes": 0
+        }
+      },
+      "packet_counter_deltas": {
+        "allow_input_loopback": 0,
+        "deny_spoof_red": 0,
+        "deny_spoof_blue": 0,
+        "deny_spoof_mgmt": 0,
+        "deny_attack_router_mgmt": 1,
+        "deny_victim_router_mgmt": 2,
+        "deny_input_invalid": 0,
+        "allow_input_established": 481,
+        "allow_bootstrap_ssh": 2,
+        "allow_canonical_admin_ssh": 0,
+        "allow_dhcp_reply": 0,
+        "allow_input_zone_icmp": 0,
+        "allow_input_nd": 0,
+        "drop_input_default": 0,
+        "deny_attack_forward_mgmt": 1,
+        "deny_attack_forward_nat": 0,
+        "deny_victim_forward_nat": 0,
+        "deny_forward_invalid": 0,
+        "allow_legacy_agent": 121,
+        "allow_baseline_agent": 0,
+        "deny_victim_forward_mgmt": 0,
+        "allow_sensor_dns": 7,
+        "allow_sensor_ntp": 1,
+        "deny_other_mgmt_nat": 0,
+        "allow_forward_established": 131,
+        "allow_lab_tcp": 1,
+        "allow_lab_icmp": 1,
+        "drop_forward_default": 0,
+        "allow_output_loopback": 0,
+        "deny_output_invalid": 0,
+        "allow_output_established": 512,
+        "allow_sensor_ssh": 2,
+        "allow_new_attacker_ssh": 1,
+        "allow_new_victim_ssh": 1,
+        "allow_output_zone_icmp": 0,
+        "allow_dhcp_request": 0,
+        "allow_gateway_dns": 2,
+        "allow_gateway_ntp": 1,
+        "allow_output_nd": 0,
+        "drop_output_default": 0
+      },
+      "semantic_fingerprint": {
+        "owned": "a8e40bcddd7f6be61790785941c10b1a21671ba9b0894149203ad4a47f51df38",
+        "other_tables": "9fb596b7133967337ac1dc9f2bf901aea3ff30693179c06f310d6eb88629a014",
+        "owned_matches_isolated_stage": true,
+        "other_tables_unchanged": true
+      },
+      "nft_check_only_commands": [
+        {
+          "argv": [
+            "nft",
+            "-c",
+            "-f",
+            "/var/lib/soc-lab-firewall/20261124-fw-02/candidate.nft"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "nft",
+            "-c",
+            "-f",
+            "/var/lib/soc-lab-firewall/20261124-fw-02/aggregate-check.nft"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "final_service_and_sysctl_commands": [
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv4.ip_forward"
+          ],
+          "exit_code": 0,
+          "stdout": "1\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv6.conf.all.forwarding"
+          ],
+          "exit_code": 0,
+          "stdout": "0\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "nftables.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=33220732\nLoadState=loaded\nActiveState=active\nSubState=exited\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "is-enabled",
+            "nftables.service"
+          ],
+          "exit_code": 0,
+          "stdout": "enabled\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-gateway-rollback.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=0\nLoadState=loaded\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-gateway-rollback.timer",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "LoadState=loaded\nActiveState=active\nSubState=waiting\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-gateway-rollback.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-gateway-rollback.timer",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-gateway-rollback.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "list-jobs",
+            "--no-legend",
+            "--no-pager",
+            "--plain"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv4.ip_forward"
+          ],
+          "exit_code": 0,
+          "stdout": "1\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv6.conf.all.forwarding"
+          ],
+          "exit_code": 0,
+          "stdout": "0\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "nftables.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=33220732\nLoadState=loaded\nActiveState=active\nSubState=exited\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "is-enabled",
+            "nftables.service"
+          ],
+          "exit_code": 0,
+          "stdout": "enabled\n",
+          "stderr": ""
+        }
+      ],
+      "owned_units_after_disarm": {
+        ".service": {
+          "ActiveState": "inactive",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "SubState": "dead"
+        },
+        ".timer": {
+          "ActiveState": "inactive",
+          "LoadState": "not-found",
+          "SubState": "dead"
+        }
+      },
+      "files": [
+        {
+          "path": "/etc/nftables.conf",
+          "sha256": "1b156880434c4be2ae9ec421f08d6bcbff6528499ccf55a5a9efff3292b6340f",
+          "bytes": 645,
+          "mode": "0o755"
+        },
+        {
+          "path": "/var/lib/soc-lab-firewall/20261124-fw-02/state.json",
+          "sha256": "c0e75a64c08d09038a3a64ee221a7e5098b200dc06598564366ad1bec7388e37",
+          "bytes": 8568,
+          "mode": "0o600"
+        },
+        {
+          "path": "/etc/nftables.d/soc-lab-fw-20261124.nft",
+          "sha256": "19bf340af10638d99b240aac686495ed7b4971a80aa58cc3b62a8579272ac3b9",
+          "bytes": 8356,
+          "mode": "0o600"
+        }
+      ],
+      "protected_before_network": {
+        "forwarding": {
+          "net.ipv4.ip_forward": "1",
+          "net.ipv6.conf.all.forwarding": "0"
+        },
+        "interfaces": [
+          {
+            "ipv4": [
+              "192.168.111.140/24"
+            ],
+            "ipv6": [
+              "fe80::20c:29ff:fe1f:df3c/64"
+            ],
+            "mac": "00:0c:29:1f:df:3c",
+            "name": "ens33",
+            "up": true
+          },
+          {
+            "ipv4": [
+              "10.77.10.1/24"
+            ],
+            "ipv6": [
+              "fe80::20c:29ff:fe1f:df46/64"
+            ],
+            "mac": "00:0c:29:1f:df:46",
+            "name": "ens37",
+            "up": true
+          },
+          {
+            "ipv4": [
+              "10.77.20.1/24"
+            ],
+            "ipv6": [],
+            "mac": "00:0c:29:1f:df:50",
+            "name": "ens38",
+            "up": true
+          },
+          {
+            "ipv4": [
+              "10.77.30.1/24"
+            ],
+            "ipv6": [],
+            "mac": "00:0c:29:1f:df:5a",
+            "name": "ens39",
+            "up": true
+          }
+        ],
+        "loopback_addresses": [
+          {
+            "family": "inet",
+            "local": "127.0.0.1",
+            "prefixlen": 8
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "prefixlen": 128
+          }
+        ],
+        "nftables_enabled": "enabled",
+        "nftables_service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "33220732",
+          "LoadState": "loaded",
+          "MainPID": "0",
+          "SubState": "exited"
+        },
+        "routes": [
+          {
+            "dev": "ens33",
+            "dst": "192.168.111.0/24",
+            "flags": [],
+            "metric": 100,
+            "prefsrc": "192.168.111.140",
+            "protocol": "kernel",
+            "scope": "link"
+          },
+          {
+            "dev": "ens33",
+            "dst": "192.168.111.140",
+            "flags": [],
+            "prefsrc": "192.168.111.140",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens33",
+            "dst": "192.168.111.2",
+            "flags": [],
+            "metric": 100,
+            "prefsrc": "192.168.111.140",
+            "protocol": "dhcp",
+            "scope": "link"
+          },
+          {
+            "dev": "ens33",
+            "dst": "192.168.111.255",
+            "flags": [],
+            "prefsrc": "192.168.111.140",
+            "protocol": "kernel",
+            "scope": "link",
+            "table": "local",
+            "type": "broadcast"
+          },
+          {
+            "dev": "ens33",
+            "dst": "default",
+            "flags": [],
+            "gateway": "192.168.111.2",
+            "metric": 100,
+            "prefsrc": "192.168.111.140",
+            "protocol": "dhcp"
+          },
+          {
+            "dev": "ens33",
+            "dst": "fe80::/64",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel"
+          },
+          {
+            "dev": "ens33",
+            "dst": "fe80::20c:29ff:fe1f:df3c",
+            "flags": [],
+            "metric": 0,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens33",
+            "dst": "ff00::/8",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "multicast"
+          },
+          {
+            "dev": "ens37",
+            "dst": "10.77.10.0/24",
+            "flags": [],
+            "prefsrc": "10.77.10.1",
+            "protocol": "kernel",
+            "scope": "link"
+          },
+          {
+            "dev": "ens37",
+            "dst": "10.77.10.1",
+            "flags": [],
+            "prefsrc": "10.77.10.1",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens37",
+            "dst": "10.77.10.255",
+            "flags": [],
+            "prefsrc": "10.77.10.1",
+            "protocol": "kernel",
+            "scope": "link",
+            "table": "local",
+            "type": "broadcast"
+          },
+          {
+            "dev": "ens37",
+            "dst": "fe80::/64",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel"
+          },
+          {
+            "dev": "ens37",
+            "dst": "fe80::20c:29ff:fe1f:df46",
+            "flags": [],
+            "metric": 0,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens37",
+            "dst": "ff00::/8",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "multicast"
+          },
+          {
+            "dev": "ens38",
+            "dst": "10.77.20.0/24",
+            "flags": [],
+            "prefsrc": "10.77.20.1",
+            "protocol": "kernel",
+            "scope": "link"
+          },
+          {
+            "dev": "ens38",
+            "dst": "10.77.20.1",
+            "flags": [],
+            "prefsrc": "10.77.20.1",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens38",
+            "dst": "10.77.20.255",
+            "flags": [],
+            "prefsrc": "10.77.20.1",
+            "protocol": "kernel",
+            "scope": "link",
+            "table": "local",
+            "type": "broadcast"
+          },
+          {
+            "dev": "ens38",
+            "dst": "ff00::/8",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "multicast"
+          },
+          {
+            "dev": "ens39",
+            "dst": "10.77.30.0/24",
+            "flags": [],
+            "prefsrc": "10.77.30.1",
+            "protocol": "kernel",
+            "scope": "link"
+          },
+          {
+            "dev": "ens39",
+            "dst": "10.77.30.1",
+            "flags": [],
+            "prefsrc": "10.77.30.1",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens39",
+            "dst": "10.77.30.255",
+            "flags": [],
+            "prefsrc": "10.77.30.1",
+            "protocol": "kernel",
+            "scope": "link",
+            "table": "local",
+            "type": "broadcast"
+          },
+          {
+            "dev": "ens39",
+            "dst": "ff00::/8",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "multicast"
+          },
+          {
+            "dev": "lo",
+            "dst": "127.0.0.0/8",
+            "flags": [],
+            "prefsrc": "127.0.0.1",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "lo",
+            "dst": "127.0.0.1",
+            "flags": [],
+            "prefsrc": "127.0.0.1",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "lo",
+            "dst": "127.255.255.255",
+            "flags": [],
+            "prefsrc": "127.0.0.1",
+            "protocol": "kernel",
+            "scope": "link",
+            "table": "local",
+            "type": "broadcast"
+          },
+          {
+            "dev": "lo",
+            "dst": "::1",
+            "flags": [],
+            "metric": 0,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "local"
+          }
+        ]
+      },
+      "original_main_sha256": "67f2f7636edd0262175830b6017b703aebeb083390c2c968cc01e9e362b68726",
+      "candidate_sha256": "19bf340af10638d99b240aac686495ed7b4971a80aa58cc3b62a8579272ac3b9",
+      "aggregate_sha256": "1b156880434c4be2ae9ec421f08d6bcbff6528499ccf55a5a9efff3292b6340f"
+    },
+    "sensor": {
+      "phases": {
+        "stage": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "staged",
+          "armed": false,
+          "started_at_epoch": 1795489951.57516,
+          "ended_at_epoch": 1795489952.4324586,
+          "transport_sha256": "07ecb7ca34c272853e625e08e9e98557aae17a32b3b18cbb5b3b17a3489d9891"
+        },
+        "apply": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "applied",
+          "armed": true,
+          "started_at_epoch": 1795489990.9680724,
+          "ended_at_epoch": 1795489991.559003,
+          "transport_sha256": "4aceb5bc8bbd65c00b5c933f0e9a6b12f731c7fcb6fb5dfbf5c3b632469c254a"
+        },
+        "audit": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "applied",
+          "armed": true,
+          "started_at_epoch": 1795490065.9611492,
+          "ended_at_epoch": 1795490066.2893405,
+          "transport_sha256": "23723b9fb23daa3d908338097b6a9c76b6f2d01c5b722477afaaf38cd67d5e95"
+        },
+        "persist": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "persisted",
+          "armed": true,
+          "started_at_epoch": 1795490149.4227319,
+          "ended_at_epoch": 1795490150.028218,
+          "transport_sha256": "69b5207bd1d1904bed595b5f0a33cbf53bc8f5d9842b36a71805abf7ed199f31"
+        },
+        "disarm": {
+          "result": "PASS",
+          "exit_code": 0,
+          "local_state": "disarmed",
+          "armed": false,
+          "started_at_epoch": 1795490212.6038735,
+          "ended_at_epoch": 1795490213.5860043,
+          "transport_sha256": "168f8207cfdb61cc07f2c46367f54b3471a9db7326c0614a04aaa7592b746e57"
+        }
+      },
+      "owned_chains": [
+        {
+          "family": "inet",
+          "table": "soc_fw_sensor_20261124",
+          "name": "input",
+          "handle": 1,
+          "type": "filter",
+          "hook": "input",
+          "prio": -10,
+          "policy": "drop"
+        },
+        {
+          "family": "inet",
+          "table": "soc_fw_sensor_20261124",
+          "name": "forward",
+          "handle": 2,
+          "type": "filter",
+          "hook": "forward",
+          "prio": -10,
+          "policy": "drop"
+        },
+        {
+          "family": "inet",
+          "table": "soc_fw_sensor_20261124",
+          "name": "output",
+          "handle": 3,
+          "type": "filter",
+          "hook": "output",
+          "prio": -10,
+          "policy": "drop"
+        }
+      ],
+      "named_counters_before_probe": {
+        "allow_input_loopback": 0,
+        "deny_monitor_input": 0,
+        "deny_crosszone_input": 0,
+        "deny_input_invalid": 0,
+        "allow_input_established": 4,
+        "allow_gateway_ssh": 1,
+        "allow_canonical_admin_ssh": 0,
+        "allow_gateway_icmp": 0,
+        "allow_input_nd": 0,
+        "drop_input_default": 0,
+        "drop_forward_default": 0,
+        "allow_output_loopback": 0,
+        "deny_monitor_output": 0,
+        "deny_output_invalid": 0,
+        "allow_output_established": 5,
+        "allow_baseline_agent": 0,
+        "allow_sensor_dns": 0,
+        "allow_sensor_ntp": 0,
+        "allow_gateway_diagnostic_icmp": 0,
+        "allow_output_nd": 0,
+        "drop_output_default": 0
+      },
+      "named_counters_after_probe": {
+        "allow_input_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_monitor_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_crosszone_input": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_input_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_established": {
+          "packets": 105,
+          "bytes": 37420
+        },
+        "allow_gateway_ssh": {
+          "packets": 3,
+          "bytes": 208
+        },
+        "allow_canonical_admin_ssh": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_gateway_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_input_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_input_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_forward_default": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_loopback": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_monitor_output": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "deny_output_invalid": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_established": {
+          "packets": 87,
+          "bytes": 20436
+        },
+        "allow_baseline_agent": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_sensor_dns": {
+          "packets": 2,
+          "bytes": 120
+        },
+        "allow_sensor_ntp": {
+          "packets": 1,
+          "bytes": 76
+        },
+        "allow_gateway_diagnostic_icmp": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "allow_output_nd": {
+          "packets": 0,
+          "bytes": 0
+        },
+        "drop_output_default": {
+          "packets": 10,
+          "bytes": 600
+        }
+      },
+      "packet_counter_deltas": {
+        "allow_input_loopback": 0,
+        "deny_monitor_input": 0,
+        "deny_crosszone_input": 0,
+        "deny_input_invalid": 0,
+        "allow_input_established": 101,
+        "allow_gateway_ssh": 2,
+        "allow_canonical_admin_ssh": 0,
+        "allow_gateway_icmp": 0,
+        "allow_input_nd": 0,
+        "drop_input_default": 0,
+        "drop_forward_default": 0,
+        "allow_output_loopback": 0,
+        "deny_monitor_output": 0,
+        "deny_output_invalid": 0,
+        "allow_output_established": 82,
+        "allow_baseline_agent": 0,
+        "allow_sensor_dns": 2,
+        "allow_sensor_ntp": 1,
+        "allow_gateway_diagnostic_icmp": 0,
+        "allow_output_nd": 0,
+        "drop_output_default": 10
+      },
+      "semantic_fingerprint": {
+        "owned": "7bc9eb71d5d2b149745a2e87134a01a988a19695dc1579855f463731ca6ed419",
+        "other_tables": "829df3df29969b56ac29d389cf5279f823e0cd75c093266426bf8c4c7ea0c90f",
+        "owned_matches_isolated_stage": true,
+        "other_tables_unchanged": true
+      },
+      "nft_check_only_commands": [
+        {
+          "argv": [
+            "nft",
+            "-c",
+            "-f",
+            "/var/lib/soc-lab-firewall/20261124-fw-02/candidate.nft"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "nft",
+            "-c",
+            "-f",
+            "/var/lib/soc-lab-firewall/20261124-fw-02/aggregate-check.nft"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "final_service_and_sysctl_commands": [
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv4.ip_forward"
+          ],
+          "exit_code": 0,
+          "stdout": "0\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv6.conf.all.forwarding"
+          ],
+          "exit_code": 0,
+          "stdout": "0\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "nftables.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=80861183\nLoadState=loaded\nActiveState=active\nSubState=exited\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "is-enabled",
+            "nftables.service"
+          ],
+          "exit_code": 0,
+          "stdout": "enabled\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "suricata.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=50025\nExecMainStartTimestampMonotonic=663012561171\nLoadState=loaded\nActiveState=active\nSubState=running\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-sensor-rollback.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=0\nLoadState=loaded\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-sensor-rollback.timer",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "LoadState=loaded\nActiveState=active\nSubState=waiting\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-sensor-rollback.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-sensor-rollback.timer",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "soc-fw-20261124-02-sensor-rollback.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "list-jobs",
+            "--no-legend",
+            "--no-pager",
+            "--plain"
+          ],
+          "exit_code": 0,
+          "stdout": "72928 apt-daily.service         start running\n90000 apt-daily-upgrade.service start waiting\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv4.ip_forward"
+          ],
+          "exit_code": 0,
+          "stdout": "0\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sysctl",
+            "-n",
+            "net.ipv6.conf.all.forwarding"
+          ],
+          "exit_code": 0,
+          "stdout": "0\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "nftables.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=0\nExecMainStartTimestampMonotonic=80861183\nLoadState=loaded\nActiveState=active\nSubState=exited\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "is-enabled",
+            "nftables.service"
+          ],
+          "exit_code": 0,
+          "stdout": "enabled\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "suricata.service",
+            "--property=LoadState",
+            "--property=ActiveState",
+            "--property=SubState",
+            "--property=MainPID",
+            "--property=ExecMainStartTimestampMonotonic"
+          ],
+          "exit_code": 0,
+          "stdout": "MainPID=50025\nExecMainStartTimestampMonotonic=663012561171\nLoadState=loaded\nActiveState=active\nSubState=running\n",
+          "stderr": ""
+        }
+      ],
+      "owned_units_after_disarm": {
+        ".service": {
+          "ActiveState": "inactive",
+          "ExecMainStartTimestampMonotonic": "0",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "SubState": "dead"
+        },
+        ".timer": {
+          "ActiveState": "inactive",
+          "LoadState": "not-found",
+          "SubState": "dead"
+        }
+      },
+      "files": [
+        {
+          "path": "/etc/nftables.conf",
+          "sha256": "d016b3165875f553e54c2b0ae076438b5fcf8574125e7051ca43d22aff8c442f",
+          "bytes": 372,
+          "mode": "0o755"
+        },
+        {
+          "path": "/var/lib/soc-lab-firewall/20261124-fw-02/state.json",
+          "sha256": "c2520e3c6f5146f3b701856975df2036f2ea639328da0cd76f2e078a3e759a12",
+          "bytes": 5154,
+          "mode": "0o600"
+        },
+        {
+          "path": "/etc/nftables.d/soc-lab-fw-20261124.nft",
+          "sha256": "4677f6faeca526919fe306113fd09732b9706670f8cb7c56c91d88083a8e9a89",
+          "bytes": 3903,
+          "mode": "0o600"
+        }
+      ],
+      "protected_before_network": {
+        "forwarding": {
+          "net.ipv4.ip_forward": "0",
+          "net.ipv6.conf.all.forwarding": "0"
+        },
+        "interfaces": [
+          {
+            "ipv4": [
+              "10.77.10.20/24"
+            ],
+            "ipv6": [
+              "fe80::20c:29ff:fe20:2aa3/64"
+            ],
+            "mac": "00:0c:29:20:2a:a3",
+            "name": "ens33",
+            "up": true
+          },
+          {
+            "ipv4": [],
+            "ipv6": [],
+            "mac": "00:0c:29:20:2a:ad",
+            "name": "ens37",
+            "up": false
+          },
+          {
+            "ipv4": [],
+            "ipv6": [],
+            "mac": "00:0c:29:20:2a:b7",
+            "name": "ens38",
+            "up": true
+          }
+        ],
+        "loopback_addresses": [
+          {
+            "family": "inet",
+            "local": "127.0.0.1",
+            "prefixlen": 8
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "prefixlen": 128
+          }
+        ],
+        "nftables_enabled": "enabled",
+        "nftables_service": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "80861183",
+          "LoadState": "loaded",
+          "MainPID": "0",
+          "SubState": "exited"
+        },
+        "routes": [
+          {
+            "dev": "ens33",
+            "dst": "10.77.10.0/24",
+            "flags": [],
+            "prefsrc": "10.77.10.20",
+            "protocol": "kernel",
+            "scope": "link"
+          },
+          {
+            "dev": "ens33",
+            "dst": "10.77.10.20",
+            "flags": [],
+            "prefsrc": "10.77.10.20",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens33",
+            "dst": "10.77.10.255",
+            "flags": [],
+            "prefsrc": "10.77.10.20",
+            "protocol": "kernel",
+            "scope": "link",
+            "table": "local",
+            "type": "broadcast"
+          },
+          {
+            "dev": "ens33",
+            "dst": "default",
+            "flags": [],
+            "gateway": "10.77.10.1",
+            "protocol": "static"
+          },
+          {
+            "dev": "ens33",
+            "dst": "fe80::/64",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel"
+          },
+          {
+            "dev": "ens33",
+            "dst": "fe80::20c:29ff:fe20:2aa3",
+            "flags": [],
+            "metric": 0,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "ens33",
+            "dst": "ff00::/8",
+            "flags": [],
+            "metric": 256,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "multicast"
+          },
+          {
+            "dev": "lo",
+            "dst": "127.0.0.0/8",
+            "flags": [],
+            "prefsrc": "127.0.0.1",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "lo",
+            "dst": "127.0.0.1",
+            "flags": [],
+            "prefsrc": "127.0.0.1",
+            "protocol": "kernel",
+            "scope": "host",
+            "table": "local",
+            "type": "local"
+          },
+          {
+            "dev": "lo",
+            "dst": "127.255.255.255",
+            "flags": [],
+            "prefsrc": "127.0.0.1",
+            "protocol": "kernel",
+            "scope": "link",
+            "table": "local",
+            "type": "broadcast"
+          },
+          {
+            "dev": "lo",
+            "dst": "::1",
+            "flags": [],
+            "metric": 0,
+            "pref": "medium",
+            "protocol": "kernel",
+            "table": "local",
+            "type": "local"
+          }
+        ],
+        "suricata": {
+          "ActiveState": "active",
+          "ExecMainStartTimestampMonotonic": "663012561171",
+          "LoadState": "loaded",
+          "MainPID": "50025",
+          "SubState": "running"
+        }
+      },
+      "original_main_sha256": "8ed8199bf213d58f28cdacaf898d31ccc256a612977278546f165d348c5585a9",
+      "candidate_sha256": "4677f6faeca526919fe306113fd09732b9706670f8cb7c56c91d88083a8e9a89",
+      "aggregate_sha256": "d016b3165875f553e54c2b0ae076438b5fcf8574125e7051ca43d22aff8c442f"
+    }
+  },
+  "source_sha256": {
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\gateway-flow-probes.json": "139b4c5d8e5bfe52c4df293afc1ca3dc9b9a5451314dde37a963557d524a433a",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\sensor-flow-probes.json": "a4f6bb9d59ef8c95a7adfff5876bb5ca36886ca31a21b70329c05898728f6855",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\attacker-flow-probes.json": "ebf4d81239670fdf2292496fc82cd15b5ee5898f39806adbe9a4fa20e55b1702",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\victim-flow-probes.json": "fb696f563addf6e9fb8895cac3c523c9c3a510b96a78be8abf3e1570a2fea6b3",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\gateway-stage-transport.json": "8b3cfd9226943a44bde20227874ad787bb3cda6db42ac51d0280b4a431d628b0",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\gateway-apply-transport.json": "1e6d83d18f1b0652e530ceac18e7f8edca0f52e88fbc2838a7d671a45992149a",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\gateway-audit-transport.json": "6cfa6130a81efed8efb16ee53f665fedd593d122a41c68ad87e6ab1cdcb55bdb",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\gateway-persist-transport.json": "349e21fb19f1749bf6d9f5a72986ff54d3c5c295a49f081a181e647544780d9c",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\gateway-disarm-transport.json": "eedc9b77c6c8a16b1c6d10dfae1053997e3b97aea32bf4bc84638f4c264d2aa5",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\sensor-stage-transport.json": "07ecb7ca34c272853e625e08e9e98557aae17a32b3b18cbb5b3b17a3489d9891",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\sensor-apply-transport.json": "4aceb5bc8bbd65c00b5c933f0e9a6b12f731c7fcb6fb5dfbf5c3b632469c254a",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\sensor-audit-transport.json": "23723b9fb23daa3d908338097b6a9c76b6f2d01c5b722477afaaf38cd67d5e95",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\sensor-persist-transport.json": "69b5207bd1d1904bed595b5f0a33cbf53bc8f5d9842b36a71805abf7ed199f31",
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-firewall-2026-11-24\\run-02\\sensor-disarm-transport.json": "168f8207cfdb61cc07f2c46367f54b3471a9db7326c0614a04aaa7592b746e57"
+  },
+  "GATE-FW-01": "BLOCKED",
+  "GATE-NET-01": "BLOCKED",
+  "GATE-MIRROR-01": "BLOCKED",
+  "boot_reload_tested": false,
+  "automatic_rollback_tested": false,
+  "full_vm_restore_tested": false
+}

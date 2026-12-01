@@ -1,0 +1,58 @@
+{
+  "observed_at": "2026-11-23T07:26:15.543203+00:00",
+  "scope": "static_compose_model_only",
+  "runtime_verified": false,
+  "checks": [
+    {
+      "file": "docker-compose.yml",
+      "command": "docker compose --env-file <isolated-empty-env> -f <isolated-source> config --quiet",
+      "exit_code": 0,
+      "result": "PASS",
+      "services": [
+        "soc-dashboard"
+      ],
+      "scope": "static_model_only"
+    },
+    {
+      "file": "wazuh/docker/docker-compose.yml",
+      "command": "docker compose --env-file <isolated-empty-env> -f <isolated-source> config --quiet",
+      "exit_code": 0,
+      "result": "PASS",
+      "services": [
+        "soc-wazuh-dashboard",
+        "soc-wazuh-indexer",
+        "soc-wazuh-manager"
+      ],
+      "scope": "static_model_only",
+      "normalized_model_sha256": "346502cf8d4cc5e6e01798039110862c5de288500a982b779b546ca5b19c2e01"
+    },
+    {
+      "file": "infrastructure/docker/docker-compose.wazuh.yml",
+      "command": "docker compose --env-file <isolated-empty-env> -f <isolated-source> config --quiet",
+      "exit_code": 0,
+      "result": "PASS",
+      "services": [
+        "soc-wazuh-dashboard",
+        "soc-wazuh-indexer",
+        "soc-wazuh-manager"
+      ],
+      "scope": "static_model_only",
+      "normalized_model_sha256": "346502cf8d4cc5e6e01798039110862c5de288500a982b779b546ca5b19c2e01"
+    },
+    {
+      "test": "missing_required_password_refused",
+      "result": "PASS",
+      "exit_code": 1,
+      "scope": "static_interpolation_only"
+    }
+  ],
+  "canonical_and_compatibility_models_equal": true,
+  "not_executed": [
+    "pull",
+    "build",
+    "up",
+    "restart",
+    "credential/certificate provisioning",
+    "runtime bind or integration checks"
+  ]
+}

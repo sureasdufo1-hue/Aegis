@@ -1,0 +1,2 @@
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"SNORT-RECON: TCP SYN Burst Pattern"; flags:S; sid:9100023; rev:1;)
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"SNORT-INFO: ICMP Ping Echo Diagnostic"; itype:8; icode:0; classtype:misc-activity; sid:9100001; rev:2;)

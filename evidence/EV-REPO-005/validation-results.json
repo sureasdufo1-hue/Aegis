@@ -1,0 +1,95 @@
+{
+  "evidence_id": "EV-REPO-005",
+  "observed_at": "2026-11-24T06:56:01.594221+09:00",
+  "scope": "Hyper-V change-entry safety source regression with mocked cmdlets/AST; no production application",
+  "result": "PASS",
+  "tests": {
+    "passed": 201,
+    "failed": 0,
+    "seconds": 154.05,
+    "exit_code": 0,
+    "command": ".venv/Scripts/python.exe -B -m pytest -q tests/test_hyperv_network_mutation_safety.py tests/test_hyperv_orchestration_safety.py tests/test_hyperv_provisioning_reporting.py tests/test_hyperv_mirror_reporting.py tests/test_hyperv_prerequisite_reporting.py tests/test_hyperv_topology_reporting.py tests/test_approved_deployment_profile.py --basetemp=./runtime/ssh-readiness-2026-11-24/pytest-integrated-network-safety",
+    "stdout": {
+      "path": "runtime/ssh-readiness-2026-11-24/integrated-network-safety-tests.txt",
+      "sha256": "1e2605c7419eec40013c4c3d6bf4bfc86da36b266568011e9a04f70066a8439d",
+      "local_only": true
+    }
+  },
+  "sources": [
+    {
+      "path": "infrastructure/hyper-v/01_create_vswitches.ps1",
+      "sha256": "9ec38b4a4daa26f27a4378c7439d7f12293ca215db7d0b036c41c67d4dd50359"
+    },
+    {
+      "path": "infrastructure/hyper-v/02_configure_port_mirroring.ps1",
+      "sha256": "35ab41af12a7e2df14736d8568b8425faa35fbc1671e207d3eeee37a9f76339c"
+    },
+    {
+      "path": "infrastructure/hyper-v/03_provision_vms.ps1",
+      "sha256": "69b729d88c8f2d4b72a4ddf1077ecbeca2d6dbf9326e170aa3b98457ef4f6c5a"
+    },
+    {
+      "path": "infrastructure/hyper-v/04_configure_host_route.ps1",
+      "sha256": "563fd3500ba6243aa4899d919dce83bf506d467eca9ad70a8617306d35329478"
+    },
+    {
+      "path": "infrastructure/hyper-v/deploy_all.ps1",
+      "sha256": "7cfd6937e57e54e4eca2036ff024a8d2319d19e931671f4323007cc4c5915fb9"
+    },
+    {
+      "path": "tests/test_hyperv_network_mutation_safety.py",
+      "sha256": "f04cc83e73b35d3a995d50048cc8754b65cf56932379f5d12740b9cf35a7ea1e"
+    },
+    {
+      "path": "tests/test_hyperv_orchestration_safety.py",
+      "sha256": "42f62d31f3de1d6ff52fb48e2742e09194e6b75689672976243d61a4b40153e8"
+    },
+    {
+      "path": "tests/test_hyperv_provisioning_reporting.py",
+      "sha256": "c6d5fc6eedf53acfd140b0394996b237c07ef4995cbb8cfd8c3f64edb8646ede"
+    },
+    {
+      "path": "docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md",
+      "sha256": "d24dbad460d8725c1e7205a4f61512fbcfa753bb7fe8ca94ae2710cc66e841c5"
+    }
+  ],
+  "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+  "baseline_git_blobs": [
+    {
+      "path": "infrastructure/hyper-v/01_create_vswitches.ps1",
+      "blob": "e1892827dc78dfbcb91c8fc2fcf56e072d6d51ec",
+      "initial_worktree": "Tracked and unchanged at beginning of this SSH follow-up; prior user work in other files preserved"
+    },
+    {
+      "path": "infrastructure/hyper-v/02_configure_port_mirroring.ps1",
+      "blob": "199decbf5ba5f5032869aa97ce28730d83b3cbda",
+      "initial_worktree": "Tracked and unchanged at beginning of this SSH follow-up; prior user work in other files preserved"
+    },
+    {
+      "path": "infrastructure/hyper-v/03_provision_vms.ps1",
+      "blob": "17c703ee838345a04d8f6129c6949f1061116473",
+      "initial_worktree": "Tracked and unchanged at beginning of this SSH follow-up; prior user work in other files preserved"
+    },
+    {
+      "path": "infrastructure/hyper-v/04_configure_host_route.ps1",
+      "blob": "e45915b5d7b33c465e905a1be2ea0be3b0f84076",
+      "initial_worktree": "Tracked and unchanged at beginning of this SSH follow-up; prior user work in other files preserved"
+    },
+    {
+      "path": "infrastructure/hyper-v/deploy_all.ps1",
+      "blob": "b63901b1b244ed9c18bb5030e24d0b7427c68570",
+      "initial_worktree": "Tracked and unchanged at beginning of this SSH follow-up; prior user work in other files preserved"
+    }
+  ],
+  "runtime_gate_result": "BLOCKED",
+  "configuration_changes_performed": [],
+  "limitations": [
+    "Tests use synthetic inventories and mocked read/write cmdlets; no live Hyper-V provider mutations or preview executions",
+    "Configuration PASS is scoped to inspected host configuration, not OS/boot/firewall prerequisites or packet visibility",
+    "02 manual Phase 4-6 firewall/routing/connectivity evidence is documented but not automatically verified",
+    "01 stops and preserves newly created switches if a new management adapter has an unexpected or automatic IPv4 address; no blanket IP cleanup",
+    "03 Preview/WhatIf and deploy DryRun are design-only and do not observe runtime",
+    "Existing VM IDs/Saved state/disks/adapters are not repaired or restarted automatically; binding mismatch FAIL requires a separately controlled repair",
+    "Previously reported full 497-pass regression predates these source changes; this record is the new affected-area regression"
+  ]
+}

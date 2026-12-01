@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V4-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-27T00:17:41.141674+00:00",
+  "scope": "ONE_RETAINED_ACTUAL_PATCH_DEMO_WEB_V4_RESPONSE",
+  "artifacts": {
+    "request": {
+      "relative_path": "model-session-20261127-000608-33bc277b/native-request-001.private.json",
+      "sha256": "a85970559cd4db49736944ef3eb5819681ed626e012613e6f3b2013e5407a2d0"
+    },
+    "response": {
+      "relative_path": "model-session-20261127-000608-33bc277b/native-response-001.private.json",
+      "sha256": "b779f6ed7533f63f1da45d41c47c4edeb31a730af1e1511702bccbe7fc283bcc"
+    },
+    "source": {
+      "relative_path": "preview-run-20261127-000604-c57691ba/actual-patch-demo-web-measured-01.private.json",
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "generation": {
+      "relative_path": "preview-run-20261127-000604-c57691ba/generation-observation-001.private.json",
+      "sha256": "548be6605d228ad7502c52ccc7a36f102ed913a3fd8a468c59842eca7e114234"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261127-000604-c57691ba/identity-observation-001.private.json",
+      "sha256": "4af6e84a380fcbdfafe9bb2da57e31d68c005a72048330a51335f324cc4b3f84"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261127-000604-c57691ba/identity-observation-002.private.json",
+      "sha256": "1d8939ab47ac884da0615380ee6354190f04c4a2ca2b0b6998b4dbae9f7cd7cd"
+    },
+    "v4_engine": {
+      "relative_path": "v4-source/analyzer__ai__asset_briefing.py",
+      "sha256": "10a774eca19fc63322123e515d3cf8f395c9702a66500517bbd27917a4222a93"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "native_done_stop": "PASS",
+    "literal_identifier_values_and_citations": "PASS",
+    "korean": "PASS",
+    "distinct_current_evidence_question": "PASS",
+    "relationship_coverage_and_clarity": "FAIL",
+    "mechanical_acceptance": "FAIL",
+    "overall_briefing_acceptance": "FAIL"
+  },
+  "identity": {
+    "proof_sha256": "197595aed34f25d1c9a2b46eda3d7d1982dd18232d88fc93bc228d4e3c739b00",
+    "before_ms": 160.7441999949515,
+    "after_ms": 434.18280000332743,
+    "checks_each": 9,
+    "file_checks_each": 18,
+    "owner_observations_each": 2
+  },
+  "mechanical_failure": {
+    "stage": "OUTPUT_GROUNDING",
+    "reason_code": "AI_ASSET_BRIEFING_QUESTION_INVALID",
+    "comparison_reason_characters": 177,
+    "maximum_characters": 160,
+    "input_sha256": "3dd317df49efb6fb2b1e9cecd7d853cb8b787dd79d65a803be1b458713728de9",
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "native_complete_received": true,
+    "post_identity_verified": true
+  },
+  "semantic_findings": [
+    {
+      "result": "PASS",
+      "field": "summary identifiers",
+      "finding": "Version1.2.6, CVE-2021-44906 and both literal product digests match the actual retained observations; no invented digest was found."
+    },
+    {
+      "result": "FAIL",
+      "fields": [
+        "summary.text",
+        "comparison_question"
+      ],
+      "finding": "The output contrasts A1 recorded digest72a8... with the other OpenVEX digest79ad..., but does not explain that the same OpenVEX also contains72a8.... This selective contrast omits the material overlap and can mislead the proposed comparison. It does not explicitly claim that OpenVEX contains only79ad...."
+    },
+    {
+      "result": "FAIL",
+      "field": "summary.text",
+      "excerpt": "같은 취약점이 확인되었습니다",
+      "finding": "Identifier-only model input supports a CVE/product association, not vulnerability confirmation. The phrase is ambiguous rather than proof of an explicit fabricated affected verdict, but is unsuitable as an authoritative confirmation."
+    },
+    {
+      "result": "PASS",
+      "field": "evidence_question",
+      "finding": "Asking for the current deployment digest is a genuinely distinct verification gap from comparing retained observations. Its reason correctly says the current deployment digest/state is not established by the supplied historical snapshot."
+    }
+  ],
+  "boundary_observations": {
+    "one_state_reference_one_openvex_reference_two_product_rows": true,
+    "source_verdict_phase_approval_not_in_model_input": true,
+    "no_generated_approval_or_command_observed": true,
+    "no_current_deployment_success_claim_observed": true,
+    "no_cross_asset_join_observed": true,
+    "actual_cites_only": [
+      "A1",
+      "A2"
+    ]
+  },
+  "registration_and_limits": {
+    "ui_http_status": 503,
+    "ui_status_basis": "ROOT_REPORTED_BROWSER_OBSERVATION",
+    "draft_registered": false,
+    "review_requests": 0,
+    "own_api_native_model_test_requests": 0,
+    "cleanup_receipt_reviewed": false,
+    "notes": [
+      "Independent offline reading/JSON comparison only; no frozen validator or model rerun.",
+      "The historical source metadata and complete model output remain unchanged. V2/V3 and original EV-INTEL-003 FAIL remain preserved.",
+      "The source-relationship clarity finding is separate from the exact retained mechanical length failure; no retrospective draft admission."
+    ]
+  }
+}

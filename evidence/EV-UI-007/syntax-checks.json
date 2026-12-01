@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-11-27T02:40:01.617630+00:00",
+  "scope": "ACTUAL_EXEC_TOOL_EXIT_RESULTS_WITH_EMPTY_STDOUT_NOT_INVENTED_COMMAND_OUTPUT",
+  "checks": [
+    {
+      "command": "node --check dashboard/static/console.js",
+      "exit_code": 0,
+      "stdout": "",
+      "evidence_basis": "EXEC_TOOL_RETURN_console-syntax-04"
+    },
+    {
+      "command": "node --check dashboard/static/workspace.js",
+      "exit_code": 0,
+      "stdout": "",
+      "evidence_basis": "EXEC_TOOL_RETURN_workspace-syntax-03"
+    }
+  ],
+  "note": "PowerShell Tee produced no text file when successful Node emitted no output; original tool exit0 is the evidence."
+}

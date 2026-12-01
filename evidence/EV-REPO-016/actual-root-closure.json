@@ -1,0 +1,86 @@
+{
+  "result": "PASS",
+  "scope": "READ_ONLY_LOCAL_ARCHIVE_ARTIFACT_CLOSURE_ONLY",
+  "at_utc": "2026-11-25T00:59:52.003817+00:00",
+  "retained_records": [
+    {
+      "path": "records/r-000001.raw",
+      "bytes": 1301,
+      "sha256": "3d13a5d8d18a28ff0b54b30773557293fb9a599186cbf4a8d2a341e1fd94f0dc",
+      "observation_id": "measured-20261125-03:000001"
+    },
+    {
+      "path": "records/r-000003.raw",
+      "bytes": 1301,
+      "sha256": "3d13a5d8d18a28ff0b54b30773557293fb9a599186cbf4a8d2a341e1fd94f0dc",
+      "observation_id": "measured-20261125-03:000003"
+    },
+    {
+      "path": "records/r-000002.raw",
+      "bytes": 3435,
+      "sha256": "c929024e639cac8c2b1fdd67ba3c7b480a1ebbcbac40fae752c65c9654424bb3",
+      "observation_id": "measured-20261125-03:000002"
+    }
+  ],
+  "manifest_sha256": "66a5fe7ae105315e37c6ab9de7e6cd42c78952110e3a484a7b43d51c2f01a3b9",
+  "seal_sha256": "4889c5bbc7ea7a65b0f7532055a77a0eef3f0d51e0a0dc94bf293d6427fd0c06",
+  "acl_counts": [
+    {
+      "result": "PASS",
+      "action": "inspect",
+      "kind": "directory",
+      "count": 332
+    },
+    {
+      "result": "FAIL",
+      "action": null,
+      "kind": null,
+      "count": 2
+    },
+    {
+      "result": "PASS",
+      "action": "prepare-owned-empty-directory",
+      "kind": "directory",
+      "count": 2
+    },
+    {
+      "result": "PASS",
+      "action": "inspect",
+      "kind": "file",
+      "count": 52
+    }
+  ],
+  "initial_empty_directory_acl_rejections": 2,
+  "empty_directory_acl_preparations_before_payload": 2,
+  "policy_counts": {
+    "STORE": 3,
+    "RESOLVE": 6,
+    "RELEASE": 6,
+    "EXPORT_METADATA": 6
+  },
+  "source_and_preserved_evidence_pins": {
+    "analyzer/evidence.py": "12bebc38a571fabeab444c15f4aa94c49e24c05140b9d2e120e7c78cdb2444e3",
+    "analyzer/parsers/raw_json.py": "3e4ae98877fbee4c63653fb954a23d9a6a7b6a82299edd72ea5aef94c703ade0",
+    "evidence/EV-E2E-005/sql-eve.ndjson": "3d13a5d8d18a28ff0b54b30773557293fb9a599186cbf4a8d2a341e1fd94f0dc",
+    "evidence/EV-E2E-005/sql-manager.ndjson": "c929024e639cac8c2b1fdd67ba3c7b480a1ebbcbac40fae752c65c9654424bb3",
+    "evidence/runtime-gates.json": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+    "analyzer/raw_archive.py": "968cbaa2a6ad7ceb8f924e27508390bea3de30089fbe6443c03e98c70fc5b4f9",
+    "tests/test_raw_archive.py": "50a8ea85b52908a74ecd3c8d6ffe63ea2e7dfd0165fef71c2e4f93ca8283e843",
+    "evidence/EV-E2E-005/artifact-manifest.json": "a47419fc413c73dfb49fc9c22c8d620fb7a80712877eda6c908aa0bf8a034fd2",
+    "evidence/EV-REPO-015/artifact-manifest.json": "6bc7a00561d3ea3ab48f7d35afdb6ba9e3f1978aaee7090255d8920f22ac39ab"
+  },
+  "historical_eve_readded_for_multimap_test_not_new_native_event": true,
+  "new_guest_native_or_backend_calls": 0,
+  "global_gate_changes": false,
+  "own_helper_closure": {
+    "pid": 25332,
+    "executable": "C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+    "script_sha256": "f965d680eb77459cad8213a37bda433e8285b4b3acbb2e95f11976aa66b93c27",
+    "started_at_utc": "2026-11-25T00:58:25.658991+00:00",
+    "closed": true,
+    "errors": [],
+    "exit_code": 0
+  },
+  "git_branch": "main",
+  "git_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d"
+}

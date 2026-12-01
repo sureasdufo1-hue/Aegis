@@ -1,0 +1,274 @@
+{
+  "kind": "SYNTHETIC_LOCAL_FS_METADATA_DIAGNOSTIC",
+  "scope": "One NEW temp file with deliberate25ms creation/write separation; not ACL/security/production archive verification",
+  "input_provenance": "SYNTHETIC",
+  "execution_provenance": "RUNTIME_LOCAL_PYTHON",
+  "path": "runtime\\raw-preservation-2026-11-25\\pytest-archive-metadata-02\\synthetic-delayed-record.raw",
+  "deliberate_delay_seconds": 0.025,
+  "payload_bytes": 40,
+  "payload_sha256": "7d8e53fbe20ee30f59c70c045a09c0d9138f604fd054048c4f22430efebb3d05",
+  "exact_after_read": true,
+  "observations": [
+    {
+      "phase": "new-empty-before-delay",
+      "observed_at_utc": "2026-11-25T00:47:46.045932+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 0,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666045501400,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 0,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666045501400,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": []
+    },
+    {
+      "phase": "new-empty-after-25ms-delay",
+      "observed_at_utc": "2026-11-25T00:47:46.071782+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 0,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666045501400,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 0,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666045501400,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": []
+    },
+    {
+      "phase": "after-buffered-write-before-flush",
+      "observed_at_utc": "2026-11-25T00:47:46.071862+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 0,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666045501400,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 0,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666045501400,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": []
+    },
+    {
+      "phase": "after-flush-before-fsync",
+      "observed_at_utc": "2026-11-25T00:47:46.072068+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666071457500,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": [
+        "ctime_ns"
+      ]
+    },
+    {
+      "phase": "after-fsync-still-open",
+      "observed_at_utc": "2026-11-25T00:47:46.085264+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666071457500,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": [
+        "ctime_ns"
+      ]
+    },
+    {
+      "phase": "second-immediate-open-observation",
+      "observed_at_utc": "2026-11-25T00:47:46.085319+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666071457500,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": [
+        "ctime_ns"
+      ]
+    },
+    {
+      "phase": "after-writer-close",
+      "observed_at_utc": "2026-11-25T00:47:46.085576+00:00",
+      "fd": null,
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": []
+    },
+    {
+      "phase": "reopened-before-read",
+      "observed_at_utc": "2026-11-25T00:47:46.086596+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666071457500,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": [
+        "ctime_ns"
+      ]
+    },
+    {
+      "phase": "reopened-after-read",
+      "observed_at_utc": "2026-11-25T00:47:46.086669+00:00",
+      "fd": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666071457500,
+        "link_count": 1
+      },
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": [
+        "ctime_ns"
+      ]
+    },
+    {
+      "phase": "after-reader-close",
+      "observed_at_utc": "2026-11-25T00:47:46.086728+00:00",
+      "fd": null,
+      "path_lstat": {
+        "device": 4387344920994296302,
+        "inode": 11540474047497415,
+        "byte_length": 40,
+        "uid": 0,
+        "gid": 0,
+        "mode": 438,
+        "mtime_ns": 1795567666071457500,
+        "ctime_ns": 1795567666045501400,
+        "link_count": 1
+      },
+      "differing_keys": []
+    }
+  ],
+  "product_sources_modified": false
+}

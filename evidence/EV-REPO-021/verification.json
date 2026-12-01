@@ -1,0 +1,102 @@
+{
+  "recorded_at": "2026-11-25T10:34:56.306208+00:00",
+  "global_gates": "BLOCKED",
+  "canonical_ledger_unchanged": {
+    "path": "evidence/runtime-gates.json",
+    "bytes": 54325,
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "architecture_network_version_change": false,
+  "new_lab_test_traffic_generated": 0,
+  "current_console_admissions_modified": false,
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_stage_commit_push": false
+  },
+  "evidence_id": "EV-REPO-021",
+  "result": "PASS",
+  "scope": "LOCAL_SOURCE_ADMISSION_AND_EXISTING_CONSOLE_REGRESSION_ONLY",
+  "final_tests": {
+    "tests": 286,
+    "passed": 286,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "junit_seconds": "10.132",
+    "console_seconds": "10.23",
+    "started_at": "2026-11-25T19:28:19.079272+09:00",
+    "fixture_provenance": "SYNTHETIC_UNIT_HTTP_AND_DOM_HARNESS_NOT_ACTUAL_SOURCE_PROOF"
+  },
+  "intermediate_cohorts_not_added": [
+    57,
+    62,
+    224
+  ],
+  "source_commitments": [
+    {
+      "path": "dashboard/source_admission.py",
+      "bytes": 19209,
+      "sha256": "0a38d706aed2da56827759b873310feab0b41185de57a5dcf6e83c9e30e6b360"
+    },
+    {
+      "path": "tests/test_source_admission.py",
+      "bytes": 16067,
+      "sha256": "94ce91e21e18a7b0688ac7902f7b404015dae84a2fa62c4608beb94ec931e51e"
+    },
+    {
+      "path": "dashboard/console_live.py",
+      "bytes": 24838,
+      "sha256": "5a69f958dc0c4c992166b5fea940aa7e09f6410fe281d84c69aa5e0fd8ad9aa5"
+    },
+    {
+      "path": "dashboard/wazuh_reader_profile.py",
+      "bytes": 20231,
+      "sha256": "edf6656b64cefe413ed72d596e03f1163a67fb8d6dd8d7175687a2f5b46a111f"
+    },
+    {
+      "path": "dashboard/pcap_carver.py",
+      "bytes": 21849,
+      "sha256": "93aa68d9dfe06b04546407acde1f259f946ad21d65ca75c5e22d3f6b8acb492a"
+    },
+    {
+      "path": "analyzer/evidence.py",
+      "bytes": 4567,
+      "sha256": "12bebc38a571fabeab444c15f4aa94c49e24c05140b9d2e120e7c78cdb2444e3"
+    },
+    {
+      "path": "analyzer/ingestion.py",
+      "bytes": 9087,
+      "sha256": "7722af5fe526cbadfb0b8d600f750e31a9244dd291c52ba98f9f324737fae28a"
+    }
+  ],
+  "test_commitments": [
+    {
+      "path": "runtime/source-admission-2026-11-25/pytest-01.xml",
+      "bytes": 43221,
+      "sha256": "6ff17f10b81a1e40e56c5d707db2656e3fde5872dcfcb7a4d0598d9ca7e634ab"
+    },
+    {
+      "path": "runtime/source-admission-2026-11-25/pytest-01.log",
+      "bytes": 852,
+      "sha256": "f749eb2c363c6557c05c1b04e640d113538d6e1898c6b478d030ac5e9355fda9"
+    },
+    {
+      "path": "runtime/source-admission-review-2026-11-25/pytest-01.xml",
+      "bytes": 8961,
+      "sha256": "3b95a7b007fbd3512b3558958cec051f49c1a5c1c5d0d9c50fe62c0a5ee3e6bf"
+    },
+    {
+      "path": "runtime/source-admission-review-2026-11-25/pytest-02.xml",
+      "bytes": 9810,
+      "sha256": "4750183ba494faad12068f882663a6c8b35052bad230215a705a54bbad185301"
+    }
+  ],
+  "ruff": {
+    "result": "BLOCKED",
+    "reason": "VENV_RUFF_MODULE_NOT_INSTALLED",
+    "dependency_installed": false
+  },
+  "independent_review": "READONLY_CODE_AND_ACTUAL_ARTIFACT_REVIEW; not upstream source authentication"
+}

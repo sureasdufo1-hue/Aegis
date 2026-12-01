@@ -1,0 +1,126 @@
+{
+  "ExecMainStartTimestampMonotonic": "56080935307",
+  "Job_raw": "",
+  "NRestarts": "0",
+  "acquisition_sha256": "987cf5987040f0e121affa208383c56b489470c02a83b4059db6964e0dcdb3ff",
+  "ens38_l3": [],
+  "global_gates": "BLOCKED",
+  "limitations": [
+    "no final unit/proc remeasurement after discovery",
+    "lock availability not measured",
+    "ONLINE acquisition cannot replace later VALIDATION preimage",
+    "large guest source bodies not exported or restored",
+    "backup is not actual production restore proof"
+  ],
+  "observed_at": "2026-11-25T19:13:44.618820+00:00",
+  "pid": 48708,
+  "prior_review": {
+    "cause": "ROOT_INLINE_REVIEW_ASSUMED_JOB_ZERO_INSTEAD_OF_DOCUMENTED_EMPTY_NO_JOB",
+    "result": "FAIL"
+  },
+  "private_body_export": false,
+  "private_guest_backup_files": 2,
+  "production_writes": 0,
+  "raw_body_public_export": false,
+  "raw_stdout_sha256": "cab05a5a1709b4e221986c4bdca8870cd564e6108b665d5060755efea43d0048",
+  "resources": {
+    "guest": [
+      {
+        "at_utc": "2026-11-25T19:13:44.311904+00:00",
+        "guest_disk_free_bytes": 4714729472,
+        "memory_kib": {
+          "MemAvailable": 2269348,
+          "MemTotal": 3960836,
+          "SwapFree": 0,
+          "SwapTotal": 0
+        },
+        "pressure_memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1194699\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=883192\n"
+      },
+      {
+        "at_utc": "2026-11-25T19:13:44.612370+00:00",
+        "guest_disk_free_bytes": 4714717184,
+        "memory_kib": {
+          "MemAvailable": 2269348,
+          "MemTotal": 3960836,
+          "SwapFree": 0,
+          "SwapTotal": 0
+        },
+        "pressure_memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1194699\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=883192\n"
+      }
+    ],
+    "host_C_free_bytes": 52569255936,
+    "host_memory_free_kib": 12229232
+  },
+  "result": "PASS",
+  "runtime_admission": "BLOCKED",
+  "scope": "ACTUAL_READONLY_SENSOR_RAW_BINDING_AND_PRIVATE_RECOVERY_COPY_ONLY",
+  "separate_repo_backup_files": 1,
+  "service_controls": 0,
+  "source6_support2_old_auth_pins": "PASS",
+  "source9": [
+    {
+      "bytes": 3327,
+      "path": "/etc/suricata/classification.config",
+      "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    {
+      "bytes": 1701,
+      "path": "/etc/suricata/reference.config",
+      "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    },
+    {
+      "bytes": 741,
+      "path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    {
+      "bytes": 2998,
+      "path": "/etc/suricata/rules/9010-web-validation.rules",
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "bytes": 374,
+      "path": "/etc/suricata/rules/9020-auth-validation.rules",
+      "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+    },
+    {
+      "bytes": 698,
+      "path": "/etc/suricata/rules/9039-lab-validation.rules",
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "bytes": 11458,
+      "path": "/etc/suricata/suricata.yaml",
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    {
+      "bytes": 11935312,
+      "path": "/usr/bin/suricata",
+      "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    {
+      "bytes": 45352269,
+      "path": "/var/lib/suricata/rules/suricata.rules",
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    }
+  ],
+  "source_paths": 12,
+  "ssh_closed": true,
+  "start_ticks": 5608092,
+  "test_traffic": 0,
+  "uid_four": [
+    110,
+    110,
+    110,
+    110
+  ],
+  "web_guard": {
+    "armed": false,
+    "controller_sha256": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+    "current": "online",
+    "generation": 15,
+    "phase": "finalized",
+    "result": "PASS",
+    "state_sha256": "d7badcbdae3bc5f4d60339e2436696fcfa6f3b35e89ea706f482330c430892d9"
+  }
+}

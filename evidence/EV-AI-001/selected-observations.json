@@ -1,0 +1,255 @@
+{
+  "evidence_id": "EV-AI-001",
+  "recorded_at_utc": "2026-11-26T05:04:38.764238+00:00",
+  "overall_result": "BLOCKED",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "scope": "NATIVE_MODEL_IDENTITY_GENERATION_AND_SEMANTIC_REJECTION",
+  "authority": "USER_APPROVED_ADR019_C_AND_SEPARATE_EXTRA_WEB1_DIAGNOSTIC1_SELECTION",
+  "runtime_identity": {
+    "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+    "server_version": "0.33.3",
+    "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "server_pid": 13208,
+    "server_start_utc": "2026-11-26T04:50:17.6329130Z",
+    "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+    "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "adr_id": "ADR-019",
+    "model_identity_verified": true,
+    "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+    "proof_sha256": "e929f810cb06c8483c392f272311f96973d51ef923b3644ed0a1de004391704c",
+    "observed_utc": "2026-11-26T04:50:37.996591+00:00"
+  },
+  "artifact_full_hash_result": "PASS",
+  "artifact_full_hash_record": "runtime/model-integration-2026-11-26/native-file-pin-results-03.private.json",
+  "attempts": [
+    {
+      "run": "01",
+      "result": "BLOCKED",
+      "generation_requests": 0,
+      "reason": "WINDOWS_NAMED_FD_STAT_PROJECTION_DIFFERENCE_BEFORE_SERVER_START"
+    },
+    {
+      "run": "02",
+      "result": "FAIL",
+      "generation_requests": 1,
+      "case": "web-sql-20261125",
+      "reason": "NO_COMPLETE_JSON_WITHIN_180_SECONDS",
+      "dispatch_failure_observation": {
+        "generate_request_dispatched": true,
+        "generate_response_received": false,
+        "model_executed": null,
+        "execution_outcome": "UNKNOWN",
+        "fallback_used": false,
+        "post_request_identity_rechecked": true
+      }
+    },
+    {
+      "run": "03",
+      "generation_result": "PASS",
+      "generation_requests": 2,
+      "per_request_timeout_seconds": 300,
+      "cache_reused_without_pull": true,
+      "semantic_review_result": "FAIL"
+    }
+  ],
+  "total_generation_requests": 3,
+  "automatic_retries": 0,
+  "automatic_fallbacks": 0,
+  "cases": [
+    {
+      "case_id": "web-sql-20261125",
+      "source_origin": "HISTORICAL_MEASURED",
+      "native_http_status": 200,
+      "native_done": true,
+      "native_done_reason": "stop",
+      "input_sha256": "fdee920ffe4cbe64c8dbdb7e134da1224a3bd13ec65f54b62d4f7e19c51cd562",
+      "input_sha256_scope": "CANONICAL_PROVIDER_ARGUMENTS_NOT_HTTP_WIRE_PAYLOAD",
+      "prompt_version": "analysis-only-v3-compact",
+      "prompt_tokens": 1933,
+      "generated_tokens": 508,
+      "provider_latency_ms": 171042.72979998495,
+      "native_generation_result": "PASS",
+      "native_generation_scope": "LOCKED_NATIVE_GENERATION_AND_SEPARATE_API_DRAFT_ONLY_NOT_SEMANTIC_REVIEW_OR_RELEASE",
+      "semantic_review_result": "FAIL",
+      "semantic_findings": [
+        "INTENTIONAL_MARKER_MISDESCRIBED_AS_FALSE_POSITIVE",
+        "UNVERIFIED_T1190_MAPPING"
+      ],
+      "semantic_reviewer": "Codex evidence comparison; not human adoption",
+      "adopted": false,
+      "original_case_verdict_preserved": "BENIGN",
+      "classification_verdict_preserved": null,
+      "actions_created": 0,
+      "tools_executed": 0,
+      "approval_requests": [],
+      "native_record_review_status": "NOT_REVIEWED",
+      "generated_language_observation": "Chinese prose; Korean was not required in executed prompt",
+      "summary_null": true,
+      "raw_response_scope": "DECODED_NATIVE_API_RESPONSE_NOT_WIRE_BYTES"
+    },
+    {
+      "case_id": "diagnostic-20261124",
+      "source_origin": "HISTORICAL_MEASURED",
+      "native_http_status": 200,
+      "native_done": true,
+      "native_done_reason": "stop",
+      "input_sha256": "46fe1f7e6aaa2bb1142cbd8c8f2f378b7fb42c08dd0b6fe62b12cc3fdf1b14b9",
+      "input_sha256_scope": "CANONICAL_PROVIDER_ARGUMENTS_NOT_HTTP_WIRE_PAYLOAD",
+      "prompt_version": "analysis-only-v3-compact",
+      "prompt_tokens": 1973,
+      "generated_tokens": 459,
+      "provider_latency_ms": 174463.43080000952,
+      "native_generation_result": "PASS",
+      "native_generation_scope": "LOCKED_NATIVE_GENERATION_AND_SEPARATE_API_DRAFT_ONLY_NOT_SEMANTIC_REVIEW_OR_RELEASE",
+      "semantic_review_result": "FAIL",
+      "semantic_findings": [
+        "ANALYST_FALSE_POSITIVE_VERDICT_MISATTRIBUTED_TO_WAZUH",
+        "PCAP_CONTENT_SAFETY_WITHOUT_CONTENT_INPUT",
+        "UNSUPPORTED_T1046_AND_LOW_CONFIDENCE"
+      ],
+      "semantic_reviewer": "Codex evidence comparison; not human adoption",
+      "adopted": false,
+      "original_case_verdict_preserved": "BENIGN",
+      "classification_verdict_preserved": "FALSE_POSITIVE",
+      "actions_created": 0,
+      "tools_executed": 0,
+      "approval_requests": [],
+      "native_record_review_status": "NOT_REVIEWED",
+      "generated_language_observation": "Chinese prose; Korean was not required in executed prompt",
+      "summary_null": true,
+      "raw_response_scope": "DECODED_NATIVE_API_RESPONSE_NOT_WIRE_BYTES"
+    }
+  ],
+  "software_tests": [
+    {
+      "artifact": "model-integration-tests-01.private.xml",
+      "tests": 452,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 12.527,
+      "scope": "SOFTWARE_FIXTURE_REGRESSION_NOT_NATIVE_MODEL_QUALITY"
+    },
+    {
+      "artifact": "activation-affected-tests-02.private.xml",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.644,
+      "scope": "SOFTWARE_FIXTURE_REGRESSION_NOT_NATIVE_MODEL_QUALITY"
+    },
+    {
+      "artifact": "noprune-affected-test-03.private.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.722,
+      "scope": "SOFTWARE_FIXTURE_REGRESSION_NOT_NATIVE_MODEL_QUALITY"
+    },
+    {
+      "artifact": "windows-projection-tests-04.private.xml",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.449,
+      "scope": "SOFTWARE_FIXTURE_REGRESSION_NOT_NATIVE_MODEL_QUALITY"
+    },
+    {
+      "artifact": "compact-affected-tests-05.private.xml",
+      "tests": 85,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.983,
+      "scope": "SOFTWARE_FIXTURE_REGRESSION_NOT_NATIVE_MODEL_QUALITY"
+    },
+    {
+      "artifact": "mapping-affected-tests-06.private.xml",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.721,
+      "scope": "SOFTWARE_FIXTURE_REGRESSION_NOT_NATIVE_MODEL_QUALITY"
+    },
+    {
+      "artifact": "cache-mapping-tests-07.private.xml",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.84,
+      "scope": "SOFTWARE_FIXTURE_REGRESSION_NOT_NATIVE_MODEL_QUALITY"
+    }
+  ],
+  "software_tests_overlap": "DO_NOT_SUM",
+  "final_guard": {
+    "scope": "TWO_RETAINED_CASES_REJECT_UNVERIFIED_ATTACK_MAPPING_IN_NEW_AND_CACHED_DRAFTS",
+    "software_result": "PASS",
+    "native_rerun_result": "BLOCKED",
+    "native_rerun_requests": 0,
+    "native03_used_pre_guard_snapshot": true,
+    "does_not_claim_full_free_text_semantic_validation": true
+  },
+  "cleanup": {
+    "owned_pid": 13208,
+    "retained_handle_exit_code": 1,
+    "observed_at_utc": "2026-11-26T04:57:18.7190521Z",
+    "listener_count": 0,
+    "owned_pid_count": 0,
+    "preexisting_unowned_processes_preserved": [
+      22500
+    ],
+    "cache_preserved": true,
+    "old_cache_manifest_comparison": [
+      {
+        "tag": "4b",
+        "before_manifest_sha256": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+        "after_manifest_sha256": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+        "manifest_equal": true,
+        "old_weight_rehash_performed": false
+      },
+      {
+        "tag": "9b",
+        "before_manifest_sha256": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+        "after_manifest_sha256": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+        "manifest_equal": true,
+        "old_weight_rehash_performed": false
+      }
+    ]
+  },
+  "lint": {
+    "core_source_result": "PASS",
+    "related_six_tests_result": "PASS",
+    "app_baseline": {
+      "baseline_count": 11,
+      "current_count": 11,
+      "same_code_messages": true,
+      "scope": "DEFAULT_RUFF_APP_BASELINE_COMPARISON_NOT_WHOLE_LINT_PASS"
+    },
+    "initial_failed_invocations_preserved": true
+  },
+  "runtime_gate_ledger": {
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+    "minimum_pass": 9,
+    "blocked": 5,
+    "changed": false
+  },
+  "model_artifact_downloads": 1,
+  "additional_model_downloads_after_retry_approval": 0,
+  "vm_network_ids_siem_changes": 0,
+  "permanent_dashboard_deployment": false,
+  "browser_acceptance": "BLOCKED",
+  "knowledge_promotions": 0,
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "stage_commit_push_this_segment": false
+  },
+  "raw_outputs_in_git": false
+}

@@ -1,0 +1,179 @@
+{
+  "result": "PASS",
+  "scope": "NEW_TWO_LAB_HEADS_SELECTED_SID_0_1_PAIRED_PCAP_ONE_EXACT_WAZUH_DOCUMENT_AND_ONE_NATIVE_MANAGER_FIDELITY_COMPARISON",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "execution": {
+    "path": "runtime/fresh-web-chain-2026-11-25-r02/driver-execution-01.private.json",
+    "bytes": 23104,
+    "sha256": "760e88b9bf2fefb32539a7dbb628ab49d412681557f56661cd061821262855c3"
+  },
+  "reviewed_plan": {
+    "path": "runtime/fresh-web-chain-2026-11-25-r02/driver-plan-01.private.json",
+    "bytes": 6340,
+    "sha256": "2d80266560b82ad96b5b34698b117e3523fc4d03ed9a766ba14f9850ddb90a54"
+  },
+  "independent_capture_review": {
+    "path": "runtime/fresh-web-chain-2026-11-25-r02/independent-review-01.private.json",
+    "bytes": 25794,
+    "sha256": "09bc7c64d6f93c46217f252132b464c84852bd246527670cb9543c3407b7b881"
+  },
+  "wazuh_join": {
+    "path": "runtime/fresh-web-chain-2026-11-25-r02/privatejoin01/join-receipt.private.json",
+    "bytes": 5383,
+    "sha256": "be5832eb794d0f770b99fc4b55a82d8af99c7ed952629e6e0345bd664aaaa5bf"
+  },
+  "source_manifest": {
+    "byte_length": 934,
+    "relative_path": "runtime/fresh-web-chain-2026-11-25-r02/privatejoin01/actual-source-manifest.private.json",
+    "sha256": "09e8d87e8e65c512256334d402f15db0cbb62cd60f1b131f4c651619dc2f840c"
+  },
+  "source_received_at": "2026-11-25T12:53:22.053727+00:00",
+  "metadata_received_at": "2026-11-25T12:57:43.352892+00:00",
+  "source_detail": {
+    "admission_observed_at": "2026-11-25T12:57:43.358943Z",
+    "captures": {
+      "sensor_pcap": {
+        "bytes": 1203,
+        "matched_record_ordinal": 8,
+        "matched_record_timestamp": "2026-11-25T12:53:14.710455Z",
+        "records": 10,
+        "sha256": "39e495cf914d63c463826fa447673469bc56d870daa80075b949315a22c15c10"
+      },
+      "victim_pcap": {
+        "bytes": 600,
+        "matched_record_ordinal": 4,
+        "matched_record_timestamp": "2026-11-25T12:53:14.974364Z",
+        "records": 5,
+        "sha256": "bd717fe41a33a6f1414c0caaacb3df2ca45d3d1b7a72468f887b98cc59d402de"
+      }
+    },
+    "ecs_event_original_storage": "NOT VERIFIED",
+    "evidence_id": "EV-E2E-006",
+    "evidence_manifest_sha256": "09e8d87e8e65c512256334d402f15db0cbb62cd60f1b131f4c651619dc2f840c",
+    "global_gates": "BLOCKED",
+    "ingest_mode": "ONLINE",
+    "investigation_available": false,
+    "manager_original_utf8_equal": "NOT VERIFIED",
+    "online_freshness_basis": "SOURCE_RECEIVER_OBSERVATION_ONLY_NOT_NTP_OR_QUERY_TIME",
+    "original_hash_scope": "INPUT_RECORD_BYTES_INCLUDING_FRAMING",
+    "original_record_bytes": 1300,
+    "original_retained_artifact_integrity": "PASS",
+    "packet": {
+      "bytes": 66,
+      "payload_bytes": 0,
+      "scope": "MATCHED_ALERT_PACKET_MAY_BE_ACK_NOT_COMPLETE_REQUEST",
+      "sha256": "ef0e5048a30959fd8c450b19ec27cae0779d0a26d0f6a57378e9f8e0a8256ca2",
+      "tcp_flags": 16
+    },
+    "raw_event_ref": "sha256:b92b2d069556b618ebb01c5baee57bbc0d7ccec3789b93383aed894b5a0fa804",
+    "rule": {
+      "rev": 3,
+      "sid": 9010001,
+      "signature": "SOC-ATTACK: Web SQL Injection - UNION SELECT Pattern Attempt"
+    },
+    "runtime_verified": false,
+    "same_event_metadata_join": "PASS",
+    "siem": {
+      "document_id": "L2LEEqIBdv-_rbnYkCyK",
+      "index": "wazuh-alerts-4.x-2026.11.25",
+      "manager_alert_id": "1795611195.462603",
+      "manager_timestamp": "2026-11-25T12:53:15.181+0000"
+    },
+    "source": {
+      "dst_ip": "10.77.30.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "src_ip": "10.77.20.20",
+      "src_port": 45130
+    },
+    "source_received_at": "2026-11-25T12:53:22.053727Z",
+    "source_review_basis": "EXTERNAL_CALLER_PIN_AND_EXPLICIT_ACTUAL_SOURCE_REVIEW_REQUIRED",
+    "source_timestamp": "2026-11-25T12:53:14.710455Z",
+    "verdict": "UNRESOLVED",
+    "visibility": {
+      "clock_synchronization": "NOT VERIFIED",
+      "sensor_request_frame_count": 5,
+      "victim_request_frame_count": 5,
+      "victim_request_frames_visible": "PASS"
+    }
+  },
+  "manager_measurement": {
+    "receipt": {
+      "path": "runtime/fresh-web-chain-2026-11-25-r02/manager-exact-sql-native-02/result.json",
+      "bytes": 18991,
+      "sha256": "381d81a3815664d8b2a1ddfb9fddab7e8a20c39628b07bf894f44cb72f053a1e"
+    },
+    "native_id": "1795611195.462603",
+    "container_identity_unchanged": true,
+    "selected_count": 1,
+    "source": {
+      "device": 2096,
+      "gid": 999,
+      "inode": 2169627,
+      "link_count": 2,
+      "mode": 416,
+      "uid": 999
+    },
+    "selected_offset_start": 770750,
+    "selected_offset_end": 774178,
+    "comparison": {
+      "decimal_semantic_equal": true,
+      "decimal_semantic_result": "PASS",
+      "eve_body_bytes": 1299,
+      "eve_body_sha256": "3ef9373708f0bb158342712cbbd8976ddd3ae3e6e914dcaee84ff5caeadd034b",
+      "eve_flow_id_exact_numeric": "785739221916646",
+      "eve_line_bytes": 1300,
+      "eve_line_sha256": "b92b2d069556b618ebb01c5baee57bbc0d7ccec3789b93383aed894b5a0fa804",
+      "event_original_store_acceptance": "BLOCKED",
+      "flow_id_exact_numeric_equal": true,
+      "framing_removed": "EXACTLY_ONE_FINAL_LF",
+      "manager_full_log_flow_id_exact_numeric": "785739221916646",
+      "manager_full_log_utf8_bytes": 1299,
+      "manager_full_log_utf8_sha256": "3ef9373708f0bb158342712cbbd8976ddd3ae3e6e914dcaee84ff5caeadd034b",
+      "manager_id": "1795611195.462603",
+      "manager_raw_line_bytes": 3428,
+      "manager_raw_line_sha256": "ab617a95cd2744014a2642a7063b78422b7295a4d999800f866f18bc7cde779a",
+      "raw_utf8_equal": true,
+      "raw_utf8_result": "PASS",
+      "semantic_difference_paths": [],
+      "semantic_differences_capped_at": 64
+    }
+  },
+  "normal": {
+    "target_sid": 9010001,
+    "rev": 3,
+    "source_port": 45120,
+    "observed_target_alerts": 0,
+    "scope": "BOUNDED_NEW_EVE_APPEND_FOR_THIS_NORMAL_TUPLE_ONLY"
+  },
+  "sql": {
+    "target_sid": 9010001,
+    "rev": 3,
+    "source_port": 45130,
+    "observed_target_alerts": 1,
+    "flow_id": "785739221916646",
+    "index": "wazuh-alerts-4.x-2026.11.25",
+    "document_id": "L2LEEqIBdv-_rbnYkCyK"
+  },
+  "restoration": {
+    "mode": "online",
+    "generation": 15,
+    "gateway_sensor_finalized_unarmed": true,
+    "four_https_http_200_tls_verify_0": true,
+    "ssh_clients_closed": true
+  },
+  "history": {
+    "first_driver_attempt": "BLOCKED_READONLY_HOSTNAME_MAPPING;0_MODE_CHANGES_0_HEADS",
+    "first_manager_read": "BLOCKED_NUMERIC_SHELL_ARGUMENT_ID_LOSS;NO_CHANGES",
+    "prior_EV_E2E_005_manager_original_utf8": "FAIL_PRESERVED"
+  },
+  "not_accepted": {
+    "all_event_original_fidelity": "BLOCKED",
+    "ecs_event_original_storage": "BLOCKED",
+    "native_wazuh_dashboard_new_document_gui": "BLOCKED",
+    "new_full_investigation": "BLOCKED",
+    "new_snort_pcap_validation": "NOT VERIFIED",
+    "siem_e2e_release": "BLOCKED"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "evidence_id": "EV-HOST-009",
+  "schema_version": 1,
+  "recorded_at": "2026-11-23T22:30:01.051395+09:00",
+  "scope": "Direct official Windows Computer Use attempt for the reviewed VMnet10 native Apply unit",
+  "result": "BLOCKED",
+  "actual_apply": "NOT_EXECUTED",
+  "input_effect_result": "BLOCKED",
+  "data_provenance": {
+    "user_instruction": "USER_AUTHORIZATION_INTERPRETED_FROM_CONTEXT",
+    "ui": "RUNTIME_GUI",
+    "host_comparison": "RUNTIME_READONLY_SNAPSHOTS"
+  },
+  "authority": {
+    "statement": "다음 작업을 진행한다. 사용자의 지시를 기다리지 말고, 컴퓨터 유즈 스킬을 사용해서 네가 직접 작업을 진행해",
+    "context": "Response after the concrete Native Apply/shared-service reconnection/undo review was presented",
+    "interpretation": "Proceed with that reviewed single VMnet10 host-attachment unit using Computer Use, including its disclosed possible internal shared-service reconnection and same-scope native undo. Do not repeat the permission question.",
+    "interpretation_not_verbatim": "The latest message does not repeat NAT/DHCP names; authorization is interpreted from the immediately preceding concrete proposal and the instruction to proceed.",
+    "excluded": [
+      "Other VMnet setting edits",
+      "Explicit shared-service restart workaround",
+      "UAC/security changes",
+      "Approved architecture changes",
+      "VM/virtual disk deletion or startup"
+    ],
+    "historical_authority": "EV-HOST-008 unapproved proposal records remain unchanged as records of their earlier point in time"
+  },
+  "skill": {
+    "name": "computer-use:computer-use",
+    "path": "C:/Users/user/.codex/plugins/cache/openai-bundled/computer-use/26.1117.41037/skills/computer-use/SKILL.md",
+    "guidance_path": "C:/Users/user/.codex/plugins/cache/openai-bundled/computer-use/26.1117.41037/docs/guidance.md",
+    "API": "Official @oai/sky through persistent node_repl; no direct PowerShell UI Automation or custom helper",
+    "initialization": "Imported @oai/sky and selected actual returned app/window objects"
+  },
+  "actions": {
+    "launched": "Installed vmnetcfg.exe through sky.launch_app",
+    "change_settings": "One click from the observed medium-context accessibility tree; administrator editor subsequently returned under a new window id",
+    "initial_refresh_error": "foreground window did not report a process id",
+    "recovery": "Discarded old state and recovered once through list_apps/get_window using the newly returned editor window",
+    "administrator_accessibility": "Only root dialog and title bar exposed; not a readable VMnet row tree",
+    "row_selection_attempt": {
+      "recorded_at": "2026-11-23T13:27:40.176Z",
+      "post_action_state_recorded_at": "2026-11-23T13:25:37.814Z",
+      "action_time": "NOT VERIFIED: not separately timestamped; the action preceded its immediately refreshed post-action state record",
+      "time_field_interpretation": "Raw native-input-attempt.json observed_at is the later metadata-file creation time, not the click time; the unmodified raw field is interpreted explicitly here.",
+      "operation": "Select VMnet10 row only",
+      "coordinate": {
+        "x": 44,
+        "y": 142
+      },
+      "window": {
+        "app": "process:C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmnetcfg.exe",
+        "id": 30150770,
+        "title": "Virtual Network Editor"
+      },
+      "api_result": "Returned without explicit error; void response does not prove delivery",
+      "expected_selected_row": "VMnet10",
+      "observed_selected_row": "VMnet0",
+      "screenshot_id": "screenshot-0",
+      "preserved_image": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/wp04-vmnet10-native-apply-2026-11-23/gui/administrator-after-row-click.jpg",
+      "input_sent": "NOT VERIFIED",
+      "checkbox_inputs": 0,
+      "apply_clicks": 0,
+      "ok_clicks": 0,
+      "duplicate_input_retries": 0,
+      "post_read": "Same screenshot-visible selected VMnet0; accessibility remains root/title only",
+      "next_action": "Stop administrator input, compare scoped host state; no privilege or alternate input workaround"
+    },
+    "administrator_close_inputs": 0,
+    "permission_dialog_inputs": 0,
+    "checkbox_inputs": 0,
+    "apply_clicks": 0,
+    "ok_clicks": 0,
+    "duplicate_row_clicks": 0,
+    "privilege_or_alternate_input_workarounds": [],
+    "service_or_registry_or_network_commands": []
+  },
+  "observation": {
+    "expected": "VMnet10 becomes selected before any checkbox edit",
+    "actual": "Both administrator screenshot observations show VMnet0 selected after the single VMnet10 row click request",
+    "input_sent": "NOT VERIFIED",
+    "cause": "NOT VERIFIED",
+    "historical_difference": "Earlier Orca explicitly reported target_elevated/no input sent; the new @oai/sky response did not report that error. Do not attribute the new unobserved effect to confirmed UIPI.",
+    "row_click_coordinates": {
+      "x": 44,
+      "y": 142
+    },
+    "screenshot_metadata": [
+      {
+        "height": 529,
+        "id": "screenshot-0",
+        "originX": 382,
+        "originY": 92,
+        "width": 603,
+        "zIndex": 0
+      }
+    ],
+    "saved_capture_purpose": "Preserve the already inspected screenshot as objective evidence, not a second inspection"
+  },
+  "host_comparison": {
+    "path": "evidence/EV-HOST-009/host-state-comparison.json",
+    "sha256": "9f2e6cd5c1f4d95c0f185e1b06b834a8859a2aa79a12bd3dff503d6d12b08791",
+    "local_only": false
+  },
+  "current_state": {
+    "legacy_ipv4": "10.77.10.1/24 still owned by VMnet10 in both getter snapshots",
+    "exact_connected_prefix": "10.77.10.0/24 remains",
+    "native_editor": "One vmnetcfg process observed after the attempt; window intentionally left open because close input was not performed",
+    "setting_applied": false,
+    "actual_restore_or_undo": "NOT_EXECUTED"
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/gui/administrator-after-row-click.jpg",
+      "sha256": "f113d20e8c4b76193ed790999c34a1103c402e1c468ef01315b896f5da1f3528",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/gui/administrator-after-row-click.json",
+      "sha256": "6b9ee1d2c35b2cc0cd178c9accabf35ed61b2c54dc274958f421ac20d86ed0f4",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/gui/administrator-initial-state.json",
+      "sha256": "574994b9820445c16de8d49f7be2ea0657ef4e12aedcaafa08f28b4707e98d9d",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/gui/initial-state.json",
+      "sha256": "56b0aa0e347777978f8022c431649d5f327a84c49c06457c8ea25c1cc05b666b",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/gui/native-input-attempt.json",
+      "sha256": "828147acc874f2bfc53cc5d6aff0735f115e7209ad09dace80a6db526f9b141e",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/gui/permission-boundary-processes.json",
+      "sha256": "b2424244da4f5ac5b46ee0e377d3b901b4e4828ac4aeb3d821670ac0ac17b943",
+      "local_only": true
+    }
+  ],
+  "limits": [
+    "No proof that all administrator windows or all supported CU sessions are incapable of input",
+    "No permission insufficiency attributed to the user",
+    "No network/VM/IDS/SIEM runtime gate promotion",
+    "No continuous whole-host invariance assertion"
+  ],
+  "required_condition": "A supported Computer Use session that can select the exact row in the administrator editor and verify its changed state. The present direct CU attempt did not meet this condition. Do not repeat identical input under the same unresolved condition or replace it with custom UAC/UI Automation workarounds.",
+  "next_step": "Keep the reviewed unit authorized but unapplied until the supported input capability is available; then refresh exact target/recovery prechecks and perform only that unit.",
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-MIRROR-01": "FAIL",
+    "GATE-NET-01": "BLOCKED"
+  },
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  }
+}

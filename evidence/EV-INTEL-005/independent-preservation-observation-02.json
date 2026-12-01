@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-27T08:43:46.657696+00:00",
+  "scope": "FINAL_CODE_ONLY_DELTA_ADDENDUM_NOT_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "result": "PASS",
+  "prior_observation": {
+    "path": "runtime/investigation-board-2026-11-27/workqueue-application/independent-preservation-observation.json",
+    "bytes": 10232,
+    "sha256": "271f70f8d7b4fe791f28aaf2439fa1ee027ebf24d4e02ddf3ece8cfcc27492b2"
+  },
+  "prior_observation_immutable": true,
+  "sealed_evidence": {
+    "referenced_verified_artifacts": 177,
+    "repeat_artifact_scan_performed": false,
+    "basis": "Prior observation full byte pass; protected old manifest pins rechecked unchanged."
+  },
+  "protected_pins": [
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "bytes": 1593,
+      "sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "matches": true
+    },
+    {
+      "path": "docs/ai/reviewed-knowledge-2026-11-26.json",
+      "bytes": 3142,
+      "sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "matches": true
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "bytes": 54325,
+      "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-007/artifact-manifest.json",
+      "bytes": 4717,
+      "sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-008/artifact-manifest.json",
+      "bytes": 3627,
+      "sha256": "fac45d90437dfdc8cc05488ac70f5d8f773d9dfd9a516534c972e6b6962690ed",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-009/artifact-manifest.json",
+      "bytes": 3907,
+      "sha256": "1af97ccf07f46eec07f9e4e427bef3b448ad73ab09f4bc53fc0b803ed89b6922",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+      "bytes": 17805,
+      "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709",
+      "matches": true
+    },
+    {
+      "path": "dashboard/static/workspace.js",
+      "bytes": 35808,
+      "sha256": "9dfcb36ddfd634108b6d2b05d206fbe066d9a252468c934c0b2c6aabed061fe2",
+      "matches": true
+    }
+  ],
+  "preimage_backups": {
+    "count": 10,
+    "matched": 10,
+    "mismatches": []
+  },
+  "delta_from_first_observed_source_pins": [
+    {
+      "path": "dashboard/investigation_work_api.py",
+      "before": {
+        "path": "dashboard/investigation_work_api.py",
+        "bytes": 22537,
+        "sha256": "0f3bccb12a6ee5cb9def806d4310f3d0c089c244cd1e7d5c7ecd2bd2038df41c"
+      },
+      "after": {
+        "path": "dashboard/investigation_work_api.py",
+        "bytes": 22837,
+        "sha256": "e5272dffc56e654ca8d9b84f135c9d3c82d826fd08ff2ce297a9f9c001f925f3"
+      }
+    },
+    {
+      "path": "dashboard/static/console.js",
+      "before": {
+        "path": "dashboard/static/console.js",
+        "bytes": 268330,
+        "sha256": "4e999811917fcf0f772dcca8c57926c02a0f6e50c1ec99c9f2c18dae9af19728"
+      },
+      "after": {
+        "path": "dashboard/static/console.js",
+        "bytes": 269357,
+        "sha256": "7de8f51f7c9e8ce6e03637d6d090bcc0d16a92b6ddf408714d156418b0ef4e11"
+      }
+    }
+  ],
+  "store_source_unchanged": {
+    "path": "dashboard/investigation_work.py",
+    "bytes": 23817,
+    "sha256": "e87ac3c5f5c20ce620753d3aab42335e9c3ddaad1234d114a076ad861e4681e0",
+    "matches": true
+  },
+  "app_changed_existing_functions_vs_original": [
+    "case_review_validation_error"
+  ],
+  "controller_changed_existing_bodies_vs_original": [
+    "renderScope",
+    "renderCaseDetail",
+    "openWorkspaceAsset",
+    "renderIntegratedAssetDetail",
+    "render",
+    "changeView"
+  ],
+  "template": {
+    "id_count": 78,
+    "all_ids_exactly_once": true,
+    "scripts_unchanged_from_first_observation": true,
+    "static_form_ids": [
+      "intelligence-filter-form"
+    ],
+    "unsafe_attributes_or_resources": []
+  },
+  "existing_xml_receipts": [
+    {
+      "path": "runtime/investigation-board-2026-11-27/workqueue-application/work-followup-checks-03.xml",
+      "bytes": 4449,
+      "sha256": "0bf4637b3730b4e25b56077c2d4307dd0889dbcedea24abe93f584d919bb57f3",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 27,
+      "seconds": 3.664,
+      "observed_existing_receipt_only": true
+    },
+    {
+      "path": "runtime/investigation-board-2026-11-27/workqueue-application/navigation-checks-04.xml",
+      "bytes": 2796,
+      "sha256": "739d269bf67f845c41b265e013175b363554603e7f5101a3402b3010ee08a39a",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 15,
+      "seconds": 2.273,
+      "observed_existing_receipt_only": true
+    }
+  ],
+  "manual_delta_review": {
+    "list_order": "ACTIVE_BEFORE_CLOSED_THEN_EXPLICIT_WORK_PRIORITY_THEN_RECORDED_TIME_NO_NUMERIC_RISK",
+    "manual_finding_guard": "AUTOMATIC_AFFECTED_CONFIRMED_PLUS_OPPOSING_OR_OTHER_MANUAL_RESULT_YIELDS_REVIEW_NOT_CONFIRMED_SIGNAL",
+    "manual_finding_facts": "OPTIONAL_NATIVE_MANUAL_VERDICT_COUNTS_RETAINED_NO_PRODUCER_WRITE",
+    "scope_copy": "WORK_VIEW_LABELS_LOCAL_WORK_RECORDS_AND_SELF_REPORTED_IDENTITY_NOT_GLOBAL_CURRENT_OR_HISTORICAL_COLLECTION",
+    "selector_visibility": "HIDDEN_ONLY_ON_WORK_VIEW_OTHER_VIEW_SELECTORS_UNCHANGED",
+    "source_navigation": "COLD_WORK_VIEW_ASSET_HANDOFF_REQUIRES_SELECTED_CONTEXT_EXACT_ASSET_TYPE_ID_AND_ORIGIN_THEN_EXISTING_REGISTRY_DETAIL_VALIDATION",
+    "authority": "NO_CHANGE_LOCAL_INVESTIGATION_ONLY_NO_SOURCE_AI_VERDICT_APPROVAL_OR_MODEL_OPERATIONS",
+    "material_actionable_defects_found": []
+  },
+  "final_code_pins": [
+    {
+      "path": "dashboard/app.py",
+      "bytes": 115843,
+      "sha256": "6657bddae0df8312e40662882d9abcc184e05fd1a63ddc1a1f6446291b04fcab"
+    },
+    {
+      "path": "dashboard/investigation_work.py",
+      "bytes": 23817,
+      "sha256": "e87ac3c5f5c20ce620753d3aab42335e9c3ddaad1234d114a076ad861e4681e0"
+    },
+    {
+      "path": "dashboard/investigation_work_api.py",
+      "bytes": 22837,
+      "sha256": "e5272dffc56e654ca8d9b84f135c9d3c82d826fd08ff2ce297a9f9c001f925f3"
+    },
+    {
+      "path": "dashboard/static/console.js",
+      "bytes": 269357,
+      "sha256": "7de8f51f7c9e8ce6e03637d6d090bcc0d16a92b6ddf408714d156418b0ef4e11"
+    },
+    {
+      "path": "dashboard/static/investigation-work.js",
+      "bytes": 14923,
+      "sha256": "f1eb635fb893f09b8af46d0cb49d1e70232ff37db513fe7f0c9621437afb2e64"
+    },
+    {
+      "path": "dashboard/static/console.css",
+      "bytes": 85310,
+      "sha256": "f62506c2cfac0cad33d9cfc281128ec1242025f593c15f7b4e6e7974974e25e3"
+    },
+    {
+      "path": "dashboard/static/workspace.js",
+      "bytes": 35808,
+      "sha256": "9dfcb36ddfd634108b6d2b05d206fbe066d9a252468c934c0b2c6aabed061fe2"
+    },
+    {
+      "path": "dashboard/templates/console.html",
+      "bytes": 19973,
+      "sha256": "abd87a7b62a944465b90c976e17673eeb94582202958d1ba2b582f79e1ea131c"
+    },
+    {
+      "path": "tests/test_investigation_work.py",
+      "bytes": 16693,
+      "sha256": "43c8dafa379a350b3fef842b111839a6b9f13c9f82049ed3c2d35f05e8bf6aff"
+    },
+    {
+      "path": "tests/test_investigation_work_api.py",
+      "bytes": 12786,
+      "sha256": "44b10114721eeb03362419cf9cc5f0714e05f5219364fc14adda3d64db6d6ef3"
+    },
+    {
+      "path": "tests/test_investigation_work_shell.py",
+      "bytes": 14846,
+      "sha256": "1e80b86d1e83275592470c14bbfd9c8e9c82b63f8e8a6c6eaff3a10e3ab3ef45"
+    },
+    {
+      "path": "tests/test_work_source_navigation.py",
+      "bytes": 2527,
+      "sha256": "8b6186a96436bbc606f9edecd62d60d9824c1930ccac811afd8aadd9bf2e464f"
+    }
+  ],
+  "caveats": [
+    "No tests, lint, HTTP/API, browser, model, OS service or operational probes were run for this addendum.",
+    "XML counts are observations of root-produced existing receipts, not independently re-executed tests.",
+    "The 177 sealed artifacts were not read again; the immutable prior audit contains that pass.",
+    "Active private journal, real analyst records, ACL/service observations and browser transactions are outside this audit and old seals.",
+    "The scope is frozen code and preservation only; root may update documentation separately. No current collection or remediation health is inferred."
+  ]
+}

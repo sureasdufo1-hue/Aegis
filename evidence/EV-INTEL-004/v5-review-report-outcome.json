@@ -1,0 +1,84 @@
+{
+  "scope": "ACTUAL_V5_LOCAL_REJECT_REVIEW_AND_REPORT_FLOW_ONLY",
+  "content_quality": "FAIL",
+  "asset_id": "patch-demo-web",
+  "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+  "input_sha256": "47b42a97387fc88bb7a5f7008b736286ff02cbeea80fa853f3f0a1902c3e1fb6",
+  "draft_sha256": "d47b4fa412b6f9496452854bfe1b6ceddc9a672684418a01ab71e5bfa586bdd9",
+  "review_status": "REJECTED",
+  "review": {
+    "actions_created": 0,
+    "case_id": "patch-demo-web",
+    "case_verdict_changed": false,
+    "corrected_summary": "보존 대응 사례에는 minimist 1.2.6과 GHSA-xvch-5gv4-984h·CVE-2021-44906이 기록되어 있습니다. OpenVEX 문서 1개의 제품 관측 2행에는 같은 CVE 식별자 1개가 반복됩니다. 전체 제품 해시는 원 자료와 분석가 화면에 보존되어 있으며 현재 배포 상태는 이 과거 자료로 확정되지 않습니다.",
+    "decision": "REJECT",
+    "draft_sha256": "d47b4fa412b6f9496452854bfe1b6ceddc9a672684418a01ab71e5bfa586bdd9",
+    "entry_sha256": "0307d06c14d600d240947a55f9e10926784a0a54fcc0b25dd151a2f829060072",
+    "input_sha256": "47b42a97387fc88bb7a5f7008b736286ff02cbeea80fa853f3f0a1902c3e1fb6",
+    "knowledge_promoted": false,
+    "previous_entry_sha256": null,
+    "previous_review_id": null,
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "reason": "제품 관측 2행에 같은 CVE-2021-44906이 반복되는데 요약이 취약점 식별자 2개로 오해될 수 있게 서술했습니다. 비교 문구는 구체적인 조사 질문이 아니며, 모델에 생략된 해시가 원 자료에 없는 것처럼 읽힐 수 있습니다. 조사 초안을 기각하고 별도 검토 의견을 기록합니다.",
+    "recorded_at_utc": "2026-11-27T00:32:23.869628Z",
+    "review_id": "b486a57d-cc09-46eb-9935-c3721766761e",
+    "reviewer": "Codex 위임 검토",
+    "runtime_proof_sha256": "a0a16c015eb5cae6ba0c916a0f8e5b71ee176b9e9c7b88fd8c6b5bba6a2897eb",
+    "scope": "INVESTIGATION_DRAFT_REVIEW_ONLY",
+    "sequence": 1
+  },
+  "original_native_summary_preserved": true,
+  "source_fields_unchanged": true,
+  "source_report_ai_envelope_equal": true,
+  "source_report_markdown_equal": true,
+  "report_markdown_file": "v5-reviewed-report.md",
+  "report_markdown_sha256": "04a142ba77c1b759ba4c5e8a29ffc02c24fcd6ea69d56cc083f73959171a0eed",
+  "actions_created": 0,
+  "approval_requests": [],
+  "observed_generation_requests": 1,
+  "observed_review_requests": 1,
+  "original_get_artifacts": {
+    "envelope": {
+      "relative_path": "runtime/asset-ai-fix-2026-11-27/browser-actual-04/actual-after-review-envelope.private.json",
+      "sha256": "ee865bc2ce3983a436494a6d69b1541c81022188b1961cc6b85dbb7276b22bc7"
+    },
+    "source": {
+      "relative_path": "runtime/asset-ai-fix-2026-11-27/browser-actual-04/actual-after-review-source.private.json",
+      "sha256": "0229ed1856ae140c8ff3d534f954f28e4c3210ffde4aac5b91295e9ca2f74a2e"
+    },
+    "report": {
+      "relative_path": "runtime/asset-ai-fix-2026-11-27/browser-actual-04/actual-after-review-report.private.json",
+      "sha256": "be379bbf03b008c28a27f722f25d1a01c0afced9ed520ca2b020a929be378d5c"
+    },
+    "manifest": {
+      "relative_path": "runtime/asset-ai-fix-2026-11-27/browser-actual-04/after-review-get-manifest.private.json",
+      "sha256": "447af0e013706894d3a2de23ae5a647888e886f68d65e6a57e3b24e8d9d50d11"
+    }
+  },
+  "limits": [
+    "This is a retained-byte projection, not a new browser/API/model execution.",
+    "Native output and separate analyst review/corrected_summary remain distinct.",
+    "HTTP admission or review/report flow PASS does not accept independent content quality."
+  ],
+  "actual_get_comparison_checks": {
+    "review_decision": "REJECT",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "review_id": "b486a57d-cc09-46eb-9935-c3721766761e",
+    "reviewer_exact": true,
+    "reason_exact": true,
+    "correction_exact": true,
+    "native_briefing_unchanged": true,
+    "draft_input_context_hashes_unchanged": true,
+    "source_fields_unchanged": true,
+    "source_and_report_ai_review_same": true,
+    "source_report_markdown_equal": true,
+    "original_model_text_in_report": true,
+    "separate_reason_and_correction_in_report": true,
+    "actions_created": 0,
+    "approval_requests": [],
+    "case_verdict_changed": false,
+    "draft_sha256": "d47b4fa412b6f9496452854bfe1b6ceddc9a672684418a01ab71e5bfa586bdd9",
+    "report_sha256": "04a142ba77c1b759ba4c5e8a29ffc02c24fcd6ea69d56cc083f73959171a0eed"
+  },
+  "browser_ui_download_api_report_bytes_equal": true
+}

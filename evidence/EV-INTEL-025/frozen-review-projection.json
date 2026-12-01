@@ -1,0 +1,49 @@
+{
+  "scope": "RETAINED_CANDIDATE_ANSWERS_NOT_CURRENT_SOURCE_OR_NEW_REVIEW",
+  "candidate_id": "d8e9953aed589c3febec8e6b1129c12b90b52b6db4941c351e6d0d6c92f3c1fa",
+  "work_id": "50b41d07-a8ae-4058-805e-4ccac64b38cb",
+  "work_revision_at_creation": 2,
+  "binding_status_observed": "CURRENT",
+  "status": "PROPOSAL_ONLY",
+  "applied": false,
+  "playbook": {
+    "path": "playbooks/supplements/04_observation_reviewed_followup_2026-11-28.md",
+    "route_id": "04-observation-reviewed-followup",
+    "sha256": "6a892e30af61ac9a54caffd229cc888b4bb17df09132e927a321752ec30a9ba6"
+  },
+  "questions": [
+    {
+      "answer": "A1은 등록 SOC 주소가 일치하는 후보입니다. 현재 자산 신원과 관측 시각의 동일성을 입증할 자료는 이번 입력에 없어 미확인으로 남깁니다.",
+      "answer_evidence_refs": [],
+      "evidence_refs": [
+        "O1",
+        "A1"
+      ],
+      "question": "등록 주소 10.77.30.20과 연결된 자산의 현재 신원은 무엇인가요?",
+      "question_id": "82828fea9f14ff7409a334a0d2f9491655ccea3c168b0fb694ed7dd509fe8a81",
+      "reason": "등록 주소와 연결된 자산의 신원은 미확인입니다.",
+      "status": "UNKNOWN"
+    },
+    {
+      "answer": "이번 입력은 O1의 미검토 접수 메타데이터와 R1의 과거 사례 참고입니다. 현재 PCAP·HTTP 본문·서버/DB 처리 자료를 직접 확인한 결과가 없으므로 실제 침해 여부는 미확인입니다.",
+      "answer_evidence_refs": [],
+      "evidence_refs": [
+        "O1",
+        "R1"
+      ],
+      "question": "O1의 원천 검토와 실제 침해 여부는 어떻게 확인할 수 있나요?",
+      "question_id": "9b68943696f3d9bc24eaa5f3ac5aa6466b557e17be08297aed61ea810e2c1654",
+      "reason": "접수 관측의 원천 검토와 실제 침해 여부는 미확인입니다.",
+      "status": "UNKNOWN"
+    }
+  ],
+  "source_origin": "NOT_VERIFIED",
+  "incident_verdict": "UNRESOLVED",
+  "model_calls": 0,
+  "new_writes": 0,
+  "paragraphs_in_original_candidate": "NOT_SPECIFIED",
+  "app_review_section_suggestions": [
+    "3. 저장된 답에서 PLAYBOOK_UPDATE 후보까지",
+    "4. 향후 비교 기준"
+  ]
+}

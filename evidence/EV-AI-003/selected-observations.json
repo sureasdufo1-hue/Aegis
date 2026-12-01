@@ -1,0 +1,260 @@
+{
+  "evidence_id": "EV-AI-003",
+  "recorded_at_utc": "2026-11-26T07:56:25.548323+00:00",
+  "phase_result": "PASS",
+  "scope": "ONE_HISTORICAL_DIAGNOSTIC_SOURCE_SELECTED_ATTRIBUTION_SUMMARY",
+  "free_summary_generation_accuracy": "BLOCKED",
+  "release_result": "BLOCKED",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS",
+  "case_id": "diagnostic-20261124",
+  "origin": "HISTORICAL_MEASURED",
+  "attempts": [
+    {
+      "variant": "v5",
+      "result": "FAIL",
+      "status_code": 503,
+      "generation_requests": 1,
+      "eval_count": 492,
+      "native_done": true,
+      "done_reason": "stop",
+      "native_response_sha256": "121cac0c6a9b78a0a1038df51e7abd51fd11baa00c23f9520cbafe6cc312bf3d",
+      "response_scope": "DECODED_NATIVE_API_JSON_NOT_WIRE_BYTES",
+      "model_identity_verified": true,
+      "failure_reason": "INVALID_JSON_DUPLICATE_UNQUOTED_SUMMARY_LINES",
+      "owned_server_cleanup": {
+        "server_pid": 34532,
+        "exit_code": 1,
+        "cache_preserved": true
+      }
+    },
+    {
+      "variant": "v5.1",
+      "result": "FAIL",
+      "status_code": 503,
+      "generation_requests": 1,
+      "eval_count": 452,
+      "native_done": true,
+      "done_reason": "stop",
+      "native_response_sha256": "87f08b4c9a84caa76084f5b2c224d5e5e1b367fd105de53e6a34a5d0860b9dc0",
+      "response_scope": "DECODED_NATIVE_API_JSON_NOT_WIRE_BYTES",
+      "model_identity_verified": true,
+      "failure_reason": "UNADMITTED_LABELS_LITERAL_BACKSLASH_N_AND_MIXED_SCRIPT",
+      "owned_server_cleanup": {
+        "server_pid": 33720,
+        "exit_code": 1,
+        "cache_preserved": true
+      }
+    },
+    {
+      "variant": "v6",
+      "result": "PASS",
+      "status_code": 200,
+      "generation_requests": 1,
+      "eval_count": 494,
+      "native_done": true,
+      "done_reason": "stop",
+      "native_response_sha256": "3164bc0b57325c16233efbd92cefa18eaf48c69df78cf501257ed7e3e3d38e21",
+      "response_scope": "DECODED_NATIVE_API_JSON_NOT_WIRE_BYTES",
+      "model_identity_verified": true,
+      "failure_reason": null,
+      "owned_server_cleanup": {
+        "server_pid": 12348,
+        "exit_code": 1,
+        "cache_preserved": true
+      }
+    }
+  ],
+  "total_actual_diagnostic_requests": 3,
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "additional_downloads": 0,
+  "final_summary": "탐지 기록: Suricata의 ICMP 진단 이벤트는 유효한 진단 탐지입니다.\n분류 오류: 정상 진단에 부여된 Wazuh 정찰 분류가 오탐입니다.\n판정 주체: 후속 사례 검토가 해당 분류를 FALSE_POSITIVE로 판단했습니다. 트래픽의 기존 판정은 BENIGN입니다.",
+  "summary_generation_mode": "EXACT_REVIEWED_ATTRIBUTION_SELECTION",
+  "summary_candidate_count": 1,
+  "model_name": "qwen2.5:7b-instruct-q4_K_M",
+  "prompt_version": "reviewed-ko-v6-diagnostic-source-selection",
+  "runtime_identity": {
+    "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+    "server_version": "0.33.3",
+    "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "server_pid": 12348,
+    "server_start_utc": "2026-11-26T07:46:23.9012620Z",
+    "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+    "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "adr_id": "ADR-019",
+    "model_identity_verified": true,
+    "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+    "proof_sha256": "649d2420c0c1c5cebbf7aba59138a8abccff3e70e177c4db9fc8c8560bcbf2ba",
+    "observed_utc": "2026-11-26T07:50:15.282479+00:00"
+  },
+  "provider_latency_ms": 191495.44600001536,
+  "prompt_tokens": 2137,
+  "generated_tokens": 494,
+  "input_sha256": "c25620e0f46135ed207a9b5d1789c00984ca78499c76dedec008ef8ea5a65afe",
+  "input_sha256_scope": "CANONICAL_PROVIDER_ARGUMENTS_NOT_HTTP_WIRE_BYTES",
+  "draft_sha256": "eceeb95c76c42b527ab59fc53028b0e7fcd853b1d0cfc922773cfc9089518c2e",
+  "source_facts_sha256": "1e00371d45c7734ad45b779bdac05f837cddcafa55a49d77dba72d94616f9819",
+  "source_review_sha256": "8398c2e2605b988a567411f33a384e64fa2a8a6f51ea2eb2a23a16c4efb37553",
+  "original_case_analyst": null,
+  "source_and_model_preservation": {
+    "http_review_status": 200,
+    "review_status": "ACCEPTED",
+    "review_id": "d240a048-ec9f-43b3-b006-8af8451c56d2",
+    "source_unchanged": true,
+    "original_case_analyst": null,
+    "model_output_unchanged": true,
+    "journal_reload_matches": true,
+    "summary_is_source_selection": true,
+    "actions_created": 0
+  },
+  "local_review": {
+    "review_id": "d240a048-ec9f-43b3-b006-8af8451c56d2",
+    "sequence": 1,
+    "case_id": "diagnostic-20261124",
+    "draft_sha256": "eceeb95c76c42b527ab59fc53028b0e7fcd853b1d0cfc922773cfc9089518c2e",
+    "input_sha256": "c25620e0f46135ed207a9b5d1789c00984ca78499c76dedec008ef8ea5a65afe",
+    "runtime_proof_sha256": "649d2420c0c1c5cebbf7aba59138a8abccff3e70e177c4db9fc8c8560bcbf2ba",
+    "decision": "ACCEPT",
+    "reviewer": "Codex 근거 검토(사용자 위임)",
+    "reason": "EV-ANALYSIS-003와 등록 진단 지식을 대조했습니다. 유효한 Suricata 진단 탐지·잘못된 Wazuh 정찰 분류·후속 사례 검토의 판정 주체가 분리됐습니다. 검토된 근거 문장을 선택한 이 보존 사례의 초안만 채택하며, 자유 요약 정확도나 전체 AI 인수로 확대하지 않습니다.",
+    "corrected_summary": null,
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "scope": "INVESTIGATION_DRAFT_REVIEW_ONLY",
+    "recorded_at_utc": "2026-11-26T07:51:47.501379Z",
+    "previous_review_id": null,
+    "previous_entry_sha256": null,
+    "case_verdict_changed": false,
+    "actions_created": 0,
+    "knowledge_promoted": false,
+    "entry_sha256": "5244425791ce9e743c866cb9a8f4742752637bb1d23e8867b0c58acec04340da"
+  },
+  "web_input_preservation": {
+    "expected_sha256": "43e0d720dbb0219ccea3876cb085417cfbcac6604775356c2a044ea6d7523b04",
+    "actual_sha256": "43e0d720dbb0219ccea3876cb085417cfbcac6604775356c2a044ea6d7523b04",
+    "result": "PASS",
+    "model_executed": false,
+    "scope": "REAL_RETAINED_WEB_INPUT_PREPARATION_NOT_NEW_WEB_INFERENCE"
+  },
+  "web_inference_requests": 0,
+  "software_test_history": [
+    {
+      "tests": 162,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 162,
+      "artifact": "runtime/diagnostic-ai-attribution-2026-11-26/affected-tests-01.private.xml",
+      "seconds": 11.885
+    },
+    {
+      "tests": 59,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 58,
+      "artifact": "runtime/diagnostic-ai-attribution-2026-11-26-corrective/corrective-tests-01.private.xml",
+      "seconds": 6.214
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1,
+      "artifact": "runtime/diagnostic-ai-attribution-2026-11-26-corrective/policy-version-test-02.private.xml",
+      "seconds": 0.468
+    },
+    {
+      "tests": 191,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 191,
+      "artifact": "runtime/diagnostic-ai-attribution-2026-11-26-extractive/source-selection-tests-01.private.xml",
+      "seconds": 9.614
+    }
+  ],
+  "software_tests_overlap": true,
+  "final_software_suite_result": "PASS",
+  "old_fail_preservation": {
+    "ai002_manifest_sha256": "6bcdf6c140517296c40b7a9091d42a9034b83db859757f6a0becb0c16e34a44b",
+    "ai002_original_diagnostic_response_sha256": "b841daf4cfabecc0e3546010f0952d5f6129b9bf4643d6e56a20e4b066309a63",
+    "changed": false,
+    "files": [
+      {
+        "path": "evidence/EV-AI-002/metadata.md",
+        "sha256": "c616ea9e8066bc1a76ce00e7e2287206ce949b8ea48924be8270ad65763b51c1",
+        "unchanged": true
+      },
+      {
+        "path": "evidence/EV-AI-002/selected-observations.json",
+        "sha256": "17ae88d6cc48f716c8788ae510b5a9565e0936ecce55f89a6502bbf04f5f8fed",
+        "unchanged": true
+      },
+      {
+        "path": "docs/04-deployment/KOREAN_AI_DRAFT_REVIEW_EXECUTION_2026-11-26.md",
+        "sha256": "811e2118440e25c920b59712156c1e35dbb83c847a635b0096a2fef9f2f1279b",
+        "unchanged": true
+      },
+      {
+        "path": "runtime/ai-draft-review-2026-11-26/actual-case-diagnostic-20261124-01.private.json",
+        "sha256": "b841daf4cfabecc0e3546010f0952d5f6129b9bf4643d6e56a20e4b066309a63",
+        "unchanged": true
+      },
+      {
+        "path": "runtime/ai-draft-review-2026-11-26/journal-after-browser-01.private.json",
+        "sha256": "27f8c36a38772ea0abb08eaffd028e4445e114b4f3a891e36662e0b2ad2d677b",
+        "unchanged": true
+      }
+    ]
+  },
+  "runtime_gate_ledger": {
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+    "minimum_pass": 9,
+    "blocked": 5,
+    "changed": false
+  },
+  "unchanged_pin_sha256": {
+    "model_lock": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "adr019": "0ad2e729053def5589dbb6bd740debd898123e32a1a25566f2710eb45f754882"
+  },
+  "browser": {
+    "actual_source_selection_label_and_three_paragraphs": "PASS",
+    "browser_generate_posts": 0,
+    "owned_headless_browser_closed": true,
+    "screenshot": "diagnostic-source-selection.png"
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8871/",
+    "process_pid": 1608,
+    "scope": "HISTORICAL_CASE_CACHE_NOT_ALWAYS_ON_MODEL"
+  },
+  "actions_created": 0,
+  "knowledge_promotions": 0,
+  "vm_network_ids_siem_version_changes": 0,
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "stage_commit_push_this_segment": false
+  },
+  "final_runtime_observation": {
+    "observed_at_utc": "2026-11-26T07:57:04.8211627Z",
+    "model_listeners": 0,
+    "owned_model_pid_present": false,
+    "journal_acl_entries": 3,
+    "preview_listeners": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 8871,
+        "OwningProcess": 1608
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 8870,
+        "OwningProcess": 32240
+      }
+    ]
+  }
+}

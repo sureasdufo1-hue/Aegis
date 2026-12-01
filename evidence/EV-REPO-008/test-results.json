@@ -1,0 +1,98 @@
+{
+  "result": "PASS",
+  "scope": "LOCAL_AI_EVIDENCE_ORIGIN_PRESERVATION_CONTRACT_ONLY",
+  "execution_data_provenance": "RUNTIME",
+  "fixture_data_provenance": "SYNTHETIC",
+  "before_failures": 3,
+  "after_passed": 27,
+  "new_tests_passed": 8,
+  "existing_direct_consumer_and_provenance_tests_passed": 19,
+  "tests": [
+    {
+      "stage": "before-reproduction",
+      "test_cases": 3,
+      "failures": 3,
+      "exit_code": 1,
+      "execution_data_provenance": "RUNTIME",
+      "fixture_data_provenance": "SYNTHETIC",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/test_ai_evidence_provenance.py::test_original_alert_origin_reaches_provider_input",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=runtime\\ops-validation-2026-11-24\\recovery-ai-provenance-fix-20261125-01\\before-reproduction.xml"
+      ],
+      "stdout_sha256": "173d4e7a13090e6aaf3ae0381cfa95e3b1a4dfc9bca4e25afd3b9d726c135019",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_source": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/before-reproduction-result.json"
+    },
+    {
+      "stage": "after-narrow",
+      "test_cases": 8,
+      "failures": 0,
+      "exit_code": 0,
+      "execution_data_provenance": "RUNTIME",
+      "fixture_data_provenance": "SYNTHETIC",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/test_ai_evidence_provenance.py",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=runtime\\ops-validation-2026-11-24\\recovery-ai-provenance-fix-20261125-01\\after-narrow.xml"
+      ],
+      "stdout_sha256": "a67a460d1c6db25bf0960dad188ecd10d1d89a7a36cd4a08b66a9c5f59fd9463",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_source": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/after-narrow-result.json"
+    },
+    {
+      "stage": "after-dependent",
+      "test_cases": 19,
+      "failures": 0,
+      "exit_code": 0,
+      "execution_data_provenance": "RUNTIME",
+      "fixture_data_provenance": "SYNTHETIC",
+      "command": [
+        "python",
+        "runtime\\ops-validation-2026-11-24\\recovery-ai-provenance-fix-20261125-01\\run-dependent-regression.py",
+        "tests/test_ai_evidence.py",
+        "tests/test_ai_orchestrator.py",
+        "tests/test_data_provenance.py",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=runtime\\ops-validation-2026-11-24\\recovery-ai-provenance-fix-20261125-01\\pytest-temp",
+        "--junitxml=runtime\\ops-validation-2026-11-24\\recovery-ai-provenance-fix-20261125-01\\after-dependent.xml"
+      ],
+      "stdout_sha256": "ceffc6444201ef5cdc6584dace42075ace6ee00411981e83e1336fb9b95bbee6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_source": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/after-dependent-result.json"
+    }
+  ],
+  "models_existing_dirty_bytes_unchanged": true,
+  "models_before_and_after_sha256": "b150c3316d30625d3bfcc68c74811d75a609de96a408d9b01fc0529d1754b1d0",
+  "original_approval_store_before_after_bytes_unchanged": true,
+  "original_approval_store_currently_exists": true,
+  "original_approval_store_current_sha256": "1fe1e57d4fa7edee0c2ae10d462b23c265fd4821e0b8ed63ef62cb6e075d89cd",
+  "approval_isolation": "Only default storage_path redirected to pytest tmp_path; existing repository logic unchanged.",
+  "isolation_wrapper_source_sha256": "36cece811869239efbb58d2a914e79f9418f02d86278772e42539f3cc80784cb",
+  "real_model_network_siem_service_policy_actions": 0,
+  "live_AI_runtime_acceptance": "BLOCKED",
+  "global_gates": "BLOCKED",
+  "followups_not_fixed": [
+    "SIEM HTTPS/CA/auth/response identity and timestamp",
+    "TI source provenance and external-adapter authorization",
+    "RAG approval/expiry and original-byte hash"
+  ]
+}

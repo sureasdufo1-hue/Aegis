@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "scope": "CONTROLLED_DIAGNOSTIC_SIEM_CLASSIFICATION_AND_SINGLE_SYN_CASE_ONLY",
+  "data_provenance": "RUNTIME",
+  "normal_recon_false_classification": {
+    "before": 3,
+    "after": 0,
+    "before_rule": "100101",
+    "before_level": 6,
+    "before_stored_mitre": [
+      "T1046"
+    ],
+    "after_rule": "100121",
+    "after_level": 3,
+    "after_stored_mitre_field_present": false
+  },
+  "normal_diagnostic_events_retained": {
+    "before": 3,
+    "after": 3
+  },
+  "authorized_syn_alerts_retained": {
+    "before": 1,
+    "after": 1,
+    "rule": "100101",
+    "level": 6,
+    "suricata_sid": 9000005
+  },
+  "same_original_eve_native_logtest_after": {
+    "syn_original_inputs": 1,
+    "diagnostic_original_inputs": 3,
+    "actual_native_before_replay": "NOT VERIFIED; actual original live Manager trace forms before baseline",
+    "all_native_exit_codes": 0,
+    "after_diagnostic_rule": "100121",
+    "after_syn_rule": "100101"
+  },
+  "fresh_live_retest_correlation": "../EV-WAZUH-003/correlation.json",
+  "baseline_dual_engine_reference": "../EV-SNORT-003/summary.json",
+  "fresh_retest_pcaps_snort": {
+    "result": "PASS",
+    "scope": "PRESERVED_TWO_SYN_NEGATIVE_AND_FRESH_THREE_SYN_THREE_ICMP_PCAPS_ONLY",
+    "native_version": "3.12.2.0",
+    "native_libdaq": "3.0.27",
+    "alerts": {
+      "preserved_syn_negative": 0,
+      "fresh_syn_positive": 1,
+      "fresh_diagnostic": 3
+    },
+    "original_pcap_sha256": {
+      "syn-negative": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+      "syn-positive": "090dcebf9311a14666527e6ec6f4208ca5163e92a63f129c3d5f6e37d6eff9a9",
+      "diagnostic": "f5a2eb9341fbc190adfce8c472ccb05f6da9457c66482473752921127fb6b1cd"
+    },
+    "public_reference": "../EV-SNORT-003/retest-summary.json",
+    "actual_transport_report_sha256": "bd456ba940ca2932d6a1c4a96f8a6869e17e9c5f8ac745b6a23350e1b540512d"
+  },
+  "representative_normal_workload_or_entire_rule_catalogue": "NOT VERIFIED",
+  "global_gates": "BLOCKED"
+}

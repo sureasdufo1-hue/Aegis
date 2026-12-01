@@ -1,0 +1,21 @@
+--- preserved/snort_parser-e96ab0e1.py
++++ analyzer/parsers/snort_parser.py
+@@ -15,6 +15,7 @@
+ )
+ from analyzer.parsers.coordinates import parse_snort_timestamp, required_ip
+ from analyzer.parsers.raw_json import ErrorHandler, RawJSONError, report_error, stream_raw_json
++from analyzer.parsers.snort_identity import parse_snort_identity
+ 
+ 
+ def parse_snort_severity(msg: str) -> Severity:
+@@ -40,9 +41,7 @@
+     ts = parse_snort_timestamp(record)
+ 
+     msg = record.get("msg", "Unknown Snort Alert")
+-    sid = record.get("sid", 0)
+-    rev = record.get("rev", 1)
+-    gid = record.get("gid", 1)
++    gid, sid, rev = parse_snort_identity(record)
+     category = record.get("class", "Generic Security Event")
+ 
+     src_ip = required_ip(record, "src_addr")

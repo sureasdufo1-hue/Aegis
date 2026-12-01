@@ -1,0 +1,80 @@
+{
+  "scope": "EXPLICIT_DISTINCT_CANONICAL_ASSETS_NOT_INFERRED_SAME_SERVICE",
+  "assets": [
+    {
+      "asset": {
+        "id": "soc-victim",
+        "label": "soc-victim · 보존 탐지 자산",
+        "kind": "VM",
+        "registration_basis": "ADR-013 및 EV-INTEL-002의 승인 Victim 역할·등록 사건"
+      },
+      "bindings": [
+        {
+          "producer": "soc",
+          "source_asset_id": "10.77.30.20",
+          "mapping_basis": "승인 Victim 주소·역할과 이미 등록된 보존 사건의 대상; 외부 자산과 IP 병합하지 않음",
+          "evidence_sha256": "8bd410aa6b5b5a8fed1a0a77e1c20926e93543a72bae8f85f79f2849b15a81f1",
+          "origin": "HISTORICAL_MEASURED"
+        }
+      ],
+      "context_sha256": "aee58893b374c55918c846c347d6d565a6048b5732c11b5b547c6e3a4438fadf",
+      "counts": {
+        "soc_cases": 4,
+        "vulnerability_findings": 0,
+        "response_cases": 0,
+        "product_assessments": 0,
+        "references": 4
+      }
+    },
+    {
+      "asset": {
+        "id": "assessment-debian-1ec96d5f",
+        "label": "Debian 점검 자산 · DEBIAN-1ec96d5f",
+        "kind": "ASSESSMENT_TARGET",
+        "registration_basis": "보존 SQLite의 정확한 native asset/run 식별자; SOC Victim과 별도 등록"
+      },
+      "bindings": [
+        {
+          "producer": "assessment",
+          "source_asset_id": "DEBIAN-1ec96d5f",
+          "mapping_basis": "지정 회차 AUTO-9abb119babac4483와 native 자산 ID의 명시적 연결",
+          "evidence_sha256": "216f6469c5624839df998f661fca458fd819226e7591baa5628912448028e2f5",
+          "origin": "NOT_VERIFIED"
+        }
+      ],
+      "context_sha256": "e121f6e76bf278bd0ee8ab27ff56a7b15d2f618a92fa92edee06bd5a096e6f12",
+      "counts": {
+        "soc_cases": 0,
+        "vulnerability_findings": 332,
+        "response_cases": 0,
+        "product_assessments": 0,
+        "references": 1
+      }
+    },
+    {
+      "asset": {
+        "id": "patch-demo-web",
+        "label": "demo-web · 격리 패치 대상",
+        "kind": "CONTAINER_TARGET",
+        "registration_basis": "보존 patch state의 정확한 targetEngineId; SOC Victim과 별도 등록"
+      },
+      "bindings": [
+        {
+          "producer": "patch",
+          "source_asset_id": "87c6f1b8-cdb2-4828-b7ff-1d2e0d352213",
+          "mapping_basis": "지정 state의 native targetEngineId와 등록 demo-web의 연결; 다른 엔진/VM과 별도",
+          "evidence_sha256": "4b182f25984d46de75b04851263cb0529200b61ff2c47ea0e0977cac97705bb4",
+          "origin": "HISTORICAL_MEASURED"
+        }
+      ],
+      "context_sha256": "4a98375c112d452db34899d05189f8c7a5c0cee72f92068a291807bc7d7b98b1",
+      "counts": {
+        "soc_cases": 0,
+        "vulnerability_findings": 0,
+        "response_cases": 1,
+        "product_assessments": 2,
+        "references": 2
+      }
+    }
+  ]
+}

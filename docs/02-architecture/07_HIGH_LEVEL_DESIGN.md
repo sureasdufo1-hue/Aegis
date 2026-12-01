@@ -1,4 +1,8 @@
 # 07_HIGH_LEVEL_DESIGN
+
+> **공통 이벤트 계약 대체 (2026-11-25):** [승인 ADR-017 A안](ADR-017-UNIFIED-EVENT-CONTRACT.md)의 새 저장 domain은 `NETWORK`, `HOST_ENDPOINT`, `AI_SECURITY`, `IDENTITY`, `APPLICATION`, `CLOUD`, `DATA_SECURITY`, `ORCHESTRATION`의8개다. UUIDv4 trace·정수 severity1~10·category 배열·추가 필드 거부가 상충 표현을 대체한다. 아래9개 component 분류와 날짜형/축약 trace·문자 등급은 역사 설명이며 새 wire enum/현재 실측으로 승격하지 않는다. VMware 구조·제품 버전·ADR-015/016·기존 증거는 유지하고 실제 인수는 별도다.
+
+> **Platform supersession (2026-11-24):** [ADR-013](ADR-013-VMWARE-WORKSTATION-PLATFORM.md) accepts the user's choice to reuse VMware Workstation instead of Hyper-V. Hyper-V-specific platform/network/capture implementation below is historical. Three-zone isolation, gateway boundary, passive sensor, pinned IDS/SIEM and evidence gates remain; VMware capture delivery is NOT VERIFIED until tested. Other existing profile conflicts are not automatically resolved.
 # AegisAI — 통합 시스템 상위설계서 (HLD)
 
 ---
@@ -397,7 +401,7 @@ flowchart LR
 
 정규화 과정에서 원본 데이터의 법적·포렌식 증적 가치가 훼손되지 않도록 다음 4대 불변 필드를 강제 보존한다.
 1. `event.original`: 소스로부터 수집된 최초의 완전한 원시 문자열 전문을 불변 보존.
-2. `aegis.raw_event_ref`: 원시 로그가 기록된 디바이스, 파일명, 오프셋 정보.
+2. `aegis.raw_event_ref`: [ADR-015](ADR-015-RAW-EVENT-REFERENCE.md)의 record SHA256 keyword 키. 원시 로그 위치·관측 device/inode·offset과 보관 사본은 기존 evidence manifest에서 이 키로 연결하고 미관측값은 발명하지 않는다.
 3. `aegis.evidence.pcap_sha256`: 관련 네트워크 패킷 덤프(PCAP)의 고유 암호 해시.
 4. `source_specific.*`: Suricata의 flow_id, Wazuh의 rule.id 등 벤더 고유 속성 보존.
 
@@ -1271,7 +1275,7 @@ AegisAI 플랫폼의 건전성을 보장하기 위한 6대 관측 영역:
 
 # 70. Schema → Component Mapping
 
-`05_SECURITY_EVENT_SCHEMA` 9대 도메인 생산자/소비자 매핑:
+새 `event.domain`은 ADR-017의8개 열거형이다. 아래9행은 이전 component별 생산자/소비자 분류를 보존한 역사 표이며 새 wire domain 매핑표가 아니다. source별8domain 매핑은 명시 profile로 검토한다.
 
 | 도메인 | 이벤트 유형 (`event.action`) | 생산자 (Producer) | 소비자 (Consumer) | 저장소 (Storage) | 상관분석 활용 |
 |---|---|---|---|---|:---:|
@@ -1452,7 +1456,7 @@ AegisAI 플랫폼의 상위 아키텍처 결정을 공식 기록한 12대 ADR �
 | 항목 | 아키텍처 기준선 | 거버넌스 상태 | 비고 |
 |---|---|:---:|---|
 | **L1 Core SOC 보존** | Suricata, Snort, Wazuh, ELK 4계층 유지 | `[FROZEN]` | 타협 불가의 최상위 원칙 |
-| **단일 이벤트 스키마** | ECS v8.11 + aegis.* 9대 도메인 17대 이벤트 | `[FROZEN]` | `05` 스키마 계약 동결 |
+| **단일 이벤트 스키마** | ECS v8.11 project profile + aegis.*; ADR-017의8domain/UUIDv4/numeric severity | `[APPROVED CONTRACT]` | 실제 source·저장·전체 인수 별도 |
 | **15분 상관분석 윈도우** | 900초 슬라이딩 윈도우 | `[APPROVED / VALIDATED]` | 단위 테스트 100% 통과 |
 | **AI 게이트웨이 인라인 방어** | 인바운드 403 차단, 아웃바운드 토큰화 | `[IMPLEMENTED]` | FastAPI 프로토타입 검증 완료 |
 | **RAG 코사인 유사도** | 임계치 0.65 이상 인출 | `[EXPERIMENTAL / PROPOSED]` | 벤치마크 테스트 후 고정 예정 |
@@ -1545,7 +1549,7 @@ AegisAI 상위 아키텍처의 10대 검증 축 평가 결과:
 - `02 Architecture`의 4-Layer 및 Closed-loop SOAR 모델 완전 계승.
 - `03 Threat Model`의 14개 위협 ID 및 10개 Trust Boundary 충돌 없음.
 - `04 Requirements`의 112개 기능/보안 요구사항 누락 없음.
-- `05 Schema`의 9대 도메인 17대 이벤트 명칭 100% 일치.
+- 새 `05 Schema`의 ADR-017 8domain 계약을 사용한다. 기존9개 분류·17개 예시의 소급 변환/일치 인수를 주장하지 않는다.
 - `06 Policy`의 5대 판정 모델, 12개 PDR, 파라미터 거버넌스 상태 완전 준수.
 - **충돌 사항**: `ARCH-CONFLICT-000` (검토 결과 어떠한 상호 충돌도 발견되지 않음).
 
@@ -1590,7 +1594,7 @@ AegisAI 플랫폼에서 절대 허용되지 않는 15대 설계 금지 사항:
 - `THR-AIGW-001` ~ `THR-SOAR-002` 14대 위협에 대한 방어 컴포넌트 및 통제 메커니즘 매핑 완료 (Ch 68).
 
 ### E. Schema Flow Matrix
-- `network`, `threat`, `ai_gateway`, `ai_dlp`, `rag`, `agent`, `hitl`, `response`, `audit` 9대 도메인의 생산자/소비자 매핑 완료 (Ch 70).
+- Ch70의 역사9개 component 분류와 새 ADR-017의8개 wire domain을 구분한다. 새 source profile별 매핑·동작 인수는 별도다.
 
 ### F. Policy Enforcement Matrix
 - `PDR-001` ~ `PDR-012`에 대한 OPA PDP 및 7대 PEP 집행 지점 매핑 완료 (Ch 71).

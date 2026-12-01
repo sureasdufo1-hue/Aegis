@@ -1,0 +1,123 @@
+{
+  "evidence_id": "EV-INTEL-001",
+  "recorded_at_utc": "2026-11-26T09:21:14.299903+00:00",
+  "result": "PASS",
+  "scope": "TWO_EXISTING_MEASURED_CASES_LOCAL_APPLICATION_FEEDBACK_NOT_NEW_INFERENCE_OR_NETWORK_DETECTION",
+  "origin": "HISTORICAL_MEASURED",
+  "cases": [
+    {
+      "case_id": "web-sql-20261125",
+      "result": "PASS",
+      "scope": "PREVIOUSLY_MEASURED_CASE_REVIEW_PROPOSAL_AND_REPORT_ONLY",
+      "candidate_id": "60f47a9ec705c7bec1ecb3b460229dc0fcbf413db49a043dbd4da2e4839dc4b1",
+      "kind": "PLAYBOOK_UPDATE",
+      "draft_sha256": "c1283d0be97b0e191c00181568886addb4981fca50ebf11919809e4dc7de1b84",
+      "input_sha256": "43e0d720dbb0219ccea3876cb085417cfbcac6604775356c2a044ea6d7523b04",
+      "review_id": "8eb92291-5c68-43f7-b701-6f4d2e1c7934",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "playbook": {
+        "path": "playbooks/03_web_attack_investigation.md",
+        "sha256": "3ac2fadcaefec2a3e61223eaa97eb11bc7d356b0a6ec589749c81acb58d078e1"
+      },
+      "report_sha256": "8ea71dc87b3ab0f08e43b0f7c439360215c7a1bdd210accfdeac7aa850a4fe17",
+      "original_verdict": "BENIGN",
+      "model_inference_now": 0,
+      "applied": false,
+      "actions_created": 0,
+      "source_case_unchanged": true,
+      "repeat_idempotent": true
+    },
+    {
+      "case_id": "diagnostic-20261124",
+      "result": "PASS",
+      "scope": "PREVIOUSLY_MEASURED_CASE_REVIEW_PROPOSAL_AND_REPORT_ONLY",
+      "candidate_id": "e1f7fe15e80a66910ce02904ea3c6d0669dedc96a63b9741e18e8fce5d1241e6",
+      "kind": "DETECTION_TUNING",
+      "draft_sha256": "eceeb95c76c42b527ab59fc53028b0e7fcd853b1d0cfc922773cfc9089518c2e",
+      "input_sha256": "c25620e0f46135ed207a9b5d1789c00984ca78499c76dedec008ef8ea5a65afe",
+      "review_id": "d240a048-ec9f-43b3-b006-8af8451c56d2",
+      "reviewer_trust": "LOCAL_SELF_REPORTED",
+      "playbook": {
+        "path": "playbooks/01_port_scan_investigation.md",
+        "sha256": "3a17100fae8f036eaca40ce413f78ab16e7f5528209b7ac6f1b6c06fd84bc507"
+      },
+      "report_sha256": "cb42e893b9634e0e3b67ebd6ed2fb74395652d1b4e80a0be18552b337a6e2de8",
+      "original_verdict": "BENIGN",
+      "model_inference_now": 0,
+      "applied": false,
+      "actions_created": 0,
+      "source_case_unchanged": true,
+      "repeat_idempotent": true
+    }
+  ],
+  "protected_bytes_unchanged": true,
+  "software_tests": [
+    {
+      "artifact": "affected-suite-01.xml",
+      "tests": 376,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": "32.825"
+    },
+    {
+      "artifact": "affected-fix-02.xml",
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": "2.164"
+    },
+    {
+      "artifact": "draft-epoch-supplement-03.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": "0.942",
+      "reason": "ADDED_AFTER_INITIAL_COLLECTION"
+    }
+  ],
+  "initial_failures_preserved": true,
+  "fixture_failures_resolved_by_scoped_rerun": true,
+  "lint": "PASS",
+  "fresh_process_reload": {
+    "result": "PASS",
+    "scope": "FRESH_PROCESS_HISTORICAL_RELOAD_NO_LIFESPAN_OR_MODEL",
+    "cases": [
+      {
+        "case_id": "web-sql-20261125",
+        "candidate_id": "60f47a9ec705c7bec1ecb3b460229dc0fcbf413db49a043dbd4da2e4839dc4b1"
+      },
+      {
+        "case_id": "diagnostic-20261124",
+        "candidate_id": "e1f7fe15e80a66910ce02904ea3c6d0669dedc96a63b9741e18e8fce5d1241e6"
+      }
+    ],
+    "new_model_inference": 0
+  },
+  "browser": {
+    "scope": "SEPARATE_OWNED_LOOPBACK_CHROME",
+    "cases": 2,
+    "explicit_idempotent_post_each": true,
+    "report_candidate_id_each": true,
+    "new_candidates_after_repeat": 0,
+    "application_js_errors": 0,
+    "favicon_404": 1,
+    "session_closed": true
+  },
+  "new_model_inference": 0,
+  "downloads": 0,
+  "rule_deployments": 0,
+  "actions_created": 0,
+  "knowledge_promotions": 0,
+  "case_verdict_changes": 0,
+  "model_runtime_baseline": "Qwen2.5 7B Q4_K_M / Ollama 0.33.3 / context8192",
+  "formal_gate_ledger_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "formal_gates": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "release_result": "BLOCKED",
+  "implementation_status": "IMPLEMENTATION IN PROGRESS"
+}

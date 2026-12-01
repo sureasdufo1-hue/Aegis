@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-27T08:28:56.686380+00:00",
+  "scope": "BOUNDED_OFFLINE_WORKQUEUE_SOURCE_AND_SEALED_BYTE_PRESERVATION_NOT_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "result": "PASS",
+  "preimages_manifest": {
+    "path": "runtime/investigation-board-2026-11-27/workqueue-application/preimages-manifest.json",
+    "bytes": 4616,
+    "sha256": "0773128dd0af6104aa9dcb01a9851f6cd5dd166caa966416d0700c8c69dfa550"
+  },
+  "protected_pins": [
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "bytes": 1593,
+      "sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "matches": true
+    },
+    {
+      "path": "docs/ai/reviewed-knowledge-2026-11-26.json",
+      "bytes": 3142,
+      "sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "matches": true
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "bytes": 54325,
+      "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-007/artifact-manifest.json",
+      "bytes": 4717,
+      "sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-008/artifact-manifest.json",
+      "bytes": 3627,
+      "sha256": "fac45d90437dfdc8cc05488ac70f5d8f773d9dfd9a516534c972e6b6962690ed",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-UI-009/artifact-manifest.json",
+      "bytes": 3907,
+      "sha256": "1af97ccf07f46eec07f9e4e427bef3b448ad73ab09f4bc53fc0b803ed89b6922",
+      "matches": true
+    },
+    {
+      "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+      "bytes": 17805,
+      "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709",
+      "matches": true
+    },
+    {
+      "path": "dashboard/static/workspace.js",
+      "bytes": 35808,
+      "sha256": "9dfcb36ddfd634108b6d2b05d206fbe066d9a252468c934c0b2c6aabed061fe2",
+      "matches": true
+    }
+  ],
+  "preimage_backups": {
+    "count": 10,
+    "matched": 10,
+    "mismatches": []
+  },
+  "sealed_evidence": [
+    {
+      "evidence_id": "EV-UI-007",
+      "manifest": {
+        "path": "evidence/EV-UI-007/artifact-manifest.json",
+        "bytes": 4717,
+        "sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2"
+      },
+      "listed_files": 27,
+      "matched_files": 27,
+      "mismatches": []
+    },
+    {
+      "evidence_id": "EV-UI-008",
+      "manifest": {
+        "path": "evidence/EV-UI-008/artifact-manifest.json",
+        "bytes": 3627,
+        "sha256": "fac45d90437dfdc8cc05488ac70f5d8f773d9dfd9a516534c972e6b6962690ed"
+      },
+      "listed_files": 20,
+      "matched_files": 20,
+      "mismatches": []
+    },
+    {
+      "evidence_id": "EV-UI-009",
+      "manifest": {
+        "path": "evidence/EV-UI-009/artifact-manifest.json",
+        "bytes": 3907,
+        "sha256": "1af97ccf07f46eec07f9e4e427bef3b448ad73ab09f4bc53fc0b803ed89b6922"
+      },
+      "listed_files": 22,
+      "matched_files": 22,
+      "mismatches": []
+    },
+    {
+      "evidence_id": "EV-INTEL-004",
+      "manifest": {
+        "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+        "bytes": 17805,
+        "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709"
+      },
+      "listed_files": 108,
+      "matched_files": 108,
+      "mismatches": []
+    }
+  ],
+  "listed_artifact_total": 177,
+  "listed_artifact_observations_sha256": "036f5748f8906780944be09485c69c0e9d91df15876f2e27b3959131e80a16bf",
+  "app": {
+    "before": {
+      "path": "runtime/investigation-board-2026-11-27/workqueue-application/preimages/dashboard__app.py",
+      "bytes": 114709,
+      "sha256": "1dacbb171acccef633e343a15d7afa8cd69bc98b63ae51cc5e8be92d7d122e50"
+    },
+    "after": {
+      "path": "dashboard/app.py",
+      "bytes": 115843,
+      "sha256": "6657bddae0df8312e40662882d9abcc184e05fd1a63ddc1a1f6446291b04fcab"
+    },
+    "changed_existing_functions": [
+      "case_review_validation_error"
+    ],
+    "existing_report_functions_unchanged": [
+      "_select_incident_report",
+      "get_incident_report",
+      "get_incident_report_markdown",
+      "get_incident_report_printable_html",
+      "get_soc_report",
+      "integrated_asset_report"
+    ],
+    "source_csp_unchanged": true,
+    "source_csp": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+  },
+  "controller": {
+    "changed_existing_function_bodies": [
+      "renderScope",
+      "renderCaseDetail",
+      "renderIntegratedAssetDetail",
+      "render",
+      "changeView"
+    ],
+    "added_functions": [
+      "workAuthority",
+      "workRefs",
+      "validateWorkContext",
+      "validateWorkPriority",
+      "validateWorkRow",
+      "validateWorkList",
+      "validateWorkDetail",
+      "newWorkForm",
+      "renderInvestigationWork",
+      "fetchWorkJSON",
+      "loadInvestigationWorkQueue",
+      "loadInvestigationWorkDetail",
+      "openWorkRegistration",
+      "saveInvestigationWork",
+      "downloadInvestigationWorkReport"
+    ],
+    "unchanged_existing_function_count": 121,
+    "legacy_review_form_identifiers": {
+      "ai-review-form": {
+        "before": 5,
+        "after": 5
+      },
+      "briefing-review-form": {
+        "before": 4,
+        "after": 4
+      },
+      "asset-briefing-review-form": {
+        "before": 2,
+        "after": 2
+      },
+      "case-improvement-form": {
+        "before": 2,
+        "after": 2
+      }
+    }
+  },
+  "template": {
+    "id_count": 78,
+    "all_ids_exactly_once": true,
+    "old_ids_preserved": true,
+    "added_ids": [
+      "investigation-work-root",
+      "investigation-work-summary",
+      "view-work"
+    ],
+    "scripts": [
+      {
+        "src": "/static/workspace.js",
+        "defer": null
+      },
+      {
+        "src": "/static/investigation-work.js",
+        "defer": null
+      },
+      {
+        "src": "/static/console.js",
+        "defer": null
+      }
+    ],
+    "static_form_ids": [
+      "intelligence-filter-form"
+    ],
+    "inline_handlers": [],
+    "remote_resources": []
+  },
+  "request_model_fields": {
+    "WorkCreateRequest": [
+      "subject_type",
+      "subject_id",
+      "origin",
+      "actor",
+      "reason",
+      "assignee",
+      "next_action",
+      "manual_criticality",
+      "exposure",
+      "context_reason"
+    ],
+    "WorkUpdateRequest": [
+      "expected_revision",
+      "actor",
+      "reason",
+      "status",
+      "assignee",
+      "next_action",
+      "closure_summary",
+      "manual_criticality",
+      "exposure",
+      "context_reason"
+    ]
+  },
+  "source_safety": {
+    "work_renderer_network_primitives": [],
+    "unsafe_html_or_eval_matches": {
+      "console.js": [],
+      "investigation-work.js": []
+    },
+    "css_network_or_import_matches": [],
+    "old_fetch_lines_retained": true,
+    "added_fetch_lines": [
+      "const response = await fetch(`/api/console/investigation-work${path}`, options);"
+    ]
+  },
+  "manual_review": {
+    "api_context": "REGISTERED_SERVER_CALLBACKS_ONLY_NO_HTTP_SOURCE_CONTEXT",
+    "source_signals": "EXACT_INCIDENT_AND_FINDING_VERDICTS_WITH_REGISTERED_REFS_NOT_SIGNATURE_WORDING",
+    "vex_scope": "PRODUCT_VERDICTS_IN_FROZEN_FACTS_NOT_CURRENT_DEPLOYMENT_OR_INCIDENT_SIGNALS",
+    "current_binding": "STALE_OR_UNAVAILABLE_DISPLAY_SOURCE_REVIEW_RECORDED_PRIORITY_AND_HISTORY_PRESERVED",
+    "workflow_updates": "FROZEN_CONTEXT_AND_EXPECTED_REVISION_UPDATE_DOES_NOT_REQUIRE_SOURCE_REQUERY_SUCCESS",
+    "http_writes": "NUMERIC_LOOPBACK_PEER_AND_HOST_EXACT_ORIGIN_LOCAL_INTENT_JSON_EXTRA_FIELDS_FORBIDDEN",
+    "authority": "LOCAL_SELF_REPORTED_INVESTIGATION_ONLY_ACTIONS_ZERO_NO_APPROVAL_OR_VERDICT_CHANGE",
+    "reports": "EXISTING_HANDLERS_UNCHANGED_NEW_REPORT_HAS_SEPARATE_WORK_HISTORY_AND_EXACT_BASE_STRING",
+    "legacy_clients": "ORIGINAL_VALIDATORS_FETCH_CALLS_AI_REVIEW_REPORT_AND_CURRENT_ALERT_HANDOFF_BODIES_UNCHANGED",
+    "material_issues_found": []
+  },
+  "current_source_pins": [
+    {
+      "path": "dashboard/app.py",
+      "bytes": 115843,
+      "sha256": "6657bddae0df8312e40662882d9abcc184e05fd1a63ddc1a1f6446291b04fcab"
+    },
+    {
+      "path": "dashboard/investigation_work.py",
+      "bytes": 23817,
+      "sha256": "e87ac3c5f5c20ce620753d3aab42335e9c3ddaad1234d114a076ad861e4681e0"
+    },
+    {
+      "path": "dashboard/investigation_work_api.py",
+      "bytes": 22537,
+      "sha256": "0f3bccb12a6ee5cb9def806d4310f3d0c089c244cd1e7d5c7ecd2bd2038df41c"
+    },
+    {
+      "path": "dashboard/static/console.js",
+      "bytes": 268330,
+      "sha256": "4e999811917fcf0f772dcca8c57926c02a0f6e50c1ec99c9f2c18dae9af19728"
+    },
+    {
+      "path": "dashboard/static/investigation-work.js",
+      "bytes": 14923,
+      "sha256": "f1eb635fb893f09b8af46d0cb49d1e70232ff37db513fe7f0c9621437afb2e64"
+    },
+    {
+      "path": "dashboard/static/console.css",
+      "bytes": 85310,
+      "sha256": "f62506c2cfac0cad33d9cfc281128ec1242025f593c15f7b4e6e7974974e25e3"
+    },
+    {
+      "path": "dashboard/templates/console.html",
+      "bytes": 19973,
+      "sha256": "abd87a7b62a944465b90c976e17673eeb94582202958d1ba2b582f79e1ea131c"
+    },
+    {
+      "path": "tests/test_investigation_work.py",
+      "bytes": 16693,
+      "sha256": "43c8dafa379a350b3fef842b111839a6b9f13c9f82049ed3c2d35f05e8bf6aff"
+    }
+  ],
+  "caveats": [
+    "No tests, lint, API/HTTP, browser, native-model, OS service or operational probes executed in this audit.",
+    "The new private journal and active preview state are intentionally outside the old seals and were not inspected or hashed here.",
+    "Hashes and source review prove the observed local byte preservation, not runtime workflow, accessibility, current collection, deployment, people authentication or E2E/release gates.",
+    "Manual criticality, exposure, assignee and actor are local self-reported investigation context, not authenticated operational authority.",
+    "Old source/AI report endpoint bodies are unchanged. Actual downloaded byte equality and workflow requests require the separate browser/API observations."
+  ]
+}

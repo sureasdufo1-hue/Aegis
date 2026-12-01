@@ -1,0 +1,63 @@
+{
+  "evidence_id": "EV-UI-001",
+  "result": "PASS",
+  "scope": "LOCAL_READ_ONLY_CONSOLE_DATA_API_AND_OBSERVED_DESKTOP_VIEWS_ONLY",
+  "recorded_at_utc": "2026-11-25T07:33:04Z",
+  "pytest": {
+    "tests": 55,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_duration_seconds": 12.079,
+    "console_duration_seconds": 12.14,
+    "warning_count": 1,
+    "warning": "Existing Starlette TestClient httpx deprecation; dependencies unchanged",
+    "junit_reference": "runtime/console-redesign-2026-11-25/pytest-01.xml",
+    "junit_sha256": "e875bb45ae2342ce7c32a0b05336f23cf16283688d51c616e735e9e57b20fe14",
+    "stdout_reference": "runtime/console-redesign-2026-11-25/pytest-01.log",
+    "stdout_sha256": "f35f32581d63c3a96a4929ef3d72eba12399a1d4e173bda99d53af127f18cbc2"
+  },
+  "javascript_syntax": {
+    "command": "node --check dashboard/static/console.js",
+    "exit_code": 0
+  },
+  "browser_observations": {
+    "method": "Actual CUA browser interaction and visible AX/screenshots, not a simulated DOM",
+    "origin": "http://127.0.0.1:8864",
+    "current_scope_metrics_unknown": true,
+    "historical_selected_alert_count": 5,
+    "historical_case_count": 3,
+    "sql_utf8_failure_visible": true,
+    "diagnostic_classification_false_positive_visible": true,
+    "return_to_current_scope_clears_historical_case": true,
+    "console_error_or_warning_logs": 0,
+    "automation_retry": "Label locator did not match once; observed select ID succeeded",
+    "screenshots": "Observed inline in browser tool; no screenshot file is claimed",
+    "mobile_and_full_accessibility_acceptance": "NOT VERIFIED"
+  },
+  "pcap_scope": "Local tests checked all eight allowlisted historical PCAP responses and SHA headers; no native recapture",
+  "runtime_gate_ledger_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "runtime_gate_ledger_unchanged": true,
+  "global_siem_e2e_release": "BLOCKED",
+  "not_verified": [
+    "Live collector and current service health",
+    "New native IDS or Wazuh pipeline execution",
+    "Wazuh Dashboard acceptance",
+    "Production deployment and full RBAC/DLP",
+    "Repository-wide regression and final secret review"
+  ],
+  "git_branch": "main",
+  "git_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+  "new_commit": false,
+  "source_sha256": {
+    "dashboard/app.py": "fddb2d6d3beb89e7cac549e0edd3c48d2bc40cd1d9c1cacaf1c6673381e5b3c2",
+    "dashboard/console_data.py": "34d23503e3b64d173107775b9386beaf2d072dc7059d3c9ab75eb43f286d3df7",
+    "dashboard/templates/console.html": "f167b7bb0a6420381729e21df7abb59f1d0fcf93d8cbcf5c05447e099cc4713e",
+    "dashboard/static/console.css": "ebd0edc011023f7d0d9ca7eeb4c1901ab3b30789ac1c10a39d2915f85481b774",
+    "dashboard/static/console.js": "0da2a5af0023bd4f4b67919c97f33e3a8b842122726b40bdf56b6be42ffc2c6c",
+    "tests/test_console_data.py": "eed9bbd1a52711ea52543832861d100304af291488949671ac39e00e91efd032",
+    "tests/test_console_api.py": "0df58aefc84cdb6698d58fc3918d3ad3ff7de019378f52192e29c0bb93b2f63a",
+    "tests/test_console_shell.py": "4bd8c473d06abd4e49ae09d9259d43867226393a3fcf10c4e914ea45fe1b32fb",
+    "tests/test_dashboard_api.py": "bc0da1322423d288a31fe05a7d12fff8f522a1578ecd542e3a5a5bbbcf618588"
+  }
+}

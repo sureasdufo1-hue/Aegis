@@ -1,0 +1,13 @@
+--- task-preimage/EVIDENCE_VALIDATION_CONTRACT.md
++++ docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md
+@@ -74,7 +74,9 @@
+ - 게이트의 PCAP 구조 검토는 기존 카빙 검사와 같은16MiB 범위다. 읽기 전 파일 길이와 실제 읽기 길이를 확인하고 읽기 자체도 상한+1바이트로 제한한다. 더 큰 파일은 BLOCKED이며, 해시만 맞는다는 이유로 구조를 검증했다고 판정하지 않는다.
+ - 알려진 합성 PCAP은 manifest 해시 대소문자나 서로 충돌하는 출처 필드로 실측 gate를 우회할 수 없다. 어느 출처 필드든 SYNTHETIC이면 해당 해시의 실측 사용을 차단한다. 구조/해시 통과 자체는 캡처 경위·동일 흐름·탐지 성공의 인증이 아니다.
+ - PCAP API도 출처 필드 중 하나라도 SYNTHETIC이면 원본·카빙 결과에 SYNTHETIC을 유지한다. 관측된 출처 선언이 모두 RUNTIME일 때만 해당 선언을 보존하며, RUNTIME과 UNKNOWN/잘못된 값이 충돌하면 UNKNOWN이다. 파일명을 바꾸거나 선호 필드 하나로 출처를 승격시키지 않는다.
+-- `/api/pcap/carve`는 `src_ip`, `dest_ip`/`dst_ip`, `src_port`, `dest_port`/`dst_port`, `protocol`, `filename`을 받는다. 제공한 모든 패킷 필터는 AND다. `bidirectional=true`일 때만 반전 흐름도 포함한다.
++- `/api/pcap/carve`는 `src_ip`, `dest_ip`/`dst_ip`, `src_port`, `dest_port`/`dst_port`/`port`, `protocol`/`proto`, `filename`을 받는다. 제공한 모든 패킷 필터는 AND다. `bidirectional=true`일 때만 반전 흐름도 포함한다. API와 엔진에서 별칭 충돌은 기존 HTTP 400/ValueError로 거부한다.
++- 미지원 query 키는 원본 PCAP을 읽기 전에 엔진 ValueError와 API request validation으로 거부한다. API extra 필드는 HTTP 422 대상이다. `start_time`/`end_time` 등의 시간구간 카빙 기능은 구현하지 않았으며, 이를 무시해 전체 파일 열람을 성공으로 반환하지 않는다. 원본 packet record의 timestamp 바이트 보존은 시간 필터 지원과 별개다.
++- API의 port/protocol/SID는 정수 또는 문자열 타입을 그대로 유지하고 boolean·실수의 정수 변환을 허용하지 않는다. `bidirectional`은 실제 JSON boolean만 허용한다. 범위·주소·문자열 숫자·protocol 유효성은 기존 엔진 검사를 따른다.
+ - 무일치는 `status="no_match"`, frames=[], download_url=null이다. 다른 샘플로 자동 대체하지 않는다.
+ - 시나리오만 지정한 원본 열람은 operation=scenario_inspection이며 실제 세션 필터와 구분한다.
+ - 파생 PCAP은 실제 일치 프레임의 원본 바이트·시각을 보존하고 원본/파생 해시·출처를 제공한다. 해시 일치는 실제 Lab에서 캡처됐다는 뜻이 아니다.

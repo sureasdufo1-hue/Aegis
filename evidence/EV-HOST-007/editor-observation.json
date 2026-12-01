@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-007",
+  "scope": "Read-only native VMnet10 current-value precheck; no transition application",
+  "recorded_at": "2026-11-23T21:47:43.853725+09:00",
+  "data_provenance": "RUNTIME_GUI_AND_SCOPED_READONLY_HOST_CHECKS",
+  "result": "BLOCKED",
+  "current_values_result": "PASS",
+  "apply_scope_result": "BLOCKED",
+  "editor": {
+    "path": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmnetcfg.exe",
+    "product_version": "17.5.2.23775571",
+    "sha256": "777fec25a9c79230023f3c2bd23e8054bbb8591d979a69f849a17d3086c5cc04",
+    "observed_pid": 31400,
+    "window_id": 8064624,
+    "context": "Administrator target; Orca input rejected as target_elevated"
+  },
+  "observed_at": {
+    "value": "2026-11-23T21:42:07+09:00",
+    "source": "Local raw capture file LastWriteTime; not an embedded exact capture timestamp"
+  },
+  "target": {
+    "network": "VMnet10",
+    "type": "Host-only",
+    "host_connection": "Connected",
+    "host_virtual_adapter_name": "VMware Network Adapter VMnet10",
+    "connect_host_virtual_adapter_checked": true,
+    "connect_host_control_enabled": true,
+    "use_local_dhcp_checked": false,
+    "dhcp_control_enabled": true,
+    "nat_settings_enabled": false,
+    "dhcp_settings_enabled": false,
+    "subnet": "10.77.10.0",
+    "mask": "255.255.255.0",
+    "apply_enabled": false
+  },
+  "observation_sources": {
+    "checked_and_radio_and_row_values": "Direct visual inspection of preserved administrator screenshot; UIA tree does not expose checked values or the selected row",
+    "adapter_and_subnet_and_disabled_apply": "Administrator screenshot and accessibility tree",
+    "independent_visual_review": "preservation_review subagent, read-only screenshot/tree review"
+  },
+  "apply_scope": {
+    "result": "BLOCKED",
+    "scope_preview_observed": false,
+    "common_nat_dhcp_restart_effect": "NOT VERIFIED",
+    "other_vmnet_application_effect": "NOT VERIFIED",
+    "reason": "The read-only screens observed did not show a pending-diff or service-impact preview. No checkbox was edited to request one.",
+    "limitation": "Disabled Apply in the current view does not establish the scope or service effects of a future checkbox change; absence of all possible preview functionality was not tested."
+  },
+  "authority": {
+    "existing_lab_scope": "VMnet10은 Lab 전용이며 재연결 가능",
+    "existing_scope_reference": "evidence/EV-HOST-006/scope-confirmation.json",
+    "current_user_statements": [
+      {
+        "kind": "USER_CONFIRMATION",
+        "purpose": "foreground read permission",
+        "statement": "전면 확인 허용"
+      },
+      {
+        "kind": "USER_CONFIRMATION",
+        "purpose": "manual administrator row selection",
+        "statement": "VMnet10 선택 완료"
+      },
+      {
+        "kind": "USER_CONFIRMATION",
+        "purpose": "manual Cancel closure",
+        "statement": "Cancel로 닫기 완료"
+      }
+    ],
+    "repeat_owner_confirmation_required": false
+  },
+  "actions": {
+    "successful_medium_context_row_selection": "Accessibility Select; delivery reported foreground; result subsequently checked in screenshot",
+    "change_settings": "Native Change Settings used; old editor process disappeared and administrator editor appeared",
+    "administrator_selection": "User performed; root read screenshot/tree",
+    "administrator_input_attempts": [
+      {
+        "operation": "VMnet10 row selection only",
+        "result": "BLOCKED",
+        "tool_error": "permission_denied",
+        "message": "target_elevated: vmnetcfg runs as administrator, so Windows blocks input to it from Orca; no input was sent",
+        "input_sent": false,
+        "retried": false
+      }
+    ],
+    "closure": "User clicked Cancel; separate process snapshot found vmnetcfg count zero",
+    "checkbox_changes": 0,
+    "apply_clicks": 0,
+    "ok_clicks": 0,
+    "network_configuration_mutations_executed": [],
+    "elevated_input_workaround_used": false
+  },
+  "closure": {
+    "user_statement": "Cancel로 닫기 완료",
+    "observed_at": "2026-11-23T21:45:57.4549355+09:00",
+    "process_name": "vmnetcfg",
+    "process_count": 0,
+    "result": "PASS"
+  },
+  "host_state_comparison": {
+    "path": "evidence/EV-HOST-007/host-state-comparison.json",
+    "sha256": "eaf1e3e617f5280e2a01a19b33b2b7dee374d138ba0bbc7abee4b55175410f24",
+    "result": "PASS",
+    "unchanged_successful_query_count": 11,
+    "repeated_unverified_queries": [
+      {
+        "id": "VMNET10-ROUTES-PersistentStore",
+        "error_id": "CmdletizationQuery_NotFound_InterfaceIndex,Get-NetRoute",
+        "interpretation": "Same provider/query limitation in both snapshots; not promoted to a fully observed runtime fact."
+      }
+    ],
+    "limitation": "Two bounded snapshots; not continuous monitoring or a whole-host invariance assertion. Source watch precedes deliberate documentation edits."
+  },
+  "retained_network_backup": {
+    "observed_at": "2026-11-23T21:47:43.853725+09:00",
+    "checks": [
+      {
+        "check": "existing source/copy bytes and SHA-256",
+        "filename": "netmap.conf",
+        "source": "C:\\ProgramData\\VMware\\netmap.conf",
+        "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\netmap.conf",
+        "source_sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+        "copy_sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254",
+        "result": "PASS"
+      },
+      {
+        "check": "existing source/copy bytes and SHA-256",
+        "filename": "vmnetdhcp.conf",
+        "source": "C:\\ProgramData\\VMware\\vmnetdhcp.conf",
+        "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnetdhcp.conf",
+        "source_sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+        "copy_sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+        "result": "PASS"
+      },
+      {
+        "check": "existing source/copy bytes and SHA-256",
+        "filename": "vmnetnat.conf",
+        "source": "C:\\ProgramData\\VMware\\vmnetnat.conf",
+        "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnetnat.conf",
+        "source_sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+        "copy_sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+        "result": "PASS"
+      },
+      {
+        "check": "existing source/copy bytes and SHA-256",
+        "filename": "network-impact-raw.json",
+        "source": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\wp04-recovery-2026-11-23\\vmnet10\\network-impact-raw.json",
+        "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\network-impact-raw.json",
+        "source_sha256": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+        "copy_sha256": "105744178511d987303558574f4a9c99f521d99d85e2b07e489bbad84f44d6e8",
+        "result": "PASS"
+      },
+      {
+        "check": "existing registry_export SHA-256",
+        "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10.reg",
+        "sha256": "c62c3e81d64888425d45e01bb50b630ff91a3f3b12bad859e782ec2d57e69a2c",
+        "result": "PASS"
+      },
+      {
+        "check": "existing manifest SHA-256",
+        "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10-recovery-manifest.json",
+        "sha256": "e30bb8310296e59cbfc987297b7bbed5b51fd1595bc5882fe42223c71e48e446",
+        "result": "PASS"
+      }
+    ],
+    "result": "PASS",
+    "restore_result": "BLOCKED",
+    "limitation": "Four source/copy pairs plus retained registry export/manifest digests only. No import, restore or new backup writes. Same physical Disk0."
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/admin-wait-vmnet10.json",
+      "sha256": "72d66da4a116baa096d4dd6e5289d5424862b84f4dbd3709bc45d6cc35e065cc",
+      "bytes": 538,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/apps-after-elevation-request.json",
+      "sha256": "f8d58c0189ac119babff27942bc3eea4263fa1b681e9fdc91104363fe03f0068",
+      "bytes": 3186,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/change-settings-request.json",
+      "sha256": "526314d8c662c16859f8e1511674fea72cb3d9a732ee7820afb969092cafe49c",
+      "bytes": 1175,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-admin-foreground.json",
+      "sha256": "551da2355e086b70e8c21f9f7002e2435d8ca1af74e6af909e3e4b249e05ebbf",
+      "bytes": 3566,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-admin-initial.json",
+      "sha256": "e75a11d60d454c0eccf73346130a6b91f24dd2bafc00370218c36799bbaa87fe",
+      "bytes": 3566,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-admin-select-vmnet10.json",
+      "sha256": "aff1f8e20797ab3c70b60ba31e32ed5913924dfef5719f916b471ea14f6c1e41",
+      "bytes": 619,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-admin-vmnet10-selected.png",
+      "sha256": "6839453b5df9e0594c87da345ad1bab22fb169518341b6a92872bd397674d7b1",
+      "bytes": 33624,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-admin-vmnet10-user-selected.json",
+      "sha256": "50bb3c1db5bdffb65cfa2a4f4e68d6433f704f8acc40f03f5137f1ec0620cf04",
+      "bytes": 3314,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-before-elevation.json",
+      "sha256": "18b62aba7e14023c2d1d1e9c925518bf82e1f0f3e3abf8fea47970596b415f3f",
+      "bytes": 5523,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-closure-process-check.json",
+      "sha256": "69bb181140125245624534cc6553ab23c5e1857cbf0da3a409dfe7093533217f",
+      "bytes": 171,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-initial.json",
+      "sha256": "15dcb783893b1b0144692731ecebfb028e3fc32e804cf94a992f81312b1dfb1d",
+      "bytes": 5872,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-medium-vmnet10-selected.png",
+      "sha256": "3f6b7af053cf1cda702ce748b00ea3b50d24e254e1d130c19a7c46e735227a32",
+      "bytes": 31777,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/editor-vmnet10-selected.json",
+      "sha256": "e621b51a5c3faa94f844f2f4a7bb2f8120d7794d5014384cb8148c8a00291e67",
+      "bytes": 2855,
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-precheck-2026-11-23/gui/launch-editor.json",
+      "sha256": "654de79ce3e2a8107a56dc434f43e116bf144ffc667754b597e8ae9c3584bf00",
+      "bytes": 320,
+      "local_only": true
+    }
+  ],
+  "privacy": "Raw GUI captures and app inventory remain Git ignored locally; repository observation includes VMnet10 target facts only. Covered initial screenshot was excluded from visual evidence.",
+  "skill": {
+    "name": "orca-computer-use",
+    "path": "C:/Users/user/.agents/skills/computer-use/SKILL.md",
+    "executable": "C:/Users/user/AppData/Local/Programs/orca/resources/bin/orca.exe",
+    "guide": "Version-matched guide read through skills get computer-use --json before GUI calls"
+  },
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-MIRROR-01": "FAIL",
+    "GATE-NET-01": "BLOCKED"
+  },
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  },
+  "next_step": "Resolve the unverified Apply impact within the defined single-network scope before applying. Current Orca cannot input into the administrator editor; any administrator interaction needs user control or an explicitly authorized supported elevated session. No bypass, shared-service restart or alternate CIDR."
+}

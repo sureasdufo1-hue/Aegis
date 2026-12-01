@@ -1,0 +1,426 @@
+{
+  "evidence_id": "EV-HOST-003",
+  "schema_version": 1,
+  "scope": "administrator_readonly_hyperv_inventory",
+  "data_provenance": "RUNTIME",
+  "started_at": "2026-11-23T19:57:23.5812898+09:00",
+  "completed_at": "2026-11-23T19:57:45.2334854+09:00",
+  "administrator": true,
+  "collection_status": "PASS",
+  "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+  "working_tree": "uncommitted",
+  "collector": {
+    "path": "scripts/collect_hyperv_readonly.ps1",
+    "reviewed_sha256": "f578398d274e3f4a2163018f486eded664551e9f9a65213de2f090fc349187e4",
+    "current_sha256": "b5d07f42857f63baa15f30c8800029d36b0312c51fb21e2fa45326f3b3f6d853",
+    "method": "standard Windows UAC; one-shot read-only collector; no persistent elevated service",
+    "executed_snapshot_path": "runtime/wp03-admin-followup-2026-11-23/admin-20261123T195719/collector-executed.ps1",
+    "executed_sha256": "f578398d274e3f4a2163018f486eded664551e9f9a65213de2f090fc349187e4",
+    "post_collection_hardening": "After the administrator observation, source rejects existing reparse ancestors and report overwrites. The executed original is preserved above. Hardened source was tested without repeating administrator host queries."
+  },
+  "raw_evidence": {
+    "path": "runtime/wp03-admin-followup-2026-11-23/admin-20261123T195719/inventory.json",
+    "sha256": "24627f7a23bf5f7a3e8bdbc47b0197dd565948e48e0bd9b6f1c51ff7b6faabd7",
+    "scope": "local ignored runtime; unrelated VM/switch/default path metadata not published"
+  },
+  "observations": [
+    {
+      "id": "OPTIONAL-FEATURE",
+      "command": "Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All",
+      "observed_at": "2026-11-23T19:57:23.8326364+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 1,
+      "actual": [
+        {
+          "FeatureName": "Microsoft-Hyper-V-All",
+          "State": "Enabled",
+          "RestartRequired": 1,
+          "restart_required_field_interpretation": "NOT VERIFIED; this is not proof of a currently pending host reboot"
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "HYPERV-VMS",
+      "command": "Get-VM | Select configuration metadata",
+      "observed_at": "2026-11-23T19:57:29.5078607+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 4,
+      "actual": [
+        {
+          "Name": "soc-attacker",
+          "State": "Saved",
+          "Generation": 2,
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "MemoryAssigned": 0,
+          "ProcessorCount": 2
+        },
+        {
+          "Name": "soc-gateway",
+          "State": "Saved",
+          "Generation": 2,
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "MemoryAssigned": 0,
+          "ProcessorCount": 1
+        },
+        {
+          "Name": "soc-sensor",
+          "State": "Saved",
+          "Generation": 2,
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "MemoryAssigned": 0,
+          "ProcessorCount": 4
+        },
+        {
+          "Name": "soc-victim",
+          "State": "Saved",
+          "Generation": 2,
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "MemoryAssigned": 0,
+          "ProcessorCount": 2
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "HYPERV-HOST-PATHS",
+      "command": "Get-VMHost | Select default storage paths",
+      "observed_at": "2026-11-23T19:57:33.0709406+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 1,
+      "actual": [
+        {
+          "default_paths_collected_in_local_only_raw": true
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "HYPERV-SWITCHES",
+      "command": "Get-VMSwitch | Select switch metadata",
+      "observed_at": "2026-11-23T19:57:33.3224951+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 2,
+      "actual": [],
+      "excluded_unrelated_count": 2
+    },
+    {
+      "id": "HYPERV-ADAPTERS",
+      "command": "Get-VMNetworkAdapter -All | Select mirror metadata; cached IPs are not L3 proof",
+      "observed_at": "2026-11-23T19:57:35.4018061+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 9,
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "Name": "nic-attack",
+          "SwitchName": null,
+          "PortMirroringMode": "None",
+          "MacAddress": "00155D469707",
+          "IPAddresses": [],
+          "cached_ip_addresses_are_not_guest_l3_proof": true
+        },
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-mgmt",
+          "SwitchName": null,
+          "PortMirroringMode": "None",
+          "MacAddress": "00155D469701",
+          "IPAddresses": [],
+          "cached_ip_addresses_are_not_guest_l3_proof": true
+        },
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-attack",
+          "SwitchName": null,
+          "PortMirroringMode": "None",
+          "MacAddress": "00155D469702",
+          "IPAddresses": [],
+          "cached_ip_addresses_are_not_guest_l3_proof": true
+        },
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-victim",
+          "SwitchName": null,
+          "PortMirroringMode": "None",
+          "MacAddress": "00155D469703",
+          "IPAddresses": [],
+          "cached_ip_addresses_are_not_guest_l3_proof": true
+        },
+        {
+          "VMName": "soc-sensor",
+          "Name": "nic-mgmt",
+          "SwitchName": null,
+          "PortMirroringMode": "None",
+          "MacAddress": "00155D469705",
+          "IPAddresses": [],
+          "cached_ip_addresses_are_not_guest_l3_proof": true
+        },
+        {
+          "VMName": "soc-sensor",
+          "Name": "nic-monitor",
+          "SwitchName": null,
+          "PortMirroringMode": "Destination",
+          "MacAddress": "00155D469706",
+          "IPAddresses": [],
+          "cached_ip_addresses_are_not_guest_l3_proof": true
+        },
+        {
+          "VMName": "soc-victim",
+          "Name": "nic-victim",
+          "SwitchName": null,
+          "PortMirroringMode": "Source",
+          "MacAddress": "00155D469704",
+          "IPAddresses": [],
+          "cached_ip_addresses_are_not_guest_l3_proof": true
+        }
+      ],
+      "excluded_unrelated_count": 2
+    },
+    {
+      "id": "LAB-DISK-ATTACHMENTS",
+      "command": "Get-VMHardDiskDrive for observed approved lab VMs only",
+      "observed_at": "2026-11-23T19:57:38.0106890+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 4,
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "DiskNumber": null
+        },
+        {
+          "VMName": "soc-gateway",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "DiskNumber": null
+        },
+        {
+          "VMName": "soc-sensor",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "DiskNumber": null
+        },
+        {
+          "VMName": "soc-victim",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "DiskNumber": null
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "LAB-VHD-METADATA",
+      "command": "Get-VHD for attached approved lab VHD/VHDX/AVHDX only; no mount",
+      "observed_at": "2026-11-23T19:57:38.9570976+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 4,
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "FileSize": 4194304,
+          "Size": 42949672960,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "Attached": false,
+          "MinimumSize": null
+        },
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "FileSize": 4194304,
+          "Size": 17179869184,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "Attached": false,
+          "MinimumSize": null
+        },
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "FileSize": 4194304,
+          "Size": 85899345920,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "Attached": false,
+          "MinimumSize": null
+        },
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "FileSize": 4194304,
+          "Size": 32212254720,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "Attached": false,
+          "MinimumSize": null
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "FIXED-DRIVES",
+      "command": "Get-CimInstance Win32_LogicalDisk -Filter DriveType=3",
+      "observed_at": "2026-11-23T19:57:40.1150381+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 2,
+      "actual": [
+        {
+          "DeviceID": "C:",
+          "Size": 1891237883904,
+          "FreeSpace": 43047538688
+        },
+        {
+          "DeviceID": "I:",
+          "Size": 107373129728,
+          "FreeSpace": 88026324992
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "LAB-HOST-ADAPTERS",
+      "command": "Get-NetAdapter for VMnet10 and approved soc adapters",
+      "observed_at": "2026-11-23T19:57:40.3236969+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 1,
+      "actual": [
+        {
+          "Name": "VMware Network Adapter VMnet10",
+          "ifIndex": 10,
+          "Status": "Up",
+          "MacAddress": "00-50-56-C0-00-0A",
+          "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10"
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "LAB-HOST-IPV4",
+      "command": "Get-NetIPAddress for VMnet10 or 10.77 lab addresses",
+      "observed_at": "2026-11-23T19:57:42.8524750+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 1,
+      "actual": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "IPAddress": "10.77.10.1",
+          "PrefixLength": 24
+        }
+      ],
+      "excluded_unrelated_count": 0
+    },
+    {
+      "id": "LAB-HOST-ROUTES",
+      "command": "Get-NetRoute for VMnet10 or 10.77 prefixes",
+      "observed_at": "2026-11-23T19:57:45.1394030+09:00",
+      "query_result": "PASS",
+      "error": null,
+      "total_observed_count": 5,
+      "actual": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "255.255.255.255/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "224.0.0.0/4",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "10.77.10.255/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "10.77.10.1/32",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        },
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "DestinationPrefix": "10.77.10.0/24",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        }
+      ],
+      "excluded_unrelated_count": 0
+    }
+  ],
+  "findings": {
+    "expected_switches_absent": [
+      "soc-vsw-attack",
+      "soc-vsw-mgmt",
+      "soc-vsw-victim"
+    ],
+    "approved_vm_count": 4,
+    "approved_vm_states": {
+      "soc-attacker": "Saved",
+      "soc-gateway": "Saved",
+      "soc-sensor": "Saved",
+      "soc-victim": "Saved"
+    },
+    "all_lab_adapters_disconnected": true,
+    "lab_guest_ip_state": "NOT VERIFIED",
+    "lab_packet_visibility": "NOT VERIFIED",
+    "virtual_disk_capacity_bytes": 178241142784,
+    "attached_differencing_files_bytes": 16777216,
+    "disk_parent_chain_integrity": "NOT VERIFIED"
+  },
+  "gates": {
+    "GATE-HOST-01": {
+      "status": "BLOCKED",
+      "reason": "Read access is now verified; storage growth, address collision and environment readiness remain unresolved"
+    },
+    "GATE-MIRROR-01": {
+      "status": "FAIL",
+      "reason": "Expected shared victim vSwitch is absent and source/destination adapters have SwitchName=null; matching mode flags alone are insufficient"
+    },
+    "GATE-NET-01": {
+      "status": "BLOCKED",
+      "reason": "Guest L3, routing/firewall and same-flow sensor tcpdump have not been tested"
+    }
+  },
+  "changes": [],
+  "note": "Query completion is not deployment readiness. Saved VMs and differencing chains must be preserved; no resume/start/merge/checkpoint removal/mount/network mutation ran."
+}

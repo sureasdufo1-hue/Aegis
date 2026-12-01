@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="20" skipped="0" tests="38" time="1.864" timestamp="2026-11-25T09:45:46.666076+09:00" hostname="DESKTOP-QIFELML"><testcase classname="tests.test_raw_archive" name="test_unreviewed_or_unknown_policy_rejects_before_new_run[None]" time="0.005" /><testcase classname="tests.test_raw_archive" name="test_unreviewed_or_unknown_policy_rejects_before_new_run[policy1]" time="0.003" /><testcase classname="tests.test_raw_archive" name="test_unreviewed_or_unknown_policy_rejects_before_new_run[policy2]" time="0.003" /><testcase classname="tests.test_raw_archive" name="test_unreviewed_or_unknown_policy_rejects_before_new_run[policy3]" time="0.003" /><testcase classname="tests.test_raw_archive" name="test_unreviewed_or_unknown_policy_rejects_before_new_run[policy4]" time="0.003" /><testcase classname="tests.test_raw_archive" name="test_unreviewed_or_unknown_policy_rejects_before_new_run[policy5]" time="0.002" /><testcase classname="tests.test_raw_archive" name="test_explicit_storage_denial_and_missing_policy_guard_do_not_create_run" time="0.004" /><testcase classname="tests.test_raw_archive" name="test_windows_requires_explicit_permission_callback_before_io" time="0.003" /><testcase classname="tests.test_raw_archive" name="test_windows_unc_and_device_paths_are_refused_before_filesystem_observation" time="0.001" /><testcase classname="tests.test_raw_archive" name="test_root_permission_guard_denies_before_run_creation_and_hides_exception" time="0.004" /><testcase classname="tests.test_raw_archive" name="test_store_guard_sees_exact_bytes_and_denies_before_record_creation" time="0.005" /><testcase classname="tests.test_raw_archive" name="test_permission_guard_checks_empty_file_before_any_original_write" time="0.007" /><testcase classname="tests.test_raw_archive" name="test_store_guard_exception_is_fixed_error_and_original_is_not_persisted" time="0.004" /><testcase classname="tests.test_raw_archive" name="test_exact_utf8_framing_roundtrip_and_reopen_read_only" time="0.120"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_exact_utf8_framing_roundt0/synthetic-private-root')
+
+    def test_exact_utf8_framing_roundtrip_and_reopen_read_only(private_root):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:62: in sealed
+    receipt = archive.add(input_evidence(), source_type="suricata_eve")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_export_defaults_to_digest_keyword_and_original_requires_opt_in" time="0.009"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_export_defaults_to_digest0/synthetic-private-root')
+
+    def test_export_defaults_to_digest_keyword_and_original_requires_opt_in(private_root):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:62: in sealed
+    receipt = archive.add(input_evidence(), source_type="suricata_eve")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_original_export_denial_still_allows_guarded_metadata_only" time="0.010"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_original_export_denial_st0/synthetic-private-root')
+
+    def test_original_export_denial_still_allows_guarded_metadata_only(private_root):
+&gt;       archive, receipt, seal = sealed(private_root, policy=approved_policy(allow_export_original=False))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:62: in sealed
+    receipt = archive.add(input_evidence(), source_type="suricata_eve")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_resolve_policy_denial_precedes_reading_original_record" time="0.009"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_resolve_policy_denial_pre0/synthetic-private-root')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D74AD23E30&gt;
+
+    def test_resolve_policy_denial_precedes_reading_original_record(private_root, monkeypatch):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:62: in sealed
+    receipt = archive.add(input_evidence(), source_type="suricata_eve")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_release_guard_can_refuse_verified_bytes_before_return" time="0.010"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_release_guard_can_refuse_0/synthetic-private-root')
+
+    def test_release_guard_can_refuse_verified_bytes_before_return(private_root):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:62: in sealed
+    receipt = archive.add(input_evidence(), source_type="suricata_eve")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_duplicate_record_bytes_retain_two_distinct_source_observations" time="0.016"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_duplicate_record_bytes_re0/synthetic-private-root')
+
+    def test_duplicate_record_bytes_retain_two_distinct_source_observations(private_root):
+        archive = create(private_root)
+        first = archive.add(input_evidence(offset=10), source_type="suricata_eve")
+&gt;       second = archive.add(input_evidence(offset=900), source_type="wazuh_alert")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_record_artifact_whole_source_and_pcap_hash_scopes_are_not_conflated" time="0.026"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_record_artifact_whole_sou0/synthetic-private-root')
+
+    def test_record_artifact_whole_source_and_pcap_hash_scopes_are_not_conflated(private_root):
+        archive = create(private_root)
+        upstream = {"pcap_sha256": "a" * 64, "whole_source_file_sha256": "b" * 64}
+        receipt = archive.add(input_evidence(), source_type="suricata_eve", upstream_reference=upstream)
+&gt;       archive.finalize()
+
+tests\test_raw_archive.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:358: in finalize
+    s = self._write("seal.json", seal_raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_caller_and_policy_context_mutation_cannot_rewrite_retained_manifest" time="0.029"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_caller_and_policy_context0/synthetic-private-root')
+
+    def test_caller_and_policy_context_mutation_cannot_rewrite_retained_manifest(private_root):
+        upstream = {"nested": {"value": "before"}}
+    
+        def mutating_guard(_action, context, _raw):
+            context["record"]["source_type"] = "altered-by-test-double"
+            return True
+    
+        archive = create(private_root, policy_guard=mutating_guard)
+        receipt = archive.add(input_evidence(), source_type="suricata_eve", upstream_reference=upstream)
+        upstream["nested"]["value"] = "after"
+&gt;       archive.finalize()
+
+tests\test_raw_archive.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:358: in finalize
+    s = self._write("seal.json", seal_raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_tampered_artifact_bytes_are_not_returned[record]" time="0.419"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_tampered_artifact_bytes_a0/synthetic-private-root')
+target = 'record'
+
+    @pytest.mark.parametrize("target", ["record", "manifest", "seal"])
+    def test_tampered_artifact_bytes_are_not_returned(private_root, target):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:63: in sealed
+    return archive, receipt, archive.finalize()
+                             ^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:354: in finalize
+    m = self._write("manifest.json", raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_tampered_artifact_bytes_are_not_returned[manifest]" time="0.009"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_tampered_artifact_bytes_a1/synthetic-private-root')
+target = 'manifest'
+
+    @pytest.mark.parametrize("target", ["record", "manifest", "seal"])
+    def test_tampered_artifact_bytes_are_not_returned(private_root, target):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:62: in sealed
+    receipt = archive.add(input_evidence(), source_type="suricata_eve")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_tampered_artifact_bytes_are_not_returned[seal]" time="0.011"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_tampered_artifact_bytes_a2/synthetic-private-root')
+target = 'seal'
+
+    @pytest.mark.parametrize("target", ["record", "manifest", "seal"])
+    def test_tampered_artifact_bytes_are_not_returned(private_root, target):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:62: in sealed
+    receipt = archive.add(input_evidence(), source_type="suricata_eve")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_wrong_external_seal_hash_and_identity_are_not_adopted" time="0.018"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_wrong_external_seal_hash_0/synthetic-private-root')
+
+    def test_wrong_external_seal_hash_and_identity_are_not_adopted(private_root):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:63: in sealed
+    return archive, receipt, archive.finalize()
+                             ^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:354: in finalize
+    m = self._write("manifest.json", raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_no_fallback_for_unknown_digest_observation_or_unsafe_artifact_path" time="0.026"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_no_fallback_for_unknown_d0/synthetic-private-root')
+
+    def test_no_fallback_for_unknown_digest_observation_or_unsafe_artifact_path(private_root):
+&gt;       archive, receipt, seal = sealed(private_root)
+                                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_raw_archive.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_raw_archive.py:63: in sealed
+    return archive, receipt, archive.finalize()
+                             ^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:358: in finalize
+    s = self._write("seal.json", seal_raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_observed_symlink_ancestor_is_refused_without_creating_actual_link" time="0.004" /><testcase classname="tests.test_raw_archive" name="test_existing_run_and_existing_record_are_never_overwritten_or_adopted" time="0.010" /><testcase classname="tests.test_raw_archive" name="test_record_and_total_body_and_count_budgets_precede_add_write" time="0.085"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_record_and_total_body_and0/synthetic-private-root')
+
+    def test_record_and_total_body_and_count_budgets_precede_add_write(private_root):
+        raw = b"{}\n"
+        # Isolate count from byte limits rather than having both reject the same add.
+        for label, total, count in (("total", 4, 128), ("count", 1024, 1)):
+            archive = create(private_root, run="synthetic-budget-" + label,
+                             max_record_bytes=3, max_total_bytes=total, max_records=count)
+            archive.add(input_evidence(raw), source_type="test_record")
+            before = {p.name: p.read_bytes() for p in archive.records.iterdir()}
+            with pytest.raises(ArchiveError, match="ARCHIVE_RECORD_BUDGET"):
+                archive.add(input_evidence(raw), source_type="test_record")
+            assert {p.name: p.read_bytes() for p in archive.records.iterdir()} == before
+&gt;           archive.finalize()
+
+tests\test_raw_archive.py:354: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:358: in finalize
+    s = self._write("seal.json", seal_raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_record_size_and_metadata_budgets_do_not_persist_rejected_data" time="0.007" /><testcase classname="tests.test_raw_archive" name="test_manifest_budget_preserves_record_without_creating_partial_manifest" time="0.010"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_manifest_budget_preserves0/synthetic-private-root')
+
+    def test_manifest_budget_preserves_record_without_creating_partial_manifest(private_root):
+        archive = create(private_root, max_manifest_bytes=64)
+&gt;       archive.add(input_evidence(), source_type="test_record")
+
+tests\test_raw_archive.py:368: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_unsafe_source_type_and_limits_are_refused_before_record_write" time="0.006" /><testcase classname="tests.test_raw_archive" name="test_empty_finalize_and_second_finalize_and_post_finalize_add_are_refused" time="0.011"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_empty_finalize_and_second0/synthetic-private-root')
+
+    def test_empty_finalize_and_second_finalize_and_post_finalize_add_are_refused(private_root):
+        archive = create(private_root)
+        with pytest.raises(ArchiveError, match="NONEMPTY_UNSEALED_PACKAGE_REQUIRED"):
+            archive.finalize()
+&gt;       archive.add(input_evidence(), source_type="test_record")
+
+tests\test_raw_archive.py:391: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_failed_finalize_keeps_partial_manifest_and_refuses_automatic_retry" time="0.009"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_failed_finalize_keeps_par0/synthetic-private-root')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D74D1D4E20&gt;
+
+    def test_failed_finalize_keeps_partial_manifest_and_refuses_automatic_retry(private_root, monkeypatch):
+        archive = create(private_root)
+&gt;       archive.add(input_evidence(), source_type="test_record")
+
+tests\test_raw_archive.py:401: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_interrupted_add_preserves_partial_record_and_cannot_seal_old_entries[KeyboardInterrupt]" time="0.009"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_interrupted_add_preserves0/synthetic-private-root')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D74D18CC50&gt;
+interrupt = &lt;class 'KeyboardInterrupt'&gt;
+
+    @pytest.mark.parametrize("interrupt", [KeyboardInterrupt, SystemExit])
+    def test_interrupted_add_preserves_partial_record_and_cannot_seal_old_entries(private_root, monkeypatch, interrupt):
+        archive = create(private_root)
+&gt;       archive.add(input_evidence(), source_type="test_record")
+
+tests\test_raw_archive.py:423: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_interrupted_add_preserves_partial_record_and_cannot_seal_old_entries[SystemExit]" time="0.017"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_interrupted_add_preserves1/synthetic-private-root')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D74D18CA50&gt;
+interrupt = &lt;class 'SystemExit'&gt;
+
+    @pytest.mark.parametrize("interrupt", [KeyboardInterrupt, SystemExit])
+    def test_interrupted_add_preserves_partial_record_and_cannot_seal_old_entries(private_root, monkeypatch, interrupt):
+        archive = create(private_root)
+        archive.add(input_evidence(), source_type="test_record")
+        original_write = archive._write
+    
+        def interrupted_write(path, raw):
+            original_write(path, raw)
+            raise interrupt("SYNTHETIC_OWNED_WRITE_INTERRUPT")
+    
+        monkeypatch.setattr(archive, "_write", interrupted_write)
+        with pytest.raises(interrupt):
+&gt;           archive.add(input_evidence(offset=99), source_type="test_record")
+
+tests\test_raw_archive.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:317: in add
+    artifact = self._write(f"records/r-{self._count + 1:06d}.raw", raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_raw_archive.py:427: in interrupted_write
+    original_write(path, raw)
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_interrupted_finalize_preserves_manifest_and_cannot_retry[KeyboardInterrupt]" time="0.021"><failure message="analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED">private_root = WindowsPath('C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/raw-preservation-2026-11-25/pytest-archive-01/test_interrupted_finalize_pres0/synthetic-private-root')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D74D1CCC80&gt;
+interrupt = &lt;class 'KeyboardInterrupt'&gt;
+
+    @pytest.mark.parametrize("interrupt", [KeyboardInterrupt, SystemExit])
+    def test_interrupted_finalize_preserves_manifest_and_cannot_retry(private_root, monkeypatch, interrupt):
+        archive = create(private_root)
+        archive.add(input_evidence(), source_type="test_record")
+        original_write = archive._write
+    
+        def interrupted_write(path, raw):
+            original_write(path, raw)
+            raise interrupt("SYNTHETIC_FINALIZE_INTERRUPT")
+    
+        monkeypatch.setattr(archive, "_write", interrupted_write)
+        with pytest.raises(interrupt):
+&gt;           archive.finalize()
+
+tests\test_raw_archive.py:452: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyzer\raw_archive.py:354: in finalize
+    m = self._write("manifest.json", raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_raw_archive.py:447: in interrupted_write
+    original_write(path, raw)
+analyzer\raw_archive.py:255: in _write
+    _need(after.st_size == len(raw) and _meta(after) == _meta(path.lstat()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = False, code = 'ARTIFACT_WRITE_IDENTITY_CHANGED'
+
+    def _need(value: bool, code: str) -&gt; None:
+        if not value:
+&gt;           raise ArchiveError(code)
+E           analyzer.raw_archive.ArchiveError: ARTIFACT_WRITE_IDENTITY_CHANGED
+
+analyzer\raw_archive.py:37: ArchiveError</failure></testcase><testcase classname="tests.test_raw_archive" name="test_interrupted_finalize_preserves_manifest_and_cannot_retry[SystemExit]" time="0.024" /></testsuite></testsuites>

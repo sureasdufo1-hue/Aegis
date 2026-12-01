@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-006",
+  "artifact": "recovery-readiness",
+  "scope": "runbook and existing recovery-file prechecks only; no actual restore or VM/network changes",
+  "data_provenance": "RUNTIME_READONLY_FILE_VERIFICATION with explicitly separated USER_ATTESTATION and PLANNED_PROCEDURE",
+  "requirement": "User-approved next steps 1-3: finalize recovery procedure, exact VMnet10 change/undo unit, limited P0 capacity budget. AGENTS.md 4/5/7/9/16/17/18/25/27/28.",
+  "design": "Keep approved four Hyper-V VMs, fixed identities/addresses, passive sensor and pinned IDS/SIEM versions.",
+  "implementation_phase": "WP-04 recovery procedure and pretransition readiness",
+  "test": "Re-read existing 32 source/copy hashes and lengths/source timestamps; source and copied-folder ACL comparisons; existing network-file/export/manifest hashes.",
+  "scenario": "Confirm already-created recovery files and define exact rollback boundaries before any VM/network transition.",
+  "observed_at": "2026-11-23T21:15:55.956294+09:00",
+  "created_at": "2026-11-23T21:21:37.219967+09:00",
+  "component": "Four Saved-state recovery sets and existing VMnet10 configuration backup",
+  "expected": "Retain original identities/paths and verified files; distinguish file integrity, chain usability, import compatibility and actual restore/boot.",
+  "actual": {
+    "precheck_checks": 8,
+    "precheck_result": "PASS",
+    "source_copy_pairs": 32,
+    "source_copy_hash_matches": 32,
+    "source_acl_matches": 32,
+    "network_files": 4,
+    "registry_export_hash_match": true,
+    "network_manifest_hash_match": true,
+    "source_vm_changes": [],
+    "recovery_copy_writes": []
+  },
+  "result": "BLOCKED",
+  "precheck_result": "PASS",
+  "restore_result": "BLOCKED",
+  "guest_boot": "NOT VERIFIED",
+  "pcap": "Not applicable; no packet traffic or capture",
+  "rule": "Not applicable; no detection/firewall changes",
+  "incident": "Not applicable",
+  "attack_mapping": "Not applicable; no forced ATT&CK mapping",
+  "backup_directory": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516",
+  "recovery_manifest": {
+    "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\recovery-manifest.json",
+    "sha256": "924fb71f7bbc976a31f5eec34661240ee917217a485497fc8753fd7601f7ef9f",
+    "repository_policy": "Outside repository; access-protected local raw VM/config/state copy. Do not commit or include payload in evidence packages."
+  },
+  "backup_scope": {
+    "file_count": 32,
+    "file_bytes": 146914036,
+    "disk_file_count": 8,
+    "configuration_and_state_file_count": 24,
+    "same_physical_disk": "Disk0 for both C: and I:; separate partitions",
+    "independent_disaster_recovery_result": "BLOCKED",
+    "copy_point_verified_at": "2026-11-23T20:57:01.9156108+09:00",
+    "guest_last_business_time": "NOT VERIFIED",
+    "rto": "NOT VERIFIED",
+    "rpo": "NOT VERIFIED"
+  },
+  "vm_targets": [
+    {
+      "vm": "soc-attacker",
+      "vm_id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+      "state_at_copy": "Saved",
+      "checkpoint_ids_at_copy": [
+        "8a82d7a6-3023-430a-816b-968f66222242"
+      ],
+      "automatic_checkpoints_at_copy": true,
+      "current_vm_state": "Saved",
+      "original_vm_root": "C:\\SOC-Lab\\vm\\soc-attacker",
+      "current_disk_heads_at_copy": [
+        "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+      ],
+      "nics_at_copy": [
+        "nic-attack|00155D469707||None"
+      ],
+      "current_configuration": {
+        "vm": "soc-attacker",
+        "vm_id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+        "checkpoint_ids": [
+          "8a82d7a6-3023-430a-816b-968f66222242"
+        ],
+        "source_current_vmcx": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx",
+        "copy_current_vmcx": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx"
+      },
+      "preserved_file_count": 8,
+      "preserved_bytes": 36581042,
+      "required_file_set": [
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker.vhdx",
+          "length": 4194304,
+          "sha256": "96165b98027039a7905ac67817801fd537fb6bf567f02ad929672227986c1e0f"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "length": 4194304,
+          "sha256": "30119dd6aa766f9f96080e7756898e8a93a8dac6176bc61b147f1adaf32ec3f5"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx",
+          "length": 51854,
+          "sha256": "604a65d4dd495e79c955953c1ca640c8af71f8c9cd0698f4710b38319e29b365"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs",
+          "length": 4194816,
+          "sha256": "85a866482c27407e2032e6951e307a65e4740fc90da3c27789c28dd34faf10e9"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS",
+          "length": 45092,
+          "sha256": "ae6f9646671958d71759781206539d79396e9f6796c0d09f8bbd2b24143737ac"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx",
+          "length": 73728,
+          "sha256": "c1bad671a042967c9875fd0edd75a9d886a7609e4fd6fd0abf44b36869a90872"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs",
+          "length": 4194816,
+          "sha256": "4a654c5b55b169585bbe39fc898525c9797cd29be523daf0522cad71b0b038bd"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS",
+          "length": 19632128,
+          "sha256": "718c716ce027ade1b52ce0ac8532f2f11893dd3194ce254bc5c6541638a28fb9"
+        }
+      ],
+      "current_state_observed_at": "2026-11-23T21:19:20.0853267+09:00",
+      "current_registration_and_checkpoint_match": true,
+      "current_configuration_version": "12.0",
+      "copied_config_compare_result": "BLOCKED",
+      "copied_config_compare_reason": "Same VM identifier already registered; compatibility report not returned."
+    },
+    {
+      "vm": "soc-gateway",
+      "vm_id": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "state_at_copy": "Saved",
+      "checkpoint_ids_at_copy": [
+        "3abe3567-f598-4c99-a34f-b5f28568eefb"
+      ],
+      "automatic_checkpoints_at_copy": true,
+      "current_vm_state": "Saved",
+      "original_vm_root": "C:\\SOC-Lab\\vm\\soc-gateway",
+      "current_disk_heads_at_copy": [
+        "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+      ],
+      "nics_at_copy": [
+        "nic-attack|00155D469702||None",
+        "nic-mgmt|00155D469701||None",
+        "nic-victim|00155D469703||None"
+      ],
+      "current_configuration": {
+        "vm": "soc-gateway",
+        "vm_id": "7a445086-3cae-4864-abd5-08f6608f2932",
+        "checkpoint_ids": [
+          "3abe3567-f598-4c99-a34f-b5f28568eefb"
+        ],
+        "source_current_vmcx": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx",
+        "copy_current_vmcx": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx"
+      },
+      "preserved_file_count": 8,
+      "preserved_bytes": 36288973,
+      "required_file_set": [
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway.vhdx",
+          "length": 4194304,
+          "sha256": "c92042ccceb7168b22224cb3ccdfd7b37c4c88dcb8d25d1ed49e6aa020fe005d"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "length": 4194304,
+          "sha256": "23ea72dc284330e2a81d30b1c4b339372eca0f7469b29fd647947dd27837eb30"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx",
+          "length": 58793,
+          "sha256": "50b712cb708919be4da71af57d2e0fd5fcdc3a84f1102936d985e4409aa5b9f2"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs",
+          "length": 4194816,
+          "sha256": "1d0100669feb121cae89c99124e906b0b504aa3a0fd29c8df5a9356ace343b47"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS",
+          "length": 45092,
+          "sha256": "1ee01579754cf46c8800483a2026680aab15ff2b065f5a8b2f42ca84953a6d7c"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx",
+          "length": 77824,
+          "sha256": "97957a9bcc494b8c239ece1ebc3c041460e9ed3bcfe1290671886ab231dc04d0"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs",
+          "length": 4194816,
+          "sha256": "6a463a9c29ef91c3ff67090334c1d2c6a3a2fb57a7d29b48fe91e9212de4b970"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS",
+          "length": 19329024,
+          "sha256": "25761cf51a9fce2f93d3584be39255a95af1678d701a02b8d47e7fa844eb33a2"
+        }
+      ],
+      "current_state_observed_at": "2026-11-23T21:19:21.4099357+09:00",
+      "current_registration_and_checkpoint_match": true,
+      "current_configuration_version": "12.0",
+      "copied_config_compare_result": "BLOCKED",
+      "copied_config_compare_reason": "Same VM identifier already registered; compatibility report not returned."
+    },
+    {
+      "vm": "soc-victim",
+      "vm_id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+      "state_at_copy": "Saved",
+      "checkpoint_ids_at_copy": [
+        "98a37489-daa9-44df-8546-838d247a2dc2"
+      ],
+      "automatic_checkpoints_at_copy": true,
+      "current_vm_state": "Saved",
+      "original_vm_root": "C:\\SOC-Lab\\vm\\soc-victim",
+      "current_disk_heads_at_copy": [
+        "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+      ],
+      "nics_at_copy": [
+        "nic-victim|00155D469704||Source"
+      ],
+      "current_configuration": {
+        "vm": "soc-victim",
+        "vm_id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+        "checkpoint_ids": [
+          "98a37489-daa9-44df-8546-838d247a2dc2"
+        ],
+        "source_current_vmcx": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx",
+        "copy_current_vmcx": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx"
+      },
+      "preserved_file_count": 8,
+      "preserved_bytes": 36570610,
+      "required_file_set": [
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim.vhdx",
+          "length": 4194304,
+          "sha256": "4b7d23bd483a7053a714639ccb1510f9d9fa19b0105e45b49267b2a282e5c8a0"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "length": 4194304,
+          "sha256": "6882584a7582cffa7e1ccbbe78455aae16be052c7e75d4517eb1b0773a2f257f"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx",
+          "length": 53710,
+          "sha256": "3d4fce231d5eb297142b9179a38992d557969a85f922c38e20adb9e07bdfd97e"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs",
+          "length": 4194816,
+          "sha256": "6dd928f64166ef3186022da3dbd99abef0fc477c7cc88a0f6ba900ef9e0f91ed"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS",
+          "length": 45092,
+          "sha256": "e5157a7f33c26f57028ec743aceb691e379b0e4077ec640f6faf810f14b1619b"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx",
+          "length": 73728,
+          "sha256": "e718a9fc54a0d2b1caa1a007bd303eaa3c1b8db577ba4fd23f16364e8b3d286f"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs",
+          "length": 4194816,
+          "sha256": "e05f625335b3b76ec2ad1debd64f7f371ae560ce4951c6086e8406a02d3f9945"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS",
+          "length": 19619840,
+          "sha256": "77272f3ed8603f40fb6b777844d7d40b1445d738f02be65f7180afab8bf56d05"
+        }
+      ],
+      "current_state_observed_at": "2026-11-23T21:19:22.3862447+09:00",
+      "current_registration_and_checkpoint_match": true,
+      "current_configuration_version": "12.0",
+      "copied_config_compare_result": "BLOCKED",
+      "copied_config_compare_reason": "Same VM identifier already registered; compatibility report not returned."
+    },
+    {
+      "vm": "soc-sensor",
+      "vm_id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "state_at_copy": "Saved",
+      "checkpoint_ids_at_copy": [
+        "d6ecfd9c-0a2b-4578-a132-012426679b7b"
+      ],
+      "automatic_checkpoints_at_copy": true,
+      "current_vm_state": "Saved",
+      "original_vm_root": "C:\\SOC-Lab\\vm\\soc-sensor",
+      "current_disk_heads_at_copy": [
+        "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+      ],
+      "nics_at_copy": [
+        "nic-mgmt|00155D469705||None",
+        "nic-monitor|00155D469706||Destination"
+      ],
+      "current_configuration": {
+        "vm": "soc-sensor",
+        "vm_id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+        "checkpoint_ids": [
+          "d6ecfd9c-0a2b-4578-a132-012426679b7b"
+        ],
+        "source_current_vmcx": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx",
+        "copy_current_vmcx": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx"
+      },
+      "preserved_file_count": 8,
+      "preserved_bytes": 37473411,
+      "required_file_set": [
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor.vhdx",
+          "length": 4194304,
+          "sha256": "29b25e2aad2aa2a5e21415af5c62d438bd8b53ee0926e5c5296aab77c5bd9538"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "length": 4194304,
+          "sha256": "5dcb51936996e3d1655f5e0eca94307e77558c9df346c82e65317efd0038db72"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx",
+          "length": 59487,
+          "sha256": "02a808d5f59899c118be13a8ac152dfda3851c39d2c79aaf84d01f012526bfb9"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs",
+          "length": 4194816,
+          "sha256": "b5e5146962472a3c46304e74d9e391409dd4d808971a0a3c94a0a70623c06d9c"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS",
+          "length": 45092,
+          "sha256": "5c4751dd1faf759be1a7075c9c65ed3390d3d2b1a9db10765f44491b219ac3c5"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx",
+          "length": 77824,
+          "sha256": "5111c24934fd4a91458855140358e4ecf2c194af4570da0bc9f35091e06b9c43"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs",
+          "length": 4194816,
+          "sha256": "6fee3ee278b744ef32cdd59f253190a45c11d31d770e864fff41e40dd66d95ea"
+        },
+        {
+          "source": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS",
+          "copy": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\payload\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS",
+          "length": 20512768,
+          "sha256": "9f82b18a74b092627c6238e15b54d5b61cc59d3d728f58d908ea0e48c988f27d"
+        }
+      ],
+      "current_state_observed_at": "2026-11-23T21:19:23.6419621+09:00",
+      "current_registration_and_checkpoint_match": true,
+      "current_configuration_version": "12.0",
+      "copied_config_compare_result": "BLOCKED",
+      "copied_config_compare_reason": "Same VM identifier already registered; compatibility report not returned."
+    }
+  ],
+  "acl_handling": {
+    "source_acl_current_matches_saved": true,
+    "source_sddl_repository_policy": "Sensitive raw SDDL is retained only in local protected manifest; not exported here.",
+    "backup_acl_protected": true,
+    "backup_allowed_principals": [
+      "CURRENT_USER",
+      "SYSTEM",
+      "ADMINISTRATORS"
+    ],
+    "backup_access": "Explicit FullControl only; no inherited ACEs",
+    "source_acl_changes": [],
+    "restore_acl_application": "PLANNED ONLY; requires exact VM-specific identity/ACL validation in a separately scoped restore action."
+  },
+  "copied_chain_validation": {
+    "source_evidence": "evidence/EV-HOST-005/recovery-copy.json",
+    "observed_at": "2026-11-23T20:57:01.9156108+09:00",
+    "start_points": 8,
+    "containment_result": "PASS",
+    "usability_result": "PASS",
+    "rerun_by_this_verifier": false,
+    "rule": "Resolved ParentPath must equal expected parent inside this payload, preserving disk IDs and relative layout, before Test-VHD. Original C: parent resolution is not copied-chain PASS. Do not rewrite locators on the retained copy.",
+    "restore_or_boot_inferred": false
+  },
+  "network_recovery": {
+    "source_evidence": "evidence/EV-HOST-005/vmnet10-recovery-copy.json",
+    "directory": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config",
+    "retained_file_count": 4,
+    "registry_key": "HKLM\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+    "registry_export": {
+      "key": "HKLM\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+      "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10.reg",
+      "exit_code": 0,
+      "sha256": "c62c3e81d64888425d45e01bb50b630ff91a3f3b12bad859e782ec2d57e69a2c",
+      "bytes": 752,
+      "exported_subkey_count": 2,
+      "result": "PASS",
+      "interpretation": "Registry configuration export, not an exercised import/undo operation."
+    },
+    "manifest": {
+      "path": "I:\\SOC-Lab-Recovery\\backup-20261123T205641-48ffa516\\vmnet10-config\\vmnet10-recovery-manifest.json",
+      "sha256": "e30bb8310296e59cbfc987297b7bbed5b51fd1595bc5882fe42223c71e48e446"
+    },
+    "copy_hash_prechecks": "PASS",
+    "undo_exercised": false,
+    "restore_boundary": "Restore only values actually changed by the exact adapter/IP unit. Do not reimport registry or overwrite shared netmap/DHCP/NAT files merely to undo an IPv4 delta."
+  },
+  "user_attestation": {
+    "provenance": "USER_ATTESTATION; provided in parent task instructions, not machine-derived proof",
+    "vmnet10_lab_only": true,
+    "management_reconnect_possible": true,
+    "use": "Defines authorized Lab impact/reconnect scope; do not repeat owner-unknown as an indefinite blocker."
+  },
+  "partial_failure_policy": [
+    "Stop before source writes on unexplained hash/ACL/identity/chain drift.",
+    "Keep existing source and retained copy unchanged; retain partial/inconsistent artifacts for diagnosis without automatic overwrite or delete.",
+    "Record exact completed writes, VM identities, registration/runtime state and remaining files before choosing a recovery action.",
+    "Do not delete registered VMs, drop Saved state, apply/delete checkpoints or rewrite parent locators to force a successful result."
+  ],
+  "rollback_boundaries": [
+    {
+      "trigger": "Exact VMnet10 IPv4 unit",
+      "scope": "Only changed adapter/IP/prefix/persistence/related routes; VM files and untouched IPv6/shared services/config/registry remain outside undo."
+    },
+    {
+      "trigger": "Exact approved vSwitch/NIC unit",
+      "scope": "Only exact changed seven NICs and switch/host values created by that unit. Preserve unrelated switches and all VM/disk/checkpoint/Saved-state registrations."
+    },
+    {
+      "trigger": "Actual VM/config/state/disk loss",
+      "scope": "Separately scoped restoration using original VM ID and C:layout, complete parent/child/config/state set, current-state preservation, data-loss decision and verified ACL/compatibility."
+    }
+  ],
+  "actual_restore_entry_conditions": [
+    "Explicitly define affected VM and restore point plus possible loss of later guest writes.",
+    "Observe current registration/runtime state and preserve the present changed state before writes.",
+    "Validate exact files/IDs/checkpoints/chain/ACL and volume-specific coexistence capacity.",
+    "Resolve copied-config compatibility without removing the registered source or importing this copy now.",
+    "Define exact write/stop/undo actions and observed acceptance criteria for the separately authorized restore operation."
+  ],
+  "restore_pass_requirements": [
+    "Same intended VM identity/configuration and complete usable chain/ACL verified.",
+    "Authorized Saved-state resume or boot observed and expected guest OS/files/disks verified.",
+    "Guest NIC/MAC and monitor NO L3 verified; do not infer from cached host fields.",
+    "Before/after evidence retained; network/mirror/tcpdump gates remain separately evaluated."
+  ],
+  "compare_vm": {
+    "procedure": "Compare-VM -Path <exact copied current-ID VMCX> only",
+    "documentation": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/compare-vm?view=windowsserver2025-ps",
+    "local_syntax_observed": true,
+    "executed_by_this_agent": false,
+    "actual_result": "BLOCKED",
+    "incompatibility_handling": "A same-ID registration or other incompatibility is a report, never authorization to delete/import/repair. No Copy/Register/GenerateNewId/Import or automatic modification.",
+    "executed_in_parent_administrator_collector": true,
+    "attempted_current_vmcx_count": 4,
+    "same_id_registration_exception_count": 4,
+    "interpretation": "Existing registered four VM identities retained. A same-ID registration exception is not evidence of copied-file corruption and does not prove absence of other incompatibilities. No delete/import/new-ID workaround was executed."
+  },
+  "raw_validation": {
+    "path": "runtime/wp04-readiness-2026-11-23/recovery/recovery-precheck.json",
+    "sha256": "63d7ff9953e9f347c960afa26b3a90917cf9615f540148084ff2a4988408c661",
+    "validator_path": "runtime/wp04-readiness-2026-11-23/recovery/verify_recovery_readonly.py",
+    "validator_sha256": "50c8ab12858a50d7fbf2bf135411a47fc9326f3d277f759b9603ad0961a7b7f6",
+    "initial_acl_query_error_path": "runtime/wp04-readiness-2026-11-23/recovery/acl-query-error.txt",
+    "initial_acl_query_error_sha256": "0501e869af277dbc4ec2064dc504773c2e98457728c0906f30cf1595983a711b",
+    "acl_shell": "C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.EXE",
+    "normalization_note": "Initial Windows PowerShell5 Security-module autoload failure preserved; explicit pwsh7 read-only ACL query completed without permission changes."
+  },
+  "source_artifacts": [
+    {
+      "path": "evidence/EV-HOST-005/recovery-copy.json",
+      "sha256": "a32da6ecfb6d0e10f827bf743db46699562ba4c9fdd6e0076e3440f5b6e2b58d"
+    },
+    {
+      "path": "evidence/EV-HOST-005/vmnet10-recovery-copy.json",
+      "sha256": "01145c1676accc664b3817486b132ac7558e08a9d886ce8998af990b21262b2a"
+    },
+    {
+      "path": "docs/04-deployment/RECOVERY_RESTORE_RUNBOOK_2026-11-23.md",
+      "sha256": "92baadb897a08d0701300328f165da2a156c22fbb2e637769ee2c617999ba317"
+    }
+  ],
+  "gate_results": {
+    "existing_file_hash_and_acl_prechecks": "PASS",
+    "actual_restore": "BLOCKED",
+    "saved_state_resume": "BLOCKED",
+    "guest_boot": "BLOCKED",
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED",
+    "copied_current_config_import_compatibility": "BLOCKED"
+  },
+  "changes": {
+    "repository_files": [
+      "docs/04-deployment/RECOVERY_RESTORE_RUNBOOK_2026-11-23.md",
+      "evidence/EV-HOST-006/recovery-readiness.json"
+    ],
+    "raw_metadata_only": true,
+    "source_vm_or_network_changes": [],
+    "new_vm_raw_copy": false
+  },
+  "git": {
+    "branch": "main",
+    "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit_created": false
+  },
+  "limits": "The runbook defines prechecks, preservation and per-change rollback scope. It does not declare a performed restore, imported VM, booted guest, independent disk-disaster backup or successful network transition.",
+  "administrator_readiness_reference": {
+    "path": "runtime/wp04-readiness-2026-11-23/admin-20261123T211914/inventory.json",
+    "sha256": "368be0938865a6593c398b6b207c1234aca5cdb24955fda40214f7efebbb0720",
+    "started_at": "2026-11-23T21:19:16.8005059+09:00",
+    "completed_at": "2026-11-23T21:19:24.8475832+09:00",
+    "administrator": true,
+    "query_count": 45,
+    "query_pass_count": 41,
+    "query_blocked_count": 4,
+    "registered_vm_count_before": 4,
+    "registered_vm_count_after": 4,
+    "registration_ids_and_saved_state_before_after_equal": true,
+    "source_configuration_changes": [],
+    "compare_errors": [
+      {
+        "id": "soc-attacker-COPIED-CONFIG-COMPATIBILITY",
+        "observed_at": "2026-11-23T21:19:19.3260355+09:00",
+        "exception_type": "Microsoft.HyperV.PowerShell.VirtualizationException",
+        "classification": "SAME_ID_ALREADY_REGISTERED",
+        "message_preserved_in_raw": true
+      },
+      {
+        "id": "soc-gateway-COPIED-CONFIG-COMPATIBILITY",
+        "observed_at": "2026-11-23T21:19:21.3424999+09:00",
+        "exception_type": "Microsoft.HyperV.PowerShell.VirtualizationException",
+        "classification": "SAME_ID_ALREADY_REGISTERED",
+        "message_preserved_in_raw": true
+      },
+      {
+        "id": "soc-victim-COPIED-CONFIG-COMPATIBILITY",
+        "observed_at": "2026-11-23T21:19:22.3157048+09:00",
+        "exception_type": "Microsoft.HyperV.PowerShell.VirtualizationException",
+        "classification": "SAME_ID_ALREADY_REGISTERED",
+        "message_preserved_in_raw": true
+      },
+      {
+        "id": "soc-sensor-COPIED-CONFIG-COMPATIBILITY",
+        "observed_at": "2026-11-23T21:19:23.6018005+09:00",
+        "exception_type": "Microsoft.HyperV.PowerShell.VirtualizationException",
+        "classification": "SAME_ID_ALREADY_REGISTERED",
+        "message_preserved_in_raw": true
+      }
+    ]
+  },
+  "post_compare_file_and_acl_verification": {
+    "path": "runtime/wp04-readiness-2026-11-23/recovery/recovery-postcompare-check.json",
+    "sha256": "144e7aa9b574e4e49d733fc32e5966aa07cc40c8acba3940c1de9a03b981b5a1",
+    "observed_at": "2026-11-23T21:23:05.151649+09:00",
+    "result": "PASS",
+    "checks": 8,
+    "source_copy_pairs": 32,
+    "source_copy_hash_matches": 32,
+    "source_acl_matches": 32,
+    "backup_protected_acl_retained": true,
+    "provider_queries_executed": false,
+    "source_or_backup_vm_data_writes": false,
+    "first_precheck_preserved": true,
+    "execution_variant": "Unchanged verifier source executed with only OUT basename redirected in memory to a fresh post-Compare JSON. Original precheck digest was checked before/after.",
+    "interpretation": "After the administrator Compare-VM attempts, all source/copy hashes and source ACLs remain identical to the verified recovery point. This is not a restore/boot test."
+  }
+}

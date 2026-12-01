@@ -1,0 +1,1364 @@
+{
+  "schema_version": 1,
+  "scope": "readonly_lab_preservation",
+  "data_provenance": "RUNTIME",
+  "started_at": "2026-11-23T20:37:57.4958648+09:00",
+  "administrator": true,
+  "process_id": 10812,
+  "collection_status": "PASS",
+  "readiness_gate": "BLOCKED",
+  "observations": [
+    {
+      "id": "soc-attacker-VM-BEFORE",
+      "command": "Get-VM exact approved VM; state and configuration metadata",
+      "observed_at": "2026-11-23T20:37:57.6159216+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-attacker",
+          "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+          "State": "Saved",
+          "Generation": 2,
+          "Version": "12.0",
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "CheckpointType": 5,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHECKPOINTS",
+      "command": "Get-VMSnapshot for exact VM, all types; no checkpoint creation/deletion",
+      "observed_at": "2026-11-23T20:37:58.2214982+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "Id": "8a82d7a6-3023-430a-816b-968f66222242",
+          "ParentSnapshotId": null,
+          "CreationTime": "/Date(1787563205620)/",
+          "SnapshotType": "Standard",
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+          "ConfigurationLocation": null,
+          "SnapshotFileLocation": null,
+          "creation_time_utc": "2026-08-24T09:20:05.620000+00:00"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-ATTACHED-DISKS",
+      "command": "Get-VMHardDiskDrive for exact VM; read-only attachment metadata",
+      "observed_at": "2026-11-23T20:38:00.4311547+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHECKPOINT-DISKS-8a82d7a6-3023-430a-816b-968f66222242",
+      "command": "Get-VMHardDiskDrive -VMSnapshot for observed checkpoint",
+      "observed_at": "2026-11-23T20:38:02.5661431+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHAIN-1-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:04.4895544+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "FileSize": 4194304,
+          "Size": 42949672960,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHAIN-1-NODE-2",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:06.4781806+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "FileSize": 4194304,
+          "Size": 42949672960,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHAIN-1-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:07.1009070+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHAIN-2-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:10.0330105+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "FileSize": 4194304,
+          "Size": 42949672960,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-CHAIN-2-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:10.0944338+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-PRESERVATION-FILES",
+      "command": "Bounded metadata-only file inventory, approved VM root, <=512 entries/depth5; no file content reads",
+      "observed_at": "2026-11-23T20:38:10.1432053+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787555364618)/",
+          "CreationTimeUtc": "/Date(1787555364535)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787563204934)/",
+          "CreationTimeUtc": "/Date(1787563204801)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx",
+          "Length": 51854,
+          "LastWriteTimeUtc": "/Date(1787563206003)/",
+          "CreationTimeUtc": "/Date(1787563205620)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787563205356)/",
+          "CreationTimeUtc": "/Date(1787563205292)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS",
+          "Length": 45092,
+          "LastWriteTimeUtc": "/Date(1787563205274)/",
+          "CreationTimeUtc": "/Date(1787563205163)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx",
+          "Length": 73728,
+          "LastWriteTimeUtc": "/Date(1788043152965)/",
+          "CreationTimeUtc": "/Date(1787555363251)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787568272785)/",
+          "CreationTimeUtc": "/Date(1787555363396)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS",
+          "Length": 19632128,
+          "LastWriteTimeUtc": "/Date(1787967430828)/",
+          "CreationTimeUtc": "/Date(1787555363328)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-NICS",
+      "command": "Get-VMNetworkAdapter for exact VM, no guest-L3 inference",
+      "observed_at": "2026-11-23T20:38:10.2530874+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-attacker",
+          "Name": "nic-attack",
+          "MacAddress": "00155D469707",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-attacker-VM-AFTER",
+      "command": "Get-VM exact approved VM after reads; not restore/boot validation",
+      "observed_at": "2026-11-23T20:38:11.1016904+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-attacker",
+          "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+          "State": "Saved",
+          "Generation": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-VM-BEFORE",
+      "command": "Get-VM exact approved VM; state and configuration metadata",
+      "observed_at": "2026-11-23T20:38:11.3293300+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-gateway",
+          "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "State": "Saved",
+          "Generation": 2,
+          "Version": "12.0",
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "CheckpointType": 5,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHECKPOINTS",
+      "command": "Get-VMSnapshot for exact VM, all types; no checkpoint creation/deletion",
+      "observed_at": "2026-11-23T20:38:11.4186666+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "Id": "3abe3567-f598-4c99-a34f-b5f28568eefb",
+          "ParentSnapshotId": null,
+          "CreationTime": "/Date(1787563171068)/",
+          "SnapshotType": "Standard",
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+          "ConfigurationLocation": null,
+          "SnapshotFileLocation": null,
+          "creation_time_utc": "2026-08-24T09:19:31.068000+00:00"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-ATTACHED-DISKS",
+      "command": "Get-VMHardDiskDrive for exact VM; read-only attachment metadata",
+      "observed_at": "2026-11-23T20:38:11.4791474+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHECKPOINT-DISKS-3abe3567-f598-4c99-a34f-b5f28568eefb",
+      "command": "Get-VMHardDiskDrive -VMSnapshot for observed checkpoint",
+      "observed_at": "2026-11-23T20:38:12.6061144+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHAIN-1-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:13.0379442+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "FileSize": 4194304,
+          "Size": 17179869184,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHAIN-1-NODE-2",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:13.9753551+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "FileSize": 4194304,
+          "Size": 17179869184,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHAIN-1-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:14.5902287+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHAIN-2-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:17.7053450+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "FileSize": 4194304,
+          "Size": 17179869184,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-CHAIN-2-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:17.7758737+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-PRESERVATION-FILES",
+      "command": "Bounded metadata-only file inventory, approved VM root, <=512 entries/depth5; no file content reads",
+      "observed_at": "2026-11-23T20:38:17.8291845+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787555348586)/",
+          "CreationTimeUtc": "/Date(1787555348509)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787563170541)/",
+          "CreationTimeUtc": "/Date(1787563170404)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx",
+          "Length": 58793,
+          "LastWriteTimeUtc": "/Date(1787563171354)/",
+          "CreationTimeUtc": "/Date(1787563171068)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787563170809)/",
+          "CreationTimeUtc": "/Date(1787563170743)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS",
+          "Length": 45092,
+          "LastWriteTimeUtc": "/Date(1787563170681)/",
+          "CreationTimeUtc": "/Date(1787563170638)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx",
+          "Length": 77824,
+          "LastWriteTimeUtc": "/Date(1788043152780)/",
+          "CreationTimeUtc": "/Date(1787555346936)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787784812656)/",
+          "CreationTimeUtc": "/Date(1787555347038)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS",
+          "Length": 19329024,
+          "LastWriteTimeUtc": "/Date(1787967431298)/",
+          "CreationTimeUtc": "/Date(1787555346978)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-NICS",
+      "command": "Get-VMNetworkAdapter for exact VM, no guest-L3 inference",
+      "observed_at": "2026-11-23T20:38:17.8343932+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-mgmt",
+          "MacAddress": "00155D469701",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        },
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-attack",
+          "MacAddress": "00155D469702",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        },
+        {
+          "VMName": "soc-gateway",
+          "Name": "nic-victim",
+          "MacAddress": "00155D469703",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-gateway-VM-AFTER",
+      "command": "Get-VM exact approved VM after reads; not restore/boot validation",
+      "observed_at": "2026-11-23T20:38:18.3651066+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-gateway",
+          "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+          "State": "Saved",
+          "Generation": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-VM-BEFORE",
+      "command": "Get-VM exact approved VM; state and configuration metadata",
+      "observed_at": "2026-11-23T20:38:18.3929789+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-victim",
+          "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+          "State": "Saved",
+          "Generation": 2,
+          "Version": "12.0",
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "CheckpointType": 5,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHECKPOINTS",
+      "command": "Get-VMSnapshot for exact VM, all types; no checkpoint creation/deletion",
+      "observed_at": "2026-11-23T20:38:18.4879443+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "Id": "98a37489-daa9-44df-8546-838d247a2dc2",
+          "ParentSnapshotId": null,
+          "CreationTime": "/Date(1787563175789)/",
+          "SnapshotType": "Standard",
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+          "ConfigurationLocation": null,
+          "SnapshotFileLocation": null,
+          "creation_time_utc": "2026-08-24T09:19:35.789000+00:00"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-ATTACHED-DISKS",
+      "command": "Get-VMHardDiskDrive for exact VM; read-only attachment metadata",
+      "observed_at": "2026-11-23T20:38:18.5357680+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHECKPOINT-DISKS-98a37489-daa9-44df-8546-838d247a2dc2",
+      "command": "Get-VMHardDiskDrive -VMSnapshot for observed checkpoint",
+      "observed_at": "2026-11-23T20:38:18.7996927+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHAIN-1-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:19.1468588+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "FileSize": 4194304,
+          "Size": 32212254720,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHAIN-1-NODE-2",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:20.6965156+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "FileSize": 4194304,
+          "Size": 32212254720,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHAIN-1-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:21.9385418+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHAIN-2-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:23.6240372+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "FileSize": 4194304,
+          "Size": 32212254720,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-CHAIN-2-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:23.6857547+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-PRESERVATION-FILES",
+      "command": "Bounded metadata-only file inventory, approved VM root, <=512 entries/depth5; no file content reads",
+      "observed_at": "2026-11-23T20:38:23.7447795+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787555355380)/",
+          "CreationTimeUtc": "/Date(1787555355257)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787563174847)/",
+          "CreationTimeUtc": "/Date(1787563174571)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx",
+          "Length": 53710,
+          "LastWriteTimeUtc": "/Date(1787563175968)/",
+          "CreationTimeUtc": "/Date(1787563175789)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787563175521)/",
+          "CreationTimeUtc": "/Date(1787563175466)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS",
+          "Length": 45092,
+          "LastWriteTimeUtc": "/Date(1787563175448)/",
+          "CreationTimeUtc": "/Date(1787563175026)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx",
+          "Length": 73728,
+          "LastWriteTimeUtc": "/Date(1788043152860)/",
+          "CreationTimeUtc": "/Date(1787555353450)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787568272677)/",
+          "CreationTimeUtc": "/Date(1787555353566)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS",
+          "Length": 19619840,
+          "LastWriteTimeUtc": "/Date(1787967429663)/",
+          "CreationTimeUtc": "/Date(1787555353561)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-NICS",
+      "command": "Get-VMNetworkAdapter for exact VM, no guest-L3 inference",
+      "observed_at": "2026-11-23T20:38:23.7507253+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-victim",
+          "Name": "nic-victim",
+          "MacAddress": "00155D469704",
+          "SwitchName": null,
+          "PortMirroringMode": "Source"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-victim-VM-AFTER",
+      "command": "Get-VM exact approved VM after reads; not restore/boot validation",
+      "observed_at": "2026-11-23T20:38:24.0541289+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-victim",
+          "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+          "State": "Saved",
+          "Generation": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-VM-BEFORE",
+      "command": "Get-VM exact approved VM; state and configuration metadata",
+      "observed_at": "2026-11-23T20:38:24.0858736+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-sensor",
+          "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "State": "Saved",
+          "Generation": 2,
+          "Version": "12.0",
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "CheckpointType": 5,
+          "AutomaticCheckpointsEnabled": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHECKPOINTS",
+      "command": "Get-VMSnapshot for exact VM, all types; no checkpoint creation/deletion",
+      "observed_at": "2026-11-23T20:38:24.1796952+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "Id": "d6ecfd9c-0a2b-4578-a132-012426679b7b",
+          "ParentSnapshotId": null,
+          "CreationTime": "/Date(1787563186054)/",
+          "SnapshotType": "Standard",
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+          "ConfigurationLocation": null,
+          "SnapshotFileLocation": null,
+          "creation_time_utc": "2026-08-24T09:19:46.054000+00:00"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-ATTACHED-DISKS",
+      "command": "Get-VMHardDiskDrive for exact VM; read-only attachment metadata",
+      "observed_at": "2026-11-23T20:38:24.2363628+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHECKPOINT-DISKS-d6ecfd9c-0a2b-4578-a132-012426679b7b",
+      "command": "Get-VMHardDiskDrive -VMSnapshot for observed checkpoint",
+      "observed_at": "2026-11-23T20:38:24.6169809+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "ControllerType": 1,
+          "ControllerNumber": 0,
+          "ControllerLocation": 0,
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHAIN-1-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:24.9974293+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "FileSize": 4194304,
+          "Size": 85899345920,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHAIN-1-NODE-2",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:25.8714019+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "FileSize": 4194304,
+          "Size": 85899345920,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHAIN-1-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:26.1963930+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHAIN-2-NODE-1",
+      "command": "Bounded Get-VHD chain metadata; no mount or repair",
+      "observed_at": "2026-11-23T20:38:26.3433399+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "FileSize": 4194304,
+          "Size": 85899345920,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-CHAIN-2-TEST-VHD",
+      "command": "Test-VHD chain usability Boolean only; not guest filesystem or boot test",
+      "observed_at": "2026-11-23T20:38:26.4125786+09:00",
+      "query_result": "PASS",
+      "actual": [
+        true
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-PRESERVATION-FILES",
+      "command": "Bounded metadata-only file inventory, approved VM root, <=512 entries/depth5; no file content reads",
+      "observed_at": "2026-11-23T20:38:26.4939599+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787555359893)/",
+          "CreationTimeUtc": "/Date(1787555359782)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "Length": 4194304,
+          "LastWriteTimeUtc": "/Date(1787563185349)/",
+          "CreationTimeUtc": "/Date(1787563185128)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx",
+          "Length": 59487,
+          "LastWriteTimeUtc": "/Date(1787563186861)/",
+          "CreationTimeUtc": "/Date(1787563186054)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787563185829)/",
+          "CreationTimeUtc": "/Date(1787563185663)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS",
+          "Length": 45092,
+          "LastWriteTimeUtc": "/Date(1787563185591)/",
+          "CreationTimeUtc": "/Date(1787563185488)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx",
+          "Length": 77824,
+          "LastWriteTimeUtc": "/Date(1788043152941)/",
+          "CreationTimeUtc": "/Date(1787555358616)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs",
+          "Length": 4194816,
+          "LastWriteTimeUtc": "/Date(1787568272540)/",
+          "CreationTimeUtc": "/Date(1787555358708)/"
+        },
+        {
+          "FullName": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS",
+          "Length": 20512768,
+          "LastWriteTimeUtc": "/Date(1787967428444)/",
+          "CreationTimeUtc": "/Date(1787555358685)/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-NICS",
+      "command": "Get-VMNetworkAdapter for exact VM, no guest-L3 inference",
+      "observed_at": "2026-11-23T20:38:26.5022999+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "VMName": "soc-sensor",
+          "Name": "nic-mgmt",
+          "MacAddress": "00155D469705",
+          "SwitchName": null,
+          "PortMirroringMode": "None"
+        },
+        {
+          "VMName": "soc-sensor",
+          "Name": "nic-monitor",
+          "MacAddress": "00155D469706",
+          "SwitchName": null,
+          "PortMirroringMode": "Destination"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "soc-sensor-VM-AFTER",
+      "command": "Get-VM exact approved VM after reads; not restore/boot validation",
+      "observed_at": "2026-11-23T20:38:26.6932654+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "Name": "soc-sensor",
+          "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+          "State": "Saved",
+          "Generation": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "APPROVED-SWITCHES",
+      "command": "Get-VMSwitch; publish approved names only, retain unrelated count",
+      "observed_at": "2026-11-23T20:38:26.7150804+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "total_count": 2,
+          "approved": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "FIXED-DRIVES",
+      "command": "Get-CimInstance Win32_LogicalDisk DriveType=3; latest capacity snapshot",
+      "observed_at": "2026-11-23T20:38:29.0976793+09:00",
+      "query_result": "PASS",
+      "actual": [
+        {
+          "DeviceID": "C:",
+          "Size": 1891237883904,
+          "FreeSpace": 39722790912
+        },
+        {
+          "DeviceID": "I:",
+          "Size": 107373129728,
+          "FreeSpace": 88026324992
+        }
+      ],
+      "error": null
+    }
+  ],
+  "chains": [
+    {
+      "vm": "soc-attacker",
+      "head": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+      "origin": "current_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+          "FileSize": 4194304,
+          "Size": 42949672960,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        },
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "FileSize": 4194304,
+          "Size": 42949672960,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    },
+    {
+      "vm": "soc-attacker",
+      "head": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+      "origin": "checkpoint_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+          "FileSize": 4194304,
+          "Size": 42949672960,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "3A4D44C5-E094-4665-B2B4-55CB09FAFF46",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    },
+    {
+      "vm": "soc-gateway",
+      "head": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+      "origin": "current_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+          "FileSize": 4194304,
+          "Size": 17179869184,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        },
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "FileSize": 4194304,
+          "Size": 17179869184,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    },
+    {
+      "vm": "soc-gateway",
+      "head": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+      "origin": "checkpoint_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+          "FileSize": 4194304,
+          "Size": 17179869184,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "430AC137-7F6D-4362-BFEB-CDD9B96CD13D",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    },
+    {
+      "vm": "soc-victim",
+      "head": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+      "origin": "current_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+          "FileSize": 4194304,
+          "Size": 32212254720,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        },
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "FileSize": 4194304,
+          "Size": 32212254720,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    },
+    {
+      "vm": "soc-victim",
+      "head": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+      "origin": "checkpoint_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+          "FileSize": 4194304,
+          "Size": 32212254720,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "501CD2AB-8C0F-4DA5-A5C3-F2F4E68D235F",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    },
+    {
+      "vm": "soc-sensor",
+      "head": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+      "origin": "current_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+          "FileSize": 4194304,
+          "Size": 85899345920,
+          "VhdFormat": 3,
+          "VhdType": "Differencing",
+          "ParentPath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        },
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "FileSize": 4194304,
+          "Size": 85899345920,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    },
+    {
+      "vm": "soc-sensor",
+      "head": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+      "origin": "checkpoint_attachment",
+      "metadata_result": "PASS",
+      "test_vhd_result": "PASS",
+      "result": "PASS",
+      "nodes": [
+        {
+          "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+          "FileSize": 4194304,
+          "Size": 85899345920,
+          "VhdFormat": 3,
+          "VhdType": "Dynamic",
+          "ParentPath": "",
+          "DiskIdentifier": "CE925D55-9F8E-46D2-8784-B1D863990660",
+          "LogicalSectorSize": 512,
+          "PhysicalSectorSize": 4096,
+          "Attached": false
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "guest_boot": "NOT VERIFIED",
+  "saved_state_restore": "NOT VERIFIED",
+  "backup_restore": "NOT VERIFIED",
+  "missing_current_disk_attachments": [],
+  "completed_at": "2026-11-23T20:38:29.2383791+09:00",
+  "note": "Collection and Test-VHD results never imply guest filesystem, saved state restore, backup restore or readiness PASS.",
+  "evidence_id": "EV-HOST-004",
+  "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+  "collector": {
+    "path": "scripts/collect_hyperv_preservation_readonly.ps1",
+    "reviewed_sha256": "34e6a97373f8ea4544c92d2a4a3cc6cce9f086a5096ecb4541396083f59ab4b9",
+    "executed_snapshot": "runtime/wp04-pretransition-2026-11-23/admin-20261123T203750/collector-executed.ps1",
+    "executed_sha256": "34e6a97373f8ea4544c92d2a4a3cc6cce9f086a5096ecb4541396083f59ab4b9"
+  },
+  "raw_evidence": {
+    "path": "runtime/wp04-pretransition-2026-11-23/admin-20261123T203750/inventory.json",
+    "sha256": "ae1f82ecfc618e3295ce7ebbe928dd1e5127446c704c00b12e142daedc32095e"
+  },
+  "vm_summary": [
+    {
+      "vm": "soc-attacker",
+      "id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "checkpoint_count": 1,
+      "checkpoint_types": [
+        "Standard"
+      ],
+      "automatic_checkpoints_enabled": true,
+      "preservation_file_count": 8,
+      "apparent_file_bytes": 36581042,
+      "same_observed_vm_id_and_state": true
+    },
+    {
+      "vm": "soc-gateway",
+      "id": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "checkpoint_count": 1,
+      "checkpoint_types": [
+        "Standard"
+      ],
+      "automatic_checkpoints_enabled": true,
+      "preservation_file_count": 8,
+      "apparent_file_bytes": 36288973,
+      "same_observed_vm_id_and_state": true
+    },
+    {
+      "vm": "soc-victim",
+      "id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "checkpoint_count": 1,
+      "checkpoint_types": [
+        "Standard"
+      ],
+      "automatic_checkpoints_enabled": true,
+      "preservation_file_count": 8,
+      "apparent_file_bytes": 36570610,
+      "same_observed_vm_id_and_state": true
+    },
+    {
+      "vm": "soc-sensor",
+      "id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "state_before": "Saved",
+      "state_after": "Saved",
+      "checkpoint_count": 1,
+      "checkpoint_types": [
+        "Standard"
+      ],
+      "automatic_checkpoints_enabled": true,
+      "preservation_file_count": 8,
+      "apparent_file_bytes": 37473411,
+      "same_observed_vm_id_and_state": true
+    }
+  ],
+  "sanitization": "Checkpoint display names omitted; IDs, Standard type, raw/normalized creation timestamps and lab paths retained. Names were not used to infer checkpoint origin. Unrelated switch names were never collected.",
+  "interpretation": {
+    "chain_usability": "PASS",
+    "chain_scope": "four live attachment heads plus four checkpoint base heads; Test-VHD boolean true on each",
+    "guest_filesystem": "NOT VERIFIED",
+    "guest_boot": "NOT VERIFIED",
+    "saved_state_restore": "NOT VERIFIED",
+    "backup_copy_created": false,
+    "backup_restore": "NOT VERIFIED",
+    "packet_visibility": "NOT VERIFIED",
+    "gates": {
+      "GATE-HOST-01": "BLOCKED",
+      "GATE-MIRROR-01": "FAIL",
+      "GATE-NET-01": "BLOCKED"
+    }
+  }
+}

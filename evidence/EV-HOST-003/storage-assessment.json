@@ -1,0 +1,978 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-003",
+  "artifact": "storage-assessment",
+  "provenance": "RUNTIME",
+  "synthetic": false,
+  "scope": "Read-only host storage metadata, approved four Hyper-V VMs, and bounded lab-labeled legacy VMware file metadata. No guest, disk, or configuration content inspection.",
+  "created_at": "2026-11-23T11:03:59.638395+00:00",
+  "status": "BLOCKED",
+  "query_success_is_readiness_pass": false,
+  "requirement": "GATE-HOST-01 / host capacity and existing storage dependencies before deployment",
+  "design": "AGENTS.md architecture baseline; infrastructure/hyper-v/03_provision_vms.ps1; approved predeployment runbook",
+  "implementation_phase": "Phase 0 / WP-03 read-only predeployment follow-up",
+  "scenario": "Existing storage inventory and growth headroom assessment",
+  "component": "Windows host storage / Hyper-V metadata",
+  "expected": "Locate existing approved VM disks and distinguish virtual capacity from current file lengths and available backing-volume space; do not start or modify workloads.",
+  "actual": "Four Saved Generation 2 approved VMs reference four differencing AVHDX files with four existing VHDX parents. Their virtual capacities total 166 GiB. Default C: storage has about 40.09 GiB free at the latest recorded observation; capacity/growth budget and guest readiness are not validated.",
+  "result": "BLOCKED",
+  "pcap": "NOT APPLICABLE / no packet test performed",
+  "rule": "NOT APPLICABLE",
+  "incident": "NOT APPLICABLE",
+  "attack_mapping": "NOT APPLICABLE",
+  "git": {
+    "branch": "main",
+    "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "artifact_committed": false
+  },
+  "source_artifacts": [
+    {
+      "id": "filesystem_inventory",
+      "path": "runtime/wp03-admin-followup-2026-11-23/storage/storage-readonly-raw.json",
+      "sha256": "bfcd58770570bfb6b3f47e756a873d5825db93aefbbc13c1ebc7e64b9251edd3",
+      "repository_policy": "Ignored raw metadata; not for commit or unrestricted publication."
+    },
+    {
+      "id": "provisioning_source",
+      "path": "runtime/wp03-admin-followup-2026-11-23/storage/provisioning-declarations.json",
+      "sha256": "124024c13891f6363711234a21b830a54054915b2a5ff2b23c3042c879a6a959",
+      "repository_policy": "Ignored raw metadata; not for commit or unrestricted publication."
+    },
+    {
+      "id": "approved_lab_file_metadata",
+      "path": "runtime/wp03-admin-followup-2026-11-23/storage/approved-lab-expanded-metadata.json",
+      "sha256": "0dd4d97023740590148f642831c3daea07c0fb21492b725219f8412c4f141496",
+      "repository_policy": "Ignored raw metadata; not for commit or unrestricted publication."
+    },
+    {
+      "id": "administrator_inventory",
+      "path": "runtime/wp03-admin-followup-2026-11-23/admin-20261123T195719/inventory.json",
+      "sha256": "24627f7a23bf5f7a3e8bdbc47b0197dd565948e48e0bd9b6f1c51ff7b6faabd7",
+      "repository_policy": "Ignored raw metadata; not for commit or unrestricted publication."
+    }
+  ],
+  "observation_times": {
+    "FIXED-DRIVES": "2026-11-23T19:55:37.780104+09:00",
+    "VOLUME-MOUNTS": "2026-11-23T19:55:38.3055125+09:00",
+    "PARTITION-MOUNTS": "2026-11-23T19:55:46.7711239+09:00",
+    "DISK-BACKING-METADATA": "2026-11-23T19:57:11.8956301+09:00",
+    "admin_HYPERV-VMS": "2026-11-23T19:57:29.5078607+09:00",
+    "admin_LAB-DISK-ATTACHMENTS": "2026-11-23T19:57:38.0106890+09:00",
+    "admin_LAB-VHD-METADATA": "2026-11-23T19:57:38.9570976+09:00",
+    "admin_FIXED-DRIVES": "2026-11-23T19:57:40.1150381+09:00"
+  },
+  "provisioning_source_declarations": {
+    "script": "infrastructure/hyper-v/03_provision_vms.ps1",
+    "sha256": "7abcbe62eddf49dc647865e28716afd0cbc34051f781f3ba1960301c25df74f9",
+    "defaults": {
+      "VmRootPath": "C:\\SOC-Lab\\vm",
+      "IsoRootPath": "C:\\SOC-Lab\\iso"
+    },
+    "vms": [
+      {
+        "vm": "soc-gateway",
+        "memory_gib": 1,
+        "declared_virtual_disk_capacity_gib": 16
+      },
+      {
+        "vm": "soc-victim",
+        "memory_gib": 4,
+        "declared_virtual_disk_capacity_gib": 30
+      },
+      {
+        "vm": "soc-sensor",
+        "memory_gib": 8,
+        "declared_virtual_disk_capacity_gib": 80
+      },
+      {
+        "vm": "soc-attacker",
+        "memory_gib": 4,
+        "declared_virtual_disk_capacity_gib": 40
+      }
+    ],
+    "total_virtual_disk_capacity_gib": 166,
+    "total_startup_memory_gib": 17,
+    "vhd_type_explicitly_selected": false,
+    "scope": "source_declarations_only",
+    "runtime_verified": false
+  },
+  "fixed_drives": [
+    {
+      "drive": "C:",
+      "mount_path": "C:\\",
+      "file_system": "NTFS",
+      "size_bytes": 1891237883904,
+      "free_bytes": 43047538688,
+      "size_gib": 1761.3525,
+      "free_gib": 40.0911,
+      "free_space_observed_at": "2026-11-23T19:57:40.1150381+09:00",
+      "source": "administrator_inventory / FIXED-DRIVES",
+      "volume_metadata_observed_at": "2026-11-23T19:55:38.3055125+09:00",
+      "volume_health_status": "Healthy",
+      "volume_operational_status": "OK",
+      "volume_size_remaining_bytes_at_earlier_observation": 43068317696,
+      "volume_guid_present": true,
+      "disk_number": 0,
+      "partition_number": 3,
+      "partition_size_bytes": 1891237888000,
+      "partition_type": "Basic",
+      "partition_metadata_observed_at": "2026-11-23T19:55:46.7711239+09:00",
+      "directory_mount_paths": [
+        "C:\\"
+      ]
+    },
+    {
+      "drive": "I:",
+      "mount_path": "I:\\",
+      "file_system": "NTFS",
+      "size_bytes": 107373129728,
+      "free_bytes": 88026324992,
+      "size_gib": 99.999,
+      "free_gib": 81.9809,
+      "free_space_observed_at": "2026-11-23T19:57:40.1150381+09:00",
+      "source": "administrator_inventory / FIXED-DRIVES",
+      "volume_metadata_observed_at": "2026-11-23T19:55:38.3055125+09:00",
+      "volume_health_status": "Healthy",
+      "volume_operational_status": "OK",
+      "volume_size_remaining_bytes_at_earlier_observation": 88026324992,
+      "volume_guid_present": true,
+      "disk_number": 0,
+      "partition_number": 5,
+      "partition_size_bytes": 107373133824,
+      "partition_type": "Basic",
+      "partition_metadata_observed_at": "2026-11-23T19:55:46.7711239+09:00",
+      "directory_mount_paths": [
+        "I:\\"
+      ]
+    }
+  ],
+  "backing_disk": {
+    "disk_number": 0,
+    "bus_type": "SATA",
+    "size_bytes": 2000398934016,
+    "is_boot": true,
+    "is_system": true,
+    "observed_at": "2026-11-23T19:57:11.8956301+09:00",
+    "interpretation": "C: and I: are different partitions of the same physical disk. I: free space is not available to the default C:\\SOC-Lab\\vm path without an explicit storage-layout decision."
+  },
+  "bounded_storage_roots": [
+    {
+      "root_id": "APPROVED-LAB-ROOT",
+      "root_path": "C:\\SOC-Lab",
+      "observed_at": "2026-11-23T19:55:47.2057773+09:00",
+      "query_result": "PASS",
+      "root_exists": true,
+      "max_depth": 5,
+      "entry_limit": 5000,
+      "time_limit_seconds": 20,
+      "scan_finished_within_bounds": true,
+      "entries_seen": 64,
+      "reparse_points_not_traversed": 0,
+      "error_categories": [],
+      "discovered_file_counts_by_extension": {
+        ".vhdx": 4
+      },
+      "interpretation": "Metadata enumeration completed within the recorded bounds; no file contents were read."
+    },
+    {
+      "root_id": "VMWARE-DOCUMENTS-ROOT",
+      "root_path": "[USER_VMWARE_DOCUMENTS_ROOT]",
+      "observed_at": "2026-11-23T19:55:47.6566043+09:00",
+      "query_result": "PASS",
+      "root_exists": true,
+      "max_depth": 5,
+      "entry_limit": 5000,
+      "time_limit_seconds": 20,
+      "scan_finished_within_bounds": true,
+      "entries_seen": 1219,
+      "reparse_points_not_traversed": 0,
+      "error_categories": [],
+      "discovered_file_counts_by_extension": {
+        ".vmdk": 791,
+        ".vmx": 20
+      },
+      "interpretation": "Metadata enumeration completed within the recorded bounds; no file contents were read."
+    },
+    {
+      "root_id": "DEFAULT-HYPERV-VHD-ROOT",
+      "root_path": "[PUBLIC_HYPERV_DEFAULT_VHD_ROOT]",
+      "observed_at": "2026-11-23T19:55:48.7764917+09:00",
+      "query_result": "PASS",
+      "root_exists": false,
+      "max_depth": 2,
+      "scan_finished_within_bounds": false,
+      "entries_seen": 0,
+      "error_categories": [
+        "ObjectNotFound"
+      ],
+      "discovered_file_counts_by_extension": {},
+      "interpretation": "This specific directory was missing; this does not imply VM storage is absent elsewhere."
+    },
+    {
+      "root_id": "DEFAULT-HYPERV-PROGRAMDATA-ROOT",
+      "root_path": "C:\\ProgramData\\Microsoft\\Windows\\Hyper-V",
+      "observed_at": "2026-11-23T19:55:48.8201667+09:00",
+      "query_result": "BLOCKED",
+      "root_exists": true,
+      "max_depth": 2,
+      "entry_limit": 5000,
+      "time_limit_seconds": 20,
+      "scan_finished_within_bounds": true,
+      "entries_seen": 0,
+      "reparse_points_not_traversed": 0,
+      "error_categories": [
+        "PermissionDenied"
+      ],
+      "discovered_file_counts_by_extension": {},
+      "interpretation": "Directory existed but access was denied; zero enumerated files is not evidence of an empty directory."
+    }
+  ],
+  "approved_hyperv_runtime_metadata": {
+    "query_results": {
+      "HYPERV-VMS": "PASS",
+      "LAB-DISK-ATTACHMENTS": "PASS",
+      "LAB-VHD-METADATA": "PASS"
+    },
+    "vms": [
+      {
+        "Name": "soc-attacker",
+        "State": "Saved",
+        "Generation": 2,
+        "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+        "MemoryAssigned": 0,
+        "ProcessorCount": 2
+      },
+      {
+        "Name": "soc-gateway",
+        "State": "Saved",
+        "Generation": 2,
+        "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+        "MemoryAssigned": 0,
+        "ProcessorCount": 1
+      },
+      {
+        "Name": "soc-sensor",
+        "State": "Saved",
+        "Generation": 2,
+        "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+        "MemoryAssigned": 0,
+        "ProcessorCount": 4
+      },
+      {
+        "Name": "soc-victim",
+        "State": "Saved",
+        "Generation": 2,
+        "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "ConfigurationLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+        "MemoryAssigned": 0,
+        "ProcessorCount": 2
+      }
+    ],
+    "disk_attachments": [
+      {
+        "VMName": "soc-attacker",
+        "ControllerType": 1,
+        "ControllerNumber": 0,
+        "ControllerLocation": 0,
+        "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+        "DiskNumber": null
+      },
+      {
+        "VMName": "soc-gateway",
+        "ControllerType": 1,
+        "ControllerNumber": 0,
+        "ControllerLocation": 0,
+        "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+        "DiskNumber": null
+      },
+      {
+        "VMName": "soc-sensor",
+        "ControllerType": 1,
+        "ControllerNumber": 0,
+        "ControllerLocation": 0,
+        "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+        "DiskNumber": null
+      },
+      {
+        "VMName": "soc-victim",
+        "ControllerType": 1,
+        "ControllerNumber": 0,
+        "ControllerLocation": 0,
+        "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+        "DiskNumber": null
+      }
+    ],
+    "get_vhd_metadata": [
+      {
+        "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+        "FileSize": 4194304,
+        "Size": 42949672960,
+        "VhdType": "Differencing",
+        "ParentPath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+        "Attached": false,
+        "MinimumSize": null
+      },
+      {
+        "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+        "FileSize": 4194304,
+        "Size": 17179869184,
+        "VhdType": "Differencing",
+        "ParentPath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+        "Attached": false,
+        "MinimumSize": null
+      },
+      {
+        "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+        "FileSize": 4194304,
+        "Size": 85899345920,
+        "VhdType": "Differencing",
+        "ParentPath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+        "Attached": false,
+        "MinimumSize": null
+      },
+      {
+        "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+        "FileSize": 4194304,
+        "Size": 32212254720,
+        "VhdType": "Differencing",
+        "ParentPath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+        "Attached": false,
+        "MinimumSize": null
+      }
+    ],
+    "parent_file_existence_checks": [
+      {
+        "observed_at": "2026-11-23T20:00:32.0652424+09:00",
+        "query_result": "PASS",
+        "child_path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+        "child_exists": true,
+        "child_file_length_bytes": 4194304,
+        "parent_path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+        "parent_exists": true,
+        "parent_file_length_bytes": 4194304,
+        "parent_last_write_time_utc": "2026-08-24T07:09:24.6189114Z",
+        "content_or_chain_integrity_checked": false
+      },
+      {
+        "observed_at": "2026-11-23T20:00:32.0682860+09:00",
+        "query_result": "PASS",
+        "child_path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+        "child_exists": true,
+        "child_file_length_bytes": 4194304,
+        "parent_path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+        "parent_exists": true,
+        "parent_file_length_bytes": 4194304,
+        "parent_last_write_time_utc": "2026-08-24T07:09:08.5863499Z",
+        "content_or_chain_integrity_checked": false
+      },
+      {
+        "observed_at": "2026-11-23T20:00:32.0693875+09:00",
+        "query_result": "PASS",
+        "child_path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+        "child_exists": true,
+        "child_file_length_bytes": 4194304,
+        "parent_path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+        "parent_exists": true,
+        "parent_file_length_bytes": 4194304,
+        "parent_last_write_time_utc": "2026-08-24T07:09:19.8934605Z",
+        "content_or_chain_integrity_checked": false
+      },
+      {
+        "observed_at": "2026-11-23T20:00:32.0708663+09:00",
+        "query_result": "PASS",
+        "child_path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+        "child_exists": true,
+        "child_file_length_bytes": 4194304,
+        "parent_path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+        "parent_exists": true,
+        "parent_file_length_bytes": 4194304,
+        "parent_last_write_time_utc": "2026-08-24T07:09:15.3805614Z",
+        "content_or_chain_integrity_checked": false
+      }
+    ],
+    "bounded_file_metadata_roots": [
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker",
+        "observed_at": "2026-11-23T20:00:31.9024235+09:00",
+        "query_result": "PASS",
+        "entries_seen": 13,
+        "max_depth": 5,
+        "entry_limit": 1000,
+        "time_limit_seconds": 20,
+        "scan_finished_within_bounds": true,
+        "errors": []
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway",
+        "observed_at": "2026-11-23T20:00:31.9935025+09:00",
+        "query_result": "PASS",
+        "entries_seen": 14,
+        "max_depth": 5,
+        "entry_limit": 1000,
+        "time_limit_seconds": 20,
+        "scan_finished_within_bounds": true,
+        "errors": []
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor",
+        "observed_at": "2026-11-23T20:00:32.0223643+09:00",
+        "query_result": "PASS",
+        "entries_seen": 13,
+        "max_depth": 5,
+        "entry_limit": 1000,
+        "time_limit_seconds": 20,
+        "scan_finished_within_bounds": true,
+        "errors": []
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim",
+        "observed_at": "2026-11-23T20:00:32.0450413+09:00",
+        "query_result": "PASS",
+        "entries_seen": 13,
+        "max_depth": 5,
+        "entry_limit": 1000,
+        "time_limit_seconds": 20,
+        "scan_finished_within_bounds": true,
+        "errors": []
+      }
+    ],
+    "file_metadata": [
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker_6F13B7F9-7727-4674-B11E-525EBE90017C.avhdx",
+        "extension": ".avhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T09:20:04.9341958Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker.vhdx",
+        "extension": ".vhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T07:09:24.6189114Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 51854,
+        "last_write_time_utc": "2026-08-24T09:20:06.0037185Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-24T09:20:05.3560812Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Snapshots\\8A82D7A6-3023-430A-816B-968F66222242.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 45092,
+        "last_write_time_utc": "2026-08-24T09:20:05.2743702Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 73728,
+        "last_write_time_utc": "2026-08-29T22:39:12.9652386Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-24T10:44:32.7852277Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-attacker",
+        "path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker\\Virtual Machines\\E0150F88-E040-4AF3-A4A8-4983C06AA67F.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 19632128,
+        "last_write_time_utc": "2026-08-29T01:37:10.8281486Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway_48514737-18BA-431A-977C-50A244C04AB5.avhdx",
+        "extension": ".avhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T09:19:30.5410931Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway.vhdx",
+        "extension": ".vhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T07:09:08.5863499Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 58793,
+        "last_write_time_utc": "2026-08-24T09:19:31.3548372Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-24T09:19:30.8092167Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Snapshots\\3ABE3567-F598-4C99-A34F-B5F28568EEFB.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 45092,
+        "last_write_time_utc": "2026-08-24T09:19:30.6818459Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 77824,
+        "last_write_time_utc": "2026-08-29T22:39:12.7807137Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-26T22:53:32.6569932Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-gateway",
+        "path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway\\Virtual Machines\\7A445086-3CAE-4864-ABD5-08F6608F2932.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 19329024,
+        "last_write_time_utc": "2026-08-29T01:37:11.2985847Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor_E74DF709-9BBF-47BA-AE7F-E10C9333A2F2.avhdx",
+        "extension": ".avhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T09:19:45.3498065Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor.vhdx",
+        "extension": ".vhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T07:09:19.8934605Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 59487,
+        "last_write_time_utc": "2026-08-24T09:19:46.8615021Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-24T09:19:45.8292826Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Snapshots\\D6ECFD9C-0A2B-4578-A132-012426679B7B.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 45092,
+        "last_write_time_utc": "2026-08-24T09:19:45.5915530Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 77824,
+        "last_write_time_utc": "2026-08-29T22:39:12.9415868Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-24T10:44:32.5400667Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-sensor",
+        "path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor\\Virtual Machines\\CF6E5985-1971-4D75-9CB0-FE4E7D5D6DCB.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 20512768,
+        "last_write_time_utc": "2026-08-29T01:37:08.4446294Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim_FA00A5EB-31FB-4CAB-B4AC-D5EA7130BB6A.avhdx",
+        "extension": ".avhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T09:19:34.8473386Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim.vhdx",
+        "extension": ".vhdx",
+        "file_length_bytes": 4194304,
+        "last_write_time_utc": "2026-08-24T07:09:15.3805614Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 53710,
+        "last_write_time_utc": "2026-08-24T09:19:35.9681908Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-24T09:19:35.5218012Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Snapshots\\98A37489-DAA9-44DF-8546-838D247A2DC2.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 45092,
+        "last_write_time_utc": "2026-08-24T09:19:35.4480063Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmcx",
+        "extension": ".vmcx",
+        "file_length_bytes": 73728,
+        "last_write_time_utc": "2026-08-29T22:39:12.8605184Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.vmgs",
+        "extension": ".vmgs",
+        "file_length_bytes": 4194816,
+        "last_write_time_utc": "2026-08-24T10:44:32.6779568Z",
+        "scope": "file_metadata_only"
+      },
+      {
+        "vm_name": "soc-victim",
+        "path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim\\Virtual Machines\\90AA5FA9-FC3D-4BD2-B365-8902FEF33D0E.VMRS",
+        "extension": ".vmrs",
+        "file_length_bytes": 19619840,
+        "last_write_time_utc": "2026-08-29T01:37:09.6633480Z",
+        "scope": "file_metadata_only"
+      }
+    ],
+    "apparent_file_lengths_by_extension": {
+      ".avhdx": {
+        "file_count": 4,
+        "apparent_file_length_bytes": 16777216
+      },
+      ".vhdx": {
+        "file_count": 4,
+        "apparent_file_length_bytes": 16777216
+      },
+      ".vmcx": {
+        "file_count": 8,
+        "apparent_file_length_bytes": 526948
+      },
+      ".vmgs": {
+        "file_count": 8,
+        "apparent_file_length_bytes": 33558528
+      },
+      ".vmrs": {
+        "file_count": 8,
+        "apparent_file_length_bytes": 79274128
+      }
+    },
+    "apparent_base_plus_differencing_file_length_bytes": 33554432,
+    "apparent_saved_state_and_configuration_file_length_bytes": 113359604,
+    "virtual_capacity_bytes": 178241142784,
+    "virtual_capacity_gib": 166.0,
+    "capacity_matches_source_declarations": true,
+    "interpretation": [
+      "Get-VMHardDiskDrive establishes configuration references to the AVHDX files. Get-VHD reports VhdType=Differencing and Attached=false. These are different metadata observations; Attached=false does not invalidate the VM configuration reference or prove the chain, guest OS, or VM readiness.",
+      "Each observed base VHDX and differencing AVHDX has an apparent filesystem length of 4 MiB. The four base files total 16 MiB and the four differencing files total 16 MiB. This does not prove empty disks, healthy contents, successful OS installation, or safe deletion.",
+      "The 166 GiB value is the sum of virtual disk maximum capacities, not current allocated filesystem blocks and not an immediate 166 GiB creation requirement. Parent VHDX allocation type was not queried; it must not be assumed from the provisioning script or small file lengths.",
+      "VMRS/VMGS/VMCX file lengths are reported separately. Files under Snapshots are metadata observations only; checkpoint inventory, consolidation safety, content validity, and allocated disk blocks were not tested.",
+      "All four VMs were Saved. No start, resume, shutdown, checkpoint, conversion, import, export, merge, mount, resize, or content access occurred."
+    ],
+    "not_verified": [
+      "Guest OS installation and filesystem contents",
+      "Bootability and saved-state resume validity",
+      "VHDX parent allocation type",
+      "Full differencing-chain integrity and checkpoint consistency",
+      "Filesystem allocated blocks / sparse or compressed allocation",
+      "Peak VM disk, checkpoint, state, ISO, PCAP, logs, and Wazuh growth budget"
+    ]
+  },
+  "legacy_vmware_metadata": {
+    "root_alias": "[USER_VMWARE_DOCUMENTS_ROOT]",
+    "observation_time": "2026-11-23T19:55:47.6566043+09:00",
+    "query_result": "PASS",
+    "all_scoped_file_counts_by_extension": {
+      ".vmdk": 791,
+      ".vmx": 20
+    },
+    "lab_labeled_file_count": 14,
+    "other_file_count_redacted": 797,
+    "lab_labeled_files": [
+      {
+        "label": "soc-attacker",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-attacker/soc-attacker-000001.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 325910528,
+        "last_write_time_utc": "2026-10-01T11:31:37.1608981Z"
+      },
+      {
+        "label": "soc-attacker",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-attacker/soc-attacker.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 17350721536,
+        "last_write_time_utc": "2026-08-25T01:47:27.0769298Z"
+      },
+      {
+        "label": "soc-attacker",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-attacker/soc-attacker.vmx",
+        "extension": ".vmx",
+        "apparent_file_length_bytes": 3846,
+        "last_write_time_utc": "2026-11-20T04:54:50.6557574Z"
+      },
+      {
+        "label": "soc-gateway",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-gateway/soc-gateway-000001.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 4405723136,
+        "last_write_time_utc": "2026-10-01T11:33:29.6663591Z"
+      },
+      {
+        "label": "soc-gateway",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-gateway/soc-gateway.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 5307105280,
+        "last_write_time_utc": "2026-08-25T01:47:06.819979Z"
+      },
+      {
+        "label": "soc-gateway",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-gateway/soc-gateway.vmx",
+        "extension": ".vmx",
+        "apparent_file_length_bytes": 4166,
+        "last_write_time_utc": "2026-10-01T11:33:35.4508625Z"
+      },
+      {
+        "label": "soc-sensor",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-sensor/soc-sensor-000001.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 4942462976,
+        "last_write_time_utc": "2026-10-01T11:32:31.9656772Z"
+      },
+      {
+        "label": "soc-sensor",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-sensor/soc-sensor.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 9022603264,
+        "last_write_time_utc": "2026-08-25T01:47:21.7655062Z"
+      },
+      {
+        "label": "soc-sensor",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-sensor/soc-sensor.vmx",
+        "extension": ".vmx",
+        "apparent_file_length_bytes": 4518,
+        "last_write_time_utc": "2026-10-01T11:33:09.7398873Z"
+      },
+      {
+        "label": "soc-siem",
+        "approved_hyperv_role": false,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-siem/soc-siem.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 19583074304,
+        "last_write_time_utc": "2026-10-01T11:33:11.1198825Z"
+      },
+      {
+        "label": "soc-siem",
+        "approved_hyperv_role": false,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-siem/soc-siem.vmx",
+        "extension": ".vmx",
+        "apparent_file_length_bytes": 3852,
+        "last_write_time_utc": "2026-10-01T11:33:17.7269541Z"
+      },
+      {
+        "label": "soc-victim",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-victim/soc-victim-000001.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 3359703040,
+        "last_write_time_utc": "2026-10-01T11:33:19.001341Z"
+      },
+      {
+        "label": "soc-victim",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-victim/soc-victim.vmdk",
+        "extension": ".vmdk",
+        "apparent_file_length_bytes": 4983554048,
+        "last_write_time_utc": "2026-08-25T01:47:12.8804147Z"
+      },
+      {
+        "label": "soc-victim",
+        "approved_hyperv_role": true,
+        "topology_interpretation": "Filename/path label only; no registration or use inferred. Historical soc-siem is not an approved fifth VM.",
+        "path": "[USER_VMWARE_DOCUMENTS_ROOT]/soc-victim/soc-victim.vmx",
+        "extension": ".vmx",
+        "apparent_file_length_bytes": 3870,
+        "last_write_time_utc": "2026-10-01T11:33:27.7624933Z"
+      }
+    ],
+    "lab_labeled_apparent_lengths_by_extension": {
+      ".vmdk": {
+        "file_count": 9,
+        "apparent_file_length_bytes": 69280858112
+      },
+      ".vmx": {
+        "file_count": 5,
+        "apparent_file_length_bytes": 20252
+      }
+    },
+    "interpretation": "Path/filename labels and file metadata only; VM registration, active workloads, snapshot relationships, storage reclaimability, and migration compatibility are NOT VERIFIED. soc-siem is a historical filename label, not an approved topology change. Unrelated paths and filenames are redacted. No VMX/VMDK contents were read."
+  },
+  "capacity_assessment": {
+    "status": "BLOCKED",
+    "default_vm_root": "C:\\SOC-Lab\\vm",
+    "default_iso_root": "C:\\SOC-Lab\\iso",
+    "default_backing_volume": "C:",
+    "default_backing_free_bytes": 43047538688,
+    "default_backing_free_gib": 40.0911,
+    "observed_at": "2026-11-23T19:57:40.1150381+09:00",
+    "declared_and_observed_total_virtual_capacity_gib": 166,
+    "full_virtual_capacity_minus_current_c_free_gib": 125.9089,
+    "full_capacity_comparison_includes_overheads": false,
+    "full_capacity_comparison_is_immediate_allocation_requirement": false,
+    "i_volume_free_gib_not_counted_for_default_root": 81.9809,
+    "physical_free_plus_file_length_cannot_prove_readiness": true,
+    "reason": "The default backing volume does not have space for growth to the observed 166 GiB virtual capacity even before additional ISO, checkpoint, saved-state, capture, log, and Wazuh storage. The approved operational growth and reserve budget is not established. Small current disk files do not prove safe operating capacity. Automatic cleanup or relocation is not authorized by this read-only assessment.",
+    "prerequisites": [
+      "Establish a recorded capacity and retention budget for the four approved VMs, checkpoint/differencing growth, saved state, ISO, capture, logs, Wazuh data, and host reserve.",
+      "Provide sufficient free capacity on the intended backing volume under an explicit storage decision. Do not add I: free space to default C: capacity or treat unverified legacy files as reclaimable.",
+      "Validate the observed differencing chains, saved-state consistency, and guest OS/boot status in an explicitly scoped subsequent step before any provisioning retry or resume.",
+      "Resolve remaining host/network conflicts and perform the required connectivity/routing/firewall/mirroring/tcpdump gates before IDS or Wazuh-dependent deployment."
+    ],
+    "baseline_change_proposed": false,
+    "cleanup_performed": false
+  },
+  "not_performed": [
+    "Recursive scan of C: or any whole drive",
+    "Disk, guest filesystem, VMX, VMCX, VMGS, VMRS, or other configuration contents read",
+    "VM creation, provisioning retry, start, resume, shutdown, or import",
+    "Checkpoint creation, deletion, merge, conversion, mount, resize, relocation, or cleanup",
+    "Network, firewall, IP, VMnet10, service, or version changes",
+    "Boot, guest OS, packet visibility, IDS, SIEM, or end-to-end test"
+  ],
+  "phase_result": {
+    "phase": "Phase 0 Host Readiness / read-only storage follow-up",
+    "status": "BLOCKED",
+    "completed": [
+      "Collected bounded filesystem metadata and fixed-volume/partition mappings.",
+      "Correlated administrator lab VM disk references with VHD metadata and parent file existence.",
+      "Separated virtual capacity, base/differencing file lengths, and saved-state/configuration file lengths.",
+      "Redacted unrelated legacy VMware names and user path details."
+    ],
+    "runtime_values": {
+      "approved_vm_count": 4,
+      "saved_vm_count": 4,
+      "observed_virtual_disk_capacity_gib": 166,
+      "c_free_gib": 40.0911,
+      "i_free_gib": 81.9809,
+      "base_and_differencing_apparent_length_bytes": 33554432
+    },
+    "tests": [
+      "Read-only query success and bounded metadata enumeration are recorded per observation.",
+      "No capacity, chain, boot, packet, detection, or integration PASS is claimed."
+    ],
+    "evidence": [
+      "evidence/EV-HOST-003/storage-assessment.json"
+    ],
+    "issues": [
+      "Insufficient default-volume headroom for full virtual growth; operational storage budget missing.",
+      "Differencing-chain integrity, base allocation type, saved-state validity, guest OS and boot are NOT VERIFIED.",
+      "ProgramData default Hyper-V directory was access denied from the non-administrator filesystem scan."
+    ],
+    "changes": [
+      "Evidence JSON only; runtime configuration unchanged."
+    ],
+    "git": {
+      "branch": "main",
+      "commit": "NOT CREATED",
+      "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d"
+    },
+    "gate": "GATE-HOST-01 / storage prerequisite",
+    "gate_result": "BLOCKED",
+    "next_phase": "Resolve host storage and network prerequisites with a concrete reviewed transition plan; keep downstream gates blocked until runtime evidence exists."
+  }
+}

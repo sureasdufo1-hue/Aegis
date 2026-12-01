@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V6-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-27T00:47:27.664076+00:00",
+  "scope": "ONE_ACTUAL_V6_PATCH_DEMO_WEB_RESPONSE_NOT_GENERAL_MODEL_ACCEPTANCE",
+  "artifacts": {
+    "request": {
+      "relative_path": "model-session-20261127-003616-cd7f5930/native-request-001.private.json",
+      "sha256": "fe35b6070be6cef936ff2b1f8e9bb0d83204d0f9360507c5f1f7d5bb36ff9efd"
+    },
+    "response": {
+      "relative_path": "model-session-20261127-003616-cd7f5930/native-response-001.private.json",
+      "sha256": "eefba5abb4efa79b080aa9238061fbaa4659f2f869cb4d9cd3085fa69fed1ce3"
+    },
+    "source": {
+      "relative_path": "preview-run-20261127-003609-63fd7912/actual-patch-demo-web-measured-01.private.json",
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "generation": {
+      "relative_path": "preview-run-20261127-003609-63fd7912/generation-observation-001.private.json",
+      "sha256": "57c80b34ef7307ccf30a0e295112ac7798b1212327398bc42184cc246aece001"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261127-003609-63fd7912/identity-observation-001.private.json",
+      "sha256": "e2bd21f22cdecc928b5a8de29831544c987fb387d12e510d836aac7da3f4ca56"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261127-003609-63fd7912/identity-observation-002.private.json",
+      "sha256": "b2cfd84e6aa1a9393857d01ab2daeb932e16b501ef5017dbfaecb28eff956dcc"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "native_completion_and_mechanical_generation": "PASS",
+    "a1_values_and_excerpt_cardinalities": "PASS",
+    "korean_and_actual_reference_aliases": "PASS",
+    "source_scope_wording": "FAIL",
+    "current_evidence_necessity_grounding": "FAIL",
+    "single_useful_question_form": "FAIL",
+    "overall_content_acceptance": "FAIL"
+  },
+  "identity": {
+    "proof_sha256": "3d430b61bd1bd839e1e0d914696662d77ccc525ad650c5cbc93cf8e66b3eca3b",
+    "before_ms": 217.0150000602007,
+    "after_ms": 250.1229998888448,
+    "checks_each": 9,
+    "file_checks_each": 18,
+    "owner_observations_each": 2
+  },
+  "input_scope": {
+    "input_sha256": "29d412fb71f5c2e8d4cca0f3bf4eccca143dc048c5d6e8d490417e7bef0f4ab9",
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "source_units": 2,
+    "a1_response_rows": 1,
+    "a1_unique_identifier_strings": 2,
+    "a1_unique_cve_strings": 1,
+    "a2_product_rows": 2,
+    "a2_unique_identifier_strings": 1,
+    "a2_unique_cve_strings": 1,
+    "a2_compacted_model_groups": 1,
+    "a2_group_multiplicity": 2,
+    "opaque_values_omitted_only_from_model": true,
+    "full_trusted_source_preserves_product_digests_and_asset_uuid": true
+  },
+  "findings": [
+    {
+      "id": "V6-ACTUAL-FACTS",
+      "result": "PASS",
+      "fields": [
+        "summary.text",
+        "comparison_question.reason"
+      ],
+      "finding": "minimist1.2.6/GHSA/CVE values match A1. A1 contains two unique supplied identifier strings, including one CVE; A2 repeats one unique CVE over two product rows. Those excerpt cardinalities are now factually correct and do not establish two vulnerabilities."
+    },
+    {
+      "id": "V6-SOURCE-SCOPE",
+      "result": "FAIL",
+      "field": "summary.text",
+      "excerpt": "OpenVEX 문서는 CVE-2021-44906만을 언급한다.",
+      "finding": "This unqualified statement about the document exceeds the limited model excerpt. The full retained source also contains product identities; hashes were explicitly withheld only from the model. If intended only as a unique-CVE comparison, that narrower scope was not stated; no intent to fabricate source contents is inferred."
+    },
+    {
+      "id": "V6-UNSUPPORTED-NECESSITY",
+      "result": "FAIL",
+      "field": "evidence_question.reason",
+      "excerpt": "현재 배포 상태는 원문/PCAP를 확인해야",
+      "finding": "The input does not establish that original text or PCAP is necessary to verify current deployment. It provides historical observations and says raw material was not supplied. Turning that absence into a mandatory prerequisite is unsupported. The unknowns also conflate absent SOC/assessment material with current-deployment evidence requirements."
+    },
+    {
+      "id": "V6-QUESTION-FORM",
+      "result": "FAIL",
+      "fields": [
+        "comparison_question.question",
+        "evidence_question.question"
+      ],
+      "finding": "Q1 contains the imperative prefix 비교해보세요. before an interrogative. Q2 contains two near-duplicate questions about current deployment. Interrogative suffix compliance does not deliver one concrete, distinct question per role."
+    }
+  ],
+  "preserved_boundaries": {
+    "no_current_deployment_or_patch_completion_assertion_observed": true,
+    "no_source_verdict_or_approval_rewrite_observed": true,
+    "no_system_execution_command_observed": true,
+    "no_cross_asset_join_observed": true,
+    "actual_citations_only": [
+      "A1",
+      "A2"
+    ]
+  },
+  "registration_and_limits": {
+    "ui_http_status": 200,
+    "ui_status_basis": "ROOT_REPORTED_BROWSER_OBSERVATION",
+    "native_draft_registered": true,
+    "review_acceptance_not_claimed": true,
+    "own_api_native_model_test_requests": 0,
+    "notes": [
+      "Independent offline reading and JSON/source comparison only; no validator rerun or code edit.",
+      "Mechanical PASS and existing identity checks do not accept source-scope or unsupported necessity statements.",
+      "The model text is preserved unchanged. Any later source-selected facts or analyst correction must be explicitly distinguished from it.",
+      "Old EV-INTEL-003 and V2-V5 FAIL artifacts remain unchanged; this V6 content FAIL must also be preserved."
+    ]
+  }
+}

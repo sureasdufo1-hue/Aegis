@@ -1,0 +1,137 @@
+{
+  "scope": "PINNED_SOURCE_WIRE_TYPE_REVIEW_NOT_NATIVE_EXECUTION",
+  "version": "3.12.2.0",
+  "commit": "14aeb09f5a0856812dbe08ead3c21f99e8860aa0",
+  "archive_path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source.tar.gz",
+  "archive_bytes": 3736679,
+  "archive_sha256": "13031c090768b8321ed2a8d49bd550e10bbaacf6358d7474709379d7d20128c0",
+  "members": [
+    {
+      "member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/loggers/alert_json.cc",
+      "bytes": 21141,
+      "sha256": "109460cd0ea1593c7616df2f08ab5dfc651e0759cb373fb88b3ae1ca55e3d3d5",
+      "pinned_official_url": "https://github.com/snort3/snort3/blob/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/loggers/alert_json.cc",
+      "symbol_line_anchors": {
+        "static bool ff_gid(": [
+          296
+        ],
+        "static bool ff_rev(": [
+          441
+        ],
+        "static bool ff_rule(": [
+          448
+        ],
+        "static bool ff_sid(": [
+          512
+        ]
+      }
+    },
+    {
+      "member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/events/event.h",
+      "bytes": 2677,
+      "sha256": "87cecefa7e9452f82b17b68a51f76e5b221c8fb756c75270470b5da0f357286f",
+      "pinned_official_url": "https://github.com/snort3/snort3/blob/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/events/event.h",
+      "symbol_line_anchors": {
+        "uint32_t get_gid()": [
+          46
+        ],
+        "uint32_t get_sid()": [
+          47
+        ],
+        "uint32_t get_rev()": [
+          48
+        ],
+        "void get_sig_ids(": [
+          50
+        ]
+      }
+    },
+    {
+      "member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/events/event.cc",
+      "bytes": 4378,
+      "sha256": "d9d78217559c8c153ed8625043f2b8a2eca90399a6782a76335861093969c1b1",
+      "pinned_official_url": "https://github.com/snort3/snort3/blob/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/events/event.cc",
+      "symbol_line_anchors": {
+        "uint32_t Event::get_gid()": [
+          97
+        ],
+        "uint32_t Event::get_sid()": [
+          100
+        ],
+        "uint32_t Event::get_rev()": [
+          103
+        ],
+        "void Event::get_sig_ids(": [
+          106
+        ]
+      }
+    },
+    {
+      "member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/detection/signature.h",
+      "bytes": 3667,
+      "sha256": "be33a819d931443d4df68e0bac685c723a6ae9452b97780b873b3b3a436e59bb",
+      "pinned_official_url": "https://github.com/snort3/snort3/blob/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/detection/signature.h",
+      "symbol_line_anchors": {
+        "uint32_t gid =": [
+          104
+        ],
+        "uint32_t sid =": [
+          105
+        ],
+        "uint32_t rev =": [
+          106
+        ]
+      }
+    },
+    {
+      "member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/ips_options/ips_gid.cc",
+      "bytes": 2976,
+      "sha256": "536f5fe946c3575f509b852c74f6c67e271d0f22a7a6c914d148b33b264e3e49",
+      "pinned_official_url": "https://github.com/snort3/snort3/blob/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/ips_options/ips_gid.cc",
+      "symbol_line_anchors": {
+        "Parameter::PT_INT": [
+          38
+        ],
+        "uint32_t gid =": [
+          57
+        ]
+      }
+    },
+    {
+      "member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/ips_options/ips_sid.cc",
+      "bytes": 2980,
+      "sha256": "99b762204ed07aaa984051ab35d297fb6c5e278b0d447ded5e369dd4762ed6d6",
+      "pinned_official_url": "https://github.com/snort3/snort3/blob/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/ips_options/ips_sid.cc",
+      "symbol_line_anchors": {
+        "Parameter::PT_INT": [
+          38
+        ],
+        "uint32_t sid =": [
+          57
+        ]
+      }
+    },
+    {
+      "member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/ips_options/ips_rev.cc",
+      "bytes": 2989,
+      "sha256": "3f6750e36dd8b3096f9b4fc496b6cc5a85613e1c63909c95a3d5b69ce5a66872",
+      "pinned_official_url": "https://github.com/snort3/snort3/blob/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/ips_options/ips_rev.cc",
+      "symbol_line_anchors": {
+        "Parameter::PT_INT": [
+          38
+        ],
+        "uint32_t rev =": [
+          57
+        ]
+      }
+    }
+  ],
+  "facts": [
+    "alert_json compound rule prints the same gid/sid/rev uint32 values as the scalar formatters.",
+    "SigInfo initializes sid/rev to zero; getters expose uint32 values. Explicit wire zero is preserved without attesting a configured signature.",
+    "Explicit rule-authoring options have narrower semantic ranges than the logger wire representation; custom SID allocation is not an ingest filter.",
+    "Historical EV-SNORT-006 six rows already contain consistent scalar fields and compound rule. Compound-only correction is exercised with constructed SYNTHETIC inputs."
+  ],
+  "new_browse_engine_or_guest_calls": 0,
+  "previous_context_preserved_sha256": "b5527228ba52a6d68a6896e28e56a2150d4f210c8f034db89204f8364025b35f"
+}

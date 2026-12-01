@@ -1,0 +1,43 @@
+{
+  "evidence_id": "EV-REPO-020",
+  "result": "PASS",
+  "scope": "EXECUTED_LOCAL_DATA_STREAM_AND_COMPATIBILITY_CASES_ONLY",
+  "tests": {
+    "total": 418,
+    "passed": 416,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "junit_seconds": 9.735,
+    "stdout_seconds": 9.87,
+    "start": "2026-11-25T17:31:13.533384+09:00",
+    "exit_code": 0
+  },
+  "skipped_scope": "Two pre-existing Windows symlink-creation cases; not counted as PASS",
+  "implementation": "Explicit DATA_STREAM layout, required data-stream create guard, observed backing/UUID/generation binding, role/policy/transport linkage; existing alias compatibility preserved",
+  "runtime_data_stream_write": "BLOCKED",
+  "runtime_data_stream_write_reason": "NOT_EXECUTED",
+  "source_sha256": {
+    "infrastructure/storage-preparation/elasticsearch-81920.compose.yml": "2a27b2261f9c291707838d4c6145a1b0c2fa35fd9345ec1474e819954544e45c",
+    "analyzer/store_target.py": "3368e677dc161621485a292e52c046b82f32b429a4db9aab23f58e992824ce41",
+    "analyzer/ecs_store.py": "4d075462e33c78dc227956eafc00944b118abbbeeee127cd15605a281cde232e",
+    "infrastructure/storage-preparation/elasticsearch-81920.yml.example": "f5d31c1ce484d8d97a0f54e8ab62016318674ea4ac2af70c46d7da632143c7bd",
+    "analyzer/store_policy.py": "0637d104f81be96a392cb48ed5f4bd28d20a7dcc010e5282f2548239858f56e1",
+    "analyzer/ecs_pipeline.py": "52d52c9810aa994fae7e747973395217f53ecd77d7b1852c101dd3db5b21719c",
+    "tests/test_ecs_store.py": "e71640dc7c9b0287aff0ebca049fb3da8008831a9d268402b2c99432f2705a93",
+    "tests/test_store_target.py": "fd8f7a96d1f6b6da0ac3e9feb7a14a07b0c9252c19ab123204ab94d673a59e98",
+    "infrastructure/storage-preparation/elasticsearch-81920-trial.yml.example": "906bff876b996d0eea6afcbb24b7d11130addd9d7c1acabaeaf623e34915576e",
+    "analyzer/store_execution.py": "9a7702400d82f10573475ab399719c260c6dc1e1a1dfa31a28e1dab9c8a5e245",
+    "tests/test_store_policy.py": "e1c4cf1f0858b0f3c2fde365e63ce9236ab81f5d90b19d791e5af6ea4d707b11",
+    "tests/test_store_execution.py": "de6218e6bb661555a444db04ae56201075dc39b7d49df927203fa79213d73392",
+    "tests/test_ecs_transport.py": "d3707fd86c9c710c40dfb7457b32bcd4739b5df70e1962b72c34714f3e051b09",
+    "analyzer/ecs_transport.py": "4afe1cb7f1f6bddb7bea367695a29bb807a224b04a6a46a7a80eeabfc8a5ebd0"
+  },
+  "test_artifact_sha256": {
+    "runtime/storage-readiness-2026-11-25/pytest-01.xml": "3f05fb990a22d1448dbf4f337463f16fbee4d5dbaa81a97612bc9d92187d15ff",
+    "runtime/storage-readiness-2026-11-25/pytest-01.log": "98044214cdd50430b4cb2b4d534851b7c1c366b17d52f2b8c7e5c967fb6e04b9"
+  },
+  "global_siem_e2e_release": "BLOCKED",
+  "runtime_gate_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "new_commit": false
+}

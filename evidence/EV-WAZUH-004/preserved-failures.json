@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "scope": "FAILED_ATTEMPTS_PRESERVED_WITHOUT_RECLASSIFYING_AS_RUNTIME_SUCCESS",
+  "manager_prepare01": {
+    "result": "BLOCKED",
+    "actual_report_sha256": "7daadb3440d7f954c942fb85a3ee5d4ebf72746bc5d1786954c798256ab00d86",
+    "actual_guest_exit_code": 1,
+    "cause": "Local regexmodule re shadowed byexcept rollback as re; actualmain raisedUnboundLocalError beforephaseactions.",
+    "native_restart_reached": false,
+    "fix": "New ManagerR03/AgentR02 use rollback_error; oldsources andfailedruntime preserved.",
+    "regression_scope": "11actualPythonmain-entry tests with externalactions0;117helpers compiler import-shadow scan. SYNTHETIC preflight evidence, not Linuxruntime PASS."
+  },
+  "native_attempt01_report_sha256": "60edbd80c97a3f74e0fad1805d2b9491cffed1dbe7b12b4ce099db5255701bec",
+  "native_attempt02_report_sha256": "6009a9c3fd9d1c71d7e5c7ab5d8974ed391ae8bd628748989acb7bc60f197d79",
+  "actual_native_cases_passed": 0,
+  "source_reports_and_originals": "Private ignoredruntime artifacts retained; no rawsecrets/archive/privatekeys published."
+}

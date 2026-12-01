@@ -1,0 +1,281 @@
+{
+  "evidence_id": "EV-REPO-003",
+  "schema_version": 1,
+  "observed_at": "2026-11-23T23:04:25.341665+09:00",
+  "scope": "P0 source regression and limited real read-only observation; not live SOC acceptance",
+  "result": "PASS",
+  "soc_runtime_result": "BLOCKED",
+  "test_fixture_provenance": "SYNTHETIC / MOCK; actual local test execution, no network traffic",
+  "tests": [
+    {
+      "group": "pcap_carving_release_sid",
+      "passed": 134,
+      "exit_code": 0,
+      "warnings": 1,
+      "provenance": "Retained root test stdout",
+      "artifact": {
+        "path": "runtime/wp04-core-validation-2026-11-23/core-provenance-final.txt",
+        "sha256": "8bbe980463197ba7fbb51e0e16536a094b0041ae1b67e7b4e529061964eb94c7",
+        "local_only": true
+      }
+    },
+    {
+      "group": "hyperv_prerequisites",
+      "passed": 28,
+      "exit_code": 0,
+      "provenance": "Retained synthetic provider/AST test command and stdout",
+      "artifact": {
+        "path": "runtime/wp04-core-validation-2026-11-23/prerequisite-tests/run-20261123T225037567188.json",
+        "sha256": "e5bc1a99e6a929b489f4e7199f62d92e134204f85d41d9e1ce628d056150a7f4",
+        "local_only": true
+      },
+      "output": {
+        "path": "runtime/wp04-core-validation-2026-11-23/prerequisite-tests/output-20261123T225037567188.txt",
+        "sha256": "c4f7ef7d9182237353876db4883c4a56e16abad56db08e16441c72983b742fa8",
+        "local_only": true
+      }
+    },
+    {
+      "group": "hyperv_topology",
+      "passed": 42,
+      "exit_code": 0,
+      "seconds": 39.63,
+      "provenance": "Subagent actual test execution report; stdout returned in tool response, no raw stdout file retained",
+      "command": "python -m pytest tests/test_hyperv_topology_reporting.py -q --basetemp=./runtime/wp04-core-validation-2026-11-23/pytest-topology",
+      "source": {
+        "path": "infrastructure/hyper-v/Test-SocHyperVTopology.ps1",
+        "sha256": "84d7e94ec23477aeffa04880b6268deac81d3b61939e8c29fa3429ca47c3d2f1",
+        "local_only": false
+      },
+      "test": {
+        "path": "tests/test_hyperv_topology_reporting.py",
+        "sha256": "a00842b8c2ff70f553bd8acec4ebc9d77ace73a0a7d9264c1a287c3d09af60a2",
+        "local_only": false
+      }
+    }
+  ],
+  "total_distinct_test_cases": 204,
+  "before_fix": {
+    "expected_reproduction": "FAIL",
+    "failed": 16,
+    "passed": 4,
+    "artifact": {
+      "path": "runtime/wp04-core-validation-2026-11-23/pcap-regression-before.txt",
+      "sha256": "3e937d9a902ad6317b15a6250b00dc7137c82aabb9da9bfa54109ec0d44c4cbf",
+      "local_only": true
+    }
+  },
+  "rule_policy": [
+    {
+      "include_legacy": false,
+      "counts": {
+        "suricata": 24,
+        "snort": 10,
+        "wazuh": 7
+      },
+      "errors": 0,
+      "warnings": 0,
+      "duplicates": []
+    },
+    {
+      "include_legacy": true,
+      "counts": {
+        "suricata": 47,
+        "snort": 28,
+        "wazuh": 7
+      },
+      "errors": 8,
+      "warnings": 41,
+      "duplicates": [
+        {
+          "file": "rules/snort/local.rules",
+          "line": 21,
+          "rule_type": "Snort",
+          "sid": 2000030,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000030 also defined in rules/snort/c2_malware.rules:2"
+        },
+        {
+          "file": "rules/snort/scan_recon.rules",
+          "line": 2,
+          "rule_type": "Snort",
+          "sid": 2000020,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000020 also defined in rules/snort/local.rules:16"
+        },
+        {
+          "file": "rules/snort/scan_recon.rules",
+          "line": 3,
+          "rule_type": "Snort",
+          "sid": 2000021,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000021 also defined in rules/snort/local.rules:17"
+        },
+        {
+          "file": "rules/snort/scan_recon.rules",
+          "line": 4,
+          "rule_type": "Snort",
+          "sid": 2000022,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000022 also defined in rules/snort/local.rules:18"
+        },
+        {
+          "file": "rules/snort/web_attacks.rules",
+          "line": 2,
+          "rule_type": "Snort",
+          "sid": 2000010,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000010 also defined in rules/snort/local.rules:10"
+        },
+        {
+          "file": "rules/snort/web_attacks.rules",
+          "line": 3,
+          "rule_type": "Snort",
+          "sid": 2000011,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000011 also defined in rules/snort/local.rules:11"
+        },
+        {
+          "file": "rules/snort/web_attacks.rules",
+          "line": 4,
+          "rule_type": "Snort",
+          "sid": 2000012,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000012 also defined in rules/snort/local.rules:12"
+        },
+        {
+          "file": "rules/snort/web_attacks.rules",
+          "line": 5,
+          "rule_type": "Snort",
+          "sid": 2000013,
+          "severity": "ERROR",
+          "message": "Duplicate SID 2000013 also defined in rules/snort/local.rules:13"
+        }
+      ]
+    }
+  ],
+  "runtime_observations": {
+    "mirror_report": {
+      "path": "runtime/wp04-core-validation-2026-11-23/mirror-readonly-current.json",
+      "sha256": "1826555c3bbae218eb1dc413c96400d177cf92d6a3650e0d4e6374420253d3c4",
+      "local_only": true
+    },
+    "result": "BLOCKED",
+    "reason": "Current Hyper-V query permission error, not observed absence",
+    "administrator_launch": {
+      "path": "runtime/wp04-core-validation-2026-11-23/admin-launch.json",
+      "sha256": "58389b3607b5f5a5ef7d972de1399a406f34f82d45c2ae6bb0f3a6db540a18b2",
+      "local_only": true
+    },
+    "administrator_inventory_created": false,
+    "interpretation": "Windows reported execution cancellation; no attribution to the human intent, no privileged inventory or settings changes claimed"
+  },
+  "files": [
+    {
+      "path": "scripts/verify_master_release_gate.py",
+      "sha256": "51cc3e32edc3a3e2addcc776427d1ce7f22ce7e41c6db5fc5028299e8da0319b",
+      "local_only": false
+    },
+    {
+      "path": "dashboard/pcap_carver.py",
+      "sha256": "c2c5ec18a6b954736562eda84eeb7fde1d3619c1179bce92166342e3d507eaee",
+      "local_only": false
+    },
+    {
+      "path": "scripts/validate_rules.py",
+      "sha256": "9612f806acdc0f572e4337defc7f11982a0e89aa87385b737057fb038fab871e",
+      "local_only": false
+    },
+    {
+      "path": "infrastructure/hyper-v/Test-SocHyperVPrerequisites.ps1",
+      "sha256": "35841be61b58830d49f936fcb72275b3ab95384f140c1a3317a6d3c38ed9ffc6",
+      "local_only": false
+    },
+    {
+      "path": "infrastructure/hyper-v/Test-SocHyperVTopology.ps1",
+      "sha256": "84d7e94ec23477aeffa04880b6268deac81d3b61939e8c29fa3429ca47c3d2f1",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_release_pcap_validation.py",
+      "sha256": "2bfd7de4a193e861987940c7716d687bd5d47531eab10a4d89fa259ad0539244",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_pcap_integrity_regression.py",
+      "sha256": "4fb6ce88085a2707f0b5cb68a7782c825f4f7c47ab3c465b4468a71abd46a885",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_rule_sid_validation.py",
+      "sha256": "470f9caafb7268559fdb91b97827e9102eedd1c603c048bc7b032fa8f4b3f8aa",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_hyperv_prerequisite_reporting.py",
+      "sha256": "6a2fd9540eda6be5f520adb15c704617484030d7e0d4c70ad45fb02541bfe0ed",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_hyperv_topology_reporting.py",
+      "sha256": "a00842b8c2ff70f553bd8acec4ebc9d77ace73a0a7d9264c1a287c3d09af60a2",
+      "local_only": false
+    },
+    {
+      "path": "docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md",
+      "sha256": "8050a7b0e7529d8f8181764653cf66ccae05931424639ec1f81b19c8c4acaddf",
+      "local_only": false
+    },
+    {
+      "path": "evidence/EV-REPO-003/metadata.md",
+      "sha256": "6d9ed7d7390d15f5c245297a9988a3591cc5c7909423f4e0d939ddef8bc1c1bf",
+      "local_only": false
+    }
+  ],
+  "raw_artifacts": [
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/policy-runtime-review.json",
+      "sha256": "f396d79f838bc3d573f5831564cf47d4ed189944b477adb969f4b1b315ad2dd9",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/admin-request-state.json",
+      "sha256": "e38190826ea86ff8fedce31a91d6212afbfe1bbea9ebadcca75303bcfb51d807",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/collect_core_readiness.ps1",
+      "sha256": "899d3e828f055f59ab3ece1a58848373dfc3abb0506a9009629ae7f153f1b375",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/source-before/verify_master_release_gate.py",
+      "sha256": "3a00a5fa21860a0e711eaa481c153ef7e4fbb803ccc6b2128a957585091e4643",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/source-before/pcap_carver.py",
+      "sha256": "0c220cab21378920c10644e4625ff78d43fb2fcdb3f4ee3f22d5ec3e141a84cf",
+      "local_only": true
+    }
+  ],
+  "configuration_changes": [],
+  "traffic_generated": false,
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED",
+    "GATE-SURI-01": "BLOCKED",
+    "GATE-SIEM-01": "BLOCKED"
+  },
+  "excluded": [
+    "VMnet settings work",
+    "VM/service/network/firewall/credential changes",
+    "Guest/IDS/SIEM execution"
+  ],
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  }
+}

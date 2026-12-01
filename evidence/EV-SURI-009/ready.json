@@ -1,0 +1,88 @@
+{
+  "cgroup": "/system.slice/soc-suri-predeploy-t-20261125-01.service",
+  "filesystem_isolation": {
+    "mount_namespace_id": "mnt:[4026532788]",
+    "mountinfo_bytes": 5776,
+    "mountinfo_sha256": "1f46e44dd5b51d459b0ca12b0e95d82e7c28e4497e4f97beaae197d77afa7303",
+    "pid1_mount_namespace_id": "mnt:[4026531841]",
+    "production_write_probe": false,
+    "readonly_paths": [
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/etc/suricata",
+        "path": "/etc/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/usr/bin/suricata",
+        "path": "/usr/bin/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/lib/suricata",
+        "path": "/var/lib/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/log/suricata",
+        "path": "/var/log/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/run/suricata",
+        "path": "/run/suricata",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4111
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/run/suricata.pid",
+        "path": "/run/suricata.pid",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4111
+      },
+      {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/opt/soc-lab/snort-3.12.2.0",
+        "path": "/opt/soc-lab/snort-3.12.2.0",
+        "path_state": "PRESENT",
+        "st_rdonly": true,
+        "statvfs_flags": 4099
+      }
+    ],
+    "result": "PASS",
+    "scope": "Observed visible-path VFS read-only flags; not an adversarial escape proof or pseudo-filesystem write exclusion.",
+    "writable_path": {
+      "ancestor_symlink_free": true,
+      "effective_filesystem_path": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+      "path": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+      "path_state": "PRESENT",
+      "st_rdonly": false,
+      "statvfs_flags": 4098
+    }
+  },
+  "inputs_verified": true,
+  "invocation_id": "f1476d34697541eb967379ff2a3f0940",
+  "kind": "NATIVE_PREDEPLOY_T_READY",
+  "pid": 21818,
+  "plan_sha256": "96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744",
+  "result": "PASS",
+  "run_id": "20261125-suri-predeploy-t-01",
+  "self_sha256": "dfd492eb24c5844963bc4bc0898161a0d4b298b324d7c6fdc39cac5a0cf0f4c4",
+  "start_ticks": 2481962,
+  "unit_name": "soc-suri-predeploy-t-20261125-01.service"
+}

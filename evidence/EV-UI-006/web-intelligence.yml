@@ -1,0 +1,89 @@
+- region "근거 기반 조사 정리" [ref=e536]:
+  - generic [ref=e537]:
+    - heading "사실과 추가 조사" [level=3] [ref=e538]
+    - generic [ref=e539]: 검토한 사건의 근거 정리 · 모델 미실행
+  - paragraph [ref=e540]: 보존된 사례에서 정리한 사실과 검토 제안입니다. 새로운 AI 판단이나 현재 운영 상태를 뜻하지 않습니다.
+  - generic [ref=e541]:
+    - article [ref=e542]:
+      - heading "관측 사실" [level=4] [ref=e543]
+      - list [ref=e544]:
+        - listitem [ref=e545]:
+          - paragraph [ref=e546]: 이 보존 사례에 결속된 선택 경보는 1개입니다. 관측창 전체의 분모는 아닙니다.
+          - paragraph [ref=e547]: 근거 참조 · EV-E2E-006
+        - listitem [ref=e548]:
+          - paragraph [ref=e549]: 사례의 원천 관측 시각은 2026-11-25T12:53:14.710455Z입니다.
+          - paragraph [ref=e550]: 근거 참조 · EV-E2E-006
+        - listitem [ref=e551]:
+          - paragraph [ref=e552]: "선택 경보의 기록: Suricata · TCP · SID 9010001 · rev 3."
+          - paragraph [ref=e553]: 근거 참조 · EV-E2E-006 · measured-b92b2d069556b618ebb0
+        - listitem [ref=e554]:
+          - paragraph [ref=e555]: 이 경보의 원문 참조는 sha256:b92b2d069556b618ebb01c5baee57bbc0d7ccec3789b93383aed894b5a0fa804입니다.
+          - paragraph [ref=e556]: 근거 참조 · EV-E2E-006 · measured-b92b2d069556b618ebb0
+        - listitem [ref=e557]:
+          - paragraph [ref=e558]: 연결된 SIEM 문서 ID는 L2LEEqIBdv-_rbnYkCyK입니다.
+          - paragraph [ref=e559]: 근거 참조 · EV-E2E-006 · measured-b92b2d069556b618ebb0
+        - listitem [ref=e560]:
+          - paragraph [ref=e561]: 보존 PCAP은 1203B이며 SHA-256은 39e495cf914d63c463826fa447673469bc56d870daa80075b949315a22c15c10입니다.
+          - paragraph [ref=e562]: 근거 참조 · EV-E2E-006 · retained-web-sql-20261125-sensor
+        - listitem [ref=e563]:
+          - paragraph [ref=e564]: 보존 PCAP은 600B이며 SHA-256은 bd717fe41a33a6f1414c0caaacb3df2ca45d3d1b7a72468f887b98cc59d402de입니다.
+          - paragraph [ref=e565]: 근거 참조 · EV-E2E-006 · retained-web-sql-20261125-victim
+        - listitem [ref=e566]:
+          - paragraph [ref=e567]: EVE 첨부 프레임은 66B, TCP flags 0x10, payload 0B입니다. payload 없는 ACK이며 HTTP 요청 전체가 아닙니다.
+          - paragraph [ref=e568]: 근거 참조 · EV-E2E-006 · retained-web-sql-20261125-sensor · retained-web-sql-20261125-victim
+    - article [ref=e569]:
+      - heading "검토할 가설" [level=4] [ref=e570]
+      - list [ref=e571]:
+        - listitem [ref=e572]:
+          - paragraph [ref=e573]: 웹 표식과 탐지 규칙의 패턴 조건이 일치했을 가능성을 검토할 수 있습니다. SQL 실행이나 침해 성공은 이 가설에서 도출하지 않습니다.
+          - paragraph [ref=e574]: 근거 참조 · EV-E2E-006
+    - article [ref=e575]:
+      - heading "미확인 항목" [level=4] [ref=e576]
+      - list [ref=e577]:
+        - listitem [ref=e578]:
+          - paragraph [ref=e579]: 실제 SQL 실행·서비스 침해·데이터 유출은 이 자료만으로 확인되지 않습니다.
+        - listitem [ref=e580]:
+          - paragraph [ref=e581]: 공식 ATT&CK 행위 매핑·실행된 대응 효과·튜닝 개선은 미확인입니다.
+    - article [ref=e582]:
+      - heading "다음 읽기 전용 조사" [level=4] [ref=e583]
+      - list [ref=e584]:
+        - listitem [ref=e585]:
+          - paragraph [ref=e586]: 연결된 PCAP에서 EVE 첨부 ACK와 HTTP 요청 프레임을 구분해 URI·응답을 대조합니다.
+          - paragraph [ref=e587]: 근거 참조 · EV-E2E-006 · retained-web-sql-20261125-sensor · retained-web-sql-20261125-victim
+        - listitem [ref=e588]:
+          - paragraph [ref=e589]: 선택 원 EVE와 같은 SIEM 문서의 시각·SID/rev·flow 연결을 읽기 전용으로 확인합니다.
+          - paragraph [ref=e590]: 근거 참조 · EV-E2E-006 · measured-b92b2d069556b618ebb0
+    - article [ref=e591]:
+      - heading "기존 검토 판정" [level=4] [ref=e592]
+      - generic "보존된 분석 기록의 판정이며 현재 사건의 판정이 아닙니다." [ref=e593]: 승인된 정상 활동
+      - generic [ref=e594]:
+        - generic [ref=e595]:
+          - term [ref=e596]: 기존 판정
+          - definition [ref=e597]: BENIGN
+        - generic [ref=e598]:
+          - term [ref=e599]: 분류 판정
+          - definition [ref=e600]: 기록 없음
+        - generic [ref=e601]:
+          - term [ref=e602]: 분석가
+          - definition [ref=e603]: Codex 증거 기반 분석
+        - generic [ref=e604]:
+          - term [ref=e605]: 판정 근거 유형
+          - definition [ref=e606]: EXPLICIT_PINNED_REVIEWED_ANALYST_DECISION
+      - paragraph [ref=e607]: 판정은 BENIGN이다. 근거는 사용자가 승인한 격리 Lab의 정적 endpoint에 무해한 HEAD 표식을 정확1회 보냈다는 실행 영수증·PCAP·원 EVE·동일 Wazuh 문서다. 패턴 탐지는 시험 의도에 맞게 발생했으므로 정상 요청을 잘못 잡은 FALSE_POSITIVE로 부르지 않는다. 이 판정은 본 시험 한 흐름의 맥락에 한정하며 실제 환경의 같은 서명이나 다른 세션이 안전하다는 결론이 아니다.
+    - article [ref=e608]:
+      - generic [ref=e609]:
+        - heading "피드백 제안" [level=4] [ref=e610]
+        - generic [ref=e611]: 제안만 · 미적용
+      - paragraph [ref=e612]: 교훈 · 표식의 유효한 탐지와 악성 침해 성공을 구분하고 기존 분석가 판정을 그대로 보존해야 합니다.
+      - paragraph [ref=e613]: 개선 제안 · 보고서와 화면에서 ACK 첨부·HTTP 요청·기존 판정을 나누어 설명하고 정상/표식 대조를 유지하는 개선안을 검토합니다.
+      - paragraph [ref=e614]: 근거 참조 · EV-E2E-006
+      - paragraph [ref=e615]: 제안은 적용되지 않았으며, 채택이나 변경에는 별도 검토가 필요합니다.
+  - article [ref=e616]:
+    - heading "정리 범위의 한계" [level=4] [ref=e617]
+    - list [ref=e618]:
+      - listitem [ref=e619]:
+        - paragraph [ref=e620]: 기존 검증을 통과한 보존 사례의 투영이며 모델을 실행한 결과가 아닙니다.
+      - listitem [ref=e621]:
+        - paragraph [ref=e622]: 가설·추가 조사·개선은 제안이며 기존 판정·현재 운영 상태·gate를 변경하지 않습니다.
+      - listitem [ref=e623]:
+        - paragraph [ref=e624]: 원문·payload·자격 증명은 포함하지 않으며 현재 수집이나 전체 성능을 주장하지 않습니다.

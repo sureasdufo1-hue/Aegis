@@ -1,0 +1,32 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+      - 10.77.10.20/24
+      routes:
+      - to: default
+        via: 10.77.10.1
+      nameservers:
+        addresses:
+        - 1.1.1.1
+        - 8.8.8.8
+    ens37:
+      dhcp4: false
+      match:
+        macaddress: 00:0c:29:20:2a:ad
+      dhcp6: false
+      link-local: []
+      accept-ra: false
+      optional: true
+      activation-mode: 'off'
+    ens38:
+      dhcp4: false
+      match:
+        macaddress: 00:0c:29:20:2a:b7
+      dhcp6: false
+      link-local: []
+      accept-ra: false
+      optional: true

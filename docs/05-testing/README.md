@@ -1,5 +1,9 @@
 # 🧪 05. 보안관제 및 AI 통합 평가·검증 체계 (Testing & AI Evaluation)
 
+> **최신 gate 원장 — 2026-11-25:** [정식 원장](../../evidence/runtime-gates.json), [등록·평가 기록](MASTER_GATE_REVIEW_2026-11-25.json), [gate별 범위·미완료 항목](MASTER_GATE_STATUS_2026-11-25.md). 기존 실측의9개 최소조건은 PASS이며 SIEM/ANALYSIS/TUNE/E2E/PORTFOLIO5개와 전체 Release는 BLOCKED다. 아래 이전 실측 상태는 당시 관측으로 보존한다.
+
+> **현재 실측 상태 — 2026-11-24:** [ADR-013](../02-architecture/ADR-013-VMWARE-WORKSTATION-PLATFORM.md)의 VMware 환경에서 [canonical 주소·관리 경로](../../evidence/EV-NET-010/metadata.md)에 이어 [EV-MIRROR-001](../../evidence/EV-MIRROR-001/metadata.md)의 실제 무L3 sensor/victim PCAP을 검증했습니다. **GATE-NET-01/GATE-MIRROR-01=PASS — canonical ICMP3왕복·양6records 한정**입니다. 수집 당시 VALIDATION과 이후 ONLINE 복원은 별도 근거로 구분하며, Suricata/탐지/Snort/Wazuh/SIEM/E2E는 아직 BLOCKED입니다. 아래 평가 설계·레거시 매트릭스를 현재 runtime PASS로 승계하지 않습니다.
+
 > **기준 일자:** 2026-09-28  
 > **프로젝트 공식 명칭:** **AegisAI — AI for Security × Security for AI Integrated SOC Platform**  
 > **현재 유효 기준선:** **v2.0 AI Evaluation Plan (09_AI_EVALUATION_PLAN.md)**  

@@ -1,0 +1,70 @@
+{
+  "evidence_id": "EV-REPO-029",
+  "result": "PASS",
+  "scope": "LOCAL_SOFTWARE_ANALYSIS_ONLY_AND_COMPOSE_SOURCE_CONFIG",
+  "observed_at_utc": "2026-11-26T02:38:07.936629+00:00",
+  "initial_group": {
+    "selected_test_files": 19,
+    "tests": 384,
+    "passed": 376,
+    "failed": 8
+  },
+  "affected_recheck": {
+    "selected_test_files": 7,
+    "tests": 146,
+    "passed": 146,
+    "failed": 0
+  },
+  "failed_test_ids_resolved": [
+    "tests.test_ai_rag::test_approved_content_is_still_untrusted_json_data_not_a_tool_instruction",
+    "tests.test_ai_rag::test_expired_source_is_not_reused_from_an_earlier_cache",
+    "tests.test_ai_rag::test_explicit_review_hash_access_and_time_admit_only_fixed_local_bytes",
+    "tests.test_ai_rag::test_recognized_secret_or_private_path_sections_are_not_retrieved",
+    "tests.test_ai_rag::test_same_length_tamper_cannot_reuse_approved_cached_chunks",
+    "tests.test_rag_document_bytes::test_invalid_utf8_skips_only_that_document",
+    "tests.test_rag_document_bytes::test_markdown_directory_is_not_indexed_as_a_file",
+    "tests.test_rag_document_bytes::test_source_digest_matches_original_document_bytes[mixed-newlines]"
+  ],
+  "unaffected_initial_passing_cases": 238,
+  "counts_are_overlapping_and_not_summed": true,
+  "input_provenance": "SYNTHETIC_SOFTWARE_FIXTURES_AND_FAKE_MODEL_HTTP_ONLY",
+  "actual_model_inference_calls": 0,
+  "native_detection_runs": 0,
+  "guest_service_changes": 0,
+  "operational_approval_store_writes": 0,
+  "analysis_path_automatic_tools": 0,
+  "analysis_path_approval_requests": 0,
+  "analysis_path_actions": 0,
+  "independent_manual_approval_tests": "TEMPORARY_REPOSITORY_AND_DRY_RUN_ONLY",
+  "default_provider": "disabled",
+  "default_knowledge_admissions": 0,
+  "runtime_model_and_knowledge_admission_status": "NOT VERIFIED",
+  "lint": {
+    "related_sources_and_tests": "PASS_AFTER_IMPORT_WHITESPACE_FIX",
+    "app_preexisting_diagnostics": 11,
+    "app_new_diagnostic_code_message_delta": 0,
+    "static_profile_preexisting_diagnostics": 2,
+    "whole_repository_lint_pass_claimed": false
+  },
+  "compose_config_exit_code": 0,
+  "legacy_entry_result": {
+    "actions_executed": 0,
+    "approval_requests_created": 0,
+    "model_calls": 0,
+    "network_calls": 0,
+    "reason": "ANALYSIS_ONLY_IS_NOT_NATIVE_E2E_ACCEPTANCE",
+    "result": "BLOCKED",
+    "runtime_status": "NOT VERIFIED",
+    "scope": "LEGACY_REAL_LLM_E2E_UNAVAILABLE",
+    "service_changes": 0
+  },
+  "runtime_gates_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "runtime_gate_ledger_changed": false,
+  "global_release": "BLOCKED",
+  "limitations": [
+    "No actual model/runtime/weight identity acceptance or production knowledge approval.",
+    "Citation bindings do not prove semantic support or official ATT&CK mapping.",
+    "Known-pattern text suppression is not complete DLP or injection protection.",
+    "No native GUI/storage/service transition/tuning/E2E acceptance."
+  ]
+}

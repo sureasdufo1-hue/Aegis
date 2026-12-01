@@ -1,5 +1,7 @@
 # 🛡️ Phase 32: Hyper-V Segmented SOC Lab Provisioning & Live Sensor Integration Guide
 
+> **2026-11-23: 역사 참고 문서 — 아래 절차를 현재 실행 지침으로 사용하지 않는다.** 현재 VM/스위치·주소 충돌과 영향은 [WP-03 호스트 실사](../../evidence/EV-HOST-002/metadata.md)로 재확인해야 한다. 과거 free disk·VMnet 상태는 현재값이 아니다. VMnet 비활성화, 일괄 프로비저닝, VM 시작·디스크 삭제를 선행 실행하지 않는다. 현재 작업은 [실행 계획 WP-01~03](AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md#10-실제-작업-패키지와-실행-순서)을 따른다.
+
 > **문서 버전**: v1.0  
 > **기준 일자**: 2026-08-26  
 > **프로젝트 명**: SOC Detection & Monitoring Lab  
@@ -66,7 +68,7 @@ flowchart TD
 호스트의 `VMware Network Adapter VMnet10`이 `10.77.10.1/24`를 사용하고 있으므로, 충돌 방지를 위해 임시 비활성화합니다:
 ```powershell
 # 관리자 PowerShell에서 실행
-Disable-NetAdapter -Name "VMware Network Adapter VMnet10" -Confirm:$false
+# 역사 기록. 실행 금지: Disable-NetAdapter -Name "VMware Network Adapter VMnet10" -Confirm:$false
 ```
 
 ### [2단계] 원클릭 관리자 권한 프로비저닝 실행

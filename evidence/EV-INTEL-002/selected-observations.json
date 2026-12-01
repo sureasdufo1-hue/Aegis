@@ -1,0 +1,99 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_PRESERVED_MEASURED_CASE_INTELLIGENCE_ASSET_BEHAVIOR_AND_RELATED_SCREEN_API_ONLY",
+  "observed_at_utc": "2026-11-26T12:37:47.990582+00:00",
+  "case_id": "web-sql-20261126-01",
+  "registered_case_count": 4,
+  "registered_alert_count": 6,
+  "asset_count": 2,
+  "behavior_count": 3,
+  "filtered_case_ids": [
+    "web-sql-20261126-01",
+    "web-sql-20261124"
+  ],
+  "related_cases": [
+    {
+      "id": "web-sql-20261124",
+      "reasons": [
+        "SAME_SOURCE",
+        "SAME_DESTINATION",
+        "SAME_BEHAVIOR"
+      ]
+    },
+    {
+      "id": "diagnostic-20261124",
+      "reasons": [
+        "SAME_SOURCE",
+        "SAME_DESTINATION"
+      ]
+    },
+    {
+      "id": "recon-20261124",
+      "reasons": [
+        "SAME_SOURCE",
+        "SAME_DESTINATION"
+      ]
+    }
+  ],
+  "empty_case_count": 0,
+  "same_report_markdown": true,
+  "existing_verdict_preserved": true,
+  "current_collection_unchanged": true,
+  "new_model_calls": 0,
+  "vm_actions": 0,
+  "evidence_id": "EV-INTEL-002",
+  "implementation_scope": "COMMON_MEASURED_CASE_CARD_AND_ASSET_BEHAVIOR_RELATED_CASE_WORKSPACE",
+  "data_provenance": "PRESERVED_ACTUAL_LAB_CASES_NOT_NEW_TRAFFIC",
+  "software_checks": {
+    "initial_bundle": {
+      "passed": 243,
+      "failed": 1,
+      "failure": "TEST_ASSUMED_CURRENT_KEY_EXISTS_WHEN_COLLECTOR_UNCONFIGURED"
+    },
+    "scoped_followup": {
+      "passed": 13,
+      "failed": 0
+    },
+    "overlap_not_summed": true,
+    "ruff_new_modules_and_related_tests": "PASS",
+    "javascript_syntax": "PASS",
+    "existing_app_lint_code_messages_unchanged": 11
+  },
+  "browser": {
+    "actual_chrome_separate_session": true,
+    "menu_to_two_filters_to_new_case_card": true,
+    "workspace_to_related_three_cases": true,
+    "exact_source_target_behavior_reason_labels": true,
+    "hash_view_reload": true,
+    "mobile_width": 390,
+    "mobile_document_width": 390,
+    "desktop_width": 1280,
+    "desktop_document_width": 1280,
+    "console_errors": [
+      {
+        "url": "http://127.0.0.1:8875/favicon.ico",
+        "status": 404
+      }
+    ],
+    "application_javascript_errors_observed": 0,
+    "initial_geometry_probe": "CLI_QUOTING_SYNTAX_ERROR_NOT_PRODUCT_FAILURE",
+    "session_closed": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8875/#intelligence",
+    "data_scope": "REGISTERED_RETAINED_CASES_ONLY",
+    "current_reader_configured": false,
+    "model_enabled": false,
+    "background_start_attempt": "POLICY_REJECTED_BEFORE_EXECUTION",
+    "execution_mode": "TOOL_MANAGED_ORDINARY_SESSION"
+  },
+  "boundaries": {
+    "vmware_and_pinned_versions_unchanged": true,
+    "new_vm_actions": 0,
+    "new_model_calls": 0,
+    "new_raw_store_or_readback_acceptance": 0,
+    "prior_verdicts_preserved": true,
+    "existing_ai_review_and_feedback_write_scope_unchanged": true,
+    "new_legacy_cti_or_fixed_risk_scores": false
+  }
+}

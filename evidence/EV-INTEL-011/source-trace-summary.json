@@ -1,0 +1,112 @@
+{
+  "recorded_at_utc": "2026-11-27T14:22:29.785451+00:00",
+  "scope": {
+    "basis_ref": "Disposable Debian HTTPS verification",
+    "valid_from_utc": "2026-11-21T23:01:32.242705Z",
+    "valid_until_utc": null
+  },
+  "asset": "DEBIAN-1ec96d5f",
+  "run": "AUTO-9abb119babac4483",
+  "db": {
+    "relative_path": "workspace/debian-advisory-dated-verification/brief.sqlite3",
+    "bytes": 39972864,
+    "sha256": "216f6469c5624839df998f661fca458fd819226e7591baa5628912448028e2f5",
+    "integrity_verified": true
+  },
+  "import_record": {
+    "file_id": 1,
+    "run_id": "AUTO-9abb119babac4483",
+    "sha256": "5769d21e07988101c54f856531d6d2a94b86407cae5222742db675dbd281206d",
+    "input_kind": "debian_inventory",
+    "original_name": "collector-inventory.json",
+    "archive_ref": "5769d21e07988101c54f856531d6d2a94b86407cae5222742db675dbd281206d",
+    "format_version": "brief-debian-inventory-v1",
+    "parser_version": "debian-inventory-1",
+    "tool_version": "brief-collector-2",
+    "asset_hint": "DEBIAN-1ec96d5f",
+    "imported_at_utc": "2026-11-22T00:01:33.431495Z"
+  },
+  "inventory_object": {
+    "bytes": 16683,
+    "sha256": "5769d21e07988101c54f856531d6d2a94b86407cae5222742db675dbd281206d",
+    "integrity_verified": true,
+    "top_level_keys": [
+      "collected_at",
+      "packages",
+      "release",
+      "schema",
+      "target",
+      "tool_version"
+    ],
+    "declared_target": "192.168.96.3",
+    "release": "bookworm",
+    "collected_at": "2026-11-22T00:01:33.362219+00:00",
+    "tool_version": "brief-collector-2",
+    "package_count": 105
+  },
+  "original_inventory_identity": {
+    "hostname": null,
+    "machine_id": null,
+    "container_id": null,
+    "vm_id": null,
+    "hardware_identity_collected": false
+  },
+  "first_collection": {
+    "asset_id": "DEBIAN-1ec96d5f",
+    "run_id": "AUTO-9abb119babac4483",
+    "run_target_id": 1,
+    "payload_sha256": "ed2071e1db24125e0f43d76bade0dac6a8be894acb537eb80590d18b6d1c9cf6",
+    "package_count": 105,
+    "listener_count": 2,
+    "ready_at_utc": "2026-11-22T00:01:34.122445Z"
+  },
+  "scope_target": {
+    "target_type": "ip",
+    "target_key": "192.168.96.3",
+    "target_raw": "192.168.96.3",
+    "disposition": "allow"
+  },
+  "collection_route": {
+    "mechanism": "asset-scoped managed collector submission indicated by first_collection/import/runtime rows",
+    "historical_endpoint": null,
+    "original_transport_receipt": null,
+    "caller_supplied_target_and_asset": true,
+    "current_collector_source_path": "brief/collector.py",
+    "current_collector_sha256": "92804aeb2d838cfa16a218478669580ac60a6195dbbe4a890cd9cbbd7fefdb5f",
+    "current_source_is_historical_tool_version": false
+  },
+  "limits": [
+    "Historical target IP and caller supplied asset label are not current endpoint identity.",
+    "Stored first_collection payload hash has no retained original HTTP body object in this object directory; it is not independently verified here.",
+    "No machine/container/VM identity exists in original inventory.",
+    "No exact historical command/container receipt found in bounded producer docs/tools/reports search.",
+    "No current guest command, network probe, model, DB write or package change performed."
+  ],
+  "current_identity_binding": "NOT_VERIFIED",
+  "finding_binding": {
+    "import_file_id": 1,
+    "observation_count": 105,
+    "all_observations_match_same_asset_run_target": true,
+    "observation75": [
+      {
+        "observation_id": 75,
+        "file_id": 1,
+        "asset_id": "DEBIAN-1ec96d5f",
+        "run_id": "AUTO-9abb119babac4483",
+        "run_target_id": 1,
+        "binding_state": "matched",
+        "record_ref": "/packages/74"
+      }
+    ],
+    "assessment83_evidence_links": [
+      {
+        "assessment_id": 83,
+        "observation_id": 75,
+        "run_id": "AUTO-9abb119babac4483",
+        "asset_id": "DEBIAN-1ec96d5f",
+        "evidence_group": "inventory:75",
+        "role": "decision"
+      }
+    ]
+  }
+}

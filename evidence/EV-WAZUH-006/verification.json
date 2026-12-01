@@ -1,0 +1,71 @@
+{
+  "evidence_id": "EV-WAZUH-006",
+  "result": "PASS",
+  "scope": "EXISTING_WAZUH_INDEXER_TLS_PRODUCT_AND_READ_ONLY_METADATA_ONLY",
+  "observed_at": "2026-11-25T17:22:24.486938+09:00",
+  "wazuh_image_pin": "4.14.7",
+  "opensearch_node_version": "2.19.5",
+  "security_plugin_present": true,
+  "root_compatibility_version": "7.10.2",
+  "root_version_is_not_actual_engine_version": true,
+  "ca_sha256": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f",
+  "peer_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+  "ca_hostname_and_pinned_leaf_verified": true,
+  "requests": [
+    {
+      "label": "anonymous-root",
+      "status": 401
+    },
+    {
+      "label": "engine-identity",
+      "status": 200
+    },
+    {
+      "label": "cluster-health",
+      "status": 200
+    },
+    {
+      "label": "effective-authentication",
+      "status": 200
+    },
+    {
+      "label": "loaded-plugins",
+      "status": 200
+    },
+    {
+      "label": "roles",
+      "status": 200
+    },
+    {
+      "label": "role-mappings",
+      "status": 200
+    },
+    {
+      "label": "soc-aliases",
+      "status": 200
+    },
+    {
+      "label": "soc-data-streams",
+      "status": 200
+    }
+  ],
+  "authenticated_principal_scope": "EXISTING_ADMIN_USED_FOR_BOUNDED_READ_ONLY_DISCOVERY_NOT_A_DEPLOYED_SERVICE_IDENTITY",
+  "observed_soc_alias_count": 0,
+  "observed_soc_data_stream_count": 0,
+  "observed_security_role_count": 45,
+  "new_roles_users_or_mappings_applied": 0,
+  "event_ingestion_or_store_operations": 0,
+  "minimum_service_privileges_and_fls": "NOT VERIFIED",
+  "new_elasticsearch_startup": "BLOCKED",
+  "new_elasticsearch_startup_reason": "AWAITING_ACTIVATION_AND_LICENSE_CHOICE",
+  "initial_probe": {
+    "result": "BLOCKED",
+    "reason": "Expected root distribution field was absent in compatibility response; preserved, queried actual nodes on second probe"
+  },
+  "artifact_sha256": {
+    "runtime/storage-readiness-2026-11-25/wazuh-readonly-01.private.json": "be936f9c3d00caf7aeb39fd60c5d38b03e817ff799e501216bbffd002b990b32",
+    "runtime/storage-readiness-2026-11-25/wazuh-readonly-02.private.json": "b7c0c08c24398dbd6673e85b4f8edfe13416648ef50480d933b0758a636c21d8"
+  },
+  "global_siem_e2e_release": "BLOCKED",
+  "secrets_or_raw_events_in_public_record": false
+}

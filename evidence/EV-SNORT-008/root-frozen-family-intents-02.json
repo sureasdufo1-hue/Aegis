@@ -1,0 +1,613 @@
+{
+  "scope": "SAME27PRE_FROZENFLOW_INTENTS_SAME11COUNTS_PROJECTED_TO_FAMILY_NAMES",
+  "source_intents_sha256": "e9b92616f22dd8b1bd5055127db53c16cecc95f053837bd287a7a186c6b5f2e1",
+  "flows": [
+    {
+      "case_id": "actual-normal",
+      "input_key": "normal",
+      "source": "10.77.20.20",
+      "source_port": 45120,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "HISTORICAL_ACTUAL_LAB_CAPTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "actual-sql",
+      "input_key": "sql",
+      "source": "10.77.20.20",
+      "source_port": 45130,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "HISTORICAL_ACTUAL_LAB_CAPTURE",
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 1,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c01",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42001,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c02",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42002,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c03",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42003,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 1,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c04",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42004,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c05",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42005,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 1,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c06",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42006,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c07",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42007,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c08",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42008,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 1,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 1,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c09",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42009,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 1
+      }
+    },
+    {
+      "case_id": "c10",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42010,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 1,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 1,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c11",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42011,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c12",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42012,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c13",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42013,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c14",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42014,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c15",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42015,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c16",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42016,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "c17",
+      "input_key": "synthetic",
+      "source": "10.77.20.20",
+      "source_port": 42017,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "split_sql",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43201,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 1,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "retrans_sql",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43202,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 1,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "split_xss",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43203,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 1,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "body_only_sql",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43204,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "header_only_sql",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43205,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "normal_retrans",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43206,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 0
+      }
+    },
+    {
+      "case_id": "jndi_uri",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43207,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 1
+      }
+    },
+    {
+      "case_id": "jndi_body",
+      "input_key": "boundary",
+      "source": "10.77.20.20",
+      "source_port": 43208,
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "protocol": "TCP",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_family_counts": {
+        "sql": 0,
+        "xss": 0,
+        "lfi": 0,
+        "jndi": 1
+      }
+    }
+  ],
+  "active_baseline_family_mapping": {
+    "9100010": "sql",
+    "9100011": "xss",
+    "9100012": "lfi",
+    "9100013": "jndi"
+  },
+  "future_jndi_mapping": {
+    "9100013": "jndi",
+    "9100014": "jndi",
+    "9100015": "jndi"
+  },
+  "wire_revisions": "MUST_EQUAL_FROZEN_LOADED_PROFILE",
+  "new_native_candidate_observations": false
+}

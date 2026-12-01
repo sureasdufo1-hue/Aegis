@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "observation_id": "INDEPENDENT-FIELDBOARD-PRESERVATION-01",
+  "recorded_at_utc": "2026-11-27T03:05:45.984926+00:00",
+  "scope": "BOUNDED_OFFLINE_DIFF_AND_PRESERVATION_AUDIT_ONLY_NOT_VISUAL_ACCEPTANCE_NATIVE_QUALITY_OR_RELEASE",
+  "result": "PASS",
+  "results": {
+    "console_changes_limited_to_reviewed_presentation_and_local_navigation": "PASS",
+    "workspace_normalization_and_buildWorkItems_byte_identity": "PASS",
+    "workspace_ai_unknown_description_unchanged": "PASS",
+    "render_only_unknown_empty_counts_branch": "PASS",
+    "five_preserve_only_file_pins": "PASS",
+    "ev_ui_007_manifest_and_listed_bytes": "PASS",
+    "ev_intel_004_manifest_and_listed_bytes": "PASS"
+  },
+  "console": {
+    "protected": {
+      "path": "runtime/investigation-board-2026-11-27/preimages/dashboard__static__console.js",
+      "bytes": 243878,
+      "sha256": "1bc03fa52077b941909108d773dafcb1446555a1c798c7109b4ff92d1234e475"
+    },
+    "current": {
+      "path": "dashboard/static/console.js",
+      "bytes": 244103,
+      "sha256": "48697d4384f26e5a644245548632f51b0408c50e49a78f30446f719d5e580fa8"
+    },
+    "complete_reviewed_unified_diff_sha256": "b710db4847adbfa6672e08e178584ea24d2d8309d17e40060993949e58d17eb5",
+    "changed_spans": [
+      {
+        "region": "PAGES_OVERVIEW_COPY",
+        "operation": "replace",
+        "prior_lines": [
+          18,
+          18
+        ],
+        "current_lines": [
+          18,
+          18
+        ]
+      },
+      {
+        "region": "PAGES_ASSET_COPY",
+        "operation": "replace",
+        "prior_lines": [
+          21,
+          21
+        ],
+        "current_lines": [
+          21,
+          21
+        ]
+      },
+      {
+        "region": "COMPACT_ASSET_FILMSTRIP_RENDER",
+        "operation": "replace",
+        "prior_lines": [
+          2168,
+          2177
+        ],
+        "current_lines": [
+          2168,
+          2177
+        ]
+      },
+      {
+        "region": "VIEW_STYLE_ATTRIBUTE",
+        "operation": "insert",
+        "prior_lines": [
+          2505,
+          2504
+        ],
+        "current_lines": [
+          2505,
+          2505
+        ]
+      },
+      {
+        "region": "LOCAL_TASK_HEADING_FOCUS_AND_SCROLL",
+        "operation": "insert",
+        "prior_lines": [
+          2652,
+          2651
+        ],
+        "current_lines": [
+          2653,
+          2655
+        ]
+      }
+    ],
+    "reviewed_behavior": [
+      "PAGES changes are overview/assets titles and descriptions only.",
+      "The filmstrip renders existing validated asset IDs, origin badges, source-filter status and actual selected-scope result counts. Existing data-integrated-asset-id navigation and selected-state identity remain.",
+      "changeView only adds the selected view as a style attribute.",
+      "board-focus-tasks only focuses and scrolls the existing task heading. It introduces no request, model action, storage or timer.",
+      "No reader, request lifecycle, AI normalization, source mapping, origin, verdict, approval or review persistence logic changed in the inspected console diff."
+    ]
+  },
+  "workspace": {
+    "protected": {
+      "path": "runtime/investigation-board-2026-11-27/preimages/dashboard__static__workspace.js",
+      "bytes": 18706,
+      "sha256": "7d49cea7bb8cd9c929026cbf34b6a81edb237b8e8d157cea2547051a1c5395ea"
+    },
+    "current": {
+      "path": "dashboard/static/workspace.js",
+      "bytes": 22166,
+      "sha256": "997d35d38368f00d74ca20e989bcd1928277df9806816c3154eba063caa0b60e"
+    },
+    "prefix_boundary": "All bytes before function node, including constants, normalization and complete buildWorkItems",
+    "prefix_bytes": 9526,
+    "prefix_sha256": "4175a2818060deb4ac088613bc19d7f76bdfd1ff47e7d26535d9b735f2f4c019",
+    "prefix_exact_bytes_equal": true,
+    "aiDescription_exact_text_equal": true,
+    "empty_count_display": "The render-only zero-result label requires all whitelisted counts known, at least one source, and every source AVAILABLE; otherwise the empty count display is unknown. No normalized task or AI state is modified."
+  },
+  "preserve_only_files": [
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "bytes": 1593,
+      "sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "expected_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "expected_bytes": 1593,
+      "result": "PASS"
+    },
+    {
+      "path": "docs/ai/reviewed-knowledge-2026-11-26.json",
+      "bytes": 3142,
+      "sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "expected_sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "expected_bytes": 3142,
+      "result": "PASS"
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "bytes": 54325,
+      "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "expected_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "expected_bytes": 54325,
+      "result": "PASS"
+    },
+    {
+      "path": "evidence/EV-UI-007/artifact-manifest.json",
+      "bytes": 4717,
+      "sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2",
+      "expected_sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2",
+      "expected_bytes": 4717,
+      "result": "PASS"
+    },
+    {
+      "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+      "bytes": 17805,
+      "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709",
+      "expected_sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709",
+      "expected_bytes": 17805,
+      "result": "PASS"
+    }
+  ],
+  "sealed_evidence": [
+    {
+      "evidence_id": "EV-UI-007",
+      "manifest": {
+        "path": "evidence/EV-UI-007/artifact-manifest.json",
+        "bytes": 4717,
+        "sha256": "b233f4ea4337bcfd0be77ccc9372bb155a46a956637e9c7666f8dabe3cda18f2"
+      },
+      "listed_artifacts": 27,
+      "directory_regular_file_count": 28,
+      "matching_artifacts": 27,
+      "mismatches": [],
+      "unlisted_files_except_manifest": [],
+      "missing_listed_files": [],
+      "result": "PASS"
+    },
+    {
+      "evidence_id": "EV-INTEL-004",
+      "manifest": {
+        "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+        "bytes": 17805,
+        "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709"
+      },
+      "listed_artifacts": 108,
+      "directory_regular_file_count": 109,
+      "matching_artifacts": 108,
+      "mismatches": [],
+      "unlisted_files_except_manifest": [],
+      "missing_listed_files": [],
+      "result": "PASS"
+    }
+  ],
+  "own_actions": {
+    "api_browser_model_native_calls": 0,
+    "tests_or_lint_runs": 0,
+    "product_source_or_data_writes": 0,
+    "existing_artifact_writes": 0,
+    "new_private_audit_files": 1
+  },
+  "limitations": [
+    "The audit reads existing files and compares hashes, sizes and a complete bounded console diff. It does not run production modules or a validation utility.",
+    "No browser, model, runtime ownership, source freshness or new SOC/VMware gate is verified here. Actual visual/usability checks and test outcomes are separate evidence.",
+    "PASS is limited to the listed preservation/change-scope checks; it does not erase prior UI, content or test failures or approve a project release."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "at": "2026-11-28T22:49:31.931734+00:00",
+  "scope": "CANONICAL_AUTH_RULE_DEPLOYMENT_AND_SYNTHETIC_NATIVE_SANDBOX_ONLY",
+  "result": "PASS",
+  "rules_sha256": "b911deaf8225f4e84cce53541a7881e0d178e32d59b0358917eb5560e1b9c9be",
+  "manager_analysisd_pid_changed": true,
+  "container_id_image_ports_mounts_networks_started_at_unchanged": true,
+  "required_daemons_running": 10,
+  "active_agents": [
+    "001",
+    "002"
+  ],
+  "protected_file_hashes_and_modes_unchanged": true,
+  "allowed_client_keys_inode_changes": [
+    {
+      "file": "/var/ossec/etc/client.keys",
+      "before": "840710",
+      "after": "2112354"
+    }
+  ],
+  "synthetic_cases": [
+    {
+      "case": "syn-volume",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100103",
+      "level": 8,
+      "exit": 0
+    },
+    {
+      "case": "post-volume",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100103",
+      "level": 8,
+      "exit": 0
+    },
+    {
+      "case": "unknown-auth-sid",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100100",
+      "level": 3,
+      "exit": 0
+    },
+    {
+      "case": "benign-diagnostic",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100121",
+      "level": 3,
+      "exit": 0
+    },
+    {
+      "case": "recon",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "100101",
+      "level": 6,
+      "exit": 0
+    },
+    {
+      "case": "ssh-success",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "5715",
+      "level": 3,
+      "exit": 0
+    },
+    {
+      "case": "ssh-single-failure",
+      "input_provenance": "SYNTHETIC",
+      "rule_id": "5760",
+      "level": 5,
+      "exit": 0
+    }
+  ],
+  "real_network_or_authentication_test": false,
+  "new_eve_agent_manager_indexer_dashboard_chain_verified": false,
+  "open_issues": [
+    "100104_UNSUPPORTED_COMPROMISE_CLAIMS",
+    "AUTH_CORRELATION_WINDOW_KEYS_REDIS",
+    "OVERALL_RELEASE"
+  ]
+}

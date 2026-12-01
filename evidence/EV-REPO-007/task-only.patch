@@ -1,0 +1,171 @@
+--- scripts/verify_master_release_gate.py (before this task)
++++ scripts/verify_master_release_gate.py
+@@ -29,8 +29,11 @@
+     "GATE-WAZUH-01", "GATE-SIEM-01", "GATE-ANALYSIS-01", "GATE-TUNE-01",
+     "GATE-E2E-01", "GATE-PORTFOLIO-01",
+ )
++# Current profile only: ADR-013 supersedes the historical Hyper-V platform.
++# The passive sensor, fixed addresses, evidence and dependency gates remain.
+ APPROVED_PROFILE = {
+-    "hypervisor": "Hyper-V", "sensor_mode": "passive", "monitor_has_l3": False,
++    "hypervisor": "VMware Workstation Pro", "platform_decision": "ADR-013",
++    "sensor_mode": "passive", "monitor_has_l3": False,
+     "attacker_ip": "10.77.20.20", "victim_ip": "10.77.30.20",
+ }
+ DEPENDENCIES = {
+@@ -206,7 +209,7 @@
+         profile.get(key) != value or type(profile.get(key)) is not type(value)
+         for key, value in APPROVED_PROFILE.items()
+     ):
+-        reason = "SOURCE-OF-TRUTH CONFLICT: registry does not declare the approved Hyper-V passive sensor profile"
++        reason = "SOURCE-OF-TRUTH CONFLICT: registry does not declare the ADR-013 VMware Workstation Pro passive sensor profile"
+         return {"status": "BLOCKED", "gates": {g: _result("BLOCKED", reason) for g in GATE_IDS}, "reasons": [reason]}
+     gates = {g: _validate_entry(data["gates"].get(g), repo_root, now or datetime.now(UTC)) for g in GATE_IDS}
+     for gate, parents in DEPENDENCIES.items():
+--- tests/test_evidence_gates.py (before this task)
++++ tests/test_evidence_gates.py
+@@ -16,6 +16,7 @@
+ 
+ @pytest.fixture
+ def registry(tmp_path):
++    """Temporary schema fixtures only; never a collected Lab runtime registry."""
+     artifact = tmp_path / "capture-output.txt"
+     artifact.write_text("operator-captured command output fixture\n", encoding="utf-8")
+     entry = {
+@@ -25,7 +26,14 @@
+         "actual": "recorded actual result",
+         "artifacts": [{"kind": "command_output", "path": artifact.name, "sha256": hashlib.sha256(artifact.read_bytes()).hexdigest()}],
+     }
+-    data = {"schema_version": 1, "profile": APPROVED_PROFILE.copy(), "gates": {g: copy.deepcopy(entry) for g in GATE_IDS}}
++    # Use literal contract values so an incorrect production constant cannot
++    # silently make both fixture and validator agree on an obsolete platform.
++    profile = {
++        "hypervisor": "VMware Workstation Pro", "platform_decision": "ADR-013",
++        "sensor_mode": "passive", "monitor_has_l3": False,
++        "attacker_ip": "10.77.20.20", "victim_ip": "10.77.30.20",
++    }
++    data = {"schema_version": 1, "profile": profile, "gates": {g: copy.deepcopy(entry) for g in GATE_IDS}}
+     path = tmp_path / "runtime-gates.json"
+     return path, data, artifact
+ 
+@@ -37,9 +45,18 @@
+ 
+ 
+ def test_complete_runtime_declarations_and_hashes_can_pass_offline_review(registry):
++    assert APPROVED_PROFILE == registry[1]["profile"]
+     report = review(registry)
+     assert report["status"] == "PASS"
+     assert all("offline review" in g["reason"] for g in report["gates"].values())
++
++
++def test_current_platform_profile_alone_never_passes_evidence_gates(registry):
++    registry[1]["gates"] = {}
++    report = review(registry)
++    assert report["status"] == "BLOCKED"
++    assert all(g["status"] == "BLOCKED" for g in report["gates"].values())
++    assert not any("SOURCE-OF-TRUTH CONFLICT" in reason for reason in report["reasons"])
+ 
+ 
+ def test_absent_registry_is_blocked_even_with_gate_names(tmp_path):
+@@ -95,10 +112,45 @@
+     assert review(registry)["status"] == "BLOCKED"
+ 
+ 
+-def test_other_hypervisor_is_source_conflict(registry):
+-    registry[1]["profile"]["hypervisor"] = "VMware"
+-    report = review(registry)
+-    assert report["status"] == "BLOCKED"
++@pytest.mark.parametrize("hypervisor", [
++    "Hyper-V", "HyperV", "VMware", "VMware Workstation", "VMware vSphere",
++    "VirtualBox", "KVM", "vmware workstation pro", "VMware Workstation Pro ",
++    None, True, [], {},
++])
++def test_historical_or_unapproved_hypervisor_is_source_conflict(registry, hypervisor):
++    registry[1]["profile"]["hypervisor"] = hypervisor
++    report = review(registry)
++    assert report["status"] == "BLOCKED"
++    assert all(g["status"] == "BLOCKED" for g in report["gates"].values())
++    assert "SOURCE-OF-TRUTH CONFLICT" in report["reasons"][0]
++    assert "ADR-013 VMware Workstation Pro" in report["reasons"][0]
++
++
++@pytest.mark.parametrize("decision", ["ADR-005", "ADR-014", "", None, 13, [], {}])
++def test_current_platform_requires_exact_approved_decision(registry, decision):
++    registry[1]["profile"]["platform_decision"] = decision
++    report = review(registry)
++    assert report["status"] == "BLOCKED"
++    assert "SOURCE-OF-TRUTH CONFLICT" in report["reasons"][0]
++
++
++def test_missing_current_platform_decision_is_source_conflict(registry):
++    registry[1]["profile"].pop("platform_decision")
++    assert review(registry)["status"] == "BLOCKED"
++
++
++@pytest.mark.parametrize("field,value", [
++    ("sensor_mode", "inline"), ("sensor_mode", "ips"), ("sensor_mode", []),
++    ("monitor_has_l3", True), ("monitor_has_l3", 0), ("monitor_has_l3", "false"),
++    ("monitor_has_l3", None), ("attacker_ip", "10.77.20.50"),
++    ("victim_ip", "10.77.30.100"), ("attacker_ip", 10772020),
++    ("victim_ip", ["10.77.30.20"]),
++])
++def test_current_platform_preserves_passive_no_l3_fixed_ip_and_type_guards(registry, field, value):
++    registry[1]["profile"][field] = value
++    report = review(registry)
++    assert report["status"] == "BLOCKED"
++    assert all(g["status"] == "BLOCKED" for g in report["gates"].values())
+     assert "SOURCE-OF-TRUTH CONFLICT" in report["reasons"][0]
+ 
+ 
+--- docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md (before this task)
++++ docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md
+@@ -1,6 +1,8 @@
+ # 출처·게이트·PCAP 검증 계약
+ 
+ 작성일: 2026-11-23. AGENTS.md의 아키텍처·단계·PASS 요건은 유지한다.
++
++현재 플랫폼 계약 수정: 2026-11-24. [AGENTS.md](../../AGENTS.md)의 예외와 승인 [ADR-013](../02-architecture/ADR-013-VMWARE-WORKSTATION-PLATFORM.md)에 따라 현재 release registry는 기존 **VMware Workstation Pro** Lab을 명시한다. 역사 Hyper-V 구현과 사본은 보존하며 현재 플랫폼으로 자동 승계하지 않는다.
+ 
+ ## 출처와 API
+ 
+@@ -26,7 +28,8 @@
+ {
+   "schema_version": 1,
+   "profile": {
+-    "hypervisor": "Hyper-V",
++    "hypervisor": "VMware Workstation Pro",
++    "platform_decision": "ADR-013",
+     "sensor_mode": "passive",
+     "monitor_has_l3": false,
+     "attacker_ip": "10.77.20.20",
+@@ -38,15 +41,19 @@
+ }
+ ```
+ 
++`hypervisor="VMware Workstation Pro"`와 `platform_decision="ADR-013"`를 정확히 요구한다. 일반 `VMware` 별칭·vSphere·역사 `Hyper-V`·미승인 플랫폼·누락/다른 ADR은 현재 프로파일에 대한 SOURCE-OF-TRUTH CONFLICT로 BLOCKED다. passive·monitor 무L3·고정 주소와 각 필드의 JSON type 검사도 그대로 적용한다. 이 프로파일 선언 자체는 패킷 전달이나 어떤 gate의 실행 증거도 아니며, 예시처럼 실제 gate 기록이 없으면 BLOCKED다. 이 문서의 예시를 실제 runtime registry로 생성·채택하지 않는다.
++
+ 각 PASS gate는 `scope="runtime"`, `provenance="runtime"`, 시간대가 있는 실제 `observed_at`, `test_id`, `command`, `expected`, `actual`, `artifacts`를 요구한다. artifact는 저장소 내부 `path`, `sha256`, `kind`를 갖는다. 허용 kind는 `command_output/json_event/pcap/screenshot/test_output/dashboard_result`다. 문서·빈 파일·합성 이벤트·누락된 선행 게이트로는 runtime PASS를 만들지 않는다.
+ 
+ **이 도구는 제출된 실행 선언과 참조 파일의 무결성을 오프라인으로 검토한다. 실제 명령 실행·관측 경위나 같은 사건의 전 경로 일치를 독립 인증하지 않는다.** 수집자는 동일 패킷/flow/event가 tcpdump→IDS→EVE→Agent→Manager→Indexer→Dashboard까지 연결되는 원문을 보존·대조해야 한다. 형식 검사를 통과하도록 임의 기록을 만드는 것은 유효한 증거가 아니다.
+ 
+ 정적 preflight와 룰 정책 검사는 실행 환경·엔진 문법/탐지를 검증하지 않는다. 합성 E2E 데모는 simulation_status만 PASS일 수 있고 runtime E2E는 BLOCKED다. Python 튜닝 모사 성공도 실제 GATE-TUNE-01을 승격시키지 않는다.
+ 
+-Hyper-V 준비·토폴로지 검사는 조회 성공과 실제 구성 일치, 전체 준비/가시성 gate를 구분한다. 권한/provider 오류는 BLOCKED이며 관측한 구성 누락·불일치와 혼동하지 않는다. 자원·ISO 파일 존재는 관측값이고, 임의의 고정 여유 용량이나 ISO 유무만으로 기존 게스트 OS 설치·부팅·운영 준비를 판정하지 않는다. 전체 readiness와 monitor 무L3·같은 흐름 tcpdump는 별도 실측이 필요하다.
++아래 Hyper-V 명령과 계약은 **ADR-013 이전 구현을 보존한 역사 검증 범위**다. 현재 VMware Lab의 배포·기동·미러링 절차로 실행하지 않으며, 이 경로의 성공을 현재 release 프로파일에 자동 반영하지 않는다.
+ 
+-2026-11-24 배포 진입점도 같은 경계를 따른다. `deploy_all.ps1`은 Phase 2/3의 단일 `ConfigurationResult`를 확인하고 Phase 4~6 수동 검증 경계에서 전체 BLOCKED로 끝난다. 미러링·호스트 경로·VM 부팅을 자동 실행하지 않으며 `-StartVMs`도 해당 경계를 우회하지 못한다. 기존 VM 개수만으로 하드웨어·NIC·설치 OS·부팅을 PASS로 판정하지 않는다.
++보존된 Hyper-V 준비·토폴로지 검사는 조회 성공과 실제 구성 일치, 전체 준비/가시성 gate를 구분한다. 권한/provider 오류는 BLOCKED이며 관측한 구성 누락·불일치와 혼동하지 않는다. 자원·ISO 파일 존재는 관측값이고, 임의의 고정 여유 용량이나 ISO 유무만으로 기존 게스트 OS 설치·부팅·운영 준비를 판정하지 않는다. 전체 readiness와 monitor 무L3·같은 흐름 tcpdump는 별도 실측이 필요하다.
++
++보존된 `deploy_all.ps1`도 Phase 2/3의 단일 `ConfigurationResult`를 확인하고 Phase 4~6 수동 검증 경계에서 전체 BLOCKED로 끝난다. 미러링·호스트 경로·VM 부팅을 자동 실행하지 않으며 `-StartVMs`도 해당 경계를 우회하지 못한다. 기존 VM 개수만으로 하드웨어·NIC·설치 OS·부팅을 PASS로 판정하지 않는다.
+ 
+ | 검토 명령 | 검증 범위 | 변경 |
+ |---|---|---|
+@@ -76,7 +83,7 @@
+ ## 롤백과 제한
+ 
+ 기존 미커밋 app/template 변경은 보존했다. 수정은 파일별 diff로 검토·되돌릴 수 있으며 runtime 로그·VM·서비스·방화벽은 변경하지 않는다. 이전 오염된 로그나 역사 증거는 자동 삭제·덮어쓰기하지 않는다. 코드 롤백은 과거의 증거 없는 PASS를 유효하게 만들지 않는다.
+-# 2026-11-24 설치 미디어 검증 보완
++# 2026-11-24 설치 미디어 검증 보완 — 보존된 Hyper-V 경로
+ 
+ `03_provision_vms.ps1`은 없는 VM에 실제로 연결할 존재 ISO만 생성 작업 전에 SHA-256으로 검사한다. 공식 Ubuntu Server 22.04.5 및 Kali 2026.2 installer 고정 해시와 불일치하면 FAIL, 조회 오류나 hash/algorithm/path 메타데이터 누락은 BLOCKED다. 어느 경우도 새 VM·디렉터리를 먼저 생성하지 않는다. 모든 VM이 이미 존재하면 미사용 미디어를 읽지 않으며 Preview/WhatIf도 미디어를 읽지 않는다. 미디어가 없을 때의 hardware-only 구성 검사는 OS 설치·부팅 검증과 구분한다.
+ 

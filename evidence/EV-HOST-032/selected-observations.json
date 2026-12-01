@@ -1,0 +1,186 @@
+{
+  "backup": {
+    "actual_execution": {
+      "bytes": 2771,
+      "path": "runtime/suricatasc-owner-repair-2026-11-26/sc-recovery-execution-01.private.json",
+      "sha256": "eb116b676c4fe037c0271578aaba2b21338b77b653c0d4accd4b32264d871ed4"
+    },
+    "artifact": {
+      "bytes": 1546880,
+      "path": "runtime/suricatasc-owner-repair-2026-11-26/original-suricatasc.native-01.private.bin",
+      "sha256": "a81b561d192123cb317c4e0898d3da877895bfc3553886dccbda9e7051df26f4"
+    },
+    "automatic_restore": false,
+    "execute": false,
+    "host_acl": "SYSTEM_ADMINISTRATORS_CURRENT_USER_THREE_ACES_ONLY",
+    "independent_saved_raw_review": {
+      "bytes": 7069,
+      "path": "runtime/suricatasc-owner-repair-2026-11-26/sc-recovery-independent-review-01.private.json",
+      "sha256": "4e1b72fc21d01ddbf9114997aa2acda2524d04700e5af4917bdae19501c102ef"
+    },
+    "manifest": {
+      "bytes": 6171,
+      "path": "runtime/suricatasc-owner-repair-2026-11-26/original-suricatasc.native-01.manifest.private.json",
+      "sha256": "3a5008fc2b507105a124db005505236a30d0562ea153bb45b7666095d68dd4b5"
+    },
+    "package_member_authentication": "BLOCKED",
+    "result": "PASS"
+  },
+  "cli": {
+    "all_xattr_names": [],
+    "desired_owner": {
+      "gid": 0,
+      "mode": 493,
+      "uid": 0
+    },
+    "metadata": {
+      "bytes": 1546880,
+      "ctime_ns": 1787576694007423793,
+      "device": 64512,
+      "gid": 0,
+      "inode": 12742,
+      "kind": "regular",
+      "mode": 493,
+      "mtime_ns": 1783452845000000000,
+      "nlink": 1,
+      "uid": 110
+    },
+    "owner_changes": 0,
+    "owner_repair": "BLOCKED",
+    "path": "/usr/bin/suricatasc",
+    "sha256": "a81b561d192123cb317c4e0898d3da877895bfc3553886dccbda9e7051df26f4",
+    "xattrs": {
+      "security.capability": {
+        "error": {
+          "code": "PROVENANCE_ACQUISITION_INCOMPLETE",
+          "errno": 61,
+          "type": "OSError"
+        },
+        "name": "security.capability",
+        "observation": "ABSENT_ENODATA",
+        "path": "/usr/bin/suricatasc"
+      },
+      "system.posix_acl_access": {
+        "error": {
+          "code": "PROVENANCE_ACQUISITION_INCOMPLETE",
+          "errno": 61,
+          "type": "OSError"
+        },
+        "name": "system.posix_acl_access",
+        "observation": "ABSENT_ENODATA",
+        "path": "/usr/bin/suricatasc"
+      }
+    }
+  },
+  "data_provenance": "ACTUAL_SENSOR_READONLY_AND_ACTUAL_HOST_BACKUP_PLUS_OFFICIAL_HTTPS_METADATA",
+  "dpkg_database": {
+    "bytes": 6605,
+    "equal": true,
+    "md5_line": {
+      "matching_line": "b2a60b947cf831184ff4b0a9be395ad6  usr/bin/suricatasc",
+      "md5": "b2a60b947cf831184ff4b0a9be395ad6",
+      "path": "usr/bin/suricatasc",
+      "scope": "DPKG_MD5_CORRELATION_ONLY_NOT_CRYPTOGRAPHIC_ARCHIVE_PROOF"
+    },
+    "scope": "CORRELATION_ONLY_NOT_PACKAGE_AUTHENTICITY",
+    "sha256": "a67a0121c799c8188a928c8d08a2abef5f575b04c3212ca234ea90187e093851"
+  },
+  "effects": {
+    "automatic_retry": false,
+    "client_executions": 0,
+    "guest_file_writes": 0,
+    "network_changes": 0,
+    "owner_or_mode_changes": 0,
+    "package_updates_installs": 0,
+    "references": 0,
+    "service_controls": 0
+  },
+  "evidence_id": "EV-HOST-032",
+  "expected_archive": {
+    "bytes": 4475282,
+    "filename": "suricata_8.0.6-0ubuntu0_amd64.deb",
+    "sha256": "f3d49eda68367acb168fdbbb2f3f993aa08f5f5010db4aac73aa7310ea749e91"
+  },
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  },
+  "global_gate_ledger": {
+    "bytes": 54325,
+    "path": "evidence/runtime-gates.json",
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "installed_package": {
+    "name": "suricata",
+    "source": "sc-provenance-native-02 command0 completed exit0",
+    "status_abbrev": "hi ",
+    "version": "1:8.0.6-0ubuntu0"
+  },
+  "local_search": {
+    "apt_cache_entries": 188,
+    "apt_lists_entries": 118,
+    "apt_sources_directory_entries": 4,
+    "exact_cache_candidates": [],
+    "korean_path_encoding_supplement": {
+      "bytes": 1108,
+      "path": "runtime/auth-rule-promotion-2026-11-26/sc-local-search-native-03.json",
+      "sha256": "05bfa4160604550178e832cc8838c48c9c46ce8a9b37bd30cd069a8d54be4a8b"
+    },
+    "other_vm_cache_results": {
+      "attacker": {
+        "candidates": [],
+        "entries": 4,
+        "receipt_sha256": "e67869b63b59ab35588771fb61bf2af9c66b0a985a7334e230e8b83edcc681d3"
+      },
+      "gateway": {
+        "candidates": [],
+        "entries": 64,
+        "receipt_sha256": "4a7761ee610a4274a0e6b3c8d4a28bd352fcadda6ce2acf70d6dd8aa3507f4e7"
+      },
+      "victim": {
+        "candidates": [],
+        "entries": 67,
+        "receipt_sha256": "a6d2a1cece6ebcbf95f5de74d911d95039346c435b757df74b37f033f0ab3ebd"
+      }
+    },
+    "other_vm_execution": {
+      "bytes": 3911,
+      "path": "runtime/suricatasc-owner-repair-2026-11-26/sc-other-cache-execution-01.private.json",
+      "sha256": "017ea3c4fec372a89d8630c1ccd00c60b507122880f2ee467751bdc1a27a5a13"
+    },
+    "scope": "FIXED_LOCATIONS_ONLY_NOT_EXHAUSTIVE",
+    "scope_label_limitation": "Other-VM execution scope string inherited Sensor name; actual targets are bound by role-specific SSH receipts.",
+    "search_depth": 1
+  },
+  "official_research": {
+    "actual_archive_acquired": false,
+    "global_archive_unavailability": "NOT VERIFIED",
+    "http200_archive_candidates": 0,
+    "http404_head_requests": 17,
+    "member_comparison": "BLOCKED",
+    "pgp_signature_verified": false,
+    "publisher_https_metadata_observed": true,
+    "raw_metadata_responses": 9,
+    "scope": "HOST_OFFICIAL_HTTPS_EXACT_PACKAGE_AVAILABILITY_RESEARCH_ONLY"
+  },
+  "phase_result": "BLOCKED",
+  "primary_protection": {
+    "armed": false,
+    "checks": 6,
+    "final_guard": "PASS",
+    "generation": 15,
+    "initial_guard": "PASS",
+    "mode": "online",
+    "phase": "finalized",
+    "state_sha256": "d7badcbdae3bc5f4d60339e2436696fcfa6f3b35e89ea706f482330c430892d9"
+  },
+  "schema_version": 1,
+  "unresolved": [
+    "EXACT_ARCHIVE_AND_MEMBER_NOT_ACQUIRED",
+    "OWNERSHIP_REPAIR_NOT_PERFORMED",
+    "STOP_HELPER_EXECUTION_ELIGIBILITY_NOT_ACCEPTED",
+    "OWNER_DRIFT_CAUSE_NOT_VERIFIED",
+    "DPKG_STATOVERRIDE_POSTINST_NOT_VERIFIED"
+  ]
+}

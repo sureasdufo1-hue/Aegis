@@ -1,0 +1,99 @@
+{
+  "observed_at_utc": "2026-11-27T08:43:52.241139+00:00",
+  "status": "PASS",
+  "scope": "OWNED_LOOPBACK_APP_RESTART_AND_RETAINED_SOURCE_WORKFLOW_ONLY",
+  "request_count": 6,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/console/investigation-work",
+      "status": 200,
+      "bytes": 7021,
+      "sha256": "39379d7f0aede4b4d344344744b7dd64dba699136d9aee5ad3b2c81f8982794d"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/investigation-work/988d42ce-a706-40ab-b80e-2d1f1d9d9105",
+      "status": 200,
+      "bytes": 9035,
+      "sha256": "92fed453ffb65d14e96de3909a2ace074d5c2ff93be2bb34894a065f9c260a42"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005",
+      "status": 200,
+      "bytes": 12760,
+      "sha256": "e51caf9895bc5ce9f6f8adcd430e52dc03363da2b3268de5d1addc9f329b85c5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/report",
+      "status": 200,
+      "bytes": 16877,
+      "sha256": "60950b66ae870b01fbf8aa49084ec415a415f339b8029387c4d99d16d289baab"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/cases/web-sql-20261126-01",
+      "status": 200,
+      "bytes": 32475,
+      "sha256": "e03611067dca335f75cb81b05ca4ffdac0be0d64efcb53b2f0d4a979481f5f57"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/patch-demo-web/report?origin=measured",
+      "status": 200,
+      "bytes": 15370,
+      "sha256": "2b5b0de52905a86a4b021df5e62eb28d63d8a2240242c605382d89353bea508b"
+    }
+  ],
+  "work_count": 2,
+  "revision_count": 6,
+  "works": [
+    {
+      "work_id": "988d42ce-a706-40ab-b80e-2d1f1d9d9105",
+      "subject_id": "assessment-debian-1ec96d5f",
+      "status": "WAITING",
+      "revision": 2,
+      "history_count": 2,
+      "manual_criticality": "UNKNOWN",
+      "exposure": "UNKNOWN",
+      "priority": "SOURCE_REVIEW"
+    },
+    {
+      "work_id": "cf22b265-d06c-4a0c-b1e1-6308073f2005",
+      "subject_id": "web-sql-20261126-01",
+      "status": "CLOSED",
+      "revision": 4,
+      "history_count": 4,
+      "manual_criticality": "UNKNOWN",
+      "exposure": "UNKNOWN",
+      "priority": "CONTEXT_REVIEW"
+    }
+  ],
+  "journal_sha256_before": "b2fd157a2dfb8f9c582090d4661eff3722c7adf61b86e5208d8225b8023ffbb4",
+  "journal_sha256_after": "b2fd157a2dfb8f9c582090d4661eff3722c7adf61b86e5208d8225b8023ffbb4",
+  "journal_unchanged_by_reads": true,
+  "source_binding_status": "CURRENT_HASH_MATCH_OF_RETAINED_SOURCE_NOT_LIVE",
+  "closed_work_report": {
+    "sha256": "d8a4cd97f76c755c34df8d6f87b92e5352ee9a90e77742a5ffc87376aa899d4f",
+    "base_report_sha256": "be6458e94dffffb94ba2b75f3abee9ca72855f14d06851e5f41581d9261eabf0",
+    "contains_exact_base_report": true,
+    "revision": 4,
+    "history_count": 4,
+    "authority": {
+      "principal_trust": "LOCAL_SELF_REPORTED",
+      "scope": "INVESTIGATION_WORK_ONLY",
+      "actions_created": 0,
+      "approval_requests": [],
+      "case_verdict_changed": false,
+      "knowledge_promoted": false
+    }
+  },
+  "native_patch_report": {
+    "bytes": 4158,
+    "sha256": "652739ce03ca1f372a89c401eb211d160eba8c0d1ce0ca800505354ec8c7c073"
+  },
+  "model_started": false,
+  "new_post_requests": 0
+}

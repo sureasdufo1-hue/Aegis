@@ -1,0 +1,235 @@
+{
+  "recorded_at_utc": "2026-11-27T12:42:43.668380+00:00",
+  "scope": "ACTUAL_REGISTERED_RETAINED_ASSETS_PLUS_PUBLISHED_REFERENCE_NOT_ASSET_IMPACT_OR_MODEL_INFERENCE",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/patch-demo-web?origin=measured",
+      "status": 200,
+      "response_sha256": "3f34d8061277580fea06c0bdbdf5528faecd575b6b2d1cd4e4c1bf29d8d58371"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/patch-demo-web/report?origin=measured",
+      "status": 200,
+      "response_sha256": "1554239b3a71e2bb2f1b4635ae0295b5ae4bb40f33c5c000bfacc6e608a043b4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/patch-demo-web/ai-briefing?origin=measured",
+      "status": 200,
+      "response_sha256": "4a663e3278b04059a8ef8e658faff95fc98e8a93344666abe7b38b9735821fac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/soc-victim?origin=measured",
+      "status": 200,
+      "response_sha256": "a0005d96c0fbed888d856177b23a917cccb4631dbb9423f6f8e1e24dfabcc7a7"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/assessment-debian-1ec96d5f?origin=measured",
+      "status": 200,
+      "response_sha256": "c8ac6b53cb7749f067153e6763de38d4d018ea7badb0acb58aae2d34d34ccbd3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/assessment-debian-1ec96d5f?origin=unverified",
+      "status": 200,
+      "response_sha256": "4593625d22d16645cb84f4f057a09fac882d6e3af0f2187895c6b46b27a31fa6"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/cases/web-sql-20261126-01",
+      "status": 200,
+      "response_sha256": "fc3bb65e9e6661a6a427378f7abb133b4ef45f6d9cf435098c35c398f577733b"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "response_sha256": "32f0be88326810e381f319fcda4ba5afc1d386dba9d7911df8ea6ebb2c681101"
+    }
+  ],
+  "source": {
+    "publisher": "CISA",
+    "repository": "https://github.com/cisagov/kev-data",
+    "commit": "51e0a777743fa06957afbaeb280f8735d292c1be",
+    "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/51e0a777743fa06957afbaeb280f8735d292c1be/known_exploited_vulnerabilities.json",
+    "catalog_version": "2026.11.25",
+    "date_released": "2026-11-25T19:48:12.4344Z",
+    "retrieved_at_utc": "2026-11-27T11:42:06.852820+00:00",
+    "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a",
+    "bytes": 1898186,
+    "count": 1805,
+    "license": "CC0-1.0",
+    "freshness": "PINNED_SNAPSHOT_NOT_LIVE",
+    "integrity": "SHA256_MATCH"
+  },
+  "patch": {
+    "counts": {
+      "cves": 1,
+      "in_catalog": 0,
+      "not_listed": 1,
+      "source_links": 3,
+      "non_cve_identifiers": 1
+    },
+    "cve_id": "CVE-2021-44906",
+    "membership": "NOT_LISTED_IN_THIS_SNAPSHOT",
+    "reference_sha256": "66b6a2fc7a014b10910bdf29c42ec07d707ae59e38884417863b420a79ba9a0f",
+    "original_ai_draft_preserved": true,
+    "original_source_rows_preserved": true,
+    "context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "report_old_prefix_preserved": true,
+    "report_bytes": 5514,
+    "report_sha256": "5791087d58d5b30f7e4a85444f1d7181a95bf5628008eb6d1ee9dc5a839f01e9",
+    "annotation": {
+      "origin": "DETERMINISTIC_PUBLIC_REFERENCE_ANNOTATION",
+      "status": "AVAILABLE",
+      "model_coverage": "NOT_INCLUDED_IN_MODEL_INPUT_OR_OUTPUT",
+      "ai_review_scope": "EXISTING_MODEL_DRAFT_ONLY",
+      "reference_sha256": "66b6a2fc7a014b10910bdf29c42ec07d707ae59e38884417863b420a79ba9a0f",
+      "source_citation": {
+        "publisher": "CISA",
+        "source_url": "https://raw.githubusercontent.com/cisagov/kev-data/51e0a777743fa06957afbaeb280f8735d292c1be/known_exploited_vulnerabilities.json",
+        "catalog_version": "2026.11.25",
+        "date_released": "2026-11-25T19:48:12.4344Z",
+        "retrieved_at_utc": "2026-11-27T11:42:06.852820+00:00",
+        "commit": "51e0a777743fa06957afbaeb280f8735d292c1be",
+        "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a"
+      },
+      "summary_ko": "선택된 자산 자료의 명시적 CVE 1개 중 0개가 CISA KEV 고정 공개 목록에 등재되어 있습니다.",
+      "next_questions_ko": [
+        "연결된 CVE의 대상 제품과 자산에 기록된 패키지·버전은 일치하나요?",
+        "현재 배포 제품의 버전과 관측 시각은 어떤 기록으로 확인하나요?"
+      ],
+      "limitations_ko": [
+        "애플리케이션이 덧붙인 공개 참고자료이며 모델이 작성한 요약·질문과 분리합니다.",
+        "공개 목록 등재는 실제 자산 영향·침해·패치 상태의 판정이나 조치 승인이 아닙니다.",
+        "미등재도 안전의 근거가 아니며 기존 AI 검토는 원 모델 초안에만 적용됩니다."
+      ],
+      "asset_applicability": "NOT_EVALUATED",
+      "incident_verdict": "NOT_EVALUATED",
+      "model_executed": false,
+      "actions_created": 0,
+      "approval_requests": []
+    }
+  },
+  "debian": {
+    "source_origin": "NOT_VERIFIED",
+    "counts": {
+      "cves": 332,
+      "in_catalog": 1,
+      "not_listed": 331,
+      "source_links": 332,
+      "non_cve_identifiers": 0
+    },
+    "source_origin_counts": {
+      "HISTORICAL_MEASURED": 0,
+      "NOT_VERIFIED": 332,
+      "SYNTHETIC": 0
+    },
+    "reference_sha256": "9a15eac264615171a71ecb377a9c231eb9abd4d7a13484aa5a65c6f70c234016",
+    "measured_scope_cves": 0
+  },
+  "soc_explicit_cves": 0,
+  "case_report_unchanged": true,
+  "native_model_calls": 0,
+  "state_mutations": 0,
+  "state_files_unchanged": [
+    {
+      "path": "runtime/investigation-board-2026-11-27/workqueue-application/state/work.json",
+      "bytes": 17569,
+      "sha256": "0aa4c9e11a65499b3391cb1c120ae897ffb28159a27ae2ef79918f795d38d667"
+    },
+    {
+      "path": "runtime/asset-ai-fix-2026-11-27/retained-case-reviews.json",
+      "bytes": 3546,
+      "sha256": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c"
+    },
+    {
+      "path": "runtime/asset-ai-fix-2026-11-27/asset-reviews.json",
+      "bytes": 2654,
+      "sha256": "f19d861ee546e39c096f750c7fa4f23e74c468b33e7c0c2df6ad2805a441e76b"
+    },
+    {
+      "path": "runtime/investigation-board-2026-11-27/reviewed-case-candidate/candidates/98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd.json",
+      "bytes": 1807,
+      "sha256": "98dd213c9fcab5faca47744996690e446812e661886139416d7e02f2520ea376"
+    }
+  ],
+  "baseline_pins_unchanged": [
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "bytes": 1593,
+      "sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "preserve_only": true
+    },
+    {
+      "path": "docs/ai/reviewed-knowledge-2026-11-26.json",
+      "bytes": 3142,
+      "sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "preserve_only": true
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "bytes": 54325,
+      "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "preserve_only": true
+    },
+    {
+      "path": "evidence/EV-INTEL-008/artifact-manifest.json",
+      "bytes": 1212,
+      "sha256": "de217e99a56190794ff2401742a3bd5f78189b19a3c3dc217f61b7643c1bbb15",
+      "preserve_only": true
+    },
+    {
+      "path": "analyzer/ai/asset_briefing.py",
+      "bytes": 42704,
+      "sha256": "87e9e543ce5d5055392f889de7a3c8fb62d98310ee0e522940f57f0ebb5a365e",
+      "preserve_only": true
+    },
+    {
+      "path": "analyzer/kev_catalog.py",
+      "bytes": 9856,
+      "sha256": "3591d9643575933ee4e66f0976331638776df4195effa80276ad4c813e4ff935",
+      "preserve_only": true
+    },
+    {
+      "path": "data/intelligence/cisa-kev/source-manifest.json",
+      "bytes": 1002,
+      "sha256": "0a3d8470429acd825d257b26df806fb964e9b892cf46492d785d8d56eaca1c9a",
+      "preserve_only": true
+    },
+    {
+      "path": "data/intelligence/cisa-kev/known_exploited_vulnerabilities.json",
+      "bytes": 1898186,
+      "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a",
+      "preserve_only": true
+    },
+    {
+      "path": "data/intelligence/cisa-kev/LICENSE",
+      "bytes": 7469,
+      "sha256": "8dfcf2d0cba33bede386eb470daf2ac08caf6540fc2516baab10dd546f90938a",
+      "preserve_only": true
+    },
+    {
+      "path": "dashboard/integrated_assets.py",
+      "bytes": 43053,
+      "sha256": "830c04a1715456ca92372ead672a9863da236fba33cfb882023595a21f398aff",
+      "preserve_only": true
+    },
+    {
+      "path": "dashboard/case_ai_review.py",
+      "bytes": 14186,
+      "sha256": "69be5c8f0a497ed5844d6343b6c74abeca365977cf842ca373cd7745632504cd",
+      "preserve_only": true
+    },
+    {
+      "path": "dashboard/case_briefing.py",
+      "bytes": 11212,
+      "sha256": "6fc30db967826bb971af3c9e68f6f62139dae0264364700a3001dd6475b3d1cb",
+      "preserve_only": true
+    }
+  ]
+}

@@ -1,0 +1,1092 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/case-results.json actual full parsed local report",
+  "selected": {
+    "result": "PASS",
+    "scope": "SAME_23_SUPPORTED_QUERIES_ORIGINAL_BYTES_AND_TIMESTAMP_HEADERS",
+    "originals": [
+      {
+        "filename": "syn-negative-sensor.pcap",
+        "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+        "records": 6,
+        "result": "PASS"
+      },
+      {
+        "filename": "syn-negative-victim.pcap",
+        "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+        "records": 4,
+        "result": "PASS"
+      },
+      {
+        "filename": "syn-positive-sensor.pcap",
+        "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "records": 8,
+        "result": "PASS"
+      },
+      {
+        "filename": "syn-positive-victim.pcap",
+        "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1",
+        "records": 5,
+        "result": "PASS"
+      },
+      {
+        "filename": "diagnostic-sensor.pcap",
+        "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+        "records": 6,
+        "result": "PASS"
+      },
+      {
+        "filename": "diagnostic-victim.pcap",
+        "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819",
+        "records": 3,
+        "result": "PASS"
+      }
+    ],
+    "cases": [
+      {
+        "name": "syn-negative-sensor.pcap:forward",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 22
+        },
+        "expected_source_indices": [
+          1,
+          3
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-negative-sensor-ceb2f97f6e6506f4.pcap",
+          "source_filename": "syn-negative-sensor.pcap",
+          "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+          "packet_count": 2,
+          "total_packet_count": 2,
+          "source_frame_numbers": [
+            1,
+            3
+          ],
+          "file_size_bytes": 176,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-negative-sensor-ceb2f97f6e6506f4.pcap",
+          "filters": {
+            "src_ip": "10.77.20.20",
+            "dst_ip": "10.77.30.20",
+            "src_port": 45520,
+            "dst_port": 22,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45520,
+            "dest_port": 22
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:reverse",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.30.20",
+          "dest_ip": "10.77.20.20",
+          "protocol": "TCP",
+          "src_port": 22,
+          "dest_port": 45520
+        },
+        "expected_source_indices": [
+          2
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-negative-sensor-41740c6f445a6fe7.pcap",
+          "source_filename": "syn-negative-sensor.pcap",
+          "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "sha256": "41740c6f445a6fe733653fa9ad11162ca580b26dc5bf6be148feeb864c1dbed7",
+          "packet_count": 1,
+          "total_packet_count": 1,
+          "source_frame_numbers": [
+            2
+          ],
+          "file_size_bytes": 100,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-negative-sensor-41740c6f445a6fe7.pcap",
+          "filters": {
+            "src_ip": "10.77.30.20",
+            "dst_ip": "10.77.20.20",
+            "src_port": 22,
+            "dst_port": 45520,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "src_ip": "10.77.30.20",
+            "dest_ip": "10.77.20.20",
+            "protocol": "TCP",
+            "src_port": 22,
+            "dest_port": 45520
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "41740c6f445a6fe733653fa9ad11162ca580b26dc5bf6be148feeb864c1dbed7",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:bidirectional",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 22,
+          "bidirectional": true
+        },
+        "expected_source_indices": [
+          1,
+          2,
+          3
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-negative-sensor-d8b024c61a7adeda.pcap",
+          "source_filename": "syn-negative-sensor.pcap",
+          "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "sha256": "d8b024c61a7adeda72876b17eb346907ed6bb98ebae8eaf182600b876cc3c716",
+          "packet_count": 3,
+          "total_packet_count": 3,
+          "source_frame_numbers": [
+            1,
+            2,
+            3
+          ],
+          "file_size_bytes": 252,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-negative-sensor-d8b024c61a7adeda.pcap",
+          "filters": {
+            "src_ip": "10.77.20.20",
+            "dst_ip": "10.77.30.20",
+            "src_port": 45520,
+            "dst_port": 22,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": true,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45520,
+            "dest_port": 22,
+            "bidirectional": true
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "d8b024c61a7adeda72876b17eb346907ed6bb98ebae8eaf182600b876cc3c716",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:missing-ip",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.254",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 22
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "src_ip": "10.77.20.254",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45520,
+            "dest_port": 22
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "syn-negative-sensor.pcap:protocol-no-match",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "protocol": "UDP"
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "protocol": "UDP"
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "syn-negative-sensor.pcap:destination-port-22",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "dest_port": 22,
+          "protocol": "TCP"
+        },
+        "expected_source_indices": [
+          1,
+          3
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-negative-sensor-ceb2f97f6e6506f4.pcap",
+          "source_filename": "syn-negative-sensor.pcap",
+          "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+          "packet_count": 2,
+          "total_packet_count": 2,
+          "source_frame_numbers": [
+            1,
+            3
+          ],
+          "file_size_bytes": 176,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-negative-sensor-ceb2f97f6e6506f4.pcap",
+          "filters": {
+            "dst_port": 22,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "dest_port": 22,
+            "protocol": "TCP"
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:destination-port-80",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "dest_port": 80,
+          "protocol": "TCP"
+        },
+        "expected_source_indices": [
+          4,
+          6
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-negative-sensor-376606f00fde5fe4.pcap",
+          "source_filename": "syn-negative-sensor.pcap",
+          "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+          "sha256": "376606f00fde5fe41d42e9c6f087eb6a8ba611bcea41b75adaf1906ee7b3b8c6",
+          "packet_count": 2,
+          "total_packet_count": 2,
+          "source_frame_numbers": [
+            4,
+            6
+          ],
+          "file_size_bytes": 176,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-negative-sensor-376606f00fde5fe4.pcap",
+          "filters": {
+            "dst_port": 80,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "dest_port": 80,
+            "protocol": "TCP"
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "376606f00fde5fe41d42e9c6f087eb6a8ba611bcea41b75adaf1906ee7b3b8c6",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:destination-port-443",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "dest_port": 443,
+          "protocol": "TCP"
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "dest_port": 443,
+            "protocol": "TCP"
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "syn-negative-sensor.pcap:missing-port",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 65534
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-negative-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45520,
+            "dest_port": 65534
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:forward",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22
+        },
+        "expected_source_indices": [
+          1,
+          3
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-positive-sensor-2757a823348d4311.pcap",
+          "source_filename": "syn-positive-sensor.pcap",
+          "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+          "packet_count": 2,
+          "total_packet_count": 2,
+          "source_frame_numbers": [
+            1,
+            3
+          ],
+          "file_size_bytes": 176,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-positive-sensor-2757a823348d4311.pcap",
+          "filters": {
+            "src_ip": "10.77.20.20",
+            "dst_ip": "10.77.30.20",
+            "src_port": 45530,
+            "dst_port": 22,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45530,
+            "dest_port": 22
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:reverse",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.30.20",
+          "dest_ip": "10.77.20.20",
+          "protocol": "TCP",
+          "src_port": 22,
+          "dest_port": 45530
+        },
+        "expected_source_indices": [
+          2
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-positive-sensor-ce324274c0b527e5.pcap",
+          "source_filename": "syn-positive-sensor.pcap",
+          "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "sha256": "ce324274c0b527e53acc5800ea502f89ae5371502df75589528358f3dd18dd37",
+          "packet_count": 1,
+          "total_packet_count": 1,
+          "source_frame_numbers": [
+            2
+          ],
+          "file_size_bytes": 100,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-positive-sensor-ce324274c0b527e5.pcap",
+          "filters": {
+            "src_ip": "10.77.30.20",
+            "dst_ip": "10.77.20.20",
+            "src_port": 22,
+            "dst_port": 45530,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "src_ip": "10.77.30.20",
+            "dest_ip": "10.77.20.20",
+            "protocol": "TCP",
+            "src_port": 22,
+            "dest_port": 45530
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "ce324274c0b527e53acc5800ea502f89ae5371502df75589528358f3dd18dd37",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:bidirectional",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22,
+          "bidirectional": true
+        },
+        "expected_source_indices": [
+          1,
+          2,
+          3
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-positive-sensor-4d33884e83cf051d.pcap",
+          "source_filename": "syn-positive-sensor.pcap",
+          "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "sha256": "4d33884e83cf051d9a78beb51e5ff262c608f27e70757199bd2cb115d901b770",
+          "packet_count": 3,
+          "total_packet_count": 3,
+          "source_frame_numbers": [
+            1,
+            2,
+            3
+          ],
+          "file_size_bytes": 252,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-positive-sensor-4d33884e83cf051d.pcap",
+          "filters": {
+            "src_ip": "10.77.20.20",
+            "dst_ip": "10.77.30.20",
+            "src_port": 45530,
+            "dst_port": 22,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": true,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45530,
+            "dest_port": 22,
+            "bidirectional": true
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "4d33884e83cf051d9a78beb51e5ff262c608f27e70757199bd2cb115d901b770",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:missing-ip",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.254",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "src_ip": "10.77.20.254",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45530,
+            "dest_port": 22
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:protocol-no-match",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "protocol": "UDP"
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "protocol": "UDP"
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:destination-port-22",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 22,
+          "protocol": "TCP"
+        },
+        "expected_source_indices": [
+          1,
+          3
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-positive-sensor-2757a823348d4311.pcap",
+          "source_filename": "syn-positive-sensor.pcap",
+          "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+          "packet_count": 2,
+          "total_packet_count": 2,
+          "source_frame_numbers": [
+            1,
+            3
+          ],
+          "file_size_bytes": 176,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-positive-sensor-2757a823348d4311.pcap",
+          "filters": {
+            "dst_port": 22,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "dest_port": 22,
+            "protocol": "TCP"
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:destination-port-80",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 80,
+          "protocol": "TCP"
+        },
+        "expected_source_indices": [
+          4,
+          6
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-positive-sensor-24f54e876b8c5b24.pcap",
+          "source_filename": "syn-positive-sensor.pcap",
+          "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "sha256": "24f54e876b8c5b2456a9150b1e2f8a89d6323cb96b73d483997c9adff5a29b1c",
+          "packet_count": 2,
+          "total_packet_count": 2,
+          "source_frame_numbers": [
+            4,
+            6
+          ],
+          "file_size_bytes": 176,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-positive-sensor-24f54e876b8c5b24.pcap",
+          "filters": {
+            "dst_port": 80,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "dest_port": 80,
+            "protocol": "TCP"
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "24f54e876b8c5b2456a9150b1e2f8a89d6323cb96b73d483997c9adff5a29b1c",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:destination-port-443",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 443,
+          "protocol": "TCP"
+        },
+        "expected_source_indices": [
+          7
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-syn-positive-sensor-aa809abced837992.pcap",
+          "source_filename": "syn-positive-sensor.pcap",
+          "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "sha256": "aa809abced837992bfcf89e031f9e4214a3efb9dd212d3137ec056e568a9522c",
+          "packet_count": 1,
+          "total_packet_count": 1,
+          "source_frame_numbers": [
+            7
+          ],
+          "file_size_bytes": 100,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-syn-positive-sensor-aa809abced837992.pcap",
+          "filters": {
+            "dst_port": 443,
+            "transport_protocol": "TCP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "dest_port": 443,
+            "protocol": "TCP"
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "aa809abced837992bfcf89e031f9e4214a3efb9dd212d3137ec056e568a9522c",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:missing-port",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 65534
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "syn-positive-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "TCP",
+            "src_port": 45530,
+            "dest_port": 65534
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "diagnostic-sensor.pcap:forward",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "ICMP"
+        },
+        "expected_source_indices": [
+          1,
+          3,
+          5
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-diagnostic-sensor-1282b09aafdba60e.pcap",
+          "source_filename": "diagnostic-sensor.pcap",
+          "source_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "sha256": "1282b09aafdba60e438c002cad27a0cdd54d44bda7aefe7b8087fed48ce6f428",
+          "packet_count": 3,
+          "total_packet_count": 3,
+          "source_frame_numbers": [
+            1,
+            3,
+            5
+          ],
+          "file_size_bytes": 390,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-diagnostic-sensor-1282b09aafdba60e.pcap",
+          "filters": {
+            "src_ip": "10.77.20.20",
+            "dst_ip": "10.77.30.20",
+            "transport_protocol": "ICMP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "diagnostic-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "ICMP"
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "1282b09aafdba60e438c002cad27a0cdd54d44bda7aefe7b8087fed48ce6f428",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "diagnostic-sensor.pcap:reverse",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.30.20",
+          "dest_ip": "10.77.20.20",
+          "protocol": "ICMP"
+        },
+        "expected_source_indices": [
+          2,
+          4,
+          6
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-diagnostic-sensor-dfd772b2e7b1c839.pcap",
+          "source_filename": "diagnostic-sensor.pcap",
+          "source_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "sha256": "dfd772b2e7b1c8396dce5a1605fb7636b998658a6dcafa34c7cfc93823777074",
+          "packet_count": 3,
+          "total_packet_count": 3,
+          "source_frame_numbers": [
+            2,
+            4,
+            6
+          ],
+          "file_size_bytes": 390,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-diagnostic-sensor-dfd772b2e7b1c839.pcap",
+          "filters": {
+            "src_ip": "10.77.30.20",
+            "dst_ip": "10.77.20.20",
+            "transport_protocol": "ICMP"
+          },
+          "bidirectional": false,
+          "matched_query": {
+            "filename": "diagnostic-sensor.pcap",
+            "src_ip": "10.77.30.20",
+            "dest_ip": "10.77.20.20",
+            "protocol": "ICMP"
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "dfd772b2e7b1c8396dce5a1605fb7636b998658a6dcafa34c7cfc93823777074",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "diagnostic-sensor.pcap:bidirectional",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "ICMP",
+          "bidirectional": true
+        },
+        "expected_source_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "actual": {
+          "status": "success",
+          "operation": "packet_filter",
+          "carved_file": "carved-diagnostic-sensor-362da3da2d4d074e.pcap",
+          "source_filename": "diagnostic-sensor.pcap",
+          "source_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+          "packet_count": 6,
+          "total_packet_count": 6,
+          "source_frame_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "file_size_bytes": 756,
+          "data_origin": "RUNTIME",
+          "data_provenance": "RUNTIME",
+          "download_url": "/api/pcap/download/carved-diagnostic-sensor-362da3da2d4d074e.pcap",
+          "filters": {
+            "src_ip": "10.77.20.20",
+            "dst_ip": "10.77.30.20",
+            "transport_protocol": "ICMP"
+          },
+          "bidirectional": true,
+          "matched_query": {
+            "filename": "diagnostic-sensor.pcap",
+            "src_ip": "10.77.20.20",
+            "dest_ip": "10.77.30.20",
+            "protocol": "ICMP",
+            "bidirectional": true
+          }
+        },
+        "result": "PASS",
+        "download_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+        "record_bytes_and_timestamp_headers_exact": true
+      },
+      {
+        "name": "diagnostic-sensor.pcap:missing-ip",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.20.254",
+          "dest_ip": "10.77.30.20",
+          "protocol": "ICMP"
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "diagnostic-sensor.pcap",
+            "src_ip": "10.77.20.254",
+            "dest_ip": "10.77.30.20",
+            "protocol": "ICMP"
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      },
+      {
+        "name": "diagnostic-sensor.pcap:protocol-no-match",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "protocol": "UDP"
+        },
+        "expected_source_indices": [],
+        "actual": {
+          "status": "no_match",
+          "operation": "packet_filter",
+          "carved_file": null,
+          "source_filename": null,
+          "source_sha256": null,
+          "sha256": null,
+          "packet_count": 0,
+          "total_packet_count": null,
+          "source_frame_numbers": null,
+          "file_size_bytes": 0,
+          "data_origin": null,
+          "data_provenance": null,
+          "download_url": null,
+          "filters": null,
+          "bidirectional": null,
+          "matched_query": {
+            "filename": "diagnostic-sensor.pcap",
+            "protocol": "UDP"
+          }
+        },
+        "result": "PASS",
+        "unrelated_fallback": false
+      }
+    ],
+    "unsupported_query_rejections": [
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "start_time": "2000-01-01T00:00:00Z",
+          "end_time": "2000-01-01T00:00:00Z"
+        },
+        "result": "PASS",
+        "ValueError": true,
+        "original_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "unexpected_filter": "x"
+        },
+        "result": "PASS",
+        "ValueError": true,
+        "original_reads": 0
+      }
+    ],
+    "private_tamper_checks": [
+      {
+        "operation": "original",
+        "result": "PASS",
+        "hash_mismatch_blocked": true
+      },
+      {
+        "operation": "derived",
+        "result": "PASS",
+        "hash_mismatch_blocked": true
+      },
+      {
+        "operation": "inspect",
+        "result": "PASS",
+        "hash_mismatch_blocked": true
+      },
+      {
+        "operation": "carve",
+        "result": "PASS",
+        "hash_mismatch_blocked": true
+      }
+    ]
+  },
+  "result": "PASS",
+  "scope": "OFFLINE_PROCESSING_OF_SIX_PRIOR_RUNTIME_CAPTURES_NO_NEW_PACKETS",
+  "byte_equivalence_to_private_report": "Not claimed: selected parsed local report reserialized, not raw capture/guest command stdout"
+}

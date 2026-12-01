@@ -1,0 +1,168 @@
+{
+  "scope": "SINGLE_HISTORICAL_MEASURED_CASE_ROLE_BOUND_NATIVE_DRAFT_AND_SEPARATE_CODEX_REVIEW",
+  "factual_provenance_result": "PASS",
+  "broad_model_quality": "BLOCKED",
+  "briefing_draft": {
+    "kind": "AI_INVESTIGATION_BRIEFING",
+    "case_id": "web-sql-20261126-01",
+    "status": "DRAFT_NOT_REVIEWED",
+    "source_origin": "HISTORICAL_MEASURED",
+    "model_executed": true,
+    "input_sha256": "197edf48d5c71b2927ddb8e1448e3da2b14df0fcee8e96ed76505bee7f942e05",
+    "generated_at_utc": "2026-11-26T14:19:16.701433Z",
+    "runtime_identity": {
+      "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+      "server_version": "0.33.3",
+      "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "model_name": "qwen2.5:7b-instruct-q4_K_M",
+      "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+      "server_pid": 500,
+      "server_start_utc": "2026-11-26T14:15:50.7037480Z",
+      "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+      "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "adr_id": "ADR-019",
+      "model_identity_verified": true,
+      "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+      "proof_sha256": "4c752d1f80a09e27149d62b44f5002a0d944b83d064ce30bb1f456d318be9675",
+      "observed_utc": "2026-11-26T14:19:16.348117+00:00"
+    },
+    "briefing": {
+      "summary": "2026년 11월 26일 10시 53분, 10.77.20.20에서 10.77.30.20으로 TCP 연결 시 Suricata에서 Web SQL Injection 시도 탐지.",
+      "summary_refs": [
+        "E1"
+      ],
+      "questions": [
+        {
+          "question": "이번 탐지와 2026년 11월 24일의 탐지 사이에 HTTP 메서드와 URI가 어떻게 다릅니까?",
+          "reason": "R1의 관측 차이를 확인하기 위함.",
+          "evidence_refs": [
+            "E1",
+            "R1"
+          ]
+        },
+        {
+          "question": "실제 SQL 실행과 서비스 침해의 증거는 무엇인가요?",
+          "reason": "E1의 미확인 사항을 구별하기 위함.",
+          "evidence_refs": [
+            "E1",
+            "K1"
+          ]
+        }
+      ],
+      "unknowns": [
+        "실제 SQL 실행·서비스 침해·데이터 유출은 이 자료만으로 확인되지 않습니다.",
+        "공식 ATT&CK 행위 매핑·실행된 대응 효과·튜닝 개선은 미확인입니다."
+      ]
+    },
+    "references": [
+      {
+        "id": "E1",
+        "kind": "SELECTED_CASE",
+        "label": "현재 조회에 연결된 승인 웹 표식 조사 · 2026-11-26",
+        "case_id": "web-sql-20261126-01",
+        "evidence_refs": [
+          "EV-E2E-007",
+          "measured-89a6a2a66eeecf74aac9",
+          "retained-web-sql-20261126-01-sensor",
+          "retained-web-sql-20261126-01-victim"
+        ],
+        "text": "보존된 기존 사례 검토 판정: BENIGN. 분류 판정: 기록 없음. 판정 주체(모델·엔진의 새 판정 아님): Codex 근거 검토(사용자 위임·로컬 표시). 기존 검토 사유: 사용자가 승인한 격리 Lab에서 직접 보낸 무해 표식의 탐지로 판단한다. source 원문·paired PCAP·같은 문서 결속을 근거로 이 한 흐름을 BENIGN으로 기록하며 SQL 실행·침해 성공·피해·일반 탐지 정확도는 판단하지 않는다. 이 보존 사례에 결속된 선택 경보는 1개입니다. 관측창 전체의 분모는 아닙니다. 선택 경보의 기록: Suricata · TCP · SID 9010001 · rev 3. 연결된 SIEM 문서 ID는 lWJ9F6IBdv-_rbnYfkFy입니다. EVE 첨부 프레임은 66B, TCP flags 0x10, payload 0B입니다. payload 없는 ACK이며 HTTP 요청 전체가 아닙니다.",
+        "hash_scope": "CANONICAL_SAFE_CASE_CONTEXT_AND_SOURCE_IDENTITIES",
+        "sha256": "5a3b9e142aebb43bf6c988b1eac132b6efb61649938d5dc919d32e5ae64424e6"
+      },
+      {
+        "id": "R1",
+        "kind": "RELATED_CASE",
+        "label": "정적 HTTP 서버의 무해한 SQL 표식",
+        "case_id": "web-sql-20261124",
+        "evidence_refs": [
+          "EV-E2E-005",
+          "measured-3d13a5d8d18a28ff0b54"
+        ],
+        "hash_scope": "CANONICAL_RELATED_CASE_CONTEXT",
+        "text": "원천 시각 2026-11-24T23:20:13.448538+00:00. 기존 판정 BENIGN. 분류 판정 기록 없음. 관계 SAME_SOURCE, SAME_DESTINATION, SAME_BEHAVIOR.",
+        "sha256": "d1a86c82a059f7edc9950139631b3aff62f56ded2537226a2658bbfa1ee293ac"
+      },
+      {
+        "id": "K1",
+        "kind": "REVIEWED_KNOWLEDGE",
+        "label": "Web marker packet context v1",
+        "case_id": "web-sql-20261125",
+        "evidence_refs": [
+          "web-marker-packet-context-sec3"
+        ],
+        "sha256": "8baa6f75c2ff75f384f5d1d993cab6c39a42ca6d9dd6fcb85e387fa2feb4e617",
+        "text": "## 한계·읽기 전용 다음 조사\nHTTP200/body0은 SQL 실행·침해 성공의 증거가 아니다. T1190은 규칙 metadata이며 공식 행위 매핑은 NOT VERIFIED다. 원 PCAP 요청과 ACK, 같은 EVE·Wazuh 문서·SID/rev를 대조한다. 현재 운영·전체 원문 저장·튜닝 효과는 미인수다.",
+        "source_case_id": "web-sql-20261125",
+        "hash_scope": "REVIEWED_DOCUMENT_BYTES",
+        "chunk_id": "web-marker-packet-context-sec3",
+        "source_version": "v1-2026-11-26",
+        "access_scope": "retained-case-analysis"
+      }
+    ],
+    "context_summary": {
+      "related_case_count": 1,
+      "knowledge_count": 1,
+      "knowledge_status": "REVIEWED_REFERENCES_AVAILABLE"
+    },
+    "model_info": {
+      "provider": "ollama-local",
+      "model_name": "qwen2.5:7b-instruct-q4_K_M",
+      "model_executed": true,
+      "is_mock": false,
+      "model_identity_verified": true,
+      "runtime_identity": {
+        "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+        "server_version": "0.33.3",
+        "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "model_name": "qwen2.5:7b-instruct-q4_K_M",
+        "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "server_pid": 500,
+        "server_start_utc": "2026-11-26T14:15:50.7037480Z",
+        "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+        "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+        "adr_id": "ADR-019",
+        "model_identity_verified": true,
+        "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+        "proof_sha256": "4c752d1f80a09e27149d62b44f5002a0d944b83d064ce30bb1f456d318be9675",
+        "observed_utc": "2026-11-26T14:19:16.348117+00:00"
+      },
+      "input_sha256": "197edf48d5c71b2927ddb8e1448e3da2b14df0fcee8e96ed76505bee7f942e05",
+      "generation_mode": "ROLE_STRUCTURED_GROUNDED_KOREAN_BRIEFING_DRAFT",
+      "output_adapter": "STRUCTURAL_FIELD_PROJECTION_NO_TEXT_REWRITE",
+      "tokens_used": 303,
+      "prompt_tokens": 1351,
+      "latency_ms": 118243.7378000468,
+      "eval_duration_ms": 51327.616,
+      "fallback_used": false
+    },
+    "actions_created": 0,
+    "approval_requests": [],
+    "global_gates": "BLOCKED",
+    "draft_sha256": "310dd046cfde906555b045b9ee551bb78c72b25ebd7ce0aa398603f1636198b5",
+    "review": {
+      "actions_created": 0,
+      "case_id": "web-sql-20261126-01",
+      "case_verdict_changed": false,
+      "corrected_summary": "요약의 Web SQL Injection 시도 탐지는 관측된 Suricata 경보 서명이며 실제 공격이나 SQL 실행의 확인을 뜻하지 않습니다. 선택 경보 시각은 UTC 2026-11-26 10:53:43(한국 19:53:43)입니다. 관련 R1의 24일은 UTC 기준이며 한국 시각으로는 25일입니다. 기존 BENIGN과 주체는 보존 사례 검토 기록으로 별도 유지합니다. 다음에는 두 사건의 원 PCAP에서 HTTP 메서드와 URI 및 EVE 첨부 ACK의 관계를 비교하고 서버 접근 및 애플리케이션 로그에서 실제 처리 결과를 확인합니다.",
+      "decision": "ACCEPT",
+      "draft_sha256": "310dd046cfde906555b045b9ee551bb78c72b25ebd7ce0aa398603f1636198b5",
+      "entry_sha256": "41342ffa36b2989b4fcfdde609b771e43602e3027e30a363bd8c7382971e593e",
+      "input_sha256": "197edf48d5c71b2927ddb8e1448e3da2b14df0fcee8e96ed76505bee7f942e05",
+      "knowledge_promoted": false,
+      "previous_entry_sha256": "893c50e13f06ad72fb9bafd0467c10cbaae4af4902f7b59782bb97bf2ab917a6",
+      "previous_review_id": null,
+      "principal_trust": "LOCAL_SELF_REPORTED",
+      "reason": "선택 경보의 탐지 라벨을 요약했고 관련 사건 비교와 미확인 증거 질문이 실제 E1/R1/K1에 연결됩니다. 새 판정 주체나 HTTP 메서드를 만들지 않았습니다. 시각과 라벨의 의미 및 구체 조사 자료는 별도 수정 의견으로 보완합니다. 이 한 초안의 근거 정합성에 한정한 로컬 채택입니다.",
+      "recorded_at_utc": "2026-11-26T14:23:32.011475Z",
+      "review_id": "99574e6a-38f8-4aed-ab97-08bd803db883",
+      "reviewer": "Codex 근거 검토(사용자 위임)",
+      "runtime_proof_sha256": "4c752d1f80a09e27149d62b44f5002a0d944b83d064ce30bb1f456d318be9675",
+      "scope": "INVESTIGATION_DRAFT_REVIEW_ONLY",
+      "sequence": 2
+    },
+    "review_writable": true,
+    "review_status": "ACCEPTED"
+  },
+  "not_an_authenticated_human_review": true
+}

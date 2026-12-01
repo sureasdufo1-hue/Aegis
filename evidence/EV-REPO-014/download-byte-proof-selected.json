@@ -1,0 +1,580 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/HTTP_cases; existing EV013 cases; preserved actual PCAP records",
+  "selected": {
+    "originals": [
+      {
+        "filename": "syn-negative-sensor.pcap",
+        "public_pcap": "evidence/EV-PCAP-004/syn-negative-sensor.pcap",
+        "bytes": 480,
+        "sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+        "record_count": 6,
+        "data_origin": "RUNTIME",
+        "processing": "OFFLINE_ACTUAL_ASGI_DOWNLOAD",
+        "capture_packet_seconds_range": [
+          1795532043,
+          1795532044
+        ],
+        "capture_times_are_not_API_execution_times": true
+      },
+      {
+        "filename": "syn-negative-victim.pcap",
+        "public_pcap": "evidence/EV-PCAP-004/syn-negative-victim.pcap",
+        "bytes": 328,
+        "sha256": "aaac69111e2ca1fed54c166dfa043db1638046974b3a06f290dca8088d04bb13",
+        "record_count": 4,
+        "data_origin": "RUNTIME",
+        "processing": "OFFLINE_ACTUAL_ASGI_DOWNLOAD",
+        "capture_packet_seconds_range": [
+          1795532043,
+          1795532044
+        ],
+        "capture_times_are_not_API_execution_times": true
+      },
+      {
+        "filename": "syn-positive-sensor.pcap",
+        "public_pcap": "evidence/EV-PCAP-004/syn-positive-sensor.pcap",
+        "bytes": 632,
+        "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "record_count": 8,
+        "data_origin": "RUNTIME",
+        "processing": "OFFLINE_ACTUAL_ASGI_DOWNLOAD",
+        "capture_packet_seconds_range": [
+          1795532504,
+          1795532505
+        ],
+        "capture_times_are_not_API_execution_times": true
+      },
+      {
+        "filename": "syn-positive-victim.pcap",
+        "public_pcap": "evidence/EV-PCAP-004/syn-positive-victim.pcap",
+        "bytes": 404,
+        "sha256": "2ae8e5106f620073e4768ad831f2e4c5f9bb751b975c38e99c79b05ff9fde6d1",
+        "record_count": 5,
+        "data_origin": "RUNTIME",
+        "processing": "OFFLINE_ACTUAL_ASGI_DOWNLOAD",
+        "capture_packet_seconds_range": [
+          1795532504,
+          1795532505
+        ],
+        "capture_times_are_not_API_execution_times": true
+      },
+      {
+        "filename": "diagnostic-sensor.pcap",
+        "public_pcap": "evidence/EV-PCAP-004/diagnostic-sensor.pcap",
+        "bytes": 756,
+        "sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+        "record_count": 6,
+        "data_origin": "RUNTIME",
+        "processing": "OFFLINE_ACTUAL_ASGI_DOWNLOAD",
+        "capture_packet_seconds_range": [
+          1795532738,
+          1795532740
+        ],
+        "capture_times_are_not_API_execution_times": true
+      },
+      {
+        "filename": "diagnostic-victim.pcap",
+        "public_pcap": "evidence/EV-PCAP-004/diagnostic-victim.pcap",
+        "bytes": 390,
+        "sha256": "5361c80c1a55bead6232b0e086c4ec74ce3e8bf44f8e85a832c8d945107b1819",
+        "record_count": 3,
+        "data_origin": "RUNTIME",
+        "processing": "OFFLINE_ACTUAL_ASGI_DOWNLOAD",
+        "capture_packet_seconds_range": [
+          1795532738,
+          1795532740
+        ],
+        "capture_times_are_not_API_execution_times": true
+      }
+    ],
+    "derived": [
+      {
+        "name": "syn-negative-sensor.pcap:forward",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 22
+        },
+        "source_frame_indices": [
+          1,
+          3
+        ],
+        "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+        "derived_bytes": 176,
+        "derived_sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-negative-sensor.pcap:reverse",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.30.20",
+          "dest_ip": "10.77.20.20",
+          "protocol": "TCP",
+          "src_port": 22,
+          "dest_port": 45520
+        },
+        "source_frame_indices": [
+          2
+        ],
+        "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+        "derived_bytes": 100,
+        "derived_sha256": "41740c6f445a6fe733653fa9ad11162ca580b26dc5bf6be148feeb864c1dbed7",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-negative-sensor.pcap:bidirectional",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 22,
+          "bidirectional": true
+        },
+        "source_frame_indices": [
+          1,
+          2,
+          3
+        ],
+        "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+        "derived_bytes": 252,
+        "derived_sha256": "d8b024c61a7adeda72876b17eb346907ed6bb98ebae8eaf182600b876cc3c716",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-negative-sensor.pcap:destination-port-22",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "dest_port": 22,
+          "protocol": "TCP"
+        },
+        "source_frame_indices": [
+          1,
+          3
+        ],
+        "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+        "derived_bytes": 176,
+        "derived_sha256": "ceb2f97f6e6506f4c2aefdebcdda35a287ff76a89901114c5c04bd28c09e6f5e",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-negative-sensor.pcap:destination-port-80",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "dest_port": 80,
+          "protocol": "TCP"
+        },
+        "source_frame_indices": [
+          4,
+          6
+        ],
+        "source_sha256": "f01bb8d9960ddc0a176718775990909cd7011ac69ca89988969a2458ddc0d45e",
+        "derived_bytes": 176,
+        "derived_sha256": "376606f00fde5fe41d42e9c6f087eb6a8ba611bcea41b75adaf1906ee7b3b8c6",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:forward",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22
+        },
+        "source_frame_indices": [
+          1,
+          3
+        ],
+        "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "derived_bytes": 176,
+        "derived_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:reverse",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.30.20",
+          "dest_ip": "10.77.20.20",
+          "protocol": "TCP",
+          "src_port": 22,
+          "dest_port": 45530
+        },
+        "source_frame_indices": [
+          2
+        ],
+        "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "derived_bytes": 100,
+        "derived_sha256": "ce324274c0b527e53acc5800ea502f89ae5371502df75589528358f3dd18dd37",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:bidirectional",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22,
+          "bidirectional": true
+        },
+        "source_frame_indices": [
+          1,
+          2,
+          3
+        ],
+        "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "derived_bytes": 252,
+        "derived_sha256": "4d33884e83cf051d9a78beb51e5ff262c608f27e70757199bd2cb115d901b770",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:destination-port-22",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 22,
+          "protocol": "TCP"
+        },
+        "source_frame_indices": [
+          1,
+          3
+        ],
+        "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "derived_bytes": 176,
+        "derived_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:destination-port-80",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 80,
+          "protocol": "TCP"
+        },
+        "source_frame_indices": [
+          4,
+          6
+        ],
+        "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "derived_bytes": 176,
+        "derived_sha256": "24f54e876b8c5b2456a9150b1e2f8a89d6323cb96b73d483997c9adff5a29b1c",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "syn-positive-sensor.pcap:destination-port-443",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 443,
+          "protocol": "TCP"
+        },
+        "source_frame_indices": [
+          7
+        ],
+        "source_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+        "derived_bytes": 100,
+        "derived_sha256": "aa809abced837992bfcf89e031f9e4214a3efb9dd212d3137ec056e568a9522c",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "diagnostic-sensor.pcap:forward",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "ICMP"
+        },
+        "source_frame_indices": [
+          1,
+          3,
+          5
+        ],
+        "source_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+        "derived_bytes": 390,
+        "derived_sha256": "1282b09aafdba60e438c002cad27a0cdd54d44bda7aefe7b8087fed48ce6f428",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "diagnostic-sensor.pcap:reverse",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.30.20",
+          "dest_ip": "10.77.20.20",
+          "protocol": "ICMP"
+        },
+        "source_frame_indices": [
+          2,
+          4,
+          6
+        ],
+        "source_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+        "derived_bytes": 390,
+        "derived_sha256": "dfd772b2e7b1c8396dce5a1605fb7636b998658a6dcafa34c7cfc93823777074",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      },
+      {
+        "name": "diagnostic-sensor.pcap:bidirectional",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "ICMP",
+          "bidirectional": true
+        },
+        "source_frame_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "source_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+        "derived_bytes": 756,
+        "derived_sha256": "362da3da2d4d074ebc4f55ec39e76b915fc383f925f353567d44386f4db57107",
+        "header_and_original_record_bytes_reconstruction_equal": true,
+        "data_origin": "RUNTIME",
+        "timestamp_record_bytes_rewritten": false
+      }
+    ],
+    "no_match": [
+      {
+        "name": "syn-negative-sensor.pcap:missing-ip",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.254",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 22
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:protocol-no-match",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "protocol": "UDP"
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:destination-port-443",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "dest_port": 443,
+          "protocol": "TCP"
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "syn-negative-sensor.pcap:missing-port",
+        "input": {
+          "filename": "syn-negative-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45520,
+          "dest_port": 65534
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:missing-ip",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.254",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:protocol-no-match",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "protocol": "UDP"
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "syn-positive-sensor.pcap:missing-port",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 65534
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "diagnostic-sensor.pcap:missing-ip",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "src_ip": "10.77.20.254",
+          "dest_ip": "10.77.30.20",
+          "protocol": "ICMP"
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      },
+      {
+        "name": "diagnostic-sensor.pcap:protocol-no-match",
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "protocol": "UDP"
+        },
+        "status": 200,
+        "expected_source_frame_indices": [],
+        "no_fallback": true
+      }
+    ],
+    "request_boundary_cases": [
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "start_time": "2000-01-01T00:00:00Z",
+          "end_time": "2000-01-01T00:00:00Z"
+        },
+        "status": 422,
+        "original_capture_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "unexpected_filter": "x"
+        },
+        "status": 422,
+        "original_capture_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "dest_port": 22.0
+        },
+        "status": 422,
+        "original_capture_reads": 0
+      },
+      {
+        "input": {
+          "filename": "diagnostic-sensor.pcap",
+          "protocol": true
+        },
+        "status": 422,
+        "original_capture_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "bidirectional": 1
+        },
+        "status": 422,
+        "original_capture_reads": 0
+      },
+      {
+        "input": {
+          "dest_port": 22,
+          "port": 80
+        },
+        "status": 400,
+        "original_capture_reads": 0
+      },
+      {
+        "input": {
+          "protocol": "TCP",
+          "proto": "UDP"
+        },
+        "status": 400,
+        "original_capture_reads": 0
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "port": 65534,
+          "proto": "UDP"
+        },
+        "status": 200,
+        "no_match": true,
+        "aliases_retained": true
+      },
+      {
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "port": 22,
+          "proto": 6
+        },
+        "status": 200,
+        "aliases_retained": true,
+        "source_frame_indices": [
+          1,
+          3
+        ],
+        "download_status": 200,
+        "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e"
+      }
+    ],
+    "original_capture_count": 6,
+    "total_original_bytes": 2990,
+    "total_original_records": 32,
+    "derived_downloads": 14,
+    "no_match_count": 9,
+    "positive_alias_downloads": 1
+  },
+  "result": "PASS",
+  "scope": "LOCAL_RECONSTRUCTION_OF_REPORTED_ACTUAL_DOWNLOAD_BYTES_FROM_PREVIOUS_RUNTIME_CAPTURES",
+  "actual_route_execution": "Already performed once by Root; this publication performs no HTTP calls",
+  "no_new_packet_capture_or_replay": true
+}

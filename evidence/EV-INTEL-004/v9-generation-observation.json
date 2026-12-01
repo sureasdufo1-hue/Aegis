@@ -1,0 +1,132 @@
+{
+  "ordinal": 1,
+  "started_at_utc": "2026-11-27T01:22:11.845002+00:00",
+  "input_sha256": "914198ed0d8d4260a04c82334805b56367d7606b0e46a588bca59aff1051b4db",
+  "result": "PASS",
+  "scope": "ACTUAL_GENERATION_HOOK_ONLY_NOT_SEMANTIC_REVIEW",
+  "model_info": {
+    "provider": "ollama-local",
+    "model_name": "qwen2.5:7b-instruct-q4_K_M",
+    "model_executed": true,
+    "is_mock": false,
+    "model_identity_verified": true,
+    "runtime_identity": {
+      "activation_scope": "LOCKED_LOCAL_RUNTIME_AND_CACHE",
+      "server_version": "0.33.3",
+      "model_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "model_name": "qwen2.5:7b-instruct-q4_K_M",
+      "model_weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+      "server_pid": 26148,
+      "server_start_utc": "2026-11-27T01:20:18.9445675Z",
+      "executable_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+      "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "adr_id": "ADR-019",
+      "model_identity_verified": true,
+      "cache_launch_binding": "OWNED_SERVER_EXPLICIT_OLLAMA_MODELS",
+      "proof_sha256": "6176728a93808bef6d03c050a23e43dd26325005cf0dae46851df83c2b52b87c",
+      "observed_utc": "2026-11-27T01:25:52.223569+00:00",
+      "verification_observation": {
+        "checks_completed": [
+          "AUTHORITY",
+          "OWNED_SESSION",
+          "FILES_BEFORE",
+          "OWNER_BEFORE",
+          "HTTP_VERSION",
+          "HTTP_TAGS",
+          "OWNER_AFTER",
+          "OWNED_SESSION_AFTER",
+          "FILES_AFTER"
+        ],
+        "owner_method": "WIN32_TCP_PROCESS_BRACKET",
+        "automatic_retries": 0,
+        "files_checked": 18,
+        "owner_observations_completed": 2
+      }
+    },
+    "input_sha256": "914198ed0d8d4260a04c82334805b56367d7606b0e46a588bca59aff1051b4db",
+    "generation_mode": "SOURCE_FACT_SCOPE_SELECTION_AND_GENERATED_READ_ONLY_QUESTIONS",
+    "summary_mode": "SOURCE_FACT_SELECTION",
+    "reason_mode": "SOURCE_SCOPE_SELECTION",
+    "unknowns_mode": "SOURCE_SCOPE_SELECTION",
+    "questions_mode": "GENERATED_READ_ONLY_QUESTIONS",
+    "source_choices_sha256": "4dd4db86bcef39c57a02f11b0bc09f3299f3cb1d0cf34da357dfe3c45fac8324",
+    "selected_choice_ids": {
+      "summary": "S1",
+      "comparison_reason": "C2",
+      "evidence_reason": "E2",
+      "unknowns": [
+        "U3"
+      ]
+    },
+    "output_adapter": "STRUCTURAL_FIELD_PROJECTION_NO_TEXT_REWRITE",
+    "briefing_contract_version": "asset-investigation-briefing-ko-v9",
+    "coverage_contract": {
+      "source_units": [
+        "A1:PATCH_STATE_DOCUMENT=1",
+        "A2:OPENVEX_DOCUMENT=1"
+      ],
+      "result_rows": [
+        "A1:response_cases=1",
+        "A2:product_assessments=2"
+      ],
+      "missing_groups": [
+        "soc_cases",
+        "vulnerability_findings"
+      ]
+    },
+    "source_inventory": [
+      {
+        "reference_id": "A1",
+        "producer": "patch",
+        "reference_kind": "NATIVE_PATCH_CASE_SNAPSHOT",
+        "source_unit": "PATCH_STATE_DOCUMENT",
+        "source_units": 1,
+        "contents": [
+          {
+            "group": "response_cases",
+            "result_unit": "RESPONSE_CASE",
+            "provided_rows": 1,
+            "observed_fields": [
+              "case_id",
+              "installed_version",
+              "package",
+              "recorded_active_product_sha256",
+              "source_asset_id",
+              "vulnerability_ids"
+            ]
+          }
+        ]
+      },
+      {
+        "reference_id": "A2",
+        "producer": "patch",
+        "reference_kind": "OPENVEX_SNAPSHOT",
+        "source_unit": "OPENVEX_DOCUMENT",
+        "source_units": 1,
+        "contents": [
+          {
+            "group": "product_assessments",
+            "result_unit": "PRODUCT_STATEMENT",
+            "provided_rows": 2,
+            "observed_fields": [
+              "product_sha256",
+              "vulnerability_id"
+            ]
+          }
+        ]
+      }
+    ],
+    "grounding_validation": "SOURCE_UNITS_CITATIONS_PRESENT_ANCHORS_AND_NARROW_CONTRADICTIONS_ONLY",
+    "semantic_review_required": true,
+    "native_completion_received": true,
+    "post_request_identity_verified": true,
+    "generation_stage": "COMPLETE",
+    "raw_output_sha256": "b7685e7a3434f4fa96c120a096f5612c0a3e13c8277c5e02d8e2c58ae60dc4f6",
+    "tokens_used": 326,
+    "prompt_tokens": 861,
+    "latency_ms": 220402.68039994407,
+    "eval_duration_ms": 73182.8,
+    "fallback_used": false
+  },
+  "finished_at_utc": "2026-11-27T01:25:52.248138+00:00"
+}

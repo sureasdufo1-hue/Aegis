@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-031",
+  "result": "PASS",
+  "scope": "SERVICEIO02_TYPED_READONLY_ACQUISITION_ONLY",
+  "execution_provenance": "RUNTIME",
+  "input_data_provenance": "RUNTIME",
+  "source_pins": {
+    "exec_contract": {
+      "bytes": 10349,
+      "sha256": "1293adc8aeac9cea9c03f975bb660fcc9c52e02f04ebcc0887de2dcaaabf651e"
+    },
+    "fdio": {
+      "bytes": 25930,
+      "sha256": "20bf7396bbca0ca280d3b8d2fe4bab1f6fa8e2750a8e1e790cde60459b8629cc"
+    },
+    "service": {
+      "bytes": 53635,
+      "sha256": "6d98c98c5b8e19de3b739706433142e5edd2b2c29f4c84b4424e24bfcc63ea23"
+    },
+    "typed_service": {
+      "bytes": 8856,
+      "sha256": "5cee85f7677e010ff8cfbd1fd70da65fbfcf904861add2e5ef03d6f44f4bdb7c"
+    }
+  },
+  "pid": 48708,
+  "start_ticks": 5608092,
+  "uids": [
+    110,
+    110,
+    110,
+    110
+  ],
+  "unit_invocation_id": "d62898671885424dae49dac2a65842d6",
+  "unit_start_monotonic_us": "56080935307",
+  "typed_commands": {
+    "ExecStart": {
+      "argv": [
+        "/usr/bin/suricata",
+        "--af-packet",
+        "-c",
+        "/etc/suricata/suricata.yaml",
+        "--pidfile",
+        "/run/suricata.pid",
+        "--user",
+        "suricata",
+        "--group",
+        "suricata"
+      ],
+      "ignore_errors": false,
+      "path": "/usr/bin/suricata"
+    },
+    "ExecStop": {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "shutdown"
+      ],
+      "ignore_errors": false,
+      "path": "/usr/bin/suricatasc"
+    }
+  },
+  "sc": {
+    "failed": 0,
+    "ifaces": [
+      "ens38"
+    ],
+    "loaded": 52601,
+    "rule_files": 5,
+    "skipped": 0
+  },
+  "rule_files_scope": "YAML_CONFIGURED_PATH_COUNT_ONLY",
+  "readonly_commands": 40,
+  "typed_brackets": 2,
+  "state_unchanged": true,
+  "source12_verified": true,
+  "service_controls": 0,
+  "file_writes": 0,
+  "runtime_admission": "BLOCKED",
+  "global_gates": "BLOCKED"
+}

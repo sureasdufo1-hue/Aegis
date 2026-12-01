@@ -1,0 +1,110 @@
+{
+  "evidence_id": "EV-REPO-004",
+  "schema_version": 1,
+  "observed_at": "2026-11-23T23:18:09.221127+09:00",
+  "scope": "Reporting generator source, synthetic fixtures/fake renderers and existing Pages structure tests only",
+  "result": "PASS",
+  "runtime_result": "BLOCKED",
+  "tests": {
+    "total": 42,
+    "web": 10,
+    "portfolio": 20,
+    "illustration_policy": 8,
+    "pages_structure": 4,
+    "exit_code": 0
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/reporting-freeze.txt",
+      "sha256": "ea288062e4ddedc22ab2e497c6adc116f1e3e3f4d0dac447ec53ca4b2dc564bd",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/final-portfolio-tests/run-20261123T231451674433.json",
+      "sha256": "02412f73211bc9ed25455295a4f7f9bb0e3c7636aabbe3341634bafc1b3e7266",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/final-portfolio-tests/output-20261123T231451674433.txt",
+      "sha256": "c2a36889563ad3ee8490701abe49a6c36a250aa6c815a60e4408d6977221515c",
+      "local_only": true
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/build_docs_landing.py",
+      "sha256": "b943e87cc90c7c0a6f1c1b854f3a0128fbe1b57ac208c61ccc32d3dad9e2b442",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/builder.py",
+      "sha256": "b3cc56fb01476276b2165a88b569d0b501ad705ad73512fc3a64b97c3b92f484",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/data_appendices.py",
+      "sha256": "7b1931cc027ef17d0496b8f028966fe2b902d6b92f0978585f505d0881dda98c",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/data_questions.py",
+      "sha256": "a0319a0d5424d8884b58cda7f05b0282fad726833b0ceaba050ec620847f45b5",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/report_status.py",
+      "sha256": "02219f80279307fbee90429589ff9ed6e469f55d75bd4944b9efb48a9c68eefc",
+      "local_only": false
+    },
+    {
+      "path": "scripts/generate_final_master_portfolio_docx.py",
+      "sha256": "e2d13163e3ae28372d09d8a5ae96da6db8d40d90dc6dbab613878ebfa51da774",
+      "local_only": false
+    },
+    {
+      "path": "scripts/generate_all_report_evidence_images.py",
+      "sha256": "32bd22fa8a89572cfe2f3c0a22dec5f14eae14235695c5afc20a397659989c43",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_docs_runtime_claims.py",
+      "sha256": "8a24ecd038c9210f21de9115de877dbe6ad73844d63ba6ec35355cbdd32215f4",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_final_portfolio_reporting.py",
+      "sha256": "26f0faefa41c23feddae4286f04ed4ca884e1f98332e7e3115c23256483fc484",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_synthetic_illustration_provenance.py",
+      "sha256": "df1fd9afccba7782a5c808d6ec8a5c1099f3d7dc30a129b99f416d724fd5f814",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_github_pages.py",
+      "sha256": "73ea65d175b5aece400c689012e7a92f483f974efdb3bc894d2134ee3856232f",
+      "local_only": false
+    },
+    {
+      "path": "evidence/EV-REPO-004/metadata.md",
+      "sha256": "5889103efe04118c40acd48ee626c411b88914e80421d03b1c86df178b4675fa",
+      "local_only": false
+    }
+  ],
+  "actual_artifacts_rendered": false,
+  "site_published": false,
+  "downloads_copied": false,
+  "host_or_network_changes": [],
+  "limitations": [
+    "No visual QA of generated documents/images; no such artifacts produced",
+    "Existing static HTML/Word files were not regenerated",
+    "Offline declaration/hash review is not observed live SOC or release approval",
+    "Sensor SSH or actual PCAP/EVE path question remains pending; no guessed connection credentials"
+  ],
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  }
+}

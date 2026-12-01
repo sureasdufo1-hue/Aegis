@@ -1,0 +1,50 @@
+{
+  "data_provenance": "RUNTIME: actual captured traffic/native logs and selected readback; authored harmless marker is a test stimulus, not synthetic PCAP",
+  "execution_provenance": "Root performed bounded actual operations; publication/reviews are LOCAL_OFFLINE_ANALYSIS",
+  "platform": "VMware Workstation Pro ADR013; four approved roles/three zones/passive noL3 monitor retained",
+  "versions": {
+    "suricata": "8.0.6",
+    "snort": "3.12.2.0",
+    "libDAQ": "3.0.27",
+    "wazuh": "4.14.7",
+    "mitre": "19.2"
+  },
+  "version_scope": "Approved pins retained; this package does not assert fresh -V invocation for all components",
+  "primary": {
+    "pid": 25207,
+    "process_start_ticks": 3030481,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad",
+    "rule_path": "/etc/suricata/rules/9010-web-validation.rules",
+    "rule_sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "historical_native_configuration_evidence": "EV-SURI-009 is immutable/unloaded/private-T only; this package adds separately measured lifecycle/live observations",
+  "new_formal_HTTP_requests": 2,
+  "per_case_requests": 1,
+  "new_authentication_cases": 0,
+  "new_native_Snort_same_PCAP_acceptance": "NOT VERIFIED",
+  "browser_GUI": "NOT VERIFIED",
+  "whole_raw_EVE_Manager_ranges": "NOT VERIFIED; only selected originals published",
+  "kernel_Manager_exe_or_daemon_continuity": "NOT VERIFIED by this package; container/source checkpoint identity is separately observed",
+  "event_original_requirement": "BLOCKED; separate raw EVE bytes and Decimal identity do not satisfy required event.original mapping/storage",
+  "strict_raw_UTF8_equality": "FAIL",
+  "master_registry": "Unchanged: nine scoped minimum PASS and five BLOCKED; collector global_gates BLOCKED is not a rewrite of all14 statuses",
+  "new_guest_API_capture_native_or_service_actions_by_publisher": 0
+}

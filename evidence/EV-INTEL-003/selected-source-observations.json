@@ -1,0 +1,283 @@
+{
+  "observed_at_utc": "2026-11-26T23:05:13.426788+00:00",
+  "scope": "PINNED_RETAINED_READ_ONLY_PROJECTIONS_NOT_CURRENT_DEPLOYMENT",
+  "all_sources": {
+    "schema_version": 1,
+    "scope": "REGISTERED_LOCAL_READ_ONLY_ASSETS",
+    "origin_filter": "all",
+    "assets": [
+      {
+        "id": "assessment-debian-1ec96d5f",
+        "label": "Debian 점검 자산 · DEBIAN-1ec96d5f",
+        "kind": "ASSESSMENT_TARGET",
+        "origin": "NOT_VERIFIED",
+        "counts": {
+          "soc_cases": 0,
+          "vulnerability_findings": 332,
+          "response_cases": 0,
+          "product_assessments": 0,
+          "references": 1
+        },
+        "source_status": [
+          {
+            "producer": "assessment",
+            "source_asset_id": "DEBIAN-1ec96d5f",
+            "status": "AVAILABLE",
+            "origin": "NOT_VERIFIED",
+            "reason": "PINNED_SOURCE_READ",
+            "observation_counts": {
+              "debian_inventory": 105
+            },
+            "run_id": "AUTO-9abb119babac4483"
+          }
+        ]
+      },
+      {
+        "id": "patch-demo-web",
+        "label": "demo-web · 격리 패치 대상",
+        "kind": "CONTAINER_TARGET",
+        "origin": "HISTORICAL_MEASURED",
+        "counts": {
+          "soc_cases": 0,
+          "vulnerability_findings": 0,
+          "response_cases": 1,
+          "product_assessments": 2,
+          "references": 2
+        },
+        "source_status": [
+          {
+            "producer": "patch",
+            "source_asset_id": "87c6f1b8-cdb2-4828-b7ff-1d2e0d352213",
+            "status": "AVAILABLE",
+            "origin": "HISTORICAL_MEASURED",
+            "reason": "PINNED_SOURCE_READ"
+          }
+        ]
+      },
+      {
+        "id": "soc-victim",
+        "label": "soc-victim · 보존 탐지 자산",
+        "kind": "VM",
+        "origin": "HISTORICAL_MEASURED",
+        "counts": {
+          "soc_cases": 4,
+          "vulnerability_findings": 0,
+          "response_cases": 0,
+          "product_assessments": 0,
+          "references": 4
+        },
+        "source_status": [
+          {
+            "producer": "soc",
+            "source_asset_id": "10.77.30.20",
+            "status": "AVAILABLE",
+            "origin": "HISTORICAL_MEASURED",
+            "reason": "PINNED_SOURCE_READ"
+          }
+        ]
+      }
+    ],
+    "origin": "MIXED",
+    "counts": {
+      "assets": 3,
+      "soc_cases": 4,
+      "vulnerability_findings": 332,
+      "response_cases": 1,
+      "product_assessments": 2,
+      "references": 7
+    },
+    "source_status": [
+      {
+        "producer": "assessment",
+        "source_asset_id": "DEBIAN-1ec96d5f",
+        "status": "AVAILABLE",
+        "origin": "NOT_VERIFIED",
+        "reason": "PINNED_SOURCE_READ",
+        "observation_counts": {
+          "debian_inventory": 105
+        },
+        "run_id": "AUTO-9abb119babac4483"
+      },
+      {
+        "producer": "patch",
+        "source_asset_id": "87c6f1b8-cdb2-4828-b7ff-1d2e0d352213",
+        "status": "AVAILABLE",
+        "origin": "HISTORICAL_MEASURED",
+        "reason": "PINNED_SOURCE_READ"
+      },
+      {
+        "producer": "soc",
+        "source_asset_id": "10.77.30.20",
+        "status": "AVAILABLE",
+        "origin": "HISTORICAL_MEASURED",
+        "reason": "PINNED_SOURCE_READ"
+      }
+    ],
+    "actions_created": 0,
+    "approval_requests": [],
+    "model_executed": false
+  },
+  "measured": {
+    "schema_version": 1,
+    "scope": "REGISTERED_LOCAL_READ_ONLY_ASSETS",
+    "origin_filter": "measured",
+    "assets": [
+      {
+        "id": "assessment-debian-1ec96d5f",
+        "label": "Debian 점검 자산 · DEBIAN-1ec96d5f",
+        "kind": "ASSESSMENT_TARGET",
+        "origin": "NOT_VERIFIED",
+        "counts": {
+          "soc_cases": 0,
+          "vulnerability_findings": 0,
+          "response_cases": 0,
+          "product_assessments": 0,
+          "references": 0
+        },
+        "source_status": [
+          {
+            "producer": "assessment",
+            "source_asset_id": "DEBIAN-1ec96d5f",
+            "status": "FILTERED",
+            "origin": "NOT_VERIFIED",
+            "reason": "ORIGIN_FILTERED"
+          }
+        ]
+      },
+      {
+        "id": "patch-demo-web",
+        "label": "demo-web · 격리 패치 대상",
+        "kind": "CONTAINER_TARGET",
+        "origin": "HISTORICAL_MEASURED",
+        "counts": {
+          "soc_cases": 0,
+          "vulnerability_findings": 0,
+          "response_cases": 1,
+          "product_assessments": 2,
+          "references": 2
+        },
+        "source_status": [
+          {
+            "producer": "patch",
+            "source_asset_id": "87c6f1b8-cdb2-4828-b7ff-1d2e0d352213",
+            "status": "AVAILABLE",
+            "origin": "HISTORICAL_MEASURED",
+            "reason": "PINNED_SOURCE_READ"
+          }
+        ]
+      },
+      {
+        "id": "soc-victim",
+        "label": "soc-victim · 보존 탐지 자산",
+        "kind": "VM",
+        "origin": "HISTORICAL_MEASURED",
+        "counts": {
+          "soc_cases": 4,
+          "vulnerability_findings": 0,
+          "response_cases": 0,
+          "product_assessments": 0,
+          "references": 4
+        },
+        "source_status": [
+          {
+            "producer": "soc",
+            "source_asset_id": "10.77.30.20",
+            "status": "AVAILABLE",
+            "origin": "HISTORICAL_MEASURED",
+            "reason": "PINNED_SOURCE_READ"
+          }
+        ]
+      }
+    ],
+    "origin": "HISTORICAL_MEASURED",
+    "counts": {
+      "assets": 3,
+      "soc_cases": 4,
+      "vulnerability_findings": 0,
+      "response_cases": 1,
+      "product_assessments": 2,
+      "references": 6
+    },
+    "source_status": [
+      {
+        "producer": "assessment",
+        "source_asset_id": "DEBIAN-1ec96d5f",
+        "status": "FILTERED",
+        "origin": "NOT_VERIFIED",
+        "reason": "ORIGIN_FILTERED"
+      },
+      {
+        "producer": "patch",
+        "source_asset_id": "87c6f1b8-cdb2-4828-b7ff-1d2e0d352213",
+        "status": "AVAILABLE",
+        "origin": "HISTORICAL_MEASURED",
+        "reason": "PINNED_SOURCE_READ"
+      },
+      {
+        "producer": "soc",
+        "source_asset_id": "10.77.30.20",
+        "status": "AVAILABLE",
+        "origin": "HISTORICAL_MEASURED",
+        "reason": "PINNED_SOURCE_READ"
+      }
+    ],
+    "actions_created": 0,
+    "approval_requests": [],
+    "model_executed": false
+  },
+  "patch_source_authority": {
+    "asset": {
+      "id": "patch-demo-web",
+      "label": "demo-web · 격리 패치 대상",
+      "kind": "CONTAINER_TARGET",
+      "registration_basis": "보존 patch state의 정확한 targetEngineId; SOC Victim과 별도 등록"
+    },
+    "context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "response_cases": [
+      {
+        "case_id": "GHSA-xvch-5gv4-984h",
+        "source_asset_id": "87c6f1b8-cdb2-4828-b7ff-1d2e0d352213",
+        "vulnerability_ids": [
+          "GHSA-xvch-5gv4-984h",
+          "CVE-2021-44906"
+        ],
+        "package": "minimist",
+        "installed_version": "1.2.6",
+        "matched_versions": [],
+        "recorded_active_product_sha256": "72a8f5824b722a534a44e45dbff1afaa2bc986ab5ef2da6e841f1d918da6ddc6",
+        "response_phase": "resolved",
+        "vulnerability_verdict": "unaffected",
+        "approval_status": "CONSUMED_RECORD_NOT_REUSABLE",
+        "origin": "HISTORICAL_MEASURED",
+        "reference_ids": [
+          "asset-ref-bd1608ee06e92753c6a19991"
+        ]
+      }
+    ],
+    "product_assessments": [
+      {
+        "vulnerability_id": "CVE-2021-44906",
+        "product_sha256": "72a8f5824b722a534a44e45dbff1afaa2bc986ab5ef2da6e841f1d918da6ddc6",
+        "vulnerability_verdict": "fixed",
+        "origin": "HISTORICAL_MEASURED",
+        "reference_ids": [
+          "asset-ref-e9bb44cb9b7b9b59d3c83b16"
+        ]
+      },
+      {
+        "vulnerability_id": "CVE-2021-44906",
+        "product_sha256": "79ad91fb1e87b8dd5112ced26726a507d8c868ad3293aca4c519861e4adba22d",
+        "vulnerability_verdict": "affected",
+        "origin": "HISTORICAL_MEASURED",
+        "reference_ids": [
+          "asset-ref-e9bb44cb9b7b9b59d3c83b16"
+        ]
+      }
+    ]
+  },
+  "actions_created": 0,
+  "approval_requests": [],
+  "source_writes": 0,
+  "live_source_refresh": false,
+  "cross_project_same_asset_claim": false
+}

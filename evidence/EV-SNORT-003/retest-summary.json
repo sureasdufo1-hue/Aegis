@@ -1,0 +1,75 @@
+{
+  "result": "PASS",
+  "scope": "NATIVE_SENSOR_BASELINE_NEGATIVE_AND_TWO_FRESH_RETEST_PCAPS_ONLY",
+  "data_provenance": "RUNTIME",
+  "native_version": "3.12.2.0",
+  "native_libdaq": "3.0.27",
+  "run_id": "recon-snort-20261124-02",
+  "source": {
+    "path": "runtime/suricata-integration-2026-11-24/recon-snort-native-retest-01.json",
+    "sha256": "bd456ba940ca2932d6a1c4a96f8a6869e17e9c5f8ac745b6a23350e1b540512d",
+    "stdout_sha256": "94e75c3caa14629dbae91879db35e10a684658fe8c4a8938541baf9a30f3af1a"
+  },
+  "case_plan_sha256": "4e84c70bdc7286fdff9db550c3102be2cf17379dccc232369ef1db50627119e7",
+  "cases": [
+    {
+      "case": "syn-negative",
+      "published_sensor_pcap": "../EV-PCAP-003/syn-negative-sensor.pcap",
+      "pcap_sha256": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+      "records": 6,
+      "alert_count": 0,
+      "matched_original_frames": [],
+      "original_guest_alert_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "syn-positive",
+      "published_sensor_pcap": "../EV-PCAP-003/syn-retest-sensor.pcap",
+      "pcap_sha256": "090dcebf9311a14666527e6ec6f4208ca5163e92a63f129c3d5f6e37d6eff9a9",
+      "records": 8,
+      "alert_count": 1,
+      "matched_original_frames": [
+        {
+          "pkt_num": 7,
+          "frame_sha256": "2ea8a3351b3efa2a65293b606fe41187589b28ed26dbd85a195eeb0e6a39a872",
+          "seconds": 1795517722,
+          "pcap_subsecond": 894154,
+          "pcap_ticks": 1000000
+        }
+      ],
+      "original_guest_alert_file_sha256": "9a62d695cb734db6679b75440812654127206234ae7d48520c369e460ec1c689"
+    },
+    {
+      "case": "diagnostic",
+      "published_sensor_pcap": "../EV-PCAP-003/diagnostic-retest-sensor.pcap",
+      "pcap_sha256": "f5a2eb9341fbc190adfce8c472ccb05f6da9457c66482473752921127fb6b1cd",
+      "records": 6,
+      "alert_count": 3,
+      "matched_original_frames": [
+        {
+          "pkt_num": 1,
+          "frame_sha256": "399ba898bf8a0bfc346a9156866c8bdc3c749fc62249a0c75fcf4868c36412a5",
+          "seconds": 1795517809,
+          "pcap_subsecond": 396087,
+          "pcap_ticks": 1000000
+        },
+        {
+          "pkt_num": 3,
+          "frame_sha256": "250d85450845d13360bd3e6aee688877c2ed830dcf12c3f4ae2d9dc110cd4fc5",
+          "seconds": 1795517810,
+          "pcap_subsecond": 396682,
+          "pcap_ticks": 1000000
+        },
+        {
+          "pkt_num": 5,
+          "frame_sha256": "8684299bb1dae3036cd4558e2c09bcf3bf63071c7ffdb0133df80a9bd86675a3",
+          "seconds": 1795517811,
+          "pcap_subsecond": 397923,
+          "pcap_ticks": 1000000
+        }
+      ],
+      "original_guest_alert_file_sha256": "65a3d72dafc5dc34a52d3f760c63d03d5b4489d64a9e359bd8f08f86b3f07a38"
+    }
+  ],
+  "rule_general_equivalence": "NOT VERIFIED",
+  "global_gates": "BLOCKED"
+}

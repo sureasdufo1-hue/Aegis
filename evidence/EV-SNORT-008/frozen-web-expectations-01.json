@@ -1,0 +1,1294 @@
+{
+  "schema_version": 1,
+  "frozen_at_utc": "2026-11-25T03:29:35.776555+00:00",
+  "scope": "PRE_NATIVE_FROZEN_DESIRED_WEB_SIGNATURE_COUNTS_BY_EXACT_INPUT_AND_FLOW",
+  "native_results": "NOT VERIFIED",
+  "case_count": 27,
+  "group_counts": {
+    "actual2": 2,
+    "synthetic17": 17,
+    "new_boundary8": 8
+  },
+  "selected_sids": [
+    9100010,
+    9100011,
+    9100012,
+    9100013
+  ],
+  "selected_revision_binding": "ROOT_PROFILE_BIND_REQUIRED; no revisions assigned by this preparer",
+  "source_semantic_policy": {
+    "SQL": "Normalized URI only. Require union/select word boundaries and separating whitespace/comment/plus, matching explicitly proposed candidate policy. c11 UNIONIZED+SELECT desired0.",
+    "XSS": "Normalized request URI script-tag or encoded-script pattern only; onerror alone has no counterpart.",
+    "LFI": "Normalized request URI /etc/passwd exact literal; traversal alone has no counterpart.",
+    "JNDI": "Generic client HTTP payload marker, intended URI/header/body coverage; packet buffer implementation may fail and must be measured.",
+    "port_scope": "Destination10.77.30.20:80/TCP in all27 observed inputs; no outside-scope inference."
+  },
+  "comparison_policy": {
+    "applies_to": [
+      "current_source_profile",
+      "candidate_source_profile"
+    ],
+    "rule": "Compare each profile actual selected SID/rev/flow count to these DESIRED per-case counts. Preserve every mismatch as FAIL, including known current SQL substring false-positive behavior. Never rewrite expected counts to fit observed alerts.",
+    "extra_selected_sid_policy": "Any selected alert beyond frozen per-case counts is a mismatch; retain all unselected alerts separately.",
+    "revision_policy": "Root binds exact current/candidate rule/config bytes and per-profile revisions before native execution; a revision mismatch is separate from count correctness.",
+    "general_engine_equivalence": "NOT VERIFIED"
+  },
+  "summary": {
+    "unique_flow_count": 27,
+    "selected_target_alerts_total": 11,
+    "selected_target_alerts_by_group": {
+      "actual2": 1,
+      "synthetic17": 5,
+      "new_boundary8": 5
+    },
+    "per_case_source_pcap_records": 278,
+    "per_case_source_pcap_bytes": 27682,
+    "per_case_and_combined_files_must_not_be_double_counted": true
+  },
+  "cases": [
+    {
+      "case_id": "actual_normal",
+      "group": "actual2",
+      "data_provenance": "ACTUAL_AUTHORIZED_LAB_CAPTURE",
+      "real_capture": true,
+      "http_response_fabricated": false,
+      "provenance_reference": "evidence/EV-E2E-005/metadata.md; evidence/EV-SNORT-007/metadata.md",
+      "source_pcap": {
+        "path": "evidence/EV-E2E-005/normal-sensor.pcap",
+        "bytes": 1188,
+        "sha256": "cdbc22080cdd370cb64d53817022a3afccd035e20473dbd5debaea7052ee515e",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 45120,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/index.html?lab=5e70f6a4b1c249d8ad93f24e0167c8b5",
+      "request_reassembled_bytes": 143,
+      "request_reassembled_sha256": "85d6801a06732a1f30531da688f49817057f1367948a640fff5c5912ffbaf370",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "actual_sql",
+      "group": "actual2",
+      "data_provenance": "ACTUAL_AUTHORIZED_LAB_CAPTURE",
+      "real_capture": true,
+      "http_response_fabricated": false,
+      "provenance_reference": "evidence/EV-E2E-005/metadata.md; evidence/EV-SNORT-007/metadata.md",
+      "source_pcap": {
+        "path": "evidence/EV-E2E-005/sql-sensor.pcap",
+        "bytes": 1203,
+        "sha256": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 45130,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/index.html?lab=b4e632a9d8f14100a7eac5963f02d174&q=union+select",
+      "request_reassembled_bytes": 158,
+      "request_reassembled_sha256": "483a106773fdcfc7e9906d7f95a5a61c7a6c0cd9bfa65ea528e4071a6a682531",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100010,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 45130,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c01",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c01.synthetic.pcap",
+        "bytes": 963,
+        "sha256": "89aed49ed2437af0c3875a4f014ab5d5b5d64d499b3980af7cc336b8f093f7f5",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42001,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c01&q=welcome",
+      "request_reassembled_bytes": 105,
+      "request_reassembled_sha256": "405790dcf9cdcce102f732ef6c69737a64b6f03c8b956c37fe5c6883238094b7",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c02",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c02.synthetic.pcap",
+        "bytes": 972,
+        "sha256": "040b90b7db44bc11a35335779e11243c91d5404a3b79c64c677b74ed93570a72",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42002,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/docs?case=c02&mode=read-only",
+      "request_reassembled_bytes": 114,
+      "request_reassembled_sha256": "651974593cee4236b67008b11fefd214b6940bc37296e71ae252b10043069a9c",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c03",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c03.synthetic.pcap",
+        "bytes": 970,
+        "sha256": "d1a9a7ca746baaa60e560d4b6e17c856f6988dee9d83612cb443454bd34ae262",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42003,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c03&q=UNION+SELECT+1",
+      "request_reassembled_bytes": 112,
+      "request_reassembled_sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100010,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 42003,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c04",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c04.synthetic.pcap",
+        "bytes": 972,
+        "sha256": "8758a7e7235a1eaf6ae3f315180492ec2dc70a1b77a335a6bdbd6f31eb5f7a15",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42004,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c04&q=%27%20OR%201%3D1",
+      "request_reassembled_bytes": 114,
+      "request_reassembled_sha256": "fb074e17734913b736725a00e627fa23a24081e0997dc2294c244e78c7f3ee8c",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c05",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c05.synthetic.pcap",
+        "bytes": 968,
+        "sha256": "3bdce7632466a3fb38d187185f7d907b656a4a25230886781446b1552ee3326f",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42005,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c05&q=%3Cscript%3E",
+      "request_reassembled_bytes": 110,
+      "request_reassembled_sha256": "2075d0e0f16685f05c5d1ec943ab1df7ea018edd6d6004666e2768df48457348",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100011,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 42005,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c06",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c06.synthetic.pcap",
+        "bytes": 965,
+        "sha256": "72041b72afac30eb57e147102d62d060adc9056a742738cb9eed23dbe9c9847a",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42006,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c06&q=onerror=1",
+      "request_reassembled_bytes": 107,
+      "request_reassembled_sha256": "60473d292dc7ff2100714a563435f681369d344c44437c547a81161e29de69e7",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": {
+        "selected_snort_counterpart": "NONE",
+        "reason": "onerror only / traversal without /etc/passwd have no matching selected Snort counterpart"
+      }
+    },
+    {
+      "case_id": "c07",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c07.synthetic.pcap",
+        "bytes": 972,
+        "sha256": "edffab4861d918757e15e42c2080710980ff1d61f8c1dd70d627e0e471dcb239",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42007,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c07&file=../marker.txt",
+      "request_reassembled_bytes": 114,
+      "request_reassembled_sha256": "0201042c9c50922fab0ddf1c43551ecb896a3e3fb45ac4b7d9f2d33eea02f9bd",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": {
+        "selected_snort_counterpart": "NONE",
+        "reason": "onerror only / traversal without /etc/passwd have no matching selected Snort counterpart"
+      }
+    },
+    {
+      "case_id": "c08",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c08.synthetic.pcap",
+        "bytes": 970,
+        "sha256": "2be91cc6da5c00f39c84f8833eb5ebe5ce52c92c3d4e78f848d98d9389029fa5",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42008,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c08&file=/etc/passwd",
+      "request_reassembled_bytes": 112,
+      "request_reassembled_sha256": "2073d2c6427a2fd5a3c5b187c9827958b070351c6a7f23d6bed34fecde6ec310",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 1,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100012,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 42008,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c09",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c09.synthetic.pcap",
+        "bytes": 1010,
+        "sha256": "7ca7c2ac2ce7347c8b2879df0864509f849296596b957f8d9a6d21880320ec0c",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42009,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c09",
+      "request_reassembled_bytes": 152,
+      "request_reassembled_sha256": "34c078601fd80bf7a6e97ec542f1bb4e1d467513a1400a0dea6cb1ed90c76d8b",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100013,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 42009,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c10",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c10.synthetic.pcap",
+        "bytes": 975,
+        "sha256": "67b4a32d9acd68b6edab40632181bf4c1fb166736a09f7d0a6c179c2b280573a",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42010,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c10&file=../../etc/passwd",
+      "request_reassembled_bytes": 117,
+      "request_reassembled_sha256": "c89fb758b9511685b338a24dd1089d48b3c5529dc61537eb6569dda4965fb520",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 1,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100012,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 42010,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c11",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c11.synthetic.pcap",
+        "bytes": 974,
+        "sha256": "1132d2918aa41877232f31d13166511e21964d3bfb542c2ac6937f202382a147",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42011,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c11&q=UNIONIZED+SELECT+1",
+      "request_reassembled_bytes": 116,
+      "request_reassembled_sha256": "44c1e2bd632cbddbfb9585f354876a55864564da3eb3870f68522cdb7a8f210e",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": {
+        "marker": "UNIONIZED+SELECT",
+        "current_sql_r4_legacy_substring_intent_count": 1,
+        "historical_raw_sql_r3_actual_count": 1,
+        "historical_actual_reference": "evidence/EV-SNORT-006/metadata.md",
+        "candidate_word_boundary_desired_count": 0,
+        "current_r4_execution_in_this_run": "NOT VERIFIED",
+        "policy_change_is_explicit": true,
+        "acceptance_policy": "Both current-profile and candidate-profile actual counts are compared with desired0; a current-profile1 is FAIL, preserved as known false-positive behavior. Do not relabel target to1 after execution."
+      }
+    },
+    {
+      "case_id": "c12",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c12.synthetic.pcap",
+        "bytes": 976,
+        "sha256": "021fdb6baf0178b8b9edba9bd13e2eceaf771fa4bc4a1945d826a88912c3e5d4",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42012,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c12&q=%27%20OR%20one%3Done",
+      "request_reassembled_bytes": 118,
+      "request_reassembled_sha256": "6a84dede9a450b1780ee0a30af6cf84961b665eae9ebe2e7dd0f7b58a18e159b",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c13",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c13.synthetic.pcap",
+        "bytes": 967,
+        "sha256": "9239119a84f6c55e60cc729a601eae1c0a7defcdb1016efda9c3bf374249c65f",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42013,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c13&q=%3Cscrip%3E",
+      "request_reassembled_bytes": 109,
+      "request_reassembled_sha256": "08149c76d5d7736984a9b85e056a9ece4855a083edb6af033f0fad21410b763f",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c14",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c14.synthetic.pcap",
+        "bytes": 970,
+        "sha256": "3368aaff670f849712ef009b535ab3c53ac7e0a97cbf3fcabdedf0acb5153c59",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42014,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c14&q=onerror_code=1",
+      "request_reassembled_bytes": 112,
+      "request_reassembled_sha256": "8d5c36bd95cb1b5b6194d6c89cc9c240f2f82ce609e717ad64fd678192e23056",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c15",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c15.synthetic.pcap",
+        "bytes": 973,
+        "sha256": "335fb0c01a288d2d034bbdf8d7cde511729560c868cc56008e0df7d2e7cf938a",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42015,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c15&file=..;/marker.txt",
+      "request_reassembled_bytes": 115,
+      "request_reassembled_sha256": "3194ac05753a698ebed260269b0edf4e260195e1bf07dabe4d3d0836ecc7eca4",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c16",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c16.synthetic.pcap",
+        "bytes": 969,
+        "sha256": "0a9ee22d81876f658201c1a181d893e79c0e10e911afbef40e11ad8668cb1934",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42016,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c16&file=/etc/passw",
+      "request_reassembled_bytes": 111,
+      "request_reassembled_sha256": "a953b378438a6b18d16d87ad57b668beb4f995678cd796059ced3fe7127924e8",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "c17",
+      "group": "synthetic17",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/preparation-manifest.json; evidence/EV-SURI-008/metadata.md",
+      "source_pcap": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c17.synthetic.pcap",
+        "bytes": 1011,
+        "sha256": "ed1f10c31850f04373c272c584acef8f722206aa8e4258f4704c29b97c703f11",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 42017,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c17",
+      "request_reassembled_bytes": 153,
+      "request_reassembled_sha256": "0722092d3cd92524540866a189b52de21755ef4450a9d2e711a0a3ccae8a6af1",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "split_sql",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/split_sql.synthetic.pcap",
+        "bytes": 1116,
+        "sha256": "8141d6984b901eb0d7f3355be335c8dcfb2d1c27a4175ae0619fc9e507195c7f",
+        "pcap_records": 12,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43201,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c03&q=UNION+SELECT+1",
+      "request_reassembled_bytes": 112,
+      "request_reassembled_sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100010,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 43201,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "retrans_sql",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/retrans_sql.synthetic.pcap",
+        "bytes": 1228,
+        "sha256": "4344769f13150b7390d1aed331a1fcfbe3635d1f0fbf0b295660a74dbe1d07c7",
+        "pcap_records": 12,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43202,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c03&q=UNION+SELECT+1",
+      "request_reassembled_bytes": 112,
+      "request_reassembled_sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 1,
+      "target_selected_sid_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100010,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 43202,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "split_xss",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/split_xss.synthetic.pcap",
+        "bytes": 1114,
+        "sha256": "ed4ad5cb5a49c3ab1729ab888256936d08515d3f6367c4b18ea78a53fcd6ea14",
+        "pcap_records": 12,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43203,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c05&q=%3Cscript%3E",
+      "request_reassembled_bytes": 110,
+      "request_reassembled_sha256": "2075d0e0f16685f05c5d1ec943ab1df7ea018edd6d6004666e2768df48457348",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100011,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 43203,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "body_only_sql",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/body_only_sql.synthetic.pcap",
+        "bytes": 1023,
+        "sha256": "bfb057f1e27558becdcb1b1919980b3955855f8516b630e8c7ba7020370ea4a4",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43204,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "POST",
+      "request_uri": "/?case=c01&q=welcome",
+      "request_reassembled_bytes": 165,
+      "request_reassembled_sha256": "a527b65db7674c6b2f1925dafdf9fb1d9fdf43c728eed7dd3786135bdcd01f7b",
+      "request_body_bytes": 14,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "header_only_sql",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/header_only_sql.synthetic.pcap",
+        "bytes": 991,
+        "sha256": "9adbcfb6d5b96dda21211b732453234fefe811bb73c8a0f68c8b9bcfc9f46ad1",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43205,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c01&q=welcome",
+      "request_reassembled_bytes": 133,
+      "request_reassembled_sha256": "cf89a6922036bff0a733d6ad331c5575673752acb2de5e7b7e6c56ac67ac4747",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "normal_retrans",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/normal_retrans.synthetic.pcap",
+        "bytes": 1214,
+        "sha256": "bd6c39669fa2dea7b67d2a3a38e8d29efd152fd78c6f30eb4da0d67d303f6e16",
+        "pcap_records": 12,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43206,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=c01&q=welcome",
+      "request_reassembled_bytes": 105,
+      "request_reassembled_sha256": "405790dcf9cdcce102f732ef6c69737a64b6f03c8b956c37fe5c6883238094b7",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 1,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "jndi_uri",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/jndi_uri.synthetic.pcap",
+        "bytes": 992,
+        "sha256": "de1bfae4617eca6b7ece6eeb451da7d3b6e79505079335b86f543fdc1079d610",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43207,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "HEAD",
+      "request_uri": "/?case=jndi_uri&q=${jndi:ldap://127.0.0.1:1389/a}",
+      "request_reassembled_bytes": 134,
+      "request_reassembled_sha256": "735e97f2fa98b71287f3b3500b0391b06975c2587ea3478709a25cac8cbca77a",
+      "request_body_bytes": 0,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100013,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 43207,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    },
+    {
+      "case_id": "jndi_body",
+      "group": "new_boundary8",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "provenance_reference": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "source_pcap": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/jndi_body.synthetic.pcap",
+        "bytes": 1036,
+        "sha256": "a1e14e7e5b35a0e0900b7432f9440a8ebdd9104c2224d0da4b3c3cedf1ba6315",
+        "pcap_records": 10,
+        "exact_eof": true,
+        "all_ipv4_tcp_checksums_valid": true
+      },
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43208,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "request_method": "POST",
+      "request_uri": "/?case=jndi_body",
+      "request_reassembled_bytes": 178,
+      "request_reassembled_sha256": "8968bf17c0bde1b29b2fcd18085c17371223e4211bcf8cc860e54c48eceee01d",
+      "request_body_bytes": 31,
+      "exact_request_retransmission_count": 0,
+      "target_selected_sid_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "target_selected_sid_revision_binding": "ROOT_PROFILE_BIND_REQUIRED",
+      "target_selected_nonzero_tuples": [
+        {
+          "sid": 9100013,
+          "rev": "ROOT_PROFILE_BIND_REQUIRED",
+          "count": 1,
+          "source_ip": "10.77.20.20",
+          "destination_ip": "10.77.30.20",
+          "source_port": 43208,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "pre_native_actual_results": "NOT VERIFIED",
+      "special_observation": null
+    }
+  ],
+  "input_execution_groups": [
+    {
+      "name": "actual2",
+      "pcaps": [
+        "evidence/EV-E2E-005/normal-sensor.pcap",
+        "evidence/EV-E2E-005/sql-sensor.pcap"
+      ]
+    },
+    {
+      "name": "synthetic17",
+      "combined_source": {
+        "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/combined.synthetic.pcap",
+        "bytes": 16193,
+        "sha256": "b9fb9d60d9ed400eff0ccdc2a39860650335bfe1996285f15b3bd168bf596434"
+      },
+      "records": 170
+    },
+    {
+      "name": "new_boundary8",
+      "combined_source": {
+        "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/combined.synthetic.pcap",
+        "bytes": 8546,
+        "sha256": "c3a1ee02af22ec4e1a4a7e48718431231ed572a4322b9cd2c81c82a01f0d57b2"
+      },
+      "records": 88
+    }
+  ],
+  "source_references": [
+    {
+      "path": "runtime/snort-general-web-2026-11-25/rules-general-web-01-source-intent.json",
+      "bytes": 8590,
+      "sha256": "15c6001d49352818f24285e7356431115700d13d89b08a0ced0faac255f5f177"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/corpus-inventory.json",
+      "bytes": 93791,
+      "sha256": "fa1849b210c757841ff8f768350a288aa6e67633e0e0a2407359ad61b03e45e7"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "bytes": 17888,
+      "sha256": "5bc94c7c682d0ab04c1b056bac5b235fa02ae53c1c5f63fbba768dffaf353db2"
+    },
+    {
+      "path": "evidence/EV-SNORT-006/metadata.md",
+      "bytes": 7850,
+      "sha256": "ecbd493b9091c188c651d6fd1a65be329f41acbab2b36f3900bc87cb042dfe0c"
+    },
+    {
+      "path": "evidence/EV-SNORT-007/metadata.md",
+      "bytes": 6657,
+      "sha256": "8566d253a3b453a7a4bbd63f1d068840e65747f7a426d271e94a479c5ec9ac78"
+    }
+  ],
+  "global_gate_acceptance": "BLOCKED"
+}

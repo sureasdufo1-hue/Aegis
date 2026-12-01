@@ -1,0 +1,128 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_READONLY_SV_RESOURCE_WEB_SSH_CONFIGURATION_MANAGER_METADATA_AND_OWNED_TUNNEL_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "helper_files_are_exact_original_stdout_UTF8_not_host_outer_reports": true,
+  "manager_identity_transport": {
+    "before": {
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "name": "/soc-wazuh-manager",
+      "image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "running": true,
+      "status": "running",
+      "paused": false,
+      "restarting": false,
+      "dead": false,
+      "pid": 42576,
+      "started_at": "2026-11-24T13:00:45.643727214Z",
+      "ports": {
+        "1514/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1514"
+          }
+        ],
+        "1515/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1515"
+          }
+        ],
+        "55000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55000"
+          }
+        ]
+      }
+    },
+    "after_equal": true
+  },
+  "distinct_observation_times_utc": {
+    "manager": "2026-11-24T16:42:13.133054+00:00",
+    "sensor": "2026-11-24T16:48:16.267569+00:00",
+    "victim": "2026-11-24T16:48:35.572036+00:00",
+    "tunnel_start": "2026-11-24T16:47:14.8434412+00:00",
+    "tunnel_cleanup": "2026-11-24T16:49:18.3480555+00:00"
+  },
+  "memory_snapshot_summary": {
+    "mem_total_bytes": 4055896064,
+    "mem_available_min_bytes": 2358931456,
+    "mem_available_max_bytes": 2358964224,
+    "swap_total_bytes": 0,
+    "rss_bytes": 546648064,
+    "pss_bytes": 540642304,
+    "vm_size_bytes": 1067364352,
+    "cgroup_memory_current_bytes": 591368192,
+    "cgroup_memory_max": "max",
+    "current_unit_memory_events": {
+      "low": "0",
+      "high": "0",
+      "max": "0",
+      "oom": "0",
+      "oom_kill": "0",
+      "oom_group_kill": "0"
+    },
+    "guest_memory_pressure": [
+      {
+        "path": "/proc/pressure/memory",
+        "rows": [
+          {
+            "kind": "some",
+            "avg10": "0.00",
+            "avg60": "0.00",
+            "avg300": "0.00",
+            "total": "413"
+          },
+          {
+            "kind": "full",
+            "avg10": "0.00",
+            "avg60": "0.00",
+            "avg300": "0.00",
+            "total": "69"
+          }
+        ],
+        "bytes": 97,
+        "sha256": "aa43b467bcc5ec588a6279a396a74a9d146bae90c3c03a0feb48058068a43a94"
+      },
+      {
+        "path": "/proc/pressure/memory",
+        "rows": [
+          {
+            "kind": "some",
+            "avg10": "0.00",
+            "avg60": "0.00",
+            "avg300": "0.00",
+            "total": "413"
+          },
+          {
+            "kind": "full",
+            "avg10": "0.00",
+            "avg60": "0.00",
+            "avg300": "0.00",
+            "total": "69"
+          }
+        ],
+        "bytes": 97,
+        "sha256": "aa43b467bcc5ec588a6279a396a74a9d146bae90c3c03a0feb48058068a43a94"
+      }
+    ],
+    "snapshot_times_utc": [
+      "2026-11-24T16:48:16.339943+00:00",
+      "2026-11-24T16:48:16.926078+00:00"
+    ],
+    "full_native_T_peak": "NOT VERIFIED"
+  },
+  "package_writer_claim": "NOT VERIFIED; selected unattended-upgr comm/process is active, but this may be an idle shutdown waiter. Selected four lock records absent only at two instants.",
+  "web_module_observed": "http.server80/noCGI; existingPID947/cgroup/unit active-enabled; HTTP response/cwd/document-root safety NOT VERIFIED",
+  "sshd_native_test": "Same binary95b291d9/source2pins and installedman; -V0 and two explicit -T contexts exit0/equal selected output; no real auth attempted",
+  "lockout_safety": "NOT VERIFIED; selected five PAM source files and absent known ban/tally paths do not establish all-NSS/custom-control one-failure safety",
+  "manager_observation": "Exact currentcontainer/image/bindings before-after; sourceSSH5710/5715/5716/5720 and local100102/103/110/111 metadata, log_alert_level3 only; no live rule-match/API/logtest/new alert proof",
+  "windows_bind_rule_permissions": "Observed local_rules mode0777; actual Windows ACL/effective permission assessment NOT VERIFIED",
+  "production_network_config_rules_services_accounts_changed": 0,
+  "management_transport": "Three temporary owned loopback SSH forwards created and removed; not a claim of zero sockets or zero management logging",
+  "native_internal_key_NSS_diagnostic_IO": "NOT VERIFIED; native validation was not syscall traced",
+  "HTTP_auth_new_rule_fullT_newcase_PCAP_Snort_SIEM": "NOT VERIFIED",
+  "fresh_registration": "NOT VERIFIED; not performed"
+}

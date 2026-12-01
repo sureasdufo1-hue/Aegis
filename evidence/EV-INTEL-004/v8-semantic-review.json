@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V8-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-27T01:18:11.039404+00:00",
+  "scope": "ONE_ACTUAL_V8_SOURCE_SELECTION_AND_GENERATED_QUESTIONS_RESPONSE",
+  "artifacts": {
+    "request": {
+      "relative_path": "model-session-20261127-011007-a5a7a26d/native-request-001.private.json",
+      "sha256": "afcb1dfeba7d1874393537ff2346cd7e205f2c55a24b1edb63852d71c8dc780a"
+    },
+    "response": {
+      "relative_path": "model-session-20261127-011007-a5a7a26d/native-response-001.private.json",
+      "sha256": "6eea1e6ce7c5cfc6b0acea2999228b45a134df84bd65482d7152b2231664049f"
+    },
+    "source": {
+      "relative_path": "preview-run-20261127-011001-e7e60248/actual-patch-demo-web-measured-01.private.json",
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "generation": {
+      "relative_path": "preview-run-20261127-011001-e7e60248/generation-observation-001.private.json",
+      "sha256": "1ff571834ee54a615d2886de00365ecf19db709e724c879d625d25695c3722ac"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261127-011001-e7e60248/identity-observation-001.private.json",
+      "sha256": "24e0464d9d6a9c6cb0aa2a18357dec9d89b1618a8dbea8811f88fe98fad16165"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261127-011001-e7e60248/identity-observation-002.private.json",
+      "sha256": "5bd47180a45d7f8324beb35f959abf447a95232b0ff4eb570b4ad5b247fe0206"
+    },
+    "v8_engine": {
+      "relative_path": "v8-source/analyzer__ai__asset_briefing.py",
+      "sha256": "a1576ee93b99c0e0b3baa3fc0750b7b3246daaee06ab8c8d6e1c44fee694271a"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "native_completion_and_mechanical_generation": "PASS",
+    "exact_selected_fact_scope_unknown_membership": "PASS",
+    "selected_facts_and_counts": "PASS",
+    "korean_and_existing_reference_aliases": "PASS",
+    "question_roles_distinct_single_read_only_objectives": "PASS",
+    "generated_technical_version_literal_fidelity": "FAIL",
+    "overall_content_acceptance": "FAIL"
+  },
+  "identity": {
+    "proof_sha256": "e3e1b5f638b5336f79e8b0c6878d64d8bf4e37ddd3a89762069872db3a7c13e3",
+    "before_ms": 195.1533000683412,
+    "after_ms": 233.5600999649614,
+    "checks_each": 9,
+    "file_checks_each": 18,
+    "owner_observations_each": 2
+  },
+  "selection_contract": {
+    "generation_mode": "SOURCE_FACT_SCOPE_SELECTION_AND_GENERATED_READ_ONLY_QUESTIONS",
+    "summary_mode": "SOURCE_FACT_SELECTION",
+    "reason_mode": "SOURCE_SCOPE_SELECTION",
+    "unknowns_mode": "SOURCE_SCOPE_SELECTION",
+    "questions_mode": "GENERATED_READ_ONLY_QUESTIONS",
+    "source_choices_sha256": "4dd4db86bcef39c57a02f11b0bc09f3299f3cb1d0cf34da357dfe3c45fac8324",
+    "selected_choice_ids": {
+      "summary": "S1",
+      "comparison_reason": "C2",
+      "evidence_reason": "E2",
+      "unknowns": [
+        "U2"
+      ]
+    },
+    "input_sha256": "7a2d446e63f670790d63e64c88df018857a833c0b1ba47e725c93642ec2302e5",
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "emitted_choice_texts_independently_compared_to_actual_native_enums": true,
+    "free_summary_generation_quality_claimed": false
+  },
+  "findings": [
+    {
+      "id": "V8-VERSION-LITERAL",
+      "result": "FAIL",
+      "field": "comparison_question.question",
+      "excerpt": "대조를 위해 minimist 패키지와 버전 1,2,6을 확인하려면 어떤 관측 필드와 근거를 대조해야 하나요?",
+      "source_literal": "1.2.6",
+      "generated_literal": "1,2,6",
+      "finding": "The generated question changes the exact recorded version token. A possible human interpretation of the comma-separated numbers does not establish fidelity to the source string; the original output must not be repaired or accepted as an exact match."
+    },
+    {
+      "id": "V8-LINKAGE-ROLE",
+      "result": "PASS",
+      "field": "comparison_question",
+      "finding": "In the cited retained-source context, asking which observed fields and evidence should be matched to check the package/version is a usable read-only linkage objective. Its literal version error is separately rejected."
+    },
+    {
+      "id": "V8-CURRENT-EVIDENCE-ROLE",
+      "result": "PASS",
+      "field": "evidence_question",
+      "excerpt": "현재 실행 제품의 버전과 관측 시각을 확인하려면 어떤 새 기록을 확보해야 하나요?",
+      "finding": "The question clearly requests a fresh record establishing current running product version and observation time. It is distinct from retained record comparison and imposes no invented PCAP prerequisite or current deployment verdict."
+    },
+    {
+      "id": "V8-SELECTED-FACTS",
+      "result": "PASS",
+      "fields": [
+        "summary.text",
+        "comparison_question.reason",
+        "evidence_question.reason",
+        "unknowns"
+      ],
+      "finding": "All emitted text is an exact native-schema selection. minimist1.2.6, one case, two product observation rows and one supplied unique CVE identifier match source. Scope is historical/model excerpt, and missing assessment is scoped to the excerpt."
+    }
+  ],
+  "diagnostic_limit": {
+    "actual_question_pattern": "^[\\u0020\\u0023-\\u002D\\u002F-\\u003E\\u0040-\\u005B\\u005D-\\u007E\\u00B7\\uAC00-\\uD7A3]{3,117}(나요|니까|까요|가요)[?]$",
+    "observation": "The actual body grammar excludes dots while the source version contains them; this is consistent with constraint pressure on technical spelling. No internal model cause is proven and no native retry was performed by this reviewer."
+  },
+  "preserved_boundaries": {
+    "no_source_whole_document_exclusivity_claim_observed": true,
+    "no_current_deployment_or_patch_completion_assertion_observed": true,
+    "no_source_verdict_or_approval_rewrite_observed": true,
+    "no_pcaps_mandatory_prerequisite_observed": true,
+    "no_system_execution_command_observed": true,
+    "no_cross_asset_join_observed": true
+  },
+  "limits": [
+    "Independent retained-artifact reading/JSON/source comparison only; no API, native identity, model, validator or test execution and no code edits.",
+    "Mechanical PASS and correct source-selected summary do not cure the generated question literal defect.",
+    "This one-case role improvement does not establish general model reliability or free summary quality.",
+    "Prior failures and this V8 literal-fidelity FAIL remain preserved; no original model sentence was changed."
+  ]
+}

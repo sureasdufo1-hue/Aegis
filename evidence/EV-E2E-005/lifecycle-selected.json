@@ -1,0 +1,397 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_WHOLE_NATIVE_BYTES",
+  "source_field_paths": [
+    "14 exact native lifecycle receipts, independently matched to actual readback base64/FD SHA",
+    "independent-lifecycle-artifact-review02 selected fields"
+  ],
+  "selected": {
+    "control_commands": [
+      {
+        "action": "stop",
+        "at_utc": "2026-11-24T23:05:22.309312+00:00",
+        "exit_code": 0,
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "action": "start",
+        "at_utc": "2026-11-24T23:05:24.231855+00:00",
+        "exit_code": 0,
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "old_native": {
+      "argv_sha256": "73eb5155ed7ddf4ff406f4f9e40dece2f5349abb0f831edb10d1b16297d6a087",
+      "cgroup_sha256": "8bb403c8d8314e2a57a6ede53c684e61224547a66a63be97a4f656695a3a226d",
+      "effective_uid": 110,
+      "exe": "/usr/bin/suricata",
+      "installed_binary_metadata": {
+        "bytes": 11935312,
+        "ctime_ns": 1787576694014424004,
+        "device": 64512,
+        "gid": 0,
+        "inode": 12739,
+        "mode": "0o755",
+        "mtime_ns": 1783452845000000000,
+        "nlink": 1,
+        "observation": "OBSERVED",
+        "path": "/usr/bin/suricata",
+        "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+        "uid": 0
+      },
+      "pid": 1312,
+      "ppid": 1,
+      "real_uid": 110,
+      "service_units": [
+        "suricata.service"
+      ],
+      "start_ticks": 1872
+    },
+    "settled_unit": {
+      "ActiveState": "inactive",
+      "DropInPaths": "",
+      "ExecMainCode": "1",
+      "ExecMainStartTimestampMonotonic": "18735129",
+      "ExecMainStatus": "0",
+      "FinalKillSignal": "9",
+      "FragmentPath": "/usr/lib/systemd/system/suricata.service",
+      "Group": "",
+      "Job": "",
+      "KillMode": "control-group",
+      "KillSignal": "15",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "MemoryAccounting": "yes",
+      "MemoryCurrent": "[not set]",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "MemoryPeak": "630988800",
+      "MemorySwapMax": "infinity",
+      "NRestarts": "0",
+      "Restart": "on-failure",
+      "RestartKillSignal": "15",
+      "RestartUSec": "100ms",
+      "Result": "success",
+      "SendSIGHUP": "no",
+      "SendSIGKILL": "yes",
+      "SubState": "dead",
+      "TimeoutAbortUSec": "1min 30s",
+      "TimeoutStartFailureMode": "terminate",
+      "TimeoutStartUSec": "1min 30s",
+      "TimeoutStopFailureMode": "terminate",
+      "TimeoutStopUSec": "1min 30s",
+      "Type": "simple",
+      "UnitFileState": "enabled",
+      "User": ""
+    },
+    "stop_mechanism": "Existing unit ExecStop suricatasc shutdown plus configured signal fallback; not asserted exclusively SIGTERM",
+    "old_process_gone": true,
+    "graceful": true,
+    "new_native": {
+      "argv_sha256": "73eb5155ed7ddf4ff406f4f9e40dece2f5349abb0f831edb10d1b16297d6a087",
+      "cgroup_sha256": "8bb403c8d8314e2a57a6ede53c684e61224547a66a63be97a4f656695a3a226d",
+      "effective_uid": 110,
+      "exe": "/usr/bin/suricata",
+      "installed_binary_metadata": {
+        "bytes": 11935312,
+        "ctime_ns": 1787576694014424004,
+        "device": 64512,
+        "gid": 0,
+        "inode": 12739,
+        "mode": "0o755",
+        "mtime_ns": 1783452845000000000,
+        "nlink": 1,
+        "observation": "OBSERVED",
+        "path": "/usr/bin/suricata",
+        "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+        "uid": 0
+      },
+      "pid": 25207,
+      "ppid": 1,
+      "real_uid": 110,
+      "service_units": [
+        "suricata.service"
+      ],
+      "start_ticks": 3030481
+    },
+    "new_unit": {
+      "ActiveState": "active",
+      "DropInPaths": "",
+      "ExecMainCode": "0",
+      "ExecMainStartTimestampMonotonic": "30304822135",
+      "ExecMainStatus": "0",
+      "FinalKillSignal": "9",
+      "FragmentPath": "/usr/lib/systemd/system/suricata.service",
+      "Group": "",
+      "Job": "",
+      "KillMode": "control-group",
+      "KillSignal": "15",
+      "LoadState": "loaded",
+      "MainPID": "25207",
+      "MemoryAccounting": "yes",
+      "MemoryCurrent": "523280384",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "MemoryPeak": "523755520",
+      "MemorySwapMax": "infinity",
+      "NRestarts": "0",
+      "Restart": "on-failure",
+      "RestartKillSignal": "15",
+      "RestartUSec": "100ms",
+      "Result": "success",
+      "SendSIGHUP": "no",
+      "SendSIGKILL": "yes",
+      "SubState": "running",
+      "TimeoutAbortUSec": "1min 30s",
+      "TimeoutStartFailureMode": "terminate",
+      "TimeoutStartUSec": "1min 30s",
+      "TimeoutStopFailureMode": "terminate",
+      "TimeoutStopUSec": "1min 30s",
+      "Type": "simple",
+      "UnitFileState": "enabled",
+      "User": ""
+    },
+    "sensor_ready": {
+      "config_source": {
+        "bytes": 11458,
+        "ctime_ns": 1795561524195181892,
+        "device": 64512,
+        "gid": 110,
+        "inode": 525736,
+        "mode": "0o644",
+        "mtime_ns": 1795561524193181901,
+        "nlink": 1,
+        "path": "/etc/suricata/suricata.yaml",
+        "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad",
+        "uid": 0
+      },
+      "native": {
+        "argv_sha256": "73eb5155ed7ddf4ff406f4f9e40dece2f5349abb0f831edb10d1b16297d6a087",
+        "cgroup_sha256": "8bb403c8d8314e2a57a6ede53c684e61224547a66a63be97a4f656695a3a226d",
+        "effective_uid": 110,
+        "exe": "/usr/bin/suricata",
+        "installed_binary_metadata": {
+          "bytes": 11935312,
+          "ctime_ns": 1787576694014424004,
+          "device": 64512,
+          "gid": 0,
+          "inode": 12739,
+          "mode": "0o755",
+          "mtime_ns": 1783452845000000000,
+          "nlink": 1,
+          "observation": "OBSERVED",
+          "path": "/usr/bin/suricata",
+          "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+          "uid": 0
+        },
+        "pid": 25207,
+        "ppid": 1,
+        "real_uid": 110,
+        "service_units": [
+          "suricata.service"
+        ],
+        "start_ticks": 3030481
+      },
+      "parsed_config": {
+        "af_packet_interfaces": [
+          "ens38"
+        ],
+        "external_net": "!$HOME_NET",
+        "home_net": "[10.77.30.0/24]",
+        "observation": "OBSERVED",
+        "rule_files": [
+          "/var/lib/suricata/rules/suricata.rules",
+          "/etc/suricata/rules/9039-lab-validation.rules",
+          "/etc/suricata/rules/9000-recon-validation.rules",
+          "/etc/suricata/rules/9010-web-validation.rules",
+          "/etc/suricata/rules/9020-auth-validation.rules"
+        ]
+      },
+      "readonly_native_socket": {
+        "iface-list": {
+          "message": {
+            "count": 1,
+            "ifaces": [
+              "ens38"
+            ]
+          },
+          "return": "OK"
+        },
+        "ruleset-stats": {
+          "message": [
+            {
+              "id": 0,
+              "rules_failed": 0,
+              "rules_loaded": 52601,
+              "rules_skipped": 0
+            }
+          ],
+          "return": "OK"
+        }
+      },
+      "version_8_0_6": true
+    },
+    "config_scope": {
+      "result": "PASS",
+      "scope": "EXACT_CONFIG_BYTES_ONLY",
+      "target": "candidate",
+      "before_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+      "after_sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    "manifest_scope": {
+      "result": "PASS",
+      "changed_path": "/etc/suricata/suricata.yaml",
+      "target": "candidate",
+      "actual_changed_metadata": [
+        "bytes",
+        "ctime_ns",
+        "inode",
+        "mtime_ns",
+        "sha256"
+      ],
+      "new_rule_files_covered_here": false
+    },
+    "state_changes": [
+      {
+        "actual": "25207",
+        "before": "1312",
+        "field": "MainPID",
+        "unit": "suricata.service"
+      },
+      {
+        "actual": "30304822135",
+        "before": "18735129",
+        "field": "ExecMainStartTimestampMonotonic",
+        "unit": "suricata.service"
+      }
+    ],
+    "actual_written_state_record": {
+      "bytes": 16519,
+      "ctime_ns": 1795561588240864083,
+      "device": 64512,
+      "gid": 0,
+      "inode": 332712,
+      "mode": "0o600",
+      "mtime_ns": 1795561588218864192,
+      "nlink": 1,
+      "path": "/var/lib/soc-lab-web/20261124-01/state.json",
+      "sha256": "db3e07c4c02882f44797336dd0dc6def0783f250969e3b56c701af66e02f9e12",
+      "type": "regular",
+      "uid": 0
+    },
+    "state_candidate_reconstruction": {
+      "bytes": 16519,
+      "sha256": "db3e07c4c02882f44797336dd0dc6def0783f250969e3b56c701af66e02f9e12",
+      "meaning": "Reconstructed solely from exact backup-state plus actual two measured values; equals guest atomic-write/readback FD hash. Operating state body was not separately fetched."
+    },
+    "full_candidate_guard": {
+      "candidate_state_sha256": "db3e07c4c02882f44797336dd0dc6def0783f250969e3b56c701af66e02f9e12",
+      "changes": [
+        {
+          "actual": "25207",
+          "before": "1312",
+          "field": "MainPID",
+          "unit": "suricata.service"
+        },
+        {
+          "actual": "30304822135",
+          "before": "18735129",
+          "field": "ExecMainStartTimestampMonotonic",
+          "unit": "suricata.service"
+        }
+      ],
+      "result": "PASS",
+      "scope": "IN_MEMORY_FULL_FROZEN_GUARD_BEFORE_STATE_WRITE"
+    },
+    "full_final_guard": "PASS",
+    "actual_times": {
+      "stop_completed_at": "2026-11-24T23:05:24.190667+00:00",
+      "native_ready_at": "2026-11-24T23:06:27.548067+00:00",
+      "apply_ended_at": "2026-11-24T23:06:28.309247+00:00",
+      "later_artifact_readback_at": "2026-11-24T23:24:04.958115+00:00"
+    },
+    "raw14_file_descriptors": [
+      {
+        "path": "run-created.json",
+        "bytes": 321,
+        "sha256": "340157f1ea6ca9973f04a77499fea8e2b26af21378a8e216328ef5696ba0f412"
+      },
+      {
+        "path": "apply-stop-settled.json",
+        "bytes": 1677,
+        "sha256": "92608704675e9b23e369cc467a320e6810738cc9e25b87656cee89e750133de2"
+      },
+      {
+        "path": "apply-start-ready.json",
+        "bytes": 3047,
+        "sha256": "296b55bf240592dc9378ce92b86923083ed74008f788ba9e969a02e58106808a"
+      },
+      {
+        "path": "apply-post-before-state.json",
+        "bytes": 24973,
+        "sha256": "f0e9586b7df5abde316a3b2e589ffbd438273292f60e22ff05c81ad525c4c8eb"
+      },
+      {
+        "path": "apply-final-guard.json",
+        "bytes": 668,
+        "sha256": "2219320bed8d962dcab695fe532a5e10de772a4f7acd4473a1bccafbc5a3abe0"
+      },
+      {
+        "path": "apply-admitted.json",
+        "bytes": 40789,
+        "sha256": "c64618f16cea7b25daf3b9d414740ae13c7c22cd60aea42914a6e7df356b76ff"
+      },
+      {
+        "path": "backup-state.json",
+        "bytes": 16515,
+        "sha256": "2ffa39728ebe6d8193694ece1264799d4df68952297e5288222ee119e080d49e"
+      },
+      {
+        "path": "apply-runtime-before.json",
+        "bytes": 126948,
+        "sha256": "4c193d00bd734cd0d2427116d5c89b3a41c699117f01276340e9bec8cb7fc05e"
+      },
+      {
+        "path": "apply-runtime-after.json",
+        "bytes": 126948,
+        "sha256": "8b73f88fb3e6da8f4ac17cac998c74f368720f43a422b8620400ecc017d79ee9"
+      },
+      {
+        "path": "apply-candidate-guard.json",
+        "bytes": 371,
+        "sha256": "cd43d6da61d34d081b38e86abcf1b5af71e6e6bf6f4589b269eed82fc7463572"
+      },
+      {
+        "path": "apply-state-written.json",
+        "bytes": 295,
+        "sha256": "caf09cbd7f1c6f33181cac34daf2787ce6d09ce5864c204cefacf83e098a4e03"
+      },
+      {
+        "path": "apply-result.json",
+        "bytes": 13314,
+        "sha256": "1580ab0faaf5ecd81c4e997c7e36d2a0b87a2fe32c71bd97f3943dd9fc81b582"
+      },
+      {
+        "path": "backup-config.yaml",
+        "bytes": 11361,
+        "sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020"
+      },
+      {
+        "path": "plan.json",
+        "bytes": 15521,
+        "sha256": "1f7da1bec70cbdd713b6b464d10aeeb2754a1d913265724872a13403610f81e8"
+      }
+    ],
+    "runtime_changed_paths": [
+      "/run/suricata/suricata-command.socket",
+      "/run/suricata.pid",
+      "/var/log/suricata/eve.json"
+    ],
+    "cache_content_identity_or_tree_atomicity": "NOT VERIFIED; metadata observations only, legitimate lifecycle writes not forbidden"
+  }
+}

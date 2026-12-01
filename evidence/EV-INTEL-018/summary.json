@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-018",
+  "observed_at_utc": "2026-11-28T14:55:05.324929+00:00",
+  "result": "PASS",
+  "acceptance_scope": "ONE_RETAINED_UNREVIEWED_OBSERVATION_INTELLIGENCE_NATIVE_DRAFT_LOCAL_REVIEW_QUESTIONS_REPORT_AND_NOMODEL_RESTORE_ONLY",
+  "overall": "IMPLEMENTATION IN PROGRESS",
+  "work_id": "50b41d07-a8ae-4058-805e-4ccac64b38cb",
+  "observation_id": "obs-01fd838a23f342fa9d15c14dbd1ba872d33d6200121627729b521e4e3db59739",
+  "source_origin": "NOT_VERIFIED",
+  "counts_as_accepted_alert": false,
+  "incident_verdict": "UNRESOLVED",
+  "source_binding_status": "UNAVAILABLE",
+  "observation_context_sha256": "8fdc896bd3da6ceddb45c3afc1de04d74ac127a61dce6687ed17ddae11c9b6dc",
+  "intelligence_context_sha256": "a794217238c37aba3e594528bb64ed4bfdff123aa25e097dfb00ed47762e3650",
+  "asset_candidates": [
+    "soc-victim"
+  ],
+  "related_cases": [
+    "web-sql-20261126-01",
+    "web-sql-20261124",
+    "diagnostic-20261124"
+  ],
+  "cves_for_selected_asset": [],
+  "knowledge_status": "NO_APPLICABLE_REVIEWED_KNOWLEDGE",
+  "native_generation": {
+    "requests": 1,
+    "http_status": 200,
+    "elapsed_seconds": 131.7,
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "runtime_version": "0.33.3",
+    "context_tokens": 8192,
+    "output_tokens": 317,
+    "prompt_tokens": 1546,
+    "model_identity_verified": true,
+    "approved_lock_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+    "runtime_proof_sha256": "1defee1dc3f0380904b70867b053971cbdc0499f17f9ecf0d318fb8f170ec268",
+    "input_sha256": "db3cc6fd0a78f1c81054868c98b295b83f5665cd01fdb0ebbc95394e4671466e",
+    "draft_sha256": "7cfd4dbef6503c4369febca1dda0fa03bd48e748f1976010c63bbab6c85addf0",
+    "fallback_used": false,
+    "automatic_retries": 0,
+    "additional_downloads": 0
+  },
+  "review": {
+    "decision": "ACCEPT",
+    "review_id": "39616627-95e5-4823-a229-f6d05e67f37c",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "scope": "INVESTIGATION_DRAFT_REVIEW_ONLY",
+    "corrected_summary_separate": true,
+    "original_draft_unchanged": true
+  },
+  "questions": {
+    "count": 2,
+    "statuses": [
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "work_revision": 2,
+    "basis_scope": "RETAINED_OBSERVATION_AI_REVIEW_ONLY",
+    "basis_sha256": "0c042112a8b254bd7ea35de8d0753c5d04c56769daeb216c70c8923851403712"
+  },
+  "report": {
+    "report_bytes": 13395,
+    "report_sha256": "1fcf50376611397d982db8a741ccc0766ed7783d9e18e5addb9e00f9d0402119",
+    "download_matches_api": true
+  },
+  "runtime_cleanup": {
+    "owned_server_pid": 25236,
+    "owned_server_exit_code": 1,
+    "lifetime_result": "PASS",
+    "acceptance_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+    "listeners_after": [],
+    "outer_pty_shell_exit_code": 1,
+    "outer_shell_zero_exit_not_claimed": true
+  },
+  "standard_console": {
+    "url": "http://127.0.0.1:8878/#work",
+    "pid": 23816,
+    "model_status": "NOT_REQUESTED",
+    "model_started": false,
+    "generation_available": false,
+    "reopened_draft_review_questions_report_identical": true,
+    "ui_reopened_and_read": true
+  },
+  "software_checks": {
+    "initial": {
+      "passed": 132,
+      "failed": 66,
+      "failure_record_preserved": true
+    },
+    "affected_ui_api_boundary_after_fixes": {
+      "passed": 109,
+      "failed": 0
+    },
+    "affected_cache_cli_after_fixes": {
+      "passed": 24,
+      "failed": 0
+    },
+    "runs_overlap_do_not_sum": true,
+    "new_modified_modules_lint": "PASS",
+    "existing_app_lint_findings": 9,
+    "new_app_lint_findings": 0,
+    "javascript_syntax": "PASS",
+    "synthetic_tests_not_native_source_proof": true
+  },
+  "preservation": {
+    "protected_files_unchanged": 6,
+    "original_journal_records_unchanged": 12,
+    "other_work_histories_unchanged": 2,
+    "new_journal_records": 1,
+    "old_fail_records_and_formal_gate_ledger_preserved": true,
+    "formal_gate_counts_unchanged": {
+      "PASS": 9,
+      "BLOCKED": 5
+    },
+    "vmware_model_pins_versions_changed": false,
+    "reader_permissions_changed_in_bundle_b": false,
+    "git_stage_commit_push": 0
+  },
+  "actions_created": 0,
+  "approval_requests": [],
+  "limitations": [
+    "No source admission, asset identity, vulnerability impact or incident verdict was confirmed by this draft.",
+    "O1 is retained unreviewed metadata; no new PCAP/server/DB investigation was performed.",
+    "No applicable reviewed knowledge matched this INFO SID. Positive native D-citation use is not verified here.",
+    "R1 is a historical reference, not present-event provenance.",
+    "Original packet-transfer wording remains in the native draft; the local reviewer clarification is separate.",
+    "One retained INFO observation does not pass all cases, full E2E, tuning or final release."
+  ]
+}

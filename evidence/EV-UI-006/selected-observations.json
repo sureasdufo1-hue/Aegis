@@ -1,0 +1,59 @@
+{
+  "evidence_id": "EV-UI-006",
+  "result": "PASS",
+  "scope": "LOCAL_SOURCE_TESTS_AND_RETAINED_TWO_CASE_HTTP_UI_ONLY",
+  "software_tests": {
+    "tests": 160,
+    "failures_and_errors": 0,
+    "input_provenance": "SYNTHETIC_FIXTURES_ONLY_SOFTWARE_TESTS"
+  },
+  "actual_http_observed_at_utc": "2026-11-26T01:43:09.866214+00:00",
+  "actual_http_requests": 6,
+  "cases": [
+    {
+      "case_id": "web-sql-20261125",
+      "verdict": "BENIGN",
+      "classification_verdict": null,
+      "analyst": "Codex 증거 기반 분석",
+      "fact_count": 8,
+      "model_executed": false,
+      "feedback_applied": false
+    },
+    {
+      "case_id": "diagnostic-20261124",
+      "verdict": "BENIGN",
+      "classification_verdict": "FALSE_POSITIVE",
+      "analyst": null,
+      "fact_count": 13,
+      "model_executed": false,
+      "feedback_applied": false
+    }
+  ],
+  "existing_retained_case_count": 4,
+  "existing_selected_alert_count": 6,
+  "model_calls": 0,
+  "native_detection_runs": 0,
+  "guest_service_changes": 0,
+  "feedback_status": "PROPOSAL_ONLY",
+  "browser_scope": "ACTUAL_LOCAL_HEADLESS_BROWSER_RETAINED_CASE_DISPLAY_ONLY",
+  "console_errors": [
+    {
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:49606/favicon.ico"
+    }
+  ],
+  "preview_closure": {
+    "observed_utc": "2026-11-26T01:48:13.0511381Z",
+    "query_succeeded": true,
+    "port": 49606,
+    "listener_count": 0
+  },
+  "global_gate_ledger_changed": false,
+  "global_gates": "BLOCKED",
+  "runtime_gates_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "limitations": [
+    "Historical measured cases only; no live collection or model inference.",
+    "No durable analyst feedback adoption/rejection or rule application.",
+    "Not native Wazuh GUI, service transition, complete storage, tuning, E2E or release acceptance."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "publication_mode": "SELECTED_ORIGINAL_FIELDS_NEW_JSON_BYTES_NOT_EXACT_HOST_OR_GUEST_FILE",
+  "source_json_pointer": "/helper/launch/actual_unit_properties and /helper/status/native_result",
+  "selected": {
+    "actual_before_GO_properties": {
+      "Type": "exec",
+      "TimeoutStopUSec": "10s",
+      "RuntimeMaxUSec": "3min",
+      "RemainAfterExit": "yes",
+      "MainPID": "9263",
+      "Result": "success",
+      "OOMPolicy": "stop",
+      "ExecMainPID": "9263",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -B /var/lib/soc-lab-web-auth/20261125-fullt-01/job.py --run-dir /var/lib/soc-lab-web-auth/20261125-fullt-01 --plan-sha256 ff0a41c7bb63a1362aa0728140c80ae47b825383d50a7a474f1f304a1d3cd469 --self-sha256 018b8ffd1b26280b6c19ef8efaae5df69673cbee49379086cd0f4c0e0dfaba7f ; ignore_errors=no ; start_time=[Tue 2026-11-24 17:47:23 UTC] ; stop_time=[n/a] ; pid=9263 ; code=(null) ; status=0/0 }",
+      "ControlGroup": "/system.slice/soc-suri-fullt-20261125-fullt-01.service",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryAccounting": "yes",
+      "MemoryHigh": "939524096",
+      "MemoryMax": "1073741824",
+      "MemorySwapMax": "0",
+      "TasksMax": "64",
+      "UMask": "0077",
+      "LimitCPU": "120",
+      "LimitCPUSoft": "120",
+      "LimitFSIZE": "8388608",
+      "LimitCORE": "0",
+      "StandardOutput": "append",
+      "StandardError": "append",
+      "User": "root",
+      "Group": "root",
+      "NoNewPrivileges": "yes",
+      "KillMode": "control-group",
+      "Description": "SOC-LAB-FULLT:ff0a41c7bb63a1362aa0728140c80ae47b825383d50a7a474f1f304a1d3cd469",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "Transient": "yes",
+      "InvocationID": "3b939c60e18640ffa49a878ef0a97a13"
+    },
+    "job_hardcap_before": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-suri-fullt-20261125-fullt-01.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "resource_metrics": {
+      "sample_count": 40,
+      "first_at_utc": "2026-11-24T17:47:24.811657+00:00",
+      "last_at_utc": "2026-11-24T17:48:04.370648+00:00",
+      "minimum_available_bytes": 1989115904,
+      "maximum_sampled_cgroup_current": 419250176,
+      "maximum_observed_cgroup_peak": 419250176,
+      "all_sampled_swap_current_zero": true,
+      "all_sampled_oom_counters_zero": true,
+      "scope": "Observed samples/kernel peak at those instants only; no missing final hardcap_after invented or universal no-OOM/exact-RSS guarantee"
+    },
+    "ready_sha256": "410cbef91da0043d6a5b353e7e97d77dcaf7b84349778ed5df83fec34a4ed6b4",
+    "unit_properties_sha256": "e5be7f2b9eed9ec97d397b51eb50cd817b0eb7855ad0ad09debe44d32cdfc1ad",
+    "invocation_id": "3b939c60e18640ffa49a878ef0a97a13"
+  },
+  "result": "PASS",
+  "native_configuration_result": "FAIL",
+  "scope": "ACTUAL_PRE_GO_LIMITS_AND_SAMPLED_RESOURCES_ONLY"
+}

@@ -1,0 +1,178 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_PRE_POST_CONFIG_PACKAGE_NETWORK_STATIC_STATE_COMPARISON_ONLY",
+  "data_provenance": "RUNTIME",
+  "role": "sensor",
+  "pre_boot_id": "0d0a6622-151f-4f7d-93f0-28ffda170a8d",
+  "post_boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+  "checks": {
+    "changed_actual_boot_id": true,
+    "manifest_path_set_equal": true,
+    "logical_config_content_owner_mode_and_targets_equal": true,
+    "full_exact_manifest_equal": true,
+    "package_inventory_equal": true,
+    "holds_equal": true,
+    "selected_package_versions_equal": true,
+    "package_audit_empty": true,
+    "stable_runtime_addresses_routes_forwarding_equal": true,
+    "static_service_states_enablement_equal": true,
+    "persistent_web_state_unchanged": true,
+    "web_nonidentity_checks_equal": true,
+    "web_delta_only_eight_approved_identity_fields": true,
+    "pinned_suricata_version": true,
+    "persistent_tmpfiles_exact": true,
+    "suricata_only_ens38": true,
+    "tmpfiles_directory_and_command_socket_restored": true
+  },
+  "failed_checks": [],
+  "file_drift": [],
+  "network_drift": [],
+  "network_drift_truncated": false,
+  "service_static_drift": [],
+  "observed_process_identity_changes": [
+    {
+      "unit": "nftables.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "30050149",
+      "after": "10323158"
+    },
+    {
+      "unit": "open-vm-tools.service",
+      "field": "MainPID",
+      "before": "1114",
+      "after": "964"
+    },
+    {
+      "unit": "open-vm-tools.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "85806174",
+      "after": "14263416"
+    },
+    {
+      "unit": "ssh.service",
+      "field": "MainPID",
+      "before": "1537",
+      "after": "2108"
+    },
+    {
+      "unit": "ssh.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "103481436",
+      "after": "32743171"
+    },
+    {
+      "unit": "suricata.service",
+      "field": "MainPID",
+      "before": "1511",
+      "after": "1312"
+    },
+    {
+      "unit": "suricata.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "102492539",
+      "after": "18735129"
+    },
+    {
+      "unit": "systemd-networkd.service",
+      "field": "MainPID",
+      "before": "891",
+      "after": "825"
+    },
+    {
+      "unit": "systemd-networkd.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "50183248",
+      "after": "13227266"
+    },
+    {
+      "unit": "systemd-tmpfiles-setup.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "83827173",
+      "after": "13076301"
+    },
+    {
+      "unit": "vmtoolsd.service",
+      "field": "MainPID",
+      "before": "1114",
+      "after": "964"
+    },
+    {
+      "unit": "vmtoolsd.service",
+      "field": "ExecMainStartTimestampMonotonic",
+      "before": "85806174",
+      "after": "14263416"
+    }
+  ],
+  "web": {
+    "required": true,
+    "write_or_refresh_executed": false,
+    "allowed_identity_changes": [
+      {
+        "unit": "nftables.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "30050149",
+        "actual": "10323158"
+      },
+      {
+        "unit": "systemd-networkd.service",
+        "field": "MainPID",
+        "before": "891",
+        "actual": "825"
+      },
+      {
+        "unit": "systemd-networkd.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "50183248",
+        "actual": "13227266"
+      },
+      {
+        "unit": "suricata.service",
+        "field": "MainPID",
+        "before": "1511",
+        "actual": "1312"
+      },
+      {
+        "unit": "suricata.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "102492539",
+        "actual": "18735129"
+      },
+      {
+        "unit": "ssh.service",
+        "field": "MainPID",
+        "before": "1537",
+        "actual": "2108"
+      },
+      {
+        "unit": "ssh.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "103481436",
+        "actual": "32743171"
+      }
+    ],
+    "actual_frozen_guard_after_boot": "BLOCKED",
+    "actual_frozen_guard_error": "Network/service state drift",
+    "refresh_still_required": true
+  },
+  "references": {
+    "pre": {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-pre-01.json",
+      "bytes": 220092,
+      "sha256": "34c4f78ca54dba76e3ab4c49faaff8a63c331fdb4e4927c3c6ffce64429eabd8",
+      "source_shape": "GENERIC_TRANSPORT_REMOTE_WRAPPER",
+      "expected_kind": "ops-guest-readiness",
+      "measured_payload_modified": false
+    },
+    "post": {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-post-02.json",
+      "bytes": 171595,
+      "sha256": "4e65fa06613a311a84d803409145f8b6dd0c18e83569825f89ad1369947fb252",
+      "source_shape": "GENERIC_TRANSPORT_REMOTE_WRAPPER",
+      "expected_kind": "ops-guest-readiness",
+      "measured_payload_modified": false
+    }
+  },
+  "live_package_writer_or_selected_lock_classification": "NOT VERIFIED; USE_FRESH_EXISTING_WORKER_AND_EXACT_WAITER_OBSERVERS_WITH_SAME_POST_BOOT_ID",
+  "hypervisor_power_state_or_full_boot_IDS_SIEM_gate": "BLOCKED_REQUIRES_ROOT_MEASUREMENT_WEB_REFRESH_AND_FRESH_RETEST",
+  "remote_actions": 0
+}

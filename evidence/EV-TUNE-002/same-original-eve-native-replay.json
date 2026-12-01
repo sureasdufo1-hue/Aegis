@@ -1,0 +1,78 @@
+{
+  "result": "PASS",
+  "scope": "SAME_FROZEN_RUNTIME_EVE_NATIVE_LOGTEST_STREAM_REVIEW_ONLY",
+  "data_provenance": "RUNTIME",
+  "processing": "WAZUH_LOGTEST_REPLAY_NOT_LIVE_INGESTION",
+  "cases": [
+    {
+      "name": "syn-original-1",
+      "result": "PASS",
+      "input_line_sha256": "8a409f3d5a92ca3e02eff80f4e286c881d9617866abe1ad4aa852c756e64d911",
+      "same_original_eve_raw_bytes": true,
+      "exit_code": 0,
+      "decoder": "json",
+      "actual_rule_id": "100101",
+      "actual_level": 6,
+      "actual_mitre_ids": [
+        "T1046"
+      ],
+      "native_unit_test_ok": true,
+      "native_output_stream": "stderr",
+      "stdout_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "stderr_sha256": "f5cb387b00a535d95229194ec2f9c20df902f6f59055575f798c32080624f7f0"
+    },
+    {
+      "name": "diagnostic-original-1",
+      "result": "PASS",
+      "input_line_sha256": "11092faf08ba4ec7f17a8b35c8d5913eebd7f792d004ac098d48f1f7d72ea285",
+      "same_original_eve_raw_bytes": true,
+      "exit_code": 0,
+      "decoder": "json",
+      "actual_rule_id": "100121",
+      "actual_level": 3,
+      "actual_mitre_ids": [],
+      "native_unit_test_ok": true,
+      "native_output_stream": "stderr",
+      "stdout_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "stderr_sha256": "7642a1ce8a53616a2a3ebfa6d097cf52d4df5886b1facddbf30d250d492dfafe"
+    },
+    {
+      "name": "diagnostic-original-2",
+      "result": "PASS",
+      "input_line_sha256": "9982559c52d8bcca7342b7262356272d2abd26f48ca0bb8321a481e224e76e65",
+      "same_original_eve_raw_bytes": true,
+      "exit_code": 0,
+      "decoder": "json",
+      "actual_rule_id": "100121",
+      "actual_level": 3,
+      "actual_mitre_ids": [],
+      "native_unit_test_ok": true,
+      "native_output_stream": "stderr",
+      "stdout_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "stderr_sha256": "c4ed5c0297159489453c012014f0437f453bfd56c889bc5e3d2957bbdad87de0"
+    },
+    {
+      "name": "diagnostic-original-3",
+      "result": "PASS",
+      "input_line_sha256": "bab7fefb8c242c51dac149e5b61a2784be709cd34df51fecd0885cb57ddc00cd",
+      "same_original_eve_raw_bytes": true,
+      "exit_code": 0,
+      "decoder": "json",
+      "actual_rule_id": "100121",
+      "actual_level": 3,
+      "actual_mitre_ids": [],
+      "native_unit_test_ok": true,
+      "native_output_stream": "stderr",
+      "stdout_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "stderr_sha256": "9c69c63ecf04b00cb88981cd6642d862109a8e91781245d16cca035af0e8cfce"
+    }
+  ],
+  "original_failed_stdout_only_harness_sha256": "a3e009703924f6e0b351d20502c603bf0362154ed1525fd21fa3dedbef195956",
+  "failure_preserved": true,
+  "root_cause": "Native Wazuh logtest emits phase2/3 and Unit test OK on stderr; original observer inspected stdout only",
+  "test_criteria_retained_and_strengthened": "Same original raw input hashes; nativeexit0 and exactdecoder/rule/level plusMITREpresence/absence and Unit test OK",
+  "fresh_native_before_replay": "NOT VERIFIED; before baseline is actual live Manager/EVE proof",
+  "no_replay_rerun_or_source_or_service_changes": true,
+  "global_gates": "BLOCKED",
+  "observed_at_utc": "2026-11-24T10:59:51.587615+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "Evidence ID": "EV-HOST-029",
+  "Requirement": "AGENTS.md sections9/17/18: observe actual values;test narrow scope;objective evidence",
+  "Design": "ADR-013 VMware baseline;AUTH_RULE_PROMOTION_PREPARATION_2026-11-26;ROOT_INTEGRATION_CONTRACT_01",
+  "Implementation Phase": "Auth-only promotion preparation;operational deployment not accepted",
+  "Test": "run_owned_lifecycle_probe_06.py;119fake;independent raw review",
+  "Scenario": "Owned harmless systemd lifecycle observation",
+  "Timestamp": "2026-11-25T20:57:45.339337Z/2026-11-25T20:57:59.651135Z",
+  "Component": "Owned sleep unit02; systemd255/libsystemd",
+  "Expected": "Same owned epoch, bounded readiness, two normal stop cycles, preserved primary",
+  "Actual": "Two cycles with distinct new PID/InvocationID; retained inactive records; code-verified process/cgroup terminal; primary guards unchanged",
+  "Result": "PASS",
+  "Acceptance Scope": "READONLY_OR_OWNED_DIAGNOSTIC_OR_EXPLICIT_PURE_TESTS_ONLY",
+  "PCAP": "N/A: no new traffic/detection PCAP",
+  "Rule": "N/A: no new runtime rule validation/deployment in this evidence",
+  "Incident": "N/A",
+  "ATT&CK": "N/A: no behavior mapping asserted",
+  "Git Commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d (existing HEAD;no new commit)",
+  "runtime_admission": "BLOCKED",
+  "global_gates": "BLOCKED",
+  "sealed_parent_sha256": "68f1684121f65086fc8acce26d4a19dce01c3ea771f73c46685997f6fea11374"
+}

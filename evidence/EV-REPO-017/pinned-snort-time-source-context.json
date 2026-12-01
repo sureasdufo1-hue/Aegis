@@ -1,0 +1,153 @@
+{
+  "result": "PASS",
+  "scope": "READ_ONLY_PINNED_SNORT_SOURCE_CONTEXT_ONLY_NOT_NEW_ENGINE_OR_RUNTIME_ACCEPTANCE",
+  "observed_at_utc": "2026-11-25T01:39:41.430858+00:00",
+  "baseline_version": "3.12.2.0",
+  "source_version_components": {
+    "MAJOR": 3,
+    "MINOR": 12,
+    "PATCH": 2,
+    "SUBLEVEL": 0
+  },
+  "commit": "14aeb09f5a0856812dbe08ead3c21f99e8860aa0",
+  "archive": {
+    "path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source.tar.gz",
+    "bytes": 3736679,
+    "sha256": "13031c090768b8321ed2a8d49bd550e10bbaacf6358d7474709379d7d20128c0",
+    "copied_or_extracted_to_disk": false
+  },
+  "source_version_file": {
+    "path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source-version.txt",
+    "bytes": 92,
+    "sha256": "bbec19b52f8fc2c351bd027d4c95595bf3af1f3900677845accd64296eb5bd9a"
+  },
+  "previous_official_download_index": {
+    "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/official-snort-http-source-index.json",
+    "bytes": 853,
+    "sha256": "ae1cf393183d276052a82c2fdad76854926503fb4476deca2afd309895e7e5aa",
+    "alert_json_local_member_equals_previously_cached_official_file": true
+  },
+  "members": [
+    {
+      "archive_member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/log/log_text.cc",
+      "source_relative_path": "src/log/log_text.cc",
+      "bytes": 39415,
+      "sha256": "5a5e6ac46aa96da56bde3dfe919384dc75ae4590e609ab38b179edc7b4b90ce0",
+      "official_pinned_url": "https://raw.githubusercontent.com/snort3/snort3/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/log/log_text.cc",
+      "url_use": "PINNED_PRIMARY_SOURCE_IDENTIFIER_NOT_NEW_DOWNLOAD",
+      "line_references": [
+        {
+          "symbol": "LogTimeStamp",
+          "first_line": 58,
+          "last_line": 63
+        }
+      ]
+    },
+    {
+      "archive_member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/loggers/alert_json.cc",
+      "source_relative_path": "src/loggers/alert_json.cc",
+      "bytes": 21141,
+      "sha256": "109460cd0ea1593c7616df2f08ab5dfc651e0759cb373fb88b3ae1ca55e3d3d5",
+      "official_pinned_url": "https://raw.githubusercontent.com/snort3/snort3/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/loggers/alert_json.cc",
+      "url_use": "PINNED_PRIMARY_SOURCE_IDENTIFIER_NOT_NEW_DOWNLOAD",
+      "line_references": [
+        {
+          "symbol": "ff_seconds",
+          "first_line": 459,
+          "last_line": 463
+        },
+        {
+          "symbol": "ff_timestamp",
+          "first_line": 635,
+          "last_line": 641
+        }
+      ]
+    },
+    {
+      "archive_member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/utils/util.cc",
+      "source_relative_path": "src/utils/util.cc",
+      "bytes": 13559,
+      "sha256": "132a81dca772b76a288b13476944dbc085ac6fb846477676f02dc031c72f91c8",
+      "official_pinned_url": "https://raw.githubusercontent.com/snort3/snort3/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/utils/util.cc",
+      "url_use": "PINNED_PRIMARY_SOURCE_IDENTIFIER_NOT_NEW_DOWNLOAD",
+      "line_references": [
+        {
+          "symbol": "ts_print",
+          "first_line": 139,
+          "last_line": 196
+        },
+        {
+          "symbol": "display_timezone_selection",
+          "first_line": 153,
+          "last_line": 164
+        },
+        {
+          "symbol": "yearless_microsecond_display",
+          "first_line": 189,
+          "last_line": 194
+        }
+      ]
+    },
+    {
+      "archive_member": "snort3-14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/utils/util.h",
+      "source_relative_path": "src/utils/util.h",
+      "bytes": 3944,
+      "sha256": "c96d9d007e5a734e1df146bde5aefc50c431114bebef8a9a47ebe1bfb450e9f7",
+      "official_pinned_url": "https://raw.githubusercontent.com/snort3/snort3/14aeb09f5a0856812dbe08ead3c21f99e8860aa0/src/utils/util.h",
+      "url_use": "PINNED_PRIMARY_SOURCE_IDENTIFIER_NOT_NEW_DOWNLOAD",
+      "line_references": [
+        {
+          "symbol": "ts_print_default_yyyymmdd_false",
+          "first_line": 122,
+          "last_line": 122
+        }
+      ]
+    }
+  ],
+  "source_observations": [
+    {
+      "fact": "The seconds field prints the packet timestamp integer tv_sec.",
+      "references": [
+        "src/loggers/alert_json.cc:459-463"
+      ]
+    },
+    {
+      "fact": "The timestamp field calls LogTimeStamp, which passes that packet timestamp to ts_print.",
+      "references": [
+        "src/loggers/alert_json.cc:635-641",
+        "src/log/log_text.cc:58-63"
+      ]
+    },
+    {
+      "fact": "Calendar display uses configured localzone unless output_use_utc selects zero; display timezone is not attested by this source-only review.",
+      "references": [
+        "src/utils/util.cc:153-164"
+      ]
+    },
+    {
+      "fact": "Timestamp display fractional digits use packet tv_usec with six-position formatting in the supported yearless form.",
+      "references": [
+        "src/utils/util.cc:189-194"
+      ]
+    },
+    {
+      "fact": "The default yyyymmdd argument is false; year-including and alternate display forms are not accepted by the new narrow parser profile.",
+      "references": [
+        "src/utils/util.h:122",
+        "src/utils/util.cc:171-194"
+      ]
+    }
+  ],
+  "implementation_interpretation": {
+    "basis": "DERIVED_FROM_THE_ABOVE_PINNED_SOURCE_NOT_A_RUNTIME_LOGGER_SETTING_OBSERVATION",
+    "absolute_instant": "Integer epoch seconds plus the six source fraction digits interpreted as microseconds; no current-year or collection-time substitution.",
+    "calendar_display": "Validate syntax and field ranges only; do not require UTC calendar agreement or infer logger timezone. A leap-year surrogate for validation is not the event year.",
+    "unsupported_or_missing_input": "Reject absent/non-integer seconds for supported native yearless input and preserve raw input/reference through the existing callback. Do not rewrite source logger configuration in this phase."
+  },
+  "new_source_downloads": 0,
+  "new_engine_executions": 0,
+  "new_VM_or_SIEM_requests": 0,
+  "product_imports_or_tests_by_reviewer": 0,
+  "whole_source_code_or_raw_events_published": false,
+  "global_gates": "BLOCKED"
+}

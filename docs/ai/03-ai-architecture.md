@@ -80,7 +80,7 @@ The AI-Orchestrated SOC Copilot is an evidence-grounded investigation and human-
 
 ### 2.2 Read-Only Tool Registry (`analyzer/ai/tools/`)
 The AI layer accesses external system context only through explicitly registered, read-only tools:
-1. **`SiemQueryTool`**: Connects to the Wazuh OpenSearch Indexer (`http://127.0.0.1:9200`), enforcing IPv4/CIDR regex sanitization and max record limits.
+1. **`SiemQueryTool`**: Uses only the approved local HTTPS Indexer (`https://127.0.0.1:9200`) with explicit CA/leaf pins and caller-supplied read-only credentials. Queries require one IPv4 address, a bounded Manager-time window and a record limit. Registration makes no connection; live account/role acceptance remains separate. See the [SIEM tool contract](SIEM_QUERY_TOOL_CONTRACT.md).
 2. **`ThreatIntelLookupTool`**: Queries curated threat intelligence feeds (`analyzer/detection/threat_intel.py`). Misses are explicitly tagged as unknown, not benign.
 3. **`PcapInspectionTool`**: Validates PCAP files against `pcaps/metadata/pcap_manifest.json` SHA-256 hashes, with strict path traversal guards.
 4. **`ToolRegistry`**: Enforces a strict session call budget (maximum 6–8 calls per investigation session) to prevent prompt bloat or run-away tool loops.

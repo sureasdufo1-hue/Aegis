@@ -1,0 +1,1142 @@
+{
+  "result": "PASS",
+  "scope": "NATIVE_SENSOR_ONE_RULE_TWO_FROZEN_PCAPS_ONLY",
+  "global_gates": "BLOCKED",
+  "wazuh_integration": "BLOCKED",
+  "sid": 9199001,
+  "suricata_comparison_sid": 9039001,
+  "changes": "New private validation files and bounded offline child processes only",
+  "run_id": "snort-offline-20261124-01",
+  "helper_sha256": "5261fa766d4c8abad319977943ee58f99df45c5b8f9cf1696a72ef618f407806",
+  "manifest_sha256": "5f21c86f3e7136176b2304816e50cd0f5ebc04864b6649ad52b9e0c2c6316997",
+  "guest_glibc": "glibc 2.39",
+  "guest_libc_package": "2.39-0ubuntu8.12",
+  "native_loader_closure": [
+    {
+      "path": "bin/daqtest",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/lib/libdaq.so.3",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "bin/daqtest-static",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/lib/libdaq.so.3",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libpcap.so.0.8",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libibverbs.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdbus-1.so.3",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-route-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libsystemd.so.0",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0"
+      ]
+    },
+    {
+      "path": "bin/show_flows",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libstdc++.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcc_s.so.1",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "bin/snort",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/lib/libdaq.so.3",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdumbnet.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libhwloc.so.15",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libluajit-5.1.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcrypto.so.3",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libpcap.so.0.8",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libpcre2-8.so.0",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libz.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnuma.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libstdc++.so.6",
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcc_s.so.1",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libudev.so.1",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libibverbs.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdbus-1.so.3",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-route-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libsystemd.so.0",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0"
+      ]
+    },
+    {
+      "path": "bin/snort2lua",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libstdc++.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcc_s.so.1",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "bin/u2boat",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libpcap.so.0.8",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libibverbs.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdbus-1.so.3",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-route-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libsystemd.so.0",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0"
+      ]
+    },
+    {
+      "path": "bin/u2spewfoo",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "lib/daq/daq_pcap.so",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libpcap.so.0.8",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libibverbs.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdbus-1.so.3",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-route-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libsystemd.so.0",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0"
+      ]
+    },
+    {
+      "path": "lib/daq/daq_savefile.so",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "lib/libdaq.so.3.0.0",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "lib/snort/daq/daq_file.so",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "lib/snort/daq/daq_hext.so",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libcap.so.2.66",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libcrypto.so.3",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libdbus-1.so.3.32.4",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libsystemd.so.0",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0"
+      ]
+    },
+    {
+      "path": "runtime-lib/libdumbnet.so.1.0.2",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libgcc_s.so.1",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libgcrypt.so.20.4.3",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libgpg-error.so.0.34.0",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libhwloc.so.15.7.0",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libudev.so.1",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libibverbs.so.1.14.50.0",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-route-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libluajit-5.1.so.2.1.1703358377",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcc_s.so.1",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/liblz4.so.1.9.4",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/liblzma.so.5.4.5",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libnl-3.so.200.26.0",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libnl-route-3.so.200.26.0",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libnuma.so.1.0.0",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libpcap.so.1.10.4",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libibverbs.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdbus-1.so.3",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-route-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libsystemd.so.0",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0"
+      ]
+    },
+    {
+      "path": "runtime-lib/libpcre2-8.so.0.11.2",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libstdc++.so.6.0.33",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcc_s.so.1"
+      ]
+    },
+    {
+      "path": "runtime-lib/libsystemd.so.0.38.0",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0"
+      ]
+    },
+    {
+      "path": "runtime-lib/libudev.so.1.7.8",
+      "resolved_paths": [
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2",
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libz.so.1.3",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "runtime-lib/libzstd.so.1.5.5",
+      "resolved_paths": [
+        "/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    }
+  ],
+  "config_sha256": "48aa7f1d316d31c34f5bd37240c4556e3ff7c52dfd13142cc38f7e26cde77d45",
+  "rule_sha256": "2fde08d8dc2e437562ce288acfe45ad59016cc72f56f7f37bdf3ec8735c788eb",
+  "native_version": "3.12.2.0",
+  "native_libdaq": "3.0.27",
+  "observations": {
+    "positive": {
+      "pcap_sha256": "97c7bdf69d53842b51acc6499b01a9007f547f763e70d429c86871ab33b348da",
+      "records": 6,
+      "alert_count": 3,
+      "alert_file_sha256": "75cd6d3fdd3ae941883a1a3acc5ee6b5a03c5a7e08a7c9b8bd401556ccb4dadc",
+      "events": [
+        {
+          "timestamp": "11/24-07:34:02.545040",
+          "seconds": 1795505642,
+          "pkt_num": 1,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "gid": 1,
+          "sid": 9199001,
+          "rev": 1,
+          "rule": "1:9199001:1",
+          "msg": "SOC-LAB: Benign ICMP Offline Validation Marker",
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49330,
+          "icmp_seq": 1,
+          "b64_data": "6j0FawAAAAA5BAgAAAAAAFNPQy1MQUItRVZFLVRFU1RTT0MtTEFCLUVWRS1URVNUU09DLUxBQi1FVkUtVEVTVA=="
+        },
+        {
+          "timestamp": "11/24-07:34:03.547241",
+          "seconds": 1795505643,
+          "pkt_num": 3,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "gid": 1,
+          "sid": 9199001,
+          "rev": 1,
+          "rule": "1:9199001:1",
+          "msg": "SOC-LAB: Benign ICMP Offline Validation Marker",
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49330,
+          "icmp_seq": 2,
+          "b64_data": "6z0FawAAAABoCggAAAAAAFNPQy1MQUItRVZFLVRFU1RTT0MtTEFCLUVWRS1URVNUU09DLUxBQi1FVkUtVEVTVA=="
+        },
+        {
+          "timestamp": "11/24-07:34:04.549399",
+          "seconds": 1795505644,
+          "pkt_num": 5,
+          "proto": "ICMP",
+          "src_addr": "10.77.20.20",
+          "dst_addr": "10.77.30.20",
+          "gid": 1,
+          "sid": 9199001,
+          "rev": 1,
+          "rule": "1:9199001:1",
+          "msg": "SOC-LAB: Benign ICMP Offline Validation Marker",
+          "icmp_type": 8,
+          "icmp_code": 0,
+          "icmp_id": 49330,
+          "icmp_seq": 3,
+          "b64_data": "7D0FawAAAAB2EggAAAAAAFNPQy1MQUItRVZFLVRFU1RTT0MtTEFCLUVWRS1URVNUU09DLUxBQi1FVkUtVEVTVA=="
+        }
+      ]
+    },
+    "negative": {
+      "pcap_sha256": "ea0f8dcc0869d5916c675c7afcbd44813bfbe6885d64c471372faaedbb6f5577",
+      "records": 6,
+      "alert_count": 0,
+      "alert_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "events": []
+    }
+  },
+  "limitation": "One benign ICMP marker rule; other repository rules, live Snort, complete attack scenarios, Wazuh/E2E remain NOT VERIFIED",
+  "commands": [
+    {
+      "name": "guest-libc",
+      "argv": [
+        "/usr/bin/getconf",
+        "GNU_LIBC_VERSION"
+      ],
+      "started_at": 1795508344.6602108,
+      "exit_code": 0,
+      "stdout_sha256": "e78219876cbb3a4271b8644a89d469ccdd95b82433f72784c61a9dd2f88b1192",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 11,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.6879265
+    },
+    {
+      "name": "guest-libc-package",
+      "argv": [
+        "/usr/bin/dpkg-query",
+        "-W",
+        "-f=${Version}",
+        "libc6:amd64"
+      ],
+      "started_at": 1795508344.689464,
+      "exit_code": 0,
+      "stdout_sha256": "c1babadfbbe0f9ab969f05c29eb893a9febac77dc43db7a064b248db3e78e727",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 16,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.782349
+    },
+    {
+      "name": "loader-0",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/daqtest"
+      ],
+      "started_at": 1795508344.7849312,
+      "exit_code": 0,
+      "stdout_sha256": "bb4043584ad72ff11cbae621cbbd516602d8b3316967cdf149bcbcc88dac9b1e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 236,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.8055713
+    },
+    {
+      "name": "loader-1",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/daqtest-static"
+      ],
+      "started_at": 1795508344.809493,
+      "exit_code": 0,
+      "stdout_sha256": "e7c0781054d7a9019bbac8c89e922ebb7781b65f4cb131c794d368154ec5e2fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1380,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.8382955
+    },
+    {
+      "name": "loader-2",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/show_flows"
+      ],
+      "started_at": 1795508344.8522825,
+      "exit_code": 0,
+      "stdout_sha256": "91b1e41eec811f5471b775a1952dc357288b300cf83ea2246005ee4daa0aa8b6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 410,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.8705652
+    },
+    {
+      "name": "loader-3",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort"
+      ],
+      "started_at": 1795508344.8726497,
+      "exit_code": 0,
+      "stdout_sha256": "6c88d1a4ca1f863bb03a8bdd8538fb9f83161d7f9cd61073914a6736cdbf58f0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2389,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.9160295
+    },
+    {
+      "name": "loader-4",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort2lua"
+      ],
+      "started_at": 1795508344.9253209,
+      "exit_code": 0,
+      "stdout_sha256": "712baa1be44f57510e44dbdf369544f9dc44d311fcf19d0d5eaff60b07d5179f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 410,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.9413679
+    },
+    {
+      "name": "loader-5",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/u2boat"
+      ],
+      "started_at": 1795508344.9429271,
+      "exit_code": 0,
+      "stdout_sha256": "f1627ad693cb481f1f94465dcad365d8a73ecbb7cc00d844fe5c6bfa907d71a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1299,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.9629319
+    },
+    {
+      "name": "loader-6",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/u2spewfoo"
+      ],
+      "started_at": 1795508344.9665766,
+      "exit_code": 0,
+      "stdout_sha256": "6797a9e26b4f1440ef4dcc9a5b877f02cd61d61b2e85da264c2bbe95f63b2989",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508344.9981177
+    },
+    {
+      "name": "loader-7",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq/daq_pcap.so"
+      ],
+      "started_at": 1795508345.0031312,
+      "exit_code": 0,
+      "stdout_sha256": "497271b9b4474f9845b5a4d02ba901ae602b9de4afbfcdc113bbacb364d529a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1299,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.0509942
+    },
+    {
+      "name": "loader-8",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq/daq_savefile.so"
+      ],
+      "started_at": 1795508345.0582168,
+      "exit_code": 0,
+      "stdout_sha256": "b842f4e10d4a234045a55011d39c36dad3be91a1e4fa24caf04392482439223c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.0798523
+    },
+    {
+      "name": "loader-9",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/lib/libdaq.so.3.0.0"
+      ],
+      "started_at": 1795508345.0808508,
+      "exit_code": 0,
+      "stdout_sha256": "b56f680b93fe6c306f10fbc406bb9c3650c891ef3e81d3f0830a2560a72775b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.0955973
+    },
+    {
+      "name": "loader-10",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/lib/snort/daq/daq_file.so"
+      ],
+      "started_at": 1795508345.0968637,
+      "exit_code": 0,
+      "stdout_sha256": "c14bd2764373c48f2cd24a079f7b2fe370303204dc25e237d97ee5040ea4f5a4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.1252658
+    },
+    {
+      "name": "loader-11",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/lib/snort/daq/daq_hext.so"
+      ],
+      "started_at": 1795508345.1275725,
+      "exit_code": 0,
+      "stdout_sha256": "03d64e97a68d3fd6b7f4bdf8c66cb55f117cb861ca26f2c886638cc66e7ec03a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.169335
+    },
+    {
+      "name": "loader-12",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcap.so.2.66"
+      ],
+      "started_at": 1795508345.173743,
+      "exit_code": 0,
+      "stdout_sha256": "ebb3822394caa9edc61bfb4bab48286127240e256a83a0998c248eb63ffb8fc1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.2011821
+    },
+    {
+      "name": "loader-13",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libcrypto.so.3"
+      ],
+      "started_at": 1795508345.204969,
+      "exit_code": 0,
+      "stdout_sha256": "5ac6be0bfca3155655c53d89b5b281883dbc38e556441c8543eaa700ef78176c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.233531
+    },
+    {
+      "name": "loader-14",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdbus-1.so.3.32.4"
+      ],
+      "started_at": 1795508345.2359736,
+      "exit_code": 0,
+      "stdout_sha256": "dedef79cab9bbd34b0780d4fa7b1de40e988e20da4bf97afbedff696f5735eb2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 810,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.257117
+    },
+    {
+      "name": "loader-15",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libdumbnet.so.1.0.2"
+      ],
+      "started_at": 1795508345.2599173,
+      "exit_code": 0,
+      "stdout_sha256": "4b703660acc0733813e4ffe240ba78a21fa4e22d3d63f5ff74eb45499bf44850",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.2811036
+    },
+    {
+      "name": "loader-16",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcc_s.so.1"
+      ],
+      "started_at": 1795508345.282184,
+      "exit_code": 0,
+      "stdout_sha256": "80828752f1f457f0d22baa35389d574a43b73d6008cb8d67ae2b2271955676ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.3133512
+    },
+    {
+      "name": "loader-17",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgcrypt.so.20.4.3"
+      ],
+      "started_at": 1795508345.3185265,
+      "exit_code": 0,
+      "stdout_sha256": "db06bc8fa5ee102b871d08be16c87cb16d7d5bf9f8de7ed8386f7c2ecac08587",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 256,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.3513598
+    },
+    {
+      "name": "loader-18",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libgpg-error.so.0.34.0"
+      ],
+      "started_at": 1795508345.3567517,
+      "exit_code": 0,
+      "stdout_sha256": "9dddbfc9e0c7b3e52bf5d19103035b5c26dec3cb666469fe52f61a22838881fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.3841512
+    },
+    {
+      "name": "loader-19",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libhwloc.so.15.7.0"
+      ],
+      "started_at": 1795508345.3863382,
+      "exit_code": 0,
+      "stdout_sha256": "6052ebfd143834fe7545682e4017e4b051d6ec7b05f0c102f9dd3e93f751f1d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 402,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.4216459
+    },
+    {
+      "name": "loader-20",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libibverbs.so.1.14.50.0"
+      ],
+      "started_at": 1795508345.4261398,
+      "exit_code": 0,
+      "stdout_sha256": "f46ae14b440a7eedf9e8365b0a1f26d8fc7b47b644bc68d40316e11f60bfd53a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 357,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.4468915
+    },
+    {
+      "name": "loader-21",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libluajit-5.1.so.2.1.1703358377"
+      ],
+      "started_at": 1795508345.4490151,
+      "exit_code": 0,
+      "stdout_sha256": "36523530f56102a05ed91bd528fbde7d7e89b205b355fea75a8435deb89321a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 315,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.4651942
+    },
+    {
+      "name": "loader-22",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblz4.so.1.9.4"
+      ],
+      "started_at": 1795508345.4666846,
+      "exit_code": 0,
+      "stdout_sha256": "f58dd689bbb033a4555aa23f665d883702f4e55c637eb9dd91f1208aa130aaa2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.4901497
+    },
+    {
+      "name": "loader-23",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/liblzma.so.5.4.5"
+      ],
+      "started_at": 1795508345.4956079,
+      "exit_code": 0,
+      "stdout_sha256": "2fec5639ac4db38e634b9e4c4a42c56ef3e1fbdea51805028bf388a41c5e3b7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.5141277
+    },
+    {
+      "name": "loader-24",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-3.so.200.26.0"
+      ],
+      "started_at": 1795508345.5175662,
+      "exit_code": 0,
+      "stdout_sha256": "cdff0e2fe810d91a25e7a270a12d9e9d87e4a7e6cd8d356e820a2766db7c96a8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.5578613
+    },
+    {
+      "name": "loader-25",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnl-route-3.so.200.26.0"
+      ],
+      "started_at": 1795508345.5595436,
+      "exit_code": 0,
+      "stdout_sha256": "68dd94bce58204b1dfbb64a539c6a442ec8a8f2bfb04e764763c6eb1cfc902c4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 250,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.5823998
+    },
+    {
+      "name": "loader-26",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libnuma.so.1.0.0"
+      ],
+      "started_at": 1795508345.5839834,
+      "exit_code": 0,
+      "stdout_sha256": "fdb9f6edf726546887d396f852ee0739bf076209db3dfa2f637c5be77a5cd13f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.6012757
+    },
+    {
+      "name": "loader-27",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libpcap.so.1.10.4"
+      ],
+      "started_at": 1795508345.603039,
+      "exit_code": 0,
+      "stdout_sha256": "69361c6b5c5bd9207ee40879f24e79b7b601698c661113147e792c2a481aff63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1204,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.6363838
+    },
+    {
+      "name": "loader-28",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libpcre2-8.so.0.11.2"
+      ],
+      "started_at": 1795508345.6400325,
+      "exit_code": 0,
+      "stdout_sha256": "6a369382a7c108178452cbe010d9e96c2ee546c9d20d833e505849d329e3c931",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.6635442
+    },
+    {
+      "name": "loader-29",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libstdc++.so.6.0.33"
+      ],
+      "started_at": 1795508345.6656103,
+      "exit_code": 0,
+      "stdout_sha256": "a505d28e58f86159db22fada0a856ec0a3bea22bc2bcccc02e183f5fcbdd234c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 315,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.6910803
+    },
+    {
+      "name": "loader-30",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libsystemd.so.0.38.0"
+      ],
+      "started_at": 1795508345.6929662,
+      "exit_code": 0,
+      "stdout_sha256": "1de221564ae647da2b32dd7206120ac62345dc7a193674f9c0ca8f777182a4b2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 713,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.7244732
+    },
+    {
+      "name": "loader-31",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libudev.so.1.7.8"
+      ],
+      "started_at": 1795508345.7266495,
+      "exit_code": 0,
+      "stdout_sha256": "41713a73018373737a9bf8e9a26b6a72c384ce9c1e3df0fee383fecc1c50cdd3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 244,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.7458797
+    },
+    {
+      "name": "loader-32",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libz.so.1.3"
+      ],
+      "started_at": 1795508345.7472146,
+      "exit_code": 0,
+      "stdout_sha256": "e5c14bda3d3ef18f8c67e5c15ee3ffb5f3d7675f73c4ae2ad62a1f9c49bddffb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.76228
+    },
+    {
+      "name": "loader-33",
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/opt/soc-lab/snort-3.12.2.0/lib:/opt/soc-lab/snort-3.12.2.0/runtime-lib",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/runtime-lib/libzstd.so.1.5.5"
+      ],
+      "started_at": 1795508345.7635329,
+      "exit_code": 0,
+      "stdout_sha256": "97cba964dfc39f514738adcb6b73490d5d19cf245e342110c8ffe7bd3fdaad24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.7841437
+    },
+    {
+      "name": "daq-api",
+      "argv": [
+        "/usr/bin/python3",
+        "-c",
+        "import ctypes; x=ctypes.CDLL(\"/opt/soc-lab/snort-3.12.2.0/lib/libdaq.so\"); x.daq_version_string.restype=ctypes.c_char_p; print(x.daq_version_string().decode())"
+      ],
+      "started_at": 1795508345.7861075,
+      "exit_code": 0,
+      "stdout_sha256": "a50d6403fe8295f273a3df96d2c2f389adb3bf5dee5688c5dbf10e019ec8996d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 7,
+      "stderr_bytes": 0,
+      "ended_at": 1795508345.867632
+    },
+    {
+      "name": "version",
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/run-snort",
+        "-V"
+      ],
+      "started_at": 1795508345.8681054,
+      "exit_code": 0,
+      "stdout_sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 591,
+      "stderr_bytes": 0,
+      "ended_at": 1795508346.052887
+    },
+    {
+      "name": "daq-list",
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/run-snort",
+        "--daq-list"
+      ],
+      "started_at": 1795508346.0554588,
+      "exit_code": 0,
+      "stdout_sha256": "ade410dfd076f5191b14682a5f0c66482c625421d675dc40f490c982ddcfa658",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 467,
+      "stderr_bytes": 0,
+      "ended_at": 1795508346.191389
+    },
+    {
+      "name": "config-test",
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/run-snort",
+        "-c",
+        "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/snort-canary.lua",
+        "-T"
+      ],
+      "started_at": 1795508346.1991625,
+      "exit_code": 0,
+      "stdout_sha256": "85c600bcfdd0fd80183ea144e5e179e584f6713b6c8d865c798148bec5e91140",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1485,
+      "stderr_bytes": 0,
+      "ended_at": 1795508346.4984908
+    },
+    {
+      "name": "positive",
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/run-snort",
+        "-c",
+        "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/snort-canary.lua",
+        "-r",
+        "/var/lib/soc-lab-visibility/suri-pos-20261124-01/capture.pcap",
+        "-l",
+        "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/positive"
+      ],
+      "started_at": 1795508346.5020773,
+      "exit_code": 0,
+      "stdout_sha256": "af0ed40b2b4c1c0c5ec997ddf894b31072f67e3999ad939a5fcd2808c2ec924d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3571,
+      "stderr_bytes": 0,
+      "ended_at": 1795508346.89452
+    },
+    {
+      "name": "negative",
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/run-snort",
+        "-c",
+        "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/snort-canary.lua",
+        "-r",
+        "/var/lib/soc-lab-visibility/suri-neg-20261124-01/capture.pcap",
+        "-l",
+        "/var/lib/soc-lab-snort-validation/snort-offline-20261124-01/negative"
+      ],
+      "started_at": 1795508346.900668,
+      "exit_code": 0,
+      "stdout_sha256": "36a03d282739b74c8ec0679de947afb56b3d421713183cabcce70a873c8eb251",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3124,
+      "stderr_bytes": 0,
+      "ended_at": 1795508347.1310718
+    }
+  ],
+  "completed_at_epoch": 1795508347.4523435
+}

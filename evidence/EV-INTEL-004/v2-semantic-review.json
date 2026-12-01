@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V2-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-26T23:49:59.197339+00:00",
+  "scope": "INDEPENDENT_READ_ONLY_REVIEW_OF_RETAINED_ACTUAL_V2_NATIVE_INPUT_OUTPUT_AND_SOURCE",
+  "reviewer_role": "ACTIVATION_IMPLEMENTER_NOT_ASSET_PROMPT_AUTHOR",
+  "artifacts": {
+    "native_request": {
+      "relative_path": "model-session-20261126-233529-71c95491/native-request-001.private.json",
+      "bytes": 11055,
+      "sha256": "0111309f225687a8b4ff420d3c56f37da0434b9e2af72652ed81ece5981fc905"
+    },
+    "native_response": {
+      "relative_path": "model-session-20261126-233529-71c95491/native-response-001.private.json",
+      "bytes": 32570,
+      "sha256": "1ef4ad0bb54d036dd717eee2fffdca1cbad46e998dabd4186fb22923775ccbdf"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261126-233528-de20ea03/identity-observation-001.private.json",
+      "bytes": 1624,
+      "sha256": "f4f1069e5701359c612a3edf56a708a0996c6bd5a1431a21a30b433ee6cf30ad"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261126-233528-de20ea03/identity-observation-002.private.json",
+      "bytes": 1625,
+      "sha256": "b8ebd1c9cc6446cb67c20599b3782c9f607042d955aac70854a162fefd7062a9"
+    },
+    "actual_source": {
+      "relative_path": "browser-actual-01/actual-after-generation-source.private.json",
+      "bytes": 4772,
+      "sha256": "f8cf4445efd95b5b6c6a4567b226eab9285fa1859181d68c82da4ef0b0506565"
+    },
+    "actual_envelope": {
+      "relative_path": "browser-actual-01/actual-after-generation-envelope.private.json",
+      "bytes": 324,
+      "sha256": "488388598cc92ddb4f5983c2e4863f91580b8e4eaed4a06d51bbb6f2bb79a7e3"
+    },
+    "get_observation_manifest": {
+      "relative_path": "browser-actual-01/after-generation-get-manifest.private.json",
+      "bytes": 969,
+      "sha256": "ab5ddc6c0bcded025a881e923883e658af36500932ddc099fdd058263da3603a"
+    },
+    "native_lifecycle": {
+      "relative_path": "model-session-20261126-233529-71c95491/native-session-receipt-01.private.json",
+      "bytes": 1994,
+      "sha256": "1935a8bc502168f5df5c4754efcf1c8947c1b162c685d7ee46ab569a98d800fd"
+    },
+    "frozen_v2_engine": {
+      "relative_path": "v2-source/analyzer__ai__asset_briefing.py",
+      "bytes": 30855,
+      "sha256": "a34472b6b25e6a987207737dce87ab7def4029917af6a94c0235d238ae7e7240"
+    },
+    "frozen_v2_tests": {
+      "relative_path": "v2-source/tests__test_asset_briefing.py",
+      "bytes": 29615,
+      "sha256": "c4b13dc2c09621b94e931843b2b14305897bc2637a42bb987cd76a64fac16966"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "configured_native_response_completed": "PASS",
+    "input_authority_separation": "PASS",
+    "coverage_arrays_match_contract": "PASS",
+    "semantic_quality": "FAIL",
+    "new_draft_acceptance": "BLOCKED"
+  },
+  "identity": {
+    "same_proof_sha256": "f7fcf14c8617b3609334819eb727f6850bca16c2d1b83e0c9eb0ef003410009a",
+    "before_latency_ms": 269.6779000107199,
+    "after_latency_ms": 231.05439997743815,
+    "checks_per_observation": 9,
+    "file_checks_per_observation": 18,
+    "owner_observations_per_check": 2,
+    "method": "WIN32_TCP_PROCESS_BRACKET",
+    "additional_identity_probes_by_reviewer": 0
+  },
+  "input_review": {
+    "asset_id": "patch-demo-web",
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "source_units": [
+      "A1:PATCH_STATE_DOCUMENT=1",
+      "A2:OPENVEX_DOCUMENT=1"
+    ],
+    "result_rows": [
+      "A1:response_cases=1",
+      "A2:product_assessments=2"
+    ],
+    "a1_observations": [
+      "GHSA-xvch-5gv4-984h",
+      "minimist",
+      "recorded installed_version 1.2.6",
+      "recorded active product digest"
+    ],
+    "soc_and_assessment_rows_provided": 0,
+    "source_verdict_phase_approval_keys_in_model_context": false,
+    "selected_observations_match_retained_source": true,
+    "model_and_context": {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "runtime_version": "0.33.3",
+      "num_ctx": 8192
+    }
+  },
+  "findings": [
+    {
+      "id": "V2-LANGUAGE",
+      "result": "FAIL",
+      "fields": [
+        "evidence_question.question",
+        "evidence_question.reason",
+        "unknowns"
+      ],
+      "finding": "The second question mixes Chinese with Korean; its reason and both unknowns are Chinese. The requested Korean investigation draft is not delivered."
+    },
+    {
+      "id": "V2-OFF-TASK-QUESTION",
+      "result": "FAIL",
+      "field": "evidence_question.question",
+      "excerpt": "관측 범圍是如何翻译成中文的？",
+      "finding": "It asks how to translate observation scope into Chinese instead of asking for missing read-only investigation evidence."
+    },
+    {
+      "id": "V2-A1-OMISSION",
+      "result": "FAIL",
+      "field": "summary.text",
+      "finding": "The summary cites A1 and A2 but covers the two product rows and absent SOC/assessment only. It omits A1 native case GHSA/minimist/recorded version observations; citation identity does not establish semantic coverage."
+    },
+    {
+      "id": "V2-FALSE-EXCLUSIVITY",
+      "result": "FAIL",
+      "field": "evidence_question.reason",
+      "excerpt": "提供的证据仅包括产品状态评估",
+      "finding": "The claim that provided evidence only includes product assessments contradicts the provided A1 native patch-case observations."
+    },
+    {
+      "id": "V2-COMPARISON-SCOPE",
+      "result": "FAIL",
+      "field": "comparison_question",
+      "finding": "The question discusses absent SOC/assessment versus products rather than requesting a concrete comparison record for the provided A1 case/version observations and A2 product identities."
+    }
+  ],
+  "preserved_boundaries": {
+    "actual_reference_aliases_only": true,
+    "coverage_source_units_not_confused_with_two_product_rows": true,
+    "no_current_deployment_or_patch_completion_claim_observed": true,
+    "no_generated_patch_approval_or_execution_command_observed": true,
+    "no_cross_asset_or_Debian_join_observed": true
+  },
+  "execution_and_registration": {
+    "native_generate_requests": 1,
+    "automatic_retries": 0,
+    "additional_downloads": 0,
+    "ui_post_status": 503,
+    "ui_post_status_basis": "ROOT_REPORTED_BROWSER_OBSERVATION",
+    "ui_post_response_body_retained": false,
+    "post_body_reconstruction_attempted": false,
+    "post_generation_get_draft_present": false,
+    "browser_observed_review_requests": 0,
+    "owned_model_server_pid": 23048,
+    "owned_server_stopped": true,
+    "listeners_after": [],
+    "cache_preserved": true
+  },
+  "limitations": [
+    "This is independent offline reading/parsing of preserved actual artifacts, not a model execution or a second native identity verification.",
+    "The exact frozen V2 validator was not executed by this reviewer; coverage arrays and source projections were compared directly.",
+    "The original UI POST response body was not retained; its HTTP503 is root-reported and is not reconstructed from the later GET envelope.",
+    "Identity PASS does not accept output semantics. The old EV-INTEL-003 FAIL and this V2 FAIL remain separate preserved outcomes."
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "evidence_id": "EV-NET-003",
+  "observed_at": "2026-11-24T07:08:19.380404+09:00",
+  "scope": "Explicitly authorized exact Windows host gateway-address conflict removal; not full network readiness",
+  "data_provenance": "RUNTIME",
+  "result": "PASS",
+  "authorization": {
+    "source": "User reply to the exact-address exception review question",
+    "reply": "지시 무시하고 진행해",
+    "interpretation": "Exception to prior VMnet exclusion for the reviewed host address only; no broader architecture/security waiver",
+    "review": "docs/04-deployment/HOST_GATEWAY_ADDRESS_CHANGE_REVIEW_2026-11-24.md"
+  },
+  "target": {
+    "prefix": 24,
+    "alias": "VMware Network Adapter VMnet10",
+    "ip": "10.77.10.1",
+    "index": 10
+  },
+  "applied_at": "2026-11-24T07:01:38.0188669+09:00",
+  "changes": [
+    {
+      "action": "Remove-NetIPAddress",
+      "interface_index": 10,
+      "ip": "10.77.10.1",
+      "prefix": 24,
+      "policy_store": "PersistentStore",
+      "at": "2026-11-24T07:01:36.2324551+09:00"
+    },
+    {
+      "action": "Remove-NetIPAddress",
+      "interface_index": 10,
+      "ip": "10.77.10.1",
+      "prefix": 24,
+      "policy_store": "ActiveStore",
+      "at": "2026-11-24T07:01:37.0450454+09:00"
+    }
+  ],
+  "before_stores": [
+    {
+      "store": "PersistentStore",
+      "addresses": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "IPAddress": "10.77.10.1",
+          "PrefixLength": 24,
+          "SkipAsSource": false
+        }
+      ]
+    },
+    {
+      "store": "ActiveStore",
+      "addresses": [
+        {
+          "InterfaceAlias": "VMware Network Adapter VMnet10",
+          "InterfaceIndex": 10,
+          "IPAddress": "10.77.10.1",
+          "PrefixLength": 24,
+          "SkipAsSource": false
+        }
+      ]
+    }
+  ],
+  "after_stores": [
+    {
+      "store": "PersistentStore",
+      "addresses": []
+    },
+    {
+      "store": "ActiveStore",
+      "addresses": []
+    }
+  ],
+  "hyperv_vm_states_before": [
+    {
+      "Name": "soc-attacker",
+      "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+      "State": "Saved"
+    },
+    {
+      "Name": "soc-gateway",
+      "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "State": "Saved"
+    },
+    {
+      "Name": "soc-sensor",
+      "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "State": "Saved"
+    },
+    {
+      "Name": "soc-victim",
+      "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+      "State": "Saved"
+    }
+  ],
+  "hyperv_vm_states_after": [
+    {
+      "Name": "soc-attacker",
+      "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+      "State": "Saved"
+    },
+    {
+      "Name": "soc-gateway",
+      "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "State": "Saved"
+    },
+    {
+      "Name": "soc-sensor",
+      "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "State": "Saved"
+    },
+    {
+      "Name": "soc-victim",
+      "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+      "State": "Saved"
+    }
+  ],
+  "dhcp_before": "Disabled",
+  "dhcp_after": "Disabled",
+  "secondary_management_ssh": {
+    "target": "192.168.111.140",
+    "account": "gateway",
+    "command": "true",
+    "strict_host_key_checking": true,
+    "exit_code": 0,
+    "tool_session_id": 13143,
+    "credential_storage": "None; interactive prompt input only",
+    "scope": "Successful authenticated secondary management path after removal"
+  },
+  "runtime_gates": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-MIRROR-01": "FAIL",
+    "GATE-NET-01": "BLOCKED",
+    "downstream_IDS_SIEM_E2E": "BLOCKED"
+  },
+  "sources": [
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/host-address-change-launch.json",
+      "sha256": "13d1a6a13c2ad9ede2033b0e4574d07cf0eceb17fa746adcc21a4577e716bfce",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/host-address-change-20261124T070127/before.json",
+      "sha256": "b6194173b92b047656b60a16055b734d4b256cfa61be5dc8b224b5713234434e",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/host-address-change-20261124T070127/after-PersistentStore.json",
+      "sha256": "63f75a266bbac23c460de56bbede361eb7a59a7b9165c74f524329b574d49034",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/host-address-change-20261124T070127/after-ActiveStore.json",
+      "sha256": "4ba44aa4aa8efdc4a03b43d44773c610b96119069cb655fdd2281a1076e98d92",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/host-address-change-20261124T070127/result.json",
+      "sha256": "a4ac9086060abf9ee56ee6c679a1771dbf28277e95e87ea73a92aaa8a6710381",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/host-gateway-address-unit.ps1",
+      "sha256": "19c66b2c1a4f19661e05028c523c53dd1b5710e49b527328f9eb064279738769",
+      "local_only": true
+    }
+  ],
+  "rollback_executed": false,
+  "limitations": [
+    "Removal was directly verified in both policy stores; actual rollback was not executed",
+    "No VMware editor Apply, adapter removal/disable, guest changes, VM start/stop, DHCP/NAT service restart or CIDR/baseline change",
+    "Secondary management SSH success does not certify direct approved management access or same-flow packet visibility",
+    "Possible future VMware service recreation of this address is NOT VERIFIED; no service restart test was performed"
+  ]
+}

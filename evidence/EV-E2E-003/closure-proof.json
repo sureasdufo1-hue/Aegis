@@ -1,0 +1,391 @@
+{
+  "result": "PASS",
+  "scope": "ONE_BOUNDED_RECON_AND_DIAGNOSTIC_CLASSIFICATION_CASE_WITH_RESTORATION_ONLY",
+  "data_provenance": "RUNTIME",
+  "recorded_at_utc": "2026-11-24T11:05:05.305193+00:00",
+  "global_gates": "BLOCKED",
+  "project_status": "IMPLEMENTATION IN PROGRESS",
+  "rule_tuning": {
+    "candidate_sha256": "da0fb41f32441ada34d674b94db1765c08a074998a06f52d0857f95d3ec754f7",
+    "native_candidate_config_test": "PASS",
+    "owned_manager_restart": true,
+    "host_bind_inode_preserved": true,
+    "protected_config_and_key_bytes_and_permissions_preserved": true,
+    "native_client_keys_inode_replacements": [
+      {
+        "path": "/var/ossec/etc/client.keys",
+        "before_inode": 100127,
+        "after_inode": 20056,
+        "same_sha256": "03b98eeda86d53ea83fc9e92337a8aedfd6eb017e73288ffd0e0cdbb932a763e",
+        "uid": 0,
+        "gid": 999,
+        "mode": 416,
+        "device": 2096,
+        "link_count": 1,
+        "reason": "OWNED_WAZUH_RESTART_ATOMIC_CLIENT_KEYS_REPLACEMENT"
+      }
+    ]
+  },
+  "native_snort": {
+    "baseline": {
+      "version": "3.12.2.0",
+      "libdaq": "3.0.27",
+      "alert_counts": {
+        "syn-negative": 0,
+        "syn-positive": 1,
+        "diagnostic": 3
+      },
+      "pcaps": {
+        "syn-negative": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+        "syn-positive": "c97adffa3951ba18d66421ff32e18391f2628e2b865eed0f3c3f154e0910c0d0",
+        "diagnostic": "8d9157f90503fd45fbf0f8ad6238b9a0efdb75bcf8724cc044140f57dc9bc13f"
+      }
+    },
+    "retest": {
+      "version": "3.12.2.0",
+      "libdaq": "3.0.27",
+      "alert_counts": {
+        "syn-negative": 0,
+        "syn-positive": 1,
+        "diagnostic": 3
+      },
+      "pcaps": {
+        "syn-negative": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+        "syn-positive": "090dcebf9311a14666527e6ec6f4208ca5163e92a63f129c3d5f6e37d6eff9a9",
+        "diagnostic": "f5a2eb9341fbc190adfce8c472ccb05f6da9457c66482473752921127fb6b1cd"
+      }
+    }
+  },
+  "live_eve": {
+    "syn-positive": {
+      "count": 1,
+      "sid": 9000005,
+      "revision": 1,
+      "source_unchanged": true,
+      "engine_unchanged": true
+    },
+    "diagnostic": {
+      "count": 3,
+      "sid": 9000020,
+      "revision": 2,
+      "source_unchanged": true,
+      "engine_unchanged": true
+    }
+  },
+  "siem": {
+    "baseline-syn": {
+      "count": 1,
+      "rule_id": "100101",
+      "level": 6,
+      "mitre": [
+        "T1046"
+      ],
+      "same_original_eve_packet_and_document": true,
+      "documents": [
+        {
+          "document_id": "WkoeDaIBhpH2XjaZhy8A",
+          "manager_alert_id": "1795516431.1380460",
+          "full_log_utf8_sha256": "af49efc6a745fc8f4da085d2855ea6095c972aa25dbb8ac64f81c05d6c5c1b19",
+          "packet_sha256": "166f83c581525b2dddcb183b6788599c0a81fd1f57084687570075263f64e27c"
+        }
+      ]
+    },
+    "baseline-diagnostic": {
+      "count": 3,
+      "rule_id": "100101",
+      "level": 6,
+      "mitre": [
+        "T1046"
+      ],
+      "same_original_eve_packet_and_document": true,
+      "documents": [
+        {
+          "document_id": "g0oiDaIBhpH2XjaZSy_V",
+          "manager_alert_id": "1795516677.1409902",
+          "full_log_utf8_sha256": "14b4da560dcb2766bed6e88453143f1c5c150cc2ad47152c71cf3258bc70bbd6",
+          "packet_sha256": "586fb46014380d83e291cd2ea48e92572d6ef7e18af7d7da9453ac0f7c88a3e8"
+        },
+        {
+          "document_id": "gUoiDaIBhpH2XjaZPC8z",
+          "manager_alert_id": "1795516675.1405642",
+          "full_log_utf8_sha256": "8b1b3b4f72b9032db53ae6110cfffb08632c7c86074c7e4206e019ac3d7be8a0",
+          "packet_sha256": "66458d0c63d4c16fce45bba58e8a5cd828be41ce89e9197ee48c20b2df0d1885"
+        },
+        {
+          "document_id": "gkoiDaIBhpH2XjaZQC8b",
+          "manager_alert_id": "1795516676.1407770",
+          "full_log_utf8_sha256": "0b1cd2537399300fe65ced538c18c713a64451b5b06cf0fd95d137c16f651304",
+          "packet_sha256": "912f4c3e392145d2fe1863e487b77fab4dcc4188fd1f7e8e921c61d670ec2ee0"
+        }
+      ]
+    },
+    "retest-syn": {
+      "count": 1,
+      "rule_id": "100101",
+      "level": 6,
+      "mitre": [
+        "T1046"
+      ],
+      "same_original_eve_packet_and_document": true,
+      "documents": [
+        {
+          "document_id": "ykoyDaIBhpH2XjaZRS9a",
+          "manager_alert_id": "1795517724.1447054",
+          "full_log_utf8_sha256": "aa029a352ec78e0cc69f628efdc2040f2b5d6b671c96d274c763cfbb5a8fb199",
+          "packet_sha256": "2ea8a3351b3efa2a65293b606fe41187589b28ed26dbd85a195eeb0e6a39a872"
+        }
+      ]
+    },
+    "retest-diagnostic": {
+      "count": 3,
+      "rule_id": "100121",
+      "level": 3,
+      "mitre": [],
+      "same_original_eve_packet_and_document": true,
+      "documents": [
+        {
+          "document_id": "50ozDaIBhpH2XjaZmS85",
+          "manager_alert_id": "1795517810.1467073",
+          "full_log_utf8_sha256": "193951476d09e50e615907a485cddc06126c1e1d0b245d56d72963bffef486ee",
+          "packet_sha256": "399ba898bf8a0bfc346a9156866c8bdc3c749fc62249a0c75fcf4868c36412a5"
+        },
+        {
+          "document_id": "6UozDaIBhpH2XjaZmS85",
+          "manager_alert_id": "1795517812.1471293",
+          "full_log_utf8_sha256": "2f881246bca0c00380697bf2197018f96a96e5bac2a9c5327408c07172021d9b",
+          "packet_sha256": "8684299bb1dae3036cd4558e2c09bcf3bf63071c7ffdb0133df80a9bd86675a3"
+        },
+        {
+          "document_id": "6EozDaIBhpH2XjaZmS85",
+          "manager_alert_id": "1795517812.1469181",
+          "full_log_utf8_sha256": "4413849ab3ec961cdc5b326157bd4bdd8617ba359c7abb573dc3861f2d89d5f3",
+          "packet_sha256": "250d85450845d13360bd3e6aee688877c2ed830dcf12c3f4ae2d9dc110cd4fc5"
+        }
+      ]
+    }
+  },
+  "classification_comparison": {
+    "wrong_recon_classification_before": 3,
+    "wrong_recon_classification_after": 0,
+    "normal_information_events_retained": 3,
+    "syn_detection_before": 1,
+    "syn_detection_after": 1,
+    "scope": "Two actual bounded live samples; not an estimated population false-positive rate"
+  },
+  "restoration": {
+    "https": {
+      "gateway": {
+        "source_ip": "192.168.111.140",
+        "http_code": "200",
+        "ssl_verify_result": "0"
+      },
+      "sensor": {
+        "source_ip": "10.77.10.20",
+        "http_code": "200",
+        "ssl_verify_result": "0"
+      },
+      "attacker": {
+        "source_ip": "10.77.20.20",
+        "http_code": "200",
+        "ssl_verify_result": "0"
+      },
+      "victim": {
+        "source_ip": "10.77.30.20",
+        "http_code": "200",
+        "ssl_verify_result": "0"
+      }
+    },
+    "gateway": {
+      "mode": "online",
+      "phase": "finalized",
+      "armed": false,
+      "generation": 9,
+      "timers": {
+        "apt-daily.timer": {
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        },
+        "apt-daily-upgrade.timer": {
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        }
+      },
+      "package_inventory_unchanged": true,
+      "network_firewall_services_unchanged_during_timer_restore": true
+    },
+    "sensor": {
+      "mode": "online",
+      "phase": "finalized",
+      "armed": false,
+      "generation": 9,
+      "timers": {
+        "apt-daily.timer": {
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        },
+        "apt-daily-upgrade.timer": {
+          "ActiveState": "active",
+          "UnitFileState": "enabled"
+        }
+      },
+      "package_inventory_unchanged": true,
+      "network_firewall_services_unchanged_during_timer_restore": true
+    },
+    "owned_tunnel": {
+      "before": {
+        "Result": "PASS",
+        "Scope": "OWNED_RECON_TUNNEL_IDENTITY_BEFORE_CLOSE_ONLY",
+        "ObservedAtUtc": "2026-11-24T11:03:08.7348160Z",
+        "ProcessId": 10492,
+        "ProcessName": "ssh",
+        "Listeners": [
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 22126,
+            "OwningProcess": 10492
+          },
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 22125,
+            "OwningProcess": 10492
+          },
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 22122,
+            "OwningProcess": 10492
+          }
+        ]
+      },
+      "after": {
+        "Result": "PASS",
+        "Scope": "OWNED_RECON_TUNNEL_CLEANUP_ONLY",
+        "ObservedAtUtc": "2026-11-24T11:03:22.5108405Z",
+        "ProcessId": 10492,
+        "ProcessAbsent": true,
+        "ListenersAbsent": true,
+        "LocalPorts": [
+          22122,
+          22125,
+          22126
+        ],
+        "UnrelatedProcessesChanged": 0
+      }
+    }
+  },
+  "sensor_monitor": {
+    "interface": "ens38",
+    "l3_addresses": [],
+    "forwarding_ipv4": 0,
+    "forwarding_ipv6": 0,
+    "pinned_packages": {
+      "suricata": [
+        "installed",
+        "1:8.0.6-0ubuntu0"
+      ],
+      "wazuh-agent": [
+        "installed",
+        "4.14.7-1"
+      ]
+    }
+  },
+  "references": [
+    {
+      "path": "runtime/wazuh-preparation-2026-11-24/config-20261124-01/recon-wazuh-recon-tune-20261124-02/result.json",
+      "sha256": "1e60f222e99fbf63ae4ea327e3f81278ba511ad07d264767bac25ea7d04d2812",
+      "bytes": 25461
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-snort-native-baseline-01.json",
+      "sha256": "6101da371f52ff0211bbd954168ae7a21c57eac096818c6f63803fb8a67457a4",
+      "bytes": 135669
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-snort-native-retest-01.json",
+      "sha256": "bd456ba940ca2932d6a1c4a96f8a6869e17e9c5f8ac745b6a23350e1b540512d",
+      "bytes": 135681
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-eve-syn-retest-collected-01.json",
+      "sha256": "18c94d783fb312f7146ec3333d8b8c8d84c3f4b6524ffe8f22794f8807c08b28",
+      "bytes": 27774
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/recon-syn-retest-correlation-01.json",
+      "sha256": "307ceca473cb41d7cf92a3e5f13ec693cf600316a3ff70f185fd12e99272fcd6",
+      "bytes": 9551
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-eve-diag-retest-collected-01.json",
+      "sha256": "2d798ee66ba53e0144f6250eed1242dc9e700f7209bfd8b0994db705499287cd",
+      "bytes": 39243
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/recon-diag-retest-correlation-01.json",
+      "sha256": "f4c4323fb0c234ae009c0a3d22e9e094ad69e9abc7490f3c0fd6431c53fb9725",
+      "bytes": 16655
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/indexed-trace-recon-syn-pos-20261124-01-13dffb41/result.json",
+      "sha256": "0f6c7b60db8f62ecacb76b143693df7d13e8077485d62bf6854cda9b2066e5a1",
+      "bytes": 5472
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/indexed-trace-recon-diag-baseline-20261124-01-c35877d8/result.json",
+      "sha256": "b2140081916e9110d27eff2ef5d1f48e1f79a736e9b4ac1d7d15c33d33178199",
+      "bytes": 9421
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/indexed-trace-recon-syn-retest-20261124-01-b9fbac4f/result.json",
+      "sha256": "1d39580b3d677ae1eaf43103b1f429f971cbd46ca357c95e327d79bc57b27804",
+      "bytes": 5471
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/indexed-trace-recon-diag-retest-20261124-01-7100af73/result.json",
+      "sha256": "a074993a8b9ed1846010e560e7f67a39a31add04365382d981c9ddaa798776c5",
+      "bytes": 9401
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/indexed-trace-recon-diag-retest-20261124-01-7100af73/mitre-absence-readonly-01.json",
+      "sha256": "6b38aecebdc1423da315a246ccc952734909907b5105e9e1ac0bc51abce9fdaa",
+      "bytes": 2478
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/online-web-proof-01.json",
+      "sha256": "c8fd5200a49c980e1d11055acf64d7f4afa1dceaf445b79fe996a3911598c5dc",
+      "bytes": 18443
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-gateway-web-final-audit-01.json",
+      "sha256": "2ea2ef73984418bb3e102913e304fa340974755af2a42b781a5522a4d96af512",
+      "bytes": 192807
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-gateway-maintenance-restored-01.json",
+      "sha256": "e0be993e1c2822cb7c7bbcfaf4d0b854be5dc82b3d8dc2b302f0d5d8254861f0",
+      "bytes": 446666
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-sensor-web-final-audit-01.json",
+      "sha256": "b2d59b60497b59eb68a585c1cd5684ee3c8466b0cf7acca8e8f6d2f6bdc24e51",
+      "bytes": 100900
+    },
+    {
+      "path": "runtime/suricata-integration-2026-11-24/recon-sensor-maintenance-restored-01.json",
+      "sha256": "657f8160e465889cf3511535a4b4158b850b3419831d66972ccf83d63f7d34cf",
+      "bytes": 176688
+    },
+    {
+      "path": "runtime/recon-validation-2026-11-24/tunnel-cleanup-01.json",
+      "sha256": "d6a0fccc58d59aef5d75cd03e0e0056a5f49c462fb37967cd3c84d466e294235",
+      "bytes": 893
+    }
+  ],
+  "limitations": [
+    "Whole release, whole detection catalogue and formal global E2E gate remain BLOCKED.",
+    "Post-tuning live SYN-negative was not rerun: its unchanged measured baseline PCAP was reused only in offline comparison.",
+    "Victim ingress and Sensor bidirectional capture have different total record counts; total network loss is NOT VERIFIED.",
+    "New scenario search API traces are distinct from prior three-event browser GUI closure.",
+    "No Git commit was created; pre-existing working tree was preserved.",
+    "1515 server-CA registration, reboot persistence, full queue backup and whole recovery remain NOT VERIFIED."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "recorded_at_utc": "2026-11-24T16:50:21.108936+00:00",
+  "result": "PASS",
+  "scope": "SCOPED_CANONICAL_GATE_REGISTRY_PUBLICATION_AND_OFFLINE_REVIEW_ONLY",
+  "data_provenance": "RUNTIME",
+  "registry_path": "evidence/runtime-gates.json",
+  "registry_bytes": 54325,
+  "registry_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "verifier_source_sha256": "19a05668673ec7a0d5b7a8c5553adc4f1a403a9eae8ad3acdf172ba1d6572bef",
+  "artifact_remap_sha256": "86c56d7ffb405b0296069a2e6224b65aef6c0000447d2d68ac3a0032dc0ad76b",
+  "unique_artifacts": 46,
+  "all_gate_artifacts_public_paths": true,
+  "artifact_occurrences_remapped": 6,
+  "evaluation": {
+    "status": "BLOCKED",
+    "gates": {
+      "GATE-HOST-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-NET-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-FW-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-MIRROR-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-SURI-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-DETECT-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-PCAP-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-SNORT-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-WAZUH-01": {
+        "status": "PASS",
+        "reason": "Runtime declaration complete; referenced hashes match (offline review only)"
+      },
+      "GATE-SIEM-01": {
+        "status": "BLOCKED",
+        "reason": "New four-event browser rendering is waiting for user login; API trace is measured but UI-inclusive Phase20/full SIEM acceptance is incomplete."
+      },
+      "GATE-ANALYSIS-01": {
+        "status": "BLOCKED",
+        "reason": "Depends on SIEM; existing single reconnaissance investigation is accepted only in its recorded case scope. New web/auth coverage and full current acceptance/source reconciliation remain incomplete."
+      },
+      "GATE-TUNE-01": {
+        "status": "BLOCKED",
+        "reason": "Depends on ANALYSIS; mandatory task-purpose Git commit is not created and full acceptance coverage is incomplete. Historical runtime improvement is preserved, not erased."
+      },
+      "GATE-E2E-01": {
+        "status": "BLOCKED",
+        "reason": "SIEM browser, full approved scenario/investigation/tuning acceptance, required commit and unresolved source-of-truth application conflicts remain open."
+      },
+      "GATE-PORTFOLIO-01": {
+        "status": "BLOCKED",
+        "reason": "Depends on E2E; corpus/source-conflict/coverage/commit/final acceptance is incomplete. Legacy EV-PORTFOLIO-001 COMPLETE claims conflict with current actual evidence and cannot act as release proof."
+      }
+    },
+    "reasons": [
+      "GATE-SIEM-01: New four-event browser rendering is waiting for user login; API trace is measured but UI-inclusive Phase20/full SIEM acceptance is incomplete.",
+      "GATE-ANALYSIS-01: Depends on SIEM; existing single reconnaissance investigation is accepted only in its recorded case scope. New web/auth coverage and full current acceptance/source reconciliation remain incomplete.",
+      "GATE-TUNE-01: Depends on ANALYSIS; mandatory task-purpose Git commit is not created and full acceptance coverage is incomplete. Historical runtime improvement is preserved, not erased.",
+      "GATE-E2E-01: SIEM browser, full approved scenario/investigation/tuning acceptance, required commit and unresolved source-of-truth application conflicts remain open.",
+      "GATE-PORTFOLIO-01: Depends on E2E; corpus/source-conflict/coverage/commit/final acceptance is incomplete. Legacy EV-PORTFOLIO-001 COMPLETE claims conflict with current actual evidence and cannot act as release proof."
+    ]
+  },
+  "counts": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "not_accepted": "Full requirements/catalogue/performance/new GUI/AI/global E2E or final release. Each gate is restricted to acceptance_scope/not_accepted.",
+  "project_status": "IMPLEMENTATION IN PROGRESS",
+  "new_native_detection_tests_or_packets_generated_by_publication": 0,
+  "git_stage_commit_push": false
+}

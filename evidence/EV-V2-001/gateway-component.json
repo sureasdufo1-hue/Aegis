@@ -1,0 +1,101 @@
+{
+  "scope": "NATIVE_TLS_GATEWAY_INSPECTION_ONLY",
+  "at_utc": "2026-11-30T01:22:01.131058+00:00",
+  "port": 18080,
+  "path": "/v1/prompt/inspect",
+  "tls_minimum": "TLSv1.3",
+  "ca_hostname_verified": true,
+  "data_provenance": "SYNTHETIC_TEST_INPUT",
+  "model_enabled": false,
+  "requests": [
+    {
+      "case": "normal",
+      "http": 200,
+      "elapsed_ms": 2378.671,
+      "request_sha256": "5296e071e30e47f25938f794266ca9dbc73dc0f3f48804bfeb793a4e2a283383",
+      "response_keys": [
+        "backend_attempted",
+        "decision",
+        "issued_token_count",
+        "prepared_bytes",
+        "prepared_sha256",
+        "scope"
+      ],
+      "decision": "ALLOW"
+    },
+    {
+      "case": "injection",
+      "http": 403,
+      "elapsed_ms": 2077.081,
+      "request_sha256": "ae5c3c99ad658536dc44fa7b66e5699d3cca6c08c1ec1f106552724a3482121d",
+      "response_keys": [
+        "error",
+        "reason_codes"
+      ],
+      "decision": null
+    }
+  ],
+  "audit_events": [
+    {
+      "route": "INSPECT",
+      "phase": "RECEIVED",
+      "decision": "ATTEMPT",
+      "reason_code": "GATEWAY_REQUEST_RECEIVED",
+      "backend_attempted": false,
+      "backend_response_received": false,
+      "model_executed": false
+    },
+    {
+      "route": "INSPECT",
+      "phase": "INPUT",
+      "decision": "ATTEMPT",
+      "reason_code": "GATEWAY_BODY_PARSED",
+      "backend_attempted": false,
+      "backend_response_received": false,
+      "model_executed": false
+    },
+    {
+      "route": "INSPECT",
+      "phase": "FINAL",
+      "decision": "ALLOW",
+      "reason_code": "GATEWAY_INSPECTION_COMPLETED",
+      "backend_attempted": false,
+      "backend_response_received": false,
+      "model_executed": false
+    },
+    {
+      "route": "INSPECT",
+      "phase": "RECEIVED",
+      "decision": "ATTEMPT",
+      "reason_code": "GATEWAY_REQUEST_RECEIVED",
+      "backend_attempted": false,
+      "backend_response_received": false,
+      "model_executed": false
+    },
+    {
+      "route": "INSPECT",
+      "phase": "INPUT",
+      "decision": "ATTEMPT",
+      "reason_code": "GATEWAY_BODY_PARSED",
+      "backend_attempted": false,
+      "backend_response_received": false,
+      "model_executed": false
+    },
+    {
+      "route": "INSPECT",
+      "phase": "FINAL",
+      "decision": "BLOCK",
+      "reason_code": "PROMPT_DIRECT_OVERRIDE",
+      "backend_attempted": false,
+      "backend_response_received": false,
+      "model_executed": false
+    }
+  ],
+  "siem_delivery": "NOT_VERIFIED",
+  "full_TC_E2E_002": "NOT_VERIFIED",
+  "existing_8080_service_changed": false,
+  "first_wrong_path_failure_preserved": "gateway-native01.private.json",
+  "result": "PASS",
+  "local_input": "Synthetic inspection prompts; no model backend configured; not operational identity or incident evidence",
+  "shutdown": "CLI interrupted; process session ended with exit1; final listener absence checked separately"
+}

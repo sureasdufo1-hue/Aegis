@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "scope": "FINAL_SOURCE_FIVE_TARGET_TEST_FILES_LOCAL_ONLY",
+  "argv": [
+    "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_parsers.py",
+    "tests/test_data_provenance.py",
+    "tests/test_ai_evidence_provenance.py",
+    "tests/test_phase31_e2e.py",
+    "tests/test_raw_event_preservation.py",
+    "--basetemp",
+    "runtime\\raw-preservation-2026-11-25\\pytest-final-03",
+    "--junitxml",
+    "runtime\\raw-preservation-2026-11-25\\final-03.xml",
+    "-q"
+  ],
+  "started_at_utc": "2026-11-25T00:10:31.739338+00:00",
+  "ended_at_utc": "2026-11-25T00:10:38.760179+00:00",
+  "exit_code": 0,
+  "source_sha256_before": {
+    "analyzer/evidence.py": "12bebc38a571fabeab444c15f4aa94c49e24c05140b9d2e120e7c78cdb2444e3",
+    "analyzer/models.py": "419047bf5c5665af5a43d08075929354d05c2322d7a18360217b2586580e62a2",
+    "analyzer/parsers/raw_json.py": "3e4ae98877fbee4c63653fb954a23d9a6a7b6a82299edd72ea5aef94c703ade0",
+    "analyzer/parsers/eve_parser.py": "e8a4568ee2b7d13e4a791e57b530e760b25c2a17c9afbc90ac201986c914034b",
+    "analyzer/parsers/snort_parser.py": "c9d61f45b7404548f3b1f052c1123bacece232941db860f9bf3b77f6805de010",
+    "tests/test_raw_event_preservation.py": "a1055b2d2e066ab66e76d8fe679dc2ea28170b5794f878b90b5ef9933fb0bc18"
+  },
+  "source_sha256_after": {
+    "analyzer/evidence.py": "12bebc38a571fabeab444c15f4aa94c49e24c05140b9d2e120e7c78cdb2444e3",
+    "analyzer/models.py": "419047bf5c5665af5a43d08075929354d05c2322d7a18360217b2586580e62a2",
+    "analyzer/parsers/raw_json.py": "3e4ae98877fbee4c63653fb954a23d9a6a7b6a82299edd72ea5aef94c703ade0",
+    "analyzer/parsers/eve_parser.py": "e8a4568ee2b7d13e4a791e57b530e760b25c2a17c9afbc90ac201986c914034b",
+    "analyzer/parsers/snort_parser.py": "c9d61f45b7404548f3b1f052c1123bacece232941db860f9bf3b77f6805de010",
+    "tests/test_raw_event_preservation.py": "a1055b2d2e066ab66e76d8fe679dc2ea28170b5794f878b90b5ef9933fb0bc18"
+  },
+  "stdout_sha256": "872c5c0c55657ed4a2bfa73bac066d2d4389bde9a26a5296479727d7685d1d60",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "new_native_guest_API_or_model_calls": 0
+}

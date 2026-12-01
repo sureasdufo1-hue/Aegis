@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scope": "REVIEWED_INVESTIGATION_ANSWERS",
+  "case_id": "web-sql-20261126-01",
+  "candidate_id": "98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd",
+  "origin": "HISTORICAL_MEASURED",
+  "source_context_sha256": "30998637bc8d4fa80bee781bc5c585a717b2b4c26b740db1986915f9fa6e1171",
+  "basis_sha256": "5cda6d5014698fb93459e370fea7bcb7869e208b26e1b8a8bee05081a97ec70e",
+  "binding": {
+    "case_id": "web-sql-20261126-01",
+    "draft_sha256": "310dd046cfde906555b045b9ee551bb78c72b25ebd7ce0aa398603f1636198b5",
+    "input_sha256": "197edf48d5c71b2927ddb8e1448e3da2b14df0fcee8e96ed76505bee7f942e05",
+    "review_entry_sha256": "41342ffa36b2989b4fcfdde609b771e43602e3027e30a363bd8c7382971e593e",
+    "review_id": "99574e6a-38f8-4aed-ab97-08bd803db883",
+    "runtime_proof_sha256": "4c752d1f80a09e27149d62b44f5002a0d944b83d064ce30bb1f456d318be9675",
+    "source_sha256": "cf1afeb4021a7757660e2d5d68bb625cabddd548eb6bace26148f3b3c50721aa"
+  },
+  "work": {
+    "work_id": "cf22b265-d06c-4a0c-b1e1-6308073f2005",
+    "revision": 6,
+    "entry_sha256": "058da261c3a44a89ae3260db12e53f9f761d9df1d358b5c0708ea9349b6ca886"
+  },
+  "review": {
+    "reviewer": "Codex 근거 검토 · 사용자 위임",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "reviewed_at_utc": "2026-11-28T05:18:20.035933Z",
+    "reason": "두 보존 사례의 실제 PCAP/EVE bytes·record·SHA와 원 판정을 대조한 사용자 위임 Codex의 로컬 검토다. 질문1의 관측 차이와 질문2의 미확인을 분리하며 인증된 사람 승인·조치 권한·지식 승격을 부여하지 않는다."
+  },
+  "answers": [
+    {
+      "answer": "EV-INTEL-014의 보존 PCAP/EVE 직접 대조 결과, 두 요청은 모두 HEAD /index.html?lab=<실행별 표식>&q=union+select HTTP/1.1이다. 메서드·경로·q 조건은 같고 lab 값과 관측 시각만 다르다. 두 Sensor 요청 record4(158B payload)와 Victim record3의 요청 bytes가 각 사례에서 일치한다. EVE 첨부는 기존 record8/선택 record7의 payload0B ACK로 요청과 구분했다. 두 사례의 관측 차이는 확인했지만 같은 공격자·새 침해·현재 상태는 판단하지 않는다.",
+      "answer_evidence_refs": [
+        "E1",
+        "R1"
+      ],
+      "evidence_refs": [
+        "E1",
+        "R1"
+      ],
+      "question": "이번 탐지와 2026년 11월 24일의 탐지 사이에 HTTP 메서드와 URI가 어떻게 다릅니까?",
+      "question_id": "4233e9c43773ade611d03d0cd7cca937710d7cbb8abf8856928d086945d701ca",
+      "reason": "R1의 관측 차이를 확인하기 위함.",
+      "status": "EVIDENCE_RECORDED",
+      "verified_scope": [
+        "두 Sensor 원본 요청 record4와 Victim 요청 record3의 payload를 대조했다.",
+        "HEAD·/index.html·q=union+select는 같고 실행별 lab 값과 시각은 다르다.",
+        "선택 EVE 메서드/URL은 해당 요청과 일치하고 ACK 첨부는 요청과 다르다."
+      ],
+      "unknowns": [
+        "이 두 흐름의 비교는 동일 공격자·새 침해·현재 서버 상태를 입증하지 않는다."
+      ],
+      "evidence_ids": [
+        "EV-INTEL-014"
+      ]
+    },
+    {
+      "answer": "EV-INTEL-014에서 두 Sensor 응답 record6의 HTTP/1.0 200 OK·헤더185B·관측 본문0B를 확인했다. HTTP200·URI 표식·Server 헤더만으로 실제 SQL 실행·서비스 침해를 입증할 수 없다. 검토한 보존 자료에는 해당 요청에 연결된 서버 애플리케이션·DB 감사로그/질의 결과·호스트 변경 근거가 없어 SQL 실행과 서비스 침해는 미확인이다. 기존 승인 무해 표식의 BENIGN 및 EV-E2E-005 UTF8 FAIL은 유지한다.",
+      "answer_evidence_refs": [
+        "E1"
+      ],
+      "evidence_refs": [
+        "E1",
+        "K1"
+      ],
+      "question": "실제 SQL 실행과 서비스 침해의 증거는 무엇인가요?",
+      "question_id": "39dcc108ad93d63e41c67eb2b4a6145efbe3b496df63a810751bc6825073a624",
+      "reason": "E1의 미확인 사항을 구별하기 위함.",
+      "status": "UNKNOWN",
+      "verified_scope": [
+        "두 Sensor 응답 record6에서 HTTP/1.0 200 OK·헤더185B·관측 본문0B를 읽었다."
+      ],
+      "unknowns": [
+        "실제 SQL 실행·서비스 침해는 미확인이다.",
+        "검토 자료에 해당 요청과 결속된 서버/DB 감사로그·질의 결과·호스트 변경 근거가 없다."
+      ],
+      "evidence_ids": [
+        "EV-INTEL-014"
+      ]
+    }
+  ],
+  "playbook": {
+    "route_id": "03-web-reviewed-questions",
+    "path": "playbooks/supplements/03_web_reviewed_questions_2026-11-28.md",
+    "sha256": "880890ef19e7b8700280fa7423d478b3ebb7c69d41bbc326acd096a06c59c059"
+  },
+  "source_artifacts": [
+    {
+      "id": "EV-INTEL-014",
+      "path": "evidence/EV-INTEL-014/packet-observations.json",
+      "sha256": "60985dcfc9439b8059b2f787ce0aa876f608b3bf6821d393e02d4a02297a4e3a"
+    }
+  ],
+  "actions_created": 0,
+  "case_verdict_changed": false,
+  "candidate_applied": false,
+  "knowledge_promoted": false
+}

@@ -1,0 +1,506 @@
+{
+  "result": "PASS",
+  "scope": "MEASURED_BASELINE_THREE_CASES_ONLY",
+  "data_provenance": "RUNTIME",
+  "cases": [
+    {
+      "case": "syn-negative",
+      "run_id": "recon-syn-neg-20261124-02",
+      "primary_probe_count": 2,
+      "suricata_sid": 9000005,
+      "suricata_rev": 1,
+      "suricata_alert_count": 0,
+      "snort_alert_count": 0,
+      "captures": {
+        "sensor": {
+          "filename": "syn-negative-sensor.pcap",
+          "source_vm": "soc-sensor",
+          "guest_source": "/var/lib/soc-lab-recon/recon-syn-neg-20261124-02/capture.pcap",
+          "bytes": 480,
+          "sha256": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+          "actual_capture_argv": [
+            "tcpdump",
+            "-i",
+            "ens38",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45120 or port 45121 or port 45122)"
+          ],
+          "capture_started_at_utc": "2026-11-24T10:30:33.780726+00:00",
+          "capture_ended_at_utc": "2026-11-24T10:30:35.852675+00:00",
+          "pcap_sha256_local": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+          "pcap_sha256_remote": "888e14b3c01fafcef4c8234378cd3370020bcfb51da0e1ac310f194c8b55fb78",
+          "record_count": 6,
+          "capture_direction": "bidirectional",
+          "full_eof_verified": true,
+          "tcpdump_statistics": {
+            "captured": 6,
+            "received_by_filter": 6,
+            "dropped_by_kernel": 0
+          }
+        },
+        "victim": {
+          "filename": "syn-negative-victim.pcap",
+          "source_vm": "soc-victim",
+          "guest_source": "/var/lib/soc-lab-recon/recon-syn-neg-20261124-02/capture.pcap",
+          "bytes": 328,
+          "sha256": "75698e1f670ce3f8adcd1437d5f32a0c6132b76d4c459144660a9d8f74656fc1",
+          "actual_capture_argv": [
+            "tcpdump",
+            "-i",
+            "ens33",
+            "-p",
+            "-Q",
+            "in",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45120 or port 45121 or port 45122)"
+          ],
+          "capture_started_at_utc": "2026-11-24T10:30:33.802197+00:00",
+          "capture_ended_at_utc": "2026-11-24T10:30:35.906775+00:00",
+          "pcap_sha256_local": "75698e1f670ce3f8adcd1437d5f32a0c6132b76d4c459144660a9d8f74656fc1",
+          "pcap_sha256_remote": "75698e1f670ce3f8adcd1437d5f32a0c6132b76d4c459144660a9d8f74656fc1",
+          "record_count": 4,
+          "capture_direction": "ingress",
+          "full_eof_verified": true,
+          "tcpdump_statistics": {
+            "captured": 4,
+            "received_by_filter": 6,
+            "dropped_by_kernel": 0
+          }
+        }
+      },
+      "matched_packets": [],
+      "range_summary": {
+        "range_start": 212642714,
+        "range_end": 212796680,
+        "range_bytes": 153966,
+        "range_sha256": "bbc9ca7aeaac73f885e1e07c3bda62ef33b919b782817cfc649ab472d0e3f87b",
+        "all_complete_lines": 25,
+        "foreign_lines_not_exported": 25,
+        "checkpoint_sha256": "a9cef2a63c9a021b9180730b53b931e0d589e3a288aa754776648a958ae92bdf",
+        "range_observed_at_utc": "2026-11-24T10:32:01.579585+00:00"
+      },
+      "whole_eve_range_hash_independently_recomputed": false,
+      "engine": {
+        "pid": 121429,
+        "process_start_ticks": 85324250,
+        "argv": [
+          "/usr/bin/suricata",
+          "--af-packet",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "--pidfile",
+          "/run/suricata.pid",
+          "--user",
+          "suricata",
+          "--group",
+          "suricata"
+        ],
+        "executable": "/usr/bin/suricata",
+        "version_output": "This is Suricata version 8.0.6 RELEASE",
+        "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+        "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+        "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+        "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+        "ifaces": [
+          "ens38"
+        ]
+      }
+    },
+    {
+      "case": "syn-positive",
+      "run_id": "recon-syn-pos-20261124-01",
+      "primary_probe_count": 3,
+      "suricata_sid": 9000005,
+      "suricata_rev": 1,
+      "suricata_alert_count": 1,
+      "snort_alert_count": 1,
+      "captures": {
+        "sensor": {
+          "filename": "syn-positive-sensor.pcap",
+          "source_vm": "soc-sensor",
+          "guest_source": "/var/lib/soc-lab-recon/recon-syn-pos-20261124-01/capture.pcap",
+          "bytes": 632,
+          "sha256": "c97adffa3951ba18d66421ff32e18391f2628e2b865eed0f3c3f154e0910c0d0",
+          "actual_capture_argv": [
+            "tcpdump",
+            "-i",
+            "ens38",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45130 or port 45131 or port 45132)"
+          ],
+          "capture_started_at_utc": "2026-11-24T10:33:49.570367+00:00",
+          "capture_ended_at_utc": "2026-11-24T10:33:51.896584+00:00",
+          "pcap_sha256_local": "c97adffa3951ba18d66421ff32e18391f2628e2b865eed0f3c3f154e0910c0d0",
+          "pcap_sha256_remote": "c97adffa3951ba18d66421ff32e18391f2628e2b865eed0f3c3f154e0910c0d0",
+          "record_count": 8,
+          "capture_direction": "bidirectional",
+          "full_eof_verified": true,
+          "tcpdump_statistics": {
+            "captured": 8,
+            "received_by_filter": 8,
+            "dropped_by_kernel": 0
+          }
+        },
+        "victim": {
+          "filename": "syn-positive-victim.pcap",
+          "source_vm": "soc-victim",
+          "guest_source": "/var/lib/soc-lab-recon/recon-syn-pos-20261124-01/capture.pcap",
+          "bytes": 404,
+          "sha256": "e0c70e0845b92b1e798b103a32c9e90de81a1f248897ee72b9fd642388bcaf11",
+          "actual_capture_argv": [
+            "tcpdump",
+            "-i",
+            "ens33",
+            "-p",
+            "-Q",
+            "in",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "tcp and host 10.77.20.20 and host 10.77.30.20 and (port 45130 or port 45131 or port 45132)"
+          ],
+          "capture_started_at_utc": "2026-11-24T10:33:49.595253+00:00",
+          "capture_ended_at_utc": "2026-11-24T10:33:51.921213+00:00",
+          "pcap_sha256_local": "e0c70e0845b92b1e798b103a32c9e90de81a1f248897ee72b9fd642388bcaf11",
+          "pcap_sha256_remote": "e0c70e0845b92b1e798b103a32c9e90de81a1f248897ee72b9fd642388bcaf11",
+          "record_count": 5,
+          "capture_direction": "ingress",
+          "full_eof_verified": true,
+          "tcpdump_statistics": {
+            "captured": 5,
+            "received_by_filter": 8,
+            "dropped_by_kernel": 0
+          }
+        }
+      },
+      "matched_packets": [
+        {
+          "sensor_record": 7,
+          "victim_record": 5,
+          "packet_sha256": "166f83c581525b2dddcb183b6788599c0a81fd1f57084687570075263f64e27c",
+          "packet_bytes": 60,
+          "packet_timestamp_ns": 1795516430653596000,
+          "eve_timestamp": "2026-11-24T10:33:50.653596+0000",
+          "eve_flow_id": 1962749172518982,
+          "eve_line_sha256": "8a409f3d5a92ca3e02eff80f4e286c881d9617866abe1ad4aa852c756e64d911",
+          "eve_line_without_lf_sha256": "af49efc6a745fc8f4da085d2855ea6095c972aa25dbb8ac64f81c05d6c5c1b19",
+          "offset_start": 212913124,
+          "offset_end": 212914051
+        }
+      ],
+      "range_summary": {
+        "range_start": 212824006,
+        "range_end": 212984187,
+        "range_bytes": 160181,
+        "range_sha256": "a6d2473f805b556522795dab1b0719fb447a4eace4ff112c9aa9a41e8cbd116d",
+        "all_complete_lines": 22,
+        "foreign_lines_not_exported": 21,
+        "checkpoint_sha256": "17dceed0a014dfc0f7069777cdf8fe7973b8d3468d3841d85ef6970b4408b7c3",
+        "range_observed_at_utc": "2026-11-24T10:34:52.438557+00:00"
+      },
+      "whole_eve_range_hash_independently_recomputed": false,
+      "engine": {
+        "pid": 121429,
+        "process_start_ticks": 85324250,
+        "argv": [
+          "/usr/bin/suricata",
+          "--af-packet",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "--pidfile",
+          "/run/suricata.pid",
+          "--user",
+          "suricata",
+          "--group",
+          "suricata"
+        ],
+        "executable": "/usr/bin/suricata",
+        "version_output": "This is Suricata version 8.0.6 RELEASE",
+        "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+        "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+        "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+        "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+        "ifaces": [
+          "ens38"
+        ]
+      }
+    },
+    {
+      "case": "diagnostic",
+      "run_id": "recon-diag-baseline-20261124-01",
+      "primary_probe_count": 3,
+      "suricata_sid": 9000020,
+      "suricata_rev": 2,
+      "suricata_alert_count": 3,
+      "snort_alert_count": 3,
+      "captures": {
+        "sensor": {
+          "filename": "diagnostic-sensor.pcap",
+          "source_vm": "soc-sensor",
+          "guest_source": "/var/lib/soc-lab-recon/recon-diag-baseline-20261124-01/capture.pcap",
+          "bytes": 756,
+          "sha256": "8d9157f90503fd45fbf0f8ad6238b9a0efdb75bcf8724cc044140f57dc9bc13f",
+          "actual_capture_argv": [
+            "tcpdump",
+            "-i",
+            "ens38",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49520"
+          ],
+          "capture_started_at_utc": "2026-11-24T10:37:54.574234+00:00",
+          "capture_ended_at_utc": "2026-11-24T10:37:58.168026+00:00",
+          "pcap_sha256_local": "8d9157f90503fd45fbf0f8ad6238b9a0efdb75bcf8724cc044140f57dc9bc13f",
+          "pcap_sha256_remote": "8d9157f90503fd45fbf0f8ad6238b9a0efdb75bcf8724cc044140f57dc9bc13f",
+          "record_count": 6,
+          "capture_direction": "bidirectional",
+          "full_eof_verified": true,
+          "tcpdump_statistics": {
+            "captured": 6,
+            "received_by_filter": 6,
+            "dropped_by_kernel": 0
+          }
+        },
+        "victim": {
+          "filename": "diagnostic-victim.pcap",
+          "source_vm": "soc-victim",
+          "guest_source": "/var/lib/soc-lab-recon/recon-diag-baseline-20261124-01/capture.pcap",
+          "bytes": 390,
+          "sha256": "f4c058fbe41e5fc6e31d503bc6d4dfb41df0d59ed385fc28083dd9913ced1712",
+          "actual_capture_argv": [
+            "tcpdump",
+            "-i",
+            "ens33",
+            "-p",
+            "-Q",
+            "in",
+            "-n",
+            "-s",
+            "256",
+            "-U",
+            "-c",
+            "24",
+            "-w",
+            "-",
+            "icmp and host 10.77.20.20 and host 10.77.30.20 and (icmp[0] = 8 or icmp[0] = 0) and icmp[4:2] = 49520"
+          ],
+          "capture_started_at_utc": "2026-11-24T10:37:54.607548+00:00",
+          "capture_ended_at_utc": "2026-11-24T10:37:58.200606+00:00",
+          "pcap_sha256_local": "f4c058fbe41e5fc6e31d503bc6d4dfb41df0d59ed385fc28083dd9913ced1712",
+          "pcap_sha256_remote": "f4c058fbe41e5fc6e31d503bc6d4dfb41df0d59ed385fc28083dd9913ced1712",
+          "record_count": 3,
+          "capture_direction": "ingress",
+          "full_eof_verified": true,
+          "tcpdump_statistics": {
+            "captured": 3,
+            "received_by_filter": 6,
+            "dropped_by_kernel": 0
+          }
+        }
+      },
+      "matched_packets": [
+        {
+          "sensor_record": 1,
+          "victim_record": 1,
+          "packet_sha256": "66458d0c63d4c16fce45bba58e8a5cd828be41ce89e9197ee48c20b2df0d1885",
+          "packet_bytes": 106,
+          "packet_timestamp_ns": 1795516674915853000,
+          "eve_timestamp": "2026-11-24T10:37:54.915853+0000",
+          "eve_flow_id": 837337556190469,
+          "eve_line_sha256": "11092faf08ba4ec7f17a8b35c8d5913eebd7f792d004ac098d48f1f7d72ea285",
+          "eve_line_without_lf_sha256": "8b1b3b4f72b9032db53ae6110cfffb08632c7c86074c7e4206e019ac3d7be8a0",
+          "offset_start": 213189469,
+          "offset_end": 213190383
+        },
+        {
+          "sensor_record": 3,
+          "victim_record": 2,
+          "packet_sha256": "912f4c3e392145d2fe1863e487b77fab4dcc4188fd1f7e8e921c61d670ec2ee0",
+          "packet_bytes": 106,
+          "packet_timestamp_ns": 1795516675917675000,
+          "eve_timestamp": "2026-11-24T10:37:55.917675+0000",
+          "eve_flow_id": 837337556190469,
+          "eve_line_sha256": "9982559c52d8bcca7342b7262356272d2abd26f48ca0bb8321a481e224e76e65",
+          "eve_line_without_lf_sha256": "0b1cd2537399300fe65ced538c18c713a64451b5b06cf0fd95d137c16f651304",
+          "offset_start": 213190383,
+          "offset_end": 213191299
+        },
+        {
+          "sensor_record": 5,
+          "victim_record": 3,
+          "packet_sha256": "586fb46014380d83e291cd2ea48e92572d6ef7e18af7d7da9453ac0f7c88a3e8",
+          "packet_bytes": 106,
+          "packet_timestamp_ns": 1795516676919914000,
+          "eve_timestamp": "2026-11-24T10:37:56.919914+0000",
+          "eve_flow_id": 837337556190469,
+          "eve_line_sha256": "bab7fefb8c242c51dac149e5b61a2784be709cd34df51fecd0885cb57ddc00cd",
+          "eve_line_without_lf_sha256": "14b4da560dcb2766bed6e88453143f1c5c150cc2ad47152c71cf3258bc70bbd6",
+          "offset_start": 213191299,
+          "offset_end": 213192215
+        }
+      ],
+      "range_summary": {
+        "range_start": 213092048,
+        "range_end": 213280606,
+        "range_bytes": 188558,
+        "range_sha256": "877119e03d183d44b75c268702fb73e766f0a84f59e3fb40ff27956a56b1a6f8",
+        "all_complete_lines": 27,
+        "foreign_lines_not_exported": 24,
+        "checkpoint_sha256": "97feb3cc8dd2777203d1d38d7fadcb6e8dfb5e74233f8d2b88d34d2dce2b1990",
+        "range_observed_at_utc": "2026-11-24T10:39:15.914989+00:00"
+      },
+      "whole_eve_range_hash_independently_recomputed": false,
+      "engine": {
+        "pid": 121429,
+        "process_start_ticks": 85324250,
+        "argv": [
+          "/usr/bin/suricata",
+          "--af-packet",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "--pidfile",
+          "/run/suricata.pid",
+          "--user",
+          "suricata",
+          "--group",
+          "suricata"
+        ],
+        "executable": "/usr/bin/suricata",
+        "version_output": "This is Suricata version 8.0.6 RELEASE",
+        "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+        "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+        "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+        "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+        "ifaces": [
+          "ens38"
+        ]
+      }
+    }
+  ],
+  "total_original_pcaps": 6,
+  "total_original_pcap_bytes": 2990,
+  "native_completed_at_utc": "2026-11-24T10:41:30.308236+00:00",
+  "null_detection": "NOT VERIFIED",
+  "representative_normal_workload_or_full_rule_equivalence": "NOT VERIFIED",
+  "verdict": "BENIGN",
+  "verdict_reason": "Authorized controlled Lab probes and normal diagnostic traffic; pattern match does not establish actual intrusion.",
+  "source_index": {
+    "runtime/suricata-integration-2026-11-24/recon-snort-native-baseline-01.json": {
+      "bytes": 135669,
+      "sha256": "6101da371f52ff0211bbd954168ae7a21c57eac096818c6f63803fb8a67457a4"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-negative-correlation-02.json": {
+      "bytes": 5836,
+      "sha256": "2fa4475b5582962a8e80a02e74e98c8c55d1af0ca2cc6aeaeaeb52bfe56e0abf"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-neg-20261124-02/comparison.json": {
+      "bytes": 15074,
+      "sha256": "0125c6a5d0e036382940e7ee776cccab40b144d2d0a501c7b724d2024ffa9a4b"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-neg-20261124-02/sensor.json": {
+      "bytes": 38921,
+      "sha256": "0d2f27a27ec8efcc606e44f93a03fbbdba17befbc607e4ab073122108f17cfa4"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-neg-20261124-02/victim.json": {
+      "bytes": 34632,
+      "sha256": "1f3cc69b8560c4f3b9f1f7cf1221ba83ab729c99341a6d42023d4125d878752b"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-positive-correlation-01.json": {
+      "bytes": 9521,
+      "sha256": "962c53feb674ed7b97c47854c82cee45bc0a1b369e7484a106aa976e07a29cc1"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-pos-20261124-01/comparison.json": {
+      "bytes": 18857,
+      "sha256": "8332c9bd4ee09de3e4ceba4fd9ca274e5a9a0bc003cef2e69ac831baa223e006"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-pos-20261124-01/sensor.json": {
+      "bytes": 39125,
+      "sha256": "e994c3f12714f79915625bac7a4a1250879debb113eba259e82275bcd6b82c05"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-pos-20261124-01/victim.json": {
+      "bytes": 34732,
+      "sha256": "5e57fedc9536337ab1b84098a91a8bb95432ce177174c8e9ea9fa789ade8841d"
+    },
+    "runtime/recon-validation-2026-11-24/recon-diagnostic-baseline-correlation-01.json": {
+      "bytes": 16665,
+      "sha256": "e8f6bb61ec7da601c4437778990f5c805a9f4cb0bb1706d3bb5b624ff1fd79d6"
+    },
+    "runtime/recon-validation-2026-11-24/recon-diag-baseline-20261124-01/comparison.json": {
+      "bytes": 13824,
+      "sha256": "7416624294f888d1a800171ba56ea2ea8927cdd6d50a0bbd249b5ce75b9c0a4b"
+    },
+    "runtime/recon-validation-2026-11-24/recon-diag-baseline-20261124-01/sensor.json": {
+      "bytes": 39325,
+      "sha256": "f55ebc95a6df45a27ae75669a996a2a0db6611e6b9c20adcdceb658357fddc9b"
+    },
+    "runtime/recon-validation-2026-11-24/recon-diag-baseline-20261124-01/victim.json": {
+      "bytes": 34747,
+      "sha256": "62804c0554e32867ea6b3a480bb9d131252c67e0d9723b9b47b3b717917cc9d3"
+    },
+    "runtime/recon-validation-2026-11-24/suricata-recon-runtime.rules": {
+      "bytes": 741,
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    "runtime/recon-validation-2026-11-24/cooldown-negative02-positive01.json": {
+      "bytes": 3225,
+      "sha256": "71d782101e95995ea25b0fae4b3582fa791d115710bad0803e771aa5e5911561"
+    },
+    "runtime/suricata-integration-2026-11-24/recon-suricata-apply-r02-01.json": {
+      "bytes": 380326,
+      "sha256": "3a1f82f35fe291a8ba27d2ef5c238e616058e5ad3895a7ca615f305437c60902"
+    },
+    "runtime/recon-validation-2026-11-24/native-snort-baseline-case-plan-01.json": {
+      "bytes": 1710,
+      "sha256": "4964499a390122e875701d11527e09c4dc41334ebca4d7aa6130ab06632fbd42"
+    },
+    "runtime/recon-validation-2026-11-24/native-snort-baseline-capture-acceptance-01.json": {
+      "bytes": 7950,
+      "sha256": "f6e1d3e9ccdfc4d64ce32f9cf1915507a77373f012d10ccdf96d899a7f64b45f"
+    },
+    "runtime/recon-validation-2026-11-24/native-snort-baseline-correlation-index-01.json": {
+      "bytes": 1278,
+      "sha256": "9044340174c893d8cdf2387da33c85ea18136724c9d448ae58cc91b6926ae66a"
+    },
+    "runtime/recon-validation-2026-11-24/native-snort-recon-r02.py": {
+      "bytes": 22196,
+      "sha256": "344e41a30fd8c2cecd1194638b478c3847babc92432c88cb8005fa533075e90b"
+    },
+    "runtime/recon-validation-2026-11-24/recon-syn-neg-20261124-01/comparison.json": {
+      "bytes": 8032,
+      "sha256": "d984a7cb420ca7f8449570958e114237fd43057dfae6d98162cebee342a33e4c"
+    }
+  },
+  "global_gates": "BLOCKED"
+}

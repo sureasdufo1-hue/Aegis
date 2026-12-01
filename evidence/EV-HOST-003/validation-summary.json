@@ -1,0 +1,310 @@
+{
+  "evidence_id": "EV-HOST-003",
+  "scope": "saved_artifact_consistency_validation_only",
+  "completed_at": "2026-11-23T20:13:46.614347+09:00",
+  "status": "PASS",
+  "readiness_gates": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-MIRROR-01": "FAIL",
+    "GATE-NET-01": "BLOCKED"
+  },
+  "checks": [
+    {
+      "check": "three saved evidence JSON documents parse",
+      "result": "PASS"
+    },
+    {
+      "check": "administrator observation completed with eleven successful queries",
+      "result": "PASS"
+    },
+    {
+      "check": "Hyper-V feature actually observed Enabled",
+      "result": "PASS"
+    },
+    {
+      "check": "four exact approved VMs are Saved Generation 2",
+      "result": "PASS"
+    },
+    {
+      "check": "three expected switches are recorded absent",
+      "result": "PASS"
+    },
+    {
+      "check": "seven lab adapters have no switch connection",
+      "result": "PASS"
+    },
+    {
+      "check": "Source Destination and management mirror flags are distinguished",
+      "result": "PASS"
+    },
+    {
+      "check": "four attached VHD metadata records are differencing with parents",
+      "result": "PASS"
+    },
+    {
+      "check": "virtual capacity 166 GiB and differencing file length 16 MiB remain separate",
+      "result": "PASS"
+    },
+    {
+      "check": "readiness and mirror gates have evidence-based non-PASS results",
+      "result": "PASS"
+    },
+    {
+      "check": "no claimed host configuration changes",
+      "result": "PASS"
+    },
+    {
+      "check": "runtime provenance is not synthetic",
+      "result": "PASS"
+    },
+    {
+      "check": "guest L3 packet visibility and disk integrity remain unverified",
+      "result": "PASS"
+    },
+    {
+      "check": "executed collector snapshot matches reviewed execution hash",
+      "result": "PASS"
+    },
+    {
+      "check": "current hardened collector source has its own correct hash",
+      "result": "PASS"
+    },
+    {
+      "check": "latest admin and storage C free-byte observations agree",
+      "result": "PASS"
+    },
+    {
+      "check": "storage budget remains blocked and I capacity is not added to C",
+      "result": "PASS"
+    },
+    {
+      "check": "VMware coverage remains nine checked two unconfirmed of eleven",
+      "result": "PASS"
+    },
+    {
+      "check": "VMnet dependency completeness remains BLOCKED",
+      "result": "PASS"
+    },
+    {
+      "check": "saved raw hash matches: runtime/wp03-admin-followup-2026-11-23/admin-20261123T195719/inventory.json",
+      "result": "PASS"
+    },
+    {
+      "check": "saved raw hash matches: runtime/wp03-admin-followup-2026-11-23/storage/storage-readonly-raw.json",
+      "result": "PASS"
+    },
+    {
+      "check": "saved raw hash matches: runtime/wp03-admin-followup-2026-11-23/storage/provisioning-declarations.json",
+      "result": "PASS"
+    },
+    {
+      "check": "saved raw hash matches: runtime/wp03-admin-followup-2026-11-23/storage/approved-lab-expanded-metadata.json",
+      "result": "PASS"
+    },
+    {
+      "check": "saved raw hash matches: runtime/wp03-admin-followup-2026-11-23/admin-20261123T195719/inventory.json",
+      "result": "PASS"
+    },
+    {
+      "check": "saved raw hash matches: runtime/wp03-admin-followup-2026-11-23/vmnet10/vmnet10-readonly-raw.json",
+      "result": "PASS"
+    },
+    {
+      "check": "saved raw hash matches: runtime/wp03-admin-followup-2026-11-23/vmnet10/vmware-inventory-network-raw.json",
+      "result": "PASS"
+    },
+    {
+      "check": "hardened collector and mirror regression run passed ten tests",
+      "result": "PASS"
+    },
+    {
+      "check": "all saved raw artifacts test output and executed snapshot are Git ignored",
+      "result": "PASS"
+    },
+    {
+      "check": "observed saved output ancestors are not Windows reparse points",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-003/metadata.md -> ../../scripts/collect_hyperv_readonly.ps1",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-003/metadata.md -> admin-hyperv-inventory.json",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-003/metadata.md -> storage-assessment.json",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-003/metadata.md -> vmnet10-dependencies.json",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-003/metadata.md -> validation-summary.json",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-003/metadata.md -> ../../docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-002/metadata.md -> ../EV-HOST-003/metadata.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-002/metadata.md -> host-readonly-inventory.json",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: evidence/EV-HOST-002/metadata.md -> ../EV-REPO-002/metadata.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md -> ../../evidence/EV-HOST-002/metadata.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md -> ../../evidence/EV-HOST-003/metadata.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md -> ../../scripts/collect_hyperv_readonly.ps1",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md -> ../../infrastructure/hyper-v/01_create_vswitches.ps1",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md -> ../02-architecture/DESIGN-ISSUE-002-APPROVED-PROFILE-RECONCILIATION.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md -> ../../evidence/EV-REPO-002/baseline-manifest.json",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md -> ../09-troubleshooting/VERSION-DRIFT-001-WAZUH.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md -> APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md -> ../../evidence/EV-REPO-002/metadata.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md -> ../../evidence/EV-HOST-002/metadata.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md -> ../../evidence/EV-HOST-003/metadata.md",
+      "result": "PASS"
+    },
+    {
+      "check": "local document link resolves: docs/04-deployment/AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md -> APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md",
+      "result": "PASS"
+    },
+    {
+      "check": "tracked diff has no whitespace errors",
+      "result": "PASS"
+    },
+    {
+      "check": "base commit and branch preserved without new commit",
+      "result": "PASS"
+    }
+  ],
+  "check_count": 52,
+  "local_links_checked": 21,
+  "files": [
+    {
+      "path": "evidence/EV-HOST-003/admin-hyperv-inventory.json",
+      "sha256": "f1b5c27f3a8f40808d594224f748fbeab1f8e350ff81315a85afc92c3e4e4d80"
+    },
+    {
+      "path": "evidence/EV-HOST-003/storage-assessment.json",
+      "sha256": "a313a7de81b2fc4a13ef2db8cf7a4d43768c64abe80ec03564eb36225946567e"
+    },
+    {
+      "path": "evidence/EV-HOST-003/vmnet10-dependencies.json",
+      "sha256": "410bdff6d1b8f2e4c098ed686561501eddda3a40dee7ba520001b9dde06a9b71"
+    },
+    {
+      "path": "scripts/collect_hyperv_readonly.ps1",
+      "sha256": "b5d07f42857f63baa15f30c8800029d36b0312c51fb21e2fa45326f3b3f6d853"
+    },
+    {
+      "path": "tests/test_hyperv_readonly_collector.py",
+      "sha256": "f177a840c57224cf35ebab14e4826e28cccf66df4762778b62cf3daac41bfb31"
+    },
+    {
+      "path": "evidence/EV-HOST-003/metadata.md",
+      "sha256": "2cba07c7b4905d36c837d852622cd8f36e476bd60a060b66a4f2c7b98e865f8a"
+    },
+    {
+      "path": "evidence/EV-HOST-002/metadata.md",
+      "sha256": "7ca83a88e029287ae38e5e706e569483c6a65dc1e1e78c776375abe9bff25edb"
+    },
+    {
+      "path": "docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md",
+      "sha256": "5a94a9f4e8e4ec94ddf745129a6d83bb0e4488d9f58696e53cfacf17a75deafd"
+    },
+    {
+      "path": "docs/04-deployment/AI_SECURITY_INTELLIGENCE_REPLAN_2026-11-23.md",
+      "sha256": "d860833335a92fe936faf0352bc6c8d82a690afd855d795e890c97c44c3790d8"
+    }
+  ],
+  "raw_artifacts": [
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/admin-20261123T195719/inventory.json",
+      "sha256": "24627f7a23bf5f7a3e8bdbc47b0197dd565948e48e0bd9b6f1c51ff7b6faabd7"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/storage/storage-readonly-raw.json",
+      "sha256": "bfcd58770570bfb6b3f47e756a873d5825db93aefbbc13c1ebc7e64b9251edd3"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/storage/provisioning-declarations.json",
+      "sha256": "124024c13891f6363711234a21b830a54054915b2a5ff2b23c3042c879a6a959"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/storage/approved-lab-expanded-metadata.json",
+      "sha256": "0dd4d97023740590148f642831c3daea07c0fb21492b725219f8412c4f141496"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/vmnet10/vmnet10-readonly-raw.json",
+      "sha256": "31df47b5812114b007a52c9190d69adbfec2b9a3b2ee16dda4a7a337e0da31c0"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/vmnet10/vmware-inventory-network-raw.json",
+      "sha256": "f38348bfe11015fa494b75804faf1e45d2685854d97c0711efc068cc85e335e0"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/collector-regression-output.txt",
+      "sha256": "0ba5db9e590885fc07713570c0f20cf40be36af60ecfbb828709313903746994"
+    },
+    {
+      "path": "runtime/wp03-admin-followup-2026-11-23/admin-20261123T195719/collector-executed.ps1",
+      "sha256": "f578398d274e3f4a2163018f486eded664551e9f9a65213de2f090fc349187e4"
+    }
+  ],
+  "regression_tests": {
+    "result": "PASS",
+    "passed": 10,
+    "elapsed_seconds": 6.79,
+    "output_path": "runtime/wp03-admin-followup-2026-11-23/collector-regression-output.txt",
+    "sha256": "0ba5db9e590885fc07713570c0f20cf40be36af60ecfbb828709313903746994",
+    "scope": "local collector boundary and synthetic mirror-cmdlet tests; no privileged host probes"
+  },
+  "git": {
+    "branch": "main",
+    "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit_created": false
+  },
+  "host_configuration_changes": [],
+  "note": "PASS is artifact consistency only. This script reads saved files and Git metadata, not Hyper-V runtime. It does not validate guests, disk chains, packet visibility, or IDS/SIEM readiness."
+}

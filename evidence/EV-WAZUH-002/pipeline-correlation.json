@@ -1,0 +1,97 @@
+{
+  "result": "PASS",
+  "scope": "SAME_THREE_FRESH_BENIGN_EVENTS_PACKET_EVE_AGENT_MANAGER_INDEXER_DASHBOARD_API_ONLY",
+  "data_provenance": "RUNTIME",
+  "verdict": "BENIGN",
+  "attack_mapping": "Not applicable",
+  "suricata_sid": 9039001,
+  "wazuh_rule_id": "100120",
+  "wazuh_rule_level": 3,
+  "positive_alerts": 3,
+  "negative_suricata_target_alerts": 0,
+  "manager_extra_target_alerts": 0,
+  "matched_indexer_dashboard_documents": 3,
+  "browser_ui_visual_verification": "NOT VERIFIED",
+  "joined_events": [
+    {
+      "icmp_id": 49330,
+      "icmp_seq": 1,
+      "frame_sha256": "764b9d2c7e81d9d9eeb66030f91f4ebb4cd3fa0de2ecb1dbae4e69850706e777",
+      "eve_line_sha256": "424833a2515b9c91ea5bdadbce1a355bd02490041eb2aa121d345cc7b3e25bb0",
+      "eve_without_lf_sha256": "3c41f17e97b940be3cbdac4b63ccfd1b1544a01e16f6205ac23423dc3e4ac5ce",
+      "manager_raw_line_sha256": "fac1f65abf63ad5b25f6acf981a75553a31b28968fca884f992bf9f96d0d0a4b",
+      "manager_alert_id": "1795510751.1195917",
+      "rule_id": "100120",
+      "level": 3,
+      "agent_id": "001",
+      "manager_timestamp": "2026-11-24T08:59:11.094+0000",
+      "suricata_timestamp": "2026-11-24T08:59:09.582545+0000",
+      "flow_id_exact_integer": 1662139566789978,
+      "manager_flow_id_observed": "1662139566789978.000000",
+      "indexer_flow_id_observed": "1662139566789978.000000",
+      "flow_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "document_id": "1ErHDKIBhpH2XjaZ1C0n",
+      "same_document_observed_via_indexer_and_dashboard_api": true
+    },
+    {
+      "icmp_id": 49330,
+      "icmp_seq": 2,
+      "frame_sha256": "755d3ad55425d9135a8c71c1397b38c7a16e0cf99437aed5fb34cf6bb7a5ecfe",
+      "eve_line_sha256": "648b07641a32be27133fc680294c243288b9e54305bf38faf3f46cebc40e8aaf",
+      "eve_without_lf_sha256": "b2bbee433dd5d8cb0241ad9391be17897686f59e35e20e513930fe1b28aeb7f1",
+      "manager_raw_line_sha256": "16d8edf636954671596cd0bf2485fe5d3f6c878b121f9b84526f596b27ce5d6f",
+      "manager_alert_id": "1795510751.1198133",
+      "rule_id": "100120",
+      "level": 3,
+      "agent_id": "001",
+      "manager_timestamp": "2026-11-24T08:59:11.136+0000",
+      "suricata_timestamp": "2026-11-24T08:59:10.584073+0000",
+      "flow_id_exact_integer": 1662139566789978,
+      "manager_flow_id_observed": "1662139566789978.000000",
+      "indexer_flow_id_observed": "1662139566789978.000000",
+      "flow_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "document_id": "1UrHDKIBhpH2XjaZ2C0O",
+      "same_document_observed_via_indexer_and_dashboard_api": true
+    },
+    {
+      "icmp_id": 49330,
+      "icmp_seq": 3,
+      "frame_sha256": "24ad359260beac236be96f1dae6a51f9da26224ab4aaed9bcbef32ff3745f96b",
+      "eve_line_sha256": "622a509f31e321feb47b0047266b9ea02b4d078638bd71343d8ee1753ae1a918",
+      "eve_without_lf_sha256": "037e6afdcb0c3f8f49bddf87d2335341b6b9f3d46ae18eb362c68429c6d47fc2",
+      "manager_raw_line_sha256": "1e4bedc3fcbfe810a8917f22e238828de28bd9523a17d9e1d26857238405cab3",
+      "manager_alert_id": "1795510753.1200351",
+      "rule_id": "100120",
+      "level": 3,
+      "agent_id": "001",
+      "manager_timestamp": "2026-11-24T08:59:13.093+0000",
+      "suricata_timestamp": "2026-11-24T08:59:11.585332+0000",
+      "flow_id_exact_integer": 1662139566789978,
+      "manager_flow_id_observed": "1662139566789978.000000",
+      "indexer_flow_id_observed": "1662139566789978.000000",
+      "flow_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "document_id": "1krHDKIBhpH2XjaZ4y3I",
+      "same_document_observed_via_indexer_and_dashboard_api": true
+    }
+  ],
+  "sources": {
+    "eve": {
+      "path": "runtime/suricata-integration-2026-11-24/siem-eve-live-collected-exact.json",
+      "bytes": 15887,
+      "sha256": "e268a409365ad8a686bf67a9054d71d8794fd8a432cee77e7cd3a4c40d9c9fc4"
+    },
+    "manager": {
+      "path": "runtime/wazuh-preparation-2026-11-24/manager-trace-siem-live-20261124-02-collect-3bc00695/collect.json",
+      "bytes": 57174,
+      "sha256": "15a271df13cf8ca70c129c485840e37479a0c2186f867a03bb6cd678da167bbd"
+    },
+    "indexer_dashboard_trace": {
+      "path": "runtime/wazuh-preparation-2026-11-24/config-20261124-01/trace-full-02.json",
+      "bytes": 9532,
+      "sha256": "2104d9ada70d6e305720a10efd31df475d6517289741ee2d5f332654a9918606"
+    }
+  }
+}

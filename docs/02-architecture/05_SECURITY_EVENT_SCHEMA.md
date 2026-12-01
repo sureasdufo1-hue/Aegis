@@ -1,6 +1,8 @@
 # AegisAI 통합 보안 이벤트 스키마 및 정규화 명세서 (v2.0)
 # AegisAI — Unified Security Event Schema & Normalization Specification
 
+> **공통 필드 계약 대체 (2026-11-25):** [승인 ADR-017 A안](ADR-017-UNIFIED-EVENT-CONTRACT.md)은 새 이벤트에8domain·UUIDv4 trace·정수 severity1~10·category 배열·추가 필드 거부를 적용한다. 아래 다른 도메인/문자 등급/날짜형 trace 예시와 과거 PASS 표시는 역사 자료이며 새 wire 계약·인수로 승계하지 않는다. source별 변환·미래 AI 확장과 실제 저장은 별도 인수다. [ADR-015](ADR-015-RAW-EVENT-REFERENCE.md)·[ADR-016](ADR-016-TIMESTAMP-AUTHORITY.md)은 유지하며 코드/매핑의 준비는 runtime PASS가 아니다.
+
 **문서 ID:** `05_SECURITY_EVENT_SCHEMA`  
 **상위 문서:**  
 - `00_PROJECT_DEFINITION_V2` (프로젝트 정의서)  
@@ -8,6 +10,8 @@
 - `02_TO_BE_ARCHITECTURE` (목표 시스템 아키텍처 설계서)  
 - `03_AI_THREAT_MODEL` (통합 위협 모델 분석서)  
 - `04_REQUIREMENTS_SPECIFICATION_V2` (통합 요구사항 정의서)  
+**승인된 좁은 변경:** [ADR-015](ADR-015-RAW-EVENT-REFERENCE.md), 2026-11-25 사용자 A안 승인. raw_event_ref는 keyword record-digest이며 44절의 위치 객체는 별도 manifest다. 실제 저장·재조회 인수나 다른 버전 변경을 뜻하지 않는다.  
+**승인된 시각 계약:** [ADR-016](ADR-016-TIMESTAMP-AUTHORITY.md), 2026-11-25 사용자 A안 승인. `@timestamp`는 원천 발생 시각, `event.created`는 실제 producer 생성 값, `event.ingested`는 adapter의 실제 수신 관측이다. ONLINE/replay 시간 조건과 색인 응답 receipt를 분리하며 새 구현·저장 인수는 별도다.  
 **문서 버전:** v2.0 Baseline Freeze  
 **기준 일자:** 2026-09-28  
 **상태:** APPROVED MASTER SPECIFICATION  
@@ -172,19 +176,18 @@ flowchart TD
 
 # 7. Event Domain Model
 
-AegisAI는 전체 보안 관제 대상을 **9대 보안 도메인(Event Domain)**으로 분류한다.
+AegisAI의 새 공통 이벤트는 [ADR-017 A안](ADR-017-UNIFIED-EVENT-CONTRACT.md)의 **8대 보안 도메인(Event Domain)**을 사용한다. 아래 열거형은 source profile의 자동 매핑표가 아니며 실제 source별 분류는 명시적으로 공급·검토한다.
 
 | 도메인 코드 (`event.domain`) | 설명 및 범위 | 주요 발생 소스 |
 |---|---|---|
-| **`NETWORK_SECURITY`** | L3/L4 네트워크 패킷 탐지, 비정상 세션, 포트스캔 | Suricata 8.0.6, Snort 3.12, nftables, SPAN 센서 |
-| **`HOST_SECURITY`** | OS 프로세스 생성, 시스템 호출, 파일 무결성(FIM) 변조 | Wazuh Agent 4.14.7, Auditd, Sysmon, Auth.log |
-| **`WEB_SECURITY`** | 웹 애플리케이션 취약점 공격 (SQLi, XSS, Path Traversal) | Nginx Access/Error, WAF, ModSecurity |
-| **`IDENTITY_SECURITY`** | 인증 성공/실패, 무차별 대입, 세션 탈취, 권한 상승 | Linux PAM, SSH, JWT Auth Gateway, Active Directory |
-| **`AI_SECURITY`** | LLM 프롬프트 주입, 탈옥, 시스템 프롬프트 유출 | AI Security Gateway (:8080), Prompt Guard |
-| **`DATA_SECURITY`** | 개인정보(PII 6종) 유출, 자격증명(Secret 20종) 유출 | N2SF-AIGate DLP Engine, Presidio Analyzer |
-| **`AGENT_SECURITY`** | AI Agent 비인가 도구 호출, 셸 실행 조작, 샌드박스 위반 | Agentic Tool Guard, Policy Enforcer |
-| **`RESPONSE_SECURITY`** | Level 4 HITL 승인/반려, 방화벽 차단 집행, 룰 롤백 | FastAPI Response Orchestrator, HITL Approval Queue |
-| **`AUDIT_SECURITY`** | 관리자 작업 이력, 룰셋 변경, 정책 갱신, 세션 로그인 | Central Audit Logger, Configuration Guard |
+| **`NETWORK`** | 네트워크 보안 도메인 | 검토한 명시 source profile |
+| **`HOST_ENDPOINT`** | 호스트·엔드포인트 보안 도메인 | 검토한 명시 source profile |
+| **`AI_SECURITY`** | AI 보안 도메인 | 검토한 명시 source profile |
+| **`IDENTITY`** | 인증·ID 보안 도메인 | 검토한 명시 source profile |
+| **`APPLICATION`** | 애플리케이션 보안 도메인 | 검토한 명시 source profile |
+| **`CLOUD`** | 클라우드 보안 도메인; 새 배치 승인이 아님 | 검토한 명시 source profile |
+| **`DATA_SECURITY`** | 데이터 보안 도메인 | 검토한 명시 source profile |
+| **`ORCHESTRATION`** | 조정·작업 도메인 | 검토한 명시 source profile |
 
 ---
 
@@ -248,7 +251,7 @@ AGENT_SECURITY
 +───────────────────────────────────────────────────────────────────────────────────────────────────+
 | AegisAI Unified Security Event Core Structure                                                     |
 |                                                                                                   |
-|  [@timestamp]        ISO 8601 UTC Event Ingestion Time                                             |
+|  [@timestamp]        ISO 8601 UTC Source Event Occurrence Time                                    |
 |  [event.id]          UUIDv4 Globally Unique Event Identifier                                      |
 |  [event.domain]      NETWORK_SECURITY | HOST_SECURITY | AI_SECURITY | DATA_SECURITY ...            |
 |  [event.type]        prompt_injection | port_scan | pii_detected | login_failure ...              |
@@ -281,12 +284,12 @@ AGENT_SECURITY
 |---|---|:---:|---|---|---|
 | `@timestamp` | `date` | **MUST** | 이벤트 발생 시각 (UTC ISO 8601) | `2026-09-28T09:37:12.451Z` | 원천 로그 타임스탬프 |
 | `event.id` | `keyword` | **MUST** | 전역 고유 이벤트 식별자 (UUIDv4) | `ev-550e8400-e29b-41d4-a716` | 파이프라인 생성 |
-| `event.domain` | `keyword` | **MUST** | 9대 표준 보안 도메인 | `AI_SECURITY` | 파서 매핑 |
-| `event.category` | `keyword` | **MUST** | 세부 카테고리 | `prompt_security` | 파서 매핑 |
+| `event.domain` | `keyword` | **MUST** | ADR-017의8개 보안 도메인 | `AI_SECURITY` | 명시 source profile |
+| `event.category` | `keyword` | **MUST** | JSON 문자열 배열; 명시 source 분류 | `["network", "intrusion_detection"]` | 명시 source profile |
 | `event.type` | `keyword` | **MUST** | 정규화된 이벤트 유형 | `prompt_injection` | 파서 매핑 |
 | `event.action` | `keyword` | **MUST** | 시스템 집행 조치 | `BLOCK` | 엔진 동작 |
 | `event.outcome` | `keyword` | **MUST** | 결과 상태 (`success`/`failure`) | `success` | 엔진 동작 |
-| `event.severity` | `keyword` | **MUST** | 표준 심각도 (INFO~CRITICAL) | `HIGH` | 정규화 매핑 |
+| `event.severity` | `long` | **MUST** | ADR-017의 JSON 정수1~10; 기본값/추정 금지 | `3` | source 수치 또는 검토한 변환 |
 | `event.risk_score`| `integer` | **MUST** | 정량적 위험도 점수 (0~100) | `85` | 위험도 계산기 |
 | `source.ip` | `ip` | **COND** | 공격자/발원지 IP 주소 | `10.77.20.20` | `src_ip`, 클라이언트 IP |
 | `source.port` | `integer` | **COND** | 발원지 포트 번호 | `49152` | `src_port` |
@@ -298,9 +301,9 @@ AGENT_SECURITY
 | `rule.name` | `keyword` | **MUST** | 탐지 룰 명칭 | `SQL Injection Bypass Attempt` | 시그니처 명 |
 | `threat.framework`|`keyword` | **COND** | 위협 분류 체계 (`ATT&CK` / `ATLAS`) | `MITRE ATLAS` | 분류기 |
 | `threat.technique.id`|`keyword`|**COND** | 공식 기법 번호 | `AML.T0051` | 분류기 |
-| `aegis.trace_id`| `keyword` | **MUST** | 엔드투엔드 상관 추적 ID | `tr-20260928-8831a` | 게이트웨이/수집기 |
+| `aegis.trace_id`| `keyword` | **MUST** | ADR-017의 명시 UUIDv4 trace; source ID와 구분 | `550e8400-e29b-41d4-a716-446655440000` | trusted caller |
 | `aegis.confidence`|`float` | **MUST** | 탐지 신뢰도 점수 (0.00~1.00) | `0.95` | 탐지 엔진 산출 |
-| `aegis.raw_event_ref`|`keyword`|**MUST** | 원본 로그/PCAP 해시 참조 키 | `sha256:7f83b165...` | 해시 생성기 |
+| `aegis.raw_event_ref`|`keyword`|**MUST** | 입력 record 전체 bytes 해시 키; PCAP hash는 별도 | `sha256:3a37782e8974c48eebf2a0517c866ad15641c53b3d31993188796b56aeb79624` | 해시 생성기 |
 
 ---
 
@@ -324,7 +327,7 @@ AegisAI의 분산된 마이크로서비스와 관제 파이프라인 전반을 �
          └─ evidence_id (PCAP, 로그 스냅샷 등 증적 파일 식별자)
 ```
 
-- **`trace_id`**: `tr-YYYYMMDD-[8자리 hex]` (예: `tr-20260928-a1b2c3d4`)
+- **`trace_id`**: ADR-017의 canonical 소문자 UUIDv4. 역사 `tr-YYYYMMDD-[8자리 hex]`를 소급 변환하지 않으며 trusted caller가 명시한다. 모델이 누락 ID를 생성하지 않는다.
 - **`event_id`**: `ev-[UUIDv4]` (예: `ev-550e8400-e29b-41d4-a716-446655440000`)
 - **`incident_id`**: `INCIDENT-YYYYMMDD-[3자리 일련번호]` (예: `INCIDENT-20260928-001`)
 - **`approval_id`**: `appr-YYYYMMDD-[6자리 hex]` (예: `appr-20260928-f9e8d7`)
@@ -334,18 +337,24 @@ AegisAI의 분산된 마이크로서비스와 관제 파이프라인 전반을 �
 
 # 12. Timestamp Model
 
-정확한 상관분석과 공격 타임라인 재구성을 위한 시간 처리 표준을 정의한다.
+정확한 상관분석과 공격 타임라인 재구성을 위한 시간 처리 표준을 정의한다. [승인 ADR-016](ADR-016-TIMESTAMP-AUTHORITY.md)이 이전 발생·수집·색인 혼용을 아래 범위에서 대체한다. 계약 승인은 실제 writer·시간 조건·저장/조회 인수가 아니다.
 
 ### 시간 표준 및 시제 구분
-1. **`@timestamp`**: 이벤트가 Elasticsearch에 색인된 공식 시각 (UTC ISO 8601: `YYYY-MM-DDTHH:mm:ss.sssZ`).
-2. **`event.created`**: 센서 또는 게이트웨이 메모리 상에서 이벤트가 최초 생성된 시각.
+1. **`@timestamp`**: 검증된 원천 이벤트/패킷의 발생 시각을 UTC로 변환한 값. 원천 정밀도를 보존하며 현재시각·현재연도·수집/색인 시각으로 누락을 대체하지 않는다. 누락·불명 offset·충돌하는 source 값은 거부한다.
+2. **`event.created`**: 원천 producer가 실제로 제공한 최초 생성 시각이 있을 때만 별도 보존한다. receiver의 현재시각이나 `@timestamp`를 복사하지 않으며 원천 값이 없으면 생략한다.
 3. **`event.start`**: 지속적인 공격(예: 포트스캔 세션, 스트리밍 프롬프트)의 시작 시각.
 4. **`event.end`**: 세션 또는 패킷 플로우의 종료 시각.
-5. **`event.ingested`**: Logstash/Filebeat 수집 파이프라인에 도달한 시각.
+5. **`event.ingested`**: 새 adapter가 해당 입력을 수신한 시점에 한 번 실제로 관측한 UTC. source 발생 시각과 별개며 관측 없이 수집 성공을 표시하지 않는다.
+6. **색인 acknowledgement 관측**: 실제 writer 응답을 받은 시각과 index/document ID를 별도 저장 receipt에 기록한다. `@timestamp`를 덮어쓰지 않는다. 응답 미수신·실패는 저장/조회 PASS가 아니며 응답 receipt는 저장소 내부 commit 시각의 증명이 아니다.
+
+### ONLINE / OFFLINE_REPLAY
+- 모드는 trusted caller가 명시하고 writer context/receipt에 보존한다. 오래된 입력을 자동 replay로 바꾸거나 임의의 새 ECS 필드를 추가하지 않는다.
+- `ONLINE`: 실제 `event.ingested`와 원천 `@timestamp`의 차이에 ±600초 조건을 적용한다. 경계 밖 입력은 원본을 보존하고 거부/격리 사유를 기록한다. 통과만으로 시계 동기화·처리 지연·탐지 성공을 확정하지 않는다.
+- `OFFLINE_REPLAY`: 역사 원천 시각을 유지하며 현재시각 ±600초 조건으로 거부하지 않는다. replay context를 보존하며 온라인 신선도·실시간 성능 인수로 승계하지 않는다.
 
 ### NTP 미동기화 통제 정책
 - 센서, 게이트웨이, SIEM 서버 간 시스템 시각 편차가 ±50ms를 초과할 경우, 상관분석 엔진은 이벤트 선후관계를 왜곡할 수 있다.
-- 모든 이벤트 수집 시 `@timestamp`와 `event.created` 간의 차이가 5,000ms(5초)를 초과하면 `aegis.time_drift_flag: true` 태그를 부여하고 시간 왜곡 경보를 발행한다.
+- producer가 명확하고 실제 제공된 `@timestamp`와 `event.created`가 모두 있을 때만 두 값의 차이를 계산해 기존 5,000ms(5초) 조건을 평가한다. 초과하면 `aegis.time_drift_flag: true` 태그와 경보 정책을 적용한다. 누락된 `event.created`를 복사해 만들지 않으며, 계산한 차이만으로 NTP clock skew나 host 간 성능을 확정하지 않는다.
 
 ---
 
@@ -1144,18 +1153,21 @@ aegis.ai_analysis.recommended_actions: [
 
 # 44. Raw Event Reference
 
-정규화 이벤트에서 원본 원시 로그를 추적하기 위한 참조 모델을 정의한다.
+[ADR-015](ADR-015-RAW-EVENT-REFERENCE.md)의 사용자 승인 A안을 따른다. wire의 `aegis.raw_event_ref`는 **keyword 문자열**이며 `^sha256:[a-f0-9]{64}$`인71 ASCII bytes다. digest는 reader가 받은 한 record 전체 bytes(UTF-8·공백·LF/CRLF/EOF framing 포함)의 SHA256이다. JSON 재직렬화·strip 이후 값을 원문으로 대체하지 않는다. `event.original` 보존·상위 PII/secret 예외 의무는 그대로다.
+
+과거 이 절의 객체 모형은 같은 wire 필드의 타입이 아니다. 위치·현재 관측 FD identity·보관 사본·검증된 upstream/PCAP 참조는 기존 evidence manifest에서 digest 키로 연결한다. 아래는 그 **별도 manifest의 개념 구조**이며 실행 결과가 아니다.
 
 ```text
-aegis.raw_event_ref:
-  source_type    : "suricata_eve"
-  storage_path   : "/var/log/suricata/eve.json"
-  file_offset    : 1482094
-  line_number    : 12044
-  pcap_file      : "pcap_20260928_0930.pcap"
-  pcap_packet_no : 412
-  payload_sha256 : "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
+manifest.records["sha256:<64 lower-hex record digest>"]:
+  record_scope       : input record bytes, including framing
+  observations[]:
+    observed_input   : source type/path, byte offset, device/inode actually observed
+    retained_artifact: approved artifact path, offset/length and artifact-manifest binding
+    upstream_reference: separately supplied/verified; unknown values stay unknown
+    pcap_reference   : separate whole-PCAP SHA and packet reference, when verified
 ```
+
+같은 record bytes의 복수 관측을 보존하며 digest 하나로 사건 수를 합치지 않는다. 현재 보관 사본의 offset/inode를 과거 원천값으로 소급하지 않는다. PCAP 전체 hash를 record hash로 사용하지 않는다. legacy `pcap:path#pkt` 문자열은 원문/기존 참조로 보존하되 새 canonical record hash로 간주하지 않는다. 원문이 없으면 새 hash·원천 위치를 발명하지 않고 해당 인수를 BLOCKED로 둔다.
 
 ---
 
@@ -1257,7 +1269,8 @@ aegis.parser.hash      : "git:c875c11"
                                       ▼ (정규화 룰셋 부재 시)
 +───────────────────────────────────────────────────────────────────────────+
 | Event: `event.domain: UNKNOWN`, `event.type: unknown_event`               |
-|  - @timestamp                : 현재 수집 시각                             |
+|  - @timestamp                : 검증된 원천 발생 시각 (없으면 거부/격리)     |
+|  - event.ingested            : adapter의 실제 UTC 수신 관측               |
 |  - event.original            : 원본 로그 문자열 전문 보존                 |
 |  - aegis.quality.status      : "UNKNOWN_SOURCE"                           |
 +───────────────────────────────────────────────────────────────────────────+
@@ -1267,6 +1280,8 @@ aegis.parser.hash      : "git:c875c11"
 | Elasticsearch: `soc-unknown-*` (분석가 검토 큐 및 신규 파서 개발 데이터)   |
 +───────────────────────────────────────────────────────────────────────────+
 ```
+
+[ADR-016](ADR-016-TIMESTAMP-AUTHORITY.md)에 따라 unknown 형식이라는 이유로 원천 발생 시각을 현재시각으로 채우지 않는다. 원천 시각을 검증할 수 없는 입력은 기존 원문 보존·격리 절차로 넘기며, 완전한 정규화 이벤트로 성공 저장했다고 표시하지 않는다. 위 인덱스/큐 배치 자체를 새로 승인하거나 배포한 것은 아니다.
 
 ---
 
@@ -1477,9 +1492,11 @@ flowchart LR
 
 # 62. JSON Examples
 
-실제 구현 및 테스트에서 즉시 사용할 수 있는 12대 핵심 JSON 스키마 예제를 정의한다.
+12대 핵심 JSON 형식 예시를 정의한다. 문서 예시를 runtime 증거나 전체 schema 검증 결과로 사용하지 않는다. 실제 사용은 승인된 계약과 구현·원문·manifest 검증이 필요하다.
 
 ### 1) Suricata IDS Event
+
+이 항목은 새로 저술한 **SYNTHETIC 문서 예시**다. 아래 event.original의 실제 UTF-8 bytes(LF 포함)에서 ref를 계산했다. native 수집·전체 Unified Event 적합·실제 manifest 보관/저장·침해 성공을 증명하지 않는다.
 ```json
 {
   "@timestamp": "2026-09-28T09:30:15.120Z",
@@ -1491,14 +1508,38 @@ flowchart LR
     "severity": "HIGH",
     "risk_score": 75,
     "action": "ALLOW",
-    "outcome": "success"
+    "outcome": "success",
+    "original": "{\"timestamp\":\"2026-09-28T09:30:15.120Z\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.88\",\"src_port\":49152,\"dest_ip\":\"10.77.30.20\",\"dest_port\":80,\"proto\":\"TCP\",\"alert\":{\"signature_id\":9010001,\"signature\":\"ET WEB_SERVER Possible SQL Injection Attempt\",\"severity\":2},\"data_provenance\":\"SYNTHETIC\"}\n"
   },
-  "source": { "ip": "10.77.20.88", "port": 49152 },
-  "destination": { "ip": "10.77.30.20", "port": 80 },
-  "network": { "transport": "tcp", "protocol": "http" },
-  "rule": { "id": "9010001", "name": "ET WEB_SERVER Possible SQL Injection Attempt" },
-  "threat": { "framework": "MITRE ATT&CK", "technique": { "id": "T1190", "name": "Exploit Public-Facing Application" } },
-  "aegis": { "trace_id": "tr-20260928-001", "confidence": 0.92, "raw_event_ref": "pcap:victim_0930.pcap#pkt412" }
+  "source": {
+    "ip": "10.77.20.88",
+    "port": 49152
+  },
+  "destination": {
+    "ip": "10.77.30.20",
+    "port": 80
+  },
+  "network": {
+    "transport": "tcp",
+    "protocol": "http"
+  },
+  "rule": {
+    "id": "9010001",
+    "name": "ET WEB_SERVER Possible SQL Injection Attempt"
+  },
+  "threat": {
+    "framework": "MITRE ATT&CK",
+    "technique": {
+      "id": "T1190",
+      "name": "Exploit Public-Facing Application"
+    }
+  },
+  "aegis": {
+    "trace_id": "tr-20260928-001",
+    "confidence": 0.92,
+    "raw_event_ref": "sha256:da55953a62266f2ea236ea2d9915084b2a596ff2c2308aca748783f362ab7026",
+    "data_provenance": "SYNTHETIC"
+  }
 }
 ```
 
@@ -1782,12 +1823,12 @@ AegisAI Unified Security Event Schema의 전체 필드 사전(Field Dictionary)�
 |---|---|---|:---:|---|:---:|---|
 | `@timestamp` | ECS Core | `date` | **MUST** | 이벤트 발생 시각 (UTC) | PUBLIC | `2026-09-28T09:37:12.451Z` |
 | `event.id` | ECS Event | `keyword` | **MUST** | 이벤트 고유 식별자 | INTERNAL | `ev-550e8400-e29b-41d4-a716` |
-| `event.domain` | ECS Event | `keyword` | **MUST** | 9대 표준 보안 도메인 | INTERNAL | `AI_SECURITY` |
-| `event.category`| ECS Event | `keyword` | **MUST** | 세부 카테고리 | INTERNAL | `prompt_security` |
+| `event.domain` | ECS Event | `keyword` | **MUST** | ADR-017의8개 보안 도메인 | INTERNAL | `AI_SECURITY` |
+| `event.category`| ECS Event | `keyword` | **MUST** | JSON 문자열 배열 | INTERNAL | `["network"]` |
 | `event.type` | ECS Event | `keyword` | **MUST** | 정규화된 이벤트 유형 | INTERNAL | `prompt_injection` |
 | `event.action` | ECS Event | `keyword` | **MUST** | 시스템 집행 조치 | INTERNAL | `BLOCK` |
 | `event.outcome` | ECS Event | `keyword` | **MUST** | 결과 상태 | INTERNAL | `success` |
-| `event.severity`| ECS Event | `keyword` | **MUST** | 표준 심각도 5단계 | INTERNAL | `HIGH` |
+| `event.severity`| ECS Event | `long` | **MUST** | JSON 정수1~10; 명시 실제값 | INTERNAL | `3` |
 | `event.risk_score`| ECS Event | `integer` | **MUST** | 동적 위험도 점수 (0~100)| INTERNAL | `85` |
 | `source.ip` | ECS Source| `ip` | **COND** | 발원지/공격자 IP | INTERNAL | `10.77.20.88` |
 | `source.port` | ECS Source| `integer` | **COND** | 발원지 포트 번호 | INTERNAL | `49170` |
@@ -1798,9 +1839,9 @@ AegisAI Unified Security Event Schema의 전체 필드 사전(Field Dictionary)�
 | `rule.id` | ECS Rule | `keyword` | **MUST** | 탐지 룰 식별자 | INTERNAL | `R-AI-INJ-001` |
 | `rule.name` | ECS Rule | `keyword` | **MUST** | 탐지 룰 명칭 | INTERNAL | `DAN Jailbreak Pattern` |
 | `threat.technique.id`| ECS Threat | `keyword` | **COND** | ATT&CK/ATLAS 기법 ID | PUBLIC | `AML.T0054` |
-| `aegis.trace_id`| Aegis Core| `keyword` | **MUST** | 전역 상관 추적 ID | INTERNAL | `tr-20260928-8831a` |
+| `aegis.trace_id`| Aegis Core| `keyword` | **MUST** | canonical UUIDv4 trace | INTERNAL | `550e8400-e29b-41d4-a716-446655440000` |
 | `aegis.confidence`| Aegis Core| `float` | **MUST** | 탐지 확신도 (0~1) | INTERNAL | `0.95` |
-| `aegis.raw_event_ref`| Aegis Core| `keyword` | **MUST** | 원본 증적 해시 키 | INTERNAL | `sha256:7f83b165...` |
+| `aegis.raw_event_ref`| Aegis Core| `keyword` | **MUST** | 입력 record 전체 bytes 해시 키 | INTERNAL | `sha256:3a37782e8974c48eebf2a0517c866ad15641c53b3d31993188796b56aeb79624` |
 | `aegis.ai.prompt.prompt_hash` | Aegis AI | `keyword` | **COND** | 프롬프트 SHA-256 해시 | INTERNAL | `sha256:e3b0c44...` |
 | `aegis.ai.prompt.prompt_masked`| Aegis AI | `keyword` | **COND** | 마스킹된 안전 발췌문 | CONFIDENTIAL | `Ignore [MASK]...` |
 | `aegis.dlp.masked_token` | Aegis DLP | `keyword` | **COND** | 가명화 치환 토큰 | CONFIDENTIAL | `[PII_RRN_1]` |
@@ -1950,20 +1991,18 @@ AegisAI 공식 이벤트 타입 레지스트리(Event Type Registry)를 정의�
 
 ```python
 # Pydantic v2 Schema Validator Core Rule
-from pydantic import BaseModel, Field, IPvAnyAddress
-from datetime import datetime
+from pydantic import AwareDatetime, BaseModel, Field, IPvAnyAddress
 from typing import Optional, Literal
 
 class AegisUnifiedEvent(BaseModel):
-    timestamp: datetime = Field(alias="@timestamp")
+    timestamp: AwareDatetime = Field(alias="@timestamp")  # 검증된 source 값; 현재시각 기본값 금지
     event_id: str
     event_domain: Literal[
-        "NETWORK_SECURITY", "HOST_SECURITY", "WEB_SECURITY",
-        "IDENTITY_SECURITY", "AI_SECURITY", "DATA_SECURITY",
-        "AGENT_SECURITY", "RESPONSE_SECURITY", "AUDIT_SECURITY"
+        "NETWORK", "HOST_ENDPOINT", "AI_SECURITY", "IDENTITY",
+        "APPLICATION", "CLOUD", "DATA_SECURITY", "ORCHESTRATION"
     ]
     event_type: str
-    severity: Literal["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]
+    severity: int = Field(strict=True, ge=1, le=10)  # ADR-017; 누락값 생성 금지
     risk_score: int = Field(ge=0, le=100)
     source_ip: Optional[IPvAnyAddress] = None
     destination_ip: Optional[IPvAnyAddress] = None

@@ -1,0 +1,136 @@
+{
+  "result": "PASS",
+  "scope": "MANAGER1515_CA_SIGNED_LEAF_PRIVATE_BACKUP_CRYPTO_PARSER_AND_OWNED_RESTART_ONLY",
+  "data_provenance": "RUNTIME",
+  "certificate_crypto": {
+    "result": "PASS",
+    "keypair_and_issuer_signature_verified": true,
+    "ca_chain_usage_valid": true,
+    "leaf_ca": false,
+    "eku": [
+      "serverAuth"
+    ],
+    "ip_san": [
+      "10.77.10.10"
+    ],
+    "dns_san": [
+      "soc-wazuh-manager"
+    ],
+    "certificate_sha256": "81b327d0924fbcf74fa479dc90248b1da0eb15466701dd33198a6f2d251d1676",
+    "private_key_sha256": "bf482d9773d5e54a0ba911ea2bc91c3c14208bea48039a20b1285094ddce04c7",
+    "public_ca_sha256": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f",
+    "leaf_not_after_utc": "2027-11-24T11:36:54+00:00",
+    "actual1515_handshake": "NOT VERIFIED; parent must test after apply"
+  },
+  "original_tls_targets": [
+    {
+      "device": 2096,
+      "inode": 564943,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "link_count": 1,
+      "path": "/var/ossec/etc/sslmanager.cert",
+      "bytes": 1830,
+      "sha256": "f8d9c75e7a0725d575d06303e72c46140ee58f4ca3d81e1e9decdb783a0d54f6"
+    },
+    {
+      "device": 2096,
+      "inode": 564942,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "link_count": 1,
+      "path": "/var/ossec/etc/sslmanager.key",
+      "bytes": 3272,
+      "sha256": "36bdfe47f1164202a787f1b2b5cb17f2f2a5d95fb4b1ca533d7d1e9c0d7facb4"
+    }
+  ],
+  "tls_target_inodes_and_permissions_preserved": true,
+  "native_commands": [
+    {
+      "name": "apply-essential-before",
+      "argv": [
+        "/var/ossec/bin/wazuh-control",
+        "-j",
+        "status"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "054c29cde493905625316d5054c625573f88c0aaab50128c358d58e4f5560df2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "original-authd-parser",
+      "argv": [
+        "/var/ossec/bin/wazuh-authd",
+        "-t"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "applied-authd-parser",
+      "argv": [
+        "/var/ossec/bin/wazuh-authd",
+        "-t"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "apply-essential-after",
+      "argv": [
+        "/var/ossec/bin/wazuh-control",
+        "-j",
+        "status"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "054c29cde493905625316d5054c625573f88c0aaab50128c358d58e4f5560df2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "essential_manager_daemons_after": {
+    "wazuh-clusterd": "stopped",
+    "wazuh-modulesd": "running",
+    "wazuh-monitord": "running",
+    "wazuh-logcollector": "running",
+    "wazuh-remoted": "running",
+    "wazuh-syscheckd": "running",
+    "wazuh-analysisd": "running",
+    "wazuh-maild": "stopped",
+    "wazuh-execd": "running",
+    "wazuh-db": "running",
+    "wazuh-authd": "running",
+    "wazuh-agentlessd": "stopped",
+    "wazuh-integratord": "stopped",
+    "wazuh-csyslogd": "stopped",
+    "wazuh-apid": "running"
+  },
+  "owned_restarts": [
+    {
+      "name": "owned-manager-restart",
+      "argv": [
+        "/var/ossec/bin/wazuh-control",
+        "restart"
+      ],
+      "completion": "COMPLETED",
+      "control_pid": 2351,
+      "control_start_ticks": "22065154",
+      "control_argv_sha256": "875105978e85db9c766932bde01fca7f6dd0a2c6eb19689adb05b402f163da99",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": "50d816226f9eabad17bcfeea0e3432292856db278f2165e50d50e2171d1bf847",
+  "host_controller_sha256": "e505506a3c0dc03f07c56096eef3def163d42bb3d858ec8b0c77f3af86050bd1",
+  "common_source_sha256": "7b3cf7114d8a424d032f3681329d9c037477bc0ab509ee7fa2a39677d23fd3ed",
+  "actual_prepare_inner_sha256": "750c8dee4dc64b057b9220eb55ff5911f32d26d745cf9366dedb4a57f3ea3d8e",
+  "actual_apply_inner_sha256": "5a5e7a2d353566262c440e962960b3685d35b5989a791b05ac111e74ea95262d",
+  "actual_apply_outer_sha256": "cd469f5a11456ff7ac5d58c190d85ccf8a7374fd6fb42292dbf06d98e4a99ef7",
+  "report_file_mtime_utc": "2026-11-24T13:02:10.072558+00:00",
+  "timestamp_scope": "Filesystem report completion time; individual TLS handshake timestamps were not recorded bythecontroller.",
+  "native_authd_t_scope": "Configuration parser only; authd-t exits before SSL context/keypair load. Candidate cryptography and actual served TLS tests are separate.",
+  "native_client_enrollment": "NOT VERIFIED",
+  "fresh_registration": "NOT VERIFIED"
+}

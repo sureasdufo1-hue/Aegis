@@ -1,0 +1,115 @@
+{
+  "result": "PASS",
+  "kind": "LIVE_EVE_CHECKPOINT",
+  "scope": "SOURCE_BARRIER_ONLY",
+  "data_provenance": "RUNTIME",
+  "processing": "LIVE_AF_PACKET",
+  "run_id": "recon-ops-diag-20261124-01",
+  "case": "diagnostic",
+  "collector_sha256": "a4337d168ccf7ac57badb2ce9308144c3164c8d7e0331c1915c9ead115176cd7",
+  "source": {
+    "path": "/var/log/suricata/eve.json",
+    "device": 64512,
+    "inode": 82,
+    "uid": 110,
+    "gid": 110,
+    "mode": 420,
+    "link_count": 1
+  },
+  "engine": {
+    "pid": 1312,
+    "process_start_ticks": 1872,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "offset": 224238762,
+  "stat_size_at_checkpoint": 224238762,
+  "old_partial_bytes": 0,
+  "selected_sid": 9000020,
+  "expected_count": 3,
+  "checkpoint_at_utc": "2026-11-24T15:05:13.752195+00:00",
+  "checkpoint_epoch_ns": 1795532713752222778,
+  "checkpoint_monotonic_ns": 1494317798374,
+  "global_gates": "BLOCKED",
+  "commands": [
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata",
+        "--property=MainPID,ActiveState,SubState"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=1312\nActiveState=active\nSubState=running\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-V"
+      ],
+      "exit_code": 0,
+      "stdout": "This is Suricata version 8.0.6 RELEASE\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"message\":{\"count\":1,\"ifaces\":[\"ens38\"]},\"return\":\"OK\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "suricata",
+        "--property=MainPID,ActiveState,SubState"
+      ],
+      "exit_code": 0,
+      "stdout": "MainPID=1312\nActiveState=active\nSubState=running\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/suricata",
+        "-V"
+      ],
+      "exit_code": 0,
+      "stdout": "This is Suricata version 8.0.6 RELEASE\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/suricatasc",
+        "-c",
+        "iface-list"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"message\":{\"count\":1,\"ifaces\":[\"ens38\"]},\"return\":\"OK\"}\n",
+      "stderr": ""
+    }
+  ]
+}

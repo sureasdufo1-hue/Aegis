@@ -1,0 +1,121 @@
+{
+  "alert_packet_reference": {
+    "acknowledgement": 1879703701,
+    "dest_ip": "10.77.30.20",
+    "dest_port": 80,
+    "flags": 16,
+    "frame": 97,
+    "frame_sha256": "ee0b71518b2fa9fd7a9693e118304db43da160a94c7333c06d94d847e3332886",
+    "payload_bytes": 0,
+    "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post_login_request_line": false,
+    "sequence": 269091016,
+    "src_ip": "10.77.20.20",
+    "src_port": 46010,
+    "timestamp_us": 1600052109006000
+  },
+  "carving": {
+    "HTTP_status_200_does_not_establish_authentication": true,
+    "actual_authentication": "NOT ESTABLISHED",
+    "alert_frame_payload_bytes": 0,
+    "data_provenance": "SYNTHETIC",
+    "derived_alert_reference_frame": 7,
+    "derived_bytes": 1119,
+    "derived_request_frame": 4,
+    "derived_sha256": "342bd8626cb6ed4cad005dfe96bbc4762011ee7843ee41a4146773345cdeb144",
+    "global_gates": "BLOCKED",
+    "library_sha256": "93aa68d9dfe06b04546407acde1f259f946ad21d65ca75c5e22d3f6b8acb492a",
+    "matching_frames": 10,
+    "network_or_native_or_UI_calls": 0,
+    "query": {
+      "bidirectional": true,
+      "dest_ip": "10.77.30.20",
+      "dest_port": 80,
+      "filename": "post-10-threshold.synthetic.pcap",
+      "protocol": "TCP",
+      "src_ip": "10.77.20.20",
+      "src_port": 46010
+    },
+    "record_header_packet_bytes_and_timestamps_preserved": true,
+    "result": "PASS",
+    "scope": "DIRECT_LIBRARY_FIVE_TUPLE_CARVING_OF_ONE_SYNTHETIC_HTTP_TRANSACTION_ONLY",
+    "source_alert_reference_frame": 97,
+    "source_frame_numbers": [
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "source_manifest_expected_sha256": "51b20334fbd46d65efc3a94ce63d52b4f7df6fec73449730aa1c72532712cd3e",
+    "source_request_frame": 94,
+    "source_sha256": "51b20334fbd46d65efc3a94ce63d52b4f7df6fec73449730aa1c72532712cd3e"
+  },
+  "data_provenance": "SYNTHETIC",
+  "evidence_id": "EV-SURI-016",
+  "global_gates": "BLOCKED",
+  "interpretation_limits": [
+    "The alert packet reference is a payload-free ACK, not the packet carrying POST bytes.",
+    "Native HTTP transaction metadata and the same-five-tuple request are recorded separately.",
+    "HTTP status200 in this fixture is not authentication success.",
+    "Direct library carve does not establish an active API download, real traffic, general TCP reassembly, or unauthorized use."
+  ],
+  "native_EVE_sha256": "bc120b78a8461400d09d087654912683fadadce6b59803cff3aa61ee4e014f4c",
+  "native_HTTP_metadata": {
+    "hostname": "10.77.30.20",
+    "http_content_type": "text/plain",
+    "http_method": "POST",
+    "length": 64,
+    "protocol": "HTTP/1.1",
+    "status": 200,
+    "url": "/login"
+  },
+  "native_HTTP_tx_id": 0,
+  "original_evidence_manifest": {
+    "bytes": 60820,
+    "path": "evidence/EV-SURI-016/artifact-manifest.json",
+    "sha256": "1bebca7f877720cbd98d649fbf1721b77e01820eab873432786799fd92dc59fc"
+  },
+  "pcap_sha256": "51b20334fbd46d65efc3a94ce63d52b4f7df6fec73449730aa1c72532712cd3e",
+  "request_end_sequence_equals_alert_packet_sequence": true,
+  "result": "PASS",
+  "rule": {
+    "gid": 1,
+    "rev": 3,
+    "sid": 9020010
+  },
+  "same_flow_POST_frame": {
+    "acknowledgement": 1879703553,
+    "dest_ip": "10.77.30.20",
+    "dest_port": 80,
+    "flags": 24,
+    "frame": 94,
+    "frame_sha256": "96f8b1d537b30d0c3796796dc8e829951dc1fd005aa6db90ca34b62c085f38ff",
+    "payload_bytes": 199,
+    "payload_sha256": "ad82901bb0e4c07a9259ea9a6eb44ebc5422daf1fd1a82829e7ea249c4473b1c",
+    "post_login_request_line": true,
+    "sequence": 269090817,
+    "src_ip": "10.77.20.20",
+    "src_port": 46010,
+    "timestamp_us": 1600052109003000
+  },
+  "scope": "ONE_SYNTHETIC_OFFLINE_FIXTURE_HTTP_TRANSACTION_AND_DIRECT_LIBRARY_CARVING_ONLY",
+  "single_packet_POST_request_frame_numbers": [
+    4,
+    14,
+    24,
+    34,
+    44,
+    54,
+    64,
+    74,
+    84,
+    94
+  ],
+  "supplement": "HTTP_TRANSACTION_CONTEXT_01"
+}

@@ -1,0 +1,336 @@
+{
+  "recorded_at_utc": "2026-11-27T13:51:36.330904+00:00",
+  "scope": "REGISTERED_RETAINED_SOURCE_COMPARISON_NOT_CURRENT_ASSET_IMPACT_OR_NATIVE_MODEL",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/assessment-debian-1ec96d5f?origin=unverified",
+      "status": 200,
+      "response_sha256": "e9f21ad4b12269b93c241f53311133acfa87a24458623f5e13c4b2d3e104ec4f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/assessment-debian-1ec96d5f/report?origin=unverified",
+      "status": 200,
+      "response_sha256": "29c91f8e65a3365c5495fdc9d57d59898403c3b52ea07bbbfc59cb65932cb010"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/assessment-debian-1ec96d5f/ai-briefing?origin=unverified",
+      "status": 200,
+      "response_sha256": "ae86d4e02d5b10833c15f85b9970598613e5b2957646d718490dab70bdb6f6b9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/assessment-debian-1ec96d5f?origin=measured",
+      "status": 200,
+      "response_sha256": "c8ac6b53cb7749f067153e6763de38d4d018ea7badb0acb58aae2d34d34ccbd3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/integrated-assets/patch-demo-web?origin=measured",
+      "status": 200,
+      "response_sha256": "3f34d8061277580fea06c0bdbdf5528faecd575b6b2d1cd4e4c1bf29d8d58371"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/cases/web-sql-20261126-01",
+      "status": 200,
+      "response_sha256": "fc3bb65e9e6661a6a427378f7abb133b4ef45f6d9cf435098c35c398f577733b"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "response_sha256": "7be2ce2f56194a500fb359afff1bd08b1dcc606b3be6827f9c908a190d1ec21c"
+    }
+  ],
+  "review": {
+    "schema_version": 1,
+    "status": "AVAILABLE",
+    "asset_id": "assessment-debian-1ec96d5f",
+    "cve_id": "CVE-2014-0160",
+    "source_context_sha256": "a016c714757b1a3b6791954aab5460d805a8150f7debdd11ad2cf48afcfdefb8",
+    "kev_reference_sha256": "9a15eac264615171a71ecb377a9c231eb9abd4d7a13484aa5a65c6f70c234016",
+    "origin": "DETERMINISTIC_SOURCE_IMPACT_REVIEW",
+    "impact_assessment": "NOT_VERIFIED",
+    "incident_verdict": "NOT_EVALUATED",
+    "comparison": "RECORDED_SOURCE_FIX_CRITERION_MET",
+    "published_range_comparison": "RECORDED_OPENSSL_3_OUTSIDE_PUBLISHED_UPSTREAM_BRANCHES",
+    "summary_ko": "원천의 패키지·버전·관측 시각을 대조했으며 원 생산자는 수정 버전 기준 충족으로 판정했습니다. 현재 자산 영향은 미확인입니다.",
+    "evidence": [
+      {
+        "source_sha256": "216f6469c5624839df998f661fca458fd819226e7591baa5628912448028e2f5",
+        "finding_id": "83",
+        "source_asset_id": "DEBIAN-1ec96d5f",
+        "run_id": "AUTO-9abb119babac4483",
+        "origin": "NOT_VERIFIED",
+        "package": {
+          "binary_name": "libssl3:amd64",
+          "binary_version": "3.0.22-1~deb12u2",
+          "source_name": "openssl",
+          "source_version": "3.0.22-1~deb12u2",
+          "architecture": "amd64",
+          "distribution": "bookworm"
+        },
+        "observation": {
+          "observation_id": "75",
+          "record_locator": "/packages/74",
+          "observed_at_raw": "2026-11-22T00:01:33.362219+00:00",
+          "observed_at_utc": "2026-11-22T00:01:33.362219Z"
+        },
+        "ingestion": {
+          "imported_at_utc": "2026-11-22T00:01:33.431495Z",
+          "run_started_at_utc": "2026-11-22T00:01:33.362219Z",
+          "run_finished_at_utc": "2026-11-22T00:01:33.362219Z"
+        },
+        "producer_assessment": {
+          "decision": "package_patch_confirmed",
+          "decided_at_utc": "2026-11-22T00:01:33.775416Z",
+          "reason": "설치 패키지의 소스 버전이 공식 수정 버전을 충족합니다.",
+          "rule_version": "deb-source-version-1",
+          "comparator": "python-debian NativeVersion 1.1.1"
+        },
+        "vendor_advisory": {
+          "snapshot_id": "1",
+          "as_of": "2026-11-21T23:53:43.000000Z",
+          "source_url": "https://security-tracker.debian.org/tracker/data/json",
+          "source_sha256": "5e17528ed8d0bffd710ccc7c7a5fc2dc4b95858f48a3c4faef363c5ad6ce7e51",
+          "release": "bookworm",
+          "source_package": "openssl",
+          "cve_id": "CVE-2014-0160",
+          "fixed_version": "1.0.1g-1",
+          "tracker_status": "resolved"
+        }
+      }
+    ],
+    "evidence_gaps": [
+      "등록 원천의 실측 출처가 확인되지 않았습니다.",
+      "보존 관측 이후 현재 자산에서 실행 중인 라이브러리·제품의 버전과 연결 근거는 제공되지 않았습니다.",
+      "이 대조는 침해 여부·노출·패치 실행 또는 운영 승인을 입증하지 않습니다."
+    ],
+    "public_references": {
+      "schema_version": 1,
+      "cve_id": "CVE-2014-0160",
+      "origin": "EXTERNAL_PUBLISHED_REFERENCE",
+      "sources": [
+        {
+          "id": "OPENSSL-SECADV-20140407",
+          "publisher": "OpenSSL",
+          "title": "OpenSSL Security Advisory, 7 April 2014",
+          "source_url": "https://openssl-library.org/news/secadv/20140407.txt",
+          "published_at": "2014-04-07",
+          "published_at_precision": "DAY",
+          "publication_basis": "dated advisory heading",
+          "retrieved_at_utc": "2026-11-27T13:41:21.779146+00:00",
+          "bytes": 762,
+          "sha256": "34d421a5e22fd42664011a5d9c0fde9af94ee295f77766d324d4c7443714ec52",
+          "license": "NOT_DETERMINED",
+          "original_content_storage": "PRIVATE_RUNTIME_ONLY"
+        },
+        {
+          "id": "DEBIAN-CVE-2014-0160",
+          "publisher": "Debian Security Team",
+          "title": "Debian Security Tracker CVE-2014-0160",
+          "source_url": "https://security-tracker.debian.org/tracker/CVE-2014-0160",
+          "published_at": null,
+          "published_at_precision": "NOT_PROVIDED",
+          "publication_basis": "tracker page does not state publication timestamp",
+          "retrieved_at_utc": "2026-11-27T13:41:22.679976+00:00",
+          "bytes": 4923,
+          "sha256": "ad3b6abc40f0d8534d604f4a27dba9e396395d6d91a607f26f9ee6062e2d2ece",
+          "license": "NOT_DETERMINED",
+          "original_content_storage": "PRIVATE_RUNTIME_ONLY"
+        }
+      ],
+      "criteria": {
+        "upstream": {
+          "source_id": "OPENSSL-SECADV-20140407",
+          "version_scheme": "OPENSSL_UPSTREAM",
+          "affected_stable_branch": "1.0.1",
+          "affected_stable_from_inclusive": "1.0.1",
+          "affected_stable_before_exclusive": "1.0.1g",
+          "affected_beta_release": "1.0.2-beta1",
+          "advisory_fixed_release_tokens": [
+            "1.0.1g",
+            "1.0.2-beta2"
+          ],
+          "compile_time_mitigation": "-DOPENSSL_NO_HEARTBEATS"
+        },
+        "debian": {
+          "source_id": "DEBIAN-CVE-2014-0160",
+          "package_type": "SOURCE_PACKAGE",
+          "package_name": "openssl",
+          "release_rules": [
+            {
+              "release": "squeeze",
+              "status": "NOT_AFFECTED",
+              "fixed_version": null
+            },
+            {
+              "release": "wheezy",
+              "status": "FIXED_VERSION_PUBLISHED",
+              "fixed_version": "1.0.1e-2+deb7u5",
+              "advisory_id": "DSA-2896-1"
+            },
+            {
+              "release": "unstable",
+              "status": "FIXED_VERSION_PUBLISHED",
+              "fixed_version": "1.0.1g-1"
+            }
+          ],
+          "comparison_scope": "Exact distribution release and full package revision; upstream threshold alone does not assess a Debian backport."
+        },
+        "scope": {
+          "reference_snapshot_only": true,
+          "runtime_verified": false,
+          "asset_applicability": "NOT_EVALUATED",
+          "incident_verdict": "NOT_EVALUATED",
+          "observed_time_policy": "Source observation time must be kept distinct from import, run, database, review, and reference retrieval times.",
+          "identity_policy": "A package or CVE identifier alone does not establish the exact asset, loaded library, service exposure, or compromise.",
+          "authority_policy": "Public affected-version criteria do not authorize changing producer verdicts or approving actions."
+        }
+      },
+      "manifest_sha256": "017c9443e8ac7ad53e42d9cb116f631f8ccf15c245300b17abc17304f73bf5a3"
+    },
+    "model_executed": false,
+    "actions_created": 0,
+    "approval_requests": [],
+    "impact_sha256": "b68f134145262fdba164ac8c4d72a3e8cd2dbb055db85bdb7855e71f3910c50e"
+  },
+  "annotation": {
+    "origin": "DETERMINISTIC_SOURCE_IMPACT_REVIEW_ANNOTATION",
+    "impact_sha256": "b68f134145262fdba164ac8c4d72a3e8cd2dbb055db85bdb7855e71f3910c50e",
+    "impact_assessment": "NOT_VERIFIED",
+    "summary_ko": "원천의 패키지·버전·관측 시각을 대조했으며 원 생산자는 수정 버전 기준 충족으로 판정했습니다. 현재 자산 영향은 미확인입니다.",
+    "evidence_gaps": [
+      "등록 원천의 실측 출처가 확인되지 않았습니다.",
+      "보존 관측 이후 현재 자산에서 실행 중인 라이브러리·제품의 버전과 연결 근거는 제공되지 않았습니다.",
+      "이 대조는 침해 여부·노출·패치 실행 또는 운영 승인을 입증하지 않습니다."
+    ],
+    "next_questions_ko": [
+      "등록 원천의 수집 경로와 자산 식별을 확인할 근거가 있나요?",
+      "현재 실행 중인 제품·라이브러리의 버전과 관측 시각을 연결할 기록이 있나요?"
+    ],
+    "model_coverage": "NOT_INCLUDED_IN_MODEL_INPUT_OR_OUTPUT",
+    "ai_review_scope": "EXISTING_MODEL_DRAFT_ONLY"
+  },
+  "source_context_unchanged": true,
+  "kev_reference_unchanged": true,
+  "source_rows_unchanged": true,
+  "debian_report_old_prefix_preserved": true,
+  "debian_report_bytes": 71547,
+  "debian_report_sha256": "aa2c09d0410d6439114b6be090dbbe2d61097ca39fed958b1db54248f7134e4b",
+  "patch_report_and_native_ai_unchanged": true,
+  "case_report_unchanged": true,
+  "native_model_calls": 0,
+  "state_mutations": 0,
+  "state_files_unchanged": [
+    {
+      "path": "runtime/investigation-board-2026-11-27/workqueue-application/state/work.json",
+      "bytes": 17569,
+      "sha256": "0aa4c9e11a65499b3391cb1c120ae897ffb28159a27ae2ef79918f795d38d667"
+    },
+    {
+      "path": "runtime/asset-ai-fix-2026-11-27/retained-case-reviews.json",
+      "bytes": 3546,
+      "sha256": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c"
+    },
+    {
+      "path": "runtime/asset-ai-fix-2026-11-27/asset-reviews.json",
+      "bytes": 2654,
+      "sha256": "f19d861ee546e39c096f750c7fa4f23e74c468b33e7c0c2df6ad2805a441e76b"
+    },
+    {
+      "path": "runtime/investigation-board-2026-11-27/reviewed-case-candidate/candidates/98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd.json",
+      "bytes": 1807,
+      "sha256": "98dd213c9fcab5faca47744996690e446812e661886139416d7e02f2520ea376"
+    }
+  ],
+  "baseline_pins_unchanged": [
+    {
+      "path": "analyzer/ai/asset_briefing.py",
+      "bytes": 42704,
+      "sha256": "87e9e543ce5d5055392f889de7a3c8fb62d98310ee0e522940f57f0ebb5a365e",
+      "preserve_only": true
+    },
+    {
+      "path": "dashboard/asset_kev.py",
+      "bytes": 9524,
+      "sha256": "f5bfc67b5437fcce9f6f801963b4a96e48650a6c6ddaf4429aec31c703888040",
+      "preserve_only": true
+    },
+    {
+      "path": "analyzer/kev_catalog.py",
+      "bytes": 9856,
+      "sha256": "3591d9643575933ee4e66f0976331638776df4195effa80276ad4c813e4ff935",
+      "preserve_only": true
+    },
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "bytes": 1593,
+      "sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "preserve_only": true
+    },
+    {
+      "path": "docs/ai/reviewed-knowledge-2026-11-26.json",
+      "bytes": 3142,
+      "sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "preserve_only": true
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "bytes": 54325,
+      "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "preserve_only": true
+    },
+    {
+      "path": "evidence/EV-INTEL-009/artifact-manifest.json",
+      "bytes": 1235,
+      "sha256": "fa9bdbd6d6a4515785cd36f2c0dc2d01a85e69876d0e2412de288ef440a4ed70",
+      "preserve_only": true
+    },
+    {
+      "path": "data/intelligence/cisa-kev/source-manifest.json",
+      "bytes": 1002,
+      "sha256": "0a3d8470429acd825d257b26df806fb964e9b892cf46492d785d8d56eaca1c9a",
+      "preserve_only": true
+    },
+    {
+      "path": "data/intelligence/cisa-kev/known_exploited_vulnerabilities.json",
+      "bytes": 1898186,
+      "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a",
+      "preserve_only": true
+    },
+    {
+      "path": "data/intelligence/cisa-kev/LICENSE",
+      "bytes": 7469,
+      "sha256": "8dfcf2d0cba33bede386eb470daf2ac08caf6540fc2516baab10dd546f90938a",
+      "preserve_only": true
+    },
+    {
+      "path": "runtime/asset-ai-fix-2026-11-27/asset-registry-02.private.json",
+      "bytes": 3405,
+      "sha256": "e4a7b75b013640a29d7071cf1515a8ae21bebee21ee6544c990d418f8cda5fa5",
+      "preserve_only": true
+    },
+    {
+      "path": "dashboard/case_ai_review.py",
+      "bytes": 14186,
+      "sha256": "69be5c8f0a497ed5844d6343b6c74abeca365977cf842ca373cd7745632504cd",
+      "preserve_only": true
+    },
+    {
+      "path": "dashboard/case_briefing.py",
+      "bytes": 11212,
+      "sha256": "6fc30db967826bb971af3c9e68f6f62139dae0264364700a3001dd6475b3d1cb",
+      "preserve_only": true
+    },
+    {
+      "path": "dashboard/investigation_work.py",
+      "bytes": 23817,
+      "sha256": "e87ac3c5f5c20ce620753d3aab42335e9c3ddaad1234d114a076ad861e4681e0",
+      "preserve_only": true
+    }
+  ]
+}

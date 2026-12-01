@@ -1,0 +1,531 @@
+{
+  "result": "PASS",
+  "scope": "FOURTEEN_COLD_WAZUH_TREE_ARCHIVES_AND_PRIVATE_INPUT_PRESERVATION_ONLY",
+  "data_provenance": "RUNTIME",
+  "evidence_id": "EV-HOST-016",
+  "global_gates": "BLOCKED",
+  "private_source_report": {
+    "path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-04\\result.json",
+    "sha256": "78735f917c4c7a221ed15b02f7f3c521acce5a998fefabdf69568b17a346e6f6",
+    "bytes": 91663
+  },
+  "source_helper": {
+    "private_path": "runtime/ops-validation-2026-11-24/recovery-cold-backup-r06.py",
+    "sha256": "b382f0dfbb3d060db507d797e6c8029775f461d63269239a7026db887c2d9692"
+  },
+  "cold_point_at_utc": "2026-11-24T12:05:30.591268+00:00",
+  "backup_completed_at_utc": "2026-11-24T12:20:58.456010+00:00",
+  "finished_at_utc": "2026-11-24T12:21:06.752269+00:00",
+  "archive_count": 14,
+  "total_archive_bytes": 11329839104,
+  "total_member_records": 3725,
+  "archives": [
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/api/configuration",
+      "file": "manager-var_ossec_api_configuration.tar",
+      "bytes": 124416,
+      "sha256": "d727614390819c14a9d8da0f42d2fb7d187682e08d972ada7bcfa3002acc62c3",
+      "members": 13,
+      "regular_file_bytes": 114098,
+      "manifest_file": "manager-var_ossec_api_configuration.tar.members.json",
+      "manifest_sha256": "ec6515d016bf7d03d929e66780693b1f7c5c1c50f745270eed202778e6363c39",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/etc",
+      "file": "manager-var_ossec_etc.tar",
+      "bytes": 2895360,
+      "sha256": "891707a8a83dc5a6d5f89cbabf165d38503f678329a4df1d12a99baaadca617c",
+      "members": 77,
+      "regular_file_bytes": 2835682,
+      "manifest_file": "manager-var_ossec_etc.tar.members.json",
+      "manifest_sha256": "f502e4bbd440d32cf98f98659df5ab6e06d2339c65b094dcc39ed9d32dca0ecc",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/logs",
+      "file": "manager-var_ossec_logs.tar",
+      "bytes": 31882240,
+      "sha256": "59a134ed259012eb501e37e643832f8b7f7b2990b6f4bbb9a2b3dbded0b24312",
+      "members": 405,
+      "regular_file_bytes": 31538728,
+      "manifest_file": "manager-var_ossec_logs.tar.members.json",
+      "manifest_sha256": "b9ee03ee74cd4a1cb0613240ffd12baec19c5e4e7140afcbdd2d9c0db155c1e0",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/queue",
+      "file": "manager-var_ossec_queue.tar",
+      "bytes": 11284705792,
+      "sha256": "c3badee5b81132baa7152033eeab34fac4cd28e0be98f1cfcfa6d3f3aeac4574",
+      "members": 1560,
+      "regular_file_bytes": 11283529033,
+      "manifest_file": "manager-var_ossec_queue.tar.members.json",
+      "manifest_sha256": "9ed379ab17caaf252191a659fbdedd6675ad25aa071f431216c35603e8937084",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/var/multigroups",
+      "file": "manager-var_ossec_var_multigroups.tar",
+      "bytes": 1536,
+      "sha256": "aa8a0036782d77dcfe34b0fbf92dcfc0fd05604e6e7574c5a2b23a5dc2c46542",
+      "members": 1,
+      "regular_file_bytes": 0,
+      "manifest_file": "manager-var_ossec_var_multigroups.tar.members.json",
+      "manifest_sha256": "8c986ef78190f350dd2ff680239ffc7636c1b62bd9ffd6c8c8e350a8bb8260ae",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/integrations",
+      "file": "manager-var_ossec_integrations.tar",
+      "bytes": 67584,
+      "sha256": "619dd506914e61cff32646995ea0b0309347b2186d504ecf6652f15a67060456",
+      "members": 11,
+      "regular_file_bytes": 57375,
+      "manifest_file": "manager-var_ossec_integrations.tar.members.json",
+      "manifest_sha256": "f4158a3acbc2f93054e0be8292e2ab994160e34e89cc3483e3489ac953218632",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/active-response/bin",
+      "file": "manager-var_ossec_active-response_bin.tar",
+      "bytes": 292864,
+      "sha256": "4ea6cd74206280db351b678c4fbfddb7d8a83e335ec827b65c7be36f97cd87e0",
+      "members": 16,
+      "regular_file_bytes": 281950,
+      "manifest_file": "manager-var_ossec_active-response_bin.tar.members.json",
+      "manifest_sha256": "d02d8dba67f5682dde8b9e381ac169b62ad4fc30468ff5d3a519d98304ddb298",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/agentless",
+      "file": "manager-var_ossec_agentless.tar",
+      "bytes": 39936,
+      "sha256": "89fa462d8d9bb5a19fb6e7d2b4bc0f88ccb3a25cff691a2e61398a6e8ff7d2b1",
+      "members": 13,
+      "regular_file_bytes": 29286,
+      "manifest_file": "manager-var_ossec_agentless.tar.members.json",
+      "manifest_sha256": "33221e201a112465ae760f3ffd2007591fefa6ae059a1e00939c31fe14c22f0c",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/ossec/wodles",
+      "file": "manager-var_ossec_wodles.tar",
+      "bytes": 358912,
+      "sha256": "9561ac4a9d059dd0324d6542ba5e3dd9cabcd20e7335f95f1592f983f95199f6",
+      "members": 57,
+      "regular_file_bytes": 317689,
+      "manifest_file": "manager-var_ossec_wodles.tar.members.json",
+      "manifest_sha256": "2d1ab545e62cd35080e036840a006904313deac12e8907a6e4bef05073658dcf",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/etc/filebeat",
+      "file": "manager-etc_filebeat.tar",
+      "bytes": 500736,
+      "sha256": "d79fddafedf9697309cd5adcc6877d04fd36408efa1a5d2ef6e466b87556edcf",
+      "members": 25,
+      "regular_file_bytes": 482867,
+      "manifest_file": "manager-etc_filebeat.tar.members.json",
+      "manifest_sha256": "a978ac9f6d7714b382dae0f9cbf5591320e2451e3a73ef3fb6680b142e41b668",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-manager",
+      "source": "/var/lib/filebeat",
+      "file": "manager-var_lib_filebeat.tar",
+      "bytes": 250368,
+      "sha256": "433915299816f171bf9bb3c785e5460339b9d1dec4bb97fa72d155e95d155120",
+      "members": 6,
+      "regular_file_bytes": 244822,
+      "manifest_file": "manager-var_lib_filebeat.tar.members.json",
+      "manifest_sha256": "b0a8e02ad66d92e5a91b3de844a121da42ca066fef84a78a088d7a7151849ce4",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-indexer",
+      "source": "/var/lib/wazuh-indexer",
+      "file": "indexer-var_lib_wazuh-indexer.tar",
+      "bytes": 8710144,
+      "sha256": "b01700966ba89105c4991c31a5eed86c0a1bf9bdc168f457282d355854fec899",
+      "members": 1538,
+      "regular_file_bytes": 7587169,
+      "manifest_file": "indexer-var_lib_wazuh-indexer.tar.members.json",
+      "manifest_sha256": "9608ecae5f16738a6f914005c60f71ab306b543f45cc37dc3fcd5edf3b1bd746",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-dashboard",
+      "source": "/usr/share/wazuh-dashboard/data/wazuh/config",
+      "file": "dashboard-usr_share_wazuh-dashboard_data_wazuh_config.tar",
+      "bytes": 7680,
+      "sha256": "8d1f114acd2f1d343f7d8a9e38b35ca08ce6bdc941145982ebeae918f4485d14",
+      "members": 2,
+      "regular_file_bytes": 5480,
+      "manifest_file": "dashboard-usr_share_wazuh-dashboard_data_wazuh_config.tar.members.json",
+      "manifest_sha256": "6b0a6708a05fc07f3de2a510e543e927fcc17cb956b802b80843ae0d5f8efdf1",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "container": "soc-wazuh-dashboard",
+      "source": "/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom",
+      "file": "dashboard-usr_share_wazuh-dashboard_plugins_wazuh_public_assets_custom.tar",
+      "bytes": 1536,
+      "sha256": "fc3c8c960401a6541c4d2217d9780f3f6a29f1b0c500b91c888db0554930436e",
+      "members": 1,
+      "regular_file_bytes": 0,
+      "manifest_file": "dashboard-usr_share_wazuh-dashboard_plugins_wazuh_public_assets_custom.tar.members.json",
+      "manifest_sha256": "da01e77e3d9b35d29b84f59786ab60110029d8ac21551d2bd714d0847b5d75b1",
+      "whole_tar_eof_validated": true,
+      "copy_exit_code": 0,
+      "stderr_bytes": 0
+    }
+  ],
+  "disk_mapping": {
+    "private_path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\recovery-evidence-sources-20261124-01\\disk-map.json",
+    "sha256": "5d022c23c8b1b192067ce2d1b243b1ca67d5bfec189c6666f132e9efb5865319",
+    "bytes": 625,
+    "same_physical_disk": true,
+    "partitions": [
+      {
+        "DiskNumber": 0,
+        "PartitionNumber": 3,
+        "DriveLetter": "C",
+        "Size": 1891237888000
+      },
+      {
+        "DiskNumber": 0,
+        "PartitionNumber": 5,
+        "DriveLetter": "I",
+        "Size": 107373133824
+      }
+    ],
+    "observed_at_utc": "2026-11-24T12:26:09.100955+00:00"
+  },
+  "storage_before": {
+    "at_utc": "2026-11-24T12:05:27.424346+00:00",
+    "monotonic_seconds": 384932.7494898,
+    "c_free_bytes": 29520953344,
+    "i_free_bytes": 77169856512,
+    "docker_vhd": {
+      "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+      "apparent_bytes": 133719654400,
+      "allocated_bytes": 133719654400
+    }
+  },
+  "storage_after": {
+    "at_utc": "2026-11-24T12:21:06.752286+00:00",
+    "monotonic_seconds": 385872.0727313,
+    "c_free_bytes": 33808269312,
+    "i_free_bytes": 65838530560,
+    "docker_vhd": {
+      "path": "C:\\Users\\user\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+      "apparent_bytes": 133719654400,
+      "allocated_bytes": 133719654400
+    }
+  },
+  "adoption": {
+    "result": "PASS",
+    "failed_report_path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-03\\result.json",
+    "failed_report_sha256": "476881b583e450a5d60fe0195d772b3917aa843c925e95190175e3cb3a0aa418",
+    "adopted_names": [
+      "soc-wazuh-dashboard",
+      "soc-wazuh-manager"
+    ],
+    "no_stops_resent_to_adopted_sources": true,
+    "admitted_at_utc": "2026-11-24T12:05:27.535030+00:00"
+  },
+  "before_origin": "Historical all-running preimage of the exact adopted R05 owned stop interval",
+  "adopted_current_at_start": {
+    "soc-wazuh-manager": {
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "status": "exited",
+      "running": false,
+      "exit_code": 0,
+      "oom": false,
+      "ports": {
+        "1514/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": ""
+          }
+        ],
+        "1515/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": ""
+          }
+        ],
+        "55000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55000"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-indexer": {
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "image": "sha256:66b7640cce54f5f20a65e8320601b4570a1306d9f9b334d30bcaa324720a517c",
+      "status": "running",
+      "running": true,
+      "exit_code": 0,
+      "oom": false,
+      "ports": {
+        "9200/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "9200"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-dashboard": {
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "image": "sha256:eeff857a664b3c09d3df4407b8749a351f321e4f366ca60ea1dffaa76f2146a7",
+      "status": "exited",
+      "running": false,
+      "exit_code": 0,
+      "oom": false,
+      "ports": {
+        "5601/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": ""
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    }
+  },
+  "stops": [
+    {
+      "name": "soc-wazuh-dashboard",
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "adopted_completed_owned_stop": true,
+      "source_failed_report_sha256": "476881b583e450a5d60fe0195d772b3917aa843c925e95190175e3cb3a0aa418",
+      "actual_current_exit_code": 0,
+      "actual_current_oom": false
+    },
+    {
+      "name": "soc-wazuh-manager",
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "adopted_completed_owned_stop": true,
+      "source_failed_report_sha256": "476881b583e450a5d60fe0195d772b3917aa843c925e95190175e3cb3a0aa418",
+      "actual_current_exit_code": 0,
+      "actual_current_oom": false
+    },
+    {
+      "name": "soc-wazuh-indexer",
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "signal": "SIGTERM",
+      "daemon_timeout_seconds": -1,
+      "requested_at_utc": "2026-11-24T12:05:28.364699+00:00",
+      "official_semantics": "https://docs.docker.com/reference/cli/docker/container/stop/",
+      "stop_client_exit_code": 0,
+      "stopped_at_utc": "2026-11-24T12:05:30.485018+00:00",
+      "exit_code": 143,
+      "oom": false,
+      "exit_policy": "0 or 143 after owned docker stop SIGTERM timeout=-1; no forced kill; OOM false"
+    }
+  ],
+  "resume": [
+    {
+      "name": "soc-wazuh-indexer",
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "result": "PASS",
+      "start_exit_code": 0,
+      "running_observed_at_utc": "2026-11-24T12:21:01.034379+00:00"
+    },
+    {
+      "name": "soc-wazuh-manager",
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "result": "PASS",
+      "start_exit_code": 0,
+      "running_observed_at_utc": "2026-11-24T12:21:03.786151+00:00"
+    },
+    {
+      "name": "soc-wazuh-dashboard",
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "result": "PASS",
+      "start_exit_code": 0,
+      "running_observed_at_utc": "2026-11-24T12:21:06.651264+00:00"
+    }
+  ],
+  "after_resume": {
+    "soc-wazuh-manager": {
+      "id": "7982490735da9138d59a235104defa004f085cfea8566561a4e3938152276ac8",
+      "image": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+      "status": "running",
+      "running": true,
+      "exit_code": 0,
+      "oom": false,
+      "ports": {
+        "1514/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1514"
+          }
+        ],
+        "1515/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "1515"
+          }
+        ],
+        "55000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55000"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-indexer": {
+      "id": "03a8f564d70022f6adb6cfe74912e49d4a3dff943052242dfe49ab5faa7f0d87",
+      "image": "sha256:66b7640cce54f5f20a65e8320601b4570a1306d9f9b334d30bcaa324720a517c",
+      "status": "running",
+      "running": true,
+      "exit_code": 0,
+      "oom": false,
+      "ports": {
+        "9200/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "9200"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    "soc-wazuh-dashboard": {
+      "id": "5e2d96ae762651a703d7c455196281bc543a33f2919e53cc135e2c1abd435ab1",
+      "image": "sha256:eeff857a664b3c09d3df4407b8749a351f321e4f366ca60ea1dffaa76f2146a7",
+      "status": "running",
+      "running": true,
+      "exit_code": 0,
+      "oom": false,
+      "ports": {
+        "5601/tcp": [
+          {
+            "HostIp": "10.77.10.10",
+            "HostPort": "443"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    }
+  },
+  "original_running_state_restored": true,
+  "private_host_input_file_count": 23,
+  "private_environment_archive_saved": true,
+  "old_failed_attempts_preserved": [
+    {
+      "run": "Wazuh-Cold-20261124-01",
+      "result": "BLOCKED",
+      "private_path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-01\\result.json",
+      "bytes": 23687,
+      "sha256": "c0b13daab9c67dfaf3c89ea70c3b8c8f6084932920e14c03fb26b4a55ec9553c",
+      "archives_created": 0,
+      "error": "Owned Docker stop client exceeded180s; daemon stop may still be pending; reconcile without concurrent restart"
+    },
+    {
+      "run": "Wazuh-Cold-20261124-02",
+      "result": "BLOCKED",
+      "private_path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-02\\result.json",
+      "bytes": 24520,
+      "sha256": "ecdc2115f40ebad2e5bb495a5cf6724cf2d3982e8f2d3f23b6c760b85e9248a0",
+      "archives_created": 0,
+      "error": "Original source metadata drift"
+    },
+    {
+      "run": "Wazuh-Cold-20261124-03",
+      "result": "BLOCKED",
+      "private_path": "I:\\SOC-Lab-Recovery\\Wazuh-Cold-20261124-03\\result.json",
+      "bytes": 25932,
+      "sha256": "476881b583e450a5d60fe0195d772b3917aa843c925e95190175e3cb3a0aa418",
+      "archives_created": 0,
+      "error": "Stopped source port/status representation outside measured narrow policy"
+    }
+  ],
+  "historical_incomplete_queue_partials": [
+    {
+      "private_path": "I:\\SOC-Lab-Recovery\\Wazuh-20261124-01\\manager-queue-run01.partial.tar",
+      "bytes_observed_now": 2105540608,
+      "complete_backup": false,
+      "whole_file_hash_reverified_now": false
+    },
+    {
+      "private_path": "I:\\SOC-Lab-Recovery\\Wazuh-20261124-01\\manager-queue-run02.tar.partial",
+      "bytes_observed_now": 6408896512,
+      "complete_backup": false,
+      "whole_file_hash_reverified_now": false
+    }
+  ],
+  "limitations": [
+    "I and C are partitions of the same physical disk; not independent disk-failure disaster recovery.",
+    "Archive bytes, member hashes/uid/gid/mode/link metadata and whole EOF were measured; native application restore is not proven by archive validation.",
+    "Unix daemon sockets are transient and recreated by services; not ordinary archived restorable file payloads.",
+    "Running and exact approved port metadata do not prove socket/TLS/API/Agent/Indexer/Dashboard health or lossless event continuity.",
+    "No RTO/RPO, full OS/VM restore, vulnerability-feed semantic processing, full SIEM restore or release readiness is claimed.",
+    "Historical queue partials remain incomplete; their full hashes were not recomputed in this evidence."
+  ]
+}

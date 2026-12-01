@@ -1,5 +1,7 @@
 # Evidence Record: EV-PCAP-001
 
+> **2026-11-23 정정:** 아래는 과거 생성 기록이다. 이 PCAP들은 Scapy로 만든 SYNTHETIC 자료이며 실제 Lab 캡처가 아니다. 아래 과거 해시 6개는 현재 파일/manifest와 일치하지 않으므로 현재 무결성 증거로 사용하지 않는다. 현재 바이트의 해시 대조와 수정 회귀검증은 [EV-ANALYSIS-002](../EV-ANALYSIS-002/metadata.md)에 별도로 보존한다. 합성 PCAP의 무결성 성공은 승인 실환경 GATE-PCAP-01의 PASS가 아니며 해당 runtime gate는 BLOCKED다. 과거 값은 이력을 위해 남긴다.
+
 ## 1. Metadata Summary
 
 | Field | Value |

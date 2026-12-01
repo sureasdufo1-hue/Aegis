@@ -1,0 +1,148 @@
+--------------------------------------------------
+o")~   Snort++ 3.12.2.0
+--------------------------------------------------
+Loading /var/lib/soc-lab-web-auth/20261125-snort-web-real-03/snort-http.lua:
+Loading snort_defaults.lua:
+Finished snort_defaults.lua:
+	search_engine
+	classifications
+	ips
+	alert_json
+	packets
+	references
+	stream
+	stream_ip
+	stream_tcp
+	stream_udp
+	stream_icmp
+	http_inspect
+	wizard
+	binder
+	event_filter
+	process
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	output
+Finished /var/lib/soc-lab-web-auth/20261125-snort-web-real-03/snort-http.lua:
+Loading /var/lib/soc-lab-web-auth/20261125-snort-web-real-03/9100-local.rules:
+Finished /var/lib/soc-lab-web-auth/20261125-snort-web-real-03/9100-local.rules:
+--------------------------------------------------
+pcre counts
+               pcre_rules: 2
+              pcre_native: 2
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               1      10       0      10    /var/lib/soc-lab-web-auth/20261125-snort-web-real-03/snort-http.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 10
+               text rules: 10
+            option chains: 10
+            chain headers: 4
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any       4       0       2       0
+     dst       4       0       0       0
+   total       8       0       2       0
+--------------------------------------------------
+fast pattern groups
+                      dst: 2
+                      any: 2
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 2
+                 patterns: 3
+            pattern chars: 26
+               num states: 26
+         num match states: 3
+             memory scale: KB
+             total memory: 2.97266
+           pattern memory: 0.140625
+        match list memory: 0.296875
+        transition memory: 2.28516
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /var/lib/soc-lab-web-auth/20261125-snort-web-real-03/sql.pcap
+-- [0] /var/lib/soc-lab-web-auth/20261125-snort-web-real-03/sql.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 1
+                 received: 10
+                 analyzed: 10
+                    allow: 10
+                 rx_bytes: 1019
+--------------------------------------------------
+codec
+                    total: 10          	(100.000%)
+                      eth: 10          	(100.000%)
+                     ipv4: 10          	(100.000%)
+                      tcp: 10          	(100.000%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+binder
+                new_flows: 1
+                 inspects: 1
+--------------------------------------------------
+detection
+                 analyzed: 10
+               hard_evals: 15
+--------------------------------------------------
+http_inspect
+                    flows: 1
+                    scans: 4
+              reassembles: 4
+              inspections: 4
+                 requests: 1
+                responses: 1
+            head_requests: 1
+       uri_normalizations: 1
+  max_concurrent_sessions: 1
+              total_bytes: 331
+--------------------------------------------------
+search_engine
+     non_qualified_events: 15
+--------------------------------------------------
+stream
+                    flows: 1
+             total_prunes: 1
+             flows_closed: 1
+--------------------------------------------------
+stream_tcp
+                 sessions: 1
+                      max: 1
+                  created: 1
+                 released: 1
+             instantiated: 1
+                   setups: 1
+             syn_trackers: 1
+              segs_queued: 2
+            segs_released: 2
+                segs_used: 2
+          rebuilt_packets: 4
+            rebuilt_bytes: 343
+                     syns: 1
+                 syn_acks: 1
+                     fins: 2
+                 max_segs: 1
+                max_bytes: 185
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.040496
+                 pkts/sec: 247
+o")~   Snort exiting

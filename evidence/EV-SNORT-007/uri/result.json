@@ -1,0 +1,1414 @@
+{
+  "behavior": [
+    {
+      "actual_selected_count": 0,
+      "all_other_alert_count": 0,
+      "artifact": {
+        "bytes": 0,
+        "metadata": {
+          "bytes": 0,
+          "ctime_ns": 1795575078160192437,
+          "device": 64512,
+          "gid": 0,
+          "inode": 332851,
+          "mode": 384,
+          "mtime_ns": 1795575078160192437,
+          "nlink": 1,
+          "uid": 0
+        },
+        "path": "logs/normal/alert_json.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "case": "normal",
+      "expected_selected_count": 0,
+      "rule_counts": {},
+      "selected_original_records": [],
+      "service_or_pktnum_not_inferred": true,
+      "total_alerts": 0
+    },
+    {
+      "actual_selected_count": 1,
+      "all_other_alert_count": 0,
+      "artifact": {
+        "bytes": 466,
+        "metadata": {
+          "bytes": 466,
+          "ctime_ns": 1795575078276192160,
+          "device": 64512,
+          "gid": 0,
+          "inode": 332854,
+          "mode": 384,
+          "mtime_ns": 1795575078276192160,
+          "nlink": 1,
+          "uid": 0
+        },
+        "path": "logs/sql/alert_json.txt",
+        "sha256": "16bf07afb398d4178429f8dc0d1319e90dfe9bfeb1bf3a04b85bf9a8f34c7eca"
+      },
+      "case": "sql",
+      "expected_selected_count": 1,
+      "rule_counts": {
+        "1:9100010:4": 1
+      },
+      "selected_original_records": [
+        {
+          "b64_data": "SG9zdDogMTAuNzcuMzAuMjANClVzZXItQWdlbnQ6IFNPQy1MYWItV2ViVmFsaWRhdGlvbi8xLjANCkNvbm5lY3Rpb246IGNsb3Nl",
+          "dst_addr": "10.77.30.20",
+          "dst_port": 80,
+          "gid": 1,
+          "msg": "SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt",
+          "pkt_num": 5,
+          "proto": "TCP",
+          "rev": 4,
+          "rule": "1:9100010:4",
+          "seconds": 1795562413,
+          "service": "unknown",
+          "sid": 9100010,
+          "src_addr": "10.77.20.20",
+          "src_port": 45130,
+          "timestamp": "11/24-23:20:13.446346"
+        }
+      ],
+      "service_or_pktnum_not_inferred": true,
+      "total_alerts": 1
+    }
+  ],
+  "behavior_result": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort"
+      ],
+      "ended_at_utc": "2026-11-25T02:51:17.714652+00:00",
+      "exit_code": 0,
+      "pid": 32902,
+      "process_handle": {
+        "cgroup_sha256": "7835ffcb679b77064ee8319a3ac020f0759ae7158487943765d64d9aba49621c",
+        "cmdline_sha256": "06f90266d1f1124b93f1d555b8586cf07263371c2272c5bdc33cfb37708153ed",
+        "pid": 32902,
+        "start_ticks": 4385816
+      },
+      "started_at_utc": "2026-11-25T02:51:17.602805+00:00",
+      "tag": "loader"
+    },
+    {
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "--include-path",
+        "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+        "-V"
+      ],
+      "ended_at_utc": "2026-11-25T02:51:17.824567+00:00",
+      "exit_code": 0,
+      "pid": 32910,
+      "process_handle": {
+        "cgroup_sha256": "7835ffcb679b77064ee8319a3ac020f0759ae7158487943765d64d9aba49621c",
+        "cmdline_sha256": "9ee9173ee86d1ff91881d75a87355a390dd3cfd7a95f1b16a8f489e7c07274e6",
+        "pid": 32910,
+        "start_ticks": 4385828
+      },
+      "started_at_utc": "2026-11-25T02:51:17.717966+00:00",
+      "tag": "version"
+    },
+    {
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "--include-path",
+        "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+        "--daq-list"
+      ],
+      "ended_at_utc": "2026-11-25T02:51:17.944328+00:00",
+      "exit_code": 0,
+      "pid": 32911,
+      "process_handle": {
+        "cgroup_sha256": "7835ffcb679b77064ee8319a3ac020f0759ae7158487943765d64d9aba49621c",
+        "cmdline_sha256": "ead4d8b1361d22577756a1b9adf72623fd384eaddd2f91ceb1d8166847f4f33f",
+        "pid": 32911,
+        "start_ticks": 4385839
+      },
+      "started_at_utc": "2026-11-25T02:51:17.831227+00:00",
+      "tag": "daq"
+    },
+    {
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "--include-path",
+        "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+        "-c",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/snort-http.lua",
+        "-T",
+        "-l",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/logs/T"
+      ],
+      "ended_at_utc": "2026-11-25T02:51:18.056025+00:00",
+      "exit_code": 0,
+      "pid": 32912,
+      "process_handle": {
+        "cgroup_sha256": "7835ffcb679b77064ee8319a3ac020f0759ae7158487943765d64d9aba49621c",
+        "cmdline_sha256": "2c259fd701b52fcf1239f513590ac86bcf63a79f917c64a30c7876fc3583a2d2",
+        "pid": 32912,
+        "start_ticks": 4385851
+      },
+      "started_at_utc": "2026-11-25T02:51:17.946510+00:00",
+      "tag": "T"
+    },
+    {
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "--include-path",
+        "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+        "-c",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/snort-http.lua",
+        "-r",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/normal.pcap",
+        "-l",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/logs/normal"
+      ],
+      "ended_at_utc": "2026-11-25T02:51:18.176677+00:00",
+      "exit_code": 0,
+      "pid": 32913,
+      "process_handle": {
+        "cgroup_sha256": "7835ffcb679b77064ee8319a3ac020f0759ae7158487943765d64d9aba49621c",
+        "cmdline_sha256": "2185f576b09fcc93bf8552d9d7349693c0d72b191acb47a28d8788d71383c399",
+        "pid": 32913,
+        "start_ticks": 4385863
+      },
+      "readback_packet_counters": {
+        "analyzed": 10,
+        "pcaps": 1,
+        "received": 10,
+        "rx_bytes": 1004
+      },
+      "started_at_utc": "2026-11-25T02:51:18.064828+00:00",
+      "tag": "normal"
+    },
+    {
+      "argv": [
+        "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "--daq",
+        "pcap",
+        "--daq-dir",
+        "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+        "--include-path",
+        "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+        "-c",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/snort-http.lua",
+        "-r",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/sql.pcap",
+        "-l",
+        "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01/logs/sql"
+      ],
+      "ended_at_utc": "2026-11-25T02:51:18.294658+00:00",
+      "exit_code": 0,
+      "pid": 32915,
+      "process_handle": {
+        "cgroup_sha256": "7835ffcb679b77064ee8319a3ac020f0759ae7158487943765d64d9aba49621c",
+        "cmdline_sha256": "c5c318dbc6e25514a9dbf0e6ad47485531ccb088e715c13e3a4f06031107d020",
+        "pid": 32915,
+        "start_ticks": 4385874
+      },
+      "readback_packet_counters": {
+        "analyzed": 10,
+        "pcaps": 1,
+        "received": 10,
+        "rx_bytes": 1019
+      },
+      "started_at_utc": "2026-11-25T02:51:18.180796+00:00",
+      "tag": "sql"
+    }
+  ],
+  "ended_at_utc": "2026-11-25T02:51:18.522899+00:00",
+  "execution_provenance": "RUNTIME",
+  "filesystem_after": {
+    "active_target": null,
+    "cache_contents_scope": "REFERENCED_NOT_OBSERVED: parent full pre-GO/postflight cache hash",
+    "method": "ACTUAL_CHILD_MOUNTINFO_GUARD_PROGRESS",
+    "mount_namespace_id": "mnt:[4026532847]",
+    "mountinfo_bytes": 7618,
+    "mountinfo_sha256": "b0906911974dec41465a798557eb66952211af3a6c08388671b9b1177ecc0bcb",
+    "paths": [
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/etc/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/usr/bin/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/lib/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/lib/suricata/cache/sgh",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/log/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 932,
+            "parent_id": "708",
+            "point": "/run/suricata",
+            "superblock_options": [
+              "rw",
+              "size=396084k",
+              "mode=755",
+              "inode64"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "nodev",
+              "noexec",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/run/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 932,
+            "parent_id": "708",
+            "point": "/run/suricata",
+            "superblock_options": [
+              "rw",
+              "size=396084k",
+              "mode=755",
+              "inode64"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "nodev",
+              "noexec",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/run/suricata/suricata-command.socket",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 933,
+            "parent_id": "708",
+            "point": "/run/suricata.pid",
+            "superblock_options": [
+              "rw",
+              "size=396084k",
+              "mode=755",
+              "inode64"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "nodev",
+              "noexec",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/run/suricata.pid",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": true,
+        "direct_statvfs_readonly": true,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/opt/soc-lab/snort-3.12.2.0",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": true,
+        "direct_statvfs_readonly": false,
+        "expected_readonly": false,
+        "governing_mounts": [
+          {
+            "effective_readonly": false,
+            "mount_id": 940,
+            "parent_id": "702",
+            "point": "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "rw",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01",
+        "readonly": false
+      }
+    ],
+    "pid1_mount_namespace_id": "mnt:[4026531841]",
+    "pid1_namespace_basis": "FRESH_PRIVILEGED_PARENT_PREFLIGHT_PIN_NOT_CHILD_PID1_READ",
+    "production_write_probe": false,
+    "result": "PASS",
+    "scope": "Actual self mount-table RO coverage; opaque target existence/symlinks/content belong to parent guard, not child statvfs or all-time escape proof"
+  },
+  "filesystem_before": {
+    "active_target": null,
+    "cache_contents_scope": "REFERENCED_NOT_OBSERVED: parent full pre-GO/postflight cache hash",
+    "method": "ACTUAL_CHILD_MOUNTINFO_GUARD_PROGRESS",
+    "mount_namespace_id": "mnt:[4026532847]",
+    "mountinfo_bytes": 7618,
+    "mountinfo_sha256": "b0906911974dec41465a798557eb66952211af3a6c08388671b9b1177ecc0bcb",
+    "paths": [
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/etc/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/usr/bin/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/lib/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/lib/suricata/cache/sgh",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/log/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 932,
+            "parent_id": "708",
+            "point": "/run/suricata",
+            "superblock_options": [
+              "rw",
+              "size=396084k",
+              "mode=755",
+              "inode64"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "nodev",
+              "noexec",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/run/suricata",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 932,
+            "parent_id": "708",
+            "point": "/run/suricata",
+            "superblock_options": [
+              "rw",
+              "size=396084k",
+              "mode=755",
+              "inode64"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "nodev",
+              "noexec",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/run/suricata/suricata-command.socket",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": false,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 933,
+            "parent_id": "708",
+            "point": "/run/suricata.pid",
+            "superblock_options": [
+              "rw",
+              "size=396084k",
+              "mode=755",
+              "inode64"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "nodev",
+              "noexec",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/run/suricata.pid",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": true,
+        "direct_statvfs_readonly": true,
+        "expected_readonly": true,
+        "governing_mounts": [
+          {
+            "effective_readonly": true,
+            "mount_id": 702,
+            "parent_id": "622",
+            "point": "/",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "ro",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/opt/soc-lab/snort-3.12.2.0",
+        "readonly": true
+      },
+      {
+        "all_selected_flags_match": true,
+        "canonical_path_existence_and_no_symlinks": "PARENT_GUARD_REQUIRED_NOT_CHILD_OBSERVED",
+        "descendant_mounts": [],
+        "direct_statvfs_observed": true,
+        "direct_statvfs_readonly": false,
+        "expected_readonly": false,
+        "governing_mounts": [
+          {
+            "effective_readonly": false,
+            "mount_id": 940,
+            "parent_id": "702",
+            "point": "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01",
+            "superblock_options": [
+              "rw"
+            ],
+            "vfs_options": [
+              "rw",
+              "nosuid",
+              "relatime"
+            ]
+          }
+        ],
+        "method": "SELF_MOUNTINFO_LONGEST_PREFIX_ALL_TIES_AND_ALL_DESCENDANTS",
+        "path": "/var/lib/soc-lab-web-auth/20261125-snort-web-uri-01",
+        "readonly": false
+      }
+    ],
+    "pid1_mount_namespace_id": "mnt:[4026531841]",
+    "pid1_namespace_basis": "FRESH_PRIVILEGED_PARENT_PREFLIGHT_PIN_NOT_CHILD_PID1_READ",
+    "production_write_probe": false,
+    "result": "PASS",
+    "scope": "Actual self mount-table RO coverage; opaque target existence/symlinks/content belong to parent guard, not child statvfs or all-time escape proof"
+  },
+  "global_gates": "BLOCKED",
+  "hardcaps_after": {
+    "cpu.max": [
+      100000,
+      100000
+    ],
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.high": 939524096,
+    "memory.max": 1073741824,
+    "memory.swap.max": 0,
+    "pids.max": 64
+  },
+  "hardcaps_before": {
+    "cpu.max": [
+      100000,
+      100000
+    ],
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.high": 939524096,
+    "memory.max": 1073741824,
+    "memory.swap.max": 0,
+    "pids.max": 64
+  },
+  "input_provenance": "HISTORICAL_ACTUAL_LAB_CAPTURE",
+  "inputs_after": {
+    "lua": {
+      "basename": "snort-http.lua",
+      "bytes": 1084,
+      "metadata": {
+        "bytes": 1084,
+        "ctime_ns": 1795575035909296073,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332821,
+        "mode": 384,
+        "mtime_ns": 1795575035909296073,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "4aea63bee650387ef9461b5bf92490e738e96f86093fafde3aa032fc96b2a098"
+    },
+    "normal": {
+      "basename": "normal.pcap",
+      "bytes": 1188,
+      "metadata": {
+        "bytes": 1188,
+        "ctime_ns": 1795575035911296068,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332822,
+        "mode": 384,
+        "mtime_ns": 1795575035911296068,
+        "nlink": 1,
+        "uid": 0
+      },
+      "records": 10,
+      "sha256": "cdbc22080cdd370cb64d53817022a3afccd035e20473dbd5debaea7052ee515e"
+    },
+    "rules": {
+      "basename": "candidate-9100-local-r4.rules",
+      "bytes": 2455,
+      "metadata": {
+        "bytes": 2455,
+        "ctime_ns": 1795575035908296076,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332820,
+        "mode": 384,
+        "mtime_ns": 1795575035908296076,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "007aa03e29258565a75119e4a90ba62a3908bbd066506a42b558900e5c488524"
+    },
+    "sql": {
+      "basename": "sql.pcap",
+      "bytes": 1203,
+      "metadata": {
+        "bytes": 1203,
+        "ctime_ns": 1795575035913296063,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332823,
+        "mode": 384,
+        "mtime_ns": 1795575035913296063,
+        "nlink": 1,
+        "uid": 0
+      },
+      "records": 10,
+      "sha256": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5"
+    }
+  },
+  "inputs_before": {
+    "lua": {
+      "basename": "snort-http.lua",
+      "bytes": 1084,
+      "metadata": {
+        "bytes": 1084,
+        "ctime_ns": 1795575035909296073,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332821,
+        "mode": 384,
+        "mtime_ns": 1795575035909296073,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "4aea63bee650387ef9461b5bf92490e738e96f86093fafde3aa032fc96b2a098"
+    },
+    "normal": {
+      "basename": "normal.pcap",
+      "bytes": 1188,
+      "metadata": {
+        "bytes": 1188,
+        "ctime_ns": 1795575035911296068,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332822,
+        "mode": 384,
+        "mtime_ns": 1795575035911296068,
+        "nlink": 1,
+        "uid": 0
+      },
+      "records": 10,
+      "sha256": "cdbc22080cdd370cb64d53817022a3afccd035e20473dbd5debaea7052ee515e"
+    },
+    "rules": {
+      "basename": "candidate-9100-local-r4.rules",
+      "bytes": 2455,
+      "metadata": {
+        "bytes": 2455,
+        "ctime_ns": 1795575035908296076,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332820,
+        "mode": 384,
+        "mtime_ns": 1795575035908296076,
+        "nlink": 1,
+        "uid": 0
+      },
+      "sha256": "007aa03e29258565a75119e4a90ba62a3908bbd066506a42b558900e5c488524"
+    },
+    "sql": {
+      "basename": "sql.pcap",
+      "bytes": 1203,
+      "metadata": {
+        "bytes": 1203,
+        "ctime_ns": 1795575035913296063,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332823,
+        "mode": 384,
+        "mtime_ns": 1795575035913296063,
+        "nlink": 1,
+        "uid": 0
+      },
+      "records": 10,
+      "sha256": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5"
+    }
+  },
+  "native_execution_result": "PASS",
+  "new_capture_transmission_or_production_actions": 0,
+  "outputs": [
+    {
+      "bytes": 466,
+      "metadata": {
+        "bytes": 466,
+        "ctime_ns": 1795575078276192160,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332854,
+        "mode": 384,
+        "mtime_ns": 1795575078276192160,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "logs/sql/alert_json.txt",
+      "sha256": "16bf07afb398d4178429f8dc0d1319e90dfe9bfeb1bf3a04b85bf9a8f34c7eca"
+    },
+    {
+      "bytes": 0,
+      "metadata": {
+        "bytes": 0,
+        "ctime_ns": 1795575078160192437,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332851,
+        "mode": 384,
+        "mtime_ns": 1795575078160192437,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "logs/normal/alert_json.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2389,
+      "metadata": {
+        "bytes": 2389,
+        "ctime_ns": 1795575077611193752,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332841,
+        "mode": 384,
+        "mtime_ns": 1795575077611193752,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-loader.stdout",
+      "sha256": "6f754984c3dacbd4985a33df8e8dfa872b670450d2c1ffeffd6be81b090845a9"
+    },
+    {
+      "bytes": 591,
+      "metadata": {
+        "bytes": 591,
+        "ctime_ns": 1795575077735193454,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332843,
+        "mode": 384,
+        "mtime_ns": 1795575077735193454,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-version.stdout",
+      "sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4"
+    },
+    {
+      "bytes": 467,
+      "metadata": {
+        "bytes": 467,
+        "ctime_ns": 1795575077856193165,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332845,
+        "mode": 384,
+        "mtime_ns": 1795575077856193165,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-daq.stdout",
+      "sha256": "ade410dfd076f5191b14682a5f0c66482c625421d675dc40f490c982ddcfa658"
+    },
+    {
+      "bytes": 5430,
+      "metadata": {
+        "bytes": 5430,
+        "ctime_ns": 1795575078288192131,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332852,
+        "mode": 384,
+        "mtime_ns": 1795575078288192131,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-sql.stdout",
+      "sha256": "d48b305c026f176be4ec915c02edea04167e78d7d0b50ff5df43cb5d8ed1ea76"
+    },
+    {
+      "bytes": 2222,
+      "metadata": {
+        "bytes": 2222,
+        "ctime_ns": 1795575077991192841,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332847,
+        "mode": 384,
+        "mtime_ns": 1795575077991192841,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-T.stdout",
+      "sha256": "1cdc501c22712456352fe6f58dcc5242cd003d96432243bec083e7e32a1aef7f"
+    },
+    {
+      "bytes": 5025,
+      "metadata": {
+        "bytes": 5025,
+        "ctime_ns": 1795575078167192421,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332849,
+        "mode": 384,
+        "mtime_ns": 1795575078167192421,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-normal.stdout",
+      "sha256": "a0c332714fe63ade067fc672e56813c7e4e3c3cbc0d1303a4992208461550091"
+    },
+    {
+      "bytes": 0,
+      "metadata": {
+        "bytes": 0,
+        "ctime_ns": 1795575078180192389,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332853,
+        "mode": 384,
+        "mtime_ns": 1795575078180192389,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-sql.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "metadata": {
+        "bytes": 0,
+        "ctime_ns": 1795575078064192667,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332850,
+        "mode": 384,
+        "mtime_ns": 1795575078064192667,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-normal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "metadata": {
+        "bytes": 0,
+        "ctime_ns": 1795575077830193227,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332846,
+        "mode": 384,
+        "mtime_ns": 1795575077830193227,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-daq.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "metadata": {
+        "bytes": 0,
+        "ctime_ns": 1795575077946192949,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332848,
+        "mode": 384,
+        "mtime_ns": 1795575077946192949,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-T.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "metadata": {
+        "bytes": 0,
+        "ctime_ns": 1795575077717193498,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332844,
+        "mode": 384,
+        "mtime_ns": 1795575077717193498,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "metadata": {
+        "bytes": 0,
+        "ctime_ns": 1795575077602193773,
+        "device": 64512,
+        "gid": 0,
+        "inode": 332842,
+        "mode": 384,
+        "mtime_ns": 1795575077602193773,
+        "nlink": 1,
+        "uid": 0
+      },
+      "path": "native-loader.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "own_handle": {
+    "cgroup": "/system.slice/soc-snort-web-uri-20261125-01.service",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/soc-snort-web-uri-20261125-01.service",
+    "cgroup_sha256": "7835ffcb679b77064ee8319a3ac020f0759ae7158487943765d64d9aba49621c",
+    "cmdline_sha256": "c70928f6cdfff353fcbab754a84f550d667bd0ce9d860c586a94df7a6a8e76a8",
+    "invocation_id": "c91504d2f8ca4a2e9d734e4d88a8c200",
+    "pid": 32887,
+    "run_id": "20261125-snort-web-uri-01",
+    "start_ticks": 4385664
+  },
+  "parent_full_guard_acceptance": "PENDING_PARENT_POSTFLIGHT_NOT_INFERRED",
+  "plan_sha256": "8cacabea5a129f20faf2235346056363e24e600a33935323a419879ea47edfdb",
+  "prefix_after": {
+    "files": 350,
+    "libdaq": "3.0.27",
+    "manifest_sha256": "5f21c86f3e7136176b2304816e50cd0f5ebc04864b6649ad52b9e0c2c6316997",
+    "runtime_version_verified_by_native_command": false,
+    "verified_bytes": 31031108,
+    "version": "3.12.2.0"
+  },
+  "prefix_before": {
+    "files": 350,
+    "libdaq": "3.0.27",
+    "manifest_sha256": "5f21c86f3e7136176b2304816e50cd0f5ebc04864b6649ad52b9e0c2c6316997",
+    "runtime_version_verified_by_native_command": false,
+    "verified_bytes": 31031108,
+    "version": "3.12.2.0"
+  },
+  "production_after": {
+    "observed": {
+      "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+      "method": "WORLD_READABLE_BOOT_AND_PID_STAT_START_TICKS_ONLY",
+      "pid": 25207,
+      "start_ticks": 3030481
+    },
+    "parent_guard_reference": {
+      "independently_observed_by_child": false,
+      "parent_plan_source_count": 7,
+      "parent_plan_source_list_commitment_sha256": "775e6ae63bc62436418930a71129fabc30e3687336f8583a2e91e8c6c4386294",
+      "required_parent_checks": [
+        "source_files_full_bytes_hash_and_metadata",
+        "cache_full_hash",
+        "control_socket_and_pid_file_identity",
+        "exe_cmdline_cgroup_identity",
+        "canonical_path_no_symlinks"
+      ],
+      "status": "REFERENCED_NOT_OBSERVED",
+      "timing": "PARENT_IMMEDIATELY_PRE_GO_AND_POSTFLIGHT_COMPARISON_REQUIRED"
+    }
+  },
+  "production_before": {
+    "observed": {
+      "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+      "method": "WORLD_READABLE_BOOT_AND_PID_STAT_START_TICKS_ONLY",
+      "pid": 25207,
+      "start_ticks": 3030481
+    },
+    "parent_guard_reference": {
+      "independently_observed_by_child": false,
+      "parent_plan_source_count": 7,
+      "parent_plan_source_list_commitment_sha256": "775e6ae63bc62436418930a71129fabc30e3687336f8583a2e91e8c6c4386294",
+      "required_parent_checks": [
+        "source_files_full_bytes_hash_and_metadata",
+        "cache_full_hash",
+        "control_socket_and_pid_file_identity",
+        "exe_cmdline_cgroup_identity",
+        "canonical_path_no_symlinks"
+      ],
+      "status": "REFERENCED_NOT_OBSERVED",
+      "timing": "PARENT_IMMEDIATELY_PRE_GO_AND_POSTFLIGHT_COMPARISON_REQUIRED"
+    }
+  },
+  "ready_sha256": "228ae4d7d64e4c0654f61eb6abdc650a32ab617f8eda9c2b6c506b0518547220",
+  "reason": "Selected HTTP URI candidate counts matched",
+  "resource_samples": [
+    {
+      "at_utc": "2026-11-25T02:51:16.380653+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "459222"
+      },
+      "meminfo": {
+        "MemAvailable": 2251153408,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 10768384,
+      "owned_memory_peak": 25006080
+    },
+    {
+      "at_utc": "2026-11-25T02:51:17.611734+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "459222"
+      },
+      "meminfo": {
+        "MemAvailable": 2218688512,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 11554816,
+      "owned_memory_peak": 25006080
+    },
+    {
+      "at_utc": "2026-11-25T02:51:17.722516+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "459222"
+      },
+      "meminfo": {
+        "MemAvailable": 2218729472,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 11874304,
+      "owned_memory_peak": 25006080
+    },
+    {
+      "at_utc": "2026-11-25T02:51:17.840493+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "459222"
+      },
+      "meminfo": {
+        "MemAvailable": 2218749952,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 11685888,
+      "owned_memory_peak": 25006080
+    },
+    {
+      "at_utc": "2026-11-25T02:51:17.950768+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "459222"
+      },
+      "meminfo": {
+        "MemAvailable": 2276298752,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 11726848,
+      "owned_memory_peak": 25006080
+    },
+    {
+      "at_utc": "2026-11-25T02:51:18.072529+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "459222"
+      },
+      "meminfo": {
+        "MemAvailable": 2297077760,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 11583488,
+      "owned_memory_peak": 32718848
+    },
+    {
+      "at_utc": "2026-11-25T02:51:18.189900+00:00",
+      "full_PSI": {
+        "avg10": "0.00",
+        "avg300": "0.00",
+        "avg60": "0.00",
+        "total": "459222"
+      },
+      "meminfo": {
+        "MemAvailable": 2273112064,
+        "SwapTotal": 0
+      },
+      "owned_memory_current": 12005376,
+      "owned_memory_peak": 44609536
+    }
+  ],
+  "result": "PASS",
+  "run_id": "20261125-snort-web-uri-01",
+  "scope": "ACTUAL_TWO_PCAP_HTTP_URI_CANDIDATE_SNORT_OFFLINE_ONLY",
+  "self_sha256": "1270d92e38ee1a10d9e62c1b1a6311950e4aa4f5806e2bef5fc8673a275df729",
+  "started_at_utc": "2026-11-25T02:51:16.201087+00:00",
+  "unit_name": "soc-snort-web-uri-20261125-01.service",
+  "unit_properties_sha256": "8122290e6d121d03afd9908823ced0ee708917dfadcadf7633bc3bfd6f443de8"
+}

@@ -1,0 +1,1 @@
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-LAB: Benign ICMP Offline Validation Marker"; itype:8; icode:0; content:"|53 4F 43 2D 4C 41 42 2D 45 56 45 2D 54 45 53 54|"; sid:9199001; rev:1;)

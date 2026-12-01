@@ -1,0 +1,245 @@
+{
+  "approved_architecture": "UNCHANGED: VMware; passive Suricata primary; Snort offline secondary; no version or network changes",
+  "baseline_rules": {
+    "bytes": 2432,
+    "modified": false,
+    "path": "snort/rules/9100-local.rules",
+    "selected_identity": "1:9100010:3",
+    "sha256": "670d460686159a0fb22ad2d2e8688df8bd3eab369c9735eb3342df8c2e8a0750"
+  },
+  "candidate_rules": {
+    "PCRE_added": false,
+    "bytes": 2455,
+    "changed_line": 13,
+    "line_endings_preserved": true,
+    "new_line": "alert http any any -> $HOME_NET [80,443,3000,8080] (msg:\"SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt\"; ip_proto:6; flow:to_server,established; http_uri; content:\"union\",nocase; content:\"select\",nocase,distance 1; classtype:web-application-attack; sid:9100010; rev:4;)",
+    "old_line": "alert tcp any any -> $HOME_NET [80,443,3000,8080] (msg:\"SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt\"; flow:to_server,established; content:\"union\",nocase; content:\"select\",nocase,distance 1; classtype:web-application-attack; sid:9100010; rev:3;)",
+    "other_bytes_preserved": true,
+    "path": "runtime/snort-web-validation-2026-11-25/candidate-9100-local-r4.rules",
+    "selected_identity": "1:9100010:4",
+    "sha256": "007aa03e29258565a75119e4a90ba62a3908bbd066506a42b558900e5c488524",
+    "unchanged_rule_count": 9,
+    "whole_rule_count": 10
+  },
+  "created_at_utc": "2026-11-25T02:47:02.764096+00:00",
+  "execution_count_by_preparer": 0,
+  "native_acceptance_plan": {
+    "actual_counts": "NOT VERIFIED",
+    "condition_before_use": "Root must first preserve actual baseline SQL selected count0 and its FAIL evidence; otherwise do not use this candidate for the planned comparison.",
+    "configuration_validation": "Separate native Snort -T must pass with all10 rules and baseline rawfalse before either readback.",
+    "frozen_input_reference": {
+      "bytes": 6666,
+      "path": "runtime/snort-web-validation-2026-11-25/frozen-input-reference.json",
+      "sha256": "a73d4b4805f5af1124e673926c5488b2cdf6da70d34ea21d9ecd64bd8f9e4951"
+    },
+    "input_files": "Only unchanged normal-sensor.pcap1188B/10records and sql-sensor.pcap1203B/10records; do not feed duplicate victim captures.",
+    "non_claims": [
+      "No whole-gate PASS",
+      "No all-alert count assumption",
+      "No measured CIDR/port/protocol scope equivalence",
+      "No broad false-positive improvement",
+      "No equivalence for other SQL encodings or other rules",
+      "No successful SQL execution or TLS decryption proof"
+    ],
+    "selected_counts_expected_before_candidate_execution": {
+      "normal": {
+        "count": 0,
+        "gid": 1,
+        "rev": 4,
+        "sid": 9100010
+      },
+      "sql": {
+        "count": 1,
+        "gid": 1,
+        "rev": 4,
+        "sid": 9100010
+      }
+    }
+  },
+  "native_validation": "NOT VERIFIED",
+  "no_mutations": [
+    "repository rules",
+    "runtime guest configuration",
+    "native jobs",
+    "production services",
+    "VMs or NICs",
+    "version pins"
+  ],
+  "primary_source_excerpts": [
+    {
+      "excerpts": [
+        {
+          "first_line": 165,
+          "last_line": 174,
+          "text": "* no ; separated content suboptions\n* offset, depth, distance, and within must use a space separator not colon\n  (e.g. offset:5; becomes offset 5;)\n* content suboptions http_* are now full options\n* added sticky buffers: buffer selector options must precede contents and remain\n  in effect until changed\n* the following pcre options have been deleted: use sticky buffers instead\n    B, U, P, H, M, C, I, D, K, S, Y\n* deleted uricontent option; use sticky buffer\n  uricontent:\"foo\" -->  http_uri; content:\"foo\""
+        }
+      ],
+      "path_in_archive": "doc/upgrade/differences.txt",
+      "purpose": "Snort3 content modifiers and sticky-buffer option ordering; no Snort2 /U flag",
+      "whole_file_sha256": "0674471051015e6186c9da37b85d0fad87f740a5038f1981e6ab66b3bc7e6f9b"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 164,
+          "last_line": 173,
+          "text": "    const HttpBufferInfo& cur_buf_info = (p->packet_flags & PKT_FAST_PAT_EVAL) ? fp_buffer_info : buffer_info;\n    const Field& http_buffer = hi->http_get_buf(p, cur_buf_info);\n\n    if (http_buffer.length() <= 0)\n        return NO_MATCH;\n\n    if (idx != BUFFER_PSI_JS_DATA)\n    {\n        c.set(key, http_buffer.start(), http_buffer.length());\n        c.set_accumulation(http_buffer.is_accumulated());"
+        },
+        {
+          "first_line": 1042,
+          "last_line": 1050,
+          "text": "#undef IPS_OPT\n#define IPS_OPT \"http_uri\"\n#undef IPS_HELP\n#define IPS_HELP \"rule option to set the detection cursor to the normalized URI buffer\"\n\nstatic Module* uri_mod_ctor()\n{\n    return new HttpBufferRuleOptModule(IPS_OPT, IPS_HELP, HTTP_BUFFER_URI, CAT_SET_FAST_PATTERN,\n        BUFFER_PSI_URI, http_uri_params);"
+        }
+      ],
+      "path_in_archive": "src/service_inspectors/http_inspect/ips_http_buffer.cc",
+      "purpose": "http_uri selects the normalized URI as current detection cursor before content evaluation",
+      "whole_file_sha256": "98c235f86693371914e729ec44e3f7a61b155e35f17ec7a17eb8a4532bbca504"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 151,
+          "last_line": 152,
+          "text": "    { \"plus_to_space\", Parameter::PT_BOOL, nullptr, \"true\",\n      \"replace + with <sp> when normalizing URIs\" },"
+        }
+      ],
+      "path_in_archive": "src/service_inspectors/http_inspect/http_module.cc",
+      "purpose": "plus_to_space defaults true",
+      "whole_file_sha256": "5b2fef84ac244b1e751de9bf7830f51549847f5d9d0c9c3de23742aeea04fa2b"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 376,
+          "last_line": 384,
+          "text": "    if (uri_param.plus_to_space)\n    {\n        for (int32_t k = 0; k < length; k++)\n        {\n            if (buf[k] == '+')\n            {\n                buf[k] = ' ';\n            }\n        }"
+        }
+      ],
+      "path_in_archive": "src/service_inspectors/http_inspect/http_uri_norm.cc",
+      "purpose": "When enabled, normalization substitutes literal plus with space",
+      "whole_file_sha256": "4b693859e26b54338e56ad91ccd9681b4b30d90750805f4836403245d72f06db"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 584,
+          "last_line": 603,
+          "text": "static void SetupRTNFuncList(RuleTreeNode* rtn)\n{\n    if (rtn->flags & RuleTreeNode::BIDIRECTIONAL)\n        AddRuleFuncToList(CheckBidirectional, rtn);\n\n    else\n    {\n        PortToFunc(rtn, (rtn->any_dst_port() ? 1 : 0), 0, DST);\n        PortToFunc(rtn, (rtn->any_src_port() ? 1 : 0), 0, SRC);\n\n        AddrToFunc(rtn, SRC);\n        AddrToFunc(rtn, DST);\n    }\n\n    if ( rtn->snort_protocol_id < SNORT_PROTO_FILE )\n        AddRuleFuncToList(CheckProto, rtn);\n    else\n        rtn->flags |= RuleTreeNode::USER_MODE;\n\n    AddRuleFuncToList(RuleListEnd, rtn);"
+        }
+      ],
+      "path_in_archive": "src/parser/parse_rule.cc",
+      "purpose": "Explicit full header installs address/port checks; service header sets USER_MODE rather than CheckProto",
+      "whole_file_sha256": "f813ab65acfb869ee2ad18e23640b6424b50ba08d9db572541ec4c609f25e593"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 335,
+          "last_line": 344,
+          "text": "bool fp_eval_rtn(RuleTreeNode* rtn, Packet* p, int check_ports)\n{\n    if ( !rtn or !rtn->enabled() )\n        return false;\n\n    if ( rtn->user_mode() )\n        check_ports = 1;\n\n    if (!rtn->rule_func->RuleHeadFunc(p, rtn, rtn->rule_func, check_ports))\n        return false;"
+        }
+      ],
+      "path_in_archive": "src/detection/fp_detect.cc",
+      "purpose": "USER_MODE forces header port checking",
+      "whole_file_sha256": "c2069f797ecdc339e8d1702cd2c3aa487bcbc9ed3bd06ca68923e5f3763ed3fe"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 340,
+          "last_line": 362,
+          "text": "    const SnortProtocolId snort_protocol_id = p->get_snort_protocol_id();\n    // FIXIT-L: rework to use bool\n    int check_ports = 1;\n\n    if ( snort_protocol_id != UNKNOWN_PROTOCOL_ID )\n    {\n        const auto& sig_info = node->otn->sigInfo;\n\n        if ( std::any_of(sig_info.services.cbegin(), sig_info.services.cend(),\n            [snort_protocol_id] (const SignatureServiceInfo& svc)\n            { return snort_protocol_id == svc.snort_protocol_id; }) )\n            check_ports = 0;\n\n        if ( !sig_info.services.empty() and check_ports )\n        {\n            debug_logf(detection_trace, TRACE_RULE_EVAL, p,\n                \"SID %u not matched because of service mismatch %d\\n\",\n                sig_info.sid, snort_protocol_id);\n            return false;\n        }\n    }\n\n    return fp_eval_rtn(getRtnFromOtn(node->otn), p, check_ports);"
+        }
+      ],
+      "path_in_archive": "src/detection/detection_options.cc",
+      "purpose": "Service match normally disables port checks; subsequent fp_eval_rtn USER_MODE override matters",
+      "whole_file_sha256": "58413264795d95d62fb0c76386f6f32499498391ef96ddd39a87f0f26540fb9c"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 168,
+          "last_line": 175,
+          "text": "int CheckDstIP(Packet* p, RuleTreeNode* rtn_idx, RuleFpList* fp_list, int check_ports)\n{\n    if ( sfvar_ip_in(rtn_idx->dip, p->ptrs.ip_api.get_dst()) )\n    {\n        /* the packet matches this test, proceed to the next test */\n        return fp_list->next->RuleHeadFunc(p, rtn_idx, fp_list->next, check_ports);\n    }\n    return 0;"
+        },
+        {
+          "first_line": 209,
+          "last_line": 220,
+          "text": "int CheckDstPortEqual(Packet* p, RuleTreeNode* rtn_idx,\n    RuleFpList* fp_list, int check_ports)\n{\n    /* Check if attributes provided match earlier */\n    if (check_ports == 0)\n    {\n        return fp_list->next->RuleHeadFunc(p, rtn_idx, fp_list->next, check_ports);\n    }\n    if ( PortObjectHasPort(rtn_idx->dst_portobject,p->ptrs.dp) )\n    {\n        return fp_list->next->RuleHeadFunc(p, rtn_idx, fp_list->next, check_ports);\n    }"
+        }
+      ],
+      "path_in_archive": "src/detection/rtn_checks.cc",
+      "purpose": "Destination CIDR check is independent of check_ports; port check honors check_ports",
+      "whole_file_sha256": "274694e13be4987ff5d244882f5b5d4ed7a18f14feaca150b5e3bb22140333f9"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 37,
+          "last_line": 44,
+          "text": "{\n    //  The is_*_protocol functions depend on the order of these enums.\n    SNORT_PROTO_IP = 1,\n    SNORT_PROTO_ICMP,\n    SNORT_PROTO_TCP,\n    SNORT_PROTO_UDP,\n    SNORT_PROTO_FILE,\n    SNORT_PROTO_MAX"
+        },
+        {
+          "first_line": 53,
+          "last_line": 57,
+          "text": "inline bool is_builtin_protocol(SnortProtocolId proto)\n{ return proto < SNORT_PROTO_MAX; }\n\ninline bool is_service_protocol(SnortProtocolId proto)\n{ return proto > SNORT_PROTO_UDP; }"
+        }
+      ],
+      "path_in_archive": "src/target_based/snort_protocols.h",
+      "purpose": "Service protocol IDs exceed transport protocol IDs; file threshold in SetupRTNFuncList",
+      "whole_file_sha256": "a3ba664e979a83fadb552a2d0b8bcf0d72c0e98b10ec3119950bc9833aeed9a0"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 106,
+          "last_line": 114,
+          "text": "\n    IpProtoData* ipd = &config;\n    const IpProtocol ip_proto = p->get_ip_proto_next();\n\n    switch (ipd->comparison_flag)\n    {\n    case IP_PROTO__EQUAL:\n        if (ip_proto == ipd->protocol)\n            return MATCH;"
+        },
+        {
+          "first_line": 170,
+          "last_line": 184,
+          "text": "    /* check for a number or a protocol name */\n    if (isdigit((int)*data))\n    {\n        unsigned long ip_proto;\n        char* endptr;\n\n        ip_proto = SnortStrtoul(data, &endptr, 10);\n        if ((errno == ERANGE) || (ip_proto >= NUM_IP_PROTOS))\n        {\n            ParseError(\"invalid protocol number for 'ip_proto' \"\n                \"rule option.  Value must be between 0 and 255.\");\n            return;\n        }\n\n        ds_ptr->protocol = (IpProtocol)ip_proto;"
+        }
+      ],
+      "path_in_archive": "src/ips_options/ips_ip_proto.cc",
+      "purpose": "Numeric ip_proto:6 explicitly checks TCP at evaluation",
+      "whole_file_sha256": "acadadaa485432a832a047511d1b205044a9ebdd6c2607f46ae10add6011e1cb"
+    },
+    {
+      "excerpts": [
+        {
+          "first_line": 290,
+          "last_line": 291,
+          "text": "For a _port-based_ rule, all components of the rule header have to match before\nthe rule fires. For a _service-based_ rule, evaluation of the header is skipped."
+        }
+      ],
+      "path_in_archive": "doc/user/concepts.txt",
+      "purpose": "Broad documentation statement requires implementation qualification above; do not infer CIDR bypass",
+      "whole_file_sha256": "f30e3c26c3cd0347b8baeb4fdcbb1151538f1c5e933757c5579aa7f60e1751e0"
+    }
+  ],
+  "profile_constraint": {
+    "candidate_use": "OFFLINE_SELECTED_RULE_TWO_ORIGINAL_SENSOR_PCAP_COMPARISON_ONLY",
+    "detect_raw_tcp": false,
+    "profile_mutations_by_preparer": 0
+  },
+  "schema_version": 1,
+  "scope": "PREPARED_SOURCE_ONLY_CANDIDATE_NOT_DEPLOYED_NOT_NATIVE_VALIDATED",
+  "source_archive": {
+    "bytes": 3736679,
+    "git_commit": "14aeb09f5a0856812dbe08ead3c21f99e8860aa0",
+    "local_path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source.tar.gz",
+    "role": "PINNED_PRIMARY_IMPLEMENTATION_SOURCE_READ_ONLY",
+    "sha256": "13031c090768b8321ed2a8d49bd550e10bbaacf6358d7474709379d7d20128c0",
+    "snort_version": "3.12.2.0"
+  },
+  "source_inferences": [
+    "http_uri must precede both content options and remains active for the relative second content; do not reset selector between the contents.",
+    "Literal actual union+select should be normalized to union select under default plus_to_space=true; no actual inspector buffer or candidate alert has been observed.",
+    "With this pinned implementation, the explicit full HTTP rule header installs CIDR/direction/port checks and USER_MODE causes fp_eval_rtn to keep port checks; broad user-manual header-skipped statement must not substitute for implementation trace.",
+    "HTTP service header does not install transport CheckProto; ip_proto:6 explicitly restores original TCP transport intent.",
+    "Existing two content predicates have no word boundaries or maximum gap. No additional PCRE narrowing is included; this does not establish full semantic equivalence with Suricata9010001r3."
+  ],
+  "status": "BLOCKED"
+}

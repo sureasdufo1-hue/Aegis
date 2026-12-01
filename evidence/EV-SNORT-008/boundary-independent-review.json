@@ -1,0 +1,1509 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-25T03:29:35.755480+00:00",
+  "scope": "INDEPENDENT_STDLIB_READ_ONLY_PCAP_BYTES_TCP_HTTP_AND_PRE_NATIVE_INTENT_REVIEW",
+  "result": "PASS",
+  "native_execution_performed": false,
+  "generator_imported_or_executed_by_reviewer": false,
+  "packets_sent": 0,
+  "case_count": 8,
+  "combined": {
+    "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/combined.synthetic.pcap",
+    "bytes": 8546,
+    "sha256": "c3a1ee02af22ec4e1a4a7e48718431231ed572a4322b9cd2c81c82a01f0d57b2",
+    "pcap_records": 88,
+    "per_case_record_concatenation_exact": true,
+    "within_30720_bytes_120_records": true
+  },
+  "source_templates_rehashed_unchanged": true,
+  "cases": [
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/split_sql.synthetic.pcap",
+      "bytes": 1116,
+      "sha256": "8141d6984b901eb0d7f3355be335c8dcfb2d1c27a4175ae0619fc9e507195c7f",
+      "result": "PASS",
+      "pcap_records": 12,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 9,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43201,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624230400,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230401,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1412628480,
+          "acknowledgement": 624230401,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230401,
+            1412628481
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624230401,
+          "acknowledgement": 1412628481,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230401,
+            1412628481
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624230401,
+          "acknowledgement": 1412628481,
+          "flags": 24,
+          "payload_bytes": 21,
+          "expected_next_after": [
+            624230422,
+            1412628481
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1412628481,
+          "acknowledgement": 624230422,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230422,
+            1412628481
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 0,
+          "sequence": 624230422,
+          "acknowledgement": 1412628481,
+          "flags": 24,
+          "payload_bytes": 91,
+          "expected_next_after": [
+            624230513,
+            1412628481
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 1,
+          "sequence": 1412628481,
+          "acknowledgement": 624230513,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230513,
+            1412628481
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 1,
+          "sequence": 1412628481,
+          "acknowledgement": 624230513,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624230513,
+            1412628567
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 0,
+          "sequence": 624230513,
+          "acknowledgement": 1412628567,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230513,
+            1412628567
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624230513,
+          "acknowledgement": 1412628567,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230514,
+            1412628567
+          ]
+        },
+        {
+          "frame": 11,
+          "direction": 1,
+          "sequence": 1412628567,
+          "acknowledgement": 624230514,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230514,
+            1412628568
+          ]
+        },
+        {
+          "frame": 12,
+          "direction": 0,
+          "sequence": 624230514,
+          "acknowledgement": 1412628568,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624230514,
+            1412628568
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 112,
+      "deduplicated_request_sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb",
+      "request_line": "HEAD /?case=c03&q=UNION+SELECT+1 HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4,
+        6
+      ],
+      "exact_retransmissions": [],
+      "jndi_marker_placement": {
+        "uri": false,
+        "headers": false,
+        "body": false,
+        "x_soc_marker_header_present": false
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "native_alerts": "NOT VERIFIED"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/retrans_sql.synthetic.pcap",
+      "bytes": 1228,
+      "sha256": "4344769f13150b7390d1aed331a1fcfbe3635d1f0fbf0b295660a74dbe1d07c7",
+      "result": "PASS",
+      "pcap_records": 12,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 9,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43202,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624295936,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624295937,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1412694016,
+          "acknowledgement": 624295937,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624295937,
+            1412694017
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624295937,
+          "acknowledgement": 1412694017,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624295937,
+            1412694017
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624295937,
+          "acknowledgement": 1412694017,
+          "flags": 24,
+          "payload_bytes": 112,
+          "expected_next_after": [
+            624296049,
+            1412694017
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1412694017,
+          "acknowledgement": 624296049,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624296049,
+            1412694017
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 0,
+          "sequence": 624295937,
+          "acknowledgement": 1412694017,
+          "flags": 24,
+          "payload_bytes": 112,
+          "expected_next_after": [
+            624296049,
+            1412694017
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 1,
+          "sequence": 1412694017,
+          "acknowledgement": 624296049,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624296049,
+            1412694017
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 1,
+          "sequence": 1412694017,
+          "acknowledgement": 624296049,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624296049,
+            1412694103
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 0,
+          "sequence": 624296049,
+          "acknowledgement": 1412694103,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624296049,
+            1412694103
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624296049,
+          "acknowledgement": 1412694103,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624296050,
+            1412694103
+          ]
+        },
+        {
+          "frame": 11,
+          "direction": 1,
+          "sequence": 1412694103,
+          "acknowledgement": 624296050,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624296050,
+            1412694104
+          ]
+        },
+        {
+          "frame": 12,
+          "direction": 0,
+          "sequence": 624296050,
+          "acknowledgement": 1412694104,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624296050,
+            1412694104
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 112,
+      "deduplicated_request_sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb",
+      "request_line": "HEAD /?case=c03&q=UNION+SELECT+1 HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4,
+        6
+      ],
+      "exact_retransmissions": [
+        {
+          "original_frame": 4,
+          "duplicate_frame": 6,
+          "direction": 0,
+          "same_sequence_payload_flags": true,
+          "exact_ethernet_frame_equal": true
+        }
+      ],
+      "jndi_marker_placement": {
+        "uri": false,
+        "headers": false,
+        "body": false,
+        "x_soc_marker_header_present": false
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "native_alerts": "NOT VERIFIED"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/split_xss.synthetic.pcap",
+      "bytes": 1114,
+      "sha256": "ed4ad5cb5a49c3ab1729ab888256936d08515d3f6367c4b18ea78a53fcd6ea14",
+      "result": "PASS",
+      "pcap_records": 12,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 9,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43203,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624361472,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361473,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1412759552,
+          "acknowledgement": 624361473,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361473,
+            1412759553
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624361473,
+          "acknowledgement": 1412759553,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361473,
+            1412759553
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624361473,
+          "acknowledgement": 1412759553,
+          "flags": 24,
+          "payload_bytes": 23,
+          "expected_next_after": [
+            624361496,
+            1412759553
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1412759553,
+          "acknowledgement": 624361496,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361496,
+            1412759553
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 0,
+          "sequence": 624361496,
+          "acknowledgement": 1412759553,
+          "flags": 24,
+          "payload_bytes": 87,
+          "expected_next_after": [
+            624361583,
+            1412759553
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 1,
+          "sequence": 1412759553,
+          "acknowledgement": 624361583,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361583,
+            1412759553
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 1,
+          "sequence": 1412759553,
+          "acknowledgement": 624361583,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624361583,
+            1412759639
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 0,
+          "sequence": 624361583,
+          "acknowledgement": 1412759639,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361583,
+            1412759639
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624361583,
+          "acknowledgement": 1412759639,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361584,
+            1412759639
+          ]
+        },
+        {
+          "frame": 11,
+          "direction": 1,
+          "sequence": 1412759639,
+          "acknowledgement": 624361584,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361584,
+            1412759640
+          ]
+        },
+        {
+          "frame": 12,
+          "direction": 0,
+          "sequence": 624361584,
+          "acknowledgement": 1412759640,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624361584,
+            1412759640
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 110,
+      "deduplicated_request_sha256": "2075d0e0f16685f05c5d1ec943ab1df7ea018edd6d6004666e2768df48457348",
+      "request_line": "HEAD /?case=c05&q=%3Cscript%3E HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4,
+        6
+      ],
+      "exact_retransmissions": [],
+      "jndi_marker_placement": {
+        "uri": false,
+        "headers": false,
+        "body": false,
+        "x_soc_marker_header_present": false
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "native_alerts": "NOT VERIFIED"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/body_only_sql.synthetic.pcap",
+      "bytes": 1023,
+      "sha256": "bfb057f1e27558becdcb1b1919980b3955855f8516b630e8c7ba7020370ea4a4",
+      "result": "PASS",
+      "pcap_records": 10,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 8,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43204,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624427008,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427009,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1412825088,
+          "acknowledgement": 624427009,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427009,
+            1412825089
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624427009,
+          "acknowledgement": 1412825089,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427009,
+            1412825089
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624427009,
+          "acknowledgement": 1412825089,
+          "flags": 24,
+          "payload_bytes": 165,
+          "expected_next_after": [
+            624427174,
+            1412825089
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1412825089,
+          "acknowledgement": 624427174,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427174,
+            1412825089
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 1,
+          "sequence": 1412825089,
+          "acknowledgement": 624427174,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624427174,
+            1412825175
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 0,
+          "sequence": 624427174,
+          "acknowledgement": 1412825175,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427174,
+            1412825175
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 0,
+          "sequence": 624427174,
+          "acknowledgement": 1412825175,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427175,
+            1412825175
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 1,
+          "sequence": 1412825175,
+          "acknowledgement": 624427175,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427175,
+            1412825176
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624427175,
+          "acknowledgement": 1412825176,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624427175,
+            1412825176
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 165,
+      "deduplicated_request_sha256": "a527b65db7674c6b2f1925dafdf9fb1d9fdf43c728eed7dd3786135bdcd01f7b",
+      "request_line": "POST /?case=c01&q=welcome HTTP/1.1",
+      "request_body_bytes": 14,
+      "request_body_sha256": "bc87236b7b8a5219f35890ae208120c28e07bf5d2168a9b8d942052b4bec0cfa",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4
+      ],
+      "exact_retransmissions": [],
+      "jndi_marker_placement": {
+        "uri": false,
+        "headers": false,
+        "body": false,
+        "x_soc_marker_header_present": false
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "native_alerts": "NOT VERIFIED"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/header_only_sql.synthetic.pcap",
+      "bytes": 991,
+      "sha256": "9adbcfb6d5b96dda21211b732453234fefe811bb73c8a0f68c8b9bcfc9f46ad1",
+      "result": "PASS",
+      "pcap_records": 10,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 8,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43205,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624492544,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492545,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1412890624,
+          "acknowledgement": 624492545,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492545,
+            1412890625
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624492545,
+          "acknowledgement": 1412890625,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492545,
+            1412890625
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624492545,
+          "acknowledgement": 1412890625,
+          "flags": 24,
+          "payload_bytes": 133,
+          "expected_next_after": [
+            624492678,
+            1412890625
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1412890625,
+          "acknowledgement": 624492678,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492678,
+            1412890625
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 1,
+          "sequence": 1412890625,
+          "acknowledgement": 624492678,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624492678,
+            1412890711
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 0,
+          "sequence": 624492678,
+          "acknowledgement": 1412890711,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492678,
+            1412890711
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 0,
+          "sequence": 624492678,
+          "acknowledgement": 1412890711,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492679,
+            1412890711
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 1,
+          "sequence": 1412890711,
+          "acknowledgement": 624492679,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492679,
+            1412890712
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624492679,
+          "acknowledgement": 1412890712,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624492679,
+            1412890712
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 133,
+      "deduplicated_request_sha256": "cf89a6922036bff0a733d6ad331c5575673752acb2de5e7b7e6c56ac67ac4747",
+      "request_line": "HEAD /?case=c01&q=welcome HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4
+      ],
+      "exact_retransmissions": [],
+      "jndi_marker_placement": {
+        "uri": false,
+        "headers": false,
+        "body": false,
+        "x_soc_marker_header_present": true
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "native_alerts": "NOT VERIFIED"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/normal_retrans.synthetic.pcap",
+      "bytes": 1214,
+      "sha256": "bd6c39669fa2dea7b67d2a3a38e8d29efd152fd78c6f30eb4da0d67d303f6e16",
+      "result": "PASS",
+      "pcap_records": 12,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 9,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43206,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624558080,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558081,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1412956160,
+          "acknowledgement": 624558081,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558081,
+            1412956161
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624558081,
+          "acknowledgement": 1412956161,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558081,
+            1412956161
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624558081,
+          "acknowledgement": 1412956161,
+          "flags": 24,
+          "payload_bytes": 105,
+          "expected_next_after": [
+            624558186,
+            1412956161
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1412956161,
+          "acknowledgement": 624558186,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558186,
+            1412956161
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 0,
+          "sequence": 624558081,
+          "acknowledgement": 1412956161,
+          "flags": 24,
+          "payload_bytes": 105,
+          "expected_next_after": [
+            624558186,
+            1412956161
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 1,
+          "sequence": 1412956161,
+          "acknowledgement": 624558186,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558186,
+            1412956161
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 1,
+          "sequence": 1412956161,
+          "acknowledgement": 624558186,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624558186,
+            1412956247
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 0,
+          "sequence": 624558186,
+          "acknowledgement": 1412956247,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558186,
+            1412956247
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624558186,
+          "acknowledgement": 1412956247,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558187,
+            1412956247
+          ]
+        },
+        {
+          "frame": 11,
+          "direction": 1,
+          "sequence": 1412956247,
+          "acknowledgement": 624558187,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558187,
+            1412956248
+          ]
+        },
+        {
+          "frame": 12,
+          "direction": 0,
+          "sequence": 624558187,
+          "acknowledgement": 1412956248,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624558187,
+            1412956248
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 105,
+      "deduplicated_request_sha256": "405790dcf9cdcce102f732ef6c69737a64b6f03c8b956c37fe5c6883238094b7",
+      "request_line": "HEAD /?case=c01&q=welcome HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4,
+        6
+      ],
+      "exact_retransmissions": [
+        {
+          "original_frame": 4,
+          "duplicate_frame": 6,
+          "direction": 0,
+          "same_sequence_payload_flags": true,
+          "exact_ethernet_frame_equal": true
+        }
+      ],
+      "jndi_marker_placement": {
+        "uri": false,
+        "headers": false,
+        "body": false,
+        "x_soc_marker_header_present": false
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "native_alerts": "NOT VERIFIED"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/jndi_uri.synthetic.pcap",
+      "bytes": 992,
+      "sha256": "de1bfae4617eca6b7ece6eeb451da7d3b6e79505079335b86f543fdc1079d610",
+      "result": "PASS",
+      "pcap_records": 10,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 8,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43207,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624623616,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623617,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1413021696,
+          "acknowledgement": 624623617,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623617,
+            1413021697
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624623617,
+          "acknowledgement": 1413021697,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623617,
+            1413021697
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624623617,
+          "acknowledgement": 1413021697,
+          "flags": 24,
+          "payload_bytes": 134,
+          "expected_next_after": [
+            624623751,
+            1413021697
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1413021697,
+          "acknowledgement": 624623751,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623751,
+            1413021697
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 1,
+          "sequence": 1413021697,
+          "acknowledgement": 624623751,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624623751,
+            1413021783
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 0,
+          "sequence": 624623751,
+          "acknowledgement": 1413021783,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623751,
+            1413021783
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 0,
+          "sequence": 624623751,
+          "acknowledgement": 1413021783,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623752,
+            1413021783
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 1,
+          "sequence": 1413021783,
+          "acknowledgement": 624623752,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623752,
+            1413021784
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624623752,
+          "acknowledgement": 1413021784,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624623752,
+            1413021784
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 134,
+      "deduplicated_request_sha256": "735e97f2fa98b71287f3b3500b0391b06975c2587ea3478709a25cac8cbca77a",
+      "request_line": "HEAD /?case=jndi_uri&q=${jndi:ldap://127.0.0.1:1389/a} HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4
+      ],
+      "exact_retransmissions": [],
+      "jndi_marker_placement": {
+        "uri": true,
+        "headers": false,
+        "body": false,
+        "x_soc_marker_header_present": false
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "native_alerts": "NOT VERIFIED"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/jndi_body.synthetic.pcap",
+      "bytes": 1036,
+      "sha256": "a1e14e7e5b35a0e0900b7432f9440a8ebdd9104c2224d0da4b3c3cedf1ba6315",
+      "result": "PASS",
+      "pcap_records": 10,
+      "exact_eof": true,
+      "untruncated": true,
+      "all_ipv4_tcp_checksums_valid": true,
+      "zero_ethernet_padding_validated": true,
+      "padding_frame_count": 8,
+      "flow_tuple": {
+        "source_ip": "10.77.20.20",
+        "destination_ip": "10.77.30.20",
+        "source_port": 43208,
+        "destination_port": 80,
+        "protocol": "TCP"
+      },
+      "all_per_frame_tcp_sequence_ack_checks": "PASS",
+      "both_syn_and_fin_complete": true,
+      "tcp_sequence_ack_trace": [
+        {
+          "frame": 1,
+          "direction": 0,
+          "sequence": 624689152,
+          "acknowledgement": 0,
+          "flags": 2,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689153,
+            null
+          ]
+        },
+        {
+          "frame": 2,
+          "direction": 1,
+          "sequence": 1413087232,
+          "acknowledgement": 624689153,
+          "flags": 18,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689153,
+            1413087233
+          ]
+        },
+        {
+          "frame": 3,
+          "direction": 0,
+          "sequence": 624689153,
+          "acknowledgement": 1413087233,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689153,
+            1413087233
+          ]
+        },
+        {
+          "frame": 4,
+          "direction": 0,
+          "sequence": 624689153,
+          "acknowledgement": 1413087233,
+          "flags": 24,
+          "payload_bytes": 178,
+          "expected_next_after": [
+            624689331,
+            1413087233
+          ]
+        },
+        {
+          "frame": 5,
+          "direction": 1,
+          "sequence": 1413087233,
+          "acknowledgement": 624689331,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689331,
+            1413087233
+          ]
+        },
+        {
+          "frame": 6,
+          "direction": 1,
+          "sequence": 1413087233,
+          "acknowledgement": 624689331,
+          "flags": 24,
+          "payload_bytes": 86,
+          "expected_next_after": [
+            624689331,
+            1413087319
+          ]
+        },
+        {
+          "frame": 7,
+          "direction": 0,
+          "sequence": 624689331,
+          "acknowledgement": 1413087319,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689331,
+            1413087319
+          ]
+        },
+        {
+          "frame": 8,
+          "direction": 0,
+          "sequence": 624689331,
+          "acknowledgement": 1413087319,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689332,
+            1413087319
+          ]
+        },
+        {
+          "frame": 9,
+          "direction": 1,
+          "sequence": 1413087319,
+          "acknowledgement": 624689332,
+          "flags": 17,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689332,
+            1413087320
+          ]
+        },
+        {
+          "frame": 10,
+          "direction": 0,
+          "sequence": 624689332,
+          "acknowledgement": 1413087320,
+          "flags": 16,
+          "payload_bytes": 0,
+          "expected_next_after": [
+            624689332,
+            1413087320
+          ]
+        }
+      ],
+      "deduplicated_request_bytes": 178,
+      "deduplicated_request_sha256": "8968bf17c0bde1b29b2fcd18085c17371223e4211bcf8cc860e54c48eceee01d",
+      "request_line": "POST /?case=jndi_body HTTP/1.1",
+      "request_body_bytes": 31,
+      "request_body_sha256": "195adab502e055efa31092f8929ad634713576f240efa8210a93b649941bbc0f",
+      "declared_reassembled_request_and_body_match": true,
+      "request_payload_frames_including_retransmissions": [
+        4
+      ],
+      "exact_retransmissions": [],
+      "jndi_marker_placement": {
+        "uri": false,
+        "headers": false,
+        "body": true,
+        "x_soc_marker_header_present": false
+      },
+      "selected_expected_counts_match_independent_payload_intents": true,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "native_alerts": "NOT VERIFIED"
+    }
+  ],
+  "first_generator_failure": {
+    "result": "FAIL",
+    "reason": "Initial source did not allow zero Ethernet minimum-frame padding; failed before producing fixtures. Root retained original traceback and prepared distinct generator02.",
+    "source": {
+      "path": "runtime/snort-general-web-2026-11-25/build-boundary-corpus-01.py",
+      "bytes": 19166,
+      "sha256": "5a4e1d58723ec1e58da4ae24c384517415f02dd9ac328e3315052b1adc2fd815"
+    },
+    "stderr": {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-generator-01.stderr",
+      "bytes": 1106,
+      "sha256": "53dd0e6625f4a6beae7fb39a8d11932730885dbaf220dd5c6108e56046a8635a"
+    }
+  },
+  "limits": [
+    "PASS covers generated bytes/checksums/framing/TCP sequence/ACK and intended marker locations only. Native IDS behavior remains NOT VERIFIED.",
+    "Input and fabricated response provenance remain SYNTHETIC. No real victim response, JNDI lookup, SQL execution, compromise, or global acceptance follows.",
+    "All expected SID counts were checked before native execution and may not be revised after observations."
+  ],
+  "source_references": [
+    {
+      "path": "runtime/snort-general-web-2026-11-25/boundary-corpus-02/manifest.json",
+      "bytes": 17888,
+      "sha256": "5bc94c7c682d0ab04c1b056bac5b235fa02ae53c1c5f63fbba768dffaf353db2"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/build-boundary-corpus-02.py",
+      "bytes": 19385,
+      "sha256": "3e256661321f9cbbfde55aeaaaf51b92ab2d2c4425ac51b07384f55a132510a9"
+    },
+    {
+      "path": "runtime/snort-general-web-2026-11-25/corpus-inventory.json",
+      "bytes": 93791,
+      "sha256": "fa1849b210c757841ff8f768350a288aa6e67633e0e0a2407359ad61b03e45e7"
+    }
+  ]
+}

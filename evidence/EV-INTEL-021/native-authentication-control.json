@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "scope": "LAB_HOST_SSH_NORMAL_AND_SINGLE_FAILURE_CONTROL_ONLY",
+  "source": "10.77.20.20",
+  "destination": "10.77.30.20",
+  "port": 22,
+  "attempts": [
+    {
+      "kind": "NORMAL_BEFORE",
+      "started_at_utc": "2026-11-28T16:03:52.208321+00:00",
+      "password_requests": 1,
+      "username_returned": false,
+      "password_returned": false,
+      "server_key_sha256": "a239a78e8491ef34d433dec898b80d3461af3127092b127c35e0f183d6ec8633",
+      "authentication_succeeded": true,
+      "finished_at_utc": "2026-11-28T16:03:52.301373+00:00"
+    },
+    {
+      "kind": "SINGLE_EXPECTED_FAILURE",
+      "started_at_utc": "2026-11-28T16:03:52.301384+00:00",
+      "password_requests": 1,
+      "username_returned": false,
+      "password_returned": false,
+      "server_key_sha256": "a239a78e8491ef34d433dec898b80d3461af3127092b127c35e0f183d6ec8633",
+      "authentication_succeeded": false,
+      "finished_at_utc": "2026-11-28T16:03:54.804210+00:00"
+    },
+    {
+      "kind": "NORMAL_AFTER",
+      "started_at_utc": "2026-11-28T16:03:54.804225+00:00",
+      "password_requests": 1,
+      "username_returned": false,
+      "password_returned": false,
+      "server_key_sha256": "a239a78e8491ef34d433dec898b80d3461af3127092b127c35e0f183d6ec8633",
+      "authentication_succeeded": true,
+      "finished_at_utc": "2026-11-28T16:03:55.015067+00:00"
+    }
+  ],
+  "maximum_failed_password_requests": 1,
+  "credentials_persisted": false,
+  "intrusion_verdict": "UNRESOLVED",
+  "models_executed": 0
+}

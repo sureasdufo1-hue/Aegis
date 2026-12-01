@@ -1,0 +1,477 @@
+{
+  "evidence_id": "EV-NET-004",
+  "observed_at": "2026-11-24T08:32:28.428764+09:00",
+  "data_provenance": "RUNTIME",
+  "scope": "Phase2 approved vSwitch and exact host MGMT IPv4 configuration only",
+  "result": "PASS",
+  "host_entry": {
+    "result": "PASS",
+    "scope": "This non-guest-writing Phase2 entry only; installation/boot/VM storage must be reassessed",
+    "checks": {
+      "HyperV": {
+        "Result": "PASS",
+        "Feature": "Enabled",
+        "VMMS": "Running",
+        "VMHostQueried": true
+      },
+      "WSL2": {
+        "Result": "PASS",
+        "Version": "2.7.12.0",
+        "VersionCommandExit": 0,
+        "DockerDesktopVersion2RunningObserved": true
+      },
+      "Docker": {
+        "Result": "PASS",
+        "Context": "desktop-linux",
+        "Endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+        "ServerVersion": "29.9.2",
+        "InfoServerVersion": "29.9.2",
+        "OSType": "linux",
+        "VersionAt": "2026-11-24T08:25:00.2749882+09:00",
+        "InfoAt": "2026-11-24T08:25:18.6936583+09:00",
+        "ContainersRunning": 0
+      },
+      "Virtualization": {
+        "Result": "PASS",
+        "HypervisorPresent": true,
+        "WSL2DockerLinuxServerObserved": true,
+        "PhysicalCPUFlags": "NOT VERIFIED; earlier false fields preserved in EV-HOST-011"
+      },
+      "Git": {
+        "Result": "PASS",
+        "Version": "git version 2.55.0.windows.2",
+        "At": "2026-11-24T08:25:18.7848201+09:00"
+      },
+      "Storage": {
+        "Result": "PASS",
+        "Scope": "This non-guest-writing Phase2 entry only; installation/boot/VM storage must be reassessed",
+        "CStartGiB": 24.3125,
+        "RAMStartGiB": 11.25,
+        "Fresh": {
+          "At": "2026-11-24T08:26:26.1245503+09:00",
+          "CBytes": 44514566144,
+          "IBytes": 85733879808,
+          "FreeRAMKiB": 18001876
+        },
+        "SampleCount": 14
+      }
+    },
+    "budget": {
+      "CStartGiB": 24.3125,
+      "RAMStartGiB": 11.25,
+      "CEarlyStopGiB": 22,
+      "RAMEarlyStopGiB": 9,
+      "EvidenceCapMiB": 64,
+      "HostConfigurationAllowanceGiB": 0.25,
+      "BaselineSeconds": 60,
+      "VMWritePlannedBytes": 0,
+      "Assumptions": "Operational allowances, not official minima or enforced global write-rate limits."
+    },
+    "baseline_count": 14,
+    "baseline_duration_seconds": 64.425036,
+    "baseline_max_gap_seconds": 5.91466,
+    "c_min_gib": 41.457420349121094,
+    "ram_min_gib": 17.126541137695312,
+    "inflight_samples": [
+      {
+        "At": "2026-11-24T08:26:32.8334998+09:00",
+        "CBytes": 44514361344,
+        "IBytes": 85733879808,
+        "FreeRAMKiB": 17758600,
+        "Result": "PASS",
+        "Error": null
+      },
+      {
+        "At": "2026-11-24T08:26:38.5096509+09:00",
+        "CBytes": 44514033664,
+        "IBytes": 85733879808,
+        "FreeRAMKiB": 18029048,
+        "Result": "PASS",
+        "Error": null
+      },
+      {
+        "At": "2026-11-24T08:26:43.9417508+09:00",
+        "CBytes": 44513484800,
+        "IBytes": 85733879808,
+        "FreeRAMKiB": 17995292,
+        "Result": "PASS",
+        "Error": null
+      },
+      {
+        "At": "2026-11-24T08:26:49.3975361+09:00",
+        "CBytes": 44513484800,
+        "IBytes": 85733879808,
+        "FreeRAMKiB": 18088680,
+        "Result": "PASS",
+        "Error": null
+      }
+    ],
+    "inflight_result": "PASS",
+    "session_c_min_gib": 41.45641326904297,
+    "session_ram_min_gib": 16.926555633544922,
+    "minima_scope": "c_min_gib/ram_min_gib: 14 pre-entry samples; session_*: all 16 samples"
+  },
+  "initial_application": {
+    "started_at": "2026-11-24T08:24:44.4709781+09:00",
+    "completed_at": "2026-11-24T08:26:53.3097936+09:00",
+    "configuration_result": "FAIL",
+    "changes": [
+      {
+        "Action": "New-VMSwitch",
+        "Name": "soc-vsw-mgmt",
+        "Id": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+        "SwitchType": "Internal"
+      },
+      {
+        "Action": "New-VMSwitch",
+        "Name": "soc-vsw-attack",
+        "Id": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+        "SwitchType": "Private"
+      },
+      {
+        "Action": "New-VMSwitch",
+        "Name": "soc-vsw-victim",
+        "Id": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+        "SwitchType": "Private"
+      },
+      {
+        "Action": "New-NetIPAddress",
+        "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+        "InterfaceIndex": 65,
+        "IPAddress": "10.77.10.10",
+        "PrefixLength": 24
+      }
+    ],
+    "issues": [
+      {
+        "Result": "FAIL",
+        "Actual": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "IPAddress": "169.254.154.171",
+            "PrefixLength": 16,
+            "PrefixOrigin": 2
+          },
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "IPAddress": "10.77.10.10",
+            "PrefixLength": 24,
+            "PrefixOrigin": 1
+          }
+        ],
+        "Reason": "Existing management IPv4 differs or includes extra addresses; automatic removal/replacement is refused."
+      }
+    ],
+    "network_after": {
+      "At": "2026-11-24T08:26:48.1452509+09:00",
+      "Adapters": [
+        {
+          "Name": "vEthernet (soc-vsw-mgmt)",
+          "ifIndex": 65,
+          "InterfaceGuid": "{CC09585E-04A0-4839-BB15-911CCFEB783A}",
+          "MacAddress": "00-15-5D-46-97-00"
+        }
+      ],
+      "Stores": {
+        "ActiveStore": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "IPAddress": "169.254.154.171",
+            "PrefixLength": 16,
+            "AddressState": 1,
+            "PrefixOrigin": 2,
+            "SkipAsSource": false
+          },
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "IPAddress": "10.77.10.10",
+            "PrefixLength": 24,
+            "AddressState": 1,
+            "PrefixOrigin": 1,
+            "SkipAsSource": false
+          }
+        ],
+        "PersistentStore": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "IPAddress": "10.77.10.10",
+            "PrefixLength": 24,
+            "AddressState": 0,
+            "PrefixOrigin": 1,
+            "SkipAsSource": false
+          }
+        ]
+      },
+      "IPInterfaces": [
+        {
+          "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+          "InterfaceIndex": 65,
+          "Dhcp": 0,
+          "ConnectionState": 1
+        }
+      ],
+      "Routes": [],
+      "Switches": [
+        {
+          "Name": "Default Switch",
+          "Id": "c08cb7b8-9b3c-408e-8e30-5e16a3aeb444",
+          "SwitchType": 1
+        },
+        {
+          "Name": "soc-vsw-attack",
+          "Id": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb",
+          "SwitchType": 0
+        },
+        {
+          "Name": "soc-vsw-mgmt",
+          "Id": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5",
+          "SwitchType": 1
+        },
+        {
+          "Name": "soc-vsw-victim",
+          "Id": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8",
+          "SwitchType": 0
+        },
+        {
+          "Name": "WSL (Hyper-V firewall)",
+          "Id": "790e58b4-7939-4434-9358-89ae7ddbe87e",
+          "SwitchType": 1
+        }
+      ]
+    },
+    "vm_metadata_unchanged": "PASS",
+    "other_switches_unchanged": "PASS"
+  },
+  "followup_validation": {
+    "administrator_collection_result": "PASS",
+    "preview": {
+      "Scope": "approved_switch_and_host_address_configuration_only",
+      "Timestamp": "2026-11-24T08:28:47.8662118+09:00",
+      "Preview": true,
+      "WhatIf": false,
+      "PreflightResult": "PASS",
+      "ConfigurationResult": "PASS",
+      "OverallResult": "BLOCKED",
+      "Pass": false,
+      "PacketVisibility": "NOT VERIFIED",
+      "Observed": {
+        "Switches": [
+          {
+            "Name": "soc-vsw-mgmt",
+            "SwitchType": 1,
+            "Id": "3b603fb2-f71b-4c52-9a3e-7a85b511b1f5"
+          },
+          {
+            "Name": "soc-vsw-attack",
+            "SwitchType": 0,
+            "Id": "6c0bca18-4df4-42ab-b1d3-f8bba61b3fdb"
+          },
+          {
+            "Name": "soc-vsw-victim",
+            "SwitchType": 0,
+            "Id": "7cc35dc1-cf20-4eac-a857-60f1d7dbd8d8"
+          }
+        ],
+        "ManagementAdapter": {
+          "Name": "vEthernet (soc-vsw-mgmt)",
+          "ifIndex": 65,
+          "InterfaceGuid": "{CC09585E-04A0-4839-BB15-911CCFEB783A}",
+          "MacAddress": "00-15-5D-46-97-00"
+        },
+        "ManagementIPv4": [
+          {
+            "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+            "InterfaceIndex": 65,
+            "IPAddress": "10.77.10.10",
+            "PrefixLength": 24,
+            "PrefixOrigin": 1
+          }
+        ],
+        "GatewayOwners": [],
+        "OtherHostAddressOwners": []
+      },
+      "After": null,
+      "PlannedChanges": [],
+      "AppliedChanges": [],
+      "Issues": [],
+      "Notes": [
+        "No automatic rollback or removal. Existing configurations are preserved.",
+        "Only recorded newly created objects belong in a separately reviewed rollback; the destructive role-wide 00 rollback is not called.",
+        "A new adapter with automatic/APIPA or other non-baseline IPv4 stops this script with partial changes recorded; those addresses are not deleted.",
+        "A new static address can disable DHCP on that same interface. No blanket DHCP/IP reset is performed.",
+        "Configuration PASS does not validate guest routing/firewall, mirror packets or sensor tcpdump."
+      ]
+    },
+    "final_address_observation": {
+      "At": "2026-11-24T08:29:58.4205694+09:00",
+      "ActiveStore": [
+        {
+          "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+          "InterfaceIndex": 65,
+          "IPAddress": "10.77.10.10",
+          "PrefixLength": 24,
+          "AddressState": "Preferred",
+          "PrefixOrigin": "Manual"
+        }
+      ],
+      "PersistentStore": [
+        {
+          "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+          "InterfaceIndex": 65,
+          "IPAddress": "10.77.10.10",
+          "PrefixLength": 24,
+          "AddressState": "Invalid",
+          "PrefixOrigin": "Manual"
+        }
+      ],
+      "IPInterface": [
+        {
+          "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+          "InterfaceIndex": 65,
+          "Dhcp": "Disabled",
+          "ConnectionState": "Connected"
+        }
+      ],
+      "Adapter": [
+        {
+          "Name": "vEthernet (soc-vsw-mgmt)",
+          "InterfaceGuid": "{CC09585E-04A0-4839-BB15-911CCFEB783A}",
+          "ifIndex": 65,
+          "MacAddress": "00-15-5D-46-97-00"
+        }
+      ],
+      "Routes": [
+        {
+          "InterfaceAlias": "vEthernet (soc-vsw-mgmt)",
+          "InterfaceIndex": 65,
+          "DestinationPrefix": "10.77.10.0/24",
+          "NextHop": "0.0.0.0",
+          "RouteMetric": 256
+        }
+      ]
+    },
+    "result": "PASS",
+    "changes_performed": [],
+    "note": "Initial FAIL retained. Separate later read-only source preview and two-store observation pass. No address removal/reset/reapplication was performed. Exact internal cause and disappearance time NOT VERIFIED."
+  },
+  "existing_vms": [
+    {
+      "Name": "soc-attacker",
+      "Id": "e0150f88-e040-4af3-a4a8-4983c06aa67f",
+      "State": "Saved",
+      "Path": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+      "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+      "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-attacker\\soc-attacker",
+      "CheckpointType": 5,
+      "AutomaticCheckpointsEnabled": true,
+      "MemoryStartup": 4294967296
+    },
+    {
+      "Name": "soc-gateway",
+      "Id": "7a445086-3cae-4864-abd5-08f6608f2932",
+      "State": "Saved",
+      "Path": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+      "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+      "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-gateway\\soc-gateway",
+      "CheckpointType": 5,
+      "AutomaticCheckpointsEnabled": true,
+      "MemoryStartup": 1073741824
+    },
+    {
+      "Name": "soc-sensor",
+      "Id": "cf6e5985-1971-4d75-9cb0-fe4e7d5d6dcb",
+      "State": "Saved",
+      "Path": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+      "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+      "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-sensor\\soc-sensor",
+      "CheckpointType": 5,
+      "AutomaticCheckpointsEnabled": true,
+      "MemoryStartup": 8589934592
+    },
+    {
+      "Name": "soc-victim",
+      "Id": "90aa5fa9-fc3d-4bd2-b365-8902fef33d0e",
+      "State": "Saved",
+      "Path": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+      "SnapshotFileLocation": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+      "SmartPagingFilePath": "C:\\SOC-Lab\\vm\\soc-victim\\soc-victim",
+      "CheckpointType": 5,
+      "AutomaticCheckpointsEnabled": true,
+      "MemoryStartup": 4294967296
+    }
+  ],
+  "current_gate_results": {
+    "GATE-HOST-01_for_Phase2_entry": "PASS",
+    "Phase2_configuration": "PASS",
+    "GATE-NET-01": "BLOCKED",
+    "guest_installation_boot_storage_budget": "BLOCKED"
+  },
+  "packet_visibility": "NOT VERIFIED",
+  "OSInstallation": "NOT VERIFIED",
+  "GuestBoot": "NOT VERIFIED",
+  "reboot_persistence": "NOT VERIFIED",
+  "persistent_store_address_state": "Invalid",
+  "limitations": [
+    "HOST acceptance applies only to this stage, not 4VM boot or installation",
+    "Saved address/prefix is observed in PersistentStore. Active availability is checked in ActiveStore. PersistentStore DAD Invalid is preserved, not converted to Preferred. Exact store-state cause and reboot application NOT VERIFIED.",
+    "VM preservation is ID/Saved/NIC/head/checkpoint metadata comparison, not fresh whole-disk hash proof",
+    "Approved .20 to .20 packet visibility test on passive sensor tcpdump has not run"
+  ],
+  "sources": [
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/phase2-launch.json",
+      "sha256": "ab1f76cf521d19ccd828e250b99765a24430433e8b617fca048be606b2b41962",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/apply-phase2-bounded.ps1",
+      "sha256": "a92bf8bf0ae66ec52abd7cd3e0b895341f45e5bba87f32e807a6b9392181361f",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/phase2-apply-20261124T082441-2cb93897/package-at-execution.md",
+      "sha256": "41544bcde98c5c146f44a2d54ecac7a7ed3bb2477a5ca35042aa355f027a973a",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/phase2-apply-20261124T082441-2cb93897/result.json",
+      "sha256": "f52913c539a38c45c730095508fc159d1d4d72cf25f561ad9f90ef2aadb2d05b",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/phase2-apply-20261124T082441-2cb93897/host-entry.json",
+      "sha256": "88976a9976b7ea5147d2598cd521071d029d13929b537c95e95fcc04d4d4094f",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/phase2-post-settle.json",
+      "sha256": "9152c1af2c05fbfcc048500d71a1d798fba6d8b1ccaf03e3da9ea436f6fcc2c3",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/phase2-final-readonly-launch.json",
+      "sha256": "a82e53e86e44453c273bfb2fa68c0945d51f372a4ec784dab644bfddd380ce10",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/collect-host-acceptance-readonly.ps1",
+      "sha256": "0f98122ac05eb841e707aa2f039cfd82f9d389efc35a839c364f87b9505fc4c0",
+      "local_only": true
+    },
+    {
+      "path": "C:/Users/user/Documents/ChatGPT/Suricata-Snort-SOC-Lab/runtime/ssh-readiness-2026-11-24/phase2-final-readonly-20261124T082831/inventory.json",
+      "sha256": "8522c417e5689ecfe513bd7d943974b7c928e526cffc9aad7477dc5af2763d68",
+      "local_only": true
+    },
+    {
+      "path": "runtime/ssh-readiness-2026-11-24/phase2-final-address-readonly.json",
+      "sha256": "8e6e7ef98d91fcf9d015ddf213486322f01264ee2b65bda048aa4984f5b8c204",
+      "local_only": true
+    }
+  ]
+}

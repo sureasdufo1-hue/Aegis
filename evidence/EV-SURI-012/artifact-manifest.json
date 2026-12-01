@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-SURI-012",
+  "result": "PASS",
+  "acceptance_scope": "AUTH_RULES_ONLY_FIXED_TWELVE_SYNTHETIC_BOUNDARY_CASES_ONLY",
+  "profile": "AUTH_RULES_ONLY",
+  "published_artifacts": [
+    {
+      "path": "evidence/EV-SURI-012/metadata.md",
+      "bytes": 4651,
+      "sha256": "8ec3b43d24d1f26c03715fa33c1ce5b5492b07470711e3ddcacbbd86a559718c",
+      "role": "PUBLIC SAFE NATIVE AUDIT SUMMARY"
+    },
+    {
+      "path": "evidence/EV-SURI-012/native-outcomes.json",
+      "bytes": 28982,
+      "sha256": "f33e2abb551d5518da1e89be5532ed2b70d7059fa18f94c29270fb7486f0686e",
+      "role": "PUBLIC SAFE NATIVE AUDIT SUMMARY"
+    }
+  ],
+  "private_sources": [
+    {
+      "path": "runtime/auth-suricata-2026-11-26-r04/native-execution-01.private.json",
+      "bytes": 8654,
+      "sha256": "84d4a764be7a2938f13730aee0907b2d46010caf9c7cc9e4e1d0e8ed40bcab39",
+      "role": "ACTUAL SCOPED EXECUTION AND CLEANUP SUMMARY"
+    },
+    {
+      "path": "runtime/auth-suricata-2026-11-26-r04/native-stage-01.json",
+      "bytes": 1220553,
+      "sha256": "d4e1ca5aa8bbff7f5cb5aa1d2d030c24b2aae2fefbb05bdba36609378bab8dfc",
+      "role": "ACTUAL AUTH_RULES_ONLY INPUT PROFILE"
+    },
+    {
+      "path": "runtime/auth-suricata-2026-11-26-r04/native-launch-01.json",
+      "bytes": 1217602,
+      "sha256": "93bad847932c1d958831c15a580a8ea6a670a69711ba08e71c8b35763f4e8b33",
+      "role": "ACTUAL READY AND SINGLE GO"
+    },
+    {
+      "path": "runtime/auth-suricata-2026-11-26-r04/native-collect-01.json",
+      "bytes": 2801703,
+      "sha256": "9d1e4e784f25a73071ab7178f03dd3e55ac89bef143218c346858640c1047a1b",
+      "role": "ACTUAL 99 ARTIFACTS; 32 NATIVE STREAMS AND14EVE"
+    },
+    {
+      "path": "runtime/auth-suricata-2026-11-26-r04/native-cleanup-01.json",
+      "bytes": 1203061,
+      "sha256": "9e94a8bc95468d7693595ab7b49ca9dbd88f151ebe054f09e7c1028da04f11de",
+      "role": "EXACT OWNED UNIT REMOVAL AND PRESERVATION"
+    },
+    {
+      "path": "runtime/auth-suricata-2026-11-26-r04/native-final-guard-01.json",
+      "bytes": 2067,
+      "sha256": "b84fbacbf7a4dfaca91962cf28ed74f916265f6e799a2381d24d16d2a66776a4",
+      "role": "FINAL ONLINE15 FULL GUARD"
+    },
+    {
+      "path": "runtime/auth-suricata-2026-11-26-r04/native-transfer-01.private.gz",
+      "bytes": 147025,
+      "sha256": "0b11b87aa2db4f24922ca4b28ab09a130ef1943596a1bdf122764df5bdba0498",
+      "role": "ACTUAL TRANSFER CONTROLLER AND BUNDLE PINS"
+    },
+    {
+      "path": "runtime/auth-suricata-2026-11-26/corpus-01/manifest.private.json",
+      "bytes": 295560,
+      "sha256": "dbe75eb0d5d7c46a8572c821c81efadb66b690f1e1a9a67fcf11f2bc805bf211",
+      "role": "FROZEN SYNTHETIC CORPUS FRAME LEDGER"
+    }
+  ],
+  "related_evidence": [
+    {
+      "path": "evidence/EV-SURI-010/artifact-manifest.json",
+      "bytes": 5839,
+      "sha256": "3d84486202de39fcb73f9d7cb8d6a44e19fd72936adda323cfdc8fb4d981231a",
+      "role": "PRESERVED TWO PRE_GO FAILURES"
+    },
+    {
+      "path": "evidence/EV-SURI-011/artifact-manifest.json",
+      "bytes": 7475,
+      "sha256": "dfaa558e50ec0793a71f196832b690cd30901fb7242f73c5339fdd04e42c17d7",
+      "role": "PRESERVED FULL_PROFILE_PARTIAL_NATIVE_BLOCKED_HISTORY"
+    }
+  ],
+  "unchanged_canonical_gate_ledger": {
+    "path": "evidence/runtime-gates.json",
+    "bytes": 54325,
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+    "role": "UNCHANGED CANONICAL9PASS5BLOCKED LEDGER"
+  },
+  "actual_collected_artifact_count": 99,
+  "actual_collected_bytes": 517811,
+  "actual_collected_inventory_commitment_sha256": "2148e796e1ec8182066a2e34c183fb3c358d6b28a24af26d6333a2a463417d52",
+  "retransmission_characterization_result": "BLOCKED",
+  "full_et_interaction_result": "BLOCKED",
+  "raw_bodies_published": false,
+  "manifest_self_hash": "OMITTED; VERIFY EXTERNALLY",
+  "canonical_configuration_changed": false,
+  "new_git_commit": false,
+  "global_gates": "BLOCKED"
+}

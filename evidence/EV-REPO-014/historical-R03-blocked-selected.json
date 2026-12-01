@@ -1,0 +1,275 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/{result,scope,started_at_utc,ended_at_utc,reason,conditional_selfpipe_audit}",
+  "selected": {
+    "result": "BLOCKED",
+    "scope": "ACTUAL_IN_PROCESS_ASGI_PC_APIS_ONLY",
+    "started_at_utc": "2026-11-24T20:05:34.444960+00:00",
+    "ended_at_utc": "2026-11-24T20:05:35.294785+00:00",
+    "reason": "SELFPIPE_ADMISSION_BLOCKED:RETURNED_PAIR_IDENTITY_DIFFERS",
+    "conditional_selfpipe_audit": {
+      "scope": "CONDITIONAL_PINNED_CODE_OBJECT_SELFPIPE_LOOPBACK_ONLY_PYTHON_AUDIT",
+      "pair_limit": 4,
+      "attempted_pairs": 1,
+      "verified_pairs": [],
+      "actual_events": [
+        {
+          "event": "socket.__new__",
+          "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+          "pair": 1,
+          "role": "listener",
+          "fresh_object_id": 2592882670096,
+          "fallback_line": 613
+        },
+        {
+          "event": "socket.bind",
+          "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+          "pair": 1,
+          "object_id": 2592882670096,
+          "fresh_fd": 1028,
+          "requested_address": [
+            "127.0.0.1",
+            0
+          ],
+          "fresh_basis": "Exact pinned constructor with fileno=None, this object/frame and first bind step",
+          "actual_frames": [
+            {
+              "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r03-prep-01\\selfpipe_audit_r03.py",
+              "function": "_bind",
+              "lineno": 168,
+              "code_marshal_sha256": "5737453e7f914e33127803006a2562fe11838b5344c1ba05554fd9c21425776d"
+            },
+            {
+              "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r03-prep-01\\selfpipe_audit_r03.py",
+              "function": "audit",
+              "lineno": 246,
+              "code_marshal_sha256": "8b26e9deea1cbaa8f6aa63cd0c13254fc861af0e93ccc08fa14e5e6995c5650d"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\socket.py",
+              "function": "_fallback_socketpair",
+              "lineno": 615,
+              "code_marshal_sha256": "091e0afbf455d6d9267c36530db35c9e61243592d572bc6e2bd5057c8512093a"
+            },
+            {
+              "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r03-prep-01\\selfpipe_audit_r03.py",
+              "function": "guarded_socketpair",
+              "lineno": 209,
+              "code_marshal_sha256": "8477d1c6e2147dbe201346513bffac124119f4382da5c5e0f1b8be5c12ea48c2"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+              "function": "_make_self_pipe",
+              "lineno": 785,
+              "code_marshal_sha256": "e1a22421633ff3c7b175a9d6740fa2b6532a86a837932bae3f44a6af4016bb6a"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+              "function": "__init__",
+              "lineno": 639,
+              "code_marshal_sha256": "fd59e639ddc433d410849e4f5d45557e38d6ef924ab0269a0d670ccd6ac29609"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\windows_events.py",
+              "function": "__init__",
+              "lineno": 316,
+              "code_marshal_sha256": "68ed6e367e9d9a2afba1e4fcde76f49e1d77d71fcb3887b7abd6fe879e494c5a"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+              "function": "new_event_loop",
+              "lineno": 737,
+              "code_marshal_sha256": "569b19ebb0f1ab14e8aec7ebddaea875462d9b98aeef0e64db9f6a8efaed36a2"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+              "function": "new_event_loop",
+              "lineno": 840,
+              "code_marshal_sha256": "102db67309262067911dd629028fe7a073bcae55711b4de10b3bccb0793c5b4e"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+              "function": "_lazy_init",
+              "lineno": 138,
+              "code_marshal_sha256": "e09a1bece3e80be990c9ca2027cc02fd4ed64200ede41737e4a60d70876c8717"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+              "function": "__enter__",
+              "lineno": 59,
+              "code_marshal_sha256": "94317deda0763e37454dd874a582ea52cbeff7c6a0cbd5666142e974ea459973"
+            },
+            {
+              "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_backends\\_asyncio.py",
+              "function": "run",
+              "lineno": 2480,
+              "code_marshal_sha256": "9b7cb545eb8ec1c18d4407e9383615b95b617c56613a919b09fd305474871959"
+            },
+            {
+              "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_core\\_eventloop.py",
+              "function": "run",
+              "lineno": 83,
+              "code_marshal_sha256": "39381f5fb647991a91e5538d3bab2ec01488b1b04589a51e23f0ea7b1ff1949d"
+            },
+            {
+              "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\from_thread.py",
+              "function": "run_blocking_portal",
+              "lineno": 536,
+              "code_marshal_sha256": "6ceadbe5f11ec050fe97bd6f94dc9529ad655ca3ac26713366c5cb51ed82056e"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+              "function": "run",
+              "lineno": 995,
+              "code_marshal_sha256": "82893577ad333bcf2b32f3c263b5f8bcf717181a5271a95b39271d55cb7cd20b"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+              "function": "_bootstrap_inner",
+              "lineno": 1044,
+              "code_marshal_sha256": "c5daf98333fe95c761df5dada1b7f09b218081e0cab8db5039798609cc64b29c"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+              "function": "_bootstrap",
+              "lineno": 1015,
+              "code_marshal_sha256": "6f970d2bdadd42bc7c685c615eba1a6dcab32d7c550fb3f2399dba54bf6dd3da"
+            }
+          ]
+        },
+        {
+          "event": "socket.__new__",
+          "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+          "pair": 1,
+          "role": "client",
+          "fresh_object_id": 2592883219760,
+          "fallback_line": 619
+        },
+        {
+          "event": "socket.connect",
+          "decision": "ALLOW_CONDITIONAL_SELFPIPE_ONLY",
+          "pair": 1,
+          "object_id": 2592883219760,
+          "fresh_fd": 1036,
+          "observed_listener_fd": 1028,
+          "same_listener_endpoint": [
+            "127.0.0.1",
+            53297
+          ],
+          "fresh_basis": "Exact pinned constructor with fileno=None, this object/frame and first connect step",
+          "actual_frames": [
+            {
+              "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r03-prep-01\\selfpipe_audit_r03.py",
+              "function": "_connect",
+              "lineno": 187,
+              "code_marshal_sha256": "599c4dbc866ccabfa529e57fa25f929d3450edfac487386c94dbb941c47e0912"
+            },
+            {
+              "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r03-prep-01\\selfpipe_audit_r03.py",
+              "function": "audit",
+              "lineno": 248,
+              "code_marshal_sha256": "8b26e9deea1cbaa8f6aa63cd0c13254fc861af0e93ccc08fa14e5e6995c5650d"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\socket.py",
+              "function": "_fallback_socketpair",
+              "lineno": 623,
+              "code_marshal_sha256": "091e0afbf455d6d9267c36530db35c9e61243592d572bc6e2bd5057c8512093a"
+            },
+            {
+              "filename": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\pcap-carver-runtime-review-20261125-01\\asgi-audit-r03-prep-01\\selfpipe_audit_r03.py",
+              "function": "guarded_socketpair",
+              "lineno": 209,
+              "code_marshal_sha256": "8477d1c6e2147dbe201346513bffac124119f4382da5c5e0f1b8be5c12ea48c2"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+              "function": "_make_self_pipe",
+              "lineno": 785,
+              "code_marshal_sha256": "e1a22421633ff3c7b175a9d6740fa2b6532a86a837932bae3f44a6af4016bb6a"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\proactor_events.py",
+              "function": "__init__",
+              "lineno": 639,
+              "code_marshal_sha256": "fd59e639ddc433d410849e4f5d45557e38d6ef924ab0269a0d670ccd6ac29609"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\windows_events.py",
+              "function": "__init__",
+              "lineno": 316,
+              "code_marshal_sha256": "68ed6e367e9d9a2afba1e4fcde76f49e1d77d71fcb3887b7abd6fe879e494c5a"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+              "function": "new_event_loop",
+              "lineno": 737,
+              "code_marshal_sha256": "569b19ebb0f1ab14e8aec7ebddaea875462d9b98aeef0e64db9f6a8efaed36a2"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\events.py",
+              "function": "new_event_loop",
+              "lineno": 840,
+              "code_marshal_sha256": "102db67309262067911dd629028fe7a073bcae55711b4de10b3bccb0793c5b4e"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+              "function": "_lazy_init",
+              "lineno": 138,
+              "code_marshal_sha256": "e09a1bece3e80be990c9ca2027cc02fd4ed64200ede41737e4a60d70876c8717"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py",
+              "function": "__enter__",
+              "lineno": 59,
+              "code_marshal_sha256": "94317deda0763e37454dd874a582ea52cbeff7c6a0cbd5666142e974ea459973"
+            },
+            {
+              "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_backends\\_asyncio.py",
+              "function": "run",
+              "lineno": 2480,
+              "code_marshal_sha256": "9b7cb545eb8ec1c18d4407e9383615b95b617c56613a919b09fd305474871959"
+            },
+            {
+              "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\_core\\_eventloop.py",
+              "function": "run",
+              "lineno": 83,
+              "code_marshal_sha256": "39381f5fb647991a91e5538d3bab2ec01488b1b04589a51e23f0ea7b1ff1949d"
+            },
+            {
+              "filename": "C:\\Users\\user\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\anyio\\from_thread.py",
+              "function": "run_blocking_portal",
+              "lineno": 536,
+              "code_marshal_sha256": "6ceadbe5f11ec050fe97bd6f94dc9529ad655ca3ac26713366c5cb51ed82056e"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+              "function": "run",
+              "lineno": 995,
+              "code_marshal_sha256": "82893577ad333bcf2b32f3c263b5f8bcf717181a5271a95b39271d55cb7cd20b"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+              "function": "_bootstrap_inner",
+              "lineno": 1044,
+              "code_marshal_sha256": "c5daf98333fe95c761df5dada1b7f09b218081e0cab8db5039798609cc64b29c"
+            },
+            {
+              "filename": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+              "function": "_bootstrap",
+              "lineno": 1015,
+              "code_marshal_sha256": "6f970d2bdadd42bc7c685c615eba1a6dcab32d7c550fb3f2399dba54bf6dd3da"
+            }
+          ]
+        }
+      ],
+      "owned_cleanup_failures": [],
+      "old_traceback_fd_tuple": "NOT RECORDED; not reconstructed",
+      "limitations": "Audited Python entrypoints, not an OS syscall sandbox; only observed admitted pair tuples are attested"
+    }
+  },
+  "result": "BLOCKED",
+  "scope": "PREVIOUS_ACTUAL_BLOCKED_ATTEMPT_REMAINS_BLOCKED",
+  "cleanup_limit": "An empty recorded cleanup-failure list did not attest closure of unregistered accepted socket before R03 process termination",
+  "exact_source_sha256": "b14c97b2255ec8303fc4a6bc6d3256a4b295bcf597c4d9094da63ceb2698a1fd"
+}

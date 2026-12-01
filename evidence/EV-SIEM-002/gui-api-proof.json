@@ -1,0 +1,105 @@
+{
+  "result": "PASS",
+  "scope": "PHASE20_BROWSER_GUI_SAME_THREE_PREVIOUS_LIVE_CANARY_DOCUMENTS_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_release_gate": "BLOCKED",
+  "reviewed_at_utc": "2026-11-24T10:07:18.800449+00:00",
+  "actual_row_capture_timestamps": "NOT VERIFIED: row observations did not record independent capture clocks; source artifact metadata and screenshot file mtime are retained separately",
+  "api_proof": {
+    "path": "runtime/wazuh-preparation-2026-11-24/config-20261124-01/trace-gui-preflight-01.json",
+    "sha256": "7e37ca7008897b86aafd2586c3f90504fbb9d1be98c7b4bec51e1290ec7602e9",
+    "observed_at_utc": "2026-11-24T09:36:05.335169+00:00",
+    "full_ca_hostname_and_nondefault_password_verified": true
+  },
+  "historical_live_evidence": [
+    "evidence/EV-WAZUH-002/metadata.md",
+    "evidence/EV-SIEM-001/metadata.md"
+  ],
+  "browser_collector": "orca-computer-use-windows",
+  "matched_document_count": 3,
+  "observations": [
+    {
+      "row": 1,
+      "input": {
+        "path": "runtime/recon-validation-2026-11-24/browser-ui-20261124-01/document-row-1.json",
+        "bytes": 16369,
+        "sha256": "76fbb930ac3c923ebb549b61709248a025a2e57d625dee6c0dc507d0eea4e10e"
+      },
+      "original_stage_result": "BLOCKED",
+      "original_stage_scope": "ONE_ACTUAL_BROWSER_DOCUMENT_OBSERVATION_PENDING_JOIN",
+      "window_id": 11211512,
+      "document_id": "1krHDKIBhpH2XjaZ4y3I",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "manager_alert_id": "1795510753.1200351",
+      "full_log_utf8_sha256": "037e6afdcb0c3f8f49bddf87d2335341b6b9f3d46ae18eb362c68429c6d47fc2",
+      "packet_sha256": "24ad359260beac236be96f1dae6a51f9da26224ab4aaed9bcbef32ff3745f96b",
+      "raw_eve_timestamp": "2026-11-24T08:59:11.585332+0000",
+      "gui_timestamp_kst_milliseconds": "Nov 24, 2026 @ 17:59:11.585",
+      "manager_timestamp": "2026-11-24T08:59:13.093+0000",
+      "source_tree_sha256": "fe18bb5dac5720f2eb57456c265b25950ff5c78f280df9b41045127ba6ddd657",
+      "browser_trailing_lines_removed": 15
+    },
+    {
+      "row": 2,
+      "input": {
+        "path": "runtime/recon-validation-2026-11-24/browser-ui-20261124-01/document-row-2.json",
+        "bytes": 16369,
+        "sha256": "39a6de647c87194cd7715f467d3f290ac200b08cfb633a2c47a05d0743526f9c"
+      },
+      "original_stage_result": "BLOCKED",
+      "original_stage_scope": "ONE_ACTUAL_BROWSER_DOCUMENT_OBSERVATION_PENDING_JOIN",
+      "window_id": 11211512,
+      "document_id": "1UrHDKIBhpH2XjaZ2C0O",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "manager_alert_id": "1795510751.1198133",
+      "full_log_utf8_sha256": "b2bbee433dd5d8cb0241ad9391be17897686f59e35e20e513930fe1b28aeb7f1",
+      "packet_sha256": "755d3ad55425d9135a8c71c1397b38c7a16e0cf99437aed5fb34cf6bb7a5ecfe",
+      "raw_eve_timestamp": "2026-11-24T08:59:10.584073+0000",
+      "gui_timestamp_kst_milliseconds": "Nov 24, 2026 @ 17:59:10.584",
+      "manager_timestamp": "2026-11-24T08:59:11.136+0000",
+      "source_tree_sha256": "aa9b6af2b83141b74a4c97efaac995d42473a92de84a10cf6880f9efec2b1e22",
+      "browser_trailing_lines_removed": 15
+    },
+    {
+      "row": 3,
+      "input": {
+        "path": "runtime/recon-validation-2026-11-24/browser-ui-20261124-01/document-row-3.json",
+        "bytes": 16366,
+        "sha256": "005073b8ac4c75d509edb7e5984e1e2cd121099bbe7d22232735bc48b38a8faf"
+      },
+      "original_stage_result": "BLOCKED",
+      "original_stage_scope": "ONE_ACTUAL_BROWSER_DOCUMENT_OBSERVATION_PENDING_JOIN",
+      "window_id": 11211512,
+      "document_id": "1ErHDKIBhpH2XjaZ1C0n",
+      "index": "wazuh-alerts-4.x-2026.11.24",
+      "manager_alert_id": "1795510751.1195917",
+      "full_log_utf8_sha256": "3c41f17e97b940be3cbdac4b63ccfd1b1544a01e16f6205ac23423dc3e4ac5ce",
+      "packet_sha256": "764b9d2c7e81d9d9eeb66030f91f4ebb4cd3fa0de2ecb1dbae4e69850706e777",
+      "raw_eve_timestamp": "2026-11-24T08:59:09.582545+0000",
+      "gui_timestamp_kst_milliseconds": "Nov 24, 2026 @ 17:59:09.582",
+      "manager_timestamp": "2026-11-24T08:59:11.094+0000",
+      "source_tree_sha256": "b19e513757968b09b7af0098b3b89a37496c81736470b4f2be4dbc3b6bb3d2d8",
+      "browser_trailing_lines_removed": 15
+    }
+  ],
+  "checks": {
+    "three_distinct_browser_documents_equal_api_set": true,
+    "each_manager_alert_id_exact": true,
+    "each_full_log_utf8_bytes_exact": true,
+    "each_raw_packet_sha256_exact": true,
+    "agent_sid_rule_and_kst_timestamp_visible_in_selected_uia": true,
+    "grid_three_hits_visible_in_actual_screenshot": true,
+    "browser_chrome_other_tabs_and_profile_excluded": true,
+    "original_pending_join_results_preserved": true
+  },
+  "prior_blocked_browser_attempt": {
+    "path": "runtime/recon-validation-2026-11-24/browser-ui-20261124-01/result.json",
+    "sha256": "9d6955122b38870535f740844c53e4c3a9fef1ebdcb098dbcf256885e4c840b2",
+    "result": "BLOCKED",
+    "observed_at_utc": "2026-11-24T09:38:03.075Z",
+    "browser_error": "NET::ERR_CERT_AUTHORITY_INVALID",
+    "disposition": "Preserved unchanged; later actual GUI observations accepted independently. No definitive root cause or system trust-store repair asserted."
+  },
+  "new_attack_or_tuning_activity_proven_by_this_evidence": false,
+  "changes": "New local selected evidence and literal screenshot crops only; no VM/browser/configuration/API writes by this publication helper"
+}

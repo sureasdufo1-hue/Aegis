@@ -1,0 +1,90 @@
+{
+  "scope": "DEFAULT_PATH_DOCUMENTED_MODEL_MANIFEST_METADATA_AND_DOCUMENT_DIGEST_COMPARISON_ONLY",
+  "data_provenance": "RUNTIME",
+  "original_source_path": "runtime/core-gate-publication-20261125-01/ollama-documented-model-manifests-04.json",
+  "original_source_sha256": "26137f79531ec59bac77cefb1022dd4adf66cf5254bcbc8ae14bd5f5ffd96196",
+  "exact_original_json_object": {
+    "recorded_at_utc": "2026-11-24T17:11:12.191463+00:00",
+    "scope": "TWO_DOCUMENTED_MODEL_FAMILIES_AT_DEFAULT_LOCAL_MANIFEST_PATH_ONLY",
+    "data_provenance": "RUNTIME",
+    "default_manifest_root": "C:\\Users\\user\\.ollama\\models\\manifests\\registry.ollama.ai\\library",
+    "rows": [
+      {
+        "candidate_family": "qwen2.5",
+        "observation": "MANIFEST_DIRECTORY_NOT_FOUND_AT_DEFAULT_PATH"
+      },
+      {
+        "candidate_family": "qwen3.5",
+        "tag_filename": "4b",
+        "manifest_bytes": 709,
+        "manifest_sha256": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+        "declared_layers": [
+          {
+            "media_type": "application/vnd.ollama.image.model",
+            "declared_digest": "sha256:81fb60c7daa80fc1123380b98970b320ae233409f0f71a72ed7b9b0d62f40490",
+            "declared_bytes": 3389971840
+          },
+          {
+            "media_type": "application/vnd.ollama.image.license",
+            "declared_digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+            "declared_bytes": 11355
+          },
+          {
+            "media_type": "application/vnd.ollama.image.params",
+            "declared_digest": "sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+            "declared_bytes": 65
+          }
+        ],
+        "actual_blob_hashes_verified": false
+      },
+      {
+        "candidate_family": "qwen3.5",
+        "tag_filename": "9b",
+        "manifest_bytes": 709,
+        "manifest_sha256": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+        "declared_layers": [
+          {
+            "media_type": "application/vnd.ollama.image.model",
+            "declared_digest": "sha256:dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c",
+            "declared_bytes": 6594462816
+          },
+          {
+            "media_type": "application/vnd.ollama.image.license",
+            "declared_digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+            "declared_bytes": 11355
+          },
+          {
+            "media_type": "application/vnd.ollama.image.params",
+            "declared_digest": "sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+            "declared_bytes": 65
+          }
+        ],
+        "actual_blob_hashes_verified": false
+      }
+    ],
+    "custom_model_paths_all_models_or_active_server": "NOT VERIFIED",
+    "manifest_is_not_blob_integrity_or_approved_model_lock": true,
+    "model_blobs_private_keys_credentials_or_prompt_data_read": false,
+    "model_pull_service_start_or_inference": false,
+    "global_gates": "BLOCKED"
+  },
+  "model_lock_source_path": "docs/ai/model-lock.json",
+  "model_lock_source_sha256": "8ae1eafbab20eae8bfd5950b1f4b576271f91ee83e3e51aaad3553c371207164",
+  "comparisons": [
+    {
+      "role_claim_from_document": "primary",
+      "tag": "qwen3.5:9b",
+      "manifest_sha256_matches_document_digest": true,
+      "digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "actual_blob_integrity_or_approval_authority_verified": false
+    },
+    {
+      "role_claim_from_document": "comparison",
+      "tag": "qwen3.5:4b",
+      "manifest_sha256_matches_document_digest": true,
+      "digest": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+      "actual_blob_integrity_or_approval_authority_verified": false
+    }
+  ],
+  "global_gates": "BLOCKED"
+}

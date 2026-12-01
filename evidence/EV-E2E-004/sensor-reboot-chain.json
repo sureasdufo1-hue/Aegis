@@ -1,0 +1,313 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_SENSOR_POSTCA_SELECTED_BACKUPS_NORMAL_REBOOT_CONFIG_NETWORK_AGENT_AUTOSTART_AND_NARROW_WEB_MEASUREMENT_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "recorded_at_utc": "2026-11-24T14:50:15.075286+00:00",
+  "pre_boot_id": "0d0a6622-151f-4f7d-93f0-28ffda170a8d",
+  "post_boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+  "actual_normal_guest_reboot_requests": 1,
+  "VMware_power_actions": 0,
+  "new_tunnels_or_parent_tunnel_changes": 0,
+  "reboot_comparison_all_checks_pass": true,
+  "native_suricata": {
+    "pid": 1312,
+    "start_ticks": "1872",
+    "exe": "/usr/bin/suricata",
+    "cmdline_sha256": "73eb5155ed7ddf4ff406f4f9e40dece2f5349abb0f831edb10d1b16297d6a087"
+  },
+  "suricata_service": {
+    "MainPID": "1312",
+    "ExecMainStartTimestampMonotonic": "18735129",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "UnitFileState": "enabled"
+  },
+  "current_monitor_ifaces": [
+    "ens38"
+  ],
+  "native_Agent": {
+    "Type": "forking",
+    "MainPID": "0",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "UnitFileState": "enabled",
+    "Job": "",
+    "native_processes": {
+      "wazuh-agentd": [
+        {
+          "pid": 1469,
+          "ppid": 1,
+          "start_ticks": "2117",
+          "exe": "/var/ossec/bin/wazuh-agentd",
+          "uid": 126,
+          "cmdline_sha256": "499dd4513a32c1b0524344a332fac3d752a78c6ce4df6d4f9e0fea0a64b65bd0",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ],
+      "wazuh-logcollector": [
+        {
+          "pid": 1578,
+          "ppid": 1,
+          "start_ticks": "2254",
+          "exe": "/var/ossec/bin/wazuh-logcollector",
+          "uid": 0,
+          "cmdline_sha256": "9f5abdebd104be8c371687a5ac577ad998ba337127e87ae57f17bae401eaf162",
+          "in_wazuh_agent_service_cgroup": true
+        }
+      ]
+    },
+    "native_processes_ready": true,
+    "MainPID_scope": "Recorded only; exactly one live native Agentd and logcollector in the owned systemd cgroup establishes readiness"
+  },
+  "config_hashes": {
+    "/etc/suricata/suricata.yaml": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "/etc/suricata/rules/9000-recon-validation.rules": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "/var/ossec/etc/ossec.conf": "108f97c44f16d9acb121d6224886e2ceb3d97bde50eb02ec6b130c5d1de188c4",
+    "/var/ossec/etc/enrollment-root-ca.pem": "67f651f33cdc46e013d372523bc8ca916c210e170e69f52c5eebdf66d2021b3f",
+    "/var/ossec/etc/client.keys": "84b466c237c27f0d0b652ed8d7acd5a6aa444bfd8fd7db461c5140c956baaa5c"
+  },
+  "protected_I_copies": {
+    "critical_I_export": {
+      "archive_path": "I:\\SOC-Lab-Recovery\\Operations-Sensor-PostCA-20261124-01\\sensor\\critical-config.tar",
+      "archive_sha256": "a0b397163aad9fcd234ff417b7c6f3d67b7ebf2555af50f188dfaecbe3916363",
+      "archive_bytes": 45516800,
+      "members_verified": 27
+    },
+    "network_I_export": {
+      "archive_path": "I:\\SOC-Lab-Recovery\\Operations-Sensor-PostCA-Network-20261124-01\\sensor\\critical-config.tar",
+      "archive_sha256": "c2ef705e5a0b889295a040e1277691b253f9ac3b453ddf154f1bef377f11352c",
+      "archive_bytes": 143360,
+      "members_verified": 32
+    }
+  },
+  "payload_staged_on_C": false,
+  "backup_scope": "Exact27critical and32persistent-network members only. Not full VM/OS/disk or systemd/init enablement-link tree; these new archives were member-verified on I, not separately restored.",
+  "startup_link_restoration_dependencies": [
+    {
+      "path": "/etc/systemd/system/multi-user.target.wants/wazuh-agent.service",
+      "literal_target": "/usr/lib/systemd/system/wazuh-agent.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o777",
+      "resolved_target": "/usr/lib/systemd/system/wazuh-agent.service",
+      "target_sha256": "8ca8e4da8c4289ccc8b9aa819ea39c577fb9de9fd47ab4ee70462d6151b2d17f",
+      "target_bytes": 371,
+      "target_uid": 0,
+      "target_gid": 0,
+      "target_mode": "0o644",
+      "included_in_selected_archives": false
+    }
+  ],
+  "first_readiness_blocked_preserved": {
+    "reference": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\sensor-postca-reboot-comparison-01.json",
+      "sha256": "51de866671cff38bcb32c1fcbf6b4796eb39973fede70e589c414422344eca07",
+      "bytes": 5539
+    },
+    "uptime_seconds": "55.45",
+    "failed_checks": [
+      "suricata_only_ens38",
+      "tmpfiles_directory_and_command_socket_restored"
+    ],
+    "subsequent_samePID": "1312",
+    "current_boot_engine_started_journal": [
+      {
+        "realtime_timestamp_us": "1795531307115952",
+        "monotonic_timestamp_us": "87681526",
+        "pid": "1312",
+        "message": "i: threads: Threads created -> W: 2 FM: 1 FR: 1   Engine started.",
+        "message_truncated": false
+      }
+    ],
+    "no_service_restart_to_force_readiness": true
+  },
+  "web_state": {
+    "generation": 10,
+    "current": "validation",
+    "phase": "finalized",
+    "armed": false,
+    "unchanged_fields_proof": "R03 candidate allows only eight existing network service PID/start fields; seven differed. Full frozen guard revalidated after exact owned state replacement.",
+    "state_sha256_after_refresh": "d420e02b79fdd616bf24519f11628715ce3dae521ee0fa7bf7d1dbe9fff4d5f8",
+    "full_frozen_guard": "PASS",
+    "actual_identity_field_changes": [
+      {
+        "unit": "nftables.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "30050149",
+        "actual": "10323158"
+      },
+      {
+        "unit": "systemd-networkd.service",
+        "field": "MainPID",
+        "before": "891",
+        "actual": "825"
+      },
+      {
+        "unit": "systemd-networkd.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "50183248",
+        "actual": "13227266"
+      },
+      {
+        "unit": "suricata.service",
+        "field": "MainPID",
+        "before": "1511",
+        "actual": "1312"
+      },
+      {
+        "unit": "suricata.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "102492539",
+        "actual": "18735129"
+      },
+      {
+        "unit": "ssh.service",
+        "field": "MainPID",
+        "before": "1537",
+        "actual": "2108"
+      },
+      {
+        "unit": "ssh.service",
+        "field": "ExecMainStartTimestampMonotonic",
+        "before": "103481436",
+        "actual": "32743171"
+      }
+    ]
+  },
+  "three_Python_TLS_cases": [
+    {
+      "case": "approved-ca-and-ip",
+      "endpoint": "10.77.10.10:1515",
+      "server_hostname": "10.77.10.10",
+      "application_bytes_sent": 0,
+      "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+      "result": "PASS",
+      "peer_der_sha256": "b6d9ae15587bf7ff319664ed050d8b7e4a7879693337739c3ebbb61fb22f5c75",
+      "tls_version": "TLSv1.2",
+      "cipher": [
+        "ECDHE-RSA-AES256-GCM-SHA384",
+        "TLSv1.2",
+        256
+      ],
+      "actual_certificate_verification": true
+    },
+    {
+      "case": "wrong-ca",
+      "endpoint": "10.77.10.10:1515",
+      "server_hostname": "10.77.10.10",
+      "application_bytes_sent": 0,
+      "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+      "result": "PASS",
+      "actual_certificate_verification_rejection": true,
+      "verify_code": 20,
+      "verify_message": "unable to get local issuer certificate"
+    },
+    {
+      "case": "wrong-identity",
+      "endpoint": "10.77.10.10:1515",
+      "server_hostname": "wrong-manager.invalid",
+      "application_bytes_sent": 0,
+      "client_implementation": "Python ssl; native Agent enrollment and registration are separate",
+      "result": "PASS",
+      "actual_certificate_verification_rejection": true,
+      "verify_code": 62,
+      "verify_message": "Hostname mismatch, certificate is not valid for 'wrong-manager.invalid'."
+    }
+  ],
+  "native_enrollment_registration_or_new_detection": "NOT VERIFIED by this chain; separate native trust fixture and fresh formal recon/SIEM traces remain separate.",
+  "references": {
+    "enable": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-enrollment1515-enable-01.json",
+      "sha256": "6e7996afb43edf6381ac540cfa9af7c214d49aef6cd25b2fd7011992f0ad50fa",
+      "bytes": 26512
+    },
+    "pre": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-pre-01.json",
+      "sha256": "34c4f78ca54dba76e3ab4c49faaff8a63c331fdb4e4927c3c6ffce64429eabd8",
+      "bytes": 220092
+    },
+    "network_pre": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-network-pre-01.json",
+      "sha256": "6650f502bed36ebaf5b190bf846c1f4da3bfa5887574e9722b2cf4ce2df2f10b",
+      "bytes": 48723
+    },
+    "critical_backup": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-critical-backup-01.json",
+      "sha256": "79625fa737f77ad5475ad84422c1cd5d114f99151b4483a9bb35b4e68470d8c8",
+      "bytes": 221324
+    },
+    "network_backup": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-network-backup-01.json",
+      "sha256": "c07440c2b122dd0395c94fdde47b8f921072b174a4f7c71b7bf1f68eb2091879",
+      "bytes": 50141
+    },
+    "critical_I_export": {
+      "path": "I:\\SOC-Lab-Recovery\\Operations-Sensor-PostCA-20261124-01\\sensor\\result.json",
+      "sha256": "ae0ac7ffb5cb073e2af89d79bc10d16c15332d5f4da9c2f97a4736c4d6913a3b",
+      "bytes": 886
+    },
+    "network_I_export": {
+      "path": "I:\\SOC-Lab-Recovery\\Operations-Sensor-PostCA-Network-20261124-01\\sensor\\result.json",
+      "sha256": "4383b130e3ecf8d907a8cec9fd9c4b0ed009d7def46643eceb609b986119d5d6",
+      "bytes": 892
+    },
+    "reboot_request": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-graceful-reboot-01.json",
+      "sha256": "81d553ad9ec0a7b8f4b6960ed4f514014e02d198633a3323d52f762528aca8d6",
+      "bytes": 18000
+    },
+    "hypervisor_and_reconnect": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\sensor-postca-hypervisor-reconnect-observation-01.json",
+      "sha256": "a47991706446d859f898ea18257108abc3fd07cbdee0ed135a4792d2dd7980e4",
+      "bytes": 1848
+    },
+    "initial_post": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-post-01.json",
+      "sha256": "066adbeac382a1a6ff7b62cdd660252d7e579b608120ef4ca53de44e713c8ed0",
+      "bytes": 171008
+    },
+    "initial_comparison_BLOCKED": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\sensor-postca-reboot-comparison-01.json",
+      "sha256": "51de866671cff38bcb32c1fcbf6b4796eb39973fede70e589c414422344eca07",
+      "bytes": 5539
+    },
+    "final_post": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-post-02.json",
+      "sha256": "4e65fa06613a311a84d803409145f8b6dd0c18e83569825f89ad1369947fb252",
+      "bytes": 171595
+    },
+    "final_comparison": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\sensor-postca-reboot-comparison-02.json",
+      "sha256": "de85c4b5f4c9b6db2a46975a083af7f4181d83df76ef0f565c02aee37fff0d02",
+      "bytes": 5448
+    },
+    "network_post": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-network-post-01.json",
+      "sha256": "0d342b27803525c6aea84210fffa3f46e38307ac6647ec598e704347183d348e",
+      "bytes": 48719
+    },
+    "network_comparison": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\sensor-postca-network-reboot-comparison-01.json",
+      "sha256": "c40cc29664c9b96c24fddc703ecda6f78898b65167403108d62b238eb719fc55",
+      "bytes": 1424
+    },
+    "current_boot_native_startup": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-startup-observed-02.json",
+      "sha256": "0261bc4be36b9344b98d3436cffee8450556299a4d02547607d0b38031855f46",
+      "bytes": 5382
+    },
+    "web_PID_measurement_refresh": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-postca-web-refresh-01.json",
+      "sha256": "c6719480c4605de42d86e38c6d65575f240d4f9ce470771d8b6b4dd7703705ea",
+      "bytes": 152761
+    },
+    "native_Agent_and_TLS": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\sensor-enrollment1515-postboot-tls-01.json",
+      "sha256": "1e6e5e8a52a7f7eeaa239830b7263b79c404450b87cb1dae6d0ee66d1fd281ba",
+      "bytes": 23650
+    }
+  }
+}

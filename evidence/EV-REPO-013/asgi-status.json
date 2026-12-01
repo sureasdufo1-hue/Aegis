@@ -1,0 +1,29 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/asgi-results.json and first /report.json/denied_boundary_calls",
+  "selected": {
+    "asgi": {
+      "result": "BLOCKED",
+      "scope": "OPTIONAL_ACTUAL_APP_ASGI_PC_APIS_ONLY",
+      "external_network_allowed": false,
+      "blocker_type": "RuntimeError",
+      "blocker": "OFFLINE_REVIEW_NETWORK_OR_COMMAND_FORBIDDEN",
+      "attempt_repeated": false,
+      "note": "No external I/O/write boundary was relaxed; direct engine validation remains separate"
+    },
+    "denied_boundary_calls": [
+      {
+        "event": "socket.bind",
+        "reason": "NETWORK_OR_COMMAND_FORBIDDEN"
+      }
+    ],
+    "initial_tool_window_utc": [
+      "2026-11-24T18:54:19.755754+00:00",
+      "2026-11-24T18:54:21.835944+00:00"
+    ]
+  },
+  "result": "BLOCKED",
+  "scope": "INITIAL_ACTUAL_FULL_APP_ASGI_ATTEMPT_STRICT_AUDIT_BOUNDARY_ONLY",
+  "exact_fresh_socketpair_fd_or_tuple_attestation": "NOT VERIFIED; no exception to the audit boundary was permitted",
+  "not_certified": "No HTTP/full ASGI/UI/auth endpoint acceptance; no boundary relaxation or network retry"
+}

@@ -1,0 +1,86 @@
+{
+  "evidence_id": "EV-REPO-030",
+  "result": "PASS",
+  "scope": "LOCAL_REVIEWED_KNOWLEDGE_REGISTRATION_AND_NO_MODEL_INPUT_PREPARATION_ONLY",
+  "observed_at_utc": "2026-11-26T02:59:19.902823+00:00",
+  "software_tests": {
+    "files": 21,
+    "tests": 402,
+    "failures": 0,
+    "provenance": "SYNTHETIC_FIXTURES_AND_FAKE_HTTP_ONLY"
+  },
+  "knowledge_review": {
+    "review_reference": "KR-20261126-01",
+    "reviewer": "Codex 증거 대조 검토(사용자 위임)",
+    "decision_basis": "USER_REQUESTED_REVIEW_REGISTRATION_AND_30_DAY_VALIDITY",
+    "user_validity_days": 30,
+    "valid_from": "2026-11-26T02:46:44.140473+00:00",
+    "valid_until": "2026-12-26T02:46:44.140473+00:00",
+    "registered_documents": 2,
+    "registered_chunks": 8,
+    "administrator_personal_key_signature_verified": false,
+    "full_tenant_acl_or_audit_acceptance": false
+  },
+  "actual_retained_preparation": [
+    {
+      "case_id": "web-sql-20261125",
+      "source_origin": "HISTORICAL_MEASURED",
+      "preserved_verdict": "BENIGN",
+      "classification_verdict": null,
+      "source_fact_count": 8,
+      "knowledge_document_id": "web-marker-packet-context",
+      "knowledge_citations": 2,
+      "evidence_references": 4,
+      "model_executed": false,
+      "bytes": 7060,
+      "sha256": "7a2ebeafab297892f4b7c7ee4ebf83741ecd8bb9573845b6371ca8ad8396d291"
+    },
+    {
+      "case_id": "diagnostic-20261124",
+      "source_origin": "HISTORICAL_MEASURED",
+      "preserved_verdict": "BENIGN",
+      "classification_verdict": "FALSE_POSITIVE",
+      "source_fact_count": 13,
+      "knowledge_document_id": "diagnostic-classification-boundary",
+      "knowledge_citations": 1,
+      "evidence_references": 6,
+      "model_executed": false,
+      "bytes": 6141,
+      "sha256": "bef4cc8795b1de5cff96e3a84f9d97b035346a606c15d262099a4c61f9d7396f"
+    }
+  ],
+  "provider_configured": false,
+  "model_inference_calls": 0,
+  "model_activation_result": "BLOCKED",
+  "runtime_gate_promotions": 0,
+  "fresh_native_metadata": {
+    "observed_utc": "2026-11-26T02:54:07.0807046Z",
+    "client_version": "0.33.3",
+    "client_file_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+    "version_command_exit_code": 0,
+    "version_command_could_not_connect_to_instance": true,
+    "processes_query_succeeded": true,
+    "process_count": 1,
+    "process_role": "NOT VERIFIED",
+    "listener_query_succeeded": true,
+    "listener_count_11434": 0,
+    "server_version": "NOT VERIFIED",
+    "model_weight_identity": "NOT VERIFIED",
+    "resource_observation": "POINT_IN_TIME_METADATA_ONLY_NOT_CAPACITY_ACCEPTANCE"
+  },
+  "lint": {
+    "new_related_files": "PASS",
+    "app_preexisting_diagnostics": 11,
+    "new_app_code_message_diagnostics": 0,
+    "whole_repository_lint_pass_claimed": false
+  },
+  "compose_config_exit_code": 0,
+  "registered_files_git_text_conversion": "DISABLED",
+  "runtime_gate_ledger_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+  "global_release": "BLOCKED",
+  "limitations": [
+    "No model activation/inference or existing long-running dashboard redeployment acceptance.",
+    "Document hash/reference correctness is not semantic truth or human signature/complete ACL proof.",
+    "Historical case knowledge and preserved verdicts are not current collection or new native detection."
+  ]
+}

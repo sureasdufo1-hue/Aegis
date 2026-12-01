@@ -1,0 +1,150 @@
+--------------------------------------------------
+o")~   Snort++ 3.12.2.0
+--------------------------------------------------
+Loading /var/lib/soc-lab-web-auth/20261125-offline-02/snort-http.lua:
+Loading snort_defaults.lua:
+Finished snort_defaults.lua:
+	alert_json
+	event_filter
+	ips
+	binder
+	wizard
+	http_inspect
+	stream_icmp
+	stream_udp
+	stream_tcp
+	stream_ip
+	stream
+	references
+	classifications
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	packets
+	process
+	search_engine
+	output
+Finished /var/lib/soc-lab-web-auth/20261125-offline-02/snort-http.lua:
+Loading /var/lib/soc-lab-web-auth/20261125-offline-02/9100-local.rules:
+Finished /var/lib/soc-lab-web-auth/20261125-offline-02/9100-local.rules:
+--------------------------------------------------
+pcre counts
+               pcre_rules: 2
+              pcre_native: 2
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               1      10       0      10    /var/lib/soc-lab-web-auth/20261125-offline-02/snort-http.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 10
+               text rules: 10
+            option chains: 10
+            chain headers: 4
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any       4       0       2       0
+     dst       4       0       0       0
+   total       8       0       2       0
+--------------------------------------------------
+fast pattern groups
+                      dst: 2
+                      any: 2
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 2
+                 patterns: 3
+            pattern chars: 26
+               num states: 26
+         num match states: 3
+             memory scale: KB
+             total memory: 2.97266
+           pattern memory: 0.140625
+        match list memory: 0.296875
+        transition memory: 2.28516
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /var/lib/soc-lab-web-auth/20261125-offline-02/combined.synthetic.pcap
+-- [0] /var/lib/soc-lab-web-auth/20261125-offline-02/combined.synthetic.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 1
+                 received: 170
+                 analyzed: 170
+                    allow: 170
+                 rx_bytes: 13449
+--------------------------------------------------
+codec
+                    total: 170         	(100.000%)
+                      eth: 170         	(100.000%)
+                     ipv4: 170         	(100.000%)
+                      tcp: 170         	(100.000%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+binder
+              raw_packets: 17
+                new_flows: 17
+                 inspects: 34
+--------------------------------------------------
+detection
+                 analyzed: 170
+               hard_evals: 272
+--------------------------------------------------
+http_inspect
+                    flows: 17
+                    scans: 68
+              reassembles: 68
+              inspections: 68
+                 requests: 17
+                responses: 17
+            head_requests: 17
+       uri_normalizations: 6
+  max_concurrent_sessions: 1
+              total_bytes: 3249
+--------------------------------------------------
+search_engine
+     non_qualified_events: 272
+--------------------------------------------------
+stream
+                    flows: 17
+             total_prunes: 17
+             flows_closed: 17
+         no_flow_unwanted: 17
+--------------------------------------------------
+stream_tcp
+                 sessions: 17
+                      max: 17
+                  created: 17
+                 released: 17
+             instantiated: 17
+                   setups: 17
+         syn_ack_trackers: 17
+              segs_queued: 34
+            segs_released: 34
+                segs_used: 34
+          rebuilt_packets: 68
+            rebuilt_bytes: 3453
+                 syn_acks: 17
+                     fins: 34
+                 max_segs: 1
+                max_bytes: 153
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.035496
+                 pkts/sec: 4789
+                Mbits/sec: 3
+o")~   Snort exiting

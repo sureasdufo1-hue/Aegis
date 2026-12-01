@@ -1,0 +1,109 @@
+{
+  "recorded_at_utc": "2026-11-27T10:44:43.517123+00:00",
+  "status": "PASS",
+  "scope": "Actual source-bound reviewed PLAYBOOK_UPDATE candidate registration and UI/report/handoff only; not rule application/retest/model/release acceptance.",
+  "session": "reviewed-candidate-20261127",
+  "candidate": {
+    "candidate_id": "98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd",
+    "case_id": "web-sql-20261126-01",
+    "kind": "PLAYBOOK_UPDATE",
+    "status": "PROPOSAL_ONLY",
+    "applied": false,
+    "binding_status": "CURRENT",
+    "draft_sha256": "310dd046cfde906555b045b9ee551bb78c72b25ebd7ce0aa398603f1636198b5",
+    "input_sha256": "197edf48d5c71b2927ddb8e1448e3da2b14df0fcee8e96ed76505bee7f942e05",
+    "runtime_proof_sha256": "4c752d1f80a09e27149d62b44f5002a0d944b83d064ce30bb1f456d318be9675",
+    "review_id": "99574e6a-38f8-4aed-ab97-08bd803db883",
+    "review_entry_sha256": "41342ffa36b2989b4fcfdde609b771e43602e3027e30a363bd8c7382971e593e",
+    "reviewer_trust": "LOCAL_SELF_REPORTED",
+    "source_sha256": "cf1afeb4021a7757660e2d5d68bb625cabddd548eb6bace26148f3b3c50721aa",
+    "playbook": {
+      "path": "playbooks/03_web_attack_investigation.md",
+      "sha256": "3ac2fadcaefec2a3e61223eaa97eb11bc7d356b0a6ec589749c81acb58d078e1"
+    },
+    "evidence_refs": [
+      "EV-E2E-007"
+    ],
+    "actions_created": 0,
+    "knowledge_promoted": false,
+    "case_verdict_changed": false
+  },
+  "before_candidate_count": 0,
+  "after_candidate_count": 1,
+  "report": {
+    "candidate_id": "98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd",
+    "count": 1,
+    "binding": "CURRENT",
+    "kind": "PLAYBOOK_UPDATE",
+    "status": "PROPOSAL_ONLY",
+    "applied": false,
+    "report_bytes": 13670,
+    "report_sha256": "b71f4aa26e47ac2c16790ec13bd07447ab298361b2beab5984f2324433a090e8",
+    "original_prefix_bytes": 12003,
+    "original_prefix_sha256": "be6458e94dffffb94ba2b75f3abee9ca72855f14d06851e5f41581d9261eabf0",
+    "download_api_exact": true,
+    "native_review_id": "99574e6a-38f8-4aed-ab97-08bd803db883",
+    "playbook": {
+      "path": "playbooks/03_web_attack_investigation.md",
+      "sha256": "3ac2fadcaefec2a3e61223eaa97eb11bc7d356b0a6ec589749c81acb58d078e1"
+    }
+  },
+  "ui_report": {
+    "reportBytes": 13670,
+    "reportSha256": "b71f4aa26e47ac2c16790ec13bd07447ab298361b2beab5984f2324433a090e8",
+    "hasAI": true,
+    "hasCandidate": true,
+    "nativeAccepted": true,
+    "generationDisabled": true,
+    "candidateCount": 1
+  },
+  "reload_candidate_same_id_and_report": true,
+  "handoff": {
+    "candidate_count_before": 0,
+    "candidate_count_after": 1,
+    "future_criterion_matches_registered_candidate": true,
+    "retest_results_available": false,
+    "web_work_revision": 4,
+    "web_work_status": "CLOSED",
+    "debian_work_revision": 3,
+    "debian_work_status": "WAITING"
+  },
+  "network": {
+    "coverage": "Dedicated retained request ledger including static requests; cached POST-body read was not HTTP replay. Root separate4GET receipt excluded.",
+    "events": 25,
+    "methods": {
+      "GET": 24,
+      "POST": 1
+    },
+    "statuses": {
+      "200": 22,
+      "304": 3
+    },
+    "candidate_writes": [
+      {
+        "index": 13,
+        "method": "POST",
+        "url": "http://127.0.0.1:8878/api/console/cases/web-sql-20261126-01/improvements",
+        "status": 200
+      }
+    ],
+    "work_AI_review_model_native_verdict_operational_POSTs": 0
+  },
+  "console": "Initial favicon.ico404 only; final reloaded context0errors/0warnings. No application/CSP errors observed.",
+  "tool_errors": "One metadata eval quoting attempt was rejected by CLI before evaluation; corrected read-only after reload. Initial find regex was literal and returned no match. No writes repeated.",
+  "browser_closed": true,
+  "app_left_running": true,
+  "native_source_and_journal_preservation": "Root owns separate original case/AI/report-prefix/patch/work-and-review-journal receipt; not repeated here.",
+  "screenshots": [
+    {
+      "path": "01-reviewed-candidate-desktop.png",
+      "bytes": 82978,
+      "sha256": "ee00951d4d05d67ec590c4cbc251932705823bb14bdc767a3e773df5329ab6bf"
+    },
+    {
+      "path": "02-work-candidate-handoff.png",
+      "bytes": 62067,
+      "sha256": "0e6e8930c9e1c573a6bd918be697fa8113a23763c40b4087da705b2d828719a2"
+    }
+  ]
+}

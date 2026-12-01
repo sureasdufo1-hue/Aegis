@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-008",
+  "result": "BLOCKED",
+  "scope": "Potential shared VMware NAT/DHCP impact scope review before any native VMnet10 Apply",
+  "data_provenance": "RUNTIME_READONLY_WITH_SEPARATE_HISTORICAL_CONFIGURATION_AND_PROPOSAL",
+  "observed_at": "2026-11-23T21:56:55.3703777+09:00",
+  "recorded_at": "2026-11-23T21:58:06.775229+09:00",
+  "metadata": {
+    "requirement": "AGENTS.md sections 4/5/7/9/17/18/27/28; retain approved architecture and current VMnet10-only disruption authority",
+    "design": "VMNET10_IPV4_TRANSITION_UNIT_2026-11-23.md method A; no shared-service restart is authorized by its current boundary",
+    "implementation_phase": "WP-04 pretransition review, no Apply",
+    "test": "Bounded exact two-service metadata, two existing config segment references, installed vmrun list, four exact-PID endpoint queries",
+    "expected": "Prepare reviewable potential shared-service scope without treating configuration/zero lists as live-use proof",
+    "actual": "NAT configuration references VMnet8; DHCP host blocks reference VMnet1/VMnet8; both shared services Running; accessible vmrun lists zero; four PID endpoint queries NotFound",
+    "pcap": "NOT APPLICABLE",
+    "rule": "NOT APPLICABLE",
+    "incident": "NOT APPLICABLE",
+    "attack": "NOT APPLICABLE",
+    "git_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d; no new commit"
+  },
+  "query_results": {
+    "total": 7,
+    "successful": 3,
+    "blocked": 4
+  },
+  "current_services": {
+    "observed_at": "2026-11-23T21:56:49.0879411+09:00",
+    "result": "PASS",
+    "actual": [
+      {
+        "Name": "VMnetDHCP",
+        "State": "Running",
+        "StartMode": "Auto",
+        "ProcessId": 4980
+      },
+      {
+        "Name": "VMware NAT Service",
+        "State": "Running",
+        "StartMode": "Auto",
+        "ProcessId": 4664
+      }
+    ]
+  },
+  "current_config_reference": {
+    "observed_at": "2026-11-23T21:56:50.2189203+09:00",
+    "result": "PASS",
+    "files": [
+      {
+        "filename": "vmnetnat.conf",
+        "bytes": 2826,
+        "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541",
+        "segment_references": [
+          {
+            "kind": "configured_nat_device",
+            "segment": "VMnet8",
+            "line": 16
+          }
+        ],
+        "dhcp_subnet_block_count": null,
+        "configuration_not_runtime_binding": true,
+        "same_sha256_as_EV_HOST_005": true
+      },
+      {
+        "filename": "vmnetdhcp.conf",
+        "bytes": 1739,
+        "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b",
+        "segment_references": [
+          {
+            "kind": "configured_dhcp_host_block",
+            "segment": "VMnet1",
+            "line": 27
+          },
+          {
+            "kind": "configured_dhcp_host_block",
+            "segment": "VMnet8",
+            "line": 47
+          }
+        ],
+        "dhcp_subnet_block_count": 2,
+        "configuration_not_runtime_binding": true,
+        "same_sha256_as_EV_HOST_005": true
+      }
+    ],
+    "live_service_binding": "NOT VERIFIED",
+    "interpretation": "Selected file text defines configuration references, not actual runtime attachment or a promise about native Apply behavior."
+  },
+  "historical_registration": {
+    "provenance": "HISTORICAL_RUNTIME_CONFIGURATION, not re-queried in this segment",
+    "observed_at": "2026-11-23T20:54:35.9258759+09:00",
+    "source": "evidence/EV-HOST-005/vmnet10-impact.json",
+    "source_sha256": "930c2a7e697289e89831a78a8399a3aaa4f8320b7c64a1de8457520cc0442dfd",
+    "dhcp_registered_segments": [
+      {
+        "segment": "1",
+        "ListenTo": 1
+      },
+      {
+        "segment": "11",
+        "ListenTo": 0
+      },
+      {
+        "segment": "12",
+        "ListenTo": 0
+      },
+      {
+        "segment": "8",
+        "ListenTo": 1
+      }
+    ],
+    "interpretation": "Prior registry registration included 1 and 8 ListenTo=1, 11 and 12 ListenTo=0. Do not call 11/12 current active DHCP consumers or promote them to current runtime observations."
+  },
+  "accessible_running_vm_query": {
+    "observed_at": "2026-11-23T21:56:50.2735629+09:00",
+    "result": "PASS",
+    "command": "vmrun.exe -T ws list",
+    "executable_version": "17.5.2 build-23775571",
+    "exit_code": 0,
+    "reported_running_count": 0,
+    "interpretation": "Only what the installed CLI exposed in this user context at this instant. Zero does not prove no other users, host workloads, paused guests, saved guests or unregistered configurations depend on shared services."
+  },
+  "exact_pid_endpoint_queries": [
+    {
+      "id": "SERVICE-TCP-VMnetDHCP",
+      "scope": "Only exact observed service PID 4980 TCP endpoint metadata",
+      "observed_at": "2026-11-23T21:56:51.7942876+09:00",
+      "result": "BLOCKED",
+      "endpoint_count": 0,
+      "error_id": "CmdletizationQuery_NotFound_OwningProcess,Get-NetTCPConnection",
+      "interpretation": "Provider returned no matching PID endpoint record in this query; not proof of no service use, no virtual-network binding or no active workload."
+    },
+    {
+      "id": "SERVICE-UDP-VMnetDHCP",
+      "scope": "Only exact observed service PID 4980 UDP endpoint metadata",
+      "observed_at": "2026-11-23T21:56:54.1357507+09:00",
+      "result": "BLOCKED",
+      "endpoint_count": 0,
+      "error_id": "CmdletizationQuery_NotFound_OwningProcess,Get-NetUDPEndpoint",
+      "interpretation": "Provider returned no matching PID endpoint record in this query; not proof of no service use, no virtual-network binding or no active workload."
+    },
+    {
+      "id": "SERVICE-TCP-VMware NAT Service",
+      "scope": "Only exact observed service PID 4664 TCP endpoint metadata",
+      "observed_at": "2026-11-23T21:56:54.2976913+09:00",
+      "result": "BLOCKED",
+      "endpoint_count": 0,
+      "error_id": "CmdletizationQuery_NotFound_OwningProcess,Get-NetTCPConnection",
+      "interpretation": "Provider returned no matching PID endpoint record in this query; not proof of no service use, no virtual-network binding or no active workload."
+    },
+    {
+      "id": "SERVICE-UDP-VMware NAT Service",
+      "scope": "Only exact observed service PID 4664 UDP endpoint metadata",
+      "observed_at": "2026-11-23T21:56:55.1922767+09:00",
+      "result": "BLOCKED",
+      "endpoint_count": 0,
+      "error_id": "CmdletizationQuery_NotFound_OwningProcess,Get-NetUDPEndpoint",
+      "interpretation": "Provider returned no matching PID endpoint record in this query; not proof of no service use, no virtual-network binding or no active workload."
+    }
+  ],
+  "review_scope": [
+    {
+      "component": "VMnet10 host attachment",
+      "provenance": "EXISTING_USER_CONFIRMED_SCOPE",
+      "potential_effect": "Target host IPv4/IPv6/protocol/binding/local endpoint reconnection",
+      "authorization": "Existing user confirmation Lab-only and temporary reconnection allowed; unchanged"
+    },
+    {
+      "component": "VMware NAT Service",
+      "provenance": "CURRENT_CONFIGURATION_REFERENCE",
+      "configured_segment_names": [
+        "VMnet8"
+      ],
+      "potential_effect": "If the editor internally restarts/reconfigures this shared service, consumers of its configured NAT path may require reconnection",
+      "actual_apply_restart": "NOT VERIFIED",
+      "authorization": "Not authorized by the existing VMnet10-only scope"
+    },
+    {
+      "component": "VMnetDHCP",
+      "provenance": "CURRENT_CONFIGURATION_REFERENCE",
+      "configured_segment_names": [
+        "VMnet1",
+        "VMnet8"
+      ],
+      "potential_effect": "If the editor internally restarts/reconfigures this shared service, DHCP service on configured segments may be interrupted; effect on existing leases/flows is NOT VERIFIED",
+      "actual_apply_restart": "NOT VERIFIED",
+      "authorization": "Not authorized by the existing VMnet10-only scope"
+    }
+  ],
+  "next_change_review": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "target": "One native VMnet10 host-adapter checkbox only",
+    "required_scope_decision": "Either verify that the intended native Apply remains within existing VMnet10-only authority, or separately review and authorize the possible shared NAT/DHCP interruption scope before Apply.",
+    "prepared_potential_scope": "Current file references indicate NAT VMnet8 and DHCP VMnet1/VMnet8; historical disabled registry registrations are separately recorded, actual consumers and service-to-network data paths remain NOT VERIFIED.",
+    "excluded": [
+      "Explicit global service stop/restart workaround",
+      "Other VMnet setting edits",
+      "Network deletion",
+      "Registry/config writes",
+      "Alternate CIDRs",
+      "Approved Hyper-V topology/version changes"
+    ],
+    "stop_conditions": [
+      "Any unreviewed segment/config change",
+      "Unapproved shared-service disruption",
+      "Unresolved application scope or invalid rollback prerequisites"
+    ],
+    "postchecks": "Compare exact target host addresses/routes/bindings and native stored checkbox/subnet; compare existing shared configuration hashes and service states/PIDs. A changed PID does not by itself establish the reason or duration of interruption.",
+    "note": "This file does not authorize an Apply or a service restart and does not redefine the existing transition condition."
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/shared-service/shared-service-raw.json",
+      "sha256": "1752db7ea02a1e55623385699ff224dcd119dd32dfd4bb4d0d49f49c33adc797",
+      "local_only": true,
+      "git_ignored": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/shared-service/collect_shared_scope.ps1",
+      "sha256": "3c77854d791e378280f8446834f6da3a67821f9bfeb93b2145fb5d4668356551",
+      "local_only": true,
+      "git_ignored": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/shared-service/build_scope.py",
+      "sha256": "f30a66970efe5c8f5288a07a09aa2d6079fce7bca06dd4b2ef063ac27f2dd7cf",
+      "local_only": true,
+      "git_ignored": true
+    }
+  ],
+  "executed_configuration_changes": [],
+  "gui_operations": false,
+  "network_probes": false,
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED"
+  },
+  "limitations": [
+    "No registry scan, no VMX rescan, no other users or full disks, no service stop/restart, no guest commands. Endpoint NotFound and vmrun zero are not absence-of-use proof.",
+    "No current registry re-enumeration; historical disabled registrations remain historical.",
+    "No VMX rescan, guest commands, other-user inspection or active traffic tests.",
+    "No claim that native Apply actually restarts NAT/DHCP, and no claim that either service is unused."
+  ]
+}

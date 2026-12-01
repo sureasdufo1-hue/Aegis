@@ -1,0 +1,1340 @@
+{
+  "evidence_id": "EV-HOST-009",
+  "schema_version": 1,
+  "scope": "Scoped host before/after comparison around an attempted native GUI input; actual Apply was not executed",
+  "updated_at": "2026-11-23T13:28:19.034488+00:00",
+  "data_provenance": {
+    "host_snapshots": "RUNTIME",
+    "gui_actions": "PARENT_REPORTED",
+    "scope_authority": "USER_CONFIRMED_SCOPE"
+  },
+  "result": "PASS",
+  "authority": {
+    "classification": "USER_CONFIRMED_SCOPE",
+    "scope": "User directed autonomous progress on the reviewed native VMnet10 change including potential shared-service reconnection and same-scope undo",
+    "repeat_owner_confirmation_required": false
+  },
+  "native_apply": {
+    "execution": "NOT_EXECUTED",
+    "status": "BLOCKED",
+    "checkbox_operated": false,
+    "apply_operated": false,
+    "ok_operated": false,
+    "source": "Parent root report, separate from this collector runtime observations"
+  },
+  "input_capability": {
+    "result": "BLOCKED",
+    "cause": "NOT VERIFIED",
+    "parent_report": "Official @oai/sky native computer use initialized; medium editor launched and Change Settings created administrator vmnetcfg PID5296. A single screenshot-based VMnet10 row click did not change the observed VMnet0 view. No checkbox or Apply input was sent.",
+    "tool_attribution_limit": "The current tool did not directly report UIPI as the cause. Prior Orca UIPI observations do not establish this attempt cause.",
+    "retry_or_bypass": "No repeated elevated input or bypass is claimed by this evidence."
+  },
+  "before": {
+    "completed_at": "2026-11-23T22:23:32.1448997+09:00",
+    "administrator": false,
+    "collection_result": "PASS",
+    "current_target_scope": "ONE_CURRENT_ADAPTER_RESOLVED",
+    "observations": [
+      {
+        "id": "VMNET10-ADAPTER",
+        "scope": "Exact VMnet10 adapter name or exact VMware VMnet10 interface description; no old ifIndex fallback",
+        "observed_at": "2026-11-23T22:23:25.9635019+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "Name": "VMware Network Adapter VMnet10",
+            "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+            "ifIndex": 10,
+            "InterfaceGuid": "{4CD5D71B-918B-43AA-A812-7E1FBC21880A}",
+            "MacAddress": "00-50-56-C0-00-0A",
+            "Status": "Up",
+            "AdminStatus": "Up"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "EXACT-HOST-IPV4-OWNER",
+        "scope": "All host ActiveStore interfaces, exact IPv4 10.77.10.1 only; not a network discovery or a guest address inventory",
+        "observed_at": "2026-11-23T22:23:28.4994332+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "AddressState": "Preferred",
+            "PrefixOrigin": "Manual",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "EXACT-MGMT-ACTIVE-ROUTE",
+        "scope": "All host ActiveStore interfaces, exact IPv4 destination prefix 10.77.10.0/24 only",
+        "observed_at": "2026-11-23T22:23:29.5187700+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "DestinationPrefix": "10.77.10.0/24",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-ActiveStore",
+        "scope": "Current resolved VMnet10 interface only; exact store; no legacy-index reuse",
+        "observed_at": "2026-11-23T22:23:29.5825473+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "AddressState": "Preferred",
+            "PrefixOrigin": "Manual",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-PersistentStore",
+        "scope": "Current resolved VMnet10 interface only; exact store; no legacy-index reuse",
+        "observed_at": "2026-11-23T22:23:29.6287929+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "AddressState": "Invalid",
+            "PrefixOrigin": "Manual",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV6",
+        "scope": "Current resolved VMnet10 interface IPv6 only",
+        "observed_at": "2026-11-23T22:23:29.6481516+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "IPAddress": "fe80::ea33:2596:9224:f88d%10",
+            "PrefixLength": 64,
+            "AddressState": "Preferred"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IP-INTERFACE",
+        "scope": "Current resolved VMnet10 interface stack metadata only",
+        "observed_at": "2026-11-23T22:23:29.6781461+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv4",
+            "Dhcp": "Disabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          },
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv6",
+            "Dhcp": "Enabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-BINDINGS",
+        "scope": "Current resolved VMnet10 adapter binding component IDs only",
+        "observed_at": "2026-11-23T22:23:29.7539476+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "ComponentID": "INSECURE_NPCAP",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_implat",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "ms_lldp",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_lltdio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_msclient",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_ndisuio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbios",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbt",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_pppoe",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rdma_ndk",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rspndr",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_server",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip6",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "vms_pp",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "vmware_bridge",
+            "Enabled": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-REGISTRY",
+        "scope": "Exact VMnet10 root and fixed Adapter/DHCP/NAT children; selected network and enable flags only",
+        "observed_at": "2026-11-23T22:23:30.0948099+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "network": "vmnet10",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet10\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "10.77.10.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 1,
+                "AdapterInstalled": 1
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\DHCP",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "OTHER-KNOWN-VMNET-REGISTRY",
+        "scope": "Only known vmnet0/1/2/8/11/12 and selected values in their fixed children; no recursion or secrets",
+        "observed_at": "2026-11-23T22:23:30.1779544+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "network": "vmnet0",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet0\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.127.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0\\Adapter",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0\\DHCP",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet1",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet1\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.135.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": false
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 1,
+                "AdapterInstalled": 1
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 1
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet2",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet2\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.11.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2\\Adapter",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2\\DHCP",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet8",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet8\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.111.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": false
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 1,
+                "AdapterInstalled": 1
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 1
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8\\NAT",
+              "present": true,
+              "values": {
+                "UseNAT": 1
+              },
+              "value_presence": {
+                "UseNAT": true
+              }
+            }
+          },
+          {
+            "network": "vmnet11",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet11\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "10.77.20.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 0,
+                "AdapterInstalled": 0
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 0
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet12",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet12\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "10.77.30.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 0,
+                "AdapterInstalled": 0
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 0
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMWARE-CONFIG-HASHES",
+        "scope": "Exactly netmap.conf, vmnetdhcp.conf and vmnetnat.conf; file hashes only",
+        "observed_at": "2026-11-23T22:23:30.5252527+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "filename": "netmap.conf",
+            "bytes": 1207,
+            "sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254"
+          },
+          {
+            "filename": "vmnetdhcp.conf",
+            "bytes": 1739,
+            "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b"
+          },
+          {
+            "filename": "vmnetnat.conf",
+            "bytes": 2826,
+            "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "SHARED-VMWARE-SERVICES",
+        "scope": "Exact NAT/DHCP service state, start mode and process IDs; no executable paths, accounts or command lines",
+        "observed_at": "2026-11-23T22:23:30.5373869+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "Name": "VMnetDHCP",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4980
+          },
+          {
+            "Name": "VMware NAT Service",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4664
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "RECENT-SHARED-SERVICE-EVENTS",
+        "scope": "System/Service Control Manager events 7036/7040 in last15min, max100, filtered to exact VMware NAT/DHCP names; no full messages",
+        "observed_at": "2026-11-23T22:23:31.5658065+09:00",
+        "query_result": "PASS",
+        "outcome": "NO_MATCH",
+        "actual": [],
+        "error": {
+          "id": "NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand",
+          "type": "System.Exception"
+        },
+        "absence_scope": "No matching record returned by this exact query; not an access-denied result."
+      }
+    ]
+  },
+  "after": {
+    "completed_at": "2026-11-23T22:26:58.0598717+09:00",
+    "administrator": false,
+    "collection_result": "PASS",
+    "current_target_scope": "ONE_CURRENT_ADAPTER_RESOLVED",
+    "observations": [
+      {
+        "id": "VMNET10-ADAPTER",
+        "scope": "Exact VMnet10 adapter name or exact VMware VMnet10 interface description; no old ifIndex fallback",
+        "observed_at": "2026-11-23T22:26:52.5101050+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "Name": "VMware Network Adapter VMnet10",
+            "InterfaceDescription": "VMware Virtual Ethernet Adapter for VMnet10",
+            "ifIndex": 10,
+            "InterfaceGuid": "{4CD5D71B-918B-43AA-A812-7E1FBC21880A}",
+            "MacAddress": "00-50-56-C0-00-0A",
+            "Status": "Up",
+            "AdminStatus": "Up"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "EXACT-HOST-IPV4-OWNER",
+        "scope": "All host ActiveStore interfaces, exact IPv4 10.77.10.1 only; not a network discovery or a guest address inventory",
+        "observed_at": "2026-11-23T22:26:54.0382930+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "AddressState": "Preferred",
+            "PrefixOrigin": "Manual",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "EXACT-MGMT-ACTIVE-ROUTE",
+        "scope": "All host ActiveStore interfaces, exact IPv4 destination prefix 10.77.10.0/24 only",
+        "observed_at": "2026-11-23T22:26:55.3880773+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "DestinationPrefix": "10.77.10.0/24",
+            "NextHop": "0.0.0.0",
+            "RouteMetric": 256,
+            "Protocol": "Local",
+            "State": "Alive"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-ActiveStore",
+        "scope": "Current resolved VMnet10 interface only; exact store; no legacy-index reuse",
+        "observed_at": "2026-11-23T22:26:55.4694822+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "AddressState": "Preferred",
+            "PrefixOrigin": "Manual",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV4-PersistentStore",
+        "scope": "Current resolved VMnet10 interface only; exact store; no legacy-index reuse",
+        "observed_at": "2026-11-23T22:26:55.5200533+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceAlias": "VMware Network Adapter VMnet10",
+            "InterfaceIndex": 10,
+            "IPAddress": "10.77.10.1",
+            "PrefixLength": 24,
+            "AddressState": "Invalid",
+            "PrefixOrigin": "Manual",
+            "SkipAsSource": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IPV6",
+        "scope": "Current resolved VMnet10 interface IPv6 only",
+        "observed_at": "2026-11-23T22:26:55.5455270+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "IPAddress": "fe80::ea33:2596:9224:f88d%10",
+            "PrefixLength": 64,
+            "AddressState": "Preferred"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-IP-INTERFACE",
+        "scope": "Current resolved VMnet10 interface stack metadata only",
+        "observed_at": "2026-11-23T22:26:55.5807640+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv4",
+            "Dhcp": "Disabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          },
+          {
+            "InterfaceIndex": 10,
+            "AddressFamily": "IPv6",
+            "Dhcp": "Enabled",
+            "Forwarding": "Disabled",
+            "InterfaceMetric": 35,
+            "NlMtu": 1500
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-BINDINGS",
+        "scope": "Current resolved VMnet10 adapter binding component IDs only",
+        "observed_at": "2026-11-23T22:26:55.6688911+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "ComponentID": "INSECURE_NPCAP",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_implat",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "ms_lldp",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_lltdio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_msclient",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_ndisuio",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbios",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_netbt",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_pppoe",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rdma_ndk",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_rspndr",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_server",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "ms_tcpip6",
+            "Enabled": true
+          },
+          {
+            "ComponentID": "vms_pp",
+            "Enabled": false
+          },
+          {
+            "ComponentID": "vmware_bridge",
+            "Enabled": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMNET10-REGISTRY",
+        "scope": "Exact VMnet10 root and fixed Adapter/DHCP/NAT children; selected network and enable flags only",
+        "observed_at": "2026-11-23T22:26:56.0241590+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "network": "vmnet10",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet10\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "10.77.10.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 1,
+                "AdapterInstalled": 1
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\DHCP",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet10\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "OTHER-KNOWN-VMNET-REGISTRY",
+        "scope": "Only known vmnet0/1/2/8/11/12 and selected values in their fixed children; no recursion or secrets",
+        "observed_at": "2026-11-23T22:26:56.1066862+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "network": "vmnet0",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet0\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.127.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0\\Adapter",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0\\DHCP",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet0\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet1",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet1\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.135.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": false
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 1,
+                "AdapterInstalled": 1
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 1
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet1\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet2",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet2\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.11.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2\\Adapter",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2\\DHCP",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet2\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet8",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet8\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "192.168.111.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": false
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 1,
+                "AdapterInstalled": 1
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 1
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet8\\NAT",
+              "present": true,
+              "values": {
+                "UseNAT": 1
+              },
+              "value_presence": {
+                "UseNAT": true
+              }
+            }
+          },
+          {
+            "network": "vmnet11",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet11\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "10.77.20.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 0,
+                "AdapterInstalled": 0
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 0
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet11\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          },
+          {
+            "network": "vmnet12",
+            "network_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12",
+              "present": true,
+              "values": {
+                "DisplayName": "VMnet12\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                "IPSubnetAddress": "10.77.30.0",
+                "IPSubnetMask": "255.255.255.0"
+              },
+              "value_presence": {
+                "DisplayName": true,
+                "IPSubnetAddress": true,
+                "IPSubnetMask": true
+              }
+            },
+            "adapter_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12\\Adapter",
+              "present": true,
+              "values": {
+                "UseAdapter": 0,
+                "AdapterInstalled": 0
+              },
+              "value_presence": {
+                "UseAdapter": true,
+                "AdapterInstalled": true
+              }
+            },
+            "dhcp_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12\\DHCP",
+              "present": true,
+              "values": {
+                "UseDHCP": 0
+              },
+              "value_presence": {
+                "UseDHCP": true
+              }
+            },
+            "nat_values": {
+              "key": "HKLM:\\SOFTWARE\\WOW6432Node\\VMware, Inc.\\VMnetLib\\VMnetConfig\\vmnet12\\NAT",
+              "present": false,
+              "values": {},
+              "value_presence": {}
+            }
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "VMWARE-CONFIG-HASHES",
+        "scope": "Exactly netmap.conf, vmnetdhcp.conf and vmnetnat.conf; file hashes only",
+        "observed_at": "2026-11-23T22:26:56.4443404+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "filename": "netmap.conf",
+            "bytes": 1207,
+            "sha256": "ab6c76071a2d72b10ad8939e0dde20fe4b7cc420190f7d6e3921a9b444419254"
+          },
+          {
+            "filename": "vmnetdhcp.conf",
+            "bytes": 1739,
+            "sha256": "a047bfe4def9f512ed576a940459ae429a46f7171226e0f6b3dc040be7b7295b"
+          },
+          {
+            "filename": "vmnetnat.conf",
+            "bytes": 2826,
+            "sha256": "9c32a4e9baa78dd9feca9aed6f8eff43aceb0ae7629d1c5af6ae655a35ffe541"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "SHARED-VMWARE-SERVICES",
+        "scope": "Exact NAT/DHCP service state, start mode and process IDs; no executable paths, accounts or command lines",
+        "observed_at": "2026-11-23T22:26:56.4548284+09:00",
+        "query_result": "PASS",
+        "outcome": "OBSERVED",
+        "actual": [
+          {
+            "Name": "VMnetDHCP",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4980
+          },
+          {
+            "Name": "VMware NAT Service",
+            "State": "Running",
+            "StartMode": "Auto",
+            "ProcessId": 4664
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "RECENT-SHARED-SERVICE-EVENTS",
+        "scope": "System/Service Control Manager events 7036/7040 in last15min, max100, filtered to exact VMware NAT/DHCP names; no full messages",
+        "observed_at": "2026-11-23T22:26:57.4078739+09:00",
+        "query_result": "PASS",
+        "outcome": "NO_MATCH",
+        "actual": [],
+        "error": {
+          "id": "NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand",
+          "type": "System.Exception"
+        },
+        "absence_scope": "No matching record returned by this exact query; not an access-denied result."
+      }
+    ]
+  },
+  "comparison": {
+    "result": "PASS",
+    "unchanged_observed_query_ids": [
+      "EXACT-HOST-IPV4-OWNER",
+      "EXACT-MGMT-ACTIVE-ROUTE",
+      "OTHER-KNOWN-VMNET-REGISTRY",
+      "SHARED-VMWARE-SERVICES",
+      "VMNET10-ADAPTER",
+      "VMNET10-BINDINGS",
+      "VMNET10-IP-INTERFACE",
+      "VMNET10-IPV4-ActiveStore",
+      "VMNET10-IPV4-PersistentStore",
+      "VMNET10-IPV6",
+      "VMNET10-REGISTRY",
+      "VMWARE-CONFIG-HASHES"
+    ],
+    "same_no_match_queries": [
+      {
+        "id": "RECENT-SHARED-SERVICE-EVENTS",
+        "outcome": "NO_MATCH",
+        "query_result": "PASS",
+        "interpretation": "Same empty bounded query result; not evidence that all service restarts or changes were absent."
+      }
+    ],
+    "changed_observations": [],
+    "missing_observation_ids": [],
+    "claim_limit": "Equality of these selected two snapshots only; not continuous monitoring, no transient-change proof and no whole host/registry/network no-change claim."
+  },
+  "current_conflict": {
+    "exact_host_ipv4_owner": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "IPAddress": "10.77.10.1",
+        "PrefixLength": 24,
+        "AddressState": "Preferred",
+        "PrefixOrigin": "Manual",
+        "SkipAsSource": false
+      }
+    ],
+    "exact_management_prefix_route": [
+      {
+        "InterfaceAlias": "VMware Network Adapter VMnet10",
+        "InterfaceIndex": 10,
+        "DestinationPrefix": "10.77.10.0/24",
+        "NextHop": "0.0.0.0",
+        "RouteMetric": 256,
+        "Protocol": "Local",
+        "State": "Alive"
+      }
+    ],
+    "interpretation": "The legacy host 10.77.10.1/24 and exact management connected prefix remain observed. No transition success is claimed."
+  },
+  "editor_process_snapshot": {
+    "observed_at": "2026-11-23T22:26:52.0946636+09:00",
+    "query_result": "PASS",
+    "processes": [
+      {
+        "ProcessName": "vmnetcfg",
+        "Id": 5296
+      }
+    ],
+    "process_count": 1,
+    "parent_window_disposition": "Administrator editor intentionally left open; no close input was attempted.",
+    "interpretation": "Process presence is not successful input or application of network settings. The parent intentionally left the administrator window open."
+  },
+  "observation_scope": {
+    "adapter": "Exact VMnet10 name/description, current ifIndex/GUID/MAC/status; no old-index fallback",
+    "address_and_route": "Whole host ActiveStore exact IPv4 10.77.10.1 ownership and exact 10.77.10.0/24 route; target-specific IPv4 stores/IPv6/interface/bindings when adapter uniquely resolved",
+    "registry": "Selected fixed values for VMnet0/1/2/8/10/11/12 only",
+    "config_files": [
+      "netmap.conf",
+      "vmnetdhcp.conf",
+      "vmnetnat.conf"
+    ],
+    "services": [
+      "VMnetDHCP",
+      "VMware NAT Service"
+    ],
+    "events": "Optional System/Service Control Manager IDs7036/7040, last15min, max100, exact VMware DHCP/NAT name filter",
+    "excluded": "No whole-disk/VMX/firewall re-enumeration, guest probes, GUI writes, registry writes, adapter/service/VM controls or tests by this collector"
+  },
+  "prior_segment_preservation": {
+    "evidence_path": "evidence/EV-HOST-008/host-state-comparison.json",
+    "expected_evidence_sha256": "eb37c6f29d265c8ee8700e6a2c654d6356b0769db62c6a33bca3c5ad044d81f2",
+    "actual_evidence_sha256": "eb37c6f29d265c8ee8700e6a2c654d6356b0769db62c6a33bca3c5ad044d81f2",
+    "referenced_raw_sources": 6,
+    "recorded_hashes_preserved": true,
+    "scope_limit": "EV-HOST-008 host-state evidence and its six recorded raw artifacts only."
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/observer/before-native-apply-before-01.json",
+      "sha256": "bf468e87afe80e8645ea9d54daf6201f75304254a37ded77d0588eaec4372fd4",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/observer/after-native-apply-after-01.json",
+      "sha256": "09d04ee8cb6e84ee4020bb9030c144e823e0d7d497bec51b3d2138ba1d853d91",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/observer/observe_native_apply.ps1",
+      "sha256": "a5ca33d7f2448f253435f76ae44b341f698ffe4d752abb33afc61b8e2ba19491",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-vmnet10-native-apply-2026-11-23/observer/editor-process-after-raw.json",
+      "sha256": "7be8d7644902255af5ea722722ef30ac14ea98716da082aa64f8adca91ddbc08",
+      "local_only": true
+    },
+    {
+      "path": "evidence/EV-HOST-008/host-state-comparison.json",
+      "sha256": "eb37c6f29d265c8ee8700e6a2c654d6356b0769db62c6a33bca3c5ad044d81f2",
+      "local_only": false
+    }
+  ],
+  "collector_configuration_changes": [],
+  "collector_gui_operations": [],
+  "tests_executed": false,
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-NET-01": "BLOCKED",
+    "reason": "Actual native Apply was not executed; active legacy address/prefix ownership persists and packet visibility has not been tested."
+  },
+  "note": "A successful metadata comparison is separate from the blocked native input capability and unexecuted transition. No owner-authorization loop or unsupported UIPI-cause attribution is introduced."
+}

@@ -1,0 +1,135 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/helper/launch/actual_unit_properties; /helper/status/native_result/{limits,hardcap_before,hardcap_after,resource_samples}",
+  "selected": {
+    "actual_before_GO_properties": {
+      "Type": "exec",
+      "TimeoutStopUSec": "10s",
+      "RuntimeMaxUSec": "3min",
+      "RemainAfterExit": "yes",
+      "MainPID": "10649",
+      "Result": "success",
+      "OOMPolicy": "stop",
+      "ExecMainPID": "10649",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -B /var/lib/soc-lab-web-auth/20261125-fullt-02/job.py --run-dir /var/lib/soc-lab-web-auth/20261125-fullt-02 --plan-sha256 897e96c95339f8ce99b4e94e58491df1c168e55ef078aa531085a8348c4a6853 --self-sha256 6f658189849682f4675a5a405dcbd0276b3ea2e1535a205895c57739a058ec5c ; ignore_errors=no ; start_time=[Tue 2026-11-24 18:00:28 UTC] ; stop_time=[n/a] ; pid=10649 ; code=(null) ; status=0/0 }",
+      "ControlGroup": "/system.slice/soc-suri-fullt-20261125-fullt-02.service",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryAccounting": "yes",
+      "MemoryHigh": "939524096",
+      "MemoryMax": "1073741824",
+      "MemorySwapMax": "0",
+      "TasksMax": "64",
+      "UMask": "0077",
+      "LimitCPU": "120",
+      "LimitCPUSoft": "120",
+      "LimitFSIZE": "8388608",
+      "LimitCORE": "0",
+      "StandardOutput": "append",
+      "StandardError": "append",
+      "User": "root",
+      "Group": "root",
+      "NoNewPrivileges": "yes",
+      "KillMode": "control-group",
+      "Description": "SOC-LAB-FULLT:897e96c95339f8ce99b4e94e58491df1c168e55ef078aa531085a8348c4a6853",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "Transient": "yes",
+      "InvocationID": "13091f7c6b48416c8bf3477d67b5907c"
+    },
+    "limits": {
+      "bad_resource_consecutive_samples": 2,
+      "child_term_grace_seconds": 5,
+      "combined_output_max": 8388608,
+      "cpu_seconds": 120,
+      "file_output_max": 8388608,
+      "memory_high": 939524096,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "psi_full_avg10_max": "1.00",
+      "ready_wait_seconds": 60,
+      "reserve_bytes": 1073741824,
+      "runtime_seconds": 180,
+      "tasks_max": 64
+    },
+    "hardcap_before": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-suri-fullt-20261125-fullt-02.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "hardcap_after": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-suri-fullt-20261125-fullt-02.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "resource_metrics": {
+      "sample_count": 69,
+      "first_at_utc": "2026-11-24T18:00:29.971618+00:00",
+      "last_at_utc": "2026-11-24T18:01:38.992068+00:00",
+      "minimum_available_bytes": 1838297088,
+      "maximum_sampled_cgroup_current": 586866688,
+      "maximum_observed_cgroup_peak": 586866688,
+      "all_sampled_swap_current_zero": true,
+      "all_sampled_oom_counters_zero": true
+    },
+    "hardcap_scope": "cgroup accounted memory, not an exact per-process RSS ceiling or global-OOM guarantee; combined-output/reserve checks are sampled and may overshoot between samples.",
+    "unit_properties_sha256": "01ce67a5ff200416ec8c6d6774e0564794baa29a0142ac80e91b99d4a9fe404d",
+    "invocation_id": "13091f7c6b48416c8bf3477d67b5907c"
+  },
+  "result": "PASS",
+  "scope": "ACTUAL_LIMIT_PROPERTIES_BEFORE_AFTER_AND_SAMPLED_RESOURCES_ONLY"
+}

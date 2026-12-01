@@ -1,0 +1,291 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/helper/{launch/actual_unit_properties,status/native_result/{limits,hardcap_before,hardcap_after,filesystem_before,filesystem_after,resource_samples}}",
+  "selected": {
+    "actual_before_GO_properties": {
+      "Type": "exec",
+      "TimeoutStopUSec": "10s",
+      "RuntimeMaxUSec": "3min",
+      "RemainAfterExit": "yes",
+      "MainPID": "21818",
+      "Result": "success",
+      "OOMPolicy": "stop",
+      "ExecMainPID": "21818",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -B /var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01/job.py --run-dir /var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01 --plan-sha256 96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744 --self-sha256 dfd492eb24c5844963bc4bc0898161a0d4b298b324d7c6fdc39cac5a0cf0f4c4 ; ignore_errors=no ; start_time=[Tue 2026-11-24 21:33:59 UTC] ; stop_time=[n/a] ; pid=21818 ; code=(null) ; status=0/0 }",
+      "ControlGroup": "/system.slice/soc-suri-predeploy-t-20261125-01.service",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryAccounting": "yes",
+      "MemoryHigh": "939524096",
+      "MemoryMax": "1073741824",
+      "MemorySwapMax": "0",
+      "TasksMax": "64",
+      "UMask": "0077",
+      "LimitCPU": "120",
+      "LimitCPUSoft": "120",
+      "LimitFSIZE": "8388608",
+      "LimitCORE": "0",
+      "StandardOutput": "append",
+      "StandardError": "append",
+      "User": "root",
+      "Group": "root",
+      "ReadWritePaths": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+      "ProtectSystem": "strict",
+      "NoNewPrivileges": "yes",
+      "KillMode": "control-group",
+      "Description": "SOC-LAB-SURI-PREDEPLOY-T:96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "Transient": "yes",
+      "InvocationID": "f1476d34697541eb967379ff2a3f0940"
+    },
+    "limits": {
+      "bad_resource_consecutive_samples": 2,
+      "child_term_grace_seconds": 5,
+      "combined_output_max": 8388608,
+      "cpu_seconds": 120,
+      "file_output_max": 8388608,
+      "memory_high": 939524096,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "psi_full_avg10_max": "1.00",
+      "ready_wait_seconds": 60,
+      "reserve_bytes": 1073741824,
+      "runtime_seconds": 180,
+      "tasks_max": 64
+    },
+    "hardcap_before": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-suri-predeploy-t-20261125-01.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "hardcap_after": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-suri-predeploy-t-20261125-01.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "resource_metrics": {
+      "sample_count": 66,
+      "first_at_utc": "2026-11-24T21:34:00.072778+00:00",
+      "last_at_utc": "2026-11-24T21:35:06.388983+00:00",
+      "minimum_sampled_available_bytes": 1809272832,
+      "maximum_sampled_cgroup_current": 579072000,
+      "maximum_sampled_cgroup_memory_peak": 580243456,
+      "all_sampled_swap_current_zero": true,
+      "all_sampled_oom_counters_zero": true
+    },
+    "filesystem_before": {
+      "mount_namespace_id": "mnt:[4026532788]",
+      "mountinfo_bytes": 5776,
+      "mountinfo_sha256": "1f46e44dd5b51d459b0ca12b0e95d82e7c28e4497e4f97beaae197d77afa7303",
+      "pid1_mount_namespace_id": "mnt:[4026531841]",
+      "production_write_probe": false,
+      "readonly_paths": [
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/etc/suricata",
+          "path": "/etc/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/usr/bin/suricata",
+          "path": "/usr/bin/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/lib/suricata",
+          "path": "/var/lib/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/log/suricata",
+          "path": "/var/log/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata",
+          "path": "/run/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata.pid",
+          "path": "/run/suricata.pid",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/opt/soc-lab/snort-3.12.2.0",
+          "path": "/opt/soc-lab/snort-3.12.2.0",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        }
+      ],
+      "result": "PASS",
+      "scope": "Observed visible-path VFS read-only flags; not an adversarial escape proof or pseudo-filesystem write exclusion.",
+      "writable_path": {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+        "path": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+        "path_state": "PRESENT",
+        "st_rdonly": false,
+        "statvfs_flags": 4098
+      }
+    },
+    "filesystem_after": {
+      "mount_namespace_id": "mnt:[4026532788]",
+      "mountinfo_bytes": 5776,
+      "mountinfo_sha256": "861ed48dee458f29f22e6d2f153593e579186bafe96201265d28ada8ded03fc4",
+      "pid1_mount_namespace_id": "mnt:[4026531841]",
+      "production_write_probe": false,
+      "readonly_paths": [
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/etc/suricata",
+          "path": "/etc/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/usr/bin/suricata",
+          "path": "/usr/bin/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/lib/suricata",
+          "path": "/var/lib/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/log/suricata",
+          "path": "/var/log/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata",
+          "path": "/run/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata.pid",
+          "path": "/run/suricata.pid",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/opt/soc-lab/snort-3.12.2.0",
+          "path": "/opt/soc-lab/snort-3.12.2.0",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        }
+      ],
+      "result": "PASS",
+      "scope": "Observed visible-path VFS read-only flags; not an adversarial escape proof or pseudo-filesystem write exclusion.",
+      "writable_path": {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+        "path": "/var/lib/soc-lab-web-auth/20261125-suri-predeploy-t-01",
+        "path_state": "PRESENT",
+        "st_rdonly": false,
+        "statvfs_flags": 4098
+      }
+    },
+    "actual_filesystem_difference_keys": [
+      "mountinfo_sha256"
+    ],
+    "whole_mountinfo_hash_equal": false,
+    "raw_mountinfo_difference_cause": "NOT VERIFIED"
+  },
+  "result": "PASS",
+  "scope": "ACTUAL_HARD_CAPS_AND_VISIBLE_PATH_NAMESPACE_ROWS_ONLY_NOT_WHOLE_VFS_FINGERPRINT_EQUALITY",
+  "read_limits": "Source reader declares160MiB accumulated regular-read budget; private stage reader1MiB cap. mountinfo uses read_bytes without a separate per-read cap; observed5776B each. Cgroup1GiB is the native job limit, not a universal reader memory guarantee.",
+  "sampling_limits": "66 sampled observations; no exact per-process RSS or no-overshoot guarantee; no production write probe or adversarial namespace escape proof"
+}

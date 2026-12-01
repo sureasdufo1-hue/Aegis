@@ -1,5 +1,7 @@
 # EV-RUNTIME-LIVE-001: Live Infrastructure Closed-Loop SOC Telemetry & Detection Evidence
 
+> **2026-11-23 적용 범위 정정:** 이 자료는 아래 기재된 VMware/변경 IP 환경의 역사 기록이다. 현재 승인 Hyper-V·무IP 모니터·고정 IP 기준과 일치하지 않으므로 승인 프로파일의 게이트 PASS로 재사용하지 않는다. 현재 런타임은 NOT VERIFIED, 최종 판정은 BLOCKED — SOURCE-OF-TRUTH CONFLICT다. 원본 이벤트와 과거 값은 유지한다.
+
 ## 1. Executive Summary
 
 | Attribute | Specification |

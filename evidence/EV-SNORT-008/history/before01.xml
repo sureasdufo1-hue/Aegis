@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="13" time="0.236" timestamp="2026-11-25T12:17:15.191652+09:00" hostname="DESKTOP-QIFELML"><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_all_ten_existing_sids_are_retained_once" time="0.001" /><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_content_uses_snort_comma_modifier_and_distance_argument" time="0.001"><failure message="AssertionError: b'http_uri;' unexpectedly found in b'alert http any any -&gt; $HOME_NET [80,443,3000,8080] (msg:&quot;SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt&quot;; ip_proto:6; flow:to_server,established; http_uri; content:&quot;union&quot;,nocase; content:&quot;select&quot;,nocase,distance 1; classtype:web-application-attack; sid:9100010; rev:4;)'">self = &lt;test_snort3_source_syntax_contract.SnortSourceContractTests testMethod=test_content_uses_snort_comma_modifier_and_distance_argument&gt;
+
+    def test_content_uses_snort_comma_modifier_and_distance_argument(self):
+        self.assertIn(b'content:"union",nocase;', rows()[9100010])
+        self.assertIn(b'content:"select",nocase,distance 1;', rows()[9100010])
+        self.assertNotIn(b'distance:1', rows()[9100010])
+&gt;       self.assertNotIn(b'http_uri;', rows()[9100010])
+E       AssertionError: b'http_uri;' unexpectedly found in b'alert http any any -&gt; $HOME_NET [80,443,3000,8080] (msg:"SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt"; ip_proto:6; flow:to_server,established; http_uri; content:"union",nocase; content:"select",nocase,distance 1; classtype:web-application-attack; sid:9100010; rev:4;)'
+
+tests\test_snort3_source_syntax_contract.py:81: AssertionError</failure></testcase><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_corrected_rows_have_no_payload_or_policy_tuning" time="0.001"><failure message="AssertionError: '4caf7eb8741dc45975782cd362f6213693361cdee0ca46d3f0eb98b28bb9da09' != '38ffca440519848d9509908960370959461083c00ba5b15c4a741c1dfc66db58'&#10;- 4caf7eb8741dc45975782cd362f6213693361cdee0ca46d3f0eb98b28bb9da09&#10;+ 38ffca440519848d9509908960370959461083c00ba5b15c4a741c1dfc66db58">self = &lt;test_snort3_source_syntax_contract.SnortSourceContractTests testMethod=test_corrected_rows_have_no_payload_or_policy_tuning&gt;
+
+    def test_corrected_rows_have_no_payload_or_policy_tuning(self):
+        flood = rows()[9100002].replace(b'rev:3;', b'rev:2;')
+        if b'threshold:' not in flood:
+            flood = flood.replace(b'icode:0; classtype:', b'icode:0; threshold:type both, track by_src, count 25, seconds 5; classtype:')
+        sql = rows()[9100010].replace(b'rev:3;', b'rev:2;').replace(b'distance 1;', b'distance:1;')
+        self.assertEqual(hashlib.sha256(flood).hexdigest(), ORIGINAL_ROW_SHA[9100002])
+&gt;       self.assertEqual(hashlib.sha256(sql).hexdigest(), ORIGINAL_ROW_SHA[9100010])
+E       AssertionError: '4caf7eb8741dc45975782cd362f6213693361cdee0ca46d3f0eb98b28bb9da09' != '38ffca440519848d9509908960370959461083c00ba5b15c4a741c1dfc66db58'
+E       - 4caf7eb8741dc45975782cd362f6213693361cdee0ca46d3f0eb98b28bb9da09
+E       + 38ffca440519848d9509908960370959461083c00ba5b15c4a741c1dfc66db58
+
+tests\test_snort3_source_syntax_contract.py:71: AssertionError</failure></testcase><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_embedded_legacy_threshold_is_removed" time="0.001" /><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_inspector_and_builtin_settings_are_preserved" time="0.002" /><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_matching_event_filter_preserves_declared_both_policy" time="0.001" /><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_only_the_two_corrected_sids_increment_revision" time="0.001"><failure message="AssertionError: 4 != 3 : 9100010">self = &lt;test_snort3_source_syntax_contract.SnortSourceContractTests testMethod=test_only_the_two_corrected_sids_increment_revision&gt;
+
+    def test_only_the_two_corrected_sids_increment_revision(self):
+        for sid, line in rows().items():
+            expected = 3 if sid in (9100002, 9100010) else 2
+&gt;           self.assertEqual(int(re.search(rb'\brev:(\d+);', line)[1]), expected, sid)
+E           AssertionError: 4 != 3 : 9100010
+
+tests\test_snort3_source_syntax_contract.py:58: AssertionError</failure></testcase><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_other_eight_rule_rows_are_byte_identical" time="0.001" /><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_policy_reader_rejects_duplicate_or_unknown_fields" time="0.001" /><testcase classname="tests.test_snort3_source_syntax_contract.SnortSourceContractTests" name="test_rule_source_is_included_exactly_once" time="0.001" /><testcase classname="tests.test_rule_integrity" name="test_canonical_rules_integrity" time="0.004" /><testcase classname="tests.test_rule_integrity" name="test_suricata_sid_allocations" time="0.002" /><testcase classname="tests.test_rule_integrity" name="test_snort_sid_allocations" time="0.002" /></testsuite></testsuites>

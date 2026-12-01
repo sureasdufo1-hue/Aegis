@@ -1,0 +1,156 @@
+{
+  "result": "PASS",
+  "scope": "ACTUAL_UNLOADED_TWO_RULE_STAGE_AND_PRIVATE_SURICATA_NATIVE_CONFIGURATION_ONLY",
+  "at_utc": "2026-11-24T21:40:06.130587+00:00",
+  "run_id": "20261125-suri-predeploy-t-01",
+  "actual_job_handle": {
+    "argv_sha256": "1ca97a0cf82976f210f72f68dbb38f43b1be00b0dd405bc48452da1baef097a2",
+    "cgroup": "0::/system.slice/soc-suri-predeploy-t-20261125-01.service\n",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/soc-suri-predeploy-t-20261125-01.service",
+    "cgroup_sha256": "c0af2ee0737a4cadc80f32bc93788bcfb1a9320a58521c19e481eab3235d9bc7",
+    "exe": "/usr/bin/python3.12",
+    "invocation_id": "f1476d34697541eb967379ff2a3f0940",
+    "pid": 21818,
+    "ppid": 1,
+    "start_ticks": 2481962
+  },
+  "native_started": "2026-11-24T21:33:59.209308+00:00",
+  "native_ended": "2026-11-24T21:35:08.043246+00:00",
+  "native_counts": {
+    "failed": 0,
+    "loaded": 52601,
+    "rule_files": 5,
+    "skipped": 0
+  },
+  "resource_samples": 66,
+  "minimum_sampled_MemAvailable_bytes": 1809272832,
+  "maximum_sampled_cgroup_memory_peak_bytes": 580243456,
+  "owned_OOM_events_zero": true,
+  "source7_and_stage3_full_before_after_equal": true,
+  "production_identity_equal": true,
+  "web_after": {
+    "result": "PASS",
+    "controller_sha256": "359f4893a0c316b9c6f3dbd2a17050da8ef97dcd5c6040247651930da28cddcd",
+    "state_sha256": "86c1297925c575cc53879b7997a728097dd32221b5cac44d137539b31b12596c",
+    "current": "online",
+    "phase": "finalized",
+    "armed": false,
+    "generation": 11,
+    "readonly_guard_command_count": 9,
+    "state_writes": 0
+  },
+  "VFS_rows_and_namespace_before_after_equal": true,
+  "raw_mountinfo_before_sha256": "1f46e44dd5b51d459b0ca12b0e95d82e7c28e4497e4f97beaae197d77afa7303",
+  "raw_mountinfo_after_sha256": "861ed48dee458f29f22e6d2f153593e579186bafe96201265d28ada8ded03fc4",
+  "raw_mountinfo_difference_cause": "NOT VERIFIED; no whole fingerprint equality claim",
+  "cleanup_after_unit": {
+    "Type": "",
+    "TimeoutStopUSec": "1min 30s",
+    "RuntimeMaxUSec": "infinity",
+    "RemainAfterExit": "no",
+    "MainPID": "0",
+    "Result": "success",
+    "OOMPolicy": "",
+    "ExecMainPID": "0",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "CPUQuotaPerSecUSec": "infinity",
+    "MemoryAccounting": "yes",
+    "MemoryHigh": "infinity",
+    "MemoryMax": "infinity",
+    "MemorySwapMax": "infinity",
+    "TasksMax": "4535",
+    "UMask": "0022",
+    "LimitCPU": "infinity",
+    "LimitCPUSoft": "infinity",
+    "LimitFSIZE": "infinity",
+    "LimitCORE": "infinity",
+    "StandardOutput": "inherit",
+    "StandardError": "inherit",
+    "User": "",
+    "Group": "",
+    "ReadWritePaths": "",
+    "ProtectSystem": "no",
+    "NoNewPrivileges": "no",
+    "KillMode": "control-group",
+    "Description": "soc-suri-predeploy-t-20261125-01.service",
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "Transient": "no",
+    "InvocationID": ""
+  },
+  "production_service_actions": 0,
+  "runtime_yaml_replacements": 0,
+  "packet_or_auth_test_executions": 0,
+  "artifact_files_deleted": 0,
+  "global_gates": "BLOCKED",
+  "refs": [
+    {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\suri-rule-stage-explicit-stage-03.json",
+      "bytes": 124051,
+      "sha256": "57cd1f3bb7080551fae7264d749d7b8a1d3401f6e0710b669235b43bfe8fdd2a"
+    },
+    {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\suri-predeploy-t-preflight-01.json",
+      "bytes": 1566409,
+      "sha256": "f020ff7996f87514800d4628925cedf5181882a6956361ba4cee27babcd2dbb9"
+    },
+    {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\suri-predeploy-t-launch-02.json",
+      "bytes": 1627397,
+      "sha256": "6a1218be98cd85710f150c3f0118756de4c403c312a49fb46ff2285c7b707379"
+    },
+    {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\suri-predeploy-t-status-01c.json",
+      "bytes": 285224,
+      "sha256": "3e5ee0bd0447c115a132104f6aabb39512556c803733f9fbeea8027a05c02557"
+    },
+    {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\suri-predeploy-t-postflight-01.json",
+      "bytes": 1291136,
+      "sha256": "97908097109d9087aaf2c4ee7d5218023aededd50cb600afe49766fa18d5b618"
+    },
+    {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\suri-predeploy-t-cleanup-01.json",
+      "bytes": 13187,
+      "sha256": "33d223e258451c053545c4956581c006fa8423b872673af4c8601b62b3cca2a7"
+    },
+    {
+      "path": "runtime\\ops-validation-2026-11-24\\root-20261124-01\\suri-predeploy-t-postcleanup-01.json",
+      "bytes": 1291134,
+      "sha256": "fd6a4de705cf5f43e029e41d9029847ea86e0ff0021d63389244c6195c0610c3"
+    },
+    {
+      "path": "runtime\\web-auth-validation-2026-11-25\\suricata-deployment-01\\predeploy-native-T-01\\actual-native-raw-01\\collection-proof.json",
+      "bytes": 1412,
+      "sha256": "51ac7bf339ad62393610d682b75750f58ef96ef9d9ccf484987314803ac02f3e"
+    },
+    {
+      "path": "runtime\\web-auth-validation-2026-11-25\\suricata-deployment-01\\predeploy-native-T-01\\root-command-review-01.json",
+      "bytes": 2520,
+      "sha256": "a8fddfeac830f5d7610572365e54eb95113dccc09543b201369def82746e7609"
+    },
+    {
+      "path": "runtime\\web-auth-validation-2026-11-25\\suricata-deployment-01\\predeploy-native-T-01\\root-launch-command-review-02.json",
+      "bytes": 1168,
+      "sha256": "d9cae0a8cc2d5912bac0db861d2526dfd8e84b9c44650ead5803d7028558b2de"
+    },
+    {
+      "path": "runtime\\web-auth-validation-2026-11-25\\suricata-deployment-01\\predeploy-native-T-01\\root-collect-command-review-03-06.json",
+      "bytes": 4432,
+      "sha256": "46862cc24a60d7c55e29992fa9905b4a89afd0adfb1bf60739ca407784d2d96e"
+    },
+    {
+      "path": "runtime\\web-auth-validation-2026-11-25\\suricata-deployment-01\\predeploy-native-T-01\\predeploy-T-plan-01.json",
+      "bytes": 5863,
+      "sha256": "96b0e1b3ee17141aa4fb4f398c70bb865f581138032943238ecab1d043d62744"
+    },
+    {
+      "path": "runtime\\web-auth-validation-2026-11-25\\suricata-deployment-01\\predeploy-native-T-01\\predeploy-T-command-index-02.json",
+      "bytes": 9364,
+      "sha256": "997ee9b08a01e213a359520f4fc348ef564fd08512b7fc517ee1d1fa67b4853b"
+    }
+  ]
+}

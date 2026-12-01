@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "scope": "DASHBOARD_DEFAULT_PROVIDER_AND_EXPLICIT_PROVIDER_MODEL_SELECTION_LOCAL_FIX_ONLY",
+  "data_provenance": "RUNTIME",
+  "test_inputs": "SYNTHETIC; actual local Python/pytest execution, fake daemon health. No real model/API deployment acceptance.",
+  "final_counts": {
+    "dedicated": 18,
+    "existing_direct_consumers": 5,
+    "total": 23,
+    "failures": 0,
+    "errors": 0
+  },
+  "final_source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+  "final_test_source_sha256": "94ed218aa04cddfd1f8ba336bfb4602337a0c9791eb90f0b4fccda5ed7befebb",
+  "final_dedicated": {
+    "phase": "after04",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failures_selected": [],
+    "source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+    "test_source_sha256": "94ed218aa04cddfd1f8ba336bfb4602337a0c9791eb90f0b4fccda5ed7befebb",
+    "fake_wrapper_health_calls": 0,
+    "trapped_network_attempts": 0
+  },
+  "existing_consumers": {
+    "phase": "consumers02",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failures_selected": [],
+    "source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+    "test_source_sha256": "0d8ce422f2b696fd171ee32e3cc660afa9675312116ec7bffac1251369ced3ad",
+    "fake_wrapper_health_calls": 4,
+    "trapped_network_attempts": 0
+  },
+  "source_changes": [
+    "Unset/empty/unknown LLM_PROVIDER selects Mock with no daemon discovery or live-setting parsing.",
+    "Exact ollama/live/real names preserve requested model and are excluded from existing model-alias detection."
+  ],
+  "unchanged": [
+    "Explicit initialization endpoint/model/timeout/fallback processing",
+    "Existing provider/model aliases and Fake-tested503 behavior",
+    "Mock simulation label",
+    "Provider implementations, approval/action policy, pinned versions and runtime configuration"
+  ],
+  "model_default_policy": "No new model/version/timeout baseline accepted. Earlier default-literal snapshot test was removed after review.",
+  "actual_live_model_health_or_inference_calls": 0,
+  "actual_model_SIEM_external_HTTP_requests": 0,
+  "network_guard_scope": "health_check/urlopen/socket.create_connection traps; TestClient may use internal Windows asyncio self-pipe sockets. Not a universal zero-socket/syscall claim.",
+  "global_gates": "BLOCKED",
+  "live_server_auth_model_digest_version_and_full_AI": "NOT VERIFIED",
+  "git_stage_commit_push": false
+}

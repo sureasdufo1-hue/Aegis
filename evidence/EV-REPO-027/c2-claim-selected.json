@@ -1,0 +1,113 @@
+{
+  "global_gates": "BLOCKED",
+  "initial_failed_assertions": "Three legacy wording checks expected targeting 1 internal host(s); target set remained correct. Updated only wording assertion and UNRESOLVED prefix. Initial3FAIL/95PASS preserved.",
+  "other_source7_unchanged": [
+    {
+      "bytes": 9745,
+      "path": "analyzer/ai/localization/interpreter.py",
+      "sha256": "c09b2e8ada27dc21887fcde5d59edff3d236a2336fb099545b30108710a9e8e8"
+    },
+    {
+      "bytes": 19143,
+      "path": "dashboard/rules_manager.py",
+      "sha256": "d83171faa45c64be759c1c0a0b12084a8337f955d3bfaa10b7ad9a7c8370cb9c"
+    },
+    {
+      "bytes": 1188,
+      "path": "dashboard/xai_engine.py",
+      "sha256": "96b7865a86c3b84e053fbeb42e2791f33ef91baa255bfd8960b50b6a37753952"
+    },
+    {
+      "bytes": 1062,
+      "path": "dashboard/hypothesis_engine.py",
+      "sha256": "b716dc8dd70730d224ac60f4e39c95e9745dd537e0558321965b56d95299b0a5"
+    },
+    {
+      "bytes": 11321,
+      "path": "dashboard/mitre_matrix.py",
+      "sha256": "e5a5ff4e919a8c2ac9b1e8af11f72b4f4c738d012db8231b0ac9d3075b15aea6"
+    },
+    {
+      "bytes": 71498,
+      "path": "dashboard/app.py",
+      "sha256": "f6c9996ee5d261356e2160caea5b39ac79ecfa15dd3267538fbd784c0fb21a48"
+    },
+    {
+      "bytes": 5942,
+      "path": "scripts/run_e2e_scenarios.py",
+      "sha256": "ad206c4bf6a7a8c0e87e03f2dc2032676bd136561ce196682ef4cec7d8c1faaa"
+    }
+  ],
+  "preexisting_lint": [
+    {
+      "exit_code": 1,
+      "path": "tests/test_correlation.py",
+      "preexisting_C408_count": 43,
+      "raw_sha256": "a3192b958c82f6128744fe121d501e81120b1c7dbad85c73dee971ea750b6ede"
+    },
+    {
+      "exit_code": 1,
+      "path": "runtime/c2-claim-correction-2026-11-26/applied-preimages-01/test_correlation.py",
+      "preexisting_C408_count": 43,
+      "raw_sha256": "bee9a67023be3abaa9eb32b2b656585d02777e3f57cd65baa17afd8b7071632b"
+    }
+  ],
+  "production_source_service_changes": 0,
+  "result": "PASS",
+  "runtime_deployment": "NOT VERIFIED",
+  "scope": "LOCAL_SYNTHETIC_CANONICAL_C2_CLAIM_FIX_ONLY",
+  "selected_ruff": "PASS",
+  "source_test_pins": [
+    {
+      "bytes": 7184,
+      "path": "analyzer/detection/correlation_engine.py",
+      "sha256": "94d690951f508558750888b28fe76b506f48a3e93c4e89f161710c89a589f857"
+    },
+    {
+      "bytes": 8529,
+      "path": "analyzer/detection/batch_correlation.py",
+      "sha256": "0932e6686836ae0dde7b5983155e53ae82b07c2868e93b72299a600a13f39e94"
+    },
+    {
+      "bytes": 15912,
+      "path": "tests/test_correlation.py",
+      "sha256": "64089c620550594ac3014cfffbde6253202b9dd90a2f5ed1d3e5302093971363"
+    },
+    {
+      "bytes": 22754,
+      "path": "tests/test_auth_volume_consumer_boundaries.py",
+      "sha256": "f53f5f0845833eaf1012efbc67a7ca35ae683d695afaa6418071bb726956e6dd"
+    },
+    {
+      "bytes": 3828,
+      "path": "tests/test_correlation_claim_boundaries.py",
+      "sha256": "a340020493507782caa3ee44256f1b4fd1cddd46b3afdbb6fcc45ebfbed23ee8"
+    }
+  ],
+  "tests": [
+    {
+      "errors": 0,
+      "failures": 3,
+      "path": "runtime/c2-claim-correction-2026-11-26/canonical-focused-01.private.xml",
+      "seconds": "0.886",
+      "skipped": 0,
+      "tests": 98
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "path": "runtime/c2-claim-correction-2026-11-26/canonical-focused-02.private.xml",
+      "seconds": "0.691",
+      "skipped": 0,
+      "tests": 98
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "path": "runtime/c2-claim-correction-2026-11-26/canonical-regression-root-01.private.xml",
+      "seconds": "17.146",
+      "skipped": 0,
+      "tests": 503
+    }
+  ]
+}

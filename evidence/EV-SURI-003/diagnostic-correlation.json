@@ -1,0 +1,336 @@
+{
+  "result": "PASS",
+  "scope": "ONE_DIRECTIONAL_CAPTURE_CASE_TO_NEW_LIVE_EVE_EXACT_PACKET_CORRELATION_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "inputs": {
+    "sensor": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-diag-baseline-20261124-01\\sensor.json",
+      "bytes": 39325,
+      "sha256": "f55ebc95a6df45a27ae75669a996a2a0db6611e6b9c20adcdceb658357fddc9b"
+    },
+    "victim": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-diag-baseline-20261124-01\\victim.json",
+      "bytes": 34747,
+      "sha256": "62804c0554e32867ea6b3a480bb9d131252c67e0d9723b9b47b3b717917cc9d3"
+    },
+    "probe": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-diag-baseline-20261124-01\\probe.json",
+      "bytes": 11619,
+      "sha256": "7971dd824bfee9d65cb8894d82061e8a352815ac3fb9b34ca8d477711707e2ac"
+    },
+    "comparison": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-diag-baseline-20261124-01\\comparison.json",
+      "bytes": 13824,
+      "sha256": "7416624294f888d1a800171ba56ea2ea8927cdd6d50a0bbd249b5ce75b9c0a4b"
+    },
+    "supervisor": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-diag-baseline-20261124-01\\supervisor.json",
+      "bytes": 7209,
+      "sha256": "fbd5761052ac311a3ea8094300d3bd9becb7141abb8aa29f2cd62c2b1494f8b5"
+    },
+    "ready": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-diag-baseline-20261124-01\\ready-proof.json",
+      "bytes": 1075,
+      "sha256": "ee93da08b24f1d4ce8dbce522da9ee9ccd17cad7694578d1e35324f436cba491"
+    },
+    "external_fw_proof": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\capture-prerequisites-01.json",
+      "bytes": 2196,
+      "sha256": "183adafec3a04ed3a54c1a51a76a600af9e298c99480393fb96093eeb43fcd16"
+    },
+    "eve_wrapper": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\suricata-integration-2026-11-24\\recon-eve-diagnostic-collected-01.json",
+      "bytes": 39259,
+      "sha256": "5bca11c6327957a96366b0cf0575301c3b5971b40cb75e0445137d350baa8adc"
+    }
+  },
+  "case": "diagnostic",
+  "scenario": {
+    "run_id": "recon-diag-baseline-20261124-01",
+    "kind": "icmp",
+    "icmp_id": 49520,
+    "marker": "534f432d5245434f4e2d4e4f524d414c",
+    "source_port_base": 45140,
+    "ip_id_base": 54540,
+    "tcp_count": 3,
+    "fw_proof_sha256": "183adafec3a04ed3a54c1a51a76a600af9e298c99480393fb96093eeb43fcd16"
+  },
+  "selected_sid": 9000020,
+  "selected_revision": 2,
+  "expected_alert_count": 3,
+  "actual_alert_count": 3,
+  "primary_probe_count": 3,
+  "matched_packets": [
+    {
+      "sensor_record": 1,
+      "victim_record": 1,
+      "packet_sha256": "66458d0c63d4c16fce45bba58e8a5cd828be41ce89e9197ee48c20b2df0d1885",
+      "packet_bytes": 106,
+      "packet_timestamp_ns": 1795516674915853000,
+      "eve_timestamp": "2026-11-24T10:37:54.915853+0000",
+      "eve_flow_id": 837337556190469,
+      "eve_line_sha256": "11092faf08ba4ec7f17a8b35c8d5913eebd7f792d004ac098d48f1f7d72ea285",
+      "eve_line_without_lf_sha256": "8b1b3b4f72b9032db53ae6110cfffb08632c7c86074c7e4206e019ac3d7be8a0",
+      "offset_start": 213189469,
+      "offset_end": 213190383
+    },
+    {
+      "sensor_record": 3,
+      "victim_record": 2,
+      "packet_sha256": "912f4c3e392145d2fe1863e487b77fab4dcc4188fd1f7e8e921c61d670ec2ee0",
+      "packet_bytes": 106,
+      "packet_timestamp_ns": 1795516675917675000,
+      "eve_timestamp": "2026-11-24T10:37:55.917675+0000",
+      "eve_flow_id": 837337556190469,
+      "eve_line_sha256": "9982559c52d8bcca7342b7262356272d2abd26f48ca0bb8321a481e224e76e65",
+      "eve_line_without_lf_sha256": "0b1cd2537399300fe65ced538c18c713a64451b5b06cf0fd95d137c16f651304",
+      "offset_start": 213190383,
+      "offset_end": 213191299
+    },
+    {
+      "sensor_record": 5,
+      "victim_record": 3,
+      "packet_sha256": "586fb46014380d83e291cd2ea48e92572d6ef7e18af7d7da9453ac0f7c88a3e8",
+      "packet_bytes": 106,
+      "packet_timestamp_ns": 1795516676919914000,
+      "eve_timestamp": "2026-11-24T10:37:56.919914+0000",
+      "eve_flow_id": 837337556190469,
+      "eve_line_sha256": "bab7fefb8c242c51dac149e5b61a2784be709cd34df51fecd0885cb57ddc00cd",
+      "eve_line_without_lf_sha256": "14b4da560dcb2766bed6e88453143f1c5c150cc2ad47152c71cf3258bc70bbd6",
+      "offset_start": 213191299,
+      "offset_end": 213192215
+    }
+  ],
+  "engine": {
+    "pid": 121429,
+    "process_start_ticks": 85324250,
+    "argv": [
+      "/usr/bin/suricata",
+      "--af-packet",
+      "-c",
+      "/etc/suricata/suricata.yaml",
+      "--pidfile",
+      "/run/suricata.pid",
+      "--user",
+      "suricata",
+      "--group",
+      "suricata"
+    ],
+    "executable": "/usr/bin/suricata",
+    "version_output": "This is Suricata version 8.0.6 RELEASE",
+    "config_sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+    "rule_path": "/etc/suricata/rules/9000-recon-validation.rules",
+    "rule_sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+    "canary_rule_sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+    "ifaces": [
+      "ens38"
+    ]
+  },
+  "selected_raw_eve_lines": [
+    {
+      "offset_start": 213189469,
+      "offset_end": 213190383,
+      "line_includes_newline": true,
+      "line_base64": "eyJ0aW1lc3RhbXAiOiIyMDI2LTExLTI0VDEwOjM3OjU0LjkxNTg1MyswMDAwIiwiZmxvd19pZCI6ODM3MzM3NTU2MTkwNDY5LCJpbl9pZmFjZSI6ImVuczM4IiwiZXZlbnRfdHlwZSI6ImFsZXJ0Iiwic3JjX2lwIjoiMTAuNzcuMjAuMjAiLCJkZXN0X2lwIjoiMTAuNzcuMzAuMjAiLCJwcm90byI6IklDTVAiLCJpcF92Ijo0LCJpY21wX3R5cGUiOjgsImljbXBfY29kZSI6MCwicGt0X3NyYyI6IndpcmUvcGNhcCIsImNvbW11bml0eV9pZCI6IjE6anFPWmthU0dMd0VNT1VNUWdlc1ZVY3liQjNFPSIsImFsZXJ0Ijp7ImFjdGlvbiI6ImFsbG93ZWQiLCJnaWQiOjEsInNpZ25hdHVyZV9pZCI6OTAwMDAyMCwicmV2IjoyLCJzaWduYXR1cmUiOiJTT0MtSU5GTzogSUNNUCBQaW5nIEVjaG8gRGlhZ25vc3RpYyBSZWNlaXZlZCIsImNhdGVnb3J5IjoiTWlzYyBhY3Rpdml0eSIsInNldmVyaXR5IjozLCJtZXRhZGF0YSI6eyJzZXZlcml0eSI6WyJJbmZvIl0sInN0YWdlIjpbIkRpYWdub3N0aWMiXX19LCJkaXJlY3Rpb24iOiJ0b19zZXJ2ZXIiLCJmbG93Ijp7InBrdHNfdG9zZXJ2ZXIiOjEsInBrdHNfdG9jbGllbnQiOjAsImJ5dGVzX3Rvc2VydmVyIjoxMDYsImJ5dGVzX3RvY2xpZW50IjowLCJzdGFydCI6IjIwMjYtMTEtMjRUMTA6Mzc6NTQuOTE1ODUzKzAwMDAiLCJzcmNfaXAiOiIxMC43Ny4yMC4yMCIsImRlc3RfaXAiOiIxMC43Ny4zMC4yMCJ9LCJwYWNrZXQiOiJBQXdwa3ZwbEFBd3BIOTlhQ0FCRkFBQmNxVnhBQUQ4QlM0TUtUUlFVQ2swZUZBZ0FQZi9CY0FBQkFta0Zhd0FBQUFEUFJBMEFBQUFBQUZOUFF5MVNSVU5QVGkxT1QxSk5RVXhUVDBNdFVrVkRUMDR0VGs5U1RVRk1VMDlETFZKRlEwOU9MVTVQVWsxQlRBPT0iLCJwYWNrZXRfaW5mbyI6eyJsaW5rdHlwZSI6MSwibGlua3R5cGVfbmFtZSI6IkVOMTBNQiJ9fQo=",
+      "line_sha256": "11092faf08ba4ec7f17a8b35c8d5913eebd7f792d004ac098d48f1f7d72ea285",
+      "packet_sha256": "66458d0c63d4c16fce45bba58e8a5cd828be41ce89e9197ee48c20b2df0d1885",
+      "packet_bytes": 106,
+      "event": {
+        "timestamp": "2026-11-24T10:37:54.915853+0000",
+        "flow_id": 837337556190469,
+        "in_iface": "ens38",
+        "event_type": "alert",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "proto": "ICMP",
+        "ip_v": 4,
+        "icmp_type": 8,
+        "icmp_code": 0,
+        "pkt_src": "wire/pcap",
+        "community_id": "1:jqOZkaSGLwEMOUMQgesVUcybB3E=",
+        "alert": {
+          "action": "allowed",
+          "gid": 1,
+          "signature_id": 9000020,
+          "rev": 2,
+          "signature": "SOC-INFO: ICMP Ping Echo Diagnostic Received",
+          "category": "Misc activity",
+          "severity": 3,
+          "metadata": {
+            "severity": [
+              "Info"
+            ],
+            "stage": [
+              "Diagnostic"
+            ]
+          }
+        },
+        "direction": "to_server",
+        "flow": {
+          "pkts_toserver": 1,
+          "pkts_toclient": 0,
+          "bytes_toserver": 106,
+          "bytes_toclient": 0,
+          "start": "2026-11-24T10:37:54.915853+0000",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20"
+        },
+        "packet": "AAwpkvplAAwpH99aCABFAABcqVxAAD8BS4MKTRQUCk0eFAgAPf/BcAABAmkFawAAAADPRA0AAAAAAFNPQy1SRUNPTi1OT1JNQUxTT0MtUkVDT04tTk9STUFMU09DLVJFQ09OLU5PUk1BTA==",
+        "packet_info": {
+          "linktype": 1,
+          "linktype_name": "EN10MB"
+        }
+      }
+    },
+    {
+      "offset_start": 213190383,
+      "offset_end": 213191299,
+      "line_includes_newline": true,
+      "line_base64": "eyJ0aW1lc3RhbXAiOiIyMDI2LTExLTI0VDEwOjM3OjU1LjkxNzY3NSswMDAwIiwiZmxvd19pZCI6ODM3MzM3NTU2MTkwNDY5LCJpbl9pZmFjZSI6ImVuczM4IiwiZXZlbnRfdHlwZSI6ImFsZXJ0Iiwic3JjX2lwIjoiMTAuNzcuMjAuMjAiLCJkZXN0X2lwIjoiMTAuNzcuMzAuMjAiLCJwcm90byI6IklDTVAiLCJpcF92Ijo0LCJpY21wX3R5cGUiOjgsImljbXBfY29kZSI6MCwicGt0X3NyYyI6IndpcmUvcGNhcCIsImNvbW11bml0eV9pZCI6IjE6anFPWmthU0dMd0VNT1VNUWdlc1ZVY3liQjNFPSIsImFsZXJ0Ijp7ImFjdGlvbiI6ImFsbG93ZWQiLCJnaWQiOjEsInNpZ25hdHVyZV9pZCI6OTAwMDAyMCwicmV2IjoyLCJzaWduYXR1cmUiOiJTT0MtSU5GTzogSUNNUCBQaW5nIEVjaG8gRGlhZ25vc3RpYyBSZWNlaXZlZCIsImNhdGVnb3J5IjoiTWlzYyBhY3Rpdml0eSIsInNldmVyaXR5IjozLCJtZXRhZGF0YSI6eyJzZXZlcml0eSI6WyJJbmZvIl0sInN0YWdlIjpbIkRpYWdub3N0aWMiXX19LCJkaXJlY3Rpb24iOiJ0b19zZXJ2ZXIiLCJmbG93Ijp7InBrdHNfdG9zZXJ2ZXIiOjIsInBrdHNfdG9jbGllbnQiOjEsImJ5dGVzX3Rvc2VydmVyIjoyMTIsImJ5dGVzX3RvY2xpZW50IjoxMDYsInN0YXJ0IjoiMjAyNi0xMS0yNFQxMDozNzo1NC45MTU4NTMrMDAwMCIsInNyY19pcCI6IjEwLjc3LjIwLjIwIiwiZGVzdF9pcCI6IjEwLjc3LjMwLjIwIn0sInBhY2tldCI6IkFBd3BrdnBsQUF3cEg5OWFDQUJGQUFCY3FXUkFBRDhCUzNzS1RSUVVDazBlRkFnQUEvckJjQUFDQTJrRmF3QUFBQUFJU1EwQUFBQUFBRk5QUXkxU1JVTlBUaTFPVDFKTlFVeFRUME10VWtWRFQwNHRUazlTVFVGTVUwOURMVkpGUTA5T0xVNVBVazFCVEE9PSIsInBhY2tldF9pbmZvIjp7Imxpbmt0eXBlIjoxLCJsaW5rdHlwZV9uYW1lIjoiRU4xME1CIn19Cg==",
+      "line_sha256": "9982559c52d8bcca7342b7262356272d2abd26f48ca0bb8321a481e224e76e65",
+      "packet_sha256": "912f4c3e392145d2fe1863e487b77fab4dcc4188fd1f7e8e921c61d670ec2ee0",
+      "packet_bytes": 106,
+      "event": {
+        "timestamp": "2026-11-24T10:37:55.917675+0000",
+        "flow_id": 837337556190469,
+        "in_iface": "ens38",
+        "event_type": "alert",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "proto": "ICMP",
+        "ip_v": 4,
+        "icmp_type": 8,
+        "icmp_code": 0,
+        "pkt_src": "wire/pcap",
+        "community_id": "1:jqOZkaSGLwEMOUMQgesVUcybB3E=",
+        "alert": {
+          "action": "allowed",
+          "gid": 1,
+          "signature_id": 9000020,
+          "rev": 2,
+          "signature": "SOC-INFO: ICMP Ping Echo Diagnostic Received",
+          "category": "Misc activity",
+          "severity": 3,
+          "metadata": {
+            "severity": [
+              "Info"
+            ],
+            "stage": [
+              "Diagnostic"
+            ]
+          }
+        },
+        "direction": "to_server",
+        "flow": {
+          "pkts_toserver": 2,
+          "pkts_toclient": 1,
+          "bytes_toserver": 212,
+          "bytes_toclient": 106,
+          "start": "2026-11-24T10:37:54.915853+0000",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20"
+        },
+        "packet": "AAwpkvplAAwpH99aCABFAABcqWRAAD8BS3sKTRQUCk0eFAgAA/rBcAACA2kFawAAAAAISQ0AAAAAAFNPQy1SRUNPTi1OT1JNQUxTT0MtUkVDT04tTk9STUFMU09DLVJFQ09OLU5PUk1BTA==",
+        "packet_info": {
+          "linktype": 1,
+          "linktype_name": "EN10MB"
+        }
+      }
+    },
+    {
+      "offset_start": 213191299,
+      "offset_end": 213192215,
+      "line_includes_newline": true,
+      "line_base64": "eyJ0aW1lc3RhbXAiOiIyMDI2LTExLTI0VDEwOjM3OjU2LjkxOTkxNCswMDAwIiwiZmxvd19pZCI6ODM3MzM3NTU2MTkwNDY5LCJpbl9pZmFjZSI6ImVuczM4IiwiZXZlbnRfdHlwZSI6ImFsZXJ0Iiwic3JjX2lwIjoiMTAuNzcuMjAuMjAiLCJkZXN0X2lwIjoiMTAuNzcuMzAuMjAiLCJwcm90byI6IklDTVAiLCJpcF92Ijo0LCJpY21wX3R5cGUiOjgsImljbXBfY29kZSI6MCwicGt0X3NyYyI6IndpcmUvcGNhcCIsImNvbW11bml0eV9pZCI6IjE6anFPWmthU0dMd0VNT1VNUWdlc1ZVY3liQjNFPSIsImFsZXJ0Ijp7ImFjdGlvbiI6ImFsbG93ZWQiLCJnaWQiOjEsInNpZ25hdHVyZV9pZCI6OTAwMDAyMCwicmV2IjoyLCJzaWduYXR1cmUiOiJTT0MtSU5GTzogSUNNUCBQaW5nIEVjaG8gRGlhZ25vc3RpYyBSZWNlaXZlZCIsImNhdGVnb3J5IjoiTWlzYyBhY3Rpdml0eSIsInNldmVyaXR5IjozLCJtZXRhZGF0YSI6eyJzZXZlcml0eSI6WyJJbmZvIl0sInN0YWdlIjpbIkRpYWdub3N0aWMiXX19LCJkaXJlY3Rpb24iOiJ0b19zZXJ2ZXIiLCJmbG93Ijp7InBrdHNfdG9zZXJ2ZXIiOjMsInBrdHNfdG9jbGllbnQiOjIsImJ5dGVzX3Rvc2VydmVyIjozMTgsImJ5dGVzX3RvY2xpZW50IjoyMTIsInN0YXJ0IjoiMjAyNi0xMS0yNFQxMDozNzo1NC45MTU4NTMrMDAwMCIsInNyY19pcCI6IjEwLjc3LjIwLjIwIiwiZGVzdF9pcCI6IjEwLjc3LjMwLjIwIn0sInBhY2tldCI6IkFBd3BrdnBsQUF3cEg5OWFDQUJGQUFCY3FpaEFBRDhCU3JjS1RSUVVDazBlRkFnQVZmTEJjQUFEQkdrRmF3QUFBQUMxVHcwQUFBQUFBRk5QUXkxU1JVTlBUaTFPVDFKTlFVeFRUME10VWtWRFQwNHRUazlTVFVGTVUwOURMVkpGUTA5T0xVNVBVazFCVEE9PSIsInBhY2tldF9pbmZvIjp7Imxpbmt0eXBlIjoxLCJsaW5rdHlwZV9uYW1lIjoiRU4xME1CIn19Cg==",
+      "line_sha256": "bab7fefb8c242c51dac149e5b61a2784be709cd34df51fecd0885cb57ddc00cd",
+      "packet_sha256": "586fb46014380d83e291cd2ea48e92572d6ef7e18af7d7da9453ac0f7c88a3e8",
+      "packet_bytes": 106,
+      "event": {
+        "timestamp": "2026-11-24T10:37:56.919914+0000",
+        "flow_id": 837337556190469,
+        "in_iface": "ens38",
+        "event_type": "alert",
+        "src_ip": "10.77.20.20",
+        "dest_ip": "10.77.30.20",
+        "proto": "ICMP",
+        "ip_v": 4,
+        "icmp_type": 8,
+        "icmp_code": 0,
+        "pkt_src": "wire/pcap",
+        "community_id": "1:jqOZkaSGLwEMOUMQgesVUcybB3E=",
+        "alert": {
+          "action": "allowed",
+          "gid": 1,
+          "signature_id": 9000020,
+          "rev": 2,
+          "signature": "SOC-INFO: ICMP Ping Echo Diagnostic Received",
+          "category": "Misc activity",
+          "severity": 3,
+          "metadata": {
+            "severity": [
+              "Info"
+            ],
+            "stage": [
+              "Diagnostic"
+            ]
+          }
+        },
+        "direction": "to_server",
+        "flow": {
+          "pkts_toserver": 3,
+          "pkts_toclient": 2,
+          "bytes_toserver": 318,
+          "bytes_toclient": 212,
+          "start": "2026-11-24T10:37:54.915853+0000",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20"
+        },
+        "packet": "AAwpkvplAAwpH99aCABFAABcqihAAD8BSrcKTRQUCk0eFAgAVfLBcAADBGkFawAAAAC1Tw0AAAAAAFNPQy1SRUNPTi1OT1JNQUxTT0MtUkVDT04tTk9STUFMU09DLVJFQ09OLU5PUk1BTA==",
+        "packet_info": {
+          "linktype": 1,
+          "linktype_name": "EN10MB"
+        }
+      }
+    }
+  ],
+  "sensor_original": {
+    "path": "/var/lib/soc-lab-recon/recon-diag-baseline-20261124-01/capture.pcap",
+    "sha256": "8d9157f90503fd45fbf0f8ad6238b9a0efdb75bcf8724cc044140f57dc9bc13f",
+    "bytes": 756
+  },
+  "victim_original": {
+    "path": "/var/lib/soc-lab-recon/recon-diag-baseline-20261124-01/capture.pcap",
+    "sha256": "f4c058fbe41e5fc6e31d503bc6d4dfb41df0d59ed385fc28083dd9913ced1712",
+    "bytes": 390
+  },
+  "capture_direction_contract": {
+    "sensor": "BIDIRECTIONAL_ALL_WIRE_RECORDS",
+    "victim": "INGRESS_ONLY_ALL_ORIGINAL_RECORDS"
+  },
+  "directional_comparison": {
+    "victim": "ALL_INGRESS_RECORDS",
+    "sensor_matched": "EXACT_ATTACKER_TO_VICTIM_SUBSET_INCLUDING_KERNEL_RST",
+    "victim_ingress_frames": 3,
+    "sensor_ingress_frames": 3,
+    "sensor_reverse_frames_preserved": 3,
+    "whole_frame_multiset_equal": true,
+    "all_records_both_original_pcaps_checksum_verified": true,
+    "total_network_packet_loss": "NOT VERIFIED"
+  },
+  "supervisor_timing_verified": true,
+  "capture_comparison_reverified": true,
+  "range_summary": {
+    "range_start": 213092048,
+    "range_end": 213280606,
+    "range_bytes": 188558,
+    "range_sha256": "877119e03d183d44b75c268702fb73e766f0a84f59e3fb40ff27956a56b1a6f8",
+    "all_complete_lines": 27,
+    "foreign_lines_not_exported": 24,
+    "checkpoint_sha256": "97feb3cc8dd2777203d1d38d7fadcb6e8dfb5e74233f8d2b88d34d2dce2b1990",
+    "range_observed_at_utc": "2026-11-24T10:39:15.914989+00:00"
+  },
+  "whole_range_sha256_independently_recomputed": false,
+  "limitation": "Victim ingress-only originals match the exact request-direction Sensor subset including kernel RST; all Sensor reverse wire records remain preserved/checksum-verified and total network packet loss is NOT VERIFIED. Only selected actual EVE raw lines and exact original packet bytes were independently joined; foreign EVE rows were not exported or rehashed. No Nmap identity, open service, compromise, SIEM, tuning or global release acceptance.",
+  "verified_at_utc": "2026-11-24T10:40:22.233413+00:00"
+}

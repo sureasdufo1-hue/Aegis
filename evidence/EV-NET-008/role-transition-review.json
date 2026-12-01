@@ -1,0 +1,683 @@
+{
+  "evidence_id": "EV-NET-008",
+  "recorded_at": "2026-11-24T11:13:08.963505+09:00",
+  "data_provenance": "RUNTIME",
+  "scope": "Gateway/sensor role handover and current-endpoint routed connectivity only",
+  "unit_result": "PASS",
+  "overall_phase_status": "BLOCKED",
+  "gates": {
+    "GATE-FW-01": "FAIL",
+    "GATE-NET-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED",
+    "GATE-SURI-01": "BLOCKED"
+  },
+  "roles": {
+    "gateway": {
+      "observed_at_utc": "2026-11-24T02:11:08.493038+00:00",
+      "local_state": "disarmed",
+      "interfaces": [
+        {
+          "name": "ens33",
+          "mac": "00:0c:29:1f:df:3c",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "192.168.111.140",
+              "prefixlen": 24
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe1f:df3c",
+              "prefixlen": 64
+            }
+          ]
+        },
+        {
+          "name": "ens37",
+          "mac": "00:0c:29:1f:df:46",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.10.1",
+              "prefixlen": 24
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe1f:df46",
+              "prefixlen": 64
+            }
+          ]
+        },
+        {
+          "name": "ens38",
+          "mac": "00:0c:29:1f:df:50",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.20.1",
+              "prefixlen": 24
+            }
+          ]
+        },
+        {
+          "name": "ens39",
+          "mac": "00:0c:29:1f:df:5a",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.30.1",
+              "prefixlen": 24
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.111.2",
+          "dev": "ens33",
+          "protocol": "dhcp",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        },
+        {
+          "dst": "10.77.10.0/24",
+          "dev": "ens37",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.10.1",
+          "flags": []
+        },
+        {
+          "dst": "10.77.20.0/24",
+          "dev": "ens38",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.20.1",
+          "flags": []
+        },
+        {
+          "dst": "10.77.30.0/24",
+          "dev": "ens39",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.30.1",
+          "flags": []
+        },
+        {
+          "dst": "192.168.111.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        },
+        {
+          "dst": "192.168.111.2",
+          "dev": "ens33",
+          "protocol": "dhcp",
+          "scope": "link",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 0\n",
+      "files": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "bytes": 579,
+          "mode": "0o600",
+          "mtime_ns": 1795485463420223945,
+          "sha256": "e92024260fa87b12ea217aca1904c9dcbc313955617cabad4c6a29bdc6e6a1a1"
+        },
+        {
+          "path": "/run/systemd/network/10-netplan-ens33.network",
+          "bytes": 101,
+          "mode": "0o640",
+          "mtime_ns": 1795485233764910949,
+          "sha256": "9203e1072e52365f74dee68ac949703a2cd9a178592fa2350de3051fb506fe6b"
+        },
+        {
+          "path": "/run/systemd/network/10-netplan-ens37.network",
+          "bytes": 77,
+          "mode": "0o644",
+          "mtime_ns": 1795485463425223956,
+          "sha256": "13c95c37c5446b34f88e1bd1af9ce7638e824abedccc2b8ad245d07656770376"
+        },
+        {
+          "path": "/run/systemd/network/10-netplan-ens38.network",
+          "bytes": 118,
+          "mode": "0o644",
+          "mtime_ns": 1795485463423223952,
+          "sha256": "0de443147028691a0669f3996fd434491dde214d9440484175e920a71e5d0d45"
+        },
+        {
+          "path": "/run/systemd/network/10-netplan-ens39.network",
+          "bytes": 118,
+          "mode": "0o644",
+          "mtime_ns": 1795485463423223952,
+          "sha256": "6995bd5528e7073305483a82e3232bfd5a1e4cabb87b2bea474f41528e4401c8"
+        }
+      ],
+      "protected_generated_units_unchanged": true,
+      "nft_unchanged": true,
+      "suricata": "MainPID=0\nActiveState=inactive\nSubState=dead\n"
+    },
+    "sensor": {
+      "observed_at_utc": "2026-11-24T02:11:25.996171+00:00",
+      "local_state": "finalized",
+      "interfaces": [
+        {
+          "name": "ens33",
+          "mac": "00:0c:29:20:2a:a3",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.10.20",
+              "prefixlen": 24
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe20:2aa3",
+              "prefixlen": 64
+            }
+          ]
+        },
+        {
+          "name": "ens37",
+          "mac": "00:0c:29:20:2a:ad",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST"
+          ],
+          "addresses": []
+        },
+        {
+          "name": "ens38",
+          "mac": "00:0c:29:20:2a:b7",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "addresses": []
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "10.77.10.1",
+          "dev": "ens33",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "10.77.10.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.10.20",
+          "flags": []
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 0\nnet.ipv6.conf.all.forwarding = 0\n",
+      "files": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "bytes": 617,
+          "mode": "0o600",
+          "mtime_ns": 1795485435568953273,
+          "sha256": "a13abb8d634584def6d68ae4ed06aaee168e8ebe7f59032b004064b91bfd9a2d"
+        },
+        {
+          "path": "/etc/sysctl.d/99-sensor-router.conf",
+          "bytes": 199,
+          "mode": "0o644",
+          "mtime_ns": 1795485435450953829,
+          "sha256": "3f1ef58d84a2ae1271327e7c84454aa038d05c97f6a54c8a3965a837c3d3fbd0"
+        },
+        {
+          "path": "/run/systemd/network/10-netplan-ens33.network",
+          "bytes": 152,
+          "mode": "0o640",
+          "mtime_ns": 1795485245433848529,
+          "sha256": "2df63cdffce056d68ce8ee217b22760114627de60047e3397e4614fb154835ba"
+        },
+        {
+          "path": "/run/systemd/network/10-netplan-ens37.network",
+          "bytes": 133,
+          "mode": "0o644",
+          "mtime_ns": 1795485435577953231,
+          "sha256": "380608c28f24c8c4ec7181c9c56c2804ce7f1f42ff8e3b83917acb1f4f07a5c9"
+        },
+        {
+          "path": "/run/systemd/network/10-netplan-ens38.network",
+          "bytes": 96,
+          "mode": "0o644",
+          "mtime_ns": 1795485435578953226,
+          "sha256": "deb0640b5818387613c30707390932dfbdd535c472e6d794edaf2aa79955b33a"
+        }
+      ],
+      "protected_generated_units_unchanged": true,
+      "nft_unchanged": true,
+      "suricata": "MainPID=50025\nActiveState=active\nSubState=running\n"
+    }
+  },
+  "endpoint_checks": {
+    "attacker": {
+      "role": "attacker",
+      "observed_at_utc": "2026-11-24T02:03:23.681375+00:00",
+      "scope": "AS_IS_ROUTING_AND_NEXT_HOP_ONLY_NOT_PASSIVE_CAPTURE",
+      "commands": {
+        "ping": {
+          "argv": [
+            "ping",
+            "-n",
+            "-c",
+            "3",
+            "-W",
+            "2",
+            "-w",
+            "8",
+            "-e",
+            "48124",
+            "-p",
+            "534f432d524f4c452d4d4f5645",
+            "10.77.30.100"
+          ],
+          "exit_code": 0,
+          "stdout": "PATTERN: 0x534f432d524f4c452d4d4f5645\nPING 10.77.30.100 (10.77.30.100) 56(84) bytes of data.\n64 bytes from 10.77.30.100: icmp_seq=1 ttl=63 time=1.38 ms\n64 bytes from 10.77.30.100: icmp_seq=2 ttl=63 time=1.30 ms\n64 bytes from 10.77.30.100: icmp_seq=3 ttl=63 time=1.76 ms\n\n--- 10.77.30.100 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 1.301/1.478/1.760/0.201 ms\n",
+          "stderr": ""
+        },
+        "addresses": {
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"noprefixroute\":true,\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:56:f4:4e\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.20.50\",\"prefixlen\":24,\"broadcast\":\"10.77.20.255\",\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe56:f44e\",\"prefixlen\":64,\"scope\":\"link\",\"protocol\":\"kernel_ll\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+          "stderr": ""
+        },
+        "routes": {
+          "argv": [
+            "ip",
+            "-j",
+            "route",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"default\",\"gateway\":\"10.77.20.1\",\"dev\":\"eth0\",\"flags\":[\"onlink\"]},{\"dst\":\"10.77.20.0/24\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.77.20.50\",\"flags\":[]}]\n",
+          "stderr": ""
+        },
+        "neighbors": {
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"10.77.20.1\",\"dev\":\"eth0\",\"lladdr\":\"00:0c:29:1f:df:50\",\"state\":[\"REACHABLE\"]}]\n",
+          "stderr": ""
+        },
+        "return_route": {
+          "argv": [
+            "ip",
+            "-j",
+            "route",
+            "get",
+            "10.77.30.100"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"10.77.30.100\",\"gateway\":\"10.77.20.1\",\"dev\":\"eth0\",\"prefsrc\":\"10.77.20.50\",\"flags\":[],\"uid\":1000,\"cache\":[]}]\n",
+          "stderr": ""
+        }
+      }
+    },
+    "victim": {
+      "role": "victim",
+      "observed_at_utc": "2026-11-24T02:03:25.559482+00:00",
+      "scope": "AS_IS_ROUTING_AND_NEXT_HOP_ONLY_NOT_PASSIVE_CAPTURE",
+      "commands": {
+        "addresses": {
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"noprefixroute\":true,\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"ifname\":\"ens33\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:92:fa:65\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s1\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.30.100\",\"prefixlen\":24,\"broadcast\":\"10.77.30.255\",\"scope\":\"global\",\"label\":\"ens33\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe92:fa65\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+          "stderr": ""
+        },
+        "routes": {
+          "argv": [
+            "ip",
+            "-j",
+            "route",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"default\",\"gateway\":\"10.77.30.1\",\"dev\":\"ens33\",\"protocol\":\"static\",\"flags\":[]},{\"dst\":\"10.77.30.0/24\",\"dev\":\"ens33\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.77.30.100\",\"flags\":[]}]\n",
+          "stderr": ""
+        },
+        "neighbors": {
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"10.77.30.1\",\"dev\":\"ens33\",\"lladdr\":\"00:0c:29:1f:df:5a\",\"state\":[\"REACHABLE\"]}]\n",
+          "stderr": ""
+        },
+        "return_route": {
+          "argv": [
+            "ip",
+            "-j",
+            "route",
+            "get",
+            "10.77.20.50"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"dst\":\"10.77.20.50\",\"gateway\":\"10.77.30.1\",\"dev\":\"ens33\",\"prefsrc\":\"10.77.30.100\",\"flags\":[],\"uid\":1000,\"cache\":[]}]\n",
+          "stderr": ""
+        },
+        "agent_connection": {
+          "argv": [
+            "ss",
+            "-H",
+            "-n",
+            "-t",
+            "state",
+            "established",
+            "(",
+            "dport",
+            "=",
+            ":1514",
+            ")"
+          ],
+          "exit_code": 0,
+          "stdout": "0      0      10.77.30.100:59217 10.77.10.30:1514\n",
+          "stderr": ""
+        },
+        "agent_active": {
+          "argv": [
+            "systemctl",
+            "is-active",
+            "wazuh-agent.service"
+          ],
+          "exit_code": 0,
+          "stdout": "active\n",
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "address_decision": "Only gateway .20.1/.30.1 ownership moved. Endpoint .50/.100 preserved; canonical .20/.20 unresolved.",
+  "changes": [
+    "gateway /etc/netplan/01-netcfg.yaml + selected networkd units",
+    "sensor /etc/netplan/01-netcfg.yaml + /etc/sysctl.d/99-sensor-router.conf + selected networkd units",
+    "sensor scoped per-interface IPv6 flags and link states",
+    "runtime role transfer and guarded timer/state files"
+  ],
+  "retries": [
+    {
+      "step": "gateway claim first check",
+      "exit_code": 2,
+      "result": "BLOCKED",
+      "error": "Protected address changed",
+      "retained": true
+    },
+    {
+      "step": "owned-unit stop first check",
+      "exit_code": 2,
+      "result": "BLOCKED",
+      "error": "Command failed: ('systemctl', 'stop', 'soc-lab-20261124-role-01-gateway-rollback.timer', 'soc-lab-20261124-role-01-gateway-rollback.service'): Failed to stop soc-lab-20261124-role-01-gateway-rollback.service: Unit soc-lab-20261124-role-01-gateway-rollback.service not loaded.\n",
+      "retained": true
+    }
+  ],
+  "recovery_verification": {
+    "gateway_reconciliation": "Same original invariant functions, lock, role/hash/timer checks; no network reapply",
+    "unit_quiescence": {
+      "soc-lab-20261124-role-01-gateway-rollback.timer": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead"
+      },
+      "soc-lab-20261124-role-01-gateway-rollback.service": {
+        "MainPID": "0",
+        "ExecMainStartTimestampMonotonic": "0",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead"
+      }
+    },
+    "owned_jobs": 0,
+    "timer_extended": false,
+    "automatic_sensor_restore": false,
+    "actual_rollback_execution": "NOT VERIFIED; owned service never started",
+    "observed_after_original_timer_deadline": true
+  },
+  "service_impact": {
+    "gateway_nat": "Journal shows reconfigure/lease lost at 01:57:43UTC and same IPv4 reacquired at01:57:44UTC; fresh authenticated SSH verified",
+    "victim_wazuh": "Agent active and TCP1514 re-established to existing .10.30; source port changed; no E2E integration verdict",
+    "sensor_suricata": "PID50025 active/running before and after; no restart issued"
+  },
+  "not_executed": [
+    "VM power/VMnet/VMX settings changes by agent",
+    "endpoint address changes",
+    "firewall policy changes",
+    "Suricata/Snort/Wazuh deployment or restart",
+    "passive capture or new PCAP",
+    "guest reboot or live rollback test"
+  ],
+  "source_count": 28,
+  "sources": [
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/post-nic-add-vmx.json",
+      "bytes": 2908,
+      "sha256": "faaa9c87bf6fdc4c211e7faefef8dde0d8e22928cd7c14819b9992bb9f021824",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-post-add.vmx",
+      "bytes": 4752,
+      "sha256": "415911e011f0b91760e4cfd9fe2a88d9c73ed4c02fc83333f2668ae8ebc0ede8",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-post-nic-readonly.json",
+      "bytes": 36167,
+      "sha256": "923e08a0b38916a98456395475a5090c1a81340295d54a91fa4dfa697241dc8e",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-post-nic-readonly.json",
+      "bytes": 32416,
+      "sha256": "e78012b9976657f941b35e9a252ac40c5999c7c83b522e75c4712e1dc3c5e424",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/attacker-pre-role-readonly.json",
+      "bytes": 1793,
+      "sha256": "660a6d7b8558052d03f999f14a56a24afe794accfe32e5fc1dd7fb1f1f958e43",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/victim-pre-role-readonly.json",
+      "bytes": 1813,
+      "sha256": "a1a0898cc78bd55020bc7f6b50933090ef8d461d26e413664382d80e454c8cc7",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/execute-role-step.py",
+      "bytes": 27282,
+      "sha256": "ac5ac552ba5e93c72855beddcd5ceb652d47be9b95d9a22b28cec38d22029e00",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-stage-report.json",
+      "bytes": 10524,
+      "sha256": "78dfd0a8af040212709e1fcdebbdbea13d934ad2cab60c232ea05608546110f7",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-stage-report.json",
+      "bytes": 10970,
+      "sha256": "a05881306afc6faafb16bfe7fa9786e34c86007a90684fee32c63a040ef9e6eb",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-pre-apply-audit.json",
+      "bytes": 21554,
+      "sha256": "31b3fcd1ebc97a41700d23beba366e28b5c87ea061eb7829f3c58783f0a7519a",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-pre-apply-audit.json",
+      "bytes": 21788,
+      "sha256": "c3e9a327b9724cba1ce8bb99544177c5261c1560d4f38a5a6d4c15675e40d938",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-release-transport.json",
+      "bytes": 59525,
+      "sha256": "5e8533b36ef6904b75ee09809760a5146a80afc721c2a5b80ff373084dbc2a58",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-claim-transport.json",
+      "bytes": 59463,
+      "sha256": "197c630aecf9ca5510d591d9fb58824e7f52ec626f4c426d31573b3c85b243d2",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/reconcile-claim.py",
+      "bytes": 2474,
+      "sha256": "ccbcd559bcf684442ce385c0ff679507a6f8b4b3ed8625f18e7bbbfefa5d637a",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-reconciled-transport.json",
+      "bytes": 65008,
+      "sha256": "767998d42a1e5814abeeda8bcdf79d9e37a7ca0cc1a7b30003209763f0b96405",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-finalized-transport.json",
+      "bytes": 35486,
+      "sha256": "2e8694fd9c9ad22873e25f41beb582e501df601b22f2297ef3e391aa247b7981",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/post-role-endpoint-check.py",
+      "bytes": 1449,
+      "sha256": "61bd0e47952c8d75a612c88c8466a8814329b91ab0da8f5fd1f6d08e0653a161",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/attacker-post-role-check.json",
+      "bytes": 3493,
+      "sha256": "7859b0b592434826bf9e2cf7820823602db90fe2837f1b417ab26dc647ab20f2",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/victim-post-role-check.json",
+      "bytes": 3298,
+      "sha256": "2a3365e5d522e935d97d82239e6fb46c585a48383ff551049be902bc78070074",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-disarmed-transport.json",
+      "bytes": 38028,
+      "sha256": "86149b7a7552e3cb8030ad067668de02687a1bec65c2662aa40a7cc5c9073564",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/verify-disarm.py",
+      "bytes": 2505,
+      "sha256": "5a7f32ae302b8e2adf6a49e75519da33edf45173ecae704259713beaab602f0a",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-disarm-verified-transport.json",
+      "bytes": 53999,
+      "sha256": "e9aa50e4f0174f008a5afb09a375310e20e8ee4a328a41bc109d1052a00dba4e",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/final-role-readonly.py",
+      "bytes": 2340,
+      "sha256": "d0965dbc9331b0c1d2fb5526dad5f77f29e6a9dfeeea2a79c50c01597fcb555a",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/gateway-final-readonly.json",
+      "bytes": 10143,
+      "sha256": "83a9b6049f94ad073fe4f21fd64008e510b2a785909b3a4e123e27643e5abfc6",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-final-readonly.json",
+      "bytes": 5973,
+      "sha256": "fa58d902eecc2b71f4efa8734d8077ec2b6ba5371586abd949e5f368c324c89b",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/both-roles-confirmation.txt",
+      "bytes": 101,
+      "sha256": "5dd4fd5a0a9f0b646195ab71df928655e80be5a53ce85d97da7e7a6b93672bfe",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/sensor-released-confirmation.txt",
+      "bytes": 97,
+      "sha256": "99b9d57330715463d84479dec36844e6732a0acf072182048d307972630a9307",
+      "scope": "CAPTURED_ARTIFACT"
+    },
+    {
+      "path": "runtime/vmware-role-restore-2026-11-24/role-transport.py",
+      "bytes": 19450,
+      "sha256": "861721e234c21a8921f856f588d26717d57682d00014cdc916ac037be1089c40",
+      "scope": "FINAL_TRANSPORT_REVISION_ONLY"
+    }
+  ]
+}

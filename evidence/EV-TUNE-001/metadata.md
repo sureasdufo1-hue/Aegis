@@ -1,5 +1,7 @@
 # Evidence Record: EV-TUNE-001
 
+> **2026-11-23 검증 범위 정정:** 이 기록의 Python marker 매칭은 SYNTHETIC 모사 테스트다. 실제 배포 SQLi 룰 SID 9010001·Suricata 엔진·정상/공격 PCAP 재시험을 입증하지 않는다. 현재 GATE-TUNE-01은 BLOCKED이며 아래 과거 PASS를 runtime 판정으로 재사용하지 않는다. [현재 검증 계약](../../docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md)을 참조한다.
+
 ## 1. Metadata Summary
 
 | Field | Value |

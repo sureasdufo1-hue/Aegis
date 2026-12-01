@@ -1,0 +1,17 @@
+{
+  "scope": "V3_PIPELINE_FAIL_WITH_FACTUAL_GROUNDING_PASS_AND_QUESTION_UTILITY_FAIL",
+  "result": "FAIL",
+  "native_observation": {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "created_at": "2026-11-27T00:01:02.7719287Z",
+    "response": "{\n  \"summary\": {\n    \"text\": \"보존 대응 사례에서 버전 1.2.6의 minimist 패키지와 사례 식별자 GHSA-xvch-5gv4-984h, 취약점 식별자 CVE-2021-44906이 관찰되었습니다. OpenVEX 문서에서 두 제품 SHA256과 취약점 식별자 CVE-2021-44906이 연결되었습니다.\",\n    \"evidence_refs\": [\"A1\", \"A2\"]\n  },\n  \"comparison_question\": {\n    \"question\": \"보존 대응 사례와 OpenVEX 문서의 관측을 비교할 수 있는 기록은 무엇인가요?\",\n    \"reason\": \"보존 대응 사례에서 minimist 패키지와 사례 식별자, OpenVEX 문서에서 두 제품 SHA256과 취약점 식별자가 연결되었습니다.\",\n    \"evidence_refs\": [\"A1\",\"A2\"]\n  },\n  \"evidence_question\": {\n    \"question\": \"보존 대응 사례와 OpenVEX 문서의 관측 차이를 구별할 수 있는 기록은 무엇인가요?\",\n    \"reason\": \"보존 대응 사례에서 minimist 패키지와 사례 식별자가, OpenVEX 문서에서 두 제품 SHA256과 취약점 식별자가 연결되었습니다.\",\n    \"evidence_refs\": [\"A1\", \"A2\"]\n  },\n  \"unknowns\": [\"SOC 사례\", \"취약점 평가 결과\"]\n}",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 358,
+    "prompt_eval_count": 1357,
+    "eval_duration": 69684691000,
+    "prompt_eval_duration": 51694581000
+  },
+  "post_body_retained": false,
+  "reviews_created": 0
+}

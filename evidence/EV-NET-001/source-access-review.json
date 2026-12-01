@@ -1,0 +1,131 @@
+{
+  "evidence_id": "EV-NET-001",
+  "observed_at": "2026-11-23T23:33:13.053267+09:00",
+  "result": "BLOCKED",
+  "scope": "Approved Lab runtime access and existing artifact provenance review; no configuration changes",
+  "sources": [
+    {
+      "path": "logs/suricata/eve.json",
+      "sha256": "bc5680daf9d65bce3f52fc7bbfc6bce73467c89e6acde88c6b4458be64056deb",
+      "local_only": true
+    },
+    {
+      "path": "logs/snort/alert_json.txt",
+      "sha256": "79c6e409e02f1c8dfdb2314de2b99239c7f690cdf8b416f66485db1f1c4d9b62",
+      "local_only": true
+    },
+    {
+      "path": "pcaps/metadata/pcap_manifest.json",
+      "sha256": "c02603459a21f8a09198c47019956ef1af54862351e23ca7d304ac7becf83ce2",
+      "local_only": false
+    },
+    {
+      "path": "evidence/EV-RUNTIME-LIVE-001/metadata.md",
+      "sha256": "3e73495f76ddb1355040484662e56dc58d830410826fffc7e4550890b6e58ff0",
+      "local_only": false
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/sensor-management-access.json",
+      "sha256": "71a325f4eff32587ff83d3dd4be17fd91f86666efc288d117ce0aa8c4c2dae44",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/mirror-readonly-current.json",
+      "sha256": "1826555c3bbae218eb1dc413c96400d177cf92d6a3650e0d4e6374420253d3c4",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-core-validation-2026-11-23/admin-launch.json",
+      "sha256": "58389b3607b5f5a5ef7d972de1399a406f34f82d45c2ae6bb0f3a6db540a18b2",
+      "local_only": true
+    },
+    {
+      "path": "analyzer/models.py",
+      "sha256": "b150c3316d30625d3bfcc68c74811d75a609de96a408d9b01fc0529d1754b1d0",
+      "local_only": false
+    },
+    {
+      "path": "scripts/generate_pcap_samples.py",
+      "sha256": "90ff4ae4f08c02776e2a0b2dc752903aff277174180549ab5ec494ca79b6bcdb",
+      "local_only": false
+    },
+    {
+      "path": "Aegis_SOC_Evidence_Package.zip",
+      "sha256": "46a94b062f1a442a26b22965b4b1b892409bc0563ca943272a1c90c9384fd15c",
+      "local_only": true
+    }
+  ],
+  "event_review": [
+    {
+      "path": "logs/suricata/eve.json",
+      "records": 467,
+      "classification": {
+        "UNKNOWN": 278,
+        "SYNTHETIC": 189
+      },
+      "method": "analyzer.models.classify_data_provenance on each JSONL record; RUNTIME would remain a declaration, not certification"
+    },
+    {
+      "path": "logs/snort/alert_json.txt",
+      "records": 262,
+      "classification": {
+        "UNKNOWN": 262
+      },
+      "method": "analyzer.models.classify_data_provenance on each JSONL record; RUNTIME would remain a declaration, not certification"
+    }
+  ],
+  "pcap_manifest_review": {
+    "entries": 6,
+    "provenance": {
+      "SYNTHETIC": 6
+    },
+    "entries_with_generator": 6,
+    "entries_with_sha256_declaration": 6,
+    "scope": "Manifest declarations; PCAP integrity validation is separate"
+  },
+  "historical_evidence_review": {
+    "path": "evidence/EV-RUNTIME-LIVE-001/metadata.md",
+    "approved_profile_reuse": "BLOCKED",
+    "reason": "Existing correction excludes historical VMware and Filebeat/Elasticsearch records from approved Hyper-V and Wazuh gates",
+    "pcap_files_in_directory": 0
+  },
+  "archive_review": {
+    "path": "Aegis_SOC_Evidence_Package.zip",
+    "members": 38,
+    "pcap_members": 0,
+    "extracted": false,
+    "scope": "Archive directory only; no authenticity certification"
+  },
+  "sensor_tcp_access": {
+    "observed_at": "2026-11-23T23:30:39.558086+09:00",
+    "scope": "Single approved sensor management TCP connection; no authentication or scan",
+    "host": "10.77.10.20",
+    "port": 22,
+    "authentication_attempted": false,
+    "vmnet_changed": false,
+    "tcp_connect": "BLOCKED",
+    "error_type": "TimeoutError",
+    "error": "timed out",
+    "seconds": 2.024,
+    "sensor_identity": "NOT VERIFIED",
+    "packet_visibility": "NOT VERIFIED",
+    "runtime_gates": "BLOCKED"
+  },
+  "runtime_registry_exists": false,
+  "changes": {
+    "vmnet": false,
+    "vm_or_switch": false,
+    "firewall": false,
+    "services": false,
+    "credentials_or_authentication": false,
+    "raw_data_modified": false,
+    "staging_or_commit": false
+  },
+  "next_required_input": "Existing approved sensor SSH alias/user/key path (no password/private key contents), or already collected approved-Lab PCAP/EVE paths and capture context",
+  "limitations": [
+    "TCP timeout does not identify the cause or prove the sensor is powered off",
+    "UI inspection exposed only a historical VMware console; it does not certify current Hyper-V state",
+    "No packet visibility, monitor no-L3, Suricata, Snort, Wazuh or E2E runtime gate was passed",
+    "No repeated elevation attempt after the previously cancelled UAC launch"
+  ]
+}

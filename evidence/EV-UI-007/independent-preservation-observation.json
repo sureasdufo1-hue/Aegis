@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "observation_id": "INDEPENDENT-WORKSPACE-READERS-PRESERVATION-01",
+  "recorded_at_utc": "2026-11-27T02:41:09.021393+00:00",
+  "scope": "OFFLINE_AUDIT_OF_CAPTURED_REGISTERED_READERS_AND_IMMUTABLE_HISTORICAL_EVIDENCE_NOT_NEW_NATIVE_QUALITY_OR_RELEASE_ACCEPTANCE",
+  "bounded_preservation_result": "PASS",
+  "results": {
+    "three_separate_registered_asset_identities": "PASS",
+    "all_vs_measured_origin_and_count_separation": "PASS",
+    "current_pinned_producer_bytes": "PASS",
+    "patch_result_verdict_phase_and_approval_preservation": "PASS",
+    "soc_case_ids_and_verdict_preservation": "PASS",
+    "historical_asset_draft_input_native_review_report_preservation": "PASS",
+    "unverified_debian_excluded_from_retained_patch_model_input": "PASS",
+    "historical_case_draft_and_review_linkage": "PASS",
+    "approved_model_knowledge_gate_and_public_manifest_pins": "PASS",
+    "sealed_ev_intel_004_108_members": "PASS",
+    "soc_unavailable_ai_is_unknown_not_confirmed_empty": "PASS",
+    "captured_source_only_configuration_and_zero_actions": "PASS"
+  },
+  "registered_assets": [
+    {
+      "asset_id": "assessment-debian-1ec96d5f",
+      "origin": "NOT_VERIFIED",
+      "all_counts": {
+        "soc_cases": 0,
+        "vulnerability_findings": 332,
+        "response_cases": 0,
+        "product_assessments": 0,
+        "references": 1
+      },
+      "measured_counts": {
+        "soc_cases": 0,
+        "vulnerability_findings": 0,
+        "response_cases": 0,
+        "product_assessments": 0,
+        "references": 0
+      },
+      "producer": "assessment"
+    },
+    {
+      "asset_id": "patch-demo-web",
+      "origin": "HISTORICAL_MEASURED",
+      "all_counts": {
+        "soc_cases": 0,
+        "vulnerability_findings": 0,
+        "response_cases": 1,
+        "product_assessments": 2,
+        "references": 2
+      },
+      "measured_counts": {
+        "soc_cases": 0,
+        "vulnerability_findings": 0,
+        "response_cases": 1,
+        "product_assessments": 2,
+        "references": 2
+      },
+      "producer": "patch"
+    },
+    {
+      "asset_id": "soc-victim",
+      "origin": "HISTORICAL_MEASURED",
+      "all_counts": {
+        "soc_cases": 4,
+        "vulnerability_findings": 0,
+        "response_cases": 0,
+        "product_assessments": 0,
+        "references": 4
+      },
+      "measured_counts": {
+        "soc_cases": 4,
+        "vulnerability_findings": 0,
+        "response_cases": 0,
+        "product_assessments": 0,
+        "references": 4
+      },
+      "producer": "soc"
+    }
+  ],
+  "origin_notes": [
+    "All-origin overview contains three separately registered assets, with two historical-measured producers and one NOT_VERIFIED assessment producer; it does not prove a single combined target or live connection.",
+    "Debian inventory observations 105 and vulnerability findings 332 remain NOT_VERIFIED. Measured filtering admits zero Debian findings/references; the registered asset itself remains visible with FILTERED source status.",
+    "Both captured overviews equal their pre-UI V9 captures as JSON. Measured source totals remain SOC cases 4, patch response 1, product assessments 2."
+  ],
+  "patch_preservation": {
+    "all_current_structured_source_fields_equal_prior_after_review_source": true,
+    "context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "response_case_id": "GHSA-xvch-5gv4-984h",
+    "package": "minimist",
+    "recorded_active_version": "1.2.6",
+    "response_phase": "resolved",
+    "vulnerability_verdict": "unaffected",
+    "approval_status": "CONSUMED_RECORD_NOT_REUSABLE",
+    "product_rows": 2,
+    "unique_supplied_cve_identifiers": 1,
+    "product_verdicts": [
+      {
+        "product_sha256": "72a8f5824b722a534a44e45dbff1afaa2bc986ab5ef2da6e841f1d918da6ddc6",
+        "vulnerability_verdict": "fixed"
+      },
+      {
+        "product_sha256": "79ad91fb1e87b8dd5112ced26726a507d8c868ad3293aca4c519861e4adba22d",
+        "vulnerability_verdict": "affected"
+      }
+    ],
+    "current_source_report_is_exact_prior_reviewed_report_prefix": true,
+    "limit": "Historical recorded artifact versions and judgments only; no current deployment, operational approval or incident closure is established."
+  },
+  "historical_asset_preservation": {
+    "draft_sha256": "f9903ce2ebcda57b2aa8735add1e4d38d8817501b809cde34f37fc59e012a8e5",
+    "input_sha256": "914198ed0d8d4260a04c82334805b56367d7606b0e46a588bca59aff1051b4db",
+    "context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "canonical_draft_hash_recomputed_without_product_imports": true,
+    "pinned_envelope_bytes_sha256": "7a21874b55dbb508b168801f3676a9c0321c7a0520188efb2b74127a5366d573",
+    "native_raw_output_sha256": "b7685e7a3434f4fa96c120a096f5612c0a3e13c8277c5e02d8e2c58ae60dc4f6",
+    "original_native_request_matches_sealed_public_input_bytes": true,
+    "original_native_selected_response_fields_match_sealed_projection": true,
+    "review_id": "d17967af-4098-4bde-a953-e8521602817f",
+    "decision": "ACCEPT",
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "corrected_summary": null,
+    "review_record_matches_retained_journal_and_sealed_outcome": true,
+    "report_markdown_sha256": "652739ce03ca1f372a89c401eb211d160eba8c0d1ce0ca800505354ec8c7c073",
+    "report_text_matches_preserved_source_report_and_sealed_public_markdown": true,
+    "retained_model_input_reference_aliases": [
+      "A1",
+      "A2"
+    ],
+    "retained_model_input_asset": "patch-demo-web",
+    "not_a_new_model_or_runtime_identity_verification": true,
+    "new_launcher_restoration_receipt": {
+      "asset_id": "patch-demo-web",
+      "restored": true,
+      "generation_available": false,
+      "scope": "PINNED_HISTORICAL_NATIVE_DRAFT_NOT_CURRENT_RUNTIME_IDENTITY",
+      "draft_sha256": "f9903ce2ebcda57b2aa8735add1e4d38d8817501b809cde34f37fc59e012a8e5",
+      "input_sha256": "914198ed0d8d4260a04c82334805b56367d7606b0e46a588bca59aff1051b4db",
+      "context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab"
+    }
+  },
+  "historical_case_preservation": {
+    "new_launcher_restoration_receipt": {
+      "case_id": "web-sql-20261126-01",
+      "draft_sha256": "310dd046cfde906555b045b9ee551bb78c72b25ebd7ce0aa398603f1636198b5",
+      "input_sha256": "197edf48d5c71b2927ddb8e1448e3da2b14df0fcee8e96ed76505bee7f942e05",
+      "restored": true,
+      "generation_available": false,
+      "error": null
+    },
+    "selected_original_members": [
+      {
+        "path": "evidence/EV-AI-004/briefing-v4-and-review.json",
+        "sha256": "dc4fd7ff6ca5900fc4e7d8f6364b3a9dbeb7c3734411ca1a1fc8d284011a284d",
+        "bytes": 9622,
+        "result": "PASS"
+      },
+      {
+        "path": "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/briefing-reviews-after-browser-01.private.json",
+        "sha256": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c",
+        "bytes": 3546,
+        "result": "PASS"
+      }
+    ],
+    "restored_review_journal_equals_sealed_original_json": true,
+    "canonical_draft_hash_recomputed_without_product_imports": true,
+    "prior_accept_and_reject_review_records_retained": true,
+    "global_gates": "BLOCKED"
+  },
+  "soc_ai_availability": {
+    "captured_asset_id": "soc-victim",
+    "captured_ai_status": "unavailable",
+    "draft_is_null": true,
+    "captured_error": null,
+    "generation_available": false,
+    "interpretation": "UNAVAILABLE/UNKNOWN. An HTTP200 read with this envelope does not establish NO_DRAFT, zero pending drafts, or a completed AI status check.",
+    "initial_ui_mapping_issue": {
+      "result": "FAIL",
+      "basis": "Parent reported actual initial mapping as NO_DRAFT. Independently read captured envelope contradicts confirmed-empty semantics; the parent reports a conservative UNAVAILABLE correction. This audit does not replace the final browser verification."
+    },
+    "final_corrected_ui_render_independently_observed": false
+  },
+  "fixed_baseline_pins": [
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "expected_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "actual_sha256": "bebc54253818cb7116d48d5206113138b5973f7e7cf9d91c7c6fed3ea5d18ba8",
+      "bytes": 1593,
+      "result": "PASS"
+    },
+    {
+      "path": "docs/ai/reviewed-knowledge-2026-11-26.json",
+      "expected_sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "actual_sha256": "68473f79c40a558e258bd8309394a7e2c1e2c642db0c40320970a38c4cfce8e0",
+      "bytes": 3142,
+      "result": "PASS"
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "expected_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "actual_sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25",
+      "bytes": 54325,
+      "result": "PASS"
+    },
+    {
+      "path": "evidence/EV-INTEL-004/artifact-manifest.json",
+      "expected_sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709",
+      "actual_sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709",
+      "bytes": 17805,
+      "result": "PASS"
+    }
+  ],
+  "producer_byte_pins": [
+    {
+      "producer": "assessment",
+      "pin_kind": "pin",
+      "origin": "NOT_VERIFIED",
+      "bytes": 39972864,
+      "sha256": "216f6469c5624839df998f661fca458fd819226e7591baa5628912448028e2f5",
+      "result": "PASS"
+    },
+    {
+      "producer": "patch",
+      "pin_kind": "pin",
+      "origin": "HISTORICAL_MEASURED",
+      "bytes": 37437,
+      "sha256": "4b182f25984d46de75b04851263cb0529200b61ff2c47ea0e0977cac97705bb4",
+      "result": "PASS"
+    },
+    {
+      "producer": "patch",
+      "pin_kind": "vex_pin",
+      "origin": "HISTORICAL_MEASURED",
+      "bytes": 2186,
+      "sha256": "106e615fc6cecd30c3689d33c96de57264619035739a986f70f442563246b498",
+      "result": "PASS"
+    },
+    {
+      "producer": "soc",
+      "pin_kind": "evidence_projection",
+      "origin": "HISTORICAL_MEASURED",
+      "bytes": 2888,
+      "sha256": "8bd410aa6b5b5a8fed1a0a77e1c20926e93543a72bae8f85f79f2849b15a81f1",
+      "result": "PASS"
+    }
+  ],
+  "public_evidence_integrity": {
+    "manifest": "evidence/EV-INTEL-004/artifact-manifest.json",
+    "members_checked": 108,
+    "members_matching": 108,
+    "mismatches": [],
+    "self_hash_excluded_by_existing_manifest_contract": true
+  },
+  "observed_artifacts": {
+    "runtime/workspace-ui-2026-11-27/actual-overview-all-01.private.json": {
+      "bytes": 3127,
+      "sha256": "e0837a55eaa89101afa2ac00361ef2ced58792038bcb5f508a3ca1df32c4ce3c"
+    },
+    "runtime/workspace-ui-2026-11-27/actual-overview-measured-01.private.json": {
+      "bytes": 2886,
+      "sha256": "b1f97939ae7615fc46a37f7435305568c55c53d6b0f8c287726b9f9aab666767"
+    },
+    "runtime/workspace-ui-2026-11-27/actual-retained-asset-01.private.json": {
+      "bytes": 5178,
+      "sha256": "ee1d64394fd481fd4581a808c4c0faa3147d78696ab2add91f8094a81a7be294"
+    },
+    "runtime/workspace-ui-2026-11-27/preserved-asset-history-01.private.json": {
+      "bytes": 429,
+      "sha256": "55106ff33667ab0da944c04abcc930e27615b30d8fc819de6647ea9facb26e3e"
+    },
+    "runtime/workspace-ui-2026-11-27/preserved-case-history-01.private.json": {
+      "bytes": 287,
+      "sha256": "cc02f4d09924b5a07a44efc90a06d569be26a408a01b125b95a9b48aba6438c0"
+    },
+    "runtime/workspace-ui-2026-11-27/configured-source-preview-01.private.json": {
+      "bytes": 480,
+      "sha256": "90992ebad367e97c7c507bab2858ff7d7b92eae06bdba939e60845129f5e8e02"
+    },
+    "runtime/workspace-ui-2026-11-27/browser-actual-01/actual-soc-workbench-ai-read.private.json": {
+      "bytes": 5940,
+      "sha256": "9d16c47023b656b3bda3e2f9b51c3b6f4c48e94fc2689cc91a687c3c1dc1ea27"
+    },
+    "runtime/workspace-ui-2026-11-27/preimages-manifest.private.json": {
+      "bytes": 2592,
+      "sha256": "c7ef4403208647550692601b98e4c8fc39121c0e2e15970b27024f42f6d9e208"
+    },
+    "runtime/asset-ai-fix-2026-11-27/browser-actual-08/actual-after-review-source.private.json": {
+      "bytes": 17887,
+      "sha256": "5e3d521d2304b500ae4ed562cb838cf54ffd872650b41340e1e29bbe96113b2b"
+    },
+    "runtime/asset-ai-fix-2026-11-27/browser-actual-08/actual-after-review-envelope.private.json": {
+      "bytes": 10871,
+      "sha256": "7a21874b55dbb508b168801f3676a9c0321c7a0520188efb2b74127a5366d573"
+    },
+    "runtime/asset-ai-fix-2026-11-27/browser-actual-08/actual-after-review-report.private.json": {
+      "bytes": 15369,
+      "sha256": "b85e8dd7b69e31facc00221502a3e54f51e2cab84146e14a6095b2e58ccfbea5"
+    },
+    "runtime/asset-ai-fix-2026-11-27/browser-actual-08/after-review-get-manifest.private.json": {
+      "bytes": 1647,
+      "sha256": "1bc8d33597f9cb2d3091bf55c439216af43cd4d3d6ed96c3311d093fdcd845d5"
+    },
+    "runtime/asset-ai-fix-2026-11-27/preview-run-20261127-012003-af07f707/actual-overview-all-01.private.json": {
+      "bytes": 3129,
+      "sha256": "38e6888d870733ddc82d2eead90a78ee0b3a0fe8f1067ba47d27832da1b198a7"
+    },
+    "runtime/asset-ai-fix-2026-11-27/preview-run-20261127-012003-af07f707/actual-overview-measured-01.private.json": {
+      "bytes": 2888,
+      "sha256": "d733304241480071fdeefbf49aedb21302510e6311f88e724ba15789d82f4dcd"
+    },
+    "runtime/asset-ai-fix-2026-11-27/preview-run-20261127-012003-af07f707/actual-soc-victim-measured-01.private.json": {
+      "bytes": 6893,
+      "sha256": "5675d7d63500849fde30c88581e888be54a9f2f93a6d52aa0936f90fca7411a5"
+    },
+    "runtime/asset-ai-fix-2026-11-27/asset-registry-02.private.json": {
+      "bytes": 3405,
+      "sha256": "e4a7b75b013640a29d7071cf1515a8ae21bebee21ee6544c990d418f8cda5fa5"
+    },
+    "runtime/asset-ai-fix-2026-11-27/retained-asset-draft-pin-01.private.json": {
+      "bytes": 154,
+      "sha256": "388f5e26bbde1864976b4e581ff9253d64a65d84cda49145f32520ed57eb5c73"
+    },
+    "runtime/asset-ai-fix-2026-11-27/retained-asset-draft-01.private.json": {
+      "bytes": 10871,
+      "sha256": "7a21874b55dbb508b168801f3676a9c0321c7a0520188efb2b74127a5366d573"
+    },
+    "runtime/asset-ai-fix-2026-11-27/model-session-20261127-012008-bae0c1a6/native-request-001.private.json": {
+      "bytes": 8498,
+      "sha256": "f634f2bba4553fd68bd63bbf329183d3b7f9f893c53cff1c9ec4ea5a721dbc36"
+    },
+    "runtime/asset-ai-fix-2026-11-27/model-session-20261127-012008-bae0c1a6/native-response-001.private.json": {
+      "bytes": 17479,
+      "sha256": "a8cc926ebfab08a0d8d69f2c117795e712f00991622e71811c64714bc70ebe1a"
+    },
+    "runtime/asset-ai-fix-2026-11-27/semantic-review-v9-01.private.json": {
+      "bytes": 7045,
+      "sha256": "c99e93da4e219290f1c713414a5e20103cd9cd7b8e2b0f8e013205ba081aa50f"
+    },
+    "runtime/asset-ai-fix-2026-11-27/asset-reviews.json": {
+      "bytes": 2654,
+      "sha256": "f19d861ee546e39c096f750c7fa4f23e74c468b33e7c0c2df6ad2805a441e76b"
+    },
+    "runtime/asset-ai-fix-2026-11-27/retained-case-reviews.json": {
+      "bytes": 3546,
+      "sha256": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c"
+    },
+    "evidence/EV-INTEL-004/v9-review-report-outcome.json": {
+      "bytes": 5512,
+      "sha256": "b6018769918788fa4dd8b75d71025827750e30fc4851db9cbe2c4955e432b88b"
+    },
+    "evidence/EV-INTEL-004/v9-native-output.json": {
+      "bytes": 2354,
+      "sha256": "a2ae88cc0d4c1c1a8b0a3f7394263cd92ab4d08682430feb0d5465897cdcd3fe"
+    },
+    "evidence/EV-INTEL-004/artifact-manifest.json": {
+      "bytes": 17805,
+      "sha256": "db097d4779cc81af1d013392eada28aa955d83fcb722466f7db7cd75b21de709"
+    },
+    "runtime/asset-ai-fix-2026-11-27/soc-source-pin-01.private.json": {
+      "bytes": 182,
+      "sha256": "8e6d0660f4c68bc169767c7803693aa5c23827c97b17ea040847cf609060092b"
+    },
+    "evidence/EV-AI-004/artifact-manifest.json": {
+      "bytes": 45735,
+      "sha256": "5cb2dac56b438aac8f90ac04028002633dbf42021eb00df051ad5843d7bb935e"
+    },
+    "evidence/EV-AI-004/briefing-v4-and-review.json": {
+      "bytes": 9622,
+      "sha256": "dc4fd7ff6ca5900fc4e7d8f6364b3a9dbeb7c3734411ca1a1fc8d284011a284d"
+    },
+    "runtime/ai-investigation-briefing-2026-11-26/preview-run-20261126-141542-d90b4481/briefing-reviews-after-browser-01.private.json": {
+      "bytes": 3546,
+      "sha256": "9d22eec8d62254d2d96142ad7f8fd505e16e1ca50ec07858fcacc225c10eb47c"
+    }
+  },
+  "own_actions": {
+    "api_requests": 0,
+    "browser_actions": 0,
+    "model_or_native_requests": 0,
+    "test_or_lint_runs": 0,
+    "product_data_or_source_writes": 0,
+    "new_private_observation_files": 1
+  },
+  "limitations": [
+    "This is an offline independent reading/hash/equality audit of files captured by the trusted local launcher and browser owner. This reviewer made no new HTTP or process/listener probe.",
+    "The new launcher history receipts establish its successful pinned restoration at capture time; the complete old GET bodies/native records are preserved and independently compared here. Fresh served GET/report bytes and final corrected UI rendering belong to the separate browser audit.",
+    "No new model quality, fresh runtime ownership, current source freshness, VMware delivery, SOC E2E gate, operational approval or project release acceptance is claimed. Historical model_executed fields remain historical metadata.",
+    "The retained V9 draft uses disclosed source-fact/scope selection plus generated questions. Its old one-case content acceptance is not regraded or expanded into free-summary/general model reliability.",
+    "The initial test failure and parent-reported initial UI availability/contrast issues are not erased by these scoped preservation PASS results. All sealed EV-INTEL-004 members, including prior failure artifacts, remain byte-identical.",
+    "Only the explicitly checked model lock, reviewed knowledge, runtime gates and sealed evidence are claimed immutable against preimage pins; intentional UI bundle changes are outside that immutable-file claim."
+  ]
+}

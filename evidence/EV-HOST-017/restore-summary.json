@@ -1,0 +1,166 @@
+{
+  "evidence_id": "EV-HOST-017",
+  "result": "PASS",
+  "scope": "SIX_SELECTED_CONFIG_ARCHIVES_FILE_METADATA_AND_LITERAL_LINK_TMPFS_RESTORE_FIDELITY_ONLY",
+  "data_provenance": "RUNTIME",
+  "completed_at_utc": "2026-11-24T12:35:35.729652+00:00",
+  "private_source_report": {
+    "path": "runtime/ops-validation-2026-11-24/config-restore-20261124-02/result.json",
+    "bytes": 28228,
+    "sha256": "ed0f799d7cb3ae5cb47965da5f2d15dff46eb44898261e44f4925de6124204fb"
+  },
+  "guest_helper_sha256": "d277bf744ede7018c698e3e37771f88aa126b48f234e04d69e95135ac944be6f",
+  "host_helper_sha256": "df84395b313bbc09b08fe6c37cb32a0c042363e88ed67cfddf11bf0f606315da",
+  "plan_sha256": "ddc5cb209bfa6d109af0d39a4e4d8d326cb0f5d81c6266f0d8c9ea92f59341de",
+  "cases": [
+    {
+      "id": "critical-gateway",
+      "result": "PASS",
+      "archive_sha256": "f07ac2d20bae054de8cea6eabd7af4fad7245bf554b4adb394f7ae2f52adf0bd",
+      "archive_bytes": 133120,
+      "source_manifest_sha256": "65b9401a5fe7cc6d8e75bd7a0842bf79ee088e3964121b29047831dc60e2bb77",
+      "restored_member_records": 15,
+      "regular_files": 14,
+      "literal_symlinks": 1
+    },
+    {
+      "id": "critical-sensor",
+      "result": "PASS",
+      "archive_sha256": "986e0e01975216480b5a0527da797b7893e7a93dc50b4a6c3d59d1dbe321c81c",
+      "archive_bytes": 45506560,
+      "source_manifest_sha256": "50762ff12ce9cdcb94aad58e147b572a049cdf9db0b597de89558c439fe09f61",
+      "restored_member_records": 26,
+      "regular_files": 26,
+      "literal_symlinks": 0
+    },
+    {
+      "id": "critical-victim",
+      "result": "PASS",
+      "archive_sha256": "2d5413257a81dd6242c2f969a75e9f75c03bbec04e46ce685efa09b3a6dbcc15",
+      "archive_bytes": 40960,
+      "source_manifest_sha256": "612b44bb16b633cb79cce0aa2fe251140f8b646dfd11793b3004e54063702fe3",
+      "restored_member_records": 9,
+      "regular_files": 9,
+      "literal_symlinks": 0
+    },
+    {
+      "id": "critical-attacker",
+      "result": "PASS",
+      "archive_sha256": "c57eeb868da15fcee290229ec589e5a8ce1192cda26d4034657a466127fd3210",
+      "archive_bytes": 20480,
+      "source_manifest_sha256": "85e1bd94927fa5c8932a1528e0e35c5487f86a39c92a73f181dbf0db2e9d085c",
+      "restored_member_records": 5,
+      "regular_files": 4,
+      "literal_symlinks": 1
+    },
+    {
+      "id": "network-gateway",
+      "result": "PASS",
+      "archive_sha256": "a42ccee86f5a952bc54881fe56d1ec7d2b0238667a1e2b810f031d1c2fb3d213",
+      "archive_bytes": 61440,
+      "source_manifest_sha256": "35d0f240929adcc690846414992cc2891ffd277c4b062c970dfc2d24d85f4a76",
+      "restored_member_records": 24,
+      "regular_files": 20,
+      "literal_symlinks": 4
+    },
+    {
+      "id": "network-sensor",
+      "result": "PASS",
+      "archive_sha256": "c2ef705e5a0b889295a040e1277691b253f9ac3b453ddf154f1bef377f11352c",
+      "archive_bytes": 143360,
+      "source_manifest_sha256": "be78edad11b050e534b15914eabd98a1ff8ec0e3b6c8c05d3a6949b8b0aef784",
+      "restored_member_records": 32,
+      "regular_files": 27,
+      "literal_symlinks": 5
+    }
+  ],
+  "restored_member_records": 111,
+  "regular_files_verified": 100,
+  "literal_symlinks_verified": 11,
+  "verified_fields": [
+    "file_SHA256",
+    "numeric_uid",
+    "numeric_gid",
+    "mode",
+    "mtime_ns",
+    "literal_symlink_target"
+  ],
+  "all_regular_writes_before_any_symlink": true,
+  "symlink_targets_followed": 0,
+  "isolation": {
+    "image_id": "sha256:8665c9807a5765253c79e4b072a1b7462c997bd69be949118a8d82ce44dd33e9",
+    "network": "none",
+    "ports": {},
+    "readonly_root": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add_observed": [
+      "CAP_CHOWN"
+    ],
+    "pids_limit": 32,
+    "docker_memory_bytes": 134217728,
+    "docker_memory_swap_total_bytes": 134217728,
+    "kernel_memory_max_bytes": 134217728,
+    "kernel_swap_max_bytes": 0,
+    "tmpfs_bytes": 100663296,
+    "kernel_memory_peak_bytes": 58920960,
+    "kernel_memory_events": {
+      "low": "0",
+      "high": "0",
+      "max": "0",
+      "oom": "0",
+      "oom_kill": "0",
+      "oom_group_kill": "0"
+    },
+    "only_writable_bind": "NEW_PRIVATE_CONTROL_DIRECTORY_NO_ORIGINAL_VOLUME",
+    "actual_identity_admission": "TWO_READ_STABLE64CID_PLUS_FULL_ACTUAL_CONTRACT"
+  },
+  "all_inputs_unchanged": true,
+  "owned_container_removed": true,
+  "first_failed_attempt": {
+    "result": "BLOCKED",
+    "private_report": {
+      "path": "runtime/ops-validation-2026-11-24/config-restore-20261124-01/result.json",
+      "bytes": 3658,
+      "sha256": "2b9d583f06889a42d96a48c76f8f89f1765340d19939bbe09392604ddc91d323"
+    },
+    "error": "Full owned container ID required",
+    "observed_cid_bytes": 0,
+    "observed_clone_status": "created",
+    "running": false,
+    "host_go_issued": false,
+    "cleanup_result": {
+      "path": "runtime/ops-validation-2026-11-24/config-restore-01-created-cleanup-result-01.json",
+      "bytes": 769,
+      "sha256": "69e5665a3deda1f95ca0e628d9c4ff97aefce77e8774e3379e0552155cd10f99"
+    },
+    "force_or_volume_deletion_flags": false,
+    "failed_host_files_preserved": true
+  },
+  "local_tests": {
+    "data_provenance": "LOCAL_FIXTURE_NOT_A_LINUX_RESTORE",
+    "tar_boundary_cases": 13,
+    "CID_entry_ownership_cases": 32,
+    "references": [
+      {
+        "path": "runtime/ops-validation-2026-11-24/config-restore-local-fixtures-01/result.json",
+        "bytes": 4349,
+        "sha256": "d2ff757f8842cffcd646695c8c5cd40a8e3e5aba6fc25c8330b7346090e20116"
+      },
+      {
+        "path": "runtime/ops-validation-2026-11-24/config-restore-entry-protocol-tests-01.json",
+        "bytes": 2870,
+        "sha256": "106b0460352b3839b407e744ac9776a6d7162f2d40c536703644a63914fd2512"
+      }
+    ]
+  },
+  "limitations": [
+    "Parent directory metadata is not stored in these source archives and was not restored; only new UID0/mode0700 staging parents exist.",
+    "Literal links were never followed; their behavior in an actual restored OS was not tested.",
+    "No whole guest, OS, VM disk, boot, running service, full Wazuh Manager queue/full SIEM, RTO/RPO or lossless event continuity restore is proven.",
+    "I and C are on the same physical Disk0; not independent disk-failure disaster recovery.",
+    "Pinned Manager image is only an isolated Linux metadata environment; no Manager application or original service was started by this test."
+  ],
+  "global_gates": "BLOCKED"
+}

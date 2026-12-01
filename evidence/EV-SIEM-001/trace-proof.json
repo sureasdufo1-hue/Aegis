@@ -1,0 +1,204 @@
+{
+  "result": "PASS",
+  "scope": "SAME_THREE_FRESH_MANAGER_ALERTS_INDEXER_AND_ACTUAL_DASHBOARD_DOCUMENTS_ONLY",
+  "data_provenance": "RUNTIME",
+  "global_gates": "BLOCKED",
+  "manager_report_sha256": "15a271df13cf8ca70c129c485840e37479a0c2186f867a03bb6cd678da167bbd",
+  "source_sha256": "89121271cdd743c96ce3cc8f9589ae4aed878b1518784fa9805cbceb83620842",
+  "queries": [
+    {
+      "label": "fresh-fieldcaps",
+      "host": "localhost",
+      "port": 9200,
+      "method": "GET",
+      "path": "/wazuh-alerts-*/_field_caps?fields=id,agent.id,rule.id,data.alert.signature_id,data.flow_id,timestamp,full_log",
+      "client_certificate": false,
+      "peer_certificate_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+      "status": 200,
+      "response_bytes": 1347
+    },
+    {
+      "label": "indexer-search-1",
+      "host": "localhost",
+      "port": 9200,
+      "method": "POST",
+      "path": "/wazuh-alerts-*/_search",
+      "client_certificate": false,
+      "peer_certificate_der_sha256": "b6020ae835591d72e972106c103fd091156aad5789cb4003f70a057d4d6eb3f2",
+      "status": 200,
+      "response_bytes": 4357
+    },
+    {
+      "label": "dashboard-search-1",
+      "host": "10.77.10.10",
+      "port": 443,
+      "method": "POST",
+      "path": "/api/console/proxy?path=wazuh-alerts-%2A%2F_search&method=POST",
+      "client_certificate": false,
+      "peer_certificate_der_sha256": "76dbbbcacc7535d4f887c3b90778ae1ae1fed5485d2556ce14f97c240373bea3",
+      "status": 200,
+      "response_bytes": 4349
+    }
+  ],
+  "ingestion_replay_patch_or_configuration_changes": 0,
+  "credentials_jwt_or_sessions_persisted": false,
+  "observed_field_types": {
+    "id": "keyword",
+    "agent.id": "keyword",
+    "rule.id": "keyword",
+    "data.alert.signature_id": "keyword",
+    "data.flow_id": "keyword",
+    "timestamp": "date",
+    "full_log": "text"
+  },
+  "exact_query": {
+    "size": 4,
+    "track_total_hits": true,
+    "_source": [
+      "id",
+      "agent.id",
+      "agent.name",
+      "rule.id",
+      "rule.level",
+      "timestamp",
+      "full_log",
+      "data.alert.signature_id",
+      "data.flow_id"
+    ],
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "terms": {
+              "id": [
+                "1795510751.1195917",
+                "1795510751.1198133",
+                "1795510753.1200351"
+              ]
+            }
+          },
+          {
+            "term": {
+              "agent.id": "001"
+            }
+          },
+          {
+            "term": {
+              "rule.id": "100120"
+            }
+          },
+          {
+            "term": {
+              "data.alert.signature_id": "9039001"
+            }
+          },
+          {
+            "range": {
+              "timestamp": {
+                "gte": 1795510750094,
+                "lte": 1795510754093,
+                "format": "epoch_millis"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "matched_document_count": 3,
+  "manager_alert_ids": [
+    "1795510751.1195917",
+    "1795510751.1198133",
+    "1795510753.1200351"
+  ],
+  "selected_documents": [
+    {
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "1krHDKIBhpH2XjaZ4y3I",
+      "_source": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9039001"
+          },
+          "flow_id": "1662139566789978.000000"
+        },
+        "rule": {
+          "level": 3,
+          "id": "100120"
+        },
+        "id": "1795510753.1200351",
+        "full_log": "{\"timestamp\":\"2026-11-24T08:59:11.585332+0000\",\"flow_id\":1662139566789978,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"proto\":\"ICMP\",\"ip_v\":4,\"icmp_type\":8,\"icmp_code\":0,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:jqOZkaSGLwEMOUMQgesVUcybB3E=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9039001,\"rev\":1,\"signature\":\"SOC-LAB: Benign ICMP EVE Pipeline Validation Marker\",\"category\":\"Misc activity\",\"severity\":3,\"metadata\":{\"severity\":[\"Info\"],\"stage\":[\"Lab_Validation\"],\"traffic_type\":[\"Benign\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":4,\"pkts_toclient\":3,\"bytes_toserver\":416,\"bytes_toclient\":310,\"start\":\"2026-11-24T08:54:13.255925+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\"},\"packet\":\"AAwpkvplAAwpH99aCABFAABcyTBAAD8BK68KTRQUCk0eFAgAP9nAsgAD31EFawAAAAAFmwgAAAAAAFNPQy1MQUItRVZFLVRFU1RTT0MtTEFCLUVWRS1URVNUU09DLUxBQi1FVkUtVEVTVA==\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T08:59:13.093+0000"
+      },
+      "full_log_utf8_sha256": "037e6afdcb0c3f8f49bddf87d2335341b6b9f3d46ae18eb362c68429c6d47fc2",
+      "packet_sha256": "24ad359260beac236be96f1dae6a51f9da26224ab4aaed9bcbef32ff3745f96b",
+      "flow_id": 1662139566789978,
+      "indexed_flow_id_observed": "1662139566789978.000000",
+      "flow_id_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT"
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "1ErHDKIBhpH2XjaZ1C0n",
+      "_source": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9039001"
+          },
+          "flow_id": "1662139566789978.000000"
+        },
+        "rule": {
+          "level": 3,
+          "id": "100120"
+        },
+        "id": "1795510751.1195917",
+        "full_log": "{\"timestamp\":\"2026-11-24T08:59:09.582545+0000\",\"flow_id\":1662139566789978,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"proto\":\"ICMP\",\"ip_v\":4,\"icmp_type\":8,\"icmp_code\":0,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:jqOZkaSGLwEMOUMQgesVUcybB3E=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9039001,\"rev\":1,\"signature\":\"SOC-LAB: Benign ICMP EVE Pipeline Validation Marker\",\"category\":\"Misc activity\",\"severity\":3,\"metadata\":{\"severity\":[\"Info\"],\"stage\":[\"Lab_Validation\"],\"traffic_type\":[\"Benign\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":2,\"pkts_toclient\":1,\"bytes_toserver\":204,\"bytes_toclient\":98,\"start\":\"2026-11-24T08:54:13.255925+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\"},\"packet\":\"AAwpkvplAAwpH99aCABFAABcx1dAAD8BLYgKTRQUCk0eFAgA4OjAsgAB3VEFawAAAABmjQgAAAAAAFNPQy1MQUItRVZFLVRFU1RTT0MtTEFCLUVWRS1URVNUU09DLUxBQi1FVkUtVEVTVA==\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T08:59:11.094+0000"
+      },
+      "full_log_utf8_sha256": "3c41f17e97b940be3cbdac4b63ccfd1b1544a01e16f6205ac23423dc3e4ac5ce",
+      "packet_sha256": "764b9d2c7e81d9d9eeb66030f91f4ebb4cd3fa0de2ecb1dbae4e69850706e777",
+      "flow_id": 1662139566789978,
+      "indexed_flow_id_observed": "1662139566789978.000000",
+      "flow_id_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT"
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.11.24",
+      "_id": "1UrHDKIBhpH2XjaZ2C0O",
+      "_source": {
+        "agent": {
+          "name": "soc-sensor",
+          "id": "001"
+        },
+        "data": {
+          "alert": {
+            "signature_id": "9039001"
+          },
+          "flow_id": "1662139566789978.000000"
+        },
+        "rule": {
+          "level": 3,
+          "id": "100120"
+        },
+        "id": "1795510751.1198133",
+        "full_log": "{\"timestamp\":\"2026-11-24T08:59:10.584073+0000\",\"flow_id\":1662139566789978,\"in_iface\":\"ens38\",\"event_type\":\"alert\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\",\"proto\":\"ICMP\",\"ip_v\":4,\"icmp_type\":8,\"icmp_code\":0,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:jqOZkaSGLwEMOUMQgesVUcybB3E=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9039001,\"rev\":1,\"signature\":\"SOC-LAB: Benign ICMP EVE Pipeline Validation Marker\",\"category\":\"Misc activity\",\"severity\":3,\"metadata\":{\"severity\":[\"Info\"],\"stage\":[\"Lab_Validation\"],\"traffic_type\":[\"Benign\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":3,\"pkts_toclient\":2,\"bytes_toserver\":310,\"bytes_toclient\":204,\"start\":\"2026-11-24T08:54:13.255925+0000\",\"src_ip\":\"10.77.20.20\",\"dest_ip\":\"10.77.30.20\"},\"packet\":\"AAwpkvplAAwpH99aCABFAABcyEFAAD8BLJ4KTRQUCk0eFAgAh+DAsgAC3lEFawAAAAC+lAgAAAAAAFNPQy1MQUItRVZFLVRFU1RTT0MtTEFCLUVWRS1URVNUU09DLUxBQi1FVkUtVEVTVA==\",\"packet_info\":{\"linktype\":1,\"linktype_name\":\"EN10MB\"}}",
+        "timestamp": "2026-11-24T08:59:11.136+0000"
+      },
+      "full_log_utf8_sha256": "b2bbee433dd5d8cb0241ad9391be17897686f59e35e20e513930fe1b28aeb7f1",
+      "packet_sha256": "755d3ad55425d9135a8c71c1397b38c7a16e0cf99437aed5fb34cf6bb7a5ecfe",
+      "flow_id": 1662139566789978,
+      "indexed_flow_id_observed": "1662139566789978.000000",
+      "flow_id_comparison": "EXACT_INTEGRAL_DECIMAL_NO_FLOAT"
+    }
+  ],
+  "indexer_dashboard_exact_documents_equal": true,
+  "full_ca_hostname_and_nondefault_password_verified": true,
+  "limitation": "Bounded three harmless live ICMP marker events only; this does not pass investigation, tuning, all scenarios or E2E/release gates",
+  "observed_at_utc": "2026-11-24T09:05:13.381665+00:00"
+}

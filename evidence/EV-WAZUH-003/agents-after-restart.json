@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "scope": "POST_OWNED_RESTART_EXACT_TWO_AGENT_ACTIVE_VERSION_AND_ADDRESS_ONLY",
+  "data_provenance": "RUNTIME",
+  "agents": [
+    {
+      "id": "001",
+      "ip": "10.77.10.20",
+      "name": "soc-sensor",
+      "version": "Wazuh v4.14.7",
+      "status": "active"
+    },
+    {
+      "id": "002",
+      "ip": "10.77.30.20",
+      "name": "soc-victim",
+      "version": "Wazuh v4.14.7",
+      "status": "active"
+    }
+  ],
+  "queries": [
+    {
+      "label": "memory-only-auth",
+      "status": 200,
+      "ca_hostname_and_pinned_leaf_verified": true,
+      "client_certificate": false
+    },
+    {
+      "label": "selected-agents",
+      "status": 200,
+      "ca_hostname_and_pinned_leaf_verified": true,
+      "client_certificate": false
+    }
+  ],
+  "credentials_jwt_or_sessions_persisted": false,
+  "global_gates": "BLOCKED",
+  "observed_at_utc": "2026-11-24T10:57:19.923678+00:00"
+}

@@ -1,0 +1,179 @@
+{
+  "evidence_id": "EV-REPO-004",
+  "scope": "Full repository source regression; not live SOC acceptance",
+  "observed_at": "2026-11-23T23:26:23.931557+09:00",
+  "result": "PASS",
+  "command": ".venv/Scripts/python.exe -B -m pytest tests -q --basetemp=./runtime/wp04-core-validation-2026-11-23/pytest-full-verified",
+  "passed": 497,
+  "skipped": 1,
+  "failed": 0,
+  "warnings": 1,
+  "seconds": 113.93,
+  "stdout": {
+    "path": "runtime/wp04-core-validation-2026-11-23/full-regression-verified.txt",
+    "sha256": "a4ffca572bde54d376ef3d6081a4c3489c1cc650456c7bd09dd8d060d669abd7",
+    "local_only": true
+  },
+  "initial_full_run": {
+    "path": "runtime/wp04-core-validation-2026-11-23/full-regression-final.txt",
+    "sha256": "e4702af1b54d97165f3e182ad9cd1650f4e81c3e803b8f01329f11021b2fa5e5",
+    "failed": 3,
+    "passed": 494,
+    "skipped": 1,
+    "cause": "The custom basetemp was inside runtime, invalidating three tests that assumed tmp_path was outside runtime. Those tests now explicitly select and validate an outside-runtime temporary directory before invoking the refusal guard. Production confinement guards were unchanged."
+  },
+  "boundary_recheck": {
+    "path": "runtime/wp04-core-validation-2026-11-23/boundary-regression-final.txt",
+    "sha256": "ef8bfb8460d0b1984ed047b50c7fd6d2262245455efa385351db928a9b97847e",
+    "passed": 3
+  },
+  "sources": [
+    {
+      "path": "scripts/verify_master_release_gate.py",
+      "sha256": "51cc3e32edc3a3e2addcc776427d1ce7f22ce7e41c6db5fc5028299e8da0319b",
+      "local_only": false
+    },
+    {
+      "path": "dashboard/pcap_carver.py",
+      "sha256": "c2c5ec18a6b954736562eda84eeb7fde1d3619c1179bce92166342e3d507eaee",
+      "local_only": false
+    },
+    {
+      "path": "scripts/validate_rules.py",
+      "sha256": "9612f806acdc0f572e4337defc7f11982a0e89aa87385b737057fb038fab871e",
+      "local_only": false
+    },
+    {
+      "path": "infrastructure/hyper-v/Test-SocHyperVPrerequisites.ps1",
+      "sha256": "35841be61b58830d49f936fcb72275b3ab95384f140c1a3317a6d3c38ed9ffc6",
+      "local_only": false
+    },
+    {
+      "path": "infrastructure/hyper-v/Test-SocHyperVTopology.ps1",
+      "sha256": "84d7e94ec23477aeffa04880b6268deac81d3b61939e8c29fa3429ca47c3d2f1",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_release_pcap_validation.py",
+      "sha256": "2bfd7de4a193e861987940c7716d687bd5d47531eab10a4d89fa259ad0539244",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_pcap_integrity_regression.py",
+      "sha256": "4fb6ce88085a2707f0b5cb68a7782c825f4f7c47ab3c465b4468a71abd46a885",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_rule_sid_validation.py",
+      "sha256": "470f9caafb7268559fdb91b97827e9102eedd1c603c048bc7b032fa8f4b3f8aa",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_hyperv_prerequisite_reporting.py",
+      "sha256": "6a2fd9540eda6be5f520adb15c704617484030d7e0d4c70ad45fb02541bfe0ed",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_hyperv_topology_reporting.py",
+      "sha256": "a00842b8c2ff70f553bd8acec4ebc9d77ace73a0a7d9264c1a287c3d09af60a2",
+      "local_only": false
+    },
+    {
+      "path": "docs/05-testing/EVIDENCE_VALIDATION_CONTRACT.md",
+      "sha256": "8050a7b0e7529d8f8181764653cf66ccae05931424639ec1f81b19c8c4acaddf",
+      "local_only": false
+    },
+    {
+      "path": "evidence/EV-REPO-003/metadata.md",
+      "sha256": "6d9ed7d7390d15f5c245297a9988a3591cc5c7909423f4e0d939ddef8bc1c1bf",
+      "local_only": false
+    },
+    {
+      "path": "scripts/build_docs_landing.py",
+      "sha256": "b943e87cc90c7c0a6f1c1b854f3a0128fbe1b57ac208c61ccc32d3dad9e2b442",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/builder.py",
+      "sha256": "b3cc56fb01476276b2165a88b569d0b501ad705ad73512fc3a64b97c3b92f484",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/data_appendices.py",
+      "sha256": "7b1931cc027ef17d0496b8f028966fe2b902d6b92f0978585f505d0881dda98c",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/data_questions.py",
+      "sha256": "a0319a0d5424d8884b58cda7f05b0282fad726833b0ceaba050ec620847f45b5",
+      "local_only": false
+    },
+    {
+      "path": "scripts/final_portfolio/report_status.py",
+      "sha256": "02219f80279307fbee90429589ff9ed6e469f55d75bd4944b9efb48a9c68eefc",
+      "local_only": false
+    },
+    {
+      "path": "scripts/generate_final_master_portfolio_docx.py",
+      "sha256": "e2d13163e3ae28372d09d8a5ae96da6db8d40d90dc6dbab613878ebfa51da774",
+      "local_only": false
+    },
+    {
+      "path": "scripts/generate_all_report_evidence_images.py",
+      "sha256": "32bd22fa8a89572cfe2f3c0a22dec5f14eae14235695c5afc20a397659989c43",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_docs_runtime_claims.py",
+      "sha256": "8a24ecd038c9210f21de9115de877dbe6ad73844d63ba6ec35355cbdd32215f4",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_final_portfolio_reporting.py",
+      "sha256": "26f0faefa41c23feddae4286f04ed4ca884e1f98332e7e3115c23256483fc484",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_synthetic_illustration_provenance.py",
+      "sha256": "df1fd9afccba7782a5c808d6ec8a5c1099f3d7dc30a129b99f416d724fd5f814",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_github_pages.py",
+      "sha256": "73ea65d175b5aece400c689012e7a92f483f974efdb3bc894d2134ee3856232f",
+      "local_only": false
+    },
+    {
+      "path": "evidence/EV-REPO-004/metadata.md",
+      "sha256": "5889103efe04118c40acd48ee626c411b88914e80421d03b1c86df178b4675fa",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_hyperv_preservation_collector.py",
+      "sha256": "f3f27597684f56ced9259e42a03fa4094feb3bf2a3536ee0dae3b3017f7d0a44",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_hyperv_readonly_collector.py",
+      "sha256": "6f189b5839bbdedb4ef486fb7d748aaf2bb3219b594b0f322efda95b8d841da7",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_hyperv_saved_state_backup.py",
+      "sha256": "ce61807b85a23676baaa7d58e94f11805da532ca148f857d6ed70becdf70c859",
+      "local_only": false
+    }
+  ],
+  "runtime_SOC_gates": "BLOCKED / NOT VERIFIED",
+  "limits": [
+    "Tests are not same-flow tcpdump/PCAP/IDS/SIEM proof",
+    "One test was skipped; no claim that every runtime integration executed",
+    "No site/Word/image rendering or publishing",
+    "Pending sensor SSH or captured PCAP/EVE path is required for actual Lab evidence collection"
+  ],
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  }
+}

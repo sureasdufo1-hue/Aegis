@@ -1,0 +1,55 @@
+{
+  "scope": "FIXTURE_IMPLEMENTATION_TESTS_NOT_LAB_DETECTION_OR_NATIVE_MODEL",
+  "initial": {
+    "artifact": {
+      "path": "runtime/safe-defaults-2026-11-27/implementation-checks-01.xml",
+      "bytes": 33696,
+      "sha256": "902590a45795bcf47cd98a3ffd1674f52f9fa571a431ba6f80406ff9a7d861c7"
+    },
+    "tests": 232,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 231
+  },
+  "final": {
+    "artifact": {
+      "path": "runtime/safe-defaults-2026-11-27/implementation-checks-02.xml",
+      "bytes": 32443,
+      "sha256": "8cda1a6479d73b2c6d5503bdfb8ed0df605c45924a401d5a27e5fce95035a150"
+    },
+    "tests": 232,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 232
+  },
+  "initial_failure": "tool description wording contained forbidden verified IOC phrase",
+  "new_module_lint": {
+    "result": "PASS",
+    "output": {
+      "path": "runtime/safe-defaults-2026-11-27/lint-02.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    }
+  },
+  "compile": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "existing_lint_delta": [
+    {
+      "path": "dashboard/app.py",
+      "preexisting_count": 23,
+      "current_count": 19,
+      "new_diagnostics": []
+    },
+    {
+      "path": "analyzer/main.py",
+      "preexisting_count": 2,
+      "current_count": 2,
+      "new_diagnostics": []
+    }
+  ]
+}

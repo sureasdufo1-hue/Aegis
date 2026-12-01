@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "scope": "BOUNDED_SYNTHETIC_OFFLINE_BOUNDARY_FIXTURE_PREPARATION_ONLY",
+  "generated_at_utc": "2026-11-25T03:26:26.824811+00:00",
+  "generator": {
+    "path": "runtime/snort-general-web-2026-11-25/build-boundary-corpus-02.py",
+    "sha256": "3e256661321f9cbbfde55aeaaaf51b92ab2d2c4425ac51b07384f55a132510a9"
+  },
+  "data_provenance": "SYNTHETIC",
+  "real_capture": false,
+  "packets_sent": 0,
+  "network_calls": 0,
+  "http_response_fabricated": true,
+  "source_clock": {
+    "fixed_epoch": 1600010000,
+    "year": 2020,
+    "meaning": "Deterministic fabricated packet time; distinct from generator/native execution time"
+  },
+  "source_templates": [
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c01.synthetic.pcap",
+      "bytes": 963,
+      "sha256": "89aed49ed2437af0c3875a4f014ab5d5b5d64d499b3980af7cc336b8f093f7f5",
+      "data_provenance": "SYNTHETIC"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c03.synthetic.pcap",
+      "bytes": 970,
+      "sha256": "d1a9a7ca746baaa60e560d4b6e17c856f6988dee9d83612cb443454bd34ae262",
+      "data_provenance": "SYNTHETIC"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c05.synthetic.pcap",
+      "bytes": 968,
+      "sha256": "3bdce7632466a3fb38d187185f7d907b656a4a25230886781446b1552ee3326f",
+      "data_provenance": "SYNTHETIC"
+    },
+    {
+      "path": "runtime/web-auth-validation-2026-11-25/synthetic-web-catalogue-corpus-01/c09.synthetic.pcap",
+      "bytes": 1010,
+      "sha256": "7ca7c2ac2ce7347c8b2879df0864509f849296596b957f8d9a6d21880320ec0c",
+      "data_provenance": "SYNTHETIC"
+    }
+  ],
+  "original_templates_preserved": true,
+  "case_count": 8,
+  "combined_pcap": "combined.synthetic.pcap",
+  "combined_bytes": 8546,
+  "combined_records": 88,
+  "combined_sha256": "c3a1ee02af22ec4e1a4a7e48718431231ed572a4322b9cd2c81c82a01f0d57b2",
+  "limits": {
+    "combined_bytes_max": 30720,
+    "combined_frames_max": 120
+  },
+  "candidate_rule_binding": "ROOT_FREEZE_REQUIRED: exact candidate rule SHA256 and SID/rev before native execution",
+  "expectation_policy": "Pre-native intended selected SID/flow counts. Preserve every mismatch as FAIL; never revise counts to fit observations.",
+  "native_detection_results": "NOT VERIFIED",
+  "global_gate_acceptance": "BLOCKED",
+  "cases": [
+    {
+      "case_id": "split_sql",
+      "template_case": "c03",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "URI UNION token crosses TCP segments as UNI|ON; one reassembled request",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43201,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 12,
+      "request_payload_bytes": 112,
+      "request_payload_sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb",
+      "request_line": "HEAD /?case=c03&q=UNION+SELECT+1 HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_segment_frames": [
+        4,
+        6
+      ],
+      "request_segment_lengths": [
+        21,
+        91
+      ],
+      "split_at_request_offset": 21,
+      "retransmission": null,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_nonzero_selected_sid_tuples": [
+        {
+          "sid": 9100010,
+          "rev": "ROOT_FREEZE_REQUIRED",
+          "count": 1,
+          "source": "10.77.20.20",
+          "destination": "10.77.30.20",
+          "source_port": 43201,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010000,
+      "path": "split_sql.synthetic.pcap",
+      "bytes": 1116,
+      "sha256": "8141d6984b901eb0d7f3355be335c8dcfb2d1c27a4175ae0619fc9e507195c7f",
+      "combined_frame_first": 1,
+      "combined_frame_last": 12
+    },
+    {
+      "case_id": "retrans_sql",
+      "template_case": "c03",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "Exact request-frame duplicate at the same SEQ must not create a second selected alert",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43202,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 12,
+      "request_payload_bytes": 112,
+      "request_payload_sha256": "8190136a6d8924fc00a81d1ac6404ed43beb29ad63c714f81cfed9897d269dcb",
+      "request_line": "HEAD /?case=c03&q=UNION+SELECT+1 HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_segment_frames": [
+        4
+      ],
+      "request_segment_lengths": [
+        112
+      ],
+      "split_at_request_offset": null,
+      "retransmission": {
+        "original_frame": 4,
+        "duplicate_frame": 6,
+        "ethernet_bytes_identical": true,
+        "same_tcp_sequence_and_payload": true
+      },
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_nonzero_selected_sid_tuples": [
+        {
+          "sid": 9100010,
+          "rev": "ROOT_FREEZE_REQUIRED",
+          "count": 1,
+          "source": "10.77.20.20",
+          "destination": "10.77.30.20",
+          "source_port": 43202,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010040,
+      "path": "retrans_sql.synthetic.pcap",
+      "bytes": 1228,
+      "sha256": "4344769f13150b7390d1aed331a1fcfbe3635d1f0fbf0b295660a74dbe1d07c7",
+      "combined_frame_first": 13,
+      "combined_frame_last": 24
+    },
+    {
+      "case_id": "split_xss",
+      "template_case": "c05",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "Encoded URI script marker crosses TCP segments as %3Csc|ript",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43203,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 12,
+      "request_payload_bytes": 110,
+      "request_payload_sha256": "2075d0e0f16685f05c5d1ec943ab1df7ea018edd6d6004666e2768df48457348",
+      "request_line": "HEAD /?case=c05&q=%3Cscript%3E HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_segment_frames": [
+        4,
+        6
+      ],
+      "request_segment_lengths": [
+        23,
+        87
+      ],
+      "split_at_request_offset": 23,
+      "retransmission": null,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_nonzero_selected_sid_tuples": [
+        {
+          "sid": 9100011,
+          "rev": "ROOT_FREEZE_REQUIRED",
+          "count": 1,
+          "source": "10.77.20.20",
+          "destination": "10.77.30.20",
+          "source_port": 43203,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010080,
+      "path": "split_xss.synthetic.pcap",
+      "bytes": 1114,
+      "sha256": "ed4ad5cb5a49c3ab1729ab888256936d08515d3f6367c4b18ea78a53fcd6ea14",
+      "combined_frame_first": 25,
+      "combined_frame_last": 36
+    },
+    {
+      "case_id": "body_only_sql",
+      "template_case": "c01",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "POST body has SQL marker; benign URI must not match URI-only SQL signature",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43204,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 10,
+      "request_payload_bytes": 165,
+      "request_payload_sha256": "a527b65db7674c6b2f1925dafdf9fb1d9fdf43c728eed7dd3786135bdcd01f7b",
+      "request_line": "POST /?case=c01&q=welcome HTTP/1.1",
+      "request_body_bytes": 14,
+      "request_body_sha256": "bc87236b7b8a5219f35890ae208120c28e07bf5d2168a9b8d942052b4bec0cfa",
+      "request_segment_frames": [
+        4
+      ],
+      "request_segment_lengths": [
+        165
+      ],
+      "split_at_request_offset": null,
+      "retransmission": null,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_nonzero_selected_sid_tuples": [],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010120,
+      "path": "body_only_sql.synthetic.pcap",
+      "bytes": 1023,
+      "sha256": "bfb057f1e27558becdcb1b1919980b3955855f8516b630e8c7ba7020370ea4a4",
+      "combined_frame_first": 37,
+      "combined_frame_last": 46
+    },
+    {
+      "case_id": "header_only_sql",
+      "template_case": "c01",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "Header SQL marker with benign URI must not match URI-only SQL signature",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43205,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 10,
+      "request_payload_bytes": 133,
+      "request_payload_sha256": "cf89a6922036bff0a733d6ad331c5575673752acb2de5e7b7e6c56ac67ac4747",
+      "request_line": "HEAD /?case=c01&q=welcome HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_segment_frames": [
+        4
+      ],
+      "request_segment_lengths": [
+        133
+      ],
+      "split_at_request_offset": null,
+      "retransmission": null,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_nonzero_selected_sid_tuples": [],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010160,
+      "path": "header_only_sql.synthetic.pcap",
+      "bytes": 991,
+      "sha256": "9adbcfb6d5b96dda21211b732453234fefe811bb73c8a0f68c8b9bcfc9f46ad1",
+      "combined_frame_first": 47,
+      "combined_frame_last": 56
+    },
+    {
+      "case_id": "normal_retrans",
+      "template_case": "c01",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "Normal request with exact same-SEQ request-frame retransmission",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43206,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 12,
+      "request_payload_bytes": 105,
+      "request_payload_sha256": "405790dcf9cdcce102f732ef6c69737a64b6f03c8b956c37fe5c6883238094b7",
+      "request_line": "HEAD /?case=c01&q=welcome HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_segment_frames": [
+        4
+      ],
+      "request_segment_lengths": [
+        105
+      ],
+      "split_at_request_offset": null,
+      "retransmission": {
+        "original_frame": 4,
+        "duplicate_frame": 6,
+        "ethernet_bytes_identical": true,
+        "same_tcp_sequence_and_payload": true
+      },
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_nonzero_selected_sid_tuples": [],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010200,
+      "path": "normal_retrans.synthetic.pcap",
+      "bytes": 1214,
+      "sha256": "bd6c39669fa2dea7b67d2a3a38e8d29efd152fd78c6f30eb4da0d67d303f6e16",
+      "combined_frame_first": 57,
+      "combined_frame_last": 68
+    },
+    {
+      "case_id": "jndi_uri",
+      "template_case": "c09",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "Literal inert JNDI marker in URI exercises intended generic HTTP payload scope",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43207,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 10,
+      "request_payload_bytes": 134,
+      "request_payload_sha256": "735e97f2fa98b71287f3b3500b0391b06975c2587ea3478709a25cac8cbca77a",
+      "request_line": "HEAD /?case=jndi_uri&q=${jndi:ldap://127.0.0.1:1389/a} HTTP/1.1",
+      "request_body_bytes": 0,
+      "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_segment_frames": [
+        4
+      ],
+      "request_segment_lengths": [
+        134
+      ],
+      "split_at_request_offset": null,
+      "retransmission": null,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_nonzero_selected_sid_tuples": [
+        {
+          "sid": 9100013,
+          "rev": "ROOT_FREEZE_REQUIRED",
+          "count": 1,
+          "source": "10.77.20.20",
+          "destination": "10.77.30.20",
+          "source_port": 43207,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010240,
+      "path": "jndi_uri.synthetic.pcap",
+      "bytes": 992,
+      "sha256": "de1bfae4617eca6b7ece6eeb451da7d3b6e79505079335b86f543fdc1079d610",
+      "combined_frame_first": 69,
+      "combined_frame_last": 78
+    },
+    {
+      "case_id": "jndi_body",
+      "template_case": "c09",
+      "data_provenance": "SYNTHETIC",
+      "real_capture": false,
+      "http_response_fabricated": true,
+      "purpose": "POST body JNDI marker exercises intended generic HTTP payload scope",
+      "source": "10.77.20.20",
+      "destination": "10.77.30.20",
+      "source_port": 43208,
+      "destination_port": 80,
+      "protocol": "TCP",
+      "pcap_records": 10,
+      "request_payload_bytes": 178,
+      "request_payload_sha256": "8968bf17c0bde1b29b2fcd18085c17371223e4211bcf8cc860e54c48eceee01d",
+      "request_line": "POST /?case=jndi_body HTTP/1.1",
+      "request_body_bytes": 31,
+      "request_body_sha256": "195adab502e055efa31092f8929ad634713576f240efa8210a93b649941bbc0f",
+      "request_segment_frames": [
+        4
+      ],
+      "request_segment_lengths": [
+        178
+      ],
+      "split_at_request_offset": null,
+      "retransmission": null,
+      "expected_selected_alert_count_by_sid": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_nonzero_selected_sid_tuples": [
+        {
+          "sid": 9100013,
+          "rev": "ROOT_FREEZE_REQUIRED",
+          "count": 1,
+          "source": "10.77.20.20",
+          "destination": "10.77.30.20",
+          "source_port": 43208,
+          "destination_port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "native_result": "NOT VERIFIED",
+      "timestamp_epoch_start": 1600010280,
+      "path": "jndi_body.synthetic.pcap",
+      "bytes": 1036,
+      "sha256": "a1e14e7e5b35a0e0900b7432f9440a8ebdd9104c2224d0da4b3c3cedf1ba6315",
+      "combined_frame_first": 79,
+      "combined_frame_last": 88
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "body_only_sql.synthetic.pcap",
+      "bytes": 1023,
+      "sha256": "bfb057f1e27558becdcb1b1919980b3955855f8516b630e8c7ba7020370ea4a4"
+    },
+    {
+      "path": "combined.synthetic.pcap",
+      "bytes": 8546,
+      "sha256": "c3a1ee02af22ec4e1a4a7e48718431231ed572a4322b9cd2c81c82a01f0d57b2"
+    },
+    {
+      "path": "header_only_sql.synthetic.pcap",
+      "bytes": 991,
+      "sha256": "9adbcfb6d5b96dda21211b732453234fefe811bb73c8a0f68c8b9bcfc9f46ad1"
+    },
+    {
+      "path": "jndi_body.synthetic.pcap",
+      "bytes": 1036,
+      "sha256": "a1e14e7e5b35a0e0900b7432f9440a8ebdd9104c2224d0da4b3c3cedf1ba6315"
+    },
+    {
+      "path": "jndi_uri.synthetic.pcap",
+      "bytes": 992,
+      "sha256": "de1bfae4617eca6b7ece6eeb451da7d3b6e79505079335b86f543fdc1079d610"
+    },
+    {
+      "path": "normal_retrans.synthetic.pcap",
+      "bytes": 1214,
+      "sha256": "bd6c39669fa2dea7b67d2a3a38e8d29efd152fd78c6f30eb4da0d67d303f6e16"
+    },
+    {
+      "path": "retrans_sql.synthetic.pcap",
+      "bytes": 1228,
+      "sha256": "4344769f13150b7390d1aed331a1fcfbe3635d1f0fbf0b295660a74dbe1d07c7"
+    },
+    {
+      "path": "split_sql.synthetic.pcap",
+      "bytes": 1116,
+      "sha256": "8141d6984b901eb0d7f3355be335c8dcfb2d1c27a4175ae0619fc9e507195c7f"
+    },
+    {
+      "path": "split_xss.synthetic.pcap",
+      "bytes": 1114,
+      "sha256": "ed4ad5cb5a49c3ab1729ab888256936d08515d3f6367c4b18ea78a53fcd6ea14"
+    }
+  ],
+  "limits_of_interpretation": [
+    "No native IDS execution or real traffic generation is performed by this generator.",
+    "HTTP200 responses and all TCP/Ethernet packets are fabricated; no victim/DB/JNDI execution is demonstrated.",
+    "JNDI URI/body use a literal loopback marker as bytes only; no endpoint is contacted.",
+    "Expected SQL scope is URI only; JNDI scope is generic client HTTP payload as frozen by Root.",
+    "Retransmission fixtures duplicate the entire request Ethernet frame with a later synthetic PCAP timestamp.",
+    "Selected signature counts do not mean total alerts or general engine equivalence."
+  ]
+}

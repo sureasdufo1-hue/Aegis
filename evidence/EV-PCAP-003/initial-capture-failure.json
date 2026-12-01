@@ -1,0 +1,28 @@
+{
+  "result": "BLOCKED",
+  "scope": "PRESERVED_FAILED_INITIAL_CAPTURE_ONLY",
+  "source_comparison_sha256": "d984a7cb420ca7f8449570958e114237fd43057dfae6d98162cebee342a33e4c",
+  "original_error": "Checksum/offload ambiguity; original PCAP retained",
+  "original_inputs": {
+    "sensor": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-neg-20261124-01\\sensor.json",
+      "bytes": 38871,
+      "sha256": "0f061cd9114b69293f0a5cb4e8fe375909fb61b9aa64573800be62341c92966e"
+    },
+    "victim": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-neg-20261124-01\\victim.json",
+      "bytes": 34764,
+      "sha256": "de7426f4a3df414332d003f96045bb586d007e83b49e7465cbd9c8eb4dc85751"
+    },
+    "probe": {
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-syn-neg-20261124-01\\probe.json",
+      "bytes": 8288,
+      "sha256": "3359c2ae29d9fb0b4b6c69fd51105740e14c878b4f7f6b7382b4563be31c9c15"
+    }
+  },
+  "originals_preserved_in_private_runtime": true,
+  "checksum_or_pcap_repair": false,
+  "nic_offload_configuration_changes": false,
+  "new_attempt_change": "Victim -p -Q in; Sensor bidirectional unchanged; every retained original record still requires valid checksums",
+  "limitation": "Victim outgoing checksum/offload ambiguity was observed; NIC offload settings were not independently measured here."
+}

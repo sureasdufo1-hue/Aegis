@@ -1,0 +1,41 @@
+--- task-preimage/app.py
++++ dashboard/app.py
+@@ -13,7 +13,7 @@
+ from fastapi.middleware.cors import CORSMiddleware
+ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
+ from fastapi.staticfiles import StaticFiles
+-from pydantic import BaseModel, Field
++from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+ 
+ from dashboard.pcap_carver import PcapIntegrityError, pcap_carver_engine
+ from dashboard.xai_engine import xai_engine
+@@ -415,19 +415,23 @@
+ 
+ 
+ class PcapCarveRequest(BaseModel):
++    model_config = ConfigDict(extra="forbid")
++
+     filename: str | None = None
+     scenario: str | None = None
+     query: str | None = None
+     signature: str | None = None
+-    sid: int | str | None = None
++    sid: StrictInt | StrictStr | None = None
+     src_ip: str | None = None
+-    src_port: int | str | None = None
++    src_port: StrictInt | StrictStr | None = None
+     dest_ip: str | None = None
+-    dest_port: int | str | None = None
++    dest_port: StrictInt | StrictStr | None = None
+     dst_ip: str | None = None
+-    dst_port: int | str | None = None
+-    protocol: str | int | None = None
+-    bidirectional: bool = False
++    dst_port: StrictInt | StrictStr | None = None
++    port: StrictInt | StrictStr | None = None
++    protocol: StrictStr | StrictInt | None = None
++    proto: StrictStr | StrictInt | None = None
++    bidirectional: StrictBool = False
+ 
+ 
+ @app.post("/api/pcap/carve")

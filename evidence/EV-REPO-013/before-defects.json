@@ -1,0 +1,255 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "Saved local before defect/model-handler/coercion reports selected values",
+  "selected": {
+    "engine": {
+      "result": "FAIL",
+      "defects": [
+        {
+          "id": "UNSUPPORTED_TIME_KEYS_SILENTLY_ACCEPTED_ENGINE",
+          "result": "FAIL",
+          "expected": "Reject unsupported keys; no time-window feature assumed",
+          "input": {
+            "filename": "syn-positive-sensor.pcap",
+            "start_time": "2000-01-01T00:00:00Z",
+            "end_time": "2000-01-01T00:00:00Z"
+          },
+          "actual": {
+            "status": "success",
+            "operation": "scenario_inspection",
+            "carved_file": "syn-positive-sensor.pcap",
+            "source_filename": "syn-positive-sensor.pcap",
+            "source_sha256": null,
+            "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+            "packet_count": 8,
+            "total_packet_count": 8,
+            "source_frame_numbers": null,
+            "file_size_bytes": 632,
+            "data_origin": "RUNTIME",
+            "data_provenance": "RUNTIME",
+            "download_url": "/api/pcap/download/syn-positive-sensor.pcap",
+            "filters": null,
+            "bidirectional": null,
+            "matched_query": {
+              "filename": "syn-positive-sensor.pcap",
+              "start_time": "2000-01-01T00:00:00Z",
+              "end_time": "2000-01-01T00:00:00Z"
+            }
+          },
+          "whole_original_returned": true,
+          "original_capture_timestamp_ns": [
+            1795532504446502000,
+            1795532504446502000,
+            1795532504447933000,
+            1795532504747303000,
+            1795532504747751000,
+            1795532504749349000,
+            1795532505047198000,
+            1795532505047307000
+          ],
+          "input_keys_retained_in_matched_query": true
+        }
+      ],
+      "source_changes": 0
+    },
+    "request_model_handler": {
+      "result": "FAIL",
+      "scope": "ACTUAL_REQUEST_MODEL_AND_HANDLER_EXECUTION_NO_ASGI_OR_APP_STARTUP",
+      "observed_at_utc": "2026-11-24T18:56:12.858895+00:00",
+      "source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+      "source_ASTs_before_decorator_removal": {
+        "download_pcap_file": "332a3394d537d3f62f6865bfeecbe50a137e596c3a59087f5ab6e1b06b7b1dc4",
+        "PcapCarveRequest": "595045fb555077ca42be277c8c7b23d349c08826073d624313d521e1608ba16f",
+        "carve_pcap_session": "f551f7fd1460c1d5455476a9bee9b402fa6baea19463e0709085b253cb36dddb"
+      },
+      "harness_change": "Only decorators removed to execute exact selected class/functions without constructing the whole app",
+      "request_model_extra_policy": "ignore (Pydantic default)",
+      "cases": [
+        {
+          "id": "TIME_KEYS_DROPPED",
+          "result": "FAIL",
+          "input": {
+            "filename": "syn-positive-sensor.pcap",
+            "start_time": "2000-01-01T00:00:00Z",
+            "end_time": "2000-01-01T00:00:00Z"
+          },
+          "actual_request_model_dump": {
+            "filename": "syn-positive-sensor.pcap",
+            "bidirectional": false
+          },
+          "omitted_request_keys": [
+            "end_time",
+            "start_time"
+          ],
+          "direct_engine_status": "success",
+          "actual_handler_output": {
+            "status": "success",
+            "operation": "scenario_inspection",
+            "packet_count": 8,
+            "file_size_bytes": 632,
+            "carved_file": "syn-positive-sensor.pcap",
+            "download_url": "/api/pcap/download/syn-positive-sensor.pcap",
+            "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+            "data_origin": "RUNTIME",
+            "matched_query": {
+              "filename": "syn-positive-sensor.pcap",
+              "bidirectional": false
+            }
+          },
+          "direct_response_object_status_code": 200,
+          "response_body_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "response_body_bytes": 632,
+          "response_body_equals_whole_original": true,
+          "expected": "Reject unsupported fields instead of silently treating a constrained request as whole-file success",
+          "HTTP_transport": "NOT VERIFIED; direct actual model and handler execution only"
+        },
+        {
+          "id": "ENGINE_PORT_PROTO_ALIASES_DROPPED",
+          "result": "FAIL",
+          "input": {
+            "filename": "syn-positive-sensor.pcap",
+            "port": 65534,
+            "proto": "UDP"
+          },
+          "actual_request_model_dump": {
+            "filename": "syn-positive-sensor.pcap",
+            "bidirectional": false
+          },
+          "omitted_request_keys": [
+            "port",
+            "proto"
+          ],
+          "direct_engine_status": "no_match",
+          "actual_handler_output": {
+            "status": "success",
+            "operation": "scenario_inspection",
+            "packet_count": 8,
+            "file_size_bytes": 632,
+            "carved_file": "syn-positive-sensor.pcap",
+            "download_url": "/api/pcap/download/syn-positive-sensor.pcap",
+            "sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+            "data_origin": "RUNTIME",
+            "matched_query": {
+              "filename": "syn-positive-sensor.pcap",
+              "bidirectional": false
+            }
+          },
+          "direct_response_object_status_code": 200,
+          "response_body_sha256": "d617cf5d542ef9fe2832f7ca623e706f85bbdc4e9247932ca02e994046683e76",
+          "response_body_bytes": 632,
+          "response_body_equals_whole_original": true,
+          "expected": "Reject unsupported fields instead of silently treating a constrained request as whole-file success",
+          "HTTP_transport": "NOT VERIFIED; direct actual model and handler execution only"
+        }
+      ],
+      "supported_filter_handler_download": {
+        "result": "PASS",
+        "input": {
+          "filename": "syn-positive-sensor.pcap",
+          "src_ip": "10.77.20.20",
+          "dest_ip": "10.77.30.20",
+          "protocol": "TCP",
+          "src_port": 45530,
+          "dest_port": 22
+        },
+        "original_frame_indices": [
+          1,
+          3
+        ],
+        "download_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+        "expected_sha256": "2757a823348d431135c985c5abb499bacf5d44eede7ae20cd864ee5d319e3f4e",
+        "origin": "RUNTIME"
+      },
+      "source_origin": "Previously captured actual EV-PCAP-004 bytes; this is offline local Python processing",
+      "external_network_commands_or_models": 0,
+      "denied_boundary_calls": [],
+      "source_or_original_modifications": 0,
+      "ASGI_HTTP_pipeline": "BLOCKED in prior full-app attempt; not certified by this direct handler test",
+      "global_gates": "BLOCKED"
+    },
+    "coercion": {
+      "result": "FAIL",
+      "scope": "ACTUAL_REQUEST_MODEL_VS_ENGINE_ON_PRESERVED_RUNTIME_BYTES_NO_HTTP",
+      "source_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+      "cases": [
+        {
+          "input": {
+            "filename": "syn-positive-sensor.pcap",
+            "dest_port": 22.0
+          },
+          "direct_raw_engine": "REJECTED_ValueError",
+          "actual_model_dump": {
+            "filename": "syn-positive-sensor.pcap",
+            "dest_port": 22,
+            "bidirectional": false
+          },
+          "post_model_engine": {
+            "status": "success",
+            "operation": "packet_filter",
+            "packet_count": 2,
+            "source_frame_numbers": [
+              1,
+              3
+            ]
+          },
+          "result": "FAIL"
+        },
+        {
+          "input": {
+            "filename": "diagnostic-sensor.pcap",
+            "protocol": true
+          },
+          "direct_raw_engine": "REJECTED_ValueError",
+          "actual_model_dump": {
+            "filename": "diagnostic-sensor.pcap",
+            "protocol": 1,
+            "bidirectional": false
+          },
+          "post_model_engine": {
+            "status": "success",
+            "operation": "packet_filter",
+            "packet_count": 6,
+            "source_frame_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "result": "FAIL"
+        },
+        {
+          "input": {
+            "filename": "syn-positive-sensor.pcap",
+            "dest_port": 22,
+            "bidirectional": 1
+          },
+          "direct_raw_engine": "REJECTED_ValueError",
+          "actual_model_dump": {
+            "filename": "syn-positive-sensor.pcap",
+            "dest_port": 22,
+            "bidirectional": true
+          },
+          "post_model_engine": {
+            "status": "success",
+            "operation": "packet_filter",
+            "packet_count": 3,
+            "source_frame_numbers": [
+              1,
+              2,
+              3
+            ]
+          },
+          "result": "FAIL"
+        }
+      ],
+      "guest_or_model_or_network_execution": 0
+    }
+  },
+  "result": "FAIL",
+  "actual_before_app_sha256": "1cefd600e81a48580cae3ce01118227a45981872bd35ce97b0468f5b712668c9",
+  "actual_before_engine_sha256": "c2c5ec18a6b954736562eda84eeb7fde1d3619c1179bce92166342e3d507eaee",
+  "actual_HTTP_transport": "NOT VERIFIED; actual class/model/handler execution only"
+}

@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-HOST-004",
+  "artifact": "storage-budget",
+  "created_at": "2026-11-23T11:44:12.064344+00:00",
+  "document_class": "PLANNING_DRAFT_WITH_SEPARATE_RUNTIME_INPUTS",
+  "document_approval": "NOT APPROVED",
+  "result": "BLOCKED",
+  "gate": "GATE-HOST-01 / preservation and storage planning prerequisite",
+  "requirement": "Preserve the existing approved four VMs, Saved states, AVHDX chains and recovery options before any transition.",
+  "design": "AGENTS.md approved topology and pinned versions unchanged; no capacity or retention baseline amended.",
+  "implementation_phase": "Phase 0 / WP-04 pretransition planning",
+  "test": "Arithmetic, unit conversion, source/hash/link, assumption/provenance separation checks only",
+  "scenario": "Existing VM reuse and conditional storage-growth / preservation planning",
+  "component": "Host volumes / approved VM chains / future capture, logs and Wazuh persistence",
+  "expected": "A reviewable budget separating runtime metadata from proposed envelopes without storage or VM mutation.",
+  "actual": "Runtime input and draft arithmetic are recorded; workload rates, retention mapping, allocated blocks and approved destination are not established.",
+  "pcap": "No capture or PCAP content inspection performed",
+  "rule": "NOT APPLICABLE",
+  "incident": "NOT APPLICABLE",
+  "attack_mapping": "NOT APPLICABLE",
+  "git": {
+    "branch": "main",
+    "base_commit": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": "NOT CREATED"
+  },
+  "warning": "Every budget or rate below is a draft assumption or arithmetic sensitivity, not a measured minimum, product purchase requirement, capacity approval or retention policy. Do not use these estimates alone to authorize resume, cleanup, relocation or deletion.",
+  "source_references": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "6ddaba0b259912b600c83be2e1841ac6863dd15ee54270fa7a57aee659773f6d"
+    },
+    {
+      "path": "docs/04-deployment/APPROVED_PROFILE_PREDEPLOYMENT_2026-11-23.md",
+      "sha256": "7c73bd8ce0f22476fb9fabd210c5f3f84091efd24ff887fff460decba247d516"
+    },
+    {
+      "path": "docs/04-deployment/10_IMPLEMENTATION_PLAN.md",
+      "sha256": "8f6894bc09c2419e82d9c810f6cc6b083e46849fe9e528c6f57288d504639bfa"
+    },
+    {
+      "path": "docs/01-requirements/04_REQUIREMENTS_SPECIFICATION_V2.md",
+      "sha256": "681503f77357f78deb39736710678497775c1424731b59ee85a9f61adf64f020"
+    },
+    {
+      "path": "docs/02-architecture/DESIGN-ISSUE-002-APPROVED-PROFILE-RECONCILIATION.md",
+      "sha256": "84af10c4824c4a6d32bb575ecfbce39068f12e21276ae34f1fb4b1f36e417899"
+    },
+    {
+      "path": "infrastructure/hyper-v/03_provision_vms.ps1",
+      "sha256": "7abcbe62eddf49dc647865e28716afd0cbc34051f781f3ba1960301c25df74f9"
+    },
+    {
+      "path": "wazuh/docker/docker-compose.yml",
+      "sha256": "6e4256e76a51656369b4ead0bb2435814a2932d9e6e7281446fbf3d7b2076a86"
+    },
+    {
+      "path": "evidence/EV-HOST-003/storage-assessment.json",
+      "sha256": "a313a7de81b2fc4a13ef2db8cf7a4d43768c64abe80ec03564eb36225946567e"
+    },
+    {
+      "path": "runtime/wp04-pretransition-2026-11-23/admin-20261123T203750/inventory.json",
+      "sha256": "ae1f82ecfc618e3295ce7ebbe928dd1e5127446c704c00b12e142daedc32095e"
+    }
+  ],
+  "runtime_observations": {
+    "provenance": "RUNTIME",
+    "current_capacity_source": "runtime/wp04-pretransition-2026-11-23/admin-20261123T203750/inventory.json / FIXED-DRIVES",
+    "fixed_drives": {
+      "C:": {
+        "drive": "C:",
+        "mount_path": "C:\\",
+        "file_system": "NTFS",
+        "size_bytes": 1891237883904,
+        "free_bytes": 39722790912,
+        "size_gib": 1761.3525,
+        "free_gib": 36.99473190307617,
+        "free_space_observed_at": "2026-11-23T20:38:29.0976793+09:00",
+        "source": "runtime/wp04-pretransition-2026-11-23/admin-20261123T203750/inventory.json / FIXED-DRIVES",
+        "volume_metadata_observed_at": "2026-11-23T19:55:38.3055125+09:00",
+        "volume_health_status": "Healthy",
+        "volume_operational_status": "OK",
+        "volume_size_remaining_bytes_at_earlier_observation": 43068317696,
+        "volume_guid_present": true,
+        "disk_number": 0,
+        "partition_number": 3,
+        "partition_size_bytes": 1891237888000,
+        "partition_type": "Basic",
+        "partition_metadata_observed_at": "2026-11-23T19:55:46.7711239+09:00",
+        "directory_mount_paths": [
+          "C:\\"
+        ]
+      },
+      "I:": {
+        "drive": "I:",
+        "mount_path": "I:\\",
+        "file_system": "NTFS",
+        "size_bytes": 107373129728,
+        "free_bytes": 88026324992,
+        "size_gib": 99.999,
+        "free_gib": 81.98090362548828,
+        "free_space_observed_at": "2026-11-23T20:38:29.0976793+09:00",
+        "source": "runtime/wp04-pretransition-2026-11-23/admin-20261123T203750/inventory.json / FIXED-DRIVES",
+        "volume_metadata_observed_at": "2026-11-23T19:55:38.3055125+09:00",
+        "volume_health_status": "Healthy",
+        "volume_operational_status": "OK",
+        "volume_size_remaining_bytes_at_earlier_observation": 88026324992,
+        "volume_guid_present": true,
+        "disk_number": 0,
+        "partition_number": 5,
+        "partition_size_bytes": 107373133824,
+        "partition_type": "Basic",
+        "partition_metadata_observed_at": "2026-11-23T19:55:46.7711239+09:00",
+        "directory_mount_paths": [
+          "I:\\"
+        ]
+      }
+    },
+    "same_physical_disk_number": 0,
+    "different_partitions": true,
+    "c_i_free_space_summed": false,
+    "approved_vm_count": 4,
+    "vm_states_in_ev_host_003": {
+      "soc-attacker": "Saved",
+      "soc-gateway": "Saved",
+      "soc-sensor": "Saved",
+      "soc-victim": "Saved"
+    },
+    "virtual_capacity_bytes": 178241142784,
+    "virtual_capacity_gib": 166.0,
+    "parent_file_apparent_length_bytes_from_ev_host_003": 16777216,
+    "active_leaf_apparent_length_bytes_from_ev_host_003": 16777216,
+    "state_config_apparent_length_bytes_from_ev_host_003": 113359604,
+    "known_file_apparent_length_sum_bytes_from_ev_host_003": 146914036,
+    "file_length_is_allocated_blocks": false,
+    "known_file_set_is_complete_restorable_backup": false,
+    "chain_followup_scope": "Administrator follow-up found one checkpoint per VM, current two-node Differencing->Dynamic chains and checkpoint base-only heads; all eight Test-VHD heads returned true. VM states remained Saved. This is chain-usability metadata only, not filesystem, Saved-state, boot or backup restore validation.",
+    "latest_chain_metadata_summary": {
+      "source": "runtime/wp04-pretransition-2026-11-23/admin-20261123T203750/inventory.json",
+      "started_at": "2026-11-23T20:37:57.4958648+09:00",
+      "completed_at": "2026-11-23T20:38:29.2383791+09:00",
+      "administrator": true,
+      "query_count": 50,
+      "query_success_count": 50,
+      "checkpoint_count_by_vm": {
+        "soc-attacker": 1,
+        "soc-gateway": 1,
+        "soc-sensor": 1,
+        "soc-victim": 1
+      },
+      "state_before_by_vm": {
+        "soc-attacker": "Saved",
+        "soc-gateway": "Saved",
+        "soc-sensor": "Saved",
+        "soc-victim": "Saved"
+      },
+      "state_after_by_vm": {
+        "soc-attacker": "Saved",
+        "soc-gateway": "Saved",
+        "soc-sensor": "Saved",
+        "soc-victim": "Saved"
+      },
+      "automatic_checkpoints_enabled_by_vm": {
+        "soc-attacker": true,
+        "soc-gateway": true,
+        "soc-sensor": true,
+        "soc-victim": true
+      },
+      "test_vhd_head_count": 8,
+      "test_vhd_true_count": 8,
+      "unique_vhd_file_count": 8,
+      "preservation_file_count": 32,
+      "preservation_apparent_file_length_bytes": 146914036,
+      "file_metadata_equal_to_ev_host_003": true,
+      "parent_type_observed": "Dynamic",
+      "current_leaf_type_observed": "Differencing",
+      "boot_saved_state_and_backup_restore_verified": false
+    },
+    "guest_os_used_blocks_and_boot": "NOT VERIFIED",
+    "docker_wsl_backing_path_and_allocated_bytes_for_profile": "NOT VERIFIED",
+    "daily_capture_log_index_rates": "NOT VERIFIED"
+  },
+  "source_constraints": {
+    "vm_disk_and_startup_ram_declarations": [
+      {
+        "vm": "soc-gateway",
+        "memory_gib": 1,
+        "declared_virtual_disk_capacity_gib": 16
+      },
+      {
+        "vm": "soc-victim",
+        "memory_gib": 4,
+        "declared_virtual_disk_capacity_gib": 30
+      },
+      {
+        "vm": "soc-sensor",
+        "memory_gib": 8,
+        "declared_virtual_disk_capacity_gib": 80
+      },
+      {
+        "vm": "soc-attacker",
+        "memory_gib": 4,
+        "declared_virtual_disk_capacity_gib": 40
+      }
+    ],
+    "total_startup_ram_gib_source_declaration": 17,
+    "source_resource_plan_suricata_log_gb": 50,
+    "source_resource_plan_wazuh_plus_elk_index_gb": 100,
+    "source_pipeline_spool_max_gb": 50,
+    "written_gb_to_gib_conversion": {
+      "50_GB": 46.566129,
+      "100_GB": 93.132257
+    },
+    "implementation_plan_retention_days": {
+      "events": 30,
+      "alerts": 90,
+      "incidents": 180,
+      "audit": 365
+    },
+    "requirements_hot_warm_cold_days": [
+      7,
+      30,
+      90
+    ],
+    "retention_scope_and_tier_duration_interpretation": "UNRESOLVED; no shorter duration selected or enforcement enabled",
+    "historical_elk_scope_not_deployed_as_new_architecture": true
+  },
+  "proposed_vm_envelope": {
+    "provenance": "PLANNING_ASSUMPTION",
+    "approval": "NOT APPROVED",
+    "quantity_approved_vms": 4,
+    "reuse_immutable_observed_parent_bytes": 16777216,
+    "active_leaf_growth_capacity_bytes": 178241142784,
+    "disk_format_growth_margin_bytes_assumption": 8589934592,
+    "saved_state_config_smartpaging_margin_bytes_assumption": 21474836480,
+    "state_margin_basis": "20 GiB is a draft allowance based on source startup RAM 17 GiB plus 3 GiB; not actual saved-state size or configured memory verification.",
+    "parent_growth_assumption": "Existing ancestors preserved byte-for-byte; only the current leaf grows. No new checkpoints or consolidation. Additional chain nodes or another checkpoint invalidate this estimate until recalculated.",
+    "automatic_checkpoint_condition": "AutomaticCheckpointsEnabled=true was observed for all four VMs. This model has not established that resume/start leaves chain counts unchanged. No automatic-checkpoint setting was changed. Budget each additional generation and its rollback copy before an approved transition; 194 GiB alone does not authorize resume.",
+    "extra_four_vm_checkpoint_generation_disk_growth_sensitivity_gib": 174,
+    "extra_four_vm_checkpoint_generation_state_sensitivity_gib": 20,
+    "extra_four_vm_checkpoint_generation_total_sensitivity_gib": 194,
+    "extra_generation_basis": "166 GiB virtual leaf capacity + another 8 GiB assumed format margin, plus another assumed 20 GiB for checkpoint Saved/config state. One additional full rollback copy increases the combined stress model by another 194 GiB. Neither checkpoint creation nor this growth occurred; checkpoint state allocation must be measured and modeled explicitly.",
+    "vm_envelope_bytes": 208322691072,
+    "vm_envelope_gib": 194.015625,
+    "current_c_free_gib": 36.994732,
+    "vm_only_gap_gib_no_existing_allocation_credit": 157.020893,
+    "host_reserve_gib_assumption": 50,
+    "vm_plus_host_reserve_gib": 244.015625,
+    "vm_plus_host_reserve_gap_gib": 207.020893,
+    "single_vm_rollback_copy_plus_manifest_gib_assumption": 196.015625,
+    "vm_plus_host_reserve_plus_rollback_gib": 440.03125,
+    "vm_plus_host_reserve_plus_rollback_gap_gib": 403.036518,
+    "existing_allocation_credit_bytes": 0,
+    "existing_allocation_credit_basis": "Actual allocated blocks and qualifying reusable allocations were not measured. Zero credit is conservative and can overstate incremental free space; current apparent lengths are already occupied, not reclaimable space.",
+    "operational_minimum_or_product_purchase_target": false
+  },
+  "host_artifact_proposals_gib": {
+    "iso": 12,
+    "selected_case_evidence_archive": 32,
+    "workspace_and_copy_staging": 16,
+    "total": 60,
+    "host_reserve_separate": 50,
+    "approval": "NOT APPROVED"
+  },
+  "sensor_internal_feasibility_check": {
+    "approved_sensor_virtual_capacity_gib": 80,
+    "os_and_tools_gib_assumption": 20,
+    "source_suricata_logs_gib_if_gb_decimal": 46.566129,
+    "source_separate_spool_gib_if_same_sensor_and_gb_decimal": 46.566129,
+    "pcap_gib_assumption": 12,
+    "guest_free_reserve_gib_assumption": 8,
+    "sum_gib_if_logs_and_spool_are_distinct_on_sensor": 133.132257,
+    "excess_over_sensor_80_gib": 53.132257,
+    "interpretation": "Conditional source-scope conflict, not observed guest usage. Do not resize the 80 GiB disk, reduce source log/spool bounds or move capture/storage by assumption.",
+    "counted_again_as_host_extra_disk": false,
+    "result": "BLOCKED"
+  },
+  "retention_budget_formula": {
+    "index_gib": "SUM(EPS_class * bytes_per_event_class * 86400 * days_class * expansion_factor) / 2^30 * 1.30",
+    "capture_gib": "average_Mbit_per_second * 10^6 / 8 * capture_seconds / 2^30",
+    "log_spool_gib": "measured_source_GiB_per_day * buffer_days, plus independently retained copies and measured backlog reserve",
+    "measured_rates": false,
+    "index_expansion_factor_assumption": 3,
+    "index_spare_fraction_assumption": 0.3,
+    "class_examples": [
+      {
+        "class": "raw_events",
+        "eps_assumption": 3,
+        "event_bytes_assumption": 2048,
+        "days_from_implementation_plan": 30,
+        "index_expansion_assumption": 3,
+        "calculated_index_gib": 44.49462890625
+      },
+      {
+        "class": "alerts",
+        "eps_assumption": 0.1,
+        "event_bytes_assumption": 2048,
+        "days_from_implementation_plan": 90,
+        "index_expansion_assumption": 3,
+        "calculated_index_gib": 4.449462890625
+      },
+      {
+        "class": "incidents",
+        "eps_assumption": 0.001,
+        "event_bytes_assumption": 4096,
+        "days_from_implementation_plan": 180,
+        "index_expansion_assumption": 3,
+        "calculated_index_gib": 0.177978515625
+      },
+      {
+        "class": "audit",
+        "eps_assumption": 0.01,
+        "event_bytes_assumption": 2048,
+        "days_from_implementation_plan": 365,
+        "index_expansion_assumption": 3,
+        "calculated_index_gib": 1.80450439453125
+      }
+    ],
+    "example_30_day_index_after_margin_gib": 66.204547,
+    "10_eps_30_day_raw_index_gib_before_other_classes_or_margin": 148.3154296875,
+    "100_GB_is_not_100_GiB": true
+  },
+  "capture_and_evidence_policy_proposals": {
+    "approval": "NOT APPROVED",
+    "scope": "Candidate limits for later review; no rotation, retention or deletion jobs installed.",
+    "sensor_pcap_ring_gib_example": 12,
+    "sensor_pcap_hot_days_example": 7,
+    "pcap_average_mbit_per_second_that_fits_12_gib_in_7_days": 0.170435,
+    "one_mbit_per_second_seven_days_gib": 70.407987,
+    "limit_behavior_proposal": "Pause new lab traffic/capture work at the agreed byte/free-space bound; never overwrite or delete evidence under investigation, preservation hold or unverified transfer. No implementation in this task.",
+    "preserved_case_archive_gib_example": 32,
+    "case_hold_period": "UNRESOLVED; preserve through investigation, tuning and retest, then owner-approved schedule. 32 GiB is not an unlimited retention guarantee.",
+    "integrity": "Scenario/PCAP IDs, RUNTIME or SYNTHETIC labels, raw-event references, SHA-256 and a reviewed manifest; raw data remains Git ignored and access restricted."
+  },
+  "appendix_stress_scenarios": [
+    {
+      "raw_retention_days_assumption": 30,
+      "interpretation": "Implementation-plan raw-event period, conditional on resolving scope and measured workload",
+      "calculated_index_after_30_percent_margin_gib": 66.204547,
+      "index_budget_gib_proposal": 100,
+      "manager_log_queue_budget_gib_proposal": 20,
+      "docker_wsl_image_runtime_budget_gib_proposal": 32,
+      "active_wazuh_budget_gib_proposal": 152.0,
+      "single_rollback_copy_budget_gib_proposal": 316.015625,
+      "all_on_c_headroom_model_gib": 772.03125,
+      "all_on_c_model_gap_gib": 735.036518,
+      "c_if_rollback_offvolume_gib": 456.015625,
+      "c_gap_if_rollback_offvolume_gib": 419.020893,
+      "separate_rollback_destination_required_gib": 316.015625,
+      "i_gap_if_used_only_for_rollback_gib": 234.034721,
+      "existing_allocation_credit_bytes": 0,
+      "measured_or_approved_requirement": false
+    },
+    {
+      "raw_retention_days_assumption": 90,
+      "interpretation": "Sensitivity only: 90 days total raw-event retention",
+      "calculated_index_after_30_percent_margin_gib": 181.890582,
+      "index_budget_gib_proposal": 192,
+      "manager_log_queue_budget_gib_proposal": 20,
+      "docker_wsl_image_runtime_budget_gib_proposal": 32,
+      "active_wazuh_budget_gib_proposal": 244.0,
+      "single_rollback_copy_budget_gib_proposal": 408.015625,
+      "all_on_c_headroom_model_gib": 956.03125,
+      "all_on_c_model_gap_gib": 919.036518,
+      "c_if_rollback_offvolume_gib": 548.015625,
+      "c_gap_if_rollback_offvolume_gib": 511.020893,
+      "separate_rollback_destination_required_gib": 408.015625,
+      "i_gap_if_used_only_for_rollback_gib": 326.034721,
+      "existing_allocation_credit_bytes": 0,
+      "measured_or_approved_requirement": false
+    },
+    {
+      "raw_retention_days_assumption": 127,
+      "interpretation": "Sensitivity only: additive 7+30+90-day interpretation; not an adopted retention policy",
+      "calculated_index_after_30_percent_margin_gib": 253.230304,
+      "index_budget_gib_proposal": 256,
+      "manager_log_queue_budget_gib_proposal": 20,
+      "docker_wsl_image_runtime_budget_gib_proposal": 32,
+      "active_wazuh_budget_gib_proposal": 308.0,
+      "single_rollback_copy_budget_gib_proposal": 472.015625,
+      "all_on_c_headroom_model_gib": 1084.03125,
+      "all_on_c_model_gap_gib": 1047.036518,
+      "c_if_rollback_offvolume_gib": 612.015625,
+      "c_gap_if_rollback_offvolume_gib": 575.020893,
+      "separate_rollback_destination_required_gib": 472.015625,
+      "i_gap_if_used_only_for_rollback_gib": 390.034721,
+      "existing_allocation_credit_bytes": 0,
+      "measured_or_approved_requirement": false
+    }
+  ],
+  "p0_only_appendix": {
+    "all_c_gib_assumption": 500.03125,
+    "all_c_model_gap_gib": 463.036518,
+    "includes": "VM envelope + one VM rollback copy/manifest + 60 GiB ISO/evidence/workspace + 50 GiB host reserve",
+    "operational_minimum": false
+  },
+  "options": [
+    {
+      "option": "Retain current default paths",
+      "decision": "NOT SELECTED",
+      "requires": "Approved per-volume budget and sufficient measured free headroom on C:, without presuming any file can be deleted. Verify preservation and rollback before subsequent bounded changes.",
+      "storage_mutation_authorized_by_draft": false
+    },
+    {
+      "option": "Separately reviewed preservation relocation",
+      "decision": "NOT SELECTED",
+      "requires": "Named destination/owner, measured free/health/access, full chain+config+Saved manifest, source-preserving copy capacity, independent integrity verification and restoration trial, exact path/config delta and rollback, then explicit approval for migration. Source remains intact until acceptance; same-disk I: is not an independent failure-domain backup.",
+      "storage_mutation_authorized_by_draft": false
+    }
+  ],
+  "not_performed": [
+    "VM creation/start/resume",
+    "Saved-state discard",
+    "Checkpoint creation/deletion/merge",
+    "VHD mount/resize/convert",
+    "File cleanup/deletion/relocation/copy",
+    "Retention/rotation policy installation",
+    "Wazuh deployment or snapshot",
+    "Disk/config/PCAP/log content inspection"
+  ],
+  "phase_result": {
+    "phase": "Phase 0 / WP-04 storage preservation budget draft",
+    "status": "BLOCKED",
+    "completed": [
+      "Recorded measured input separately from proposals",
+      "Calculated VM reuse envelope and per-volume gaps",
+      "Documented retention/source-scope conflicts and rate sensitivities",
+      "Defined source-preserving options without choosing or executing one"
+    ],
+    "runtime_values": "See runtime_observations; proposal figures are not runtime values.",
+    "tests": "Arithmetic, source/hash and documentation-link validation only; not a host readiness PASS.",
+    "evidence": [
+      "evidence/EV-HOST-003/storage-assessment.json",
+      "evidence/EV-HOST-004/storage-budget.json"
+    ],
+    "issues": [
+      "No approved capacity/growth budget or storage destination",
+      "Unmeasured ingest/capture rates and actual allocated blocks",
+      "Unresolved retention/spool scope",
+      "Disk-chain metadata checks cannot prove boot or recoverability"
+    ],
+    "changes": "Two documentation/evidence files only; no runtime state changed.",
+    "git": "main; base 3db8b8af434e824f664f72f4a31957a8afa9f00d; no commit created",
+    "gate": "GATE-HOST-01",
+    "gate_result": "BLOCKED",
+    "next_phase": "Review preservation results, resolve source scope, choose and approve a concrete per-volume budget/transition. A bounded pilot and measurement can only follow the required host/network/preservation gates and approved operating limits."
+  }
+}

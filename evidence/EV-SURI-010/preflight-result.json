@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-SURI-010",
+  "result": "BLOCKED",
+  "scope": "ACTUAL_PRE_GO_RESOURCE_ADMISSION_FAILURE_HISTORY_ONLY",
+  "execution_provenance": "RUNTIME",
+  "input_data_provenance": "SYNTHETIC",
+  "started_at_utc": "2026-11-25T16:11:20.244507+00:00",
+  "completed_at_utc": "2026-11-25T16:12:41.565765+00:00",
+  "run_id": "20261126-auth-suri-01",
+  "parent_launch_result": "BLOCKED",
+  "parent_launch_reason": "RESOURCE_ADMISSION",
+  "parent_resource_criterion": {
+    "mem_available_minimum_bytes": 2147483648,
+    "swap_total_required_bytes": 0,
+    "guest_disk_free_minimum_bytes": 1082130432,
+    "operator": "ALL_REQUIRED",
+    "exact_failed_resource_sample": null,
+    "failed_component": "NOT VERIFIED",
+    "exact_bad_mem_available_bytes": null,
+    "exact_bad_mem_available_status": "NOT VERIFIED; FAILED PARENT SAMPLE NOT RETAINED"
+  },
+  "earlier_child_initial_resource_observation": {
+    "observed_at_utc": "2026-11-25T16:11:35.353118+00:00",
+    "mem_available_bytes": 2160992256,
+    "swap_total_bytes": 0,
+    "owned_memory_current_bytes": 131039232,
+    "owned_memory_peak_bytes": 132087808,
+    "full_memory_pressure_avg10": "0.00",
+    "scope": "CHILD_INITIAL_SAMPLE; NOT THE LATER FAILED PARENT SAMPLE"
+  },
+  "child": {
+    "ready_observed": true,
+    "go_observed": false,
+    "reason": "READY_GO_DEADLINE",
+    "result": "BLOCKED",
+    "completed_at_utc": "2026-11-25T16:12:35.382054+00:00",
+    "native_ids_command_count": 0,
+    "native_command_tags": [],
+    "configuration_validation_result": "BLOCKED",
+    "native_version_command_result": "BLOCKED",
+    "native_rule_load_result": "BLOCKED",
+    "native_pcap_detection_result": "BLOCKED"
+  },
+  "static_candidate_inventory": {
+    "rule_files": 5,
+    "source_sid_count": 52602,
+    "inventory_sha256": "48e48fae61093429bf0e95fb14625974ce7328a0d2d8b3e388e00f0629146dbe",
+    "provenance": "STATIC_COPIED_SOURCE_ANALYSIS_NOT_NATIVE_RULE_LOAD"
+  },
+  "synthetic_corpus": {
+    "capture_count": 14,
+    "capture_bytes": 70691,
+    "frames": 643,
+    "predetermined_cases": 12,
+    "retransmission_characterization_cases": 2,
+    "retransmission_expected_counts": null,
+    "retransmission_expectation_status": "UNKNOWN",
+    "native_result": "BLOCKED",
+    "all_other_ids_alerts_zero": "NOT VERIFIED",
+    "manifest_sha256": "dbe75eb0d5d7c46a8572c821c81efadb66b690f1e1a9a67fcf11f2bc805bf211"
+  },
+  "candidate": {
+    "sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+    "rules": [
+      {
+        "gid": 1,
+        "sid": 9020001,
+        "rev": 3
+      },
+      {
+        "gid": 1,
+        "sid": 9020010,
+        "rev": 3
+      }
+    ],
+    "deployed_to_operating_profile": false,
+    "authentication_failures": null,
+    "account_compromise": "NOT ESTABLISHED",
+    "actual_attack_mapping": "NOT VERIFIED"
+  },
+  "terminal_unit": {
+    "unit_name": "soc-auth-suri-20261126-01.service",
+    "invocation_id": "96170a88c45d47f38c535fc5a08b0388",
+    "main_pid": 0,
+    "exec_main_status": 2,
+    "result": "exit-code",
+    "sub_state": "failed"
+  },
+  "collection": {
+    "transport_and_collection_result": "PASS",
+    "job_execution_result": "BLOCKED",
+    "native_pass_accepted": false,
+    "parent_full_guard": "PASS",
+    "artifact_names": [
+      "job.stderr",
+      "job.stdout",
+      "native-job.claim",
+      "ready.json",
+      "result.json"
+    ],
+    "go_artifact_present": false,
+    "native_engine_stdout_stderr_artifacts_present": false
+  },
+  "cleanup": {
+    "result": "PASS",
+    "unit_load_state": "not-found",
+    "main_pid": 0,
+    "source_files_deleted": 0
+  },
+  "final_operating_guard": {
+    "result": "PASS",
+    "mode": "online",
+    "generation": 15,
+    "phase": "finalized",
+    "armed": false
+  },
+  "new_lab_traffic": 0,
+  "production_configuration_changes": 0,
+  "ssh_clients_closed": true,
+  "ssh_close_error_count": 0,
+  "source_identity": {
+    "actual_transferred_parent_sha256": "d51dde93bc6a9f1f369bd817186abd054ffbc296595d7dddd5af58df6b135ce9",
+    "child_sha256": "17fefa16b8a7486505eea0f1f65acd33ae0523a51fc6c3c8429d09c3b53bc8a9",
+    "support_reader_sha256": "002e468e298bcd18f32307fa35996d46c64a0d8c77cd4a5479423d8eb5720b8d",
+    "acceptance_reader_sha256": "1ada7eba09d15bb85014ad712fcfb5cb67505c7830fff1361c7519c9ddadf016",
+    "plan_sha256": "5ccb70f453bedc21056e4609467c61f9c57dbeb8217fc3ab5fe17dfc4788018d",
+    "packed_transfer_sha256": "b0b61db09fe4563ea289b114d4c62f782fd3c4947b5f018eb35d30cf3be52a4b",
+    "basis": "SAVED_ACTUAL_TRANSFER_BYTES_AND_ACTUAL_PRIVATE_RECEIPTS; NOT CURRENT EDITED SOURCE OR STALE PREPARED PIN LIST"
+  },
+  "source_files": [
+    {
+      "path": "/etc/suricata/suricata.yaml",
+      "bytes": 11458,
+      "sha256": "c5ec320c6f2a5a7fb4b55e192afa370e3a098642b373ee6a6cd8d36d1b443bad"
+    },
+    {
+      "path": "/usr/bin/suricata",
+      "bytes": 11935312,
+      "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037"
+    },
+    {
+      "path": "/var/lib/suricata/rules/suricata.rules",
+      "bytes": 45352269,
+      "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5"
+    },
+    {
+      "path": "/etc/suricata/rules/9039-lab-validation.rules",
+      "bytes": 698,
+      "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64"
+    },
+    {
+      "path": "/etc/suricata/rules/9000-recon-validation.rules",
+      "bytes": 741,
+      "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070"
+    },
+    {
+      "path": "/etc/suricata/rules/9010-web-validation.rules",
+      "bytes": 2998,
+      "sha256": "b5382a3dbf8df0523cd1b739103e310beb4cdc4c317d35409628b3d3cd07b049"
+    },
+    {
+      "path": "/etc/suricata/rules/9020-auth-validation.rules",
+      "bytes": 374,
+      "sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a"
+    }
+  ],
+  "support_files": [
+    {
+      "path": "/etc/suricata/classification.config",
+      "bytes": 3327,
+      "sha256": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    {
+      "path": "/etc/suricata/reference.config",
+      "bytes": 1701,
+      "sha256": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    }
+  ],
+  "raw_bodies_published": false,
+  "r02_memory_lifetime_change": {
+    "private_source_change_applied": true,
+    "source_review": "NARROW BODY_LIFETIME_AND_STABLE_PCAP_REREAD_ONLY",
+    "actual_result": "BLOCKED",
+    "owned_child_usage_observed_lower": true,
+    "reserve_improvement_causality": "NOT VERIFIED",
+    "reserve_solution_verified": false
+  },
+  "fresh_checkout_helper_packaging": "NOT VERIFIED",
+  "canonical_gate_ledger_changed": false,
+  "observed_canonical_gate_counts": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "global_gates": "BLOCKED",
+  "project_status": "IMPLEMENTATION IN PROGRESS",
+  "new_git_commit": false,
+  "observed_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+  "evidence_includes_attempts": [
+    "20261126-auth-suri-01",
+    "20261126-auth-suri-02"
+  ],
+  "attempt_history_model": "ORIGINAL_ATTEMPT01_TOP_LEVEL_FACTS_PRESERVED; BOTH_ATTEMPTS_EXPLICIT_BELOW",
+  "attempt_histories": [
+    {
+      "run_id": "20261126-auth-suri-01",
+      "result": "BLOCKED",
+      "started_at_utc": "2026-11-25T16:11:20.244507+00:00",
+      "completed_at_utc": "2026-11-25T16:12:41.565765+00:00",
+      "parent_launch_reason": "RESOURCE_ADMISSION",
+      "exact_failed_resource_sample": null,
+      "failed_component": "NOT VERIFIED",
+      "child": {
+        "ready_observed": true,
+        "go_observed": false,
+        "reason": "READY_GO_DEADLINE",
+        "result": "BLOCKED",
+        "completed_at_utc": "2026-11-25T16:12:35.382054+00:00",
+        "native_ids_command_count": 0,
+        "native_command_tags": [],
+        "configuration_validation_result": "BLOCKED",
+        "native_version_command_result": "BLOCKED",
+        "native_rule_load_result": "BLOCKED",
+        "native_pcap_detection_result": "BLOCKED"
+      },
+      "earlier_child_initial_resource_observation": {
+        "observed_at_utc": "2026-11-25T16:11:35.353118+00:00",
+        "mem_available_bytes": 2160992256,
+        "swap_total_bytes": 0,
+        "owned_memory_current_bytes": 131039232,
+        "owned_memory_peak_bytes": 132087808,
+        "full_memory_pressure_avg10": "0.00",
+        "scope": "CHILD_INITIAL_SAMPLE; NOT THE LATER FAILED PARENT SAMPLE"
+      },
+      "terminal_unit": {
+        "unit_name": "soc-auth-suri-20261126-01.service",
+        "invocation_id": "96170a88c45d47f38c535fc5a08b0388",
+        "main_pid": 0,
+        "exec_main_status": 2,
+        "result": "exit-code",
+        "sub_state": "failed"
+      },
+      "cleanup": {
+        "result": "PASS",
+        "unit_load_state": "not-found",
+        "main_pid": 0,
+        "source_files_deleted": 0
+      },
+      "final_operating_guard": {
+        "result": "PASS",
+        "mode": "online",
+        "generation": 15,
+        "phase": "finalized",
+        "armed": false
+      },
+      "source_identity": {
+        "actual_transferred_parent_sha256": "d51dde93bc6a9f1f369bd817186abd054ffbc296595d7dddd5af58df6b135ce9",
+        "child_sha256": "17fefa16b8a7486505eea0f1f65acd33ae0523a51fc6c3c8429d09c3b53bc8a9",
+        "support_reader_sha256": "002e468e298bcd18f32307fa35996d46c64a0d8c77cd4a5479423d8eb5720b8d",
+        "acceptance_reader_sha256": "1ada7eba09d15bb85014ad712fcfb5cb67505c7830fff1361c7519c9ddadf016",
+        "plan_sha256": "5ccb70f453bedc21056e4609467c61f9c57dbeb8217fc3ab5fe17dfc4788018d",
+        "packed_transfer_sha256": "b0b61db09fe4563ea289b114d4c62f782fd3c4947b5f018eb35d30cf3be52a4b",
+        "basis": "SAVED_ACTUAL_TRANSFER_BYTES_AND_ACTUAL_PRIVATE_RECEIPTS; NOT CURRENT EDITED SOURCE OR STALE PREPARED PIN LIST"
+      }
+    },
+    {
+      "run_id": "20261126-auth-suri-02",
+      "result": "BLOCKED",
+      "started_at_utc": "2026-11-25T16:16:46.247293+00:00",
+      "completed_at_utc": "2026-11-25T16:18:04.337390+00:00",
+      "parent_launch_reason": "RESOURCE_ADMISSION",
+      "exact_failed_resource_sample": null,
+      "failed_component": "NOT VERIFIED",
+      "exact_bad_mem_available_status": "NOT VERIFIED; FAILED PARENT SAMPLE NOT RETAINED",
+      "child": {
+        "ready_observed": true,
+        "go_observed": false,
+        "reason": "READY_GO_DEADLINE",
+        "result": "BLOCKED",
+        "completed_at_utc": "2026-11-25T16:17:58.761573+00:00",
+        "native_ids_command_count": 0,
+        "native_command_tags": [],
+        "configuration_validation_result": "BLOCKED",
+        "native_rule_load_result": "BLOCKED",
+        "native_pcap_detection_result": "BLOCKED"
+      },
+      "earlier_child_initial_resource_observation": {
+        "observed_at_utc": "2026-11-25T16:16:58.630785+00:00",
+        "mem_available_bytes": 2179010560,
+        "swap_total_bytes": 0,
+        "owned_memory_current_bytes": 64864256,
+        "owned_memory_peak_bytes": 132222976,
+        "full_memory_pressure_avg10": "0.00",
+        "scope": "CHILD INITIAL SAMPLE; NOT LATER FAILED PARENT SAMPLE"
+      },
+      "static_candidate_inventory": {
+        "inventory_sha256": "48e48fae61093429bf0e95fb14625974ce7328a0d2d8b3e388e00f0629146dbe",
+        "rule_files": 5,
+        "source_sid_count": 52602,
+        "provenance": "STATIC_COPIED_SOURCE_ANALYSIS_NOT_NATIVE_RULE_LOAD"
+      },
+      "terminal_unit": {
+        "unit_name": "soc-auth-suri-20261126-02.service",
+        "invocation_id": "e0fef3fe63534f6d9f860e764c15bfbb",
+        "main_pid": 0,
+        "exec_main_status": 2,
+        "result": "exit-code",
+        "sub_state": "failed"
+      },
+      "collection": {
+        "transport_and_collection_result": "PASS",
+        "job_execution_result": "BLOCKED",
+        "native_pass_accepted": false,
+        "parent_full_guard": "PASS",
+        "artifact_names": [
+          "job.stderr",
+          "job.stdout",
+          "native-job.claim",
+          "ready.json",
+          "result.json"
+        ],
+        "go_artifact_present": false,
+        "native_engine_stdout_stderr_artifacts_present": false
+      },
+      "cleanup": {
+        "result": "PASS",
+        "unit_load_state": "not-found",
+        "main_pid": 0,
+        "source_files_deleted": 0
+      },
+      "final_operating_guard": {
+        "result": "PASS",
+        "mode": "online",
+        "generation": 15,
+        "phase": "finalized",
+        "armed": false
+      },
+      "new_lab_traffic": 0,
+      "production_configuration_changes": 0,
+      "ssh_clients_closed": true,
+      "ssh_close_error_count": 0,
+      "source_identity": {
+        "actual_transferred_parent_sha256": "46bc1b5fdb5494f497c3984f80bae9fe4105bd80b9aba414f02f0814f98e62d6",
+        "child_sha256": "3c8106f044222a9b384f08e068d40a386af132c8d4025d943066ef1485877a19",
+        "support_reader_sha256": "002e468e298bcd18f32307fa35996d46c64a0d8c77cd4a5479423d8eb5720b8d",
+        "acceptance_reader_sha256": "1ada7eba09d15bb85014ad712fcfb5cb67505c7830fff1361c7519c9ddadf016",
+        "plan_sha256": "2c15ac8da934f818a80715c1c6ebb21dea340172bb73c7e528c577ef5c1aae62",
+        "packed_transfer_sha256": "320661398ee57be66eec8ebb817ea5da1de16eb412b7b2c46799518415338105",
+        "basis": "PRESERVED ACTUAL TRANSFER CONTROLLER AND BUNDLE BYTES"
+      },
+      "same_source_and_support_paths_bytes_hashes_as_attempt01": true
+    }
+  ],
+  "resource_comparison": {
+    "attempt01_stage_after_mem_available_bytes": 2165649408,
+    "attempt01_stage_after_observed_at_utc": "2026-11-25T16:11:27.054053+00:00",
+    "attempt02_stage_after_mem_available_bytes": 2208559104,
+    "attempt02_stage_after_observed_at_utc": "2026-11-25T16:16:52.286614+00:00",
+    "attempt01_child_initial_owned_memory_current_bytes": 131039232,
+    "attempt02_child_initial_owned_memory_current_bytes": 64864256,
+    "child_owned_memory_observed_lower_in_02": true,
+    "comparison_context": "DIFFERENT_OBSERVATION_TIMES_AND_EXECUTION_CONTEXTS; NOT A CONTROLLED CAUSAL_COMPARISON",
+    "reserve_improvement_causality": "NOT VERIFIED",
+    "pre_go_admission_succeeded": false
+  }
+}

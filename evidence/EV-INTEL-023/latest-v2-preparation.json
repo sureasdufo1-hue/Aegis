@@ -1,0 +1,31 @@
+{
+  "scope": "SOFTWARE_PREPARATION_ONLY_NOT_NATIVE_GENERATION",
+  "native_status": "NOT VERIFIED",
+  "input_sha256": "50ce2619dd5e7285072ad72dacd005229ac0339720887bcb35715c20dd61a370",
+  "policy": "SSH_AUTH_SOURCE_GROUNDING_V2",
+  "summary_method": "SOURCE_DERIVED_SELECTION",
+  "context_question_method": "SOURCE_ROLE_SELECTION",
+  "summary_choices": [
+    "Wazuh 규칙 5760(수준 5)은 미검토 관측 O1을 인증 실패로 분류했습니다. Manager 기록 시각: 2026-11-28T16:03:54.684000Z; 발생 시각: 미제공; 소스 IP: 10.77.20.20; 목적 IP: 미제공; 탐지 서명: 미제공."
+  ],
+  "context_question_choices": [
+    {
+      "question": "등록 후보 A1와 O1의 에이전트 주소 10.77.30.20 연결은 어떤 읽기 전용 기록으로 확인하나요?",
+      "reason": "에이전트 주소의 등록 후보 연결과 현재 자산 신원은 별도 근거로 구분해야 합니다.",
+      "evidence_refs": [
+        "O1",
+        "A1"
+      ]
+    }
+  ],
+  "candidate_link_targets": [
+    {
+      "reference_id": "A1",
+      "asset_id": "soc-victim",
+      "observation_field": "agent_ip",
+      "address": "10.77.30.20"
+    }
+  ],
+  "evidence_question_method": "MODEL_GENERATED_READ_ONLY_QUESTION",
+  "non_auth_input_sha256": "db3cc6fd0a78f1c81054868c98b295b83f5665cd01fdb0ebbc95394e4671466e"
+}

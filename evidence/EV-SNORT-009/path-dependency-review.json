@@ -1,0 +1,99 @@
+{
+  "scope": "READ_ONLY_SOURCE_REVIEW_NO_NATIVE_SNORT_NO_PROJECT_IMPORT_NO_SSH_NO_TESTS_NO_DEPLOYMENT",
+  "author": "snort_deploy_review subagent",
+  "observed_at_utc": "2026-11-25T04:02:54.0620616Z",
+  "source_archive": {
+    "path": "runtime/snort-build-2026-11-24/input-plan-01/resumed-outputs/snort3-source.tar.gz",
+    "bytes": 3736679,
+    "sha256": "13031c090768b8321ed2a8d49bd550e10bbaacf6358d7474709379d7d20128c0",
+    "upstream_commit": "14aeb09f5a0856812dbe08ead3c21f99e8860aa0",
+    "upstream_archive_url": "https://github.com/snort3/snort3/archive/14aeb09f5a0856812dbe08ead3c21f99e8860aa0.tar.gz",
+    "hash_verified_locally": true,
+    "extraction": "Source text and selected member hashes read from archive in memory; no source code executed and no archive member extracted to disk."
+  },
+  "canonical_paths": {
+    "configuration": "/usr/local/etc/snort/snort.lua",
+    "defaults": "/usr/local/etc/snort/snort_defaults.lua",
+    "rules": "/usr/local/etc/snort/rules/9100-local.rules",
+    "pinned_binary": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+    "pinned_daq_directory": "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+    "authority": [
+      "docs/04-deployment/10_IMPLEMENTATION_PLAN.md:183 explicitly selects canonical configuration and -T -c invocation",
+      "snort/config/snort.lua:9 selects /usr/local/etc/snort/rules and :83 includes 9100-local.rules",
+      "docs/01-requirements/04_REQUIREMENTS_SPECIFICATION_V2.md:273 has /etc/snort example, superseded in precedence by implementation-plan concrete path"
+    ]
+  },
+  "source_candidates": [
+    {
+      "sha256": "fe462391de116b99f74bc7a9426e1cef4a2113d56e19228602bba1880a95cbd8",
+      "path": "snort/config/snort.lua"
+    },
+    {
+      "sha256": "d2eaee5d106c75cf78a47385104bb8404a9e22ea500971b1ae50cc6df1eb2117",
+      "path": "snort/rules/9100-local.rules"
+    },
+    {
+      "path": "lua/snort_defaults.lua",
+      "sha256": "080c0ee5d9fdbe55ad0beec9cd406dc719aa87af193bbf768b229be6bd482eba",
+      "bytes": 55688,
+      "source": "member within pinned archive"
+    }
+  ],
+  "include_resolution": {
+    "source_conclusion": "An absolute -c /usr/local/etc/snort/snort.lua locates adjacent snort_defaults.lua through the active parse directory before working-directory fallback. No --include-path, --lua or helper launcher is needed for config/rule resolution.",
+    "refs": [
+      "src/main/bootstrap.lua:96-138 defines include, calls FFI push_include_path then dofile",
+      "src/managers/module_manager.cc:645-651 push_include_path calls get_config_file and pushes parse location",
+      "src/parser/parse_conf.cc:138-153 derives current parse-directory and config-directory candidates",
+      "src/parser/parse_conf.cc:170-197 resolves absolute arguments directly, otherwise explicit include directory, current parse directory, config directory, then working directory",
+      "src/parser/config_file.cc:167-192 config_conf sets directory from -c filename",
+      "src/main/shell.cc:619-641 pushes absolute root config path as parse location before loading"
+    ],
+    "arbitrary_cwd": "Source-supported inference; requires root operational executor native -T and PCAP proof from a CWD outside canonical directory before runtime PASS.",
+    "environment_caveat": "Do not supply include-path, Lua overrides, environment RULE_PATH predefinitions or a replacement binary; pin actual runtime CLI and DAQ. Existing environment/runtime dependencies require fresh observation."
+  },
+  "minimal_dependency_closure": {
+    "files_to_deploy": [
+      "/usr/local/etc/snort/snort.lua",
+      "/usr/local/etc/snort/snort_defaults.lua",
+      "/usr/local/etc/snort/rules/9100-local.rules"
+    ],
+    "additional_lua_helpers_required": [],
+    "launcher_required": false,
+    "justification": [
+      "Pinned lua/snort_defaults.lua has no include, require, dofile or loadfile dependency calls.",
+      "Defaults are self-contained tables plus snort_whitelist_append(default_whitelist) at line1401.",
+      "snort_whitelist_append is supplied by binary bootstrap.lua:48-50; bootstrap is embedded using src/main/CMakeLists.txt:63-72 and loaded by shell.cc:551.",
+      "Classification/reference values are tables in defaults (default_references line425; default_classifications line441), assigned in repository config; no classification.config/reference.config needed.",
+      "The retained config has no file_magic.rules, sensitive_data.rules, talos.lua or alternate policy include."
+    ],
+    "native_cli_shape": [
+      "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+      "--daq",
+      "pcap",
+      "--daq-dir",
+      "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+      "-c",
+      "/usr/local/etc/snort/snort.lua"
+    ],
+    "note": "The above closure covers config/rule filesystem inputs only; existing binary, libraries and DAQ are preserved and must remain pinned."
+  },
+  "prior_evidence_limit": {
+    "references": [
+      "docs/04-deployment/SNORT_GENERAL_WEB_EXECUTION_2026-11-25.md",
+      "evidence/EV-SNORT-008/source/verify-general-results-03.py:240-257",
+      "evidence/EV-SNORT-008/final/native-T.stdout"
+    ],
+    "prior_commands": "EV-SNORT-008 used --include-path pointing at pinned installation etc/snort and --lua rewriting RULE_PATH/ips.include/IPS path to private RUN.",
+    "consequence": "EV-SNORT-008 does not prove canonical default deployment; new native config-T/same PCAP evidence is required."
+  },
+  "backup_and_rollback_review": [
+    "Before any write, read and inventory each canonical leaf plus ancestors with no-follow identity checks; distinguish absent, regular existing, directory, symlink, mount and hardlink state. Abort on unexplained type, symlink or drift.",
+    "Create-only private backup directory and manifest must precede mutation. For each existing regular target preserve exact bytes, SHA256, ownership, mode and applicable timestamps/xattrs/ACL. Record absence explicitly for targets that do not yet exist.",
+    "Do not chmod/chown preexisting canonical ancestors or recursively replace their contents. Create only missing directories and record which were created. Preserve unowned sibling files.",
+    "Use exclusive create/no-follow for absent leaves and same-directory staged verified bytes with drift-checked atomic replacement for existing leaves. Do not overwrite without matching captured preimage.",
+    "On failure, restore only owned changed leaves when current hash/identity matches deployed bytes; refuse rollback on independent drift. For originally absent leaves remove only exact owned deployed files, then rmdir only owned new empty directories. No recursive deletion.",
+    "Keep backup and failed validation evidence; do not uninstall or replace binary/libraries, start Snort service, modify live interfaces or change production Suricata."
+  ],
+  "runtime_status": "NOT VERIFIED by this read-only review"
+}

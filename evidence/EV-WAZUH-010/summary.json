@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-WAZUH-010",
+  "recorded_at_utc": "2026-11-28T11:54:22.355955+00:00",
+  "result": "PASS",
+  "scope": "VM_BOOT_EXISTING_AGENTS_RECONNECTED_AND_ONE_BENIGN_WEB_LOG_PATH",
+  "project_status": "IMPLEMENTATION IN PROGRESS",
+  "native_trace": {
+    "scope": "ONE_BENIGN_LAB_HEAD_WEB_LOG_PATH",
+    "result": "PASS",
+    "source_message_sha256": "edbf9f528f7dd22e919a768ff4eb647c560f32a20c35caaa0a38586d3c7cdd46",
+    "source_cursor_sha256": "4d12656e3c9b76b7c6f612f5bbc9516ecdd5d4a598807b5e2cf72861faa34bbb",
+    "web_pid": 952,
+    "source_boot_id": "509f1f72-75ea-43f4-8e06-f69afdb5e762",
+    "manager_event_id": "1795866536.63148",
+    "manager_timestamp": "2026-11-28T11:48:56.772+0000",
+    "rule_id": "100130",
+    "agent_id": "002",
+    "level": 3,
+    "description": "SOC-INFO: Lab HTTP request observed; method=HEAD, status=200.",
+    "indexer_index": "wazuh-alerts-4.x-2026.11.28",
+    "indexer_document_id": "Hg78IaIB88Lf9FBiv_Z_",
+    "manager_indexer_fields_equal": true,
+    "ca_hostname_leaf_verified": true,
+    "dashboard_matching_rows": 1,
+    "dashboard_time_scope": "RECENT",
+    "accepted_alert_counted": false,
+    "intrusion_verdict": "NOT VERIFIED",
+    "model_calls": 0,
+    "actions_created": 0
+  },
+  "browser": {
+    "source": "Actual CUA visible DOM observation, manually summarized, not a screenshot or synthetic fixture",
+    "at_display_kst": "2026-11-28 20:50:19",
+    "filter": "ALERT_METADATA",
+    "agent_statuses": {
+      "001": "Active",
+      "002": "Active"
+    },
+    "matching_web_rows": 1,
+    "row_time_kst": "2026-11-28 20:48:56",
+    "rule_id": "100130",
+    "agent_id": "002",
+    "message": "SOC-INFO: Lab HTTP request observed; method=HEAD, status=200.",
+    "scope_note": "Collection metadata separate from accepted security alerts and intrusion verdicts"
+  },
+  "running_vm_count_observed": 4,
+  "vmx_selected_network_and_hardware_unchanged": [
+    {
+      "role": "gateway",
+      "selected_hardware_network_fields_unchanged": true
+    },
+    {
+      "role": "sensor",
+      "selected_hardware_network_fields_unchanged": true
+    },
+    {
+      "role": "victim",
+      "selected_hardware_network_fields_unchanged": true
+    },
+    {
+      "role": "attacker",
+      "selected_hardware_network_fields_unchanged": true
+    }
+  ],
+  "existing_repo_protected_files": [
+    {
+      "path": "dashboard/collection_logs.py",
+      "unchanged": true
+    },
+    {
+      "path": "dashboard/static/console.js",
+      "unchanged": true
+    },
+    {
+      "path": "dashboard/app.py",
+      "unchanged": true
+    },
+    {
+      "path": "wazuh/rules/local_rules.xml",
+      "unchanged": true
+    },
+    {
+      "path": "docs/ai/approved-model-runtime-lock.json",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/runtime-gates.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/investigation-board-2026-11-27/workqueue-application/state/work.json",
+      "unchanged": true
+    }
+  ],
+  "sensor_victim_config_keys_metadata_preserved": true,
+  "manager_existing_config_rules_decoder_keys_preserved": true,
+  "runtime_versions_observed": {
+    "suricata": "8.0.6",
+    "wazuh_manager": "4.14.7",
+    "wazuh_agents": "4.14.7"
+  },
+  "new_versions_installed": [],
+  "native_configuration_checks": {
+    "analysisd_test_exit": 0,
+    "derived_positive_passed": 1,
+    "derived_negative_passed": 3,
+    "source": "DERIVED_PREDICATE_FIXTURES_NOT_NATIVE_DELIVERY"
+  },
+  "preserved_failures": {
+    "native_web_rule_delivery": [
+      "web-log-20261128-01",
+      "web-log-20261128-02",
+      "web-log-20261128-03"
+    ],
+    "configuration_fixture_failures": [
+      "native-config-bundle-01",
+      "native-config-bundle-03",
+      "native-config-bundle-04"
+    ],
+    "transport_read_failures": [
+      "tty-attempt-01",
+      "sensor-before-01 XML observer multi-root",
+      "victim-before-01 channel did not open"
+    ],
+    "first_indexer_query": {
+      "status": 200,
+      "hits": 0,
+      "observed_at_utc": "2026-11-28T11:49:00.366882+00:00"
+    }
+  },
+  "manager_container_restarts": 4,
+  "vm_ssh_session_closed_exit": 0,
+  "guests_left_running": true,
+  "guest_config_or_key_changes": 0,
+  "new_remote_syslog_ports": 0,
+  "archives_enabled": false,
+  "elk_started": false,
+  "model_calls": 0,
+  "actions_created": 0,
+  "remaining_operational_issue": {
+    "read_bytes": 65536,
+    "matching_error_lines_in_tail": 840,
+    "last_matching_error": "2026/11/28 11:51:47 wazuh-analysisd: ERROR: Too many fields for JSON decoder.",
+    "source_event_attribution": "NOT VERIFIED"
+  },
+  "formal_gate_ledger_unchanged": true,
+  "formal_gate_status_retained": {
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "limitations": [
+    "PASS is for one measured benign HEAD and current Agent recovery, not complete SIEM health, lossless collection, intrusion or SQL execution.",
+    "Rule scope is this Agent journal and Python GET/HEAD access format; unit/PID identity for this case is separately tied to the native journal.",
+    "Metadata rows remain source_review NOT_VERIFIED and counts_as_accepted_alert false in the product; no blanket source admission was made.",
+    "Other JSON decoder errors remain unattributed and unresolved."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "result": "PASS",
+  "scope": "LOCAL_SIEM_TOOL_SECURITY_AND_NORMALIZATION_CONTRACT_ONLY",
+  "local_test_execution_provenance": "RUNTIME",
+  "test_response_provenance": "SYNTHETIC_CONSTRUCTED",
+  "before_legacy_failures": 2,
+  "review_projection_failures_preserved": 1,
+  "final_dedicated_passed": 96,
+  "existing_direct_consumer_passed": 18,
+  "after_passed": 114,
+  "tests": [
+    {
+      "stage": "before-reproduction",
+      "test_cases": 2,
+      "failures": 2,
+      "exit_code": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\test_before_behavior.py",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\before-reproduction.xml"
+      ],
+      "stdout_sha256": "b431ff99817156332ae847661f39eb2d2b4234ee9c1957966bef00b3c6127ef9",
+      "execution_provenance": "RUNTIME",
+      "inputs": "SYNTHETIC_CONSTRUCTED_OR_SYNTHETIC_UNIT_FIXTURES"
+    },
+    {
+      "stage": "review-projection-before",
+      "test_cases": 1,
+      "failures": 1,
+      "exit_code": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/test_ai_siem_tool.py::test_legacy_synthetic_origin_overrides_a_collector_runtime_declaration",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\pytest-projection-before-temp",
+        "--junitxml=runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\review-projection-before.xml"
+      ],
+      "stdout_sha256": "0fd779b35487a67a8e5a76092699d11ef3e093d65fc64f1acc111670ca950156",
+      "execution_provenance": "RUNTIME",
+      "inputs": "SYNTHETIC_CONSTRUCTED_OR_SYNTHETIC_UNIT_FIXTURES"
+    },
+    {
+      "stage": "after-final-boundaries",
+      "test_cases": 96,
+      "failures": 0,
+      "exit_code": 0,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/test_ai_siem_tool.py",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\pytest-final-boundary-temp",
+        "--junitxml=runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\after-final-boundaries.xml"
+      ],
+      "stdout_sha256": "6f4bae639aec883b0229fbc3ddc5420077466b4e0a78289d23bb19d1503fbd45",
+      "execution_provenance": "RUNTIME",
+      "inputs": "SYNTHETIC_CONSTRUCTED_OR_SYNTHETIC_UNIT_FIXTURES"
+    },
+    {
+      "stage": "after-dependent",
+      "test_cases": 18,
+      "failures": 0,
+      "exit_code": 0,
+      "command": [
+        "python",
+        "runtime\\ops-validation-2026-11-24\\recovery-ai-provenance-fix-20261125-01\\run-dependent-regression.py",
+        "tests/test_ai_tools.py",
+        "tests/test_ai_security.py",
+        "tests/test_ai_evidence_provenance.py",
+        "tests/test_ai_orchestrator.py",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\pytest-dependent-temp",
+        "--junitxml=runtime\\ops-validation-2026-11-24\\recovery-siem-tool-fix-20261125-01\\after-dependent.xml"
+      ],
+      "stdout_sha256": "dd935f299cca91f18c1167316702b9c82c1230d81139e22a3ba7955944d429d8",
+      "execution_provenance": "RUNTIME",
+      "inputs": "SYNTHETIC_CONSTRUCTED_OR_SYNTHETIC_UNIT_FIXTURES"
+    }
+  ],
+  "source_protected_files_unchanged": [
+    "analyzer/ai/orchestrator.py",
+    "analyzer/ai/schemas/evidence.py",
+    "analyzer/models.py",
+    "tests/test_ai_tools.py"
+  ],
+  "approval_store_before_after_bytes_equal": true,
+  "approval_store_before_and_after_sha256": "1fe1e57d4fa7edee0c2ae10d462b23c265fd4821e0b8ed63ef62cb6e075d89cd",
+  "test_only_default_approval_storage_path_isolation": true,
+  "actual_network_siem_model_service_or_role_changes": 0,
+  "complete_native_Indexer_HTTP_response_captured_by_these_tests": false,
+  "account_role_authorization": "NOT VERIFIED; reviewed least-privilege search principal and field permissions required",
+  "live_TLS_CA_hostname_leaf_and_auth_search": "NOT VERIFIED; fake HTTPS only",
+  "live_SIEM_tool_acceptance": "BLOCKED",
+  "global_gates": "BLOCKED"
+}

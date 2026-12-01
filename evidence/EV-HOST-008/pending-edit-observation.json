@@ -1,0 +1,199 @@
+{
+  "evidence_id": "EV-HOST-008",
+  "schema_version": 1,
+  "recorded_at": "2026-11-23T21:57:57.394619+09:00",
+  "scope": "Single native VMnet10 host-attachment pending edit, cancelled without Apply/OK",
+  "data_provenance": {
+    "gui": "RUNTIME_GUI_PENDING",
+    "saved_state": "RUNTIME_READONLY_SNAPSHOTS",
+    "user_actions": "USER_CONFIRMATION"
+  },
+  "result": "BLOCKED",
+  "pending_edit_observation_result": "PASS",
+  "apply_impact_result": "BLOCKED",
+  "editor": {
+    "product_version": "17.5.2.23775571",
+    "pid": 18556,
+    "window_id": 1312748,
+    "exact_executable": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmnetcfg.exe"
+  },
+  "earlier_admin_gui_reference": "evidence/EV-HOST-007/editor-observation.json",
+  "pending_gui": {
+    "network": "VMnet10",
+    "upper_row_type": "Custom",
+    "upper_host_connection": "-",
+    "lower_host_only_radio_selected": true,
+    "connect_host_virtual_adapter_checked": false,
+    "use_local_dhcp_checked": false,
+    "subnet": "10.77.10.0",
+    "mask": "255.255.255.0",
+    "nat_settings_enabled": false,
+    "dhcp_settings_enabled": false,
+    "apply_enabled": true,
+    "scope_preview_observed": false,
+    "source": "Preserved screenshot for selected row/radio/check values; tree also confirms subnet/mask and enabled Apply",
+    "type_display_interpretation": "NOT VERIFIED: upper Custom and lower Host-only are both recorded; neither proves saved network-type or approved-architecture change"
+  },
+  "saved_state_during_pending": {
+    "ipv4_active": "10.77.10.1/24",
+    "ipv4_persistent": "10.77.10.1/24",
+    "use_adapter": 1,
+    "adapter_installed": 1,
+    "matching_successful_query_ids": [
+      "VMNET10-ADAPTER",
+      "VMNET10-IPV4-ActiveStore",
+      "VMNET10-ROUTES-ActiveStore",
+      "VMNET10-IPV4-PersistentStore",
+      "VMNET10-IPV6",
+      "VMNET10-IP-INTERFACE",
+      "VMNET10-BINDINGS",
+      "VMWARE-CONFIG-HASHES",
+      "VMNET10-REGISTRY",
+      "SHARED-VMWARE-SERVICES",
+      "SCOPED-REPO-SOURCE-HASHES"
+    ],
+    "repeated_unverified_queries": [
+      {
+        "id": "VMNET10-ROUTES-PersistentStore",
+        "error_id": "CmdletizationQuery_NotFound_InterfaceIndex,Get-NetRoute",
+        "result": "BLOCKED"
+      }
+    ],
+    "result": "PASS",
+    "meaning": "Only the 11 successful bounded queries were equal across before/pending/after. No live transition occurred in those saved facts."
+  },
+  "stages": [
+    {
+      "stage": "before",
+      "completed_at": "2026-11-23T21:52:22.4918952+09:00",
+      "query_count": 12,
+      "successful_query_count": 11
+    },
+    {
+      "stage": "pending",
+      "completed_at": "2026-11-23T21:54:55.4464963+09:00",
+      "query_count": 12,
+      "successful_query_count": 11
+    },
+    {
+      "stage": "after",
+      "completed_at": "2026-11-23T21:56:09.6709305+09:00",
+      "query_count": 12,
+      "successful_query_count": 11
+    }
+  ],
+  "authority": {
+    "existing_scope": "VMnet10은 Lab 전용이며 재연결 가능",
+    "existing_reference": "evidence/EV-HOST-006/scope-confirmation.json",
+    "manual_edit": {
+      "classification": "USER_CONFIRMATION",
+      "statement": "체크만 해제했고 적용 전"
+    },
+    "manual_cancel": {
+      "classification": "USER_CONFIRMATION",
+      "statement": "Cancel로 닫기 완료"
+    },
+    "common_nat_dhcp_disruption_authorized": false,
+    "note": "Existing VMnet10-only authority is not extended to shared-service disruption; no repeat owner confirmation required."
+  },
+  "actions": {
+    "agent_checkbox_inputs": 0,
+    "user_reported_pending_checkbox_edits": 1,
+    "apply_clicks": 0,
+    "ok_clicks": 0,
+    "elevated_input_retries": 0,
+    "administrator_selection_and_checkbox": "User performed; root observed screenshot/tree",
+    "cancel": "User performed; process absence independently observed",
+    "network_settings_applied": [],
+    "service_operations": [],
+    "registry_writes": []
+  },
+  "closure": {
+    "process_count": 0,
+    "observed_at": "2026-11-23T21:56:04.8380431+09:00",
+    "result": "PASS",
+    "limitation": "Cancel of pending edits is not an exercised network rollback or restore test."
+  },
+  "apply_impact": {
+    "result": "BLOCKED",
+    "reason": "The observed pending screen did not expose Apply scope or common-service impact. Existing plan requires withholding Apply in this condition.",
+    "other_vmnet_effect": "NOT VERIFIED",
+    "common_nat_dhcp_effect": "NOT VERIFIED",
+    "no_more_same_gui_retries": "Further identical pending-edit cycles are not proposed as a way to establish impact.",
+    "next_review": "Proposed shared-service disruption scope and type-display acceptance criteria must be resolved before any actual Apply operation."
+  },
+  "source_artifacts": [
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/gui/change-settings-request.json",
+      "sha256": "62d88a4a97825fa4ef34afc20ad5bd5dd35eed2a0254ee2b168a8325d77bbde9",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/gui/computer-use-guide.json",
+      "sha256": "16a9419ced3d4abbc9dfb1ba3e4c82a0575a2898c6840c524772cc3c93ea288a",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/gui/editor-admin-pending-host-unchecked.json",
+      "sha256": "daaccd902438109f10f575341eb5af2afb11d214e839d04b5ed8760a94f5841e",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/gui/editor-admin-pending-host-unchecked.png",
+      "sha256": "1a41b94a9aa744cb16971db68cf3e4be299efab9b59a1122ef6401a4e7a04706",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/gui/editor-initial.json",
+      "sha256": "8a3a9e3d36e68ad24fafbd6e0a7fa6ca4b2c71fd73693ad3a5abf2271f7d799e",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/gui/launch-editor.json",
+      "sha256": "dc49f01b23ae3d107f7aa3a351c37e5621afc18fc183701baf10f20d312df9e4",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/baseline/before-state-raw.json",
+      "sha256": "11c35e3e8ba4af01a02e972c19cd2899e4c5fc786ffb5107bc6ca7a4392c87b5",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/baseline/pending-state-raw.json",
+      "sha256": "160e8733486f506ccbe439ea8ddb5eb0f2f0d8bd79e20089bcad444490a8ac58",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/baseline/after-state-raw.json",
+      "sha256": "6a25e139027745d611f759aadca7790c85f3e0894cd6b7fa3c7120ad3fd8524a",
+      "local_only": true
+    },
+    {
+      "path": "runtime/wp04-editor-edit-precheck-2026-11-23/baseline/editor-process-after-raw.json",
+      "sha256": "19704bccaf3a95583319721e6974887e769abf154c8172790833725cb24a3113",
+      "local_only": true
+    }
+  ],
+  "host_comparison": {
+    "path": "evidence/EV-HOST-008/host-state-comparison.json",
+    "sha256": "eb37c6f29d265c8ee8700e6a2c654d6356b0769db62c6a33bca3c5ad044d81f2",
+    "local_only": false
+  },
+  "privacy": "Unrelated network details/screenshots and raw process/config evidence stay Git ignored locally.",
+  "scope_limits": [
+    "No continuous host monitoring",
+    "No proof of all other VMnet configuration equality",
+    "No restore/import/VM boot/packet visibility retest",
+    "Source-watch equality precedes deliberate current documentation updates"
+  ],
+  "gate_effect": {
+    "GATE-HOST-01": "BLOCKED",
+    "GATE-MIRROR-01": "FAIL",
+    "GATE-NET-01": "BLOCKED"
+  },
+  "git": {
+    "branch": "main",
+    "base_sha": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "new_commit": false
+  }
+}

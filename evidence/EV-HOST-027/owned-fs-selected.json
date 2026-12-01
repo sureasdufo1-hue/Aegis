@@ -1,0 +1,107 @@
+{
+  "IDS_commands": 0,
+  "before_after_fullguard": "PASS",
+  "clone_child": {
+    "close_fds_range": [
+      3,
+      1024
+    ],
+    "exit_code": 0,
+    "owned_child_reclaimed": false,
+    "pid": 69721,
+    "pre_fork_fd_inventory": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "stdin_closed": true,
+    "stdout_bytes": 1116,
+    "stdout_sha256": "667a00547c37ccaa020fc88ef0368a137e82bd539438181c112a549d94bc6fa2"
+  },
+  "clone_result": {
+    "auth_new_sha256": "4d98f57c88609aa1581225212e858b78786ce9b85fe4ecd5aa276b3a3b588469",
+    "backup_scope": "FRESH_OWNED_CLONE_READ_NOT_FRESH_LAB_BACKUP",
+    "backup_sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+    "child_chroot_and_outside_fd_closure": true,
+    "clone_auth_restored_sha256": "43a38deec5478167e03032b9d874104f428f30b2bbc9aa4730649ead20d2166a",
+    "data_provenance": "SYNTHETIC",
+    "duplicate_cas_refused": true,
+    "fixture_identities": {
+      "/etc/suricata/rules/9020-auth-validation.rules": {
+        "device": 64512,
+        "inode": 269262
+      },
+      "/var/lib/soc-lab-web/20261124-01/.lock": {
+        "device": 64512,
+        "inode": 269264
+      },
+      "/var/lib/soc-lab-web/20261124-01/state.json": {
+        "device": 64512,
+        "inode": 269263
+      }
+    },
+    "nonblocking_contention": true,
+    "owned_handle_cleanup": "PASS",
+    "production_deployment": "BLOCKED",
+    "result": "PASS",
+    "retained_stream_body": false,
+    "root_identity": [
+      64512,
+      269251
+    ],
+    "runtime_admission": "BLOCKED",
+    "scope": "OWNED_CHROOT_OS_PRIMITIVES_SYNTHETIC_ONLY",
+    "service_operations": 0,
+    "state_sha256": "11a7422b5db0efb6709c2f0892b79c53d8ad3de4dcdb95ae601b15e0bc131e49",
+    "streamed_bytes": 245760
+  },
+  "clone_root": "/var/lib/soc-lab-auth-io-selftest-20261126/run-01/rootfs",
+  "clone_root_identity": [
+    64512,
+    269251
+  ],
+  "completed_at": "2026-11-25T19:33:17.784247+00:00",
+  "component_tests": {
+    "FD": 58,
+    "draft": 83,
+    "host_proof": 42,
+    "root_counts": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 282
+    },
+    "scope": "SYNTHETIC_FAKE_ONLY",
+    "service": 99
+  },
+  "global_gates": "BLOCKED",
+  "limits": [
+    "clone fixtures are SYNTHETIC",
+    "clone restore is not production restore",
+    "no production lock acquisition or candidate activation",
+    "new owned clone files are preserved, not removed",
+    "service/SC real backend and Root transaction not accepted"
+  ],
+  "production_preimage4_equal": true,
+  "production_root_identity": [
+    64512,
+    2
+  ],
+  "production_writes": 0,
+  "raw_body_public_export": false,
+  "result": "PASS",
+  "runtime_admission": "BLOCKED",
+  "scope": "ACTUAL_OWNED_CHROOT_FILE_PRIMITIVES_ONLY",
+  "service_controls": 0,
+  "source_pins": {
+    "fdio_sha256": "20bf7396bbca0ca280d3b8d2fe4bab1f6fa8e2750a8e1e790cde60459b8629cc",
+    "probe_sha256": "6f14ce0aad48521304e39198f1b60ef026498a5f32bf468c93dc18eeb9a0cc83",
+    "selftest_sha256": "fd55e19fa0b2c39666226f901e1a03a0fac0788224f71ce960cfc3630a564ef3"
+  },
+  "ssh_clients_closed": true,
+  "started_at": "2026-11-25T19:33:02.461805+00:00",
+  "test_traffic": 0
+}

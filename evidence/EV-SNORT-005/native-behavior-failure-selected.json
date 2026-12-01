@@ -1,0 +1,661 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "/helper/status/native_result/{listed selected keys}",
+  "selected": {
+    "automatic_retry_fallback_or_restart": false,
+    "behavior": {
+      "actual_victim_response_or_compromise": "NOT VERIFIED",
+      "cases": [
+        {
+          "case_id": "c01",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c02",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c03",
+          "snort_actual": {},
+          "snort_expected": {
+            "9100010": 1
+          }
+        },
+        {
+          "case_id": "c04",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c05",
+          "snort_actual": {},
+          "snort_expected": {
+            "9100011": 1
+          }
+        },
+        {
+          "case_id": "c06",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c07",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c08",
+          "snort_actual": {},
+          "snort_expected": {
+            "9100012": 1
+          }
+        },
+        {
+          "case_id": "c09",
+          "snort_actual": {},
+          "snort_expected": {
+            "9100013": 1
+          }
+        },
+        {
+          "case_id": "c10",
+          "snort_actual": {},
+          "snort_expected": {
+            "9100012": 1
+          }
+        },
+        {
+          "case_id": "c11",
+          "snort_actual": {},
+          "snort_expected": {
+            "9100010": 1
+          }
+        },
+        {
+          "case_id": "c12",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c13",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c14",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c15",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c16",
+          "snort_actual": {},
+          "snort_expected": {}
+        },
+        {
+          "case_id": "c17",
+          "snort_actual": {},
+          "snort_expected": {}
+        }
+      ],
+      "expected_sid_counts_changed": false,
+      "general_engine_equivalence": "NOT VERIFIED; deliberate raw-TCP versus normalized-URI differences retained.",
+      "icmp_24_25_26_and_reset_policy_behavior": "NOT VERIFIED; no ICMP boundary fixture in this HTTP corpus",
+      "input_data_provenance": "SYNTHETIC",
+      "other_alerts": [],
+      "result": "FAIL",
+      "scope": "FROZEN_SYNTHETIC_SEVENTEEN_FLOW_SNORT_SIGNATURE_BEHAVIOR_ONLY",
+      "selected_alerts": [],
+      "snort_revision_map": {
+        "9100001": 2,
+        "9100002": 3,
+        "9100010": 3,
+        "9100011": 2,
+        "9100012": 2,
+        "9100013": 2,
+        "9100020": 2,
+        "9100021": 2,
+        "9100022": 2,
+        "9100030": 2
+      },
+      "stage": "complete",
+      "suricata_comparison_reference": {
+        "bytes": 90385,
+        "path": "runtime/web-auth-validation-2026-11-25/offline-prototype-01/suricata-partial-independent-analysis-01.json",
+        "scope": "Historical Suricata-only partial analysis; full offline01 job remains FAIL; not re-executed here.",
+        "sha256": "f5791ede67ae1b427a59e877add681340873323420f08959bab8e427048aa7bd"
+      },
+      "suricata_execution": "NOT EXECUTED in this job"
+    },
+    "data_provenance": "SYNTHETIC",
+    "ended_at_utc": "2026-11-24T20:12:54.826363+00:00",
+    "error_type": "RuntimeError",
+    "execution_provenance": "RUNTIME",
+    "filesystem_before": {
+      "mount_namespace_id": "mnt:[4026532788]",
+      "mountinfo_bytes": 5763,
+      "mountinfo_sha256": "7ef0b8dfe1d22d98390471b56f8e4ebbd4bfc2b33da398010bceb6674e13abbf",
+      "pid1_mount_namespace_id": "mnt:[4026531841]",
+      "production_write_probe": false,
+      "readonly_paths": [
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/etc/suricata",
+          "path": "/etc/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/usr/bin/suricata",
+          "path": "/usr/bin/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/lib/suricata",
+          "path": "/var/lib/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/var/log/suricata",
+          "path": "/var/log/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata",
+          "path": "/run/suricata",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/run/suricata.pid",
+          "path": "/run/suricata.pid",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4111
+        },
+        {
+          "ancestor_symlink_free": true,
+          "effective_filesystem_path": "/opt/soc-lab/snort-3.12.2.0",
+          "path": "/opt/soc-lab/snort-3.12.2.0",
+          "path_state": "PRESENT",
+          "st_rdonly": true,
+          "statvfs_flags": 4099
+        }
+      ],
+      "result": "PASS",
+      "scope": "Observed visible-path VFS read-only flags; not an adversarial escape proof or pseudo-filesystem write exclusion.",
+      "writable_path": {
+        "ancestor_symlink_free": true,
+        "effective_filesystem_path": "/var/lib/soc-lab-web-auth/20261125-offline-02",
+        "path": "/var/lib/soc-lab-web-auth/20261125-offline-02",
+        "path_state": "PRESENT",
+        "st_rdonly": false,
+        "statvfs_flags": 4098
+      }
+    },
+    "global_gates": "BLOCKED",
+    "hardcap_before": {
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        8388608,
+        8388608
+      ],
+      "memory.events": {
+        "bytes": 53,
+        "path": "/sys/fs/cgroup/system.slice/soc-snort-offline-20261125-offline-02.service/memory.events",
+        "selected": {
+          "high": "0",
+          "low": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_group_kill": "0",
+          "oom_kill": "0"
+        },
+        "sha256": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2"
+      },
+      "memory.high": 939524096,
+      "memory.max": 1073741824,
+      "memory.swap.max": 0,
+      "pids.max": 64
+    },
+    "inputs_before": {
+      "native_validation_rule_file_count": 1,
+      "native_validation_source_sid_count": 10,
+      "original_runtime_pcap_or_global_gate_acceptance": "BLOCKED; these inputs are SYNTHETIC",
+      "production_sources": [
+        {
+          "bytes": 11361,
+          "ctime_ns": 1795514987544878066,
+          "device": 64512,
+          "gid": 110,
+          "inode": 527188,
+          "mode": "0o644",
+          "mtime_ns": 1795514987542878017,
+          "nlink": 1,
+          "path": "/etc/suricata/suricata.yaml",
+          "sha256": "5cad159728ae2788313973366d14c65ef517f02b79d0c7f300c3d0cbe8426020",
+          "uid": 0
+        },
+        {
+          "bytes": 11935312,
+          "ctime_ns": 1787576694014424004,
+          "device": 64512,
+          "gid": 0,
+          "inode": 12739,
+          "mode": "0o755",
+          "mtime_ns": 1783452845000000000,
+          "nlink": 1,
+          "path": "/usr/bin/suricata",
+          "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+          "uid": 0
+        },
+        {
+          "bytes": 45352269,
+          "ctime_ns": 1787623009371845099,
+          "device": 64512,
+          "gid": 110,
+          "inode": 37160,
+          "mode": "0o644",
+          "mtime_ns": 1787623009370845167,
+          "nlink": 1,
+          "path": "/var/lib/suricata/rules/suricata.rules",
+          "sha256": "d2b5afbbdcc44de975d21874668ff771a8de2674e51117ef56b2464b2d9c20b5",
+          "uid": 0
+        },
+        {
+          "bytes": 698,
+          "ctime_ns": 1795505158796989397,
+          "device": 64512,
+          "gid": 110,
+          "inode": 527203,
+          "mode": "0o644",
+          "mtime_ns": 1795505158796989397,
+          "nlink": 1,
+          "path": "/etc/suricata/rules/9039-lab-validation.rules",
+          "sha256": "ef1904db6b0b027c09f3d229f4bfb75e74df2a1a06a9ad8d1943839661b74f64",
+          "uid": 0
+        },
+        {
+          "bytes": 741,
+          "ctime_ns": 1795514987538877919,
+          "device": 64512,
+          "gid": 110,
+          "inode": 527174,
+          "mode": "0o644",
+          "mtime_ns": 1795514987538877919,
+          "nlink": 1,
+          "path": "/etc/suricata/rules/9000-recon-validation.rules",
+          "sha256": "5e2492619ad01db86be8ec23c62fa224b26c3edbec4689a9c174e5ff31a6e070",
+          "uid": 0
+        }
+      ],
+      "production_suricata_rule_file_count": 3,
+      "production_suricata_source_sid_count": 52593,
+      "snort_rule_inventory": [
+        [
+          9100001,
+          2
+        ],
+        [
+          9100002,
+          3
+        ],
+        [
+          9100010,
+          3
+        ],
+        [
+          9100011,
+          2
+        ],
+        [
+          9100012,
+          2
+        ],
+        [
+          9100013,
+          2
+        ],
+        [
+          9100020,
+          2
+        ],
+        [
+          9100021,
+          2
+        ],
+        [
+          9100022,
+          2
+        ],
+        [
+          9100030,
+          2
+        ]
+      ],
+      "stage_sources": [
+        {
+          "bytes": 2432,
+          "path": "/var/lib/soc-lab-web-auth/20261125-offline-02/9100-local.rules",
+          "sha256": "670d460686159a0fb22ad2d2e8688df8bd3eab369c9735eb3342df8c2e8a0750"
+        },
+        {
+          "bytes": 16193,
+          "path": "/var/lib/soc-lab-web-auth/20261125-offline-02/combined.synthetic.pcap",
+          "sha256": "b9fb9d60d9ed400eff0ccdc2a39860650335bfe1996285f15b3bd168bf596434"
+        },
+        {
+          "bytes": 11528,
+          "path": "/var/lib/soc-lab-web-auth/20261125-offline-02/corpus-manifest.json",
+          "sha256": "5031c19004087cd6c0774d999aa936d666840c4f22225bfa87a1bf8af32a13db"
+        },
+        {
+          "bytes": 17592,
+          "path": "/var/lib/soc-lab-web-auth/20261125-offline-02/expectations.json",
+          "sha256": "bd116916b01f54e7f95bdea96f0a8fd28a59a027447a37467d1b9c05e59e8d6d"
+        },
+        {
+          "bytes": 1662,
+          "path": "/var/lib/soc-lab-web-auth/20261125-offline-02/snort-expectations.json",
+          "sha256": "960af9b953737175f099ffbdc927a4b50af9277e8f51519e11d133e03bcb9551"
+        },
+        {
+          "bytes": 1021,
+          "path": "/var/lib/soc-lab-web-auth/20261125-offline-02/snort-http.lua",
+          "sha256": "2bff27b324911451d81322e7cd2cdbc67d6159e42640bc4c0543e08c4cdd3dfe"
+        }
+      ],
+      "suricata_native_execution": "NOT EXECUTED; historical comparison is a separate reference",
+      "synthetic_cases": 17,
+      "synthetic_frames": 170
+    },
+    "invocation_id": "142de279966245f4ae4382992376aaeb",
+    "job_handle": {
+      "argv_sha256": "bddee41edc5431d485a567221c8b6fdac92dd39cf1e0b763ccc4365f848fa5df",
+      "cgroup": "0::/system.slice/soc-snort-offline-20261125-offline-02.service\n",
+      "cgroup_path": "/sys/fs/cgroup/system.slice/soc-snort-offline-20261125-offline-02.service",
+      "cgroup_sha256": "cc0c43d990a22927628d196b6b2237a390f8eea1e1af3d03a438b732d693e4a9",
+      "exe": "/usr/bin/python3.12",
+      "invocation_id": "142de279966245f4ae4382992376aaeb",
+      "pid": 17579,
+      "ppid": 1,
+      "start_ticks": 1995264
+    },
+    "limit_scope": "Actual cgroup hard limits; sampled combined-output/reserve checks can overshoot; no exact RSS or global OOM guarantee.",
+    "limits": {
+      "bad_resource_consecutive_samples": 2,
+      "child_term_grace_seconds": 5,
+      "combined_output_max": 8388608,
+      "cpu_seconds": 120,
+      "file_output_max": 8388608,
+      "memory_high": 939524096,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "psi_full_avg10_max": "1.00",
+      "ready_wait_seconds": 60,
+      "reserve_bytes": 1073741824,
+      "runtime_seconds": 180,
+      "tasks_max": 64
+    },
+    "native_commands": [
+      {
+        "argv": [
+          "/lib64/ld-linux-x86-64.so.2",
+          "--list",
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort"
+        ],
+        "ended_at_utc": "2026-11-24T20:12:53.779367+00:00",
+        "exit_code": 0,
+        "expected_exe": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "native_handle": {
+          "argv_sha256": "06f90266d1f1124b93f1d555b8586cf07263371c2272c5bdc33cfb37708153ed",
+          "cgroup": "0::/system.slice/soc-snort-offline-20261125-offline-02.service\n",
+          "cgroup_sha256": "cc0c43d990a22927628d196b6b2237a390f8eea1e1af3d03a438b732d693e4a9",
+          "exe": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "pid": 17590,
+          "ppid": 17579,
+          "start_ticks": 1995411
+        },
+        "pid": 17590,
+        "started_at_utc": "2026-11-24T20:12:53.545138+00:00",
+        "tag": "snort-loader"
+      },
+      {
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "--include-path",
+          "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+          "-V"
+        ],
+        "ended_at_utc": "2026-11-24T20:12:54.052934+00:00",
+        "exit_code": 0,
+        "expected_exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "native_handle": {
+          "argv_sha256": "9ee9173ee86d1ff91881d75a87355a390dd3cfd7a95f1b16a8f489e7c07274e6",
+          "cgroup": "0::/system.slice/soc-snort-offline-20261125-offline-02.service\n",
+          "cgroup_sha256": "cc0c43d990a22927628d196b6b2237a390f8eea1e1af3d03a438b732d693e4a9",
+          "exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "pid": 17593,
+          "ppid": 17579,
+          "start_ticks": 1995437
+        },
+        "pid": 17593,
+        "started_at_utc": "2026-11-24T20:12:53.808225+00:00",
+        "tag": "snort-version"
+      },
+      {
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "--include-path",
+          "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+          "--daq-list"
+        ],
+        "ended_at_utc": "2026-11-24T20:12:54.311792+00:00",
+        "exit_code": 0,
+        "expected_exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "native_handle": {
+          "argv_sha256": "ead4d8b1361d22577756a1b9adf72623fd384eaddd2f91ceb1d8166847f4f33f",
+          "cgroup": "0::/system.slice/soc-snort-offline-20261125-offline-02.service\n",
+          "cgroup_sha256": "cc0c43d990a22927628d196b6b2237a390f8eea1e1af3d03a438b732d693e4a9",
+          "exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "pid": 17596,
+          "ppid": 17579,
+          "start_ticks": 1995464
+        },
+        "pid": 17596,
+        "started_at_utc": "2026-11-24T20:12:54.074128+00:00",
+        "tag": "snort-daq"
+      },
+      {
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "--include-path",
+          "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+          "-c",
+          "/var/lib/soc-lab-web-auth/20261125-offline-02/snort-http.lua",
+          "-T",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261125-offline-02/native-logs/snort-T"
+        ],
+        "ended_at_utc": "2026-11-24T20:12:54.569746+00:00",
+        "exit_code": 0,
+        "expected_exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "native_handle": {
+          "argv_sha256": "e401be2ba7db3a5f4ebe853bd2b91fba391cb61fb65477238e1cf67a75ecf7dd",
+          "cgroup": "0::/system.slice/soc-snort-offline-20261125-offline-02.service\n",
+          "cgroup_sha256": "cc0c43d990a22927628d196b6b2237a390f8eea1e1af3d03a438b732d693e4a9",
+          "exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "pid": 17599,
+          "ppid": 17579,
+          "start_ticks": 1995490
+        },
+        "pid": 17599,
+        "started_at_utc": "2026-11-24T20:12:54.338353+00:00",
+        "tag": "snort-T"
+      },
+      {
+        "argv": [
+          "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "--daq",
+          "pcap",
+          "--daq-dir",
+          "/opt/soc-lab/snort-3.12.2.0/lib/daq",
+          "--include-path",
+          "/opt/soc-lab/snort-3.12.2.0/etc/snort",
+          "-c",
+          "/var/lib/soc-lab-web-auth/20261125-offline-02/snort-http.lua",
+          "-r",
+          "/var/lib/soc-lab-web-auth/20261125-offline-02/combined.synthetic.pcap",
+          "-l",
+          "/var/lib/soc-lab-web-auth/20261125-offline-02/native-logs/snort-r"
+        ],
+        "ended_at_utc": "2026-11-24T20:12:54.817169+00:00",
+        "exit_code": 0,
+        "expected_exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+        "native_handle": {
+          "argv_sha256": "8b9ca5ea67ad866d3143c99f33cd7b0e25c513780599d4f4607bcee8367119e1",
+          "cgroup": "0::/system.slice/soc-snort-offline-20261125-offline-02.service\n",
+          "cgroup_sha256": "cc0c43d990a22927628d196b6b2237a390f8eea1e1af3d03a438b732d693e4a9",
+          "exe": "/opt/soc-lab/snort-3.12.2.0/bin/snort",
+          "pid": 17602,
+          "ppid": 17579,
+          "start_ticks": 1995515
+        },
+        "pid": 17602,
+        "started_at_utc": "2026-11-24T20:12:54.593591+00:00",
+        "tag": "snort-r"
+      }
+    ],
+    "plan_sha256": "bc38a098dc5f3e43474b559a26c4d8983987cce8b25e40b71335b805be50baf8",
+    "processing": "NATIVE_SNORT_OFFLINE_PCAP",
+    "production_after": null,
+    "production_before": {
+      "boot_id": "a736428e-4bc6-4b38-9529-8f357b86fb79",
+      "native": {
+        "argv_sha256": "73eb5155ed7ddf4ff406f4f9e40dece2f5349abb0f831edb10d1b16297d6a087",
+        "cgroup_sha256": "8bb403c8d8314e2a57a6ede53c684e61224547a66a63be97a4f656695a3a226d",
+        "effective_uid": 110,
+        "exe": "/usr/bin/suricata",
+        "installed_binary_metadata": {
+          "bytes": 11935312,
+          "ctime_ns": 1787576694014424004,
+          "device": 64512,
+          "gid": 0,
+          "inode": 12739,
+          "mode": "0o755",
+          "mtime_ns": 1783452845000000000,
+          "nlink": 1,
+          "observation": "OBSERVED",
+          "path": "/usr/bin/suricata",
+          "sha256": "f685229a071e492b7e05e29d9185bec4dbd66feb2793f3244751ff5f2afe1037",
+          "uid": 0
+        },
+        "pid": 1312,
+        "ppid": 1,
+        "real_uid": 110,
+        "service_units": [
+          "suricata.service"
+        ],
+        "start_ticks": 1872
+      },
+      "unit": {
+        "ActiveState": "active",
+        "FragmentPath": "/usr/lib/systemd/system/suricata.service",
+        "Job": "",
+        "LoadState": "loaded",
+        "MainPID": "1312",
+        "SubState": "running",
+        "Type": "simple",
+        "UnitFileState": "enabled",
+        "unit": "suricata.service"
+      }
+    },
+    "ready_sha256": "488b1a4dbd1bf477083eaa04922111422fb61627bb5a4fdbcf44af29fad89e27",
+    "real_packet_capture_or_transmission": 0,
+    "reason": "FROZEN_BEHAVIOR_EXPECTATIONS_DIFFER",
+    "result": "FAIL",
+    "run_id": "20261125-offline-02",
+    "runtime_detection_agent_siem_or_master_gates": "BLOCKED; input is SYNTHETIC",
+    "scope": "PRIVATE_SYNTHETIC_SNORT_HTTP_OFFLINE_VALIDATION_ONLY",
+    "self_sha256": "5a840d52c9ffb7e2c35ed09efea133f0f17b763bdfa3c4ed18bcf947406e9152",
+    "snort_identity_before": {
+      "elf_count": 34,
+      "file_count": 350,
+      "glibc": "2.39",
+      "libdaq": "3.0.27",
+      "manifest_sha256": "5f21c86f3e7136176b2304816e50cd0f5ebc04864b6649ad52b9e0c2c6316997",
+      "native_runtime_execution": "NOT VERIFIED by source hashing alone",
+      "result": "PASS",
+      "snort": "3.12.2.0",
+      "verified_bytes": 31031108
+    },
+    "snort_native_T_counters": {
+      "total_rules_loaded": 10
+    },
+    "snort_native_readback_counters": {
+      "analyzed": 170,
+      "flows": 17,
+      "head_requests": 17,
+      "received": 170,
+      "requests": 17,
+      "responses": 17,
+      "total_rules_loaded": 10
+    },
+    "started_at_utc": "2026-11-24T20:12:52.206478+00:00",
+    "unit_cleanup": "CONTROLLER_OWNED; original/private files preserved",
+    "unit_name": "soc-snort-offline-20261125-offline-02.service",
+    "unit_properties_sha256": "47ea0cfdc0e9687474fbcb3d011115a233c6b3644047c0898b3c7b4c46920da7"
+  },
+  "result": "FAIL",
+  "omitted_fields": [
+    "resource_samples summarized separately",
+    "outputs joined to exact raw export separately"
+  ],
+  "original_after_fields": {
+    "production_after": null,
+    "inputs_after": "ABSENT",
+    "hardcap_after": "ABSENT"
+  },
+  "native_configuration_scope_result": "PASS: actual -T0/10 loaded only",
+  "full_behavior_result": "FAIL: expected6 selected alerts, actual0 over17 frozen cases",
+  "expected_case_counts_not_changed": true,
+  "root_cause": "NOT VERIFIED; follow-up controlled A/B is separate"
+}

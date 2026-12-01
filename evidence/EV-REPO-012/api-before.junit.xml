@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="19" time="1.624" timestamp="2026-11-25T02:08:29.564066+09:00" hostname="DESKTOP-QIFELML"><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[None]" time="0.136" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[]" time="0.048" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[unknown]" time="0.058" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[auto]" time="0.060" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[qwen3.5:4b]" time="0.050" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[mock]" time="0.050" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_and_unknown_start_as_mock_without_model_probe[MOCK]" time="0.091" /><testcase classname="tests.test_dashboard_provider_startup" name="test_default_does_not_parse_unselected_live_settings" time="0.047" /><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_preserves_existing_operator_settings_without_probe[ollama]" time="0.056" /><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_preserves_existing_operator_settings_without_probe[live]" time="0.045" /><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_preserves_existing_operator_settings_without_probe[REAL]" time="0.047" /><testcase classname="tests.test_dashboard_provider_startup" name="test_explicit_opt_in_existing_defaults_are_unchanged" time="0.047" /><testcase classname="tests.test_dashboard_provider_startup" name="test_mock_health_api_keeps_the_simulation_label" time="0.049" /><testcase classname="tests.test_dashboard_provider_startup" name="test_provider_api_explicit_selection_remains_a_separate_fake_health_check" time="0.072"><failure message="assert 200 == 503&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x0000021A97566AC0&gt;, {'health': 0, 'network': 0})
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000021A9727CA10&gt;
+
+    def test_provider_api_explicit_selection_remains_a_separate_fake_health_check(load_dashboard, monkeypatch):
+        load, calls = load_dashboard
+        module = load("mock")
+        probes = []
+    
+        def fake_health(provider):
+            probes.append((provider.model, provider.timeout, provider.enable_fallback))
+            return provider.model != "unavailable-synthetic-model"
+    
+        monkeypatch.setattr(OllamaProvider, "health_check", fake_health)
+        client = TestClient(module.app)
+        response = client.post("/api/ai/provider/select", json={
+            "provider_type": "real", "model_name": "operator-test-model", "timeout_seconds": 7.5,
+        })
+        assert response.status_code == 200
+        assert response.json()["is_mock_provider"] is False
+        assert probes == [("operator-test-model", 7.5, False)]
+        selected = module.orchestrator.provider
+        refused = client.post("/api/ai/provider/select", json={
+            "provider": "ollama", "model": "unavailable-synthetic-model",
+        })
+&gt;       assert refused.status_code == 503
+E       assert 200 == 503
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:131: AssertionError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_api_explicit_provider_preserves_requested_model_and_timeout[ollama]" time="0.117"><failure message="AssertionError: assert 'ollama' == 'operator-test-model'&#10;  &#10;  - operator-test-model&#10;  + ollama">load_dashboard = (&lt;function load_dashboard.&lt;locals&gt;.load at 0x0000021A9760C400&gt;, {'health': 0, 'network': 0})
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000021A97620260&gt;
+choice = 'ollama'
+
+    @pytest.mark.parametrize("choice", ["ollama", "live", "real"])
+    def test_api_explicit_provider_preserves_requested_model_and_timeout(load_dashboard, monkeypatch, choice):
+        load, calls = load_dashboard
+        module = load("mock")
+        probes = []
+    
+        def fake_health(provider):
+            probes.append((provider.model, provider.timeout, provider.enable_fallback))
+            return True
+    
+        monkeypatch.setattr(OllamaProvider, "health_check", fake_health)
+        response = TestClient(module.app).post("/api/ai/provider/select", json={
+            "provider": choice, "model": "operator-test-model", "timeout_seconds": 9.25,
+        })
+        assert response.status_code == 200
+&gt;       assert response.json()["provider_model"] == "operator-test-model"
+E       AssertionError: assert 'ollama' == 'operator-test-model'
+E         
+E         - operator-test-model
+E         + ollama
+
+C:\Users\user\Documents\ChatGPT\Suricata-Snort-SOC-Lab\tests\test_dashboard_provider_startup.py:154: AssertionError</failure></testcase><testcase classname="tests.test_dashboard_provider_startup" name="test_api_explicit_provider_preserves_requested_model_and_timeout[live]" time="0.048" /><testcase classname="tests.test_dashboard_provider_startup" name="test_api_explicit_provider_preserves_requested_model_and_timeout[real]" time="0.048" /><testcase classname="tests.test_dashboard_provider_startup" name="test_api_existing_model_alias_selects_that_model[qwen3.5:4b]" time="0.049" /><testcase classname="tests.test_dashboard_provider_startup" name="test_api_existing_model_alias_selects_that_model[llama-synthetic-model]" time="0.048" /></testsuite></testsuites>

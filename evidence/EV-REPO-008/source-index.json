@@ -1,0 +1,73 @@
+{
+  "scope": "TASK_ONLY_SOURCE_AND_TEST_EXECUTION_REFERENCES",
+  "sources": [
+    {
+      "path": "analyzer/ai/schemas/evidence.py",
+      "bytes": 2783,
+      "sha256": "ed4b551bc0fecf4dd71a690a55904ca9daf79f372d64a60da159355d77e5df64",
+      "before_sha256": "1552c0f3d06b28241b443c84bbcb014ed5b2fe541400224f63f945d36e96c797",
+      "preimage": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/analyzer__ai__schemas__evidence.py.before"
+    },
+    {
+      "path": "analyzer/ai/orchestrator.py",
+      "bytes": 8045,
+      "sha256": "956d1e83c6350a4f600c6f2313d1bf7e55b506ef181ac38b16660d9744df55d3",
+      "before_sha256": "42c800fc0b72573132912c087e4e7df24177f29a0927f23efd3268b11606cc2b",
+      "preimage": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/analyzer__ai__orchestrator.py.before"
+    },
+    {
+      "path": "tests/test_ai_evidence_provenance.py",
+      "bytes": 5015,
+      "sha256": "9da9439cc13b4e7dce39ad082040c559d34827d547aa380ca2dfa161d54e6054",
+      "before_sha256": null,
+      "preimage": "NEW FILE"
+    },
+    {
+      "path": "docs/ai/EVIDENCE_PROVENANCE_CONTRACT.md",
+      "bytes": 2053,
+      "sha256": "93021f238f69c489106fa94d6cb05f84a676c44a01067f49b542a29bed8f9f16",
+      "before_sha256": null,
+      "preimage": "NEW FILE"
+    }
+  ],
+  "protected_existing_model": {
+    "path": "analyzer/models.py",
+    "preimage": "analyzer__models.py.before",
+    "bytes": 3463,
+    "sha256": "b150c3316d30625d3bfcc68c74811d75a609de96a408d9b01fc0529d1754b1d0"
+  },
+  "private_references": [
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/before-manifest.json",
+      "bytes": 2254,
+      "sha256": "eb30a7611d85e51d1b8afeb785ad2c0de31a16075d74ebf7a4743476886226fc"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/before-existing-dirty.patch",
+      "bytes": 2275,
+      "sha256": "d9cb17084ad4ad79882bbe5b48eee33d6e2083a3a9f79176c50d57b6f06856ca"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/before-reproduction-result.json",
+      "bytes": 807,
+      "sha256": "370cbcb25995051d9217dd10fe4b98552d68945b28e740ea38d09d0b460db3f3"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/after-narrow-result.json",
+      "bytes": 671,
+      "sha256": "8238dd91067390f214aa1b45ec4bd246672a41a4dad56af4a619d58d0cd06a6c"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/after-dependent-result.json",
+      "bytes": 1156,
+      "sha256": "69d948073f8e6893fdcb94e69928dfa3061cf61a499ca822ef3aca6902b35c3e"
+    },
+    {
+      "path": "runtime/ops-validation-2026-11-24/recovery-ai-provenance-fix-20261125-01/run-dependent-regression.py",
+      "bytes": 968,
+      "sha256": "36cece811869239efbb58d2a914e79f9418f02d86278772e42539f3cc80784cb"
+    }
+  ],
+  "rollback": "Restore only the two task-owned sources from their exact preimages if current SHA matches the final task-owned SHA; preserve analyzer/models.py and other existing dirty changes.",
+  "no_stage_commit_push": true
+}

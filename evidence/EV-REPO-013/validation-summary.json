@@ -1,0 +1,127 @@
+{
+  "publication_mode": "SELECTED_ACTUAL_FIELDS_RESERIALIZED_NOT_EXACT_WHOLE_HOST_OR_GUEST_BYTES",
+  "source_json_pointer": "Actual first/after offline reports and bounded source search selected values",
+  "selected": {
+    "before": {
+      "result": "FAIL",
+      "scope": "CURRENT_CARVER_ON_SIX_PRESERVED_RUNTIME_ORIGINALS_OFFLINE_PROCESSING_ONLY",
+      "started_at_utc": "2026-11-24T18:54:19.755754+00:00",
+      "ended_at_utc": "2026-11-24T18:54:21.835944+00:00",
+      "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "python_executable": "C:\\Users\\user\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "capture_origin": "RUNTIME proven by original source bytes, separate from this offline Python tool execution",
+      "original_count": 6,
+      "original_bytes": 2990,
+      "original_records": 32,
+      "supported_filter_checks": 23,
+      "supported_filter_download_and_timestamp_preservation": "PASS",
+      "originals_before_after_SHA_equal": true,
+      "unsupported_input_boundary": "FAIL",
+      "defects": 1,
+      "time_window_feature": "NOT IMPLEMENTED; no explicit upper requirement found in bounded source search",
+      "api_scope": "BLOCKED",
+      "new_packet_capture_replay_ids_vm_or_model_execution": 0,
+      "global_gates": "BLOCKED",
+      "denied_boundary_calls": [
+        {
+          "event": "socket.bind",
+          "reason": "NETWORK_OR_COMMAND_FORBIDDEN"
+        }
+      ],
+      "private_writes": [
+        {
+          "event": "open",
+          "path": "tamper-copy/copy.pcap"
+        },
+        {
+          "event": "open",
+          "path": "tamper-copy/manifest.json"
+        },
+        {
+          "event": "open",
+          "path": "tamper-copy/copy.pcap"
+        },
+        {
+          "event": "open",
+          "path": "app-isolated-cwd/logs/quarantine_records.jsonl"
+        },
+        {
+          "event": "open",
+          "path": "direct-cases.json"
+        },
+        {
+          "event": "open",
+          "path": "unsupported-input-defects.json"
+        },
+        {
+          "event": "open",
+          "path": "asgi-results.json"
+        }
+      ],
+      "public_or_source_writes": 0,
+      "limitations": [
+        "Only observed TCP/ICMP records; no actual UDP capture is fabricated",
+        "Offline parser/carver validation does not repeat native IDS/detection or certify current VM readiness",
+        "This run never modifies sealed evidence, source code, canonical manifest/registry or original captures"
+      ]
+    },
+    "after": {
+      "result": "PASS",
+      "scope": "POST_FIX_OFFLINE_PYTHON_CARVER_AND_DIRECT_REQUEST_BOUNDARY_ONLY",
+      "started_at_utc": "2026-11-24T19:02:55.531277+00:00",
+      "ended_at_utc": "2026-11-24T19:02:56.230528+00:00",
+      "source_before_after_equal": true,
+      "original_six_SHA_equal": true,
+      "origin": "Original RUNTIME capture provenance retained from verified old collection; current tool only processes local bytes",
+      "original_files": 6,
+      "original_bytes": 2990,
+      "original_records": 32,
+      "same_supported_cases": 23,
+      "tamper_checks": 4,
+      "unknown_engine_rejections": 2,
+      "request_boundary_checks": 7,
+      "direct_handler_downloads": 3,
+      "time_window_feature": "NOT IMPLEMENTED; unsupported keys now rejected",
+      "new_capture_replay_nativeIDS_VM_model_or_external_network": 0,
+      "denied_boundary_calls": [],
+      "actual_ASGI_HTTP_transport": "BLOCKED in original attempt; NOT VERIFIED here",
+      "global_gates": "BLOCKED"
+    },
+    "requirements_search": {
+      "argv": [
+        "rg",
+        "-n",
+        "-i",
+        "carv|카빙|time_start|time_end|start_time|end_time",
+        "docs/01-requirements",
+        "docs/02-architecture",
+        "docs/03-design",
+        "docs/04-deployment",
+        "dashboard/templates",
+        "dashboard/static",
+        "-g",
+        "*.md",
+        "-g",
+        "*.html",
+        "-g",
+        "*.js"
+      ],
+      "observed_at_utc": "2026-11-24T18:54:19.954194+00:00",
+      "exit_code": 0,
+      "conclusion": "No explicit time-window carving requirement found in this bounded search; unsupported-input rejection is distinct from inventing time filtering"
+    },
+    "before_direct_model_handler_observed_at_utc": "2026-11-24T18:56:12.858895+00:00",
+    "individual_coercion_command_timestamp": "NOT RECORDED in that original report; not invented from another command"
+  },
+  "result": "PASS",
+  "scope": "SOURCE_FIX_LOCAL_REGRESSIONS_AND_PRIOR_RUNTIME_BYTE_PROCESSING_ONLY",
+  "before_observed_result": "FAIL retained; after local result PASS",
+  "global_gates": "BLOCKED",
+  "not_certified": [
+    "New capture/traffic/native IDS/model calls",
+    "Time-window filtering",
+    "Actual HTTP/ASGI transport/UI/auth",
+    "Current VM/SIEM readiness",
+    "Project release"
+  ]
+}

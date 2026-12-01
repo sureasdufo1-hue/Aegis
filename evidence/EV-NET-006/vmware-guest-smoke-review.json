@@ -1,0 +1,904 @@
+{
+  "evidence_id": "EV-NET-006",
+  "recorded_at": "2026-11-24T10:10:08.338355+09:00",
+  "data_provenance": "RUNTIME",
+  "traffic_origin": "CONTROLLED_LAB_ICMP",
+  "scope": "Fresh SSH discovery and bounded AS-IS routed ICMP smoke; not passive monitoring acceptance",
+  "result": "PASS",
+  "phase_status": "BLOCKED",
+  "gates": {
+    "GATE-NET-01": "BLOCKED",
+    "GATE-MIRROR-01": "BLOCKED",
+    "GATE-FW-01": "FAIL",
+    "GATE-SURI-01": "BLOCKED"
+  },
+  "guests": {
+    "gateway": {
+      "observed_at_utc": "2026-11-24T01:00:10.039668+00:00",
+      "virtualization": "vmware",
+      "os_release": {
+        "PRETTY_NAME": "\"Ubuntu 24.04.4 LTS\"",
+        "NAME": "\"Ubuntu\"",
+        "VERSION_ID": "\"24.04\"",
+        "VERSION": "\"24.04.4 LTS (Noble Numbat)\"",
+        "VERSION_CODENAME": "noble",
+        "ID": "ubuntu",
+        "ID_LIKE": "debian",
+        "HOME_URL": "\"https://www.ubuntu.com/\"",
+        "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+        "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+        "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+        "UBUNTU_CODENAME": "noble",
+        "LOGO": "ubuntu-logo"
+      },
+      "interfaces": [
+        {
+          "name": "ens33",
+          "mac": "00:0c:29:1f:df:3c",
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "192.168.111.140",
+              "prefixlen": 24,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe1f:df3c",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        },
+        {
+          "name": "ens37",
+          "mac": "00:0c:29:1f:df:46",
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.10.1",
+              "prefixlen": 24,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe1f:df46",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        }
+      ],
+      "ipv4_routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.111.2",
+          "dev": "ens33",
+          "protocol": "dhcp",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        },
+        {
+          "dst": "10.77.10.0/24",
+          "dev": "ens37",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.10.1",
+          "flags": []
+        },
+        {
+          "dst": "10.77.20.0/24",
+          "gateway": "10.77.10.20",
+          "dev": "ens37",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "10.77.30.0/24",
+          "gateway": "10.77.10.20",
+          "dev": "ens37",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "192.168.111.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        },
+        {
+          "dst": "192.168.111.2",
+          "dev": "ens33",
+          "protocol": "dhcp",
+          "scope": "link",
+          "prefsrc": "192.168.111.140",
+          "metric": 100,
+          "flags": []
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 0\nnet.ipv4.conf.all.rp_filter = 2",
+      "filter_chain_policies": [
+        {
+          "family": "ip",
+          "table": "filter",
+          "name": "input",
+          "hook": "input",
+          "policy": "accept"
+        },
+        {
+          "family": "ip",
+          "table": "filter",
+          "name": "forward",
+          "hook": "forward",
+          "policy": "accept"
+        },
+        {
+          "family": "ip",
+          "table": "filter",
+          "name": "output",
+          "hook": "output",
+          "policy": "accept"
+        }
+      ],
+      "packages": {
+        "argv": [
+          "dpkg-query",
+          "-W",
+          "-f=${binary:Package}\t${Version}\n",
+          "tcpdump",
+          "tshark",
+          "suricata",
+          "snort",
+          "libdaq*",
+          "wazuh-agent"
+        ],
+        "exit_code": 1,
+        "stdout": "tcpdump\t4.99.4-3ubuntu4.24.04.1\n",
+        "stderr": "dpkg-query: no packages found matching tshark\ndpkg-query: no packages found matching suricata\ndpkg-query: no packages found matching snort\ndpkg-query: no packages found matching libdaq*\ndpkg-query: no packages found matching wazuh-agent\n",
+        "truncated": false
+      },
+      "suricata_version": null,
+      "services": "Id=suricata.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=snort.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=wazuh-agent.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=nftables.service\nLoadState=loaded\nActiveState=active\nSubState=exited\n\nId=systemd-networkd.service\nLoadState=loaded\nActiveState=active\nSubState=running\n\nId=NetworkManager.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "network_file_hashes": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "bytes": 280,
+          "sha256": "61588d9d9791c43e46e5a099febebad8e6df01f6a0cfc025744889b2f4df943e"
+        }
+      ]
+    },
+    "sensor": {
+      "observed_at_utc": "2026-11-24T01:00:10.007456+00:00",
+      "virtualization": "vmware",
+      "os_release": {
+        "PRETTY_NAME": "\"Ubuntu 24.04.4 LTS\"",
+        "NAME": "\"Ubuntu\"",
+        "VERSION_ID": "\"24.04\"",
+        "VERSION": "\"24.04.4 LTS (Noble Numbat)\"",
+        "VERSION_CODENAME": "noble",
+        "ID": "ubuntu",
+        "ID_LIKE": "debian",
+        "HOME_URL": "\"https://www.ubuntu.com/\"",
+        "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+        "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+        "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+        "UBUNTU_CODENAME": "noble",
+        "LOGO": "ubuntu-logo"
+      },
+      "interfaces": [
+        {
+          "name": "ens33",
+          "mac": "00:0c:29:20:2a:a3",
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.10.20",
+              "prefixlen": 24,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe20:2aa3",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        },
+        {
+          "name": "ens37",
+          "mac": "00:0c:29:20:2a:ad",
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.20.1",
+              "prefixlen": 24,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe20:2aad",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        },
+        {
+          "name": "ens38",
+          "mac": "00:0c:29:20:2a:b7",
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.30.1",
+              "prefixlen": 24,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe20:2ab7",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        }
+      ],
+      "ipv4_routes": [
+        {
+          "dst": "default",
+          "gateway": "10.77.10.1",
+          "dev": "ens33",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "10.77.10.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.10.20",
+          "flags": []
+        },
+        {
+          "dst": "10.77.20.0/24",
+          "dev": "ens37",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.20.1",
+          "flags": []
+        },
+        {
+          "dst": "10.77.30.0/24",
+          "dev": "ens38",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.30.1",
+          "flags": []
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 0\nnet.ipv4.conf.all.rp_filter = 2",
+      "filter_chain_policies": [
+        {
+          "family": "ip",
+          "table": "filter",
+          "name": "input",
+          "hook": "input",
+          "policy": "accept"
+        },
+        {
+          "family": "ip",
+          "table": "filter",
+          "name": "forward",
+          "hook": "forward",
+          "policy": "accept"
+        },
+        {
+          "family": "ip",
+          "table": "filter",
+          "name": "output",
+          "hook": "output",
+          "policy": "accept"
+        }
+      ],
+      "packages": {
+        "argv": [
+          "dpkg-query",
+          "-W",
+          "-f=${binary:Package}\t${Version}\n",
+          "tcpdump",
+          "tshark",
+          "suricata",
+          "snort",
+          "libdaq*",
+          "wazuh-agent"
+        ],
+        "exit_code": 1,
+        "stdout": "suricata\t1:8.0.6-0ubuntu0\ntcpdump\t4.99.4-3ubuntu4.24.04.1\n",
+        "stderr": "dpkg-query: no packages found matching tshark\ndpkg-query: no packages found matching snort\ndpkg-query: no packages found matching libdaq*\ndpkg-query: no packages found matching wazuh-agent\n",
+        "truncated": false
+      },
+      "suricata_version": {
+        "argv": [
+          "suricata",
+          "-V"
+        ],
+        "exit_code": 0,
+        "stdout": "This is Suricata version 8.0.6 RELEASE\n",
+        "stderr": "",
+        "truncated": false
+      },
+      "services": "Id=suricata.service\nLoadState=loaded\nActiveState=active\nSubState=running\n\nId=snort.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=wazuh-agent.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=nftables.service\nLoadState=loaded\nActiveState=active\nSubState=exited\n\nId=systemd-networkd.service\nLoadState=loaded\nActiveState=active\nSubState=running\n\nId=NetworkManager.service\nLoadState=loaded\nActiveState=inactive\nSubState=dead\n",
+      "network_file_hashes": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "bytes": 410,
+          "sha256": "0f3c1e7437b551f1cff9f822233153bcefb68dbc4e2059f66911e2c30c9de452"
+        }
+      ]
+    },
+    "victim": {
+      "observed_at_utc": "2026-11-24T00:59:33.283180+00:00",
+      "virtualization": "vmware",
+      "os_release": {
+        "PRETTY_NAME": "\"Ubuntu 24.04.4 LTS\"",
+        "NAME": "\"Ubuntu\"",
+        "VERSION_ID": "\"24.04\"",
+        "VERSION": "\"24.04.4 LTS (Noble Numbat)\"",
+        "VERSION_CODENAME": "noble",
+        "ID": "ubuntu",
+        "ID_LIKE": "debian",
+        "HOME_URL": "\"https://www.ubuntu.com/\"",
+        "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+        "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+        "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+        "UBUNTU_CODENAME": "noble",
+        "LOGO": "ubuntu-logo"
+      },
+      "interfaces": [
+        {
+          "name": "ens33",
+          "mac": "00:0c:29:92:fa:65",
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.30.100",
+              "prefixlen": 24,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe92:fa65",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        }
+      ],
+      "ipv4_routes": [
+        {
+          "dst": "default",
+          "gateway": "10.77.30.1",
+          "dev": "ens33",
+          "protocol": "static",
+          "flags": []
+        },
+        {
+          "dst": "10.77.30.0/24",
+          "dev": "ens33",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.30.100",
+          "flags": []
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 0\nnet.ipv6.conf.all.forwarding = 0\nnet.ipv4.conf.all.rp_filter = 2",
+      "filter_chain_policies": [],
+      "packages": {
+        "argv": [
+          "dpkg-query",
+          "-W",
+          "-f=${binary:Package}\t${Version}\n",
+          "tcpdump",
+          "tshark",
+          "suricata",
+          "snort",
+          "libdaq*",
+          "wazuh-agent"
+        ],
+        "exit_code": 1,
+        "stdout": "tcpdump\t4.99.4-3ubuntu4.24.04.1\nwazuh-agent\t4.14.7-1\n",
+        "stderr": "dpkg-query: no packages found matching tshark\ndpkg-query: no packages found matching suricata\ndpkg-query: no packages found matching snort\ndpkg-query: no packages found matching libdaq*\n",
+        "truncated": false
+      },
+      "suricata_version": null,
+      "services": "Id=suricata.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=snort.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=wazuh-agent.service\nLoadState=loaded\nActiveState=active\nSubState=running\n\nId=nftables.service\nLoadState=loaded\nActiveState=inactive\nSubState=dead\n\nId=systemd-networkd.service\nLoadState=loaded\nActiveState=active\nSubState=running\n\nId=NetworkManager.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "network_file_hashes": [
+        {
+          "path": "/etc/netplan/01-netcfg.yaml",
+          "bytes": 269,
+          "sha256": "dbe2eff14cba36e11e782d8e2e6d678cb750531c910b6eab014b7a7f4db7cbfe"
+        }
+      ]
+    },
+    "attacker": {
+      "observed_at_utc": "2026-11-24T01:00:10.014607+00:00",
+      "virtualization": "vmware",
+      "os_release": {
+        "PRETTY_NAME": "\"Kali GNU/Linux Rolling\"",
+        "NAME": "\"Kali GNU/Linux\"",
+        "VERSION_ID": "\"2026.2\"",
+        "VERSION": "\"2026.2\"",
+        "VERSION_CODENAME": "kali-rolling",
+        "ID": "kali",
+        "ID_LIKE": "debian",
+        "HOME_URL": "\"https://www.kali.org/\"",
+        "SUPPORT_URL": "\"https://forums.kali.org/\"",
+        "BUG_REPORT_URL": "\"https://bugs.kali.org/\"",
+        "ANSI_COLOR": "\"1;31\""
+      },
+      "interfaces": [
+        {
+          "name": "eth0",
+          "mac": "00:0c:29:56:f4:4e",
+          "addresses": [
+            {
+              "family": "inet",
+              "local": "10.77.20.50",
+              "prefixlen": 24,
+              "scope": "global"
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::20c:29ff:fe56:f44e",
+              "prefixlen": 64,
+              "scope": "link"
+            }
+          ]
+        }
+      ],
+      "ipv4_routes": [
+        {
+          "dst": "default",
+          "gateway": "10.77.20.1",
+          "dev": "eth0",
+          "flags": [
+            "onlink"
+          ]
+        },
+        {
+          "dst": "10.77.20.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.77.20.50",
+          "flags": []
+        }
+      ],
+      "forwarding": "net.ipv4.ip_forward = 0\nnet.ipv6.conf.all.forwarding = 0\nnet.ipv4.conf.all.rp_filter = 0",
+      "filter_chain_policies": [],
+      "packages": {
+        "argv": [
+          "dpkg-query",
+          "-W",
+          "-f=${binary:Package}\t${Version}\n",
+          "tcpdump",
+          "tshark",
+          "suricata",
+          "snort",
+          "libdaq*",
+          "wazuh-agent"
+        ],
+        "exit_code": 1,
+        "stdout": "tcpdump\t4.99.6-2\ntshark\t4.6.6-1\n",
+        "stderr": "dpkg-query: no packages found matching suricata\ndpkg-query: no packages found matching snort\ndpkg-query: no packages found matching libdaq*\ndpkg-query: no packages found matching wazuh-agent\n",
+        "truncated": false
+      },
+      "suricata_version": null,
+      "services": "Id=suricata.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=snort.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=wazuh-agent.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n\nId=nftables.service\nLoadState=loaded\nActiveState=inactive\nSubState=dead\n\nId=systemd-networkd.service\nLoadState=loaded\nActiveState=inactive\nSubState=dead\n\nId=NetworkManager.service\nLoadState=loaded\nActiveState=active\nSubState=running\n",
+      "network_file_hashes": [
+        {
+          "path": "/etc/NetworkManager/system-connections/Wired connection 1",
+          "bytes": 253,
+          "sha256": "ba8002663d6987f8323a01c7ee8b0e6193d38091563eda475375a595e24678b9"
+        }
+      ]
+    }
+  },
+  "smoke": {
+    "scenario": "AS-IS-ICMP-3-20261124",
+    "data_provenance": "RUNTIME",
+    "scope": "AS_IS_ROUTED_CONNECTIVITY_ONLY",
+    "status": "PASS",
+    "canonical_gate": {
+      "GATE-NET-01": "BLOCKED",
+      "GATE-MIRROR-01": "BLOCKED"
+    },
+    "firewall_gate": {
+      "GATE-FW-01": "FAIL"
+    },
+    "reason": "Sensor is the L3 router, not a no-L3 passive monitor. Current endpoints differ from fixed baseline.",
+    "matching_icmp_packets": 6,
+    "icmp_id": 43724,
+    "ping_sha256": "6e4b4d850dba8632dca054fb00e82deab8479020e7e7db4dc1b73673f1decd10",
+    "captures": {
+      "sensor": {
+        "scenario": "AS-IS-ICMP-3-20261124",
+        "scope": "ROUTED_SMOKE_ONLY_NOT_PASSIVE_GATE",
+        "started_at_utc": "2026-11-24T01:02:32.233087+00:00",
+        "ended_at_utc": "2026-11-24T01:02:41.497077+00:00",
+        "interface": "ens38",
+        "argv": [
+          "tcpdump",
+          "-p",
+          "-i",
+          "ens38",
+          "-s",
+          "160",
+          "-U",
+          "-c",
+          "6",
+          "-w",
+          "/tmp/soc-asis-icmp-20261124-etryljfm/capture.pcap",
+          "icmp and host 10.77.20.50 and host 10.77.30.100 and icmp[4:2] = 43724"
+        ],
+        "ready": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "stderr": "tcpdump: listening on ens38, link-type EN10MB (Ethernet), snapshot length 160 bytes\n6 packets captured\n6 packets received by filter\n0 packets dropped by kernel\n",
+        "bytes": 708,
+        "pcap_sha256": "9acea757e903b4f21e6e4743bc24ab3b436f6368aab75af5e776fc1695ed04ed",
+        "records": 6,
+        "packets": [
+          {
+            "type": 8,
+            "source": "10.77.20.50",
+            "destination": "10.77.30.100",
+            "id": 43724,
+            "sequence": 1,
+            "payload_sha256": "1a162d9757c47fd459887d3918fa5a353265e7fe4cdff9888c643ba72917b379",
+            "timestamp": 1795482159.196875,
+            "source_mac": "00:0c:29:20:2a:b7",
+            "destination_mac": "00:0c:29:92:fa:65"
+          },
+          {
+            "type": 0,
+            "source": "10.77.30.100",
+            "destination": "10.77.20.50",
+            "id": 43724,
+            "sequence": 1,
+            "payload_sha256": "1a162d9757c47fd459887d3918fa5a353265e7fe4cdff9888c643ba72917b379",
+            "timestamp": 1795482159.197629,
+            "source_mac": "00:0c:29:92:fa:65",
+            "destination_mac": "00:0c:29:20:2a:b7"
+          },
+          {
+            "type": 8,
+            "source": "10.77.20.50",
+            "destination": "10.77.30.100",
+            "id": 43724,
+            "sequence": 2,
+            "payload_sha256": "7b8c60548d26b5169246c3f492744ba182d35476744b9431cf1025f2bc312076",
+            "timestamp": 1795482160.197731,
+            "source_mac": "00:0c:29:20:2a:b7",
+            "destination_mac": "00:0c:29:92:fa:65"
+          },
+          {
+            "type": 0,
+            "source": "10.77.30.100",
+            "destination": "10.77.20.50",
+            "id": 43724,
+            "sequence": 2,
+            "payload_sha256": "7b8c60548d26b5169246c3f492744ba182d35476744b9431cf1025f2bc312076",
+            "timestamp": 1795482160.198417,
+            "source_mac": "00:0c:29:92:fa:65",
+            "destination_mac": "00:0c:29:20:2a:b7"
+          },
+          {
+            "type": 8,
+            "source": "10.77.20.50",
+            "destination": "10.77.30.100",
+            "id": 43724,
+            "sequence": 3,
+            "payload_sha256": "aaeb69c931e07d468e782c0ddb0f18fcb1c208095e32898f518125a49681b505",
+            "timestamp": 1795482161.199601,
+            "source_mac": "00:0c:29:20:2a:b7",
+            "destination_mac": "00:0c:29:92:fa:65"
+          },
+          {
+            "type": 0,
+            "source": "10.77.30.100",
+            "destination": "10.77.20.50",
+            "id": 43724,
+            "sequence": 3,
+            "payload_sha256": "aaeb69c931e07d468e782c0ddb0f18fcb1c208095e32898f518125a49681b505",
+            "timestamp": 1795482161.201313,
+            "source_mac": "00:0c:29:92:fa:65",
+            "destination_mac": "00:0c:29:20:2a:b7"
+          }
+        ],
+        "data_provenance": "RUNTIME",
+        "validation": "PASS",
+        "passive_evidence": false,
+        "remote_temp_capture": "REMOVED_BY_TEMPORARY_DIRECTORY_CONTEXT"
+      },
+      "victim": {
+        "scenario": "AS-IS-ICMP-3-20261124",
+        "scope": "ROUTED_SMOKE_ONLY_NOT_PASSIVE_GATE",
+        "started_at_utc": "2026-11-24T01:02:19.707368+00:00",
+        "ended_at_utc": "2026-11-24T01:02:41.426786+00:00",
+        "interface": "ens33",
+        "argv": [
+          "tcpdump",
+          "-p",
+          "-i",
+          "ens33",
+          "-s",
+          "160",
+          "-U",
+          "-c",
+          "6",
+          "-w",
+          "/tmp/soc-asis-icmp-20261124-8eq9zwsr/capture.pcap",
+          "icmp and host 10.77.20.50 and host 10.77.30.100 and icmp[4:2] = 43724"
+        ],
+        "ready": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "stderr": "tcpdump: listening on ens33, link-type EN10MB (Ethernet), snapshot length 160 bytes\n6 packets captured\n6 packets received by filter\n0 packets dropped by kernel\n",
+        "bytes": 708,
+        "pcap_sha256": "a4232124da9b5d103316d456674d2002772f9efd3099579bc2b3e484add911fb",
+        "records": 6,
+        "packets": [
+          {
+            "type": 8,
+            "source": "10.77.20.50",
+            "destination": "10.77.30.100",
+            "id": 43724,
+            "sequence": 1,
+            "payload_sha256": "1a162d9757c47fd459887d3918fa5a353265e7fe4cdff9888c643ba72917b379",
+            "timestamp": 1795482159.210429,
+            "source_mac": "00:0c:29:20:2a:b7",
+            "destination_mac": "00:0c:29:92:fa:65"
+          },
+          {
+            "type": 0,
+            "source": "10.77.30.100",
+            "destination": "10.77.20.50",
+            "id": 43724,
+            "sequence": 1,
+            "payload_sha256": "1a162d9757c47fd459887d3918fa5a353265e7fe4cdff9888c643ba72917b379",
+            "timestamp": 1795482159.210533,
+            "source_mac": "00:0c:29:92:fa:65",
+            "destination_mac": "00:0c:29:20:2a:b7"
+          },
+          {
+            "type": 8,
+            "source": "10.77.20.50",
+            "destination": "10.77.30.100",
+            "id": 43724,
+            "sequence": 2,
+            "payload_sha256": "7b8c60548d26b5169246c3f492744ba182d35476744b9431cf1025f2bc312076",
+            "timestamp": 1795482160.21135,
+            "source_mac": "00:0c:29:20:2a:b7",
+            "destination_mac": "00:0c:29:92:fa:65"
+          },
+          {
+            "type": 0,
+            "source": "10.77.30.100",
+            "destination": "10.77.20.50",
+            "id": 43724,
+            "sequence": 2,
+            "payload_sha256": "7b8c60548d26b5169246c3f492744ba182d35476744b9431cf1025f2bc312076",
+            "timestamp": 1795482160.211394,
+            "source_mac": "00:0c:29:92:fa:65",
+            "destination_mac": "00:0c:29:20:2a:b7"
+          },
+          {
+            "type": 8,
+            "source": "10.77.20.50",
+            "destination": "10.77.30.100",
+            "id": 43724,
+            "sequence": 3,
+            "payload_sha256": "aaeb69c931e07d468e782c0ddb0f18fcb1c208095e32898f518125a49681b505",
+            "timestamp": 1795482161.213469,
+            "source_mac": "00:0c:29:20:2a:b7",
+            "destination_mac": "00:0c:29:92:fa:65"
+          },
+          {
+            "type": 0,
+            "source": "10.77.30.100",
+            "destination": "10.77.20.50",
+            "id": 43724,
+            "sequence": 3,
+            "payload_sha256": "aaeb69c931e07d468e782c0ddb0f18fcb1c208095e32898f518125a49681b505",
+            "timestamp": 1795482161.213546,
+            "source_mac": "00:0c:29:92:fa:65",
+            "destination_mac": "00:0c:29:20:2a:b7"
+          }
+        ],
+        "data_provenance": "RUNTIME",
+        "validation": "PASS",
+        "passive_evidence": false,
+        "remote_temp_capture": "REMOVED_BY_TEMPORARY_DIRECTORY_CONTEXT"
+      }
+    }
+  },
+  "vmx_config_backup": {
+    "observed_at": "2026-11-24T10:07:01.8890618+09:00",
+    "scope": "Read-only VMX source copies; no VM settings or power changes",
+    "backups": [
+      {
+        "role": "soc-gateway",
+        "source": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-gateway\\soc-gateway.vmx",
+        "copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-transition-2026-11-24\\vmx-backup-20261124T100701\\soc-gateway.vmx",
+        "bytes": 4142,
+        "source_sha256": "ca0501efad592ebe79d841abbc98fc4e90d23611637767fbfa604fd80b567920",
+        "copy_sha256": "ca0501efad592ebe79d841abbc98fc4e90d23611637767fbfa604fd80b567920",
+        "result": "PASS",
+        "scope": "VMX_CONFIG_ONLY_NOT_DISK_OR_GUEST_RECOVERY"
+      },
+      {
+        "role": "soc-sensor",
+        "source": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-sensor\\soc-sensor.vmx",
+        "copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-transition-2026-11-24\\vmx-backup-20261124T100701\\soc-sensor.vmx",
+        "bytes": 4495,
+        "source_sha256": "6cc537a7b75b1d6a637d2014958c57dacec43dd882efe758056027f84bb0e89b",
+        "copy_sha256": "6cc537a7b75b1d6a637d2014958c57dacec43dd882efe758056027f84bb0e89b",
+        "result": "PASS",
+        "scope": "VMX_CONFIG_ONLY_NOT_DISK_OR_GUEST_RECOVERY"
+      },
+      {
+        "role": "soc-victim",
+        "source": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-victim\\soc-victim.vmx",
+        "copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-transition-2026-11-24\\vmx-backup-20261124T100701\\soc-victim.vmx",
+        "bytes": 3847,
+        "source_sha256": "fd5c19f3af0848b3073d8a05f4eaf1ed29afef1164734e79b23e7efb88f10c4c",
+        "copy_sha256": "fd5c19f3af0848b3073d8a05f4eaf1ed29afef1164734e79b23e7efb88f10c4c",
+        "result": "PASS",
+        "scope": "VMX_CONFIG_ONLY_NOT_DISK_OR_GUEST_RECOVERY"
+      },
+      {
+        "role": "soc-attacker",
+        "source": "C:\\Users\\user\\Documents\\Virtual Machines\\soc-attacker\\soc-attacker.vmx",
+        "copy": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\vmware-transition-2026-11-24\\vmx-backup-20261124T100701\\soc-attacker.vmx",
+        "bytes": 3854,
+        "source_sha256": "4207d77340d6c429b2646b8090d71cc03f6a72c98ef6dfbbcda310c098e2581a",
+        "copy_sha256": "4207d77340d6c429b2646b8090d71cc03f6a72c98ef6dfbbcda310c098e2581a",
+        "result": "PASS",
+        "scope": "VMX_CONFIG_ONLY_NOT_DISK_OR_GUEST_RECOVERY"
+      }
+    ]
+  },
+  "host_resource": {
+    "observed_at": "2026-11-24T10:07:47.5546083+09:00",
+    "memory_total_gib": 63.84,
+    "memory_free_gib": 18.42,
+    "drives": [
+      {
+        "drive": "C",
+        "free_gib": 41.376,
+        "used_gib": 1719.977
+      },
+      {
+        "drive": "I",
+        "free_gib": 79.846,
+        "used_gib": 20.153
+      }
+    ],
+    "loopback_forward_listeners": []
+  },
+  "ui_review": {
+    "status": "BLOCKED",
+    "tool": "computer-use @oai/sky",
+    "window": "soc-gateway - VMware Workstation",
+    "observed": "Accessibility limited: target has higher Windows integrity. VM menu did not open after one click; no settings dialogue validated.",
+    "applied_vm_configuration_changes": 0
+  },
+  "capture_bounds": {
+    "readiness_seconds": 5,
+    "capture_wait_after_readiness_seconds": 45,
+    "stop_grace_seconds": 3,
+    "max_packets_each": 6,
+    "max_bytes_each": 4096,
+    "actual_sensor_window_seconds": 9.26399,
+    "actual_victim_window_seconds": 21.719418
+  },
+  "sources": [
+    {
+      "path": "runtime/vmware-transition-2026-11-24/gateway-fresh-readonly.json",
+      "sha256": "1c3770f4cfb67cc458655a08a0b8399393fc7646f7825710dacf5c04156b780e",
+      "bytes": 15901
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/gateway-fresh-readonly-v2.txt",
+      "sha256": "77fea6196069272a9c82a0ab89ac4cbf0bb2bb6b84d407a4720159ad6dbcbaf2",
+      "bytes": 19026
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/sensor-fresh-readonly.json",
+      "sha256": "e8d934a74d230d13c6777992a6096344ed5757661e7842d99c0f85269ea1db89",
+      "bytes": 16538
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/sensor-fresh-readonly-v2.txt",
+      "sha256": "783ed67a96a2ba72998a2be350f0bfa46f08a7bf671ba04f9945c4e67522a6a9",
+      "bytes": 19758
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/victim-fresh-readonly.json",
+      "sha256": "873166facce9ddaa587bf2f6beb14309a8f1b3614a0880a565c3c9b70116efef",
+      "bytes": 10074
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/victim-fresh-readonly-v2.txt",
+      "sha256": "5b2d0c91adbd19f975bc8e159fa875501a99bb5f5fe8ac6f2c1ece89606e9006",
+      "bytes": 11232
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/attacker-fresh-readonly.json",
+      "sha256": "cfd202d384f5a8e0b4810c3fb629a78b163867cca22bdf81ef6b946bd7cbe458",
+      "bytes": 11795
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/attacker-fresh-readonly-v2.txt",
+      "sha256": "c8ed8a3ad4a717e1340c7d0bd50b2f5c7169aca03a00aeef9a3f6e28b1300c08",
+      "bytes": 13434
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/asis-smoke-verification.json",
+      "sha256": "26661b06d182d8e8051ccea13f750eeee2ac23457ae1fcc53e05036ed3ff22c1",
+      "bytes": 7853
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/asis-ping.txt",
+      "sha256": "6e4b4d850dba8632dca054fb00e82deab8479020e7e7db4dc1b73673f1decd10",
+      "bytes": 466
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/bounded-icmp-capture.py",
+      "sha256": "01c3776428ad87611bc3d21841782eedc2a7b4d0386b0b11e31b5e6c16a9cd4d",
+      "bytes": 2628
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/verify-asis-captures.py",
+      "sha256": "ccb29de1e37d7c845c6ce4267b44bc9c0b7747fd0ddd678580f374c65f2a3ec9",
+      "bytes": 6347
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/guest-readonly-collector.py",
+      "sha256": "3e93dbb8ae11514c65d92e7302d44f6e98e6b28942c42488ae33b581d3972add",
+      "bytes": 2822
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/vmx-config-backup.json",
+      "sha256": "33d3927841477d54af8222c42a4b29d32dfd57bea75407cf11e21914fd2b551d",
+      "bytes": 2521
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/post-smoke-host-resource.json",
+      "sha256": "18902890401cf4cc996b419390eea11ff09763e64778fe7e2a0d6f6a01a313f9",
+      "bytes": 356
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/sensor-asis-capture.b64",
+      "sha256": "c103619c307ed077a346152284b31b936556b2be3673a9ff1f6fa35da65d5bef",
+      "bytes": 2229
+    },
+    {
+      "path": "runtime/vmware-transition-2026-11-24/victim-asis-capture.b64",
+      "sha256": "1aa9b7bc33a6400b35a3484cb988681d6e7d18bce7e6b8087a9e75d810505723",
+      "bytes": 2229
+    }
+  ],
+  "not_executed": [
+    "Hyper-V work",
+    "VM power/NIC/VMnet/IP/firewall/service changes",
+    "IDS/SIEM integration test",
+    "canonical fixed-IP traffic test",
+    "passive no-L3 monitor test",
+    "OS/package upgrades"
+  ],
+  "initial_terminal_output_attempt": "Incomplete terminal-rendered output excluded; only complete strict-base64/JSON redirected v2 collector outputs are evidence."
+}

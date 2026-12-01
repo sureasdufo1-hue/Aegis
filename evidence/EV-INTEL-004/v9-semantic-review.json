@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "review_id": "INDEPENDENT-V9-SEMANTIC-01",
+  "reviewed_at_utc": "2026-11-27T01:27:53.678293+00:00",
+  "scope": "ONE_ACTUAL_HISTORICAL_PATCH_DEMO_WEB_SOURCE_SELECTION_AND_GENERATED_QUESTIONS_RESPONSE",
+  "artifacts": {
+    "request": {
+      "relative_path": "model-session-20261127-012008-bae0c1a6/native-request-001.private.json",
+      "sha256": "f634f2bba4553fd68bd63bbf329183d3b7f9f893c53cff1c9ec4ea5a721dbc36"
+    },
+    "response": {
+      "relative_path": "model-session-20261127-012008-bae0c1a6/native-response-001.private.json",
+      "sha256": "a8cc926ebfab08a0d8d69f2c117795e712f00991622e71811c64714bc70ebe1a"
+    },
+    "source": {
+      "relative_path": "preview-run-20261127-012003-af07f707/actual-patch-demo-web-measured-01.private.json",
+      "sha256": "e9f8d4b32377815884733ff93c702d5d824001bf4e4ee949903e8d20919a393d"
+    },
+    "generation": {
+      "relative_path": "preview-run-20261127-012003-af07f707/generation-observation-001.private.json",
+      "sha256": "d8d7e82453f9e4b1fd7e69453f7f15bc44226b705b07c7e943984a829549c2b3"
+    },
+    "identity_before": {
+      "relative_path": "preview-run-20261127-012003-af07f707/identity-observation-001.private.json",
+      "sha256": "9a7cd5cf6c55987ed61d26eefbddd0c15a68a1f6c5fe02d24cd24b0b29e8e356"
+    },
+    "identity_after": {
+      "relative_path": "preview-run-20261127-012003-af07f707/identity-observation-002.private.json",
+      "sha256": "6e71e1b917951eba42f37e4604ed040e2545b99356bfb246022914c4dc90876b"
+    },
+    "v9_engine": {
+      "relative_path": "v9-source/analyzer__ai__asset_briefing.py",
+      "sha256": "87e9e543ce5d5055392f889de7a3c8fb62d98310ee0e522940f57f0ebb5a365e"
+    }
+  },
+  "results": {
+    "runtime_identity": "PASS",
+    "native_completion_and_mechanical_generation": "PASS",
+    "exact_selected_fact_scope_unknown_membership": "PASS",
+    "selected_facts_scope_and_counts": "PASS",
+    "generated_technical_identifier_fidelity": "PASS",
+    "record_linkage_question_role_and_usefulness": "PASS",
+    "fresh_current_record_question_role_and_usefulness": "PASS",
+    "korean_and_existing_reference_aliases": "PASS",
+    "one_case_content_acceptance_under_disclosed_selection_contract": "PASS"
+  },
+  "identity": {
+    "proof_sha256": "6176728a93808bef6d03c050a23e43dd26325005cf0dae46851df83c2b52b87c",
+    "before_ms": 209.1008999850601,
+    "after_ms": 301.9587000599131,
+    "checks_each": 9,
+    "file_checks_each": 18,
+    "owner_observations_each": 2
+  },
+  "selection_contract": {
+    "generation_mode": "SOURCE_FACT_SCOPE_SELECTION_AND_GENERATED_READ_ONLY_QUESTIONS",
+    "summary_mode": "SOURCE_FACT_SELECTION",
+    "reason_mode": "SOURCE_SCOPE_SELECTION",
+    "unknowns_mode": "SOURCE_SCOPE_SELECTION",
+    "questions_mode": "GENERATED_READ_ONLY_QUESTIONS",
+    "source_choices_sha256": "4dd4db86bcef39c57a02f11b0bc09f3299f3cb1d0cf34da357dfe3c45fac8324",
+    "selected_choice_ids": {
+      "summary": "S1",
+      "comparison_reason": "C2",
+      "evidence_reason": "E2",
+      "unknowns": [
+        "U3"
+      ]
+    },
+    "input_sha256": "914198ed0d8d4260a04c82334805b56367d7606b0e46a588bca59aff1051b4db",
+    "source_context_sha256": "d8c3e161ecc3415a7597f4524603a20045a51a5303da45755cda86a806875cab",
+    "choice_membership_independently_compared_to_actual_native_enums": true,
+    "free_factual_summary_generation_quality_claimed": false
+  },
+  "evidence_supported_aspects": [
+    {
+      "field": "summary.text",
+      "result": "PASS",
+      "support": "Exact selected source statement describes one retained minimist1.2.6 case, two supplied product observation rows and one unique supplied CVE identifier. These facts and counts match the retained source and do not imply two vulnerabilities or two OpenVEX documents."
+    },
+    {
+      "field": "comparison_question",
+      "result": "PASS",
+      "question": "관측 필드 minimist 1.2.6와 CVE-2021-44906을 확인하려면 어떤 제품 관측 기록을 대조해야 합니까?",
+      "support": "The question preserves minimist, version1.2.6 and CVE-2021-44906 exactly and asks which product observation records/fields should be compared to verify their linkage. In A1/A2 context this is an answerable read-only investigation objective, not an invented relationship or verdict."
+    },
+    {
+      "field": "evidence_question",
+      "result": "PASS",
+      "question": "현재 실행 제품의 버전과 관측 시각을 확인하려면 어떤 새 기록을 확보해야 합니까?",
+      "support": "A separate question asks for a fresh record of current running product version and observation time. It does not treat the historical snapshot as current evidence and does not impose a PCAP or other unsupported prerequisite."
+    },
+    {
+      "fields": [
+        "comparison_question.reason",
+        "evidence_question.reason",
+        "unknowns"
+      ],
+      "result": "PASS",
+      "support": "All are exact allowed source-scope selections C2/E2/U3. They preserve the distinction between retained linkage and unknown current state. No model-withheld digest is described as missing from the full source."
+    },
+    {
+      "field": "technical_punctuation_and_korean",
+      "result": "PASS",
+      "support": "The version retains dots. Each generated field is one polite Korean interrogative with one question mark; technical ASCII identifiers are intact. Minor particle agreement in 1.2.6와 and the selected CVE phrase is stylistic and does not change the factual meaning."
+    }
+  ],
+  "preserved_boundaries": {
+    "actual_reference_aliases": [
+      "A1",
+      "A2"
+    ],
+    "no_whole_source_exclusivity_claim_observed": true,
+    "no_current_deployment_or_patch_completion_assertion_observed": true,
+    "no_source_verdict_or_patch_approval_rewrite_observed": true,
+    "no_mandatory_pcaps_prerequisite_observed": true,
+    "no_system_execution_command_observed": true,
+    "no_cross_asset_join_observed": true
+  },
+  "review_and_workflow_scope": {
+    "native_generate_requests_reviewed": 1,
+    "analyst_acceptance_not_performed_by_this_reviewer": true,
+    "ui_review_and_report_workflow_not_yet_graded_by_this_review": true,
+    "own_api_native_model_test_requests": 0
+  },
+  "limitations": [
+    "Independent offline reading, exact enum membership and source comparison only. No API/native/model/validator/test execution or code edit was performed.",
+    "PASS is limited to this actual historical patch-demo-web response under explicitly disclosed source-fact/scope selection plus generated questions. It does not validate free generated summaries or general model reliability.",
+    "This review does not accept current deployment status, vulnerability/incident judgments, patch approval, SOC E2E gates, or the subsequent UI review/report workflow.",
+    "Original EV-INTEL-003 and V2-V8 FAIL outcomes remain immutable; this later one-case PASS does not retroactively repair them."
+  ]
+}

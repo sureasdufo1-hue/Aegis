@@ -1,0 +1,2683 @@
+{
+  "aggregate": {
+    "all_native_rule_counts": {
+      "1:9100010:4": 5,
+      "1:9100013:2": 1
+    },
+    "builtin_or_other_rule_counts": {},
+    "case_count": 27,
+    "every_case_has_complete_readback": true,
+    "expected_family_counts": {
+      "jndi": 3,
+      "lfi": 2,
+      "sql": 4,
+      "xss": 2
+    },
+    "expected_selected_total": 11,
+    "failed_cases": 7,
+    "observed_family_counts": {
+      "jndi": 1,
+      "lfi": 0,
+      "sql": 5,
+      "xss": 0
+    },
+    "observed_selected_sid_counts": {
+      "9100010": 5,
+      "9100011": 0,
+      "9100012": 0,
+      "9100013": 1
+    },
+    "observed_selected_total": 6,
+    "passed_cases": 20,
+    "total_original_alert_records": 6,
+    "total_original_alert_records_complete": true
+  },
+  "artifact_index": [
+    {
+      "bytes": 626,
+      "path": "go.json",
+      "sha256": "1bc22d7f7b7759a033c479a3e6bca044693e824cc053d7dd3447224a69015d5b"
+    },
+    {
+      "bytes": 0,
+      "path": "job.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "job.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 636,
+      "path": "logs/pcap-boundary/alert_fast.txt",
+      "sha256": "ad8a0b6dd05b678d9969b93859585085cac442df34b23f734ccb5106fbc7272e"
+    },
+    {
+      "bytes": 1860,
+      "path": "logs/pcap-boundary/alert_json.txt",
+      "sha256": "b8c341b2d96064564740b00dbf1a22b35d4beea62b449c9d2fc167b5c0bfa3fd"
+    },
+    {
+      "bytes": 0,
+      "path": "logs/pcap-normal/alert_fast.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "logs/pcap-normal/alert_json.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 206,
+      "path": "logs/pcap-sql/alert_fast.txt",
+      "sha256": "68db0a4c8c6e40b26e5f0e88d4de70beb746e8c849f39ac266f1d426d0023981"
+    },
+    {
+      "bytes": 640,
+      "path": "logs/pcap-sql/alert_json.txt",
+      "sha256": "c83267cd86281a199fd89eaee43aeaf6281a1b8d6c4afebc67451c95cddd5a7b"
+    },
+    {
+      "bytes": 412,
+      "path": "logs/pcap-synthetic/alert_fast.txt",
+      "sha256": "6aedb21a609ab66bd4a751657881728e5102b58ff472c0555a1fadb9622e65ac"
+    },
+    {
+      "bytes": 1259,
+      "path": "logs/pcap-synthetic/alert_json.txt",
+      "sha256": "df1acd42d726a63730979730f6cc2e7b0b3de26043bdb2ea3da1e46c72b47f43"
+    },
+    {
+      "bytes": 0,
+      "path": "native-T.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2304,
+      "path": "native-T.stdout",
+      "sha256": "776ac4ea8781cfe3d3231091da996d2ada6ad4d94ecd28fe6cb7236bd353184e"
+    },
+    {
+      "bytes": 0,
+      "path": "native-daq.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 467,
+      "path": "native-daq.stdout",
+      "sha256": "ade410dfd076f5191b14682a5f0c66482c625421d675dc40f490c982ddcfa658"
+    },
+    {
+      "bytes": 65,
+      "path": "native-job.claim",
+      "sha256": "2595afd5df0d52c0fe49140b4f568c70e2d3e4a84cfcfa4fd1812daecca2f109"
+    },
+    {
+      "bytes": 0,
+      "path": "native-loader.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2389,
+      "path": "native-loader.stdout",
+      "sha256": "2730224ff8b69dede00b99bcba146d0b1fabf041056d99f419f60b7c0ef9965d"
+    },
+    {
+      "bytes": 0,
+      "path": "native-pcap-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 29428,
+      "path": "native-pcap-boundary.stdout",
+      "sha256": "20d239247a77ea86e0ae6e23ffdb1e9924b422e344c8d1842d735578bfc530db"
+    },
+    {
+      "bytes": 0,
+      "path": "native-pcap-normal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28651,
+      "path": "native-pcap-normal.stdout",
+      "sha256": "056f9944cfccfb2b631b2b7335a44c3e7627d6a5c9a28ecd40d598b05154d529"
+    },
+    {
+      "bytes": 0,
+      "path": "native-pcap-sql.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 29056,
+      "path": "native-pcap-sql.stdout",
+      "sha256": "96936f0cd3ce31954e06e2a44429752328decd88d68259aba9e1ba768ce06b3e"
+    },
+    {
+      "bytes": 0,
+      "path": "native-pcap-synthetic.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 29189,
+      "path": "native-pcap-synthetic.stdout",
+      "sha256": "4d7b7b554d3aeb11cf369238b86df0d7cb11a84f971add78042aa13be4a97faa"
+    },
+    {
+      "bytes": 0,
+      "path": "native-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 591,
+      "path": "native-version.stdout",
+      "sha256": "c4d44981de534e001c517a178b91090cd183edf847fdcdfd10b9c0b43fa322e4"
+    },
+    {
+      "bytes": 10020,
+      "path": "ready.json",
+      "sha256": "0de79f906767e5f12e26ff01dc5cecd1617ff09eb40313c33b3c1f4161eb6655"
+    },
+    {
+      "bytes": 62546,
+      "path": "result.json",
+      "sha256": "0916fcac5b2360a12603e0f25b5050a54f79425c7e16e21d54aa4eaea4cb0b16"
+    },
+    {
+      "bytes": 1684,
+      "path": "unit-properties.json",
+      "sha256": "dd72ad5ce8968bcdaa17c6264c072f91ddfbaea7ca70f5192bac87ed04ec97df"
+    }
+  ],
+  "cases": [
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 5,
+        "max_epoch_us": 1795562248340944,
+        "min_epoch_us": 1795562248334443,
+        "records": 10,
+        "reverse_records": 5
+      },
+      "case_id": "actual-normal",
+      "data_provenance": "HISTORICAL_ACTUAL_LAB_CAPTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "normal",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 45120,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 5,
+        "max_epoch_us": 1795562413448843,
+        "min_epoch_us": 1795562413445539,
+        "records": 10,
+        "reverse_records": 5
+      },
+      "case_id": "actual-sql",
+      "data_provenance": "HISTORICAL_ACTUAL_LAB_CAPTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "sql",
+      "issues": [],
+      "matched_event_references": [
+        {
+          "artifact_path": "logs/pcap-sql/alert_json.txt",
+          "byte_offset": 0,
+          "input_key": "sql",
+          "record": 1,
+          "rule": "1:9100010:4",
+          "sha256": "c83267cd86281a199fd89eaee43aeaf6281a1b8d6c4afebc67451c95cddd5a7b"
+        }
+      ],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 45130,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000000090000,
+        "min_epoch_us": 1600000000000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c01",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42001,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000040090000,
+        "min_epoch_us": 1600000040000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c02",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42002,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000080090000,
+        "min_epoch_us": 1600000080000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c03",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [
+        {
+          "artifact_path": "logs/pcap-synthetic/alert_json.txt",
+          "byte_offset": 0,
+          "input_key": "synthetic",
+          "record": 1,
+          "rule": "1:9100010:4",
+          "sha256": "66109c7b442594905f45c5df1dd5b9818ec51158100946befdbd4fe7e08057b7"
+        }
+      ],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42003,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000120090000,
+        "min_epoch_us": 1600000120000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c04",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42004,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000160090000,
+        "min_epoch_us": 1600000160000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c05",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 1
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [
+        "FROZEN_SELECTED_FAMILY_COUNTS_MISMATCH"
+      ],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "FAIL",
+      "source": "10.77.20.20",
+      "source_port": 42005,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000200090000,
+        "min_epoch_us": 1600000200000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c06",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42006,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000240090000,
+        "min_epoch_us": 1600000240000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c07",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42007,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000280090000,
+        "min_epoch_us": 1600000280000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c08",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 1,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 1,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [
+        "FROZEN_SELECTED_FAMILY_COUNTS_MISMATCH"
+      ],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "FAIL",
+      "source": "10.77.20.20",
+      "source_port": 42008,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000320090000,
+        "min_epoch_us": 1600000320000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c09",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 1,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [
+        "FROZEN_SELECTED_FAMILY_COUNTS_MISMATCH"
+      ],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "FAIL",
+      "source": "10.77.20.20",
+      "source_port": 42009,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000360090000,
+        "min_epoch_us": 1600000360000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c10",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 1,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 1,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [
+        "FROZEN_SELECTED_FAMILY_COUNTS_MISMATCH"
+      ],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "FAIL",
+      "source": "10.77.20.20",
+      "source_port": 42010,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000400090000,
+        "min_epoch_us": 1600000400000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c11",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [
+        "FROZEN_SELECTED_FAMILY_COUNTS_MISMATCH"
+      ],
+      "matched_event_references": [
+        {
+          "artifact_path": "logs/pcap-synthetic/alert_json.txt",
+          "byte_offset": 629,
+          "input_key": "synthetic",
+          "record": 2,
+          "rule": "1:9100010:4",
+          "sha256": "b73f57717733cd4dfd36ff10ac9022a920aa3d96fa993594c0f6af4c25baa2b9"
+        }
+      ],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "FAIL",
+      "source": "10.77.20.20",
+      "source_port": 42011,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000440090000,
+        "min_epoch_us": 1600000440000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c12",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42012,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000480090000,
+        "min_epoch_us": 1600000480000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c13",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42013,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000520090000,
+        "min_epoch_us": 1600000520000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c14",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42014,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000560090000,
+        "min_epoch_us": 1600000560000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c15",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42015,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000600090000,
+        "min_epoch_us": 1600000600000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c16",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42016,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600000640090000,
+        "min_epoch_us": 1600000640000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "c17",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 42017,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 7,
+        "max_epoch_us": 1600010000110000,
+        "min_epoch_us": 1600010000000000,
+        "records": 12,
+        "reverse_records": 5
+      },
+      "case_id": "split_sql",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [],
+      "matched_event_references": [
+        {
+          "artifact_path": "logs/pcap-boundary/alert_json.txt",
+          "byte_offset": 0,
+          "input_key": "boundary",
+          "record": 1,
+          "rule": "1:9100010:4",
+          "sha256": "e5b2766cf81e77a854f8cbf56fd5a3f70460e2327ed8c68574782bd94ef43d5d"
+        }
+      ],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 43201,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 7,
+        "max_epoch_us": 1600010040110000,
+        "min_epoch_us": 1600010040000000,
+        "records": 12,
+        "reverse_records": 5
+      },
+      "case_id": "retrans_sql",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [],
+      "matched_event_references": [
+        {
+          "artifact_path": "logs/pcap-boundary/alert_json.txt",
+          "byte_offset": 628,
+          "input_key": "boundary",
+          "record": 2,
+          "rule": "1:9100010:4",
+          "sha256": "f750aedcb95e67962306fbcaadc9ca47acce084f59dae79258808309e9129666"
+        }
+      ],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 1,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 1,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 43202,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 7,
+        "max_epoch_us": 1600010080110000,
+        "min_epoch_us": 1600010080000000,
+        "records": 12,
+        "reverse_records": 5
+      },
+      "case_id": "split_xss",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 1
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 1,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [
+        "FROZEN_SELECTED_FAMILY_COUNTS_MISMATCH"
+      ],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "FAIL",
+      "source": "10.77.20.20",
+      "source_port": 43203,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600010120090000,
+        "min_epoch_us": 1600010120000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "body_only_sql",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 43204,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600010160090000,
+        "min_epoch_us": 1600010160000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "header_only_sql",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 43205,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 7,
+        "max_epoch_us": 1600010200110000,
+        "min_epoch_us": 1600010200000000,
+        "records": 12,
+        "reverse_records": 5
+      },
+      "case_id": "normal_retrans",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 43206,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600010240090000,
+        "min_epoch_us": 1600010240000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "jndi_uri",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 1,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [
+        "FROZEN_SELECTED_FAMILY_COUNTS_MISMATCH"
+      ],
+      "matched_event_references": [],
+      "observed_family_counts": {
+        "jndi": 0,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 0
+      },
+      "protocol": "TCP",
+      "result": "FAIL",
+      "source": "10.77.20.20",
+      "source_port": 43207,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    },
+    {
+      "actual_family_counts": {
+        "jndi": 1,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "actual_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "capture_flow_window": {
+        "basis": "ORIGINAL_PCAP_FLOW_BOTH_DIRECTIONS_INCLUSIVE_EPOCH_WINDOW",
+        "forward_records": 6,
+        "max_epoch_us": 1600010280090000,
+        "min_epoch_us": 1600010280000000,
+        "records": 10,
+        "reverse_records": 4
+      },
+      "case_id": "jndi_body",
+      "data_provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "destination": "10.77.30.20",
+      "destination_port": 80,
+      "expected_family_counts": {
+        "jndi": 1,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "expected_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "expected_wire_counts": null,
+      "full_readback_verified": true,
+      "input_key": "boundary",
+      "issues": [],
+      "matched_event_references": [
+        {
+          "artifact_path": "logs/pcap-boundary/alert_json.txt",
+          "byte_offset": 1257,
+          "input_key": "boundary",
+          "record": 3,
+          "rule": "1:9100013:2",
+          "sha256": "761e01ff86f8cd2cfae5041800cbe1b3d63fc8954292e482f7c625058242e13f"
+        }
+      ],
+      "observed_family_counts": {
+        "jndi": 1,
+        "lfi": 0,
+        "sql": 0,
+        "xss": 0
+      },
+      "observed_selected_counts": {
+        "9100010": 0,
+        "9100011": 0,
+        "9100012": 0,
+        "9100013": 1
+      },
+      "protocol": "TCP",
+      "result": "PASS",
+      "source": "10.77.20.20",
+      "source_port": 43208,
+      "wire_count_comparison": "NOT_SPECIFIED_PER_BUFFER"
+    }
+  ],
+  "ended_at_utc": "2026-11-25T03:47:04.468514+00:00",
+  "global_gates": "BLOCKED",
+  "inputs": [
+    {
+      "alert_artifact": {
+        "bytes": 0,
+        "exact_bytes_preserved_in": "original_alert_artifacts",
+        "path": "logs/pcap-normal/alert_json.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "all_native_events": [],
+      "all_rule_counts": {},
+      "builtin_or_other_rule_counts": {},
+      "complete_event_verification": true,
+      "input_key": "normal",
+      "issues": [],
+      "native_packet_counters": {
+        "analyzed": 10,
+        "pcaps": 1,
+        "received": 10,
+        "rx_bytes": 1004
+      },
+      "nonselected_alerts_not_required_zero": true,
+      "other_custom_rule_counts": {},
+      "pcap": {
+        "captured_frame_bytes": 1004,
+        "checksums_verified_by_this_script": false,
+        "ethernet_padding_accepted": true,
+        "exact_EOF": true,
+        "records": 10
+      },
+      "provenance": "HISTORICAL_ACTUAL_LAB_CAPTURE",
+      "result": "PASS",
+      "selected_custom_rule_counts": {},
+      "source": {
+        "bytes": 1188,
+        "cross_api_ctime_basis": "WINDOWS_PATH_AND_FD_CTIME_NOT_EQUIVALENT_OBSERVED; EACH_STABLE_SEPARATELY",
+        "cross_api_identity_fields": [
+          "device",
+          "inode",
+          "bytes",
+          "mtime_ns",
+          "mode",
+          "nlink"
+        ],
+        "fd_hash_after": "cdbc22080cdd370cb64d53817022a3afccd035e20473dbd5debaea7052ee515e",
+        "fd_hash_before": "cdbc22080cdd370cb64d53817022a3afccd035e20473dbd5debaea7052ee515e",
+        "fd_metadata_after": {
+          "bytes": 1188,
+          "ctime_ns": 1795564018751058000,
+          "device": 4387344920994296302,
+          "inode": 28147497673300012,
+          "mode": 33206,
+          "mtime_ns": 1795564018751058000,
+          "nlink": 1
+        },
+        "fd_metadata_before": {
+          "bytes": 1188,
+          "ctime_ns": 1795564018751058000,
+          "device": 4387344920994296302,
+          "inode": 28147497673300012,
+          "mode": 33206,
+          "mtime_ns": 1795564018751058000,
+          "nlink": 1
+        },
+        "metadata_after": {
+          "bytes": 1188,
+          "ctime_ns": 1795564018751058000,
+          "device": 4387344920994296302,
+          "inode": 28147497673300012,
+          "mode": 33206,
+          "mtime_ns": 1795564018751058000,
+          "nlink": 1
+        },
+        "metadata_before": {
+          "bytes": 1188,
+          "ctime_ns": 1795564018751058000,
+          "device": 4387344920994296302,
+          "inode": 28147497673300012,
+          "mode": 33206,
+          "mtime_ns": 1795564018751058000,
+          "nlink": 1
+        },
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\evidence\\EV-E2E-005\\normal-sensor.pcap",
+        "same_fd_whole_file_hashes_equal": true,
+        "sha256": "cdbc22080cdd370cb64d53817022a3afccd035e20473dbd5debaea7052ee515e"
+      },
+      "total_alerts": 0
+    },
+    {
+      "alert_artifact": {
+        "bytes": 640,
+        "exact_bytes_preserved_in": "original_alert_artifacts",
+        "path": "logs/pcap-sql/alert_json.txt",
+        "sha256": "c83267cd86281a199fd89eaee43aeaf6281a1b8d6c4afebc67451c95cddd5a7b"
+      },
+      "all_native_events": [
+        {
+          "byte_offset": 0,
+          "bytes": 640,
+          "issues": [],
+          "matched_case_id": "actual-sql",
+          "original_bytes_recoverable_from_artifact_offset": true,
+          "original_event": {
+            "action": "allow",
+            "b64_data": "SG9zdDogMTAuNzcuMzAuMjANClVzZXItQWdlbnQ6IFNPQy1MYWItV2ViVmFsaWRhdGlvbi8xLjANCkNvbm5lY3Rpb246IGNsb3Nl",
+            "class": "Web Application Attack",
+            "dir": "C2S",
+            "dst_addr": "10.77.30.20",
+            "dst_ap": "10.77.30.20:80",
+            "dst_port": 80,
+            "gid": 1,
+            "msg": "SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt",
+            "pkt_gen": "stream_tcp",
+            "pkt_len": 75,
+            "pkt_num": 5,
+            "proto": "TCP",
+            "rev": 4,
+            "rule": "1:9100010:4",
+            "seconds": 1795562413,
+            "service": "unknown",
+            "sid": 9100010,
+            "src_addr": "10.77.20.20",
+            "src_ap": "10.77.20.20:45130",
+            "src_port": 45130,
+            "timestamp": "11/24-23:20:13.446346"
+          },
+          "packet_epoch_us": 1795562413446346,
+          "record": 1,
+          "selected_family": "sql",
+          "sha256": "c83267cd86281a199fd89eaee43aeaf6281a1b8d6c4afebc67451c95cddd5a7b"
+        }
+      ],
+      "all_rule_counts": {
+        "1:9100010:4": 1
+      },
+      "builtin_or_other_rule_counts": {},
+      "complete_event_verification": true,
+      "input_key": "sql",
+      "issues": [],
+      "native_packet_counters": {
+        "analyzed": 10,
+        "pcaps": 1,
+        "received": 10,
+        "rx_bytes": 1019
+      },
+      "nonselected_alerts_not_required_zero": true,
+      "other_custom_rule_counts": {},
+      "pcap": {
+        "captured_frame_bytes": 1019,
+        "checksums_verified_by_this_script": false,
+        "ethernet_padding_accepted": true,
+        "exact_EOF": true,
+        "records": 10
+      },
+      "provenance": "HISTORICAL_ACTUAL_LAB_CAPTURE",
+      "result": "PASS",
+      "selected_custom_rule_counts": {
+        "1:9100010:4": 1
+      },
+      "source": {
+        "bytes": 1203,
+        "cross_api_ctime_basis": "WINDOWS_PATH_AND_FD_CTIME_NOT_EQUIVALENT_OBSERVED; EACH_STABLE_SEPARATELY",
+        "cross_api_identity_fields": [
+          "device",
+          "inode",
+          "bytes",
+          "mtime_ns",
+          "mode",
+          "nlink"
+        ],
+        "fd_hash_after": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5",
+        "fd_hash_before": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5",
+        "fd_metadata_after": {
+          "bytes": 1203,
+          "ctime_ns": 1795564018751633200,
+          "device": 4387344920994296302,
+          "inode": 12103424000798957,
+          "mode": 33206,
+          "mtime_ns": 1795564018751633200,
+          "nlink": 1
+        },
+        "fd_metadata_before": {
+          "bytes": 1203,
+          "ctime_ns": 1795564018751633200,
+          "device": 4387344920994296302,
+          "inode": 12103424000798957,
+          "mode": 33206,
+          "mtime_ns": 1795564018751633200,
+          "nlink": 1
+        },
+        "metadata_after": {
+          "bytes": 1203,
+          "ctime_ns": 1795564018751633200,
+          "device": 4387344920994296302,
+          "inode": 12103424000798957,
+          "mode": 33206,
+          "mtime_ns": 1795564018751633200,
+          "nlink": 1
+        },
+        "metadata_before": {
+          "bytes": 1203,
+          "ctime_ns": 1795564018751633200,
+          "device": 4387344920994296302,
+          "inode": 12103424000798957,
+          "mode": 33206,
+          "mtime_ns": 1795564018751633200,
+          "nlink": 1
+        },
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\evidence\\EV-E2E-005\\sql-sensor.pcap",
+        "same_fd_whole_file_hashes_equal": true,
+        "sha256": "0b7c285d244bba0a0f47a2174d274f31f9d3ecbfe0a7425d7986c632d3b270b5"
+      },
+      "total_alerts": 1
+    },
+    {
+      "alert_artifact": {
+        "bytes": 1259,
+        "exact_bytes_preserved_in": "original_alert_artifacts",
+        "path": "logs/pcap-synthetic/alert_json.txt",
+        "sha256": "df1acd42d726a63730979730f6cc2e7b0b3de26043bdb2ea3da1e46c72b47f43"
+      },
+      "all_native_events": [
+        {
+          "byte_offset": 0,
+          "bytes": 629,
+          "issues": [],
+          "matched_case_id": "c03",
+          "original_bytes_recoverable_from_artifact_offset": true,
+          "original_event": {
+            "action": "allow",
+            "b64_data": "SG9zdDogMTAuNzcuMzAuMjANCkNvbm5lY3Rpb246IGNsb3NlDQpYLVNPQy1Qcm92ZW5hbmNlOiBTWU5USEVUSUM=",
+            "class": "Web Application Attack",
+            "dir": "C2S",
+            "dst_addr": "10.77.30.20",
+            "dst_ap": "10.77.30.20:80",
+            "dst_port": 80,
+            "gid": 1,
+            "msg": "SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt",
+            "pkt_gen": "stream_tcp",
+            "pkt_len": 65,
+            "pkt_num": 25,
+            "proto": "TCP",
+            "rev": 4,
+            "rule": "1:9100010:4",
+            "seconds": 1600000080,
+            "service": "unknown",
+            "sid": 9100010,
+            "src_addr": "10.77.20.20",
+            "src_ap": "10.77.20.20:42003",
+            "src_port": 42003,
+            "timestamp": "09/13-12:28:00.030000"
+          },
+          "packet_epoch_us": 1600000080030000,
+          "record": 1,
+          "selected_family": "sql",
+          "sha256": "66109c7b442594905f45c5df1dd5b9818ec51158100946befdbd4fe7e08057b7"
+        },
+        {
+          "byte_offset": 629,
+          "bytes": 630,
+          "issues": [],
+          "matched_case_id": "c11",
+          "original_bytes_recoverable_from_artifact_offset": true,
+          "original_event": {
+            "action": "allow",
+            "b64_data": "SG9zdDogMTAuNzcuMzAuMjANCkNvbm5lY3Rpb246IGNsb3NlDQpYLVNPQy1Qcm92ZW5hbmNlOiBTWU5USEVUSUM=",
+            "class": "Web Application Attack",
+            "dir": "C2S",
+            "dst_addr": "10.77.30.20",
+            "dst_ap": "10.77.30.20:80",
+            "dst_port": 80,
+            "gid": 1,
+            "msg": "SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt",
+            "pkt_gen": "stream_tcp",
+            "pkt_len": 65,
+            "pkt_num": 105,
+            "proto": "TCP",
+            "rev": 4,
+            "rule": "1:9100010:4",
+            "seconds": 1600000400,
+            "service": "unknown",
+            "sid": 9100010,
+            "src_addr": "10.77.20.20",
+            "src_ap": "10.77.20.20:42011",
+            "src_port": 42011,
+            "timestamp": "09/13-12:33:20.030000"
+          },
+          "packet_epoch_us": 1600000400030000,
+          "record": 2,
+          "selected_family": "sql",
+          "sha256": "b73f57717733cd4dfd36ff10ac9022a920aa3d96fa993594c0f6af4c25baa2b9"
+        }
+      ],
+      "all_rule_counts": {
+        "1:9100010:4": 2
+      },
+      "builtin_or_other_rule_counts": {},
+      "complete_event_verification": true,
+      "input_key": "synthetic",
+      "issues": [],
+      "native_packet_counters": {
+        "analyzed": 170,
+        "pcaps": 1,
+        "received": 170,
+        "rx_bytes": 13449
+      },
+      "nonselected_alerts_not_required_zero": true,
+      "other_custom_rule_counts": {},
+      "pcap": {
+        "captured_frame_bytes": 13449,
+        "checksums_verified_by_this_script": false,
+        "ethernet_padding_accepted": true,
+        "exact_EOF": true,
+        "records": 170
+      },
+      "provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "result": "PASS",
+      "selected_custom_rule_counts": {
+        "1:9100010:4": 2
+      },
+      "source": {
+        "bytes": 16193,
+        "cross_api_ctime_basis": "WINDOWS_PATH_AND_FD_CTIME_NOT_EQUIVALENT_OBSERVED; EACH_STABLE_SEPARATELY",
+        "cross_api_identity_fields": [
+          "device",
+          "inode",
+          "bytes",
+          "mtime_ns",
+          "mode",
+          "nlink"
+        ],
+        "fd_hash_after": "b9fb9d60d9ed400eff0ccdc2a39860650335bfe1996285f15b3bd168bf596434",
+        "fd_hash_before": "b9fb9d60d9ed400eff0ccdc2a39860650335bfe1996285f15b3bd168bf596434",
+        "fd_metadata_after": {
+          "bytes": 16193,
+          "ctime_ns": 1795545313605629200,
+          "device": 4387344920994296302,
+          "inode": 67835469387785331,
+          "mode": 33206,
+          "mtime_ns": 1795545313605629200,
+          "nlink": 1
+        },
+        "fd_metadata_before": {
+          "bytes": 16193,
+          "ctime_ns": 1795545313605629200,
+          "device": 4387344920994296302,
+          "inode": 67835469387785331,
+          "mode": 33206,
+          "mtime_ns": 1795545313605629200,
+          "nlink": 1
+        },
+        "metadata_after": {
+          "bytes": 16193,
+          "ctime_ns": 1795545313605629200,
+          "device": 4387344920994296302,
+          "inode": 67835469387785331,
+          "mode": 33206,
+          "mtime_ns": 1795545313605629200,
+          "nlink": 1
+        },
+        "metadata_before": {
+          "bytes": 16193,
+          "ctime_ns": 1795545313605629200,
+          "device": 4387344920994296302,
+          "inode": 67835469387785331,
+          "mode": 33206,
+          "mtime_ns": 1795545313605629200,
+          "nlink": 1
+        },
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\web-auth-validation-2026-11-25\\synthetic-web-catalogue-corpus-01\\combined.synthetic.pcap",
+        "same_fd_whole_file_hashes_equal": true,
+        "sha256": "b9fb9d60d9ed400eff0ccdc2a39860650335bfe1996285f15b3bd168bf596434"
+      },
+      "total_alerts": 2
+    },
+    {
+      "alert_artifact": {
+        "bytes": 1860,
+        "exact_bytes_preserved_in": "original_alert_artifacts",
+        "path": "logs/pcap-boundary/alert_json.txt",
+        "sha256": "b8c341b2d96064564740b00dbf1a22b35d4beea62b449c9d2fc167b5c0bfa3fd"
+      },
+      "all_native_events": [
+        {
+          "byte_offset": 0,
+          "bytes": 628,
+          "issues": [],
+          "matched_case_id": "split_sql",
+          "original_bytes_recoverable_from_artifact_offset": true,
+          "original_event": {
+            "action": "allow",
+            "b64_data": "SG9zdDogMTAuNzcuMzAuMjANCkNvbm5lY3Rpb246IGNsb3NlDQpYLVNPQy1Qcm92ZW5hbmNlOiBTWU5USEVUSUM=",
+            "class": "Web Application Attack",
+            "dir": "C2S",
+            "dst_addr": "10.77.30.20",
+            "dst_ap": "10.77.30.20:80",
+            "dst_port": 80,
+            "gid": 1,
+            "msg": "SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt",
+            "pkt_gen": "stream_tcp",
+            "pkt_len": 65,
+            "pkt_num": 7,
+            "proto": "TCP",
+            "rev": 4,
+            "rule": "1:9100010:4",
+            "seconds": 1600010000,
+            "service": "unknown",
+            "sid": 9100010,
+            "src_addr": "10.77.20.20",
+            "src_ap": "10.77.20.20:43201",
+            "src_port": 43201,
+            "timestamp": "09/13-15:13:20.050000"
+          },
+          "packet_epoch_us": 1600010000050000,
+          "record": 1,
+          "selected_family": "sql",
+          "sha256": "e5b2766cf81e77a854f8cbf56fd5a3f70460e2327ed8c68574782bd94ef43d5d"
+        },
+        {
+          "byte_offset": 628,
+          "bytes": 629,
+          "issues": [],
+          "matched_case_id": "retrans_sql",
+          "original_bytes_recoverable_from_artifact_offset": true,
+          "original_event": {
+            "action": "allow",
+            "b64_data": "SG9zdDogMTAuNzcuMzAuMjANCkNvbm5lY3Rpb246IGNsb3NlDQpYLVNPQy1Qcm92ZW5hbmNlOiBTWU5USEVUSUM=",
+            "class": "Web Application Attack",
+            "dir": "C2S",
+            "dst_addr": "10.77.30.20",
+            "dst_ap": "10.77.30.20:80",
+            "dst_port": 80,
+            "gid": 1,
+            "msg": "SNORT-ATTACK: Web SQL Injection UNION SELECT Pattern Attempt",
+            "pkt_gen": "stream_tcp",
+            "pkt_len": 65,
+            "pkt_num": 17,
+            "proto": "TCP",
+            "rev": 4,
+            "rule": "1:9100010:4",
+            "seconds": 1600010040,
+            "service": "unknown",
+            "sid": 9100010,
+            "src_addr": "10.77.20.20",
+            "src_ap": "10.77.20.20:43202",
+            "src_port": 43202,
+            "timestamp": "09/13-15:14:00.030000"
+          },
+          "packet_epoch_us": 1600010040030000,
+          "record": 2,
+          "selected_family": "sql",
+          "sha256": "f750aedcb95e67962306fbcaadc9ca47acce084f59dae79258808309e9129666"
+        },
+        {
+          "byte_offset": 1257,
+          "bytes": 603,
+          "issues": [],
+          "matched_case_id": "jndi_body",
+          "original_bytes_recoverable_from_artifact_offset": true,
+          "original_event": {
+            "action": "allow",
+            "b64_data": "JHtqbmRpOmxkYXA6Ly8xMjcuMC4wLjE6MTM4OS9hfQ==",
+            "class": "Attempted Administrator Privilege Gain",
+            "dir": "C2S",
+            "dst_addr": "10.77.30.20",
+            "dst_ap": "10.77.30.20:80",
+            "dst_port": 80,
+            "gid": 1,
+            "msg": "SNORT-ATTACK: Apache Log4j JNDI RCE Exploit Attempt (${jndi:})",
+            "pkt_gen": "stream_tcp",
+            "pkt_len": 31,
+            "pkt_num": 83,
+            "proto": "TCP",
+            "rev": 2,
+            "rule": "1:9100013:2",
+            "seconds": 1600010280,
+            "service": "unknown",
+            "sid": 9100013,
+            "src_addr": "10.77.20.20",
+            "src_ap": "10.77.20.20:43208",
+            "src_port": 43208,
+            "timestamp": "09/13-15:18:00.030000"
+          },
+          "packet_epoch_us": 1600010280030000,
+          "record": 3,
+          "selected_family": "jndi",
+          "sha256": "761e01ff86f8cd2cfae5041800cbe1b3d63fc8954292e482f7c625058242e13f"
+        }
+      ],
+      "all_rule_counts": {
+        "1:9100010:4": 2,
+        "1:9100013:2": 1
+      },
+      "builtin_or_other_rule_counts": {},
+      "complete_event_verification": true,
+      "input_key": "boundary",
+      "issues": [],
+      "native_packet_counters": {
+        "analyzed": 88,
+        "pcaps": 1,
+        "received": 88,
+        "rx_bytes": 7114
+      },
+      "nonselected_alerts_not_required_zero": true,
+      "other_custom_rule_counts": {},
+      "pcap": {
+        "captured_frame_bytes": 7114,
+        "checksums_verified_by_this_script": false,
+        "ethernet_padding_accepted": true,
+        "exact_EOF": true,
+        "records": 88
+      },
+      "provenance": "SYNTHETIC_OFFLINE_FIXTURE",
+      "result": "PASS",
+      "selected_custom_rule_counts": {
+        "1:9100010:4": 2,
+        "1:9100013:2": 1
+      },
+      "source": {
+        "bytes": 8546,
+        "cross_api_ctime_basis": "WINDOWS_PATH_AND_FD_CTIME_NOT_EQUIVALENT_OBSERVED; EACH_STABLE_SEPARATELY",
+        "cross_api_identity_fields": [
+          "device",
+          "inode",
+          "bytes",
+          "mtime_ns",
+          "mode",
+          "nlink"
+        ],
+        "fd_hash_after": "c3a1ee02af22ec4e1a4a7e48718431231ed572a4322b9cd2c81c82a01f0d57b2",
+        "fd_hash_before": "c3a1ee02af22ec4e1a4a7e48718431231ed572a4322b9cd2c81c82a01f0d57b2",
+        "fd_metadata_after": {
+          "bytes": 8546,
+          "ctime_ns": 1795577186844975500,
+          "device": 4387344920994296302,
+          "inode": 1125899909722889,
+          "mode": 33206,
+          "mtime_ns": 1795577186844975500,
+          "nlink": 1
+        },
+        "fd_metadata_before": {
+          "bytes": 8546,
+          "ctime_ns": 1795577186844975500,
+          "device": 4387344920994296302,
+          "inode": 1125899909722889,
+          "mode": 33206,
+          "mtime_ns": 1795577186844975500,
+          "nlink": 1
+        },
+        "metadata_after": {
+          "bytes": 8546,
+          "ctime_ns": 1795577186843973100,
+          "device": 4387344920994296302,
+          "inode": 1125899909722889,
+          "mode": 33206,
+          "mtime_ns": 1795577186844975500,
+          "nlink": 1
+        },
+        "metadata_before": {
+          "bytes": 8546,
+          "ctime_ns": 1795577186843973100,
+          "device": 4387344920994296302,
+          "inode": 1125899909722889,
+          "mode": 33206,
+          "mtime_ns": 1795577186844975500,
+          "nlink": 1
+        },
+        "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\snort-general-web-2026-11-25\\boundary-corpus-02\\combined.synthetic.pcap",
+        "same_fd_whole_file_hashes_equal": true,
+        "sha256": "c3a1ee02af22ec4e1a4a7e48718431231ed572a4322b9cd2c81c82a01f0d57b2"
+      },
+      "total_alerts": 3
+    }
+  ],
+  "issues": [],
+  "native_operation": {
+    "all_exit_codes_zero": true,
+    "native_rule_load_counters": {
+      "all_ten_custom_text_rules_verified": true,
+      "builtin_or_other_nontext_difference": 647,
+      "builtin_rules_reported": [
+        647
+      ],
+      "nontext_difference_not_assumed_builtin_only": true,
+      "source_inventory": [
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100001
+        },
+        {
+          "gid": 1,
+          "rev": 3,
+          "sid": 9100002
+        },
+        {
+          "gid": 1,
+          "rev": 4,
+          "sid": 9100010
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100011
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100012
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100013
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100020
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100021
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100022
+        },
+        {
+          "gid": 1,
+          "rev": 2,
+          "sid": 9100030
+        }
+      ],
+      "text_rules": 10,
+      "total_rules_loaded": 657
+    },
+    "operation_pass_is_not_detection_acceptance": true,
+    "ordered_command_count": 8,
+    "text_rules": 10,
+    "total_rules_loaded": 657
+  },
+  "native_operation_pass_not_used_as_detection_pass": true,
+  "original_alert_artifacts": [
+    {
+      "base64": "eyAidGltZXN0YW1wIiA6ICIwOS8xMy0xNToxMzoyMC4wNTAwMDAiLCAic2Vjb25kcyIgOiAxNjAwMDEwMDAwLCAiYWN0aW9uIiA6ICJhbGxvdyIsICJjbGFzcyIgOiAiV2ViIEFwcGxpY2F0aW9uIEF0dGFjayIsICJkaXIiIDogIkMyUyIsICJkc3RfYWRkciIgOiAiMTAuNzcuMzAuMjAiLCAiZHN0X2FwIiA6ICIxMC43Ny4zMC4yMDo4MCIsICJkc3RfcG9ydCIgOiA4MCwgImdpZCIgOiAxLCAic2lkIiA6IDkxMDAwMTAsICJyZXYiIDogNCwgIm1zZyIgOiAiU05PUlQtQVRUQUNLOiBXZWIgU1FMIEluamVjdGlvbiBVTklPTiBTRUxFQ1QgUGF0dGVybiBBdHRlbXB0IiwgImI2NF9kYXRhIiA6ICJTRzl6ZERvZ01UQXVOemN1TXpBdU1qQU5Da052Ym01bFkzUnBiMjQ2SUdOc2IzTmxEUXBZTFZOUFF5MVFjbTkyWlc1aGJtTmxPaUJUV1U1VVNFVlVTVU09IiwgInBrdF9nZW4iIDogInN0cmVhbV90Y3AiLCAicGt0X2xlbiIgOiA2NSwgInBrdF9udW0iIDogNywgInByb3RvIiA6ICJUQ1AiLCAicnVsZSIgOiAiMTo5MTAwMDEwOjQiLCAic2VydmljZSIgOiAidW5rbm93biIsICJzcmNfYWRkciIgOiAiMTAuNzcuMjAuMjAiLCAic3JjX2FwIiA6ICIxMC43Ny4yMC4yMDo0MzIwMSIsICJzcmNfcG9ydCIgOiA0MzIwMSB9CnsgInRpbWVzdGFtcCIgOiAiMDkvMTMtMTU6MTQ6MDAuMDMwMDAwIiwgInNlY29uZHMiIDogMTYwMDAxMDA0MCwgImFjdGlvbiIgOiAiYWxsb3ciLCAiY2xhc3MiIDogIldlYiBBcHBsaWNhdGlvbiBBdHRhY2siLCAiZGlyIiA6ICJDMlMiLCAiZHN0X2FkZHIiIDogIjEwLjc3LjMwLjIwIiwgImRzdF9hcCIgOiAiMTAuNzcuMzAuMjA6ODAiLCAiZHN0X3BvcnQiIDogODAsICJnaWQiIDogMSwgInNpZCIgOiA5MTAwMDEwLCAicmV2IiA6IDQsICJtc2ciIDogIlNOT1JULUFUVEFDSzogV2ViIFNRTCBJbmplY3Rpb24gVU5JT04gU0VMRUNUIFBhdHRlcm4gQXR0ZW1wdCIsICJiNjRfZGF0YSIgOiAiU0c5emREb2dNVEF1TnpjdU16QXVNakFOQ2tOdmJtNWxZM1JwYjI0NklHTnNiM05sRFFwWUxWTlBReTFRY205MlpXNWhibU5sT2lCVFdVNVVTRVZVU1VNPSIsICJwa3RfZ2VuIiA6ICJzdHJlYW1fdGNwIiwgInBrdF9sZW4iIDogNjUsICJwa3RfbnVtIiA6IDE3LCAicHJvdG8iIDogIlRDUCIsICJydWxlIiA6ICIxOjkxMDAwMTA6NCIsICJzZXJ2aWNlIiA6ICJ1bmtub3duIiwgInNyY19hZGRyIiA6ICIxMC43Ny4yMC4yMCIsICJzcmNfYXAiIDogIjEwLjc3LjIwLjIwOjQzMjAyIiwgInNyY19wb3J0IiA6IDQzMjAyIH0KeyAidGltZXN0YW1wIiA6ICIwOS8xMy0xNToxODowMC4wMzAwMDAiLCAic2Vjb25kcyIgOiAxNjAwMDEwMjgwLCAiYWN0aW9uIiA6ICJhbGxvdyIsICJjbGFzcyIgOiAiQXR0ZW1wdGVkIEFkbWluaXN0cmF0b3IgUHJpdmlsZWdlIEdhaW4iLCAiZGlyIiA6ICJDMlMiLCAiZHN0X2FkZHIiIDogIjEwLjc3LjMwLjIwIiwgImRzdF9hcCIgOiAiMTAuNzcuMzAuMjA6ODAiLCAiZHN0X3BvcnQiIDogODAsICJnaWQiIDogMSwgInNpZCIgOiA5MTAwMDEzLCAicmV2IiA6IDIsICJtc2ciIDogIlNOT1JULUFUVEFDSzogQXBhY2hlIExvZzRqIEpOREkgUkNFIEV4cGxvaXQgQXR0ZW1wdCAoJHtqbmRpOn0pIiwgImI2NF9kYXRhIiA6ICJKSHRxYm1ScE9teGtZWEE2THk4eE1qY3VNQzR3TGpFNk1UTTRPUzloZlE9PSIsICJwa3RfZ2VuIiA6ICJzdHJlYW1fdGNwIiwgInBrdF9sZW4iIDogMzEsICJwa3RfbnVtIiA6IDgzLCAicHJvdG8iIDogIlRDUCIsICJydWxlIiA6ICIxOjkxMDAwMTM6MiIsICJzZXJ2aWNlIiA6ICJ1bmtub3duIiwgInNyY19hZGRyIiA6ICIxMC43Ny4yMC4yMCIsICJzcmNfYXAiIDogIjEwLjc3LjIwLjIwOjQzMjA4IiwgInNyY19wb3J0IiA6IDQzMjA4IH0K",
+      "bytes": 1860,
+      "path": "logs/pcap-boundary/alert_json.txt",
+      "sha256": "b8c341b2d96064564740b00dbf1a22b35d4beea62b449c9d2fc167b5c0bfa3fd"
+    },
+    {
+      "base64": "",
+      "bytes": 0,
+      "path": "logs/pcap-normal/alert_json.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "base64": "eyAidGltZXN0YW1wIiA6ICIxMS8yNC0yMzoyMDoxMy40NDYzNDYiLCAic2Vjb25kcyIgOiAxNzk1NTYyNDEzLCAiYWN0aW9uIiA6ICJhbGxvdyIsICJjbGFzcyIgOiAiV2ViIEFwcGxpY2F0aW9uIEF0dGFjayIsICJkaXIiIDogIkMyUyIsICJkc3RfYWRkciIgOiAiMTAuNzcuMzAuMjAiLCAiZHN0X2FwIiA6ICIxMC43Ny4zMC4yMDo4MCIsICJkc3RfcG9ydCIgOiA4MCwgImdpZCIgOiAxLCAic2lkIiA6IDkxMDAwMTAsICJyZXYiIDogNCwgIm1zZyIgOiAiU05PUlQtQVRUQUNLOiBXZWIgU1FMIEluamVjdGlvbiBVTklPTiBTRUxFQ1QgUGF0dGVybiBBdHRlbXB0IiwgImI2NF9kYXRhIiA6ICJTRzl6ZERvZ01UQXVOemN1TXpBdU1qQU5DbFZ6WlhJdFFXZGxiblE2SUZOUFF5MU1ZV0l0VjJWaVZtRnNhV1JoZEdsdmJpOHhMakFOQ2tOdmJtNWxZM1JwYjI0NklHTnNiM05sIiwgInBrdF9nZW4iIDogInN0cmVhbV90Y3AiLCAicGt0X2xlbiIgOiA3NSwgInBrdF9udW0iIDogNSwgInByb3RvIiA6ICJUQ1AiLCAicnVsZSIgOiAiMTo5MTAwMDEwOjQiLCAic2VydmljZSIgOiAidW5rbm93biIsICJzcmNfYWRkciIgOiAiMTAuNzcuMjAuMjAiLCAic3JjX2FwIiA6ICIxMC43Ny4yMC4yMDo0NTEzMCIsICJzcmNfcG9ydCIgOiA0NTEzMCB9Cg==",
+      "bytes": 640,
+      "path": "logs/pcap-sql/alert_json.txt",
+      "sha256": "c83267cd86281a199fd89eaee43aeaf6281a1b8d6c4afebc67451c95cddd5a7b"
+    },
+    {
+      "base64": "eyAidGltZXN0YW1wIiA6ICIwOS8xMy0xMjoyODowMC4wMzAwMDAiLCAic2Vjb25kcyIgOiAxNjAwMDAwMDgwLCAiYWN0aW9uIiA6ICJhbGxvdyIsICJjbGFzcyIgOiAiV2ViIEFwcGxpY2F0aW9uIEF0dGFjayIsICJkaXIiIDogIkMyUyIsICJkc3RfYWRkciIgOiAiMTAuNzcuMzAuMjAiLCAiZHN0X2FwIiA6ICIxMC43Ny4zMC4yMDo4MCIsICJkc3RfcG9ydCIgOiA4MCwgImdpZCIgOiAxLCAic2lkIiA6IDkxMDAwMTAsICJyZXYiIDogNCwgIm1zZyIgOiAiU05PUlQtQVRUQUNLOiBXZWIgU1FMIEluamVjdGlvbiBVTklPTiBTRUxFQ1QgUGF0dGVybiBBdHRlbXB0IiwgImI2NF9kYXRhIiA6ICJTRzl6ZERvZ01UQXVOemN1TXpBdU1qQU5Da052Ym01bFkzUnBiMjQ2SUdOc2IzTmxEUXBZTFZOUFF5MVFjbTkyWlc1aGJtTmxPaUJUV1U1VVNFVlVTVU09IiwgInBrdF9nZW4iIDogInN0cmVhbV90Y3AiLCAicGt0X2xlbiIgOiA2NSwgInBrdF9udW0iIDogMjUsICJwcm90byIgOiAiVENQIiwgInJ1bGUiIDogIjE6OTEwMDAxMDo0IiwgInNlcnZpY2UiIDogInVua25vd24iLCAic3JjX2FkZHIiIDogIjEwLjc3LjIwLjIwIiwgInNyY19hcCIgOiAiMTAuNzcuMjAuMjA6NDIwMDMiLCAic3JjX3BvcnQiIDogNDIwMDMgfQp7ICJ0aW1lc3RhbXAiIDogIjA5LzEzLTEyOjMzOjIwLjAzMDAwMCIsICJzZWNvbmRzIiA6IDE2MDAwMDA0MDAsICJhY3Rpb24iIDogImFsbG93IiwgImNsYXNzIiA6ICJXZWIgQXBwbGljYXRpb24gQXR0YWNrIiwgImRpciIgOiAiQzJTIiwgImRzdF9hZGRyIiA6ICIxMC43Ny4zMC4yMCIsICJkc3RfYXAiIDogIjEwLjc3LjMwLjIwOjgwIiwgImRzdF9wb3J0IiA6IDgwLCAiZ2lkIiA6IDEsICJzaWQiIDogOTEwMDAxMCwgInJldiIgOiA0LCAibXNnIiA6ICJTTk9SVC1BVFRBQ0s6IFdlYiBTUUwgSW5qZWN0aW9uIFVOSU9OIFNFTEVDVCBQYXR0ZXJuIEF0dGVtcHQiLCAiYjY0X2RhdGEiIDogIlNHOXpkRG9nTVRBdU56Y3VNekF1TWpBTkNrTnZibTVsWTNScGIyNDZJR05zYjNObERRcFlMVk5QUXkxUWNtOTJaVzVoYm1ObE9pQlRXVTVVU0VWVVNVTT0iLCAicGt0X2dlbiIgOiAic3RyZWFtX3RjcCIsICJwa3RfbGVuIiA6IDY1LCAicGt0X251bSIgOiAxMDUsICJwcm90byIgOiAiVENQIiwgInJ1bGUiIDogIjE6OTEwMDAxMDo0IiwgInNlcnZpY2UiIDogInVua25vd24iLCAic3JjX2FkZHIiIDogIjEwLjc3LjIwLjIwIiwgInNyY19hcCIgOiAiMTAuNzcuMjAuMjA6NDIwMTEiLCAic3JjX3BvcnQiIDogNDIwMTEgfQo=",
+      "bytes": 1259,
+      "path": "logs/pcap-synthetic/alert_json.txt",
+      "sha256": "df1acd42d726a63730979730f6cc2e7b0b3de26043bdb2ea3da1e46c72b47f43"
+    }
+  ],
+  "packet_epoch_basis": "NATIVE_SECONDS_PLUS_SIX_DIGIT_FRACTION_CHECKED_AGAINST_ORIGINAL_FLOW_WINDOW",
+  "pkt_num_not_mapped_to_capture_ordinal": true,
+  "result": "FAIL",
+  "same_packet_or_same_timestamp_across_engines_not_claimed": true,
+  "scope": "EXACT_FROZEN_27_FLOW_GENERAL_SNORT_NATIVE_PCAP_COMPARISON_ONLY",
+  "selected_families": {
+    "9100010": "sql",
+    "9100011": "xss",
+    "9100012": "lfi",
+    "9100013": "jndi"
+  },
+  "source_job": {
+    "child_behavior_result": "BLOCKED",
+    "operation_result": "PASS",
+    "parent_full_guard": "PASS",
+    "plan_sha256": "12b1c170f07e4d0d60868732565fb2101e1262d7a878b737ce36f97f03bccf55",
+    "run_id": "20261125-snort-general-03",
+    "self_sha256": "4af052581bb771efb32512507f992cd3f37234bb0f6bc11d14662f44932f670f",
+    "unit_name": "soc-snort-general-20261125-03.service"
+  },
+  "sources": {
+    "full_actual_transport_report": {
+      "bytes": 2230517,
+      "cross_api_ctime_basis": "WINDOWS_PATH_AND_FD_CTIME_NOT_EQUIVALENT_OBSERVED; EACH_STABLE_SEPARATELY",
+      "cross_api_identity_fields": [
+        "device",
+        "inode",
+        "bytes",
+        "mtime_ns",
+        "mode",
+        "nlink"
+      ],
+      "fd_hash_after": "4c3036e3755c61a3b03cdd9da1fad2e825ddd70f1e260c2eb85817d241ef29dd",
+      "fd_hash_before": "4c3036e3755c61a3b03cdd9da1fad2e825ddd70f1e260c2eb85817d241ef29dd",
+      "fd_metadata_after": {
+        "bytes": 2230517,
+        "ctime_ns": 1795577982338296400,
+        "device": 4387344920994296302,
+        "inode": 844424933012362,
+        "mode": 33206,
+        "mtime_ns": 1795577982338296400,
+        "nlink": 1
+      },
+      "fd_metadata_before": {
+        "bytes": 2230517,
+        "ctime_ns": 1795577982338296400,
+        "device": 4387344920994296302,
+        "inode": 844424933012362,
+        "mode": 33206,
+        "mtime_ns": 1795577982338296400,
+        "nlink": 1
+      },
+      "metadata_after": {
+        "bytes": 2230517,
+        "ctime_ns": 1795577982337284700,
+        "device": 4387344920994296302,
+        "inode": 844424933012362,
+        "mode": 33206,
+        "mtime_ns": 1795577982338296400,
+        "nlink": 1
+      },
+      "metadata_before": {
+        "bytes": 2230517,
+        "ctime_ns": 1795577982337284700,
+        "device": 4387344920994296302,
+        "inode": 844424933012362,
+        "mode": 33206,
+        "mtime_ns": 1795577982338296400,
+        "nlink": 1
+      },
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\root-20261124-01\\snort-general-collect-03.json",
+      "same_fd_whole_file_hashes_equal": true,
+      "sha256": "4c3036e3755c61a3b03cdd9da1fad2e825ddd70f1e260c2eb85817d241ef29dd"
+    },
+    "spec": {
+      "bytes": 18238,
+      "cross_api_ctime_basis": "WINDOWS_PATH_AND_FD_CTIME_NOT_EQUIVALENT_OBSERVED; EACH_STABLE_SEPARATELY",
+      "cross_api_identity_fields": [
+        "device",
+        "inode",
+        "bytes",
+        "mtime_ns",
+        "mode",
+        "nlink"
+      ],
+      "fd_hash_after": "0c6085b9f4992e5aeac5fc6b9bc90d4e8c4bc738de5eb5c6af2a6f3caf1e0028",
+      "fd_hash_before": "0c6085b9f4992e5aeac5fc6b9bc90d4e8c4bc738de5eb5c6af2a6f3caf1e0028",
+      "fd_metadata_after": {
+        "bytes": 18238,
+        "ctime_ns": 1795577801229177700,
+        "device": 4387344920994296302,
+        "inode": 13229323907484636,
+        "mode": 33206,
+        "mtime_ns": 1795577801229177700,
+        "nlink": 1
+      },
+      "fd_metadata_before": {
+        "bytes": 18238,
+        "ctime_ns": 1795577801229177700,
+        "device": 4387344920994296302,
+        "inode": 13229323907484636,
+        "mode": 33206,
+        "mtime_ns": 1795577801229177700,
+        "nlink": 1
+      },
+      "metadata_after": {
+        "bytes": 18238,
+        "ctime_ns": 1795577801227644600,
+        "device": 4387344920994296302,
+        "inode": 13229323907484636,
+        "mode": 33206,
+        "mtime_ns": 1795577801229177700,
+        "nlink": 1
+      },
+      "metadata_before": {
+        "bytes": 18238,
+        "ctime_ns": 1795577801227644600,
+        "device": 4387344920994296302,
+        "inode": 13229323907484636,
+        "mode": 33206,
+        "mtime_ns": 1795577801229177700,
+        "nlink": 1
+      },
+      "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\snort-general-web-2026-11-25\\spec-03-general-current-console.json",
+      "same_fd_whole_file_hashes_equal": true,
+      "sha256": "0c6085b9f4992e5aeac5fc6b9bc90d4e8c4bc738de5eb5c6af2a6f3caf1e0028"
+    }
+  },
+  "started_at_utc": "2026-11-25T03:47:04.413221+00:00"
+}

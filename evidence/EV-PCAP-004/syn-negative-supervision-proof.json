@@ -1,0 +1,207 @@
+{
+  "result": "PASS",
+  "scope": "CONTROLLED_RECON_CAPTURE_SUPERVISION_ONLY",
+  "global_gates": "BLOCKED",
+  "run_id": "recon-ops-syn-neg-20261124-01",
+  "kind": "syn",
+  "tcp_count": 2,
+  "source_port_base": 45520,
+  "ip_id_base": 55520,
+  "icmp_id": 49620,
+  "marker": "534f432d4f50532d4e45472d30303031",
+  "fw_proof": {
+    "path": "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\ops-validation-2026-11-24\\recon-postboot-prep-01\\formal-admission-01.json",
+    "sha256": "9c481ac3d0569a7dc2a95be796c8e3b3cf1842c4dab393e9d510e2c5e1bb0f7e"
+  },
+  "external_fw_validation_pvn_independently_verified": false,
+  "source_pins": {
+    "capture": "0e44a2435755517d6669896c5464f4bea2df70e0baf8de5434751be5d854ecb9",
+    "probe": "21097a25c074171b9ae77fecdea4bf7184cb3e71f02670ef558546aa7749118e",
+    "verifier": "c04b6f843618d7c10a0820bed72cce45e20a41cb14b3078e2ff1194b7ba4b25a",
+    "coordinator": "e867371fcc75fb45454eee695d9f9fb25150bc114992c84cceae79299dbebf90"
+  },
+  "events": [
+    {
+      "event": "pinned_ssh_authenticated",
+      "role": "sensor",
+      "at_utc": "2026-11-24T14:54:00.965585+00:00",
+      "monotonic": 395046.2878602
+    },
+    {
+      "event": "pinned_ssh_authenticated",
+      "role": "victim",
+      "at_utc": "2026-11-24T14:54:01.832979+00:00",
+      "monotonic": 395047.1552603
+    },
+    {
+      "event": "pinned_ssh_authenticated",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:03.058000+00:00",
+      "monotonic": 395048.3803237
+    },
+    {
+      "event": "recognized_sudo_prompt_answered",
+      "role": "sensor",
+      "at_utc": "2026-11-24T14:54:03.484916+00:00",
+      "monotonic": 395048.8072732
+    },
+    {
+      "event": "root_channel_ready",
+      "role": "victim",
+      "at_utc": "2026-11-24T14:54:03.485008+00:00",
+      "monotonic": 395048.8073319,
+      "line": "SOC_CHANNEL_READY victim recon-ops-syn-neg-20261124-01"
+    },
+    {
+      "event": "recognized_sudo_prompt_answered",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:03.547896+00:00",
+      "monotonic": 395048.8702347
+    },
+    {
+      "event": "root_channel_ready",
+      "role": "sensor",
+      "at_utc": "2026-11-24T14:54:03.578804+00:00",
+      "monotonic": 395048.9011441,
+      "line": "SOC_CHANNEL_READY sensor recon-ops-syn-neg-20261124-01"
+    },
+    {
+      "event": "root_channel_ready",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:03.702299+00:00",
+      "monotonic": 395049.024651,
+      "line": "SOC_CHANNEL_READY attacker recon-ops-syn-neg-20261124-01"
+    },
+    {
+      "event": "all_root_channels_ready",
+      "role": null,
+      "at_utc": "2026-11-24T14:54:03.712439+00:00",
+      "monotonic": 395049.034787
+    },
+    {
+      "event": "capture_go_sent",
+      "role": "sensor",
+      "at_utc": "2026-11-24T14:54:03.712749+00:00",
+      "monotonic": 395049.0350837
+    },
+    {
+      "event": "capture_go_sent",
+      "role": "victim",
+      "at_utc": "2026-11-24T14:54:03.712858+00:00",
+      "monotonic": 395049.0351902
+    },
+    {
+      "event": "capture_ready_received",
+      "role": "victim",
+      "at_utc": "2026-11-24T14:54:03.962842+00:00",
+      "monotonic": 395049.2852112,
+      "line": "SOC_CAPTURE_READY recon-ops-syn-neg-20261124-01 victim 4157"
+    },
+    {
+      "event": "capture_ready_received",
+      "role": "sensor",
+      "at_utc": "2026-11-24T14:54:04.004713+00:00",
+      "monotonic": 395049.3270654,
+      "line": "SOC_CAPTURE_READY recon-ops-syn-neg-20261124-01 sensor 5412"
+    },
+    {
+      "event": "probe_go_sent",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:04.008196+00:00",
+      "monotonic": 395049.3305453
+    },
+    {
+      "event": "probe_finished_received",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:04.467972+00:00",
+      "monotonic": 395049.7903379,
+      "line": "SOC_PROBE_FINISHED recon-ops-syn-neg-20261124-01"
+    },
+    {
+      "event": "post_probe_drain_started",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:04.467991+00:00",
+      "monotonic": 395049.7903434,
+      "planned_seconds": 1.2
+    },
+    {
+      "event": "post_probe_drain_completed",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:05.668345+00:00",
+      "monotonic": 395050.990783
+    },
+    {
+      "event": "capture_stop_sent",
+      "role": "sensor",
+      "at_utc": "2026-11-24T14:54:05.668937+00:00",
+      "monotonic": 395050.9913408
+    },
+    {
+      "event": "capture_stop_sent",
+      "role": "victim",
+      "at_utc": "2026-11-24T14:54:05.669205+00:00",
+      "monotonic": 395050.9916094
+    },
+    {
+      "event": "channel_exit",
+      "role": "attacker",
+      "at_utc": "2026-11-24T14:54:05.670541+00:00",
+      "monotonic": 395050.9929385,
+      "line": "0"
+    },
+    {
+      "event": "channel_exit",
+      "role": "sensor",
+      "at_utc": "2026-11-24T14:54:05.766778+00:00",
+      "monotonic": 395051.0891853,
+      "line": "0"
+    },
+    {
+      "event": "channel_exit",
+      "role": "victim",
+      "at_utc": "2026-11-24T14:54:05.810570+00:00",
+      "monotonic": 395051.1329776,
+      "line": "0"
+    }
+  ],
+  "outputs": {
+    "sensor": {
+      "file": "sensor.json",
+      "sha256": "d46803bf1995f0123506d3fe80787e2da7b1ef18c8092af9fbb5186a5a4fd1ab",
+      "result": "PASS",
+      "ssh_exit_code": 0
+    },
+    "victim": {
+      "file": "victim.json",
+      "sha256": "43cdc65fbeaa6ebdc338f5e36847060e529db1a5372fa8243ce20a3ecfca6348",
+      "result": "PASS",
+      "ssh_exit_code": 0
+    },
+    "probe": {
+      "file": "probe.json",
+      "sha256": "d3f2be71a4698c894e71403d144b891666c562d737cc140b9c68ff8618367e22",
+      "result": "PASS",
+      "ssh_exit_code": 0
+    }
+  },
+  "ready_proof_sha256": "6f3f2bb956b37abef16aa57fe496a1c7aba844b82a19b68bf5c6ecec88d963f3",
+  "offline_verifier": {
+    "argv": [
+      "C:\\Users\\user\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\verify-recon-r02.py",
+      "--sensor",
+      "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\sensor.json",
+      "--victim",
+      "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\victim.json",
+      "--probe",
+      "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\probe.json",
+      "--output",
+      "C:\\Users\\user\\Documents\\ChatGPT\\Suricata-Snort-SOC-Lab\\runtime\\recon-validation-2026-11-24\\recon-ops-syn-neg-20261124-01\\comparison.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"result\": \"PASS\", \"scope\": \"DIRECTIONAL_VICTIM_INGRESS_SENSOR_BIDIRECTIONAL_WIRE_PROOF_ONLY\", \"global_gates\": \"BLOCKED\", \"output\": \"C:\\\\Users\\\\user\\\\Documents\\\\ChatGPT\\\\Suricata-Snort-SOC-Lab\\\\runtime\\\\recon-validation-2026-11-24\\\\recon-ops-syn-neg-20261124-01\\\\comparison.json\"}\n",
+    "stderr": ""
+  },
+  "completed_at_utc": "2026-11-24T14:54:06.532101+00:00"
+}

@@ -1,0 +1,237 @@
+{
+  "acceptance_scope": "EXISTING_CORE_IMPLEMENTATION_LOCAL_TESTS_AND_RETAINED_INPUT_API_BROWSER_ONLY",
+  "actual_local_browser": {
+    "artifacts": [
+      {
+        "bytes": 65739,
+        "path": "evidence/EV-UI-005/packet-evidence.png",
+        "sha256": "d08bca85ddb26b9f1d3f90446b06d16d3d3dabfc23c9a6b75c4f4bb8f02b61f8"
+      },
+      {
+        "bytes": 3356,
+        "path": "evidence/EV-UI-005/packet-evidence.yml",
+        "sha256": "2c886ef14fcaeec11514f1071c1451a02a08a45eea23e07a1f5b2edf599fe1f1"
+      }
+    ],
+    "browser": "EXISTING_CACHED_PLAYWRIGHT_CLI_HEADLESS",
+    "case_id": "web-sql-20261125",
+    "cli_package_installations": 0,
+    "console": {
+      "favicon_404": 1,
+      "functional_js_error_observed": false
+    },
+    "current_source_refresh": 0,
+    "downloaded_file_bytes_independently_compared": false,
+    "full_case_snapshot_after_idle": "BLOCKED_BROWSER_ALREADY_CLOSED",
+    "global_gates": "BLOCKED",
+    "markdown_download": "COMPLETION_EVENT_OBSERVED_IN_CLI_TOOL_OUTPUT",
+    "new_native_detection": 0,
+    "observed_fields": {
+      "alert_packet_bytes": 66,
+      "payload_bytes": 0,
+      "sensor_frame_ordinal": 8,
+      "sensor_records": 10,
+      "tcp_flags": "0x10",
+      "victim_frame_ordinal": 4,
+      "victim_records": 5
+    },
+    "port": 64672,
+    "result": "PASS",
+    "scope": "ACTUAL_LOCAL_BROWSER_RETAINED_CASE_PACKET_CARD_ONLY",
+    "source": "EV-E2E-006 retained measured artifacts"
+  },
+  "actual_local_http": {
+    "base_url": "http://127.0.0.1:64672",
+    "case_id": "web-sql-20261125",
+    "global_gates": "BLOCKED",
+    "guest_calls": 0,
+    "incident_report_matches_case": true,
+    "native_engine_execution": 0,
+    "observed_at_utc": "2026-11-26T00:14:05.964676+00:00",
+    "packet_context": {
+      "alert_packet": {
+        "attachment_kind": "ACK_WITHOUT_PAYLOAD",
+        "bytes": 66,
+        "payload_bytes": 0,
+        "sha256": "ef0e5048a30959fd8c450b19ec27cae0779d0a26d0f6a57378e9f8e0a8256ca2",
+        "tcp_flags": 16
+      },
+      "captures": [
+        {
+          "evidence_id": "retained-web-sql-20261125-sensor",
+          "matched_record_ordinal": 8,
+          "matched_record_timestamp": "2026-11-25T12:53:14.710455Z",
+          "records": 10,
+          "role": "sensor"
+        },
+        {
+          "evidence_id": "retained-web-sql-20261125-victim",
+          "matched_record_ordinal": 4,
+          "matched_record_timestamp": "2026-11-25T12:53:14.974364Z",
+          "records": 5,
+          "role": "victim"
+        }
+      ],
+      "limitations": [
+        "\uacbd\ubcf4 \ucca8\ubd80 \ud504\ub808\uc784\uc740 ACK\uc77c \uc218 \uc788\uc73c\uba70 HTTP \uc694\uccad \uc804\uccb4\ub97c \ub73b\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.",
+        "\ubc29\ud5a5\ubcc4 \ud504\ub808\uc784 \uc218\ub294 HTTP \uc694\uccad \ud69f\uc218\ub098 \uc804\uccb4 \ub9dd \uc190\uc2e4\ub960\uc774 \uc544\ub2d9\ub2c8\ub2e4.",
+        "\ud638\uc2a4\ud2b8 \uac04 \uc2dc\uac01 \ub3d9\uae30\ud654\uc640 \ub2e4\ub978 IDS\uc758 packet \ubc88\ud638\u00b7\uc2dc\uac01 \uc77c\uce58\ub294 \ubbf8\ud655\uc778\uc785\ub2c8\ub2e4."
+      ],
+      "scope": "REVERIFIED_RETAINED_ALERT_PACKET_AND_PAIRED_CAPTURES_ONLY",
+      "visibility": {
+        "clock_synchronization": "NOT VERIFIED",
+        "sensor_request_frame_count": 5,
+        "victim_request_frame_count": 5,
+        "victim_request_frames_visible": "PASS"
+      }
+    },
+    "requests": [
+      {
+        "bytes": 12190,
+        "cache_control": "no-store",
+        "label": "overview",
+        "path": "/api/console/overview",
+        "sha256": "3cd57ae46b840a6ab018c8804a7429a59e2da832fad4ceebf180e8cd5eac1404",
+        "status": 200
+      },
+      {
+        "bytes": 17737,
+        "cache_control": "no-store",
+        "label": "case",
+        "path": "/api/console/cases/web-sql-20261125",
+        "sha256": "a870a835554149c645b438e096f8e8af52382a0726fd4486b0e72e9ee57452b9",
+        "status": 200
+      },
+      {
+        "bytes": 17876,
+        "cache_control": "no-store",
+        "label": "incident-report",
+        "path": "/api/reports/incident?case_id=web-sql-20261125",
+        "sha256": "8e8522c7c3d847b05e39289d7f95717e4a67ff71c2bd2124c2132bc53bf88a67",
+        "status": 200
+      },
+      {
+        "bytes": 4671,
+        "cache_control": "no-store",
+        "label": "executive-report",
+        "path": "/api/reports/executive",
+        "sha256": "9187f6c3d08035a4434a259ebc3c8ae339c9243c19b1e94124d8614341761f8c",
+        "status": 200
+      },
+      {
+        "bytes": 50,
+        "cache_control": "no-store",
+        "label": "daily-unavailable",
+        "path": "/api/reports/daily",
+        "sha256": "34709fa1524f2b6470fb6a0a9c0a459fa93ae726e767c578df7faaefd4342389",
+        "status": 503
+      },
+      {
+        "bytes": 53,
+        "cache_control": "no-store",
+        "label": "audit-unavailable",
+        "path": "/api/reports/audit",
+        "sha256": "42b3ab10eb729e7d1cadac4e51738d72275c43a592e8f710deac88829915cf0f",
+        "status": 503
+      },
+      {
+        "bytes": 38,
+        "cache_control": "no-store",
+        "label": "explicit-case-required",
+        "path": "/api/reports/incident",
+        "sha256": "c9702036fce3a00c3460942a704b0428783f73eb4a4f75cff9b1463ccbf8bcd2",
+        "status": 400
+      }
+    ],
+    "result": "PASS",
+    "runtime_verified": false,
+    "scope": "ACTUAL_LOCAL_HTTP_OVER_RETAINED_MEASURED_CASE_ONLY",
+    "selected_retained_alerts": 6,
+    "selected_retained_cases": 4,
+    "verdict": "BENIGN"
+  },
+  "actual_retained_eve_report": {
+    "alert_id": "92f3121d-127a-4789-bcf8-691ec167e057",
+    "analyst_attribution_retained": true,
+    "decision_basis_retained": true,
+    "evidence_alert_binding_retained": true,
+    "evidence_ids": [
+      "EV-PCAP-005-SENSOR"
+    ],
+    "global_gates": "BLOCKED",
+    "markdown_escaping_preserved": true,
+    "new_native_detection_or_service_changes": 0,
+    "result": "PASS",
+    "runtime_verified": false,
+    "scope": "ACTUAL_RETAINED_EVE_INPUT_LOCAL_REPORT_RENDERING_ONLY",
+    "source_attack_label_section_retained": true,
+    "source_provenance_report_value": "UNKNOWN",
+    "source_record_bytes": 1300,
+    "source_record_sha256": "b92b2d069556b618ebb01c5baee57bbc0d7ccec3789b93383aed894b5a0fa804"
+  },
+  "architecture_or_pinned_version_changes": 0,
+  "closed_items": [
+    "PACKET_CONTEXT_CASE_API_MARKDOWN_UI",
+    "ANALYST_EVIDENCE_BINDING_IN_REPORT_EXPORT",
+    "FABRICATED_REPORT_AUDIT_SEEDS_AI_SCORE_REMOVED"
+  ],
+  "evidence_id": "EV-UI-005",
+  "final_targeted_ai_analysis_check": "17PASS_SOURCE_EXPLANATION_NO_MODEL_NO_INVENTED_SCORES",
+  "git": {
+    "branch": "main",
+    "existing_head": "3db8b8af434e824f664f72f4a31957a8afa9f00d",
+    "stage_commit_push": false
+  },
+  "global_ledger": {
+    "bytes": 54325,
+    "path": "evidence/runtime-gates.json",
+    "sha256": "82e249875f159adac7dd68c102d68bd83cf675141afddb34c66eba69f2f62d25"
+  },
+  "guest_calls": 0,
+  "local_software_tests": [
+    {
+      "artifact": {
+        "bytes": 31981,
+        "path": "runtime/core-delivery-2026-11-26/core-bundle-tests-01.private.xml",
+        "sha256": "66d73ecc45fae06d03b530b4b6eecb3d30a8f93428c0e9682da2274cd740b5f8"
+      },
+      "errors": 0,
+      "failures": 0,
+      "provenance": "LOCAL_SOFTWARE_TESTS_WITH_SYNTHETIC_FIXTURES_AND_EXISTING_RETAINED_INPUT_FIXTURES_NOT_NEW_NATIVE_DETECTION",
+      "tests": 204
+    },
+    {
+      "artifact": {
+        "bytes": 2259,
+        "path": "runtime/core-delivery-2026-11-26/report-audit-tests-03.private.xml",
+        "sha256": "db57ed5cec32567f7c6ec66e21fae8ffbb6cee00d8155b9b2052b6bdbb657ab7"
+      },
+      "errors": 0,
+      "failures": 0,
+      "provenance": "LOCAL_SOFTWARE_TESTS_WITH_SYNTHETIC_FIXTURES_AND_EXISTING_RETAINED_INPUT_FIXTURES_NOT_NEW_NATIVE_DETECTION",
+      "tests": 17
+    }
+  ],
+  "native_engine_runs": 0,
+  "new_packets": 0,
+  "owned_preview_closure": {
+    "listener_count_for_owned_ports": 0,
+    "listeners": [],
+    "observed_at_utc": "2026-11-26T00:30:18.7058921Z",
+    "query_completed": true,
+    "result": "PASS",
+    "scope": "SUCCESSFUL_OS_LISTEN_QUERY_FILTERED_TO_OWN_PREVIEW_PORTS"
+  },
+  "phase_result": "PASS",
+  "remaining": [
+    "SURICATASC_AND_SERVICE_TRANSITION",
+    "AUTH_RUNTIME_DEPLOYMENT",
+    "NATIVE_WAZUH_GUI",
+    "RAW_STORE_DECISION_AND_NATIVE_WRITE_READBACK",
+    "FULL_TUNING_E2E_RELEASE"
+  ],
+  "runtime_pass_promotions": 0,
+  "schema_version": 1,
+  "service_controls": 0,
+  "test_counts_overlap_do_not_sum": true
+}
