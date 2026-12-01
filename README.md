@@ -147,4 +147,4 @@ python scripts/run_demo_console.py
 | 로그 수집 / 시각화 | Elasticsearch · Logstash · Kibana 8.19.20 · Aegis SOC Console (FastAPI) |
 | AI / 보안 감사 | Qwen2.5 7B Q4_K_M (Ollama 0.33.3) · MITRE ATT&CK 19.2 · `security-audit` 3-State CTEM |
 
-> 전체 일자별 상세 실행·검증 이력은 [docs/CHANGELOG.md](docs/CHANGELOG.md)에서 원본 그대로 확인할 수 있습니다.
+> 전체 일자별 상세 실행·검증 이력은 [docs/CHANGELOG.md](docs/CHANGELOG.md)에서, 면접 발표자료는 [Aegis_SOC_Portfolio_Deck.pptx](docs/portfolio/Aegis_SOC_Portfolio_Deck.pptx), 3-State 공식 감사 보고서는 [Aegis_SOC_Security_Audit_Report_run-2.pdf](docs/portfolio/Aegis_SOC_Security_Audit_Report_run-2.pdf), 웹 포트폴리오는 [docs/index.html](docs/index.html)에서 확인할 수 있습니다.

@@ -4,19 +4,40 @@
 
 .sa-header-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
   align-items: center;
+  flex-shrink: 0;
+}
+
+.sa-header-actions .button {
+  white-space: nowrap;
+  padding-inline: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .sa-run-select {
-  padding: 0.4rem 0.7rem;
+  padding: 0.45rem 0.7rem;
   border-radius: 10px;
   border: 1px solid var(--border, rgba(148, 163, 184, 0.35));
-  background: var(--surface-alt, rgba(255, 255, 255, 0.7));
+  background: var(--surface-alt, rgba(255, 255, 255, 0.82));
   color: var(--text, #0f172a);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.sa-run-select:focus-visible,
+.sa-header-actions .button:focus-visible,
+.sa-trace-details summary:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1080px) {
+  .sa-header-actions {
+    flex-wrap: wrap;
+  }
 }
 
 .sa-meta-strip {
