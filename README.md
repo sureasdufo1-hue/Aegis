@@ -60,6 +60,18 @@ flowchart LR
 
 ---
 
+## 2.5 주요 화면 미리보기 (VisionOS Sky Glass SOC Console)
+
+| 통합 관제 대시보드 (기만 함정 · AI 카나리아 · 실시간 차트) | 보안 인텔리전스 메인 (CTEM `run-1 → run-2` · 커버리지 원장) |
+|---|---|
+| ![통합 관제 대시보드](docs/images/01_soc_dashboard_overview.png) | ![CTEM 보안 인텔리전스](docs/images/02_ctem_security_intelligence.png) |
+
+| `security-audit` 3-State 공식 HTML 보고서 | Wazuh · ELK 실시간 수집 로그 조회 |
+|---|---|
+| ![3-State 공식 HTML 보고서](docs/images/03_security_audit_3state_report.png) | ![수집 로그 조회](docs/images/04_soc_collection_logs.png) |
+
+---
+
 ## 3. 핵심 구현 성과 (실측 검증 기반)
 
 | 영역 | 구현 내용 | 실측 검증 결과 |
