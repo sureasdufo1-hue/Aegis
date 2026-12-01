@@ -20,10 +20,9 @@
   </rule>
 
   <rule id="100142" level="15" frequency="2" timeframe="300">
-    <if_matched_sid>100140</if_matched_sid>
-    <if_sid>100141</if_sid>
-    <same_source_ip />
-    <description>SOC-DECEPTION: Confirmed active intruder chain (decoy access + synthetic honey-token replay) from $(src_ip)</description>
+    <if_matched_sid>100141</if_matched_sid>
+    <same_field>src_ip</same_field>
+    <description>SOC-DECEPTION: Repeated synthetic honey-token replay confirmed from $(src_ip)</description>
     <group>deception_chain_confirmed,</group>
   </rule>
 </group>
