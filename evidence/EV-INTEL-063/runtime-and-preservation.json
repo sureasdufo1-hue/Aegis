@@ -1,0 +1,93 @@
+{
+  "at_utc": "2026-12-01T03:29:53.919161+00:00",
+  "original_files": 32,
+  "immutable_or_unrelated_files": 28,
+  "immutable_or_unrelated_unchanged": true,
+  "all_old_drafts_unchanged": true,
+  "review_prefixes": {
+    "auth": {
+      "before": 1,
+      "after": 3,
+      "prefix_unchanged": true
+    },
+    "web": {
+      "before": 2,
+      "after": 4,
+      "prefix_unchanged": true
+    }
+  },
+  "journal_byte_identical": true,
+  "official_gates_byte_identical": true,
+  "source_pins_match": true,
+  "lifetimes": [
+    {
+      "run": ".",
+      "requests": 1,
+      "automatic_retries": 0,
+      "cli_exit_code": 0,
+      "finished_at_utc": "2026-12-01T03:11:29.412290+00:00",
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "cache_preserved": true
+    },
+    {
+      "run": "resume01",
+      "requests": 2,
+      "automatic_retries": 0,
+      "cli_exit_code": 0,
+      "finished_at_utc": "2026-12-01T03:18:20.678491+00:00",
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "cache_preserved": true
+    },
+    {
+      "run": "choice01",
+      "requests": 2,
+      "automatic_retries": 0,
+      "cli_exit_code": 0,
+      "finished_at_utc": "2026-12-01T03:29:04.593143+00:00",
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "cache_preserved": true
+    }
+  ],
+  "model_off_readbacks": [
+    {
+      "kind": "auth",
+      "status": "draft",
+      "review_status": "REJECTED",
+      "draft_sha256": "6cb118db2b2ff3e2f9c0cb0fb3058abf3ae41f653bc053411c2321986589e624",
+      "generation_available": false
+    },
+    {
+      "kind": "web",
+      "status": "draft",
+      "review_status": "REJECTED",
+      "draft_sha256": "d5fa5092b26f682428b66dae93c1a85029ece128e538d434984ad143691e00ba",
+      "generation_available": false
+    }
+  ],
+  "elk": [
+    {
+      "Names": "soc-elasticsearch-81920",
+      "Image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20",
+      "State": "running",
+      "Status": "Up 3 hours (healthy)",
+      "Ports": "127.0.0.1:9201->9200/tcp"
+    },
+    {
+      "Names": "soc-logstash-81920",
+      "Image": "docker.elastic.co/logstash/logstash:8.19.20",
+      "State": "running",
+      "Status": "Up 3 hours",
+      "Ports": "5044/tcp, 9600/tcp"
+    },
+    {
+      "Names": "soc-kibana-81920",
+      "Image": "docker.elastic.co/kibana/kibana:8.19.20",
+      "State": "running",
+      "Status": "Up 3 hours",
+      "Ports": "127.0.0.1:5602->5601/tcp"
+    }
+  ]
+}

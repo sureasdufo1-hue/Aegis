@@ -198,7 +198,11 @@ def append_candidate_review_snapshots(markdown, envelope):
             lines.append("질문 ID: " + _md(question["question_id"]))
             if "investigation" in question:
                 inquiry = question["investigation"]
-                lines.extend(["모델 제안 · 미실행 기록 확인 계획",
+                if "selection" in inquiry:
+                    lines.extend(["앱 작성 미실행 조사 계획: " + _md(inquiry["selection"]["plan_id"]),
+                                  "모델 선택 이유: " + _md(question["reason"]),
+                                  "근거별 제공 여부: " + _md(str(inquiry["selection"]["reference_gaps"]))])
+                lines.extend([("앱 작성 미실행 기록 확인 계획" if "selection" in inquiry else "모델 제안 · 미실행 기록 확인 계획"),
                               "- 확인할 기록: " + _md(inquiry["record_type"]),
                               "- 대조 기준: " + _md(inquiry["correlate_by"]),
                               "- 확인 목적: " + _md(inquiry["purpose"])])

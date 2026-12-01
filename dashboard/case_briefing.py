@@ -427,6 +427,8 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
         "추가 조사 질문은 모델이 작성합니다. 원천 승인·침해 판정과 별도입니다." if selected_context_question else
         "작성 방식: 인증 관측 요약은 원천 제공 필드로 정리한 선택지 중 모델이 선택하며, "
         "조사 질문은 모델이 작성합니다. 원천 승인·침해 판정과 별도입니다.")
+    if info.get("question_contract") == "RECORD_PLAN_SELECTION_V2":
+        observation_method = "작성 방식: 요약과 조사 질문 및 계획은 앱 작성 절차입니다. 모델은 계획을 선택하고 선택 이유만 작성했습니다. 미실행 절차이며 원천 사실이나 조치 승인이 아닙니다."
     lines = [markdown.rstrip(), "", "## AI 조사 브리핑 — " +
              state.get(draft["review_status"], "미확인"), "",
              "모델 초안이며 기존 사건 판정과 구분합니다.", "",
@@ -446,7 +448,11 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
                       "  - 근거: " + _md(", ".join(row["evidence_refs"]))])
         if "investigation" in row:
             inquiry = row["investigation"]
-            lines.extend(["  - 모델 제안 · 미실행 기록 확인 계획",
+            if "selection" in inquiry:
+                lines.extend(["- 앱 작성 미실행 조사 계획: " + _md(inquiry["selection"]["plan_id"]),
+                              "- 모델 선택 이유: " + _md(row["reason"]),
+                              "- 근거별 제공 여부: " + _md(str(inquiry["selection"]["reference_gaps"]))])
+            lines.extend([("  - 앱 작성 미실행 기록 확인 계획" if "selection" in inquiry else "  - 모델 제안 · 미실행 기록 확인 계획"),
                           "    - 확인할 기록: " + _md(inquiry["record_type"]),
                           "    - 대조 기준: " + _md(inquiry["correlate_by"]),
                           "    - 확인 목적: " + _md(inquiry["purpose"])])

@@ -122,7 +122,7 @@ def test_new_model_record_inquiry_flows_through_accepted_questions_saved_answers
     for question in candidate["questions"]:
         assert question["investigation"]["record_type"] in report and question["investigation"]["correlate_by"] in report
         assert report.count(_md(question["investigation"]["purpose"])) == 1
-    assert "모델 제안 · 미실행" in report and journal.get(wid)["latest"]["context"]["source_origin"] == "NOT_VERIFIED"
+    assert "앱 작성 미실행" in report and journal.get(wid)["latest"]["context"]["source_origin"] == "NOT_VERIFIED"
 
 
 @pytest.mark.parametrize("change", [

@@ -76,6 +76,12 @@ def synthetic_result(prepared):
             question["investigation"] = {"contract": mode["question_contract"],
                 "record_type": "원천 관측과 등록 자료의 식별 기록" if index == 0 else "보존 참고와 선택 관측의 시각 기록",
                 "correlate_by": "원천 기록 시각과 자료 연결 식별자", "purpose": question["reason"]}
+            if mode["question_contract"] in {"RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"}:
+                slot = "context_question" if index == 0 else "evidence_question"
+                question["investigation"] = deepcopy(prepared["context"]["record_plan_context"]["plans"][slot][0])
+                if mode["question_contract"] == "RECORD_PLAN_SELECTION_V2":
+                    question["question"] = question["investigation"]["selection"]["question"]
+                    mode["questions_mode"] = "SELECTED_APP_PLAN_MODEL_REASON"
             if choices:
                 slot = "context_question" if index == 0 else "evidence_question"
                 question["target"] = deepcopy(choices[slot][0])
@@ -137,8 +143,8 @@ def test_new_elk_contract_preserves_old_unmarked_reject_and_reloads_exact_new_qu
     fresh = make()
     new = fresh.generate(wid)["briefing_draft"]
     assert new["draft_sha256"] != old["draft_sha256"] and new["input_sha256"] != old["input_sha256"]
-    assert new["context_summary"]["question_contract"] == new["model_info"]["question_contract"] == model.READ_ONLY_RECORD_INQUIRY_V1
-    assert all(row["reason"] == row["investigation"]["purpose"] for row in new["briefing"]["questions"])
+    assert new["context_summary"]["question_contract"] == new["model_info"]["question_contract"] == "RECORD_PLAN_SELECTION_V2"
+    assert all("selection" in row["investigation"] for row in new["briefing"]["questions"])
     # New head changes; immutable old draft and prior review bytes do not.
     for path, raw in paths.items():
         if not path.name.endswith("-state.json"):
@@ -150,7 +156,7 @@ def test_new_elk_contract_preserves_old_unmarked_reject_and_reloads_exact_new_qu
         assert question["investigation"]["record_type"] in report
         assert question["investigation"]["correlate_by"] in report
         assert report.count(_md(question["investigation"]["purpose"])) == 1
-    assert "모델 제안 · 미실행" in report and fresh.accepted_questions(wid) is None
+    assert "앱 작성 미실행" in report and fresh.accepted_questions(wid) is None
     assert "investigation_checklist" not in store.get(wid)["latest"]
 
 

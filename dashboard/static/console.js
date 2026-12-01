@@ -4871,24 +4871,44 @@
     function observationQuestionInquiry(question) {
         const inquiry = question.investigation;
         if (inquiry === undefined) return null;
-        requireValue(isObject(inquiry) && Object.keys(inquiry).length === 4 &&
+        requireValue(isObject(inquiry) && Object.keys(inquiry).length === (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract) ? 5 : 4) &&
             ["contract", "record_type", "correlate_by", "purpose"].every(key => Object.hasOwn(inquiry, key)) &&
-            inquiry.contract === RECORD_INQUIRY_CONTRACT);
+            [RECORD_INQUIRY_CONTRACT, "RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract));
         for (const key of ["record_type", "correlate_by", "purpose"]) requireValue(
             isText(inquiry[key], 160) && inquiry[key].length >= 6 && inquiry[key] === inquiry[key].trim() &&
             /[가-힣]/.test(inquiry[key]) && /^[가-힣A-Za-z0-9 .,:?/_()+-]+$/.test(inquiry[key]));
-        requireValue(question.reason === inquiry.purpose);
+        if (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract)) {
+            const selected = inquiry.selection;
+            requireValue(isObject(selected) && Object.keys(selected).length === (inquiry.contract === "RECORD_PLAN_SELECTION_V2" ? 6 : 5) &&
+                ["plan_id", "plan_sha256", "guide", "record_availability", "reference_gaps"].every(k => Object.hasOwn(selected, k)) &&
+                /^P[1-4]$/.test(selected.plan_id) && HASH.test(selected.plan_sha256) &&
+                selected.record_availability === "NOT_VERIFIED" && isObject(selected.guide) &&
+                selected.guide.scope === "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE" &&
+                isObject(selected.reference_gaps) && Object.keys(selected.reference_gaps).every(k => question.evidence_refs.includes(k)));
+            if (inquiry.contract === "RECORD_PLAN_SELECTION_V2") requireValue(question.question === selected.question);
+        } else requireValue(question.reason === inquiry.purpose);
         return inquiry;
+    }
+    function planGapText(gaps) {
+        const names = {timestamp: "원천 발생 시각", manager_timestamp: "Manager 기록 시각", elk_ingested_at: "ELK 수신 시각", manager_alert_id: "원 경보 ID", agent_id: "Agent ID", src_ip: "출발지 주소", dst_ip: "목적지 주소", src_port: "출발지 포트", dst_port: "목적지 포트", protocol: "프로토콜", sid: "SID", rev: "규칙 개정", event_coordinates: "사건 좌표"};
+        return Object.entries(gaps).map(([ref, value]) => `${ref}: ` + (Array.isArray(value) ? value : [value]).map((row, i) =>
+            (Array.isArray(value) ? `관측 ${i + 1} · ` : "") + Object.entries(row).filter(([, status]) => status !== "PROVIDED_METADATA").map(([key]) => names[key] || key).join(", ")).join(" / ") + " 미제공").join("; ");
     }
     function modelQuestionDetailNodes(question, className = "", legacyPrefix = "") {
         const inquiry = observationQuestionInquiry(question);
         if (inquiry === null) return [node("p", {className, text: legacyPrefix + question.reason})];
-        return [["기록 종류", "record_type"], ["연결 기준", "correlate_by"], ["확인 목적", "purpose"]].map(
-            ([label, key]) => node("p", {className, text: `${label} · 모델 원문: ${inquiry[key]}`}));
+        const detail = [["기록 종류", "record_type"], ["연결 기준", "correlate_by"], ["확인 목적", "purpose"]].map(
+            ([label, key]) => node("p", {className, text: `${label} · ${inquiry.selection ? "앱 작성 미실행 절차" : "모델 원문"}: ${inquiry[key]}`}));
+        if (inquiry.selection) detail.push(node("p", {className, text: `모델 선택 ${inquiry.selection.plan_id} · 이유: ${question.reason}`}),
+            node("p", {className, text: `근거별 제공 여부 · 수집 확인 아님: ${planGapText(inquiry.selection.reference_gaps)}`}));
+        return detail;
     }
     function sameQuestionInquiry(first, second) {
         if (first === undefined || second === undefined) return first === second;
-        return ["contract", "record_type", "correlate_by", "purpose"].every(key => first[key] === second[key]);
+        const equal = (a, b) => a === b || (isObject(a) && isObject(b) && Object.keys(a).length === Object.keys(b).length &&
+            Object.keys(a).every(k => Object.hasOwn(b, k) && equal(a[k], b[k]))) ||
+            (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => equal(v, b[i])));
+        return equal(first, second);
     }
     function validateObservationFeedbackQuestions(questions) {
         requireValue(Array.isArray(questions) && questions.length <= 8 && new Set(questions.map(item => item?.question_id)).size === questions.length);
@@ -5425,9 +5445,9 @@
         if (draft.context_summary?.grounding_policy !== undefined || draft.model_info.grounding_policy !== undefined) requireValue(
             compactGrounding && intelligence.observation.source_scope !== "MANAGER_SSH_AUTH_METADATA_ONLY" &&
             draft.context_summary.summary_method === "SOURCE_DERIVED_SELECTION" && draft.context_summary.context_question_method === undefined &&
-            draft.context_summary.questions_method === "MODEL_GENERATED_READ_ONLY_QUESTIONS" &&
+            draft.context_summary.questions_method === (draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "MODEL_SELECTED_APPLICATION_QUESTIONS" : "MODEL_GENERATED_READ_ONLY_QUESTIONS") &&
             draft.model_info.grounding_policy === draft.context_summary.grounding_policy && draft.model_info.wire_format === "COMPACT_SOURCE_IDS" &&
-            draft.model_info.summary_mode === "SOURCE_FACT_ID_SELECTION" && draft.model_info.questions_mode === "GENERATED_READ_ONLY_QUESTIONS" &&
+            draft.model_info.summary_mode === "SOURCE_FACT_ID_SELECTION" && draft.model_info.questions_mode === (draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "SELECTED_APP_PLAN_MODEL_REASON" : "GENERATED_READ_ONLY_QUESTIONS") &&
             draft.model_info.output_adapter === "SOURCE_ID_PROJECTION_NO_TEXT_REWRITE");
         const v2Grounding = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2";
         if (v2Grounding) {
@@ -5448,7 +5468,7 @@
             (compactGrounding || intelligence.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") &&
             briefing.summary_refs.length === 1 && briefing.summary_refs[0] === "O1");
         const inquiryContract = draft.context_summary?.question_contract ?? draft.model_info.question_contract;
-        if (inquiryContract !== undefined) requireValue(v2Grounding && inquiryContract === RECORD_INQUIRY_CONTRACT &&
+        if (inquiryContract !== undefined) requireValue(v2Grounding && [RECORD_INQUIRY_CONTRACT, "RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiryContract) &&
             draft.context_summary?.question_contract === inquiryContract && draft.model_info.question_contract === inquiryContract);
         requireValue(Array.isArray(briefing.questions) && briefing.questions.length === 2 && Array.isArray(briefing.unknowns) &&
             briefing.unknowns.length >= 1 && briefing.unknowns.length <= 2 && briefing.unknowns.every(value => isText(value, 1000) && value.trim().length > 0));
@@ -5773,14 +5793,14 @@
             node("span", {className: "quiet-badge", text: {NOT_REVIEWED: "검토 전", ACCEPTED: "채택 · 로컬 검토", REJECTED: "기각 · 로컬 검토"}[draft.review_status]})),
             node("p", {className: "briefing-summary", text: briefing.summary}), briefingReferenceChips(briefing.summary_refs, references),
             node("p", {className: "iw-caption", text: "O1은 원천 미검토 관측입니다. 인용은 사실성·자산 동일성·침해 성공의 증명이 아닙니다."}));
-        if (compactGrounding) target.append(node("p", {className: "iw-caption", text: "요약·미확인 문장은 제공한 원천 선택 ID를 앱에서 해석했습니다. 아래 두 질문과 이유는 모델이 작성한 원문이며, 앱이 고정 질문으로 대체하지 않았습니다."}));
-        target.append(node("h5", {text: compactGrounding ? "모델이 작성한 두 조사 질문" : "다음 조사 질문"}));
+        if (compactGrounding) target.append(node("p", {className: "iw-caption", text: draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "요약·조사 질문·계획은 앱 작성 절차이며 모델은 계획 선택과 이유 설명만 수행했습니다. 미실행 절차이며 수집된 증거가 아닙니다." : "요약·미확인 문장은 제공한 원천 선택 ID를 앱에서 해석했습니다. 아래 두 질문과 이유는 모델이 작성한 원문이며, 앱이 고정 질문으로 대체하지 않았습니다."}));
+        target.append(node("h5", {text: draft.context_summary.question_contract === "RECORD_PLAN_SELECTION_V2" ? "모델이 선택한 앱 작성 조사 질문" : compactGrounding ? "모델이 작성한 두 조사 질문" : "다음 조사 질문"}));
         const questions = node("ol", {className: "briefing-questions"});
         const sourceSelectedContextQuestion = draft.context_summary?.context_question_method === "SOURCE_ROLE_SELECTION";
         briefing.questions.forEach((item, index) => questions.append(node("li", {className: "briefing-question"},
             sourceSelectedContextQuestion ? node("p", {className: "iw-caption", text: index === 0 ? "원천 역할에서 선택한 연결 확인 질문" : "모델이 작성한 추가 조사 질문"}) : null,
             item.target ? node("p", {className: "iw-caption", text: `조사 대상: ${item.target.label}${item.target.field ? ` · ${item.target.field} = ${item.target.address}` : ""}`}) : null,
-            node("strong", {text: item.question}), ...modelQuestionDetailNodes(item), briefingReferenceChips(item.evidence_refs, references))));
+            node("strong", {text: item.question}), item.investigation?.contract === "RECORD_PLAN_SELECTION_V2" ? node("p", {text: "모델이 선택한 앱 작성 조사 질문"}) : null, ...modelQuestionDetailNodes(item), briefingReferenceChips(item.evidence_refs, references))));
         target.append(questions, aiTextList("아직 확인하지 못한 내용", briefing.unknowns));
         const v2Scope = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2" ? draft.context_summary.input_reference_scope : null;
         const metadata = node("details", {className: "ai-draft-metadata"}, node("summary", {text: v2Scope ? "보존 근거·실제 전송 범위·모델 실행 확인" : "입력 근거·모델 실행·초안 해시 확인"}),

@@ -1,0 +1,718 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-063",
+  "scope": "APP_PLAN_SELECTION_REFERENCE_GAPS_AND_LOCAL_REJECT_WORKFLOW_NOT_WHOLE_PROJECT_ACCEPTANCE",
+  "implementation_status": "IMPLEMENTATION_IN_PROGRESS",
+  "final_contract": "RECORD_PLAN_SELECTION_V2",
+  "authorities": {
+    "summary": "SOURCE_DERIVED_SELECTION_NOT_INDEPENDENT_MODEL_ANALYSIS",
+    "question_and_plan": "APPLICATION_AUTHORED_READ_ONLY_PROCEDURE_NOT_COLLECTED_EVIDENCE",
+    "plan_selection_and_reason": "MODEL_SELECTION_AND_MODEL_ORIGINAL_REASON",
+    "review": "LOCAL_SELF_REPORTED_NOT_EXTERNAL_ANALYST_ATTESTATION",
+    "source": "NOT_VERIFIED",
+    "incident": "UNRESOLVED"
+  },
+  "software": {
+    "final_single_run": {
+      "passed": 369,
+      "warnings": 1,
+      "seconds": 60.21,
+      "files": 23
+    },
+    "earlier_completed_run": {
+      "passed": 366,
+      "warnings": 1,
+      "seconds": 101.47
+    },
+    "corrective_run": {
+      "passed": 84,
+      "warnings": 1,
+      "seconds": 17.25
+    },
+    "do_not_sum_overlapping_runs": true,
+    "scope": "SYNTHETIC_FIXTURE_CONTRACTS_NOT_NATIVE_SEMANTIC_QUALITY",
+    "ruff": "PASS",
+    "js_syntax_two_files": "PASS",
+    "earlier_failed_runs_retained_privately": true
+  },
+  "native_model_requests": 5,
+  "automatic_retries": 0,
+  "code_changed_rechecks_disclosed": true,
+  "native_attempts": [
+    {
+      "run": ".",
+      "kind": "auth",
+      "http": 503,
+      "seconds": 101.592,
+      "failure": {
+        "error": "OBSERVATION_BRIEFING_GENERATION_UNAVAILABLE",
+        "generation_observation": {
+          "generate_request_dispatched": true,
+          "generate_response_received": true,
+          "model_executed": true,
+          "execution_outcome": "COMPLETED_OUTPUT_REJECTED",
+          "fallback_used": false,
+          "post_request_identity_rechecked": true,
+          "reason_code": "OBSERVATION_RECORD_INQUIRY_QUESTION_INVALID"
+        }
+      }
+    },
+    {
+      "run": "resume01",
+      "kind": "auth",
+      "http": 200,
+      "seconds": 107.307,
+      "draft_sha256": "9f765865ce3cc57fa6dde4606c5a939e0dc98ef1c56f736b5c15737dc1a5c2d8",
+      "input_sha256": "d002e098a5f2db43fcaa6a02ac041ee2e82e890099403551e8fd1b25de2b3ccd",
+      "contract": "RECORD_PLAN_SELECTION_V1",
+      "questions": [
+        {
+          "question": "수신 metadata가 가리키는 원 기록과 분류, 실제 결과가 일치하나요?",
+          "reason": "원 기록과 분류를 확인하여 실제 결과와 일치하는지 판단합니다.",
+          "evidence_refs": [
+            "O1"
+          ],
+          "target": {
+            "id": "C1",
+            "label": "현재 관측의 원천 자료 · 분류 및 침해 미확인",
+            "role": "SOURCE_OBSERVATION_NOT_VERIFIED",
+            "field": null,
+            "address": null,
+            "source_sha256": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85",
+            "reference_sha256s": {
+              "O1": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V1",
+            "record_type": "원 Manager 경보와 해당 Agent의 원천 로그",
+            "correlate_by": "Agent 식별정보와 규칙 및 기록 시각과 소스 포트",
+            "purpose": "수신 metadata가 가리키는 원 기록을 확인하고 분류와 실제 결과를 구분합니다.",
+            "selection": {
+              "plan_id": "P1",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "source_metadata",
+                "template_sha256": null
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "NOT_PROVIDED",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "NOT_PROVIDED",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "NOT_PROVIDED",
+                  "protocol": "NOT_PROVIDED",
+                  "sid": "NOT_PROVIDED",
+                  "rev": "NOT_PROVIDED"
+                }
+              },
+              "plan_sha256": "4f5dba71cf7e507a569b653d14d24c5aa7d319440f421b3c0e06a20f31cac11e"
+            }
+          }
+        },
+        {
+          "question": "원천 연결의 시각과 수신 시각이 일치하는지 확인합니다: 누락된 원천 시각은 복구 전까지 미확인으로 남습니다, 수신 시각은나요?",
+          "reason": "원천 연결의 시각과 수신 시각을 대조하여 누락된 원천 시각을 확인합니다.",
+          "evidence_refs": [
+            "O1"
+          ],
+          "target": {
+            "id": "E1",
+            "label": "선택 관측의 원천 연결과 시각 대조 · 원문 미제공",
+            "role": "SOURCE_OBSERVATION_NOT_VERIFIED",
+            "field": null,
+            "address": null,
+            "source_sha256": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85",
+            "reference_sha256s": {
+              "O1": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V1",
+            "record_type": "원천 로그와 Manager 및 ELK 수신 기록",
+            "correlate_by": "각 원천 시각의 제공 여부와 시간대 및 수신 시각을 따로 대조",
+            "purpose": "누락된 원천 시각은 복구 전까지 미확인으로 남기고 수신 시각으로 대체하지 않습니다.",
+            "selection": {
+              "plan_id": "P3",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "source_metadata",
+                "template_sha256": null
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "NOT_PROVIDED",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "NOT_PROVIDED",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "NOT_PROVIDED",
+                  "protocol": "NOT_PROVIDED",
+                  "sid": "NOT_PROVIDED",
+                  "rev": "NOT_PROVIDED"
+                }
+              },
+              "plan_sha256": "75d22ca7fcf0118ae7c30d8413cab1db68b9a9bd2763ab09405804088b31014a"
+            }
+          }
+        }
+      ],
+      "review": "REJECTED",
+      "source_origin": "NOT_VERIFIED"
+    },
+    {
+      "run": "resume01",
+      "kind": "web",
+      "http": 200,
+      "seconds": 135.175,
+      "draft_sha256": "bec515cdd0b0e93e66dadbbee4113e0c97b362d8a37e7cf134c86df911e24a72",
+      "input_sha256": "91035439fe27be3a40ca3c3cec12268ffed5be2991e5271a8c5070d95490beb5",
+      "contract": "RECORD_PLAN_SELECTION_V1",
+      "questions": [
+        {
+          "question": "등록 주소 후보와 관측 당시 자산 신원을 구분할 수 있는 등록 자산 대장과 관측 시점 주소 할당 이력을 확인할 수 있나요?",
+          "reason": "등록 주소와 관측 주소의 일치 여부를 확인하여 현재 자산 신원을 구분합니다.",
+          "evidence_refs": [
+            "O1",
+            "A1"
+          ],
+          "target": {
+            "id": "C1",
+            "label": "목적지 주소와 등록 자산의 연결 후보 · 현재 신원 미확인",
+            "role": "REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY",
+            "field": "dst_ip",
+            "address": "10.77.30.20",
+            "source_sha256": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+            "reference_sha256s": {
+              "O1": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+              "A1": "aee58893b374c55918c846c347d6d565a6048b5732c11b5b547c6e3a4438fadf"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V1",
+            "record_type": "등록 자산 대장과 관측 시점 주소 할당 이력",
+            "correlate_by": "관측 주소와 할당 유효기간 및 자산 식별정보",
+            "purpose": "등록 주소 후보와 관측 당시 자산 신원을 구분합니다.",
+            "selection": {
+              "plan_id": "P1",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "sqli",
+                "template_sha256": "4c3e6a5db85bc68a26ca2b7b8fd0aa8c2b12da385b2aab158c69ab29b949a0d3"
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "PROVIDED_METADATA",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "PROVIDED_METADATA",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "PROVIDED_METADATA",
+                  "protocol": "PROVIDED_METADATA",
+                  "sid": "PROVIDED_METADATA",
+                  "rev": "PROVIDED_METADATA"
+                },
+                "A1": {
+                  "event_coordinates": "NOT_PROVIDED_IN_REFERENCE"
+                }
+              },
+              "plan_sha256": "4de2df4faa859f935aa03b517e4956e83b9c8c6cb54d5a1869bb8f805e90ce7f"
+            }
+          }
+        },
+        {
+          "question": "각 관측의 원천 로그와 Manager 수신 기록을 대조하여 누락된 원천 시각은 복구 전까지 미확인으로 남길 수 있나요?",
+          "reason": "원천 시각의 누락 여부를 확인하여 관측의 정확성을 확보합니다.",
+          "evidence_refs": [
+            "O1",
+            "T1"
+          ],
+          "target": {
+            "id": "E1",
+            "label": "보존 별도 관측과 선택 관측의 대조 · 동일 사건 미확인",
+            "role": "SUPPORTING_REFERENCE_NOT_VERDICT",
+            "field": null,
+            "address": null,
+            "source_sha256": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+            "reference_sha256s": {
+              "O1": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+              "T1": "8dbcff1e690b7e7382171d11acc669c7b909724620fcb1d4afe6b90b5230f186"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V1",
+            "record_type": "각 관측의 원천 로그와 Manager 수신 기록",
+            "correlate_by": "각 원천 시각의 제공 여부와 시간대 및 수신 시각을 따로 대조",
+            "purpose": "누락된 원천 시각은 복구 전까지 미확인으로 남기고 수신 시각으로 대체하지 않습니다.",
+            "selection": {
+              "plan_id": "P3",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "sqli",
+                "template_sha256": "4c3e6a5db85bc68a26ca2b7b8fd0aa8c2b12da385b2aab158c69ab29b949a0d3"
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "PROVIDED_METADATA",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "PROVIDED_METADATA",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "PROVIDED_METADATA",
+                  "protocol": "PROVIDED_METADATA",
+                  "sid": "PROVIDED_METADATA",
+                  "rev": "PROVIDED_METADATA"
+                },
+                "T1": [
+                  {
+                    "timestamp": "NOT_PROVIDED",
+                    "manager_timestamp": "PROVIDED_METADATA",
+                    "elk_ingested_at": "NOT_PROVIDED",
+                    "manager_alert_id": "NOT_PROVIDED",
+                    "agent_id": "PROVIDED_METADATA",
+                    "src_ip": "PROVIDED_METADATA",
+                    "dst_ip": "NOT_PROVIDED",
+                    "src_port": "PROVIDED_METADATA",
+                    "dst_port": "NOT_PROVIDED",
+                    "protocol": "NOT_PROVIDED",
+                    "sid": "NOT_PROVIDED",
+                    "rev": "NOT_PROVIDED"
+                  }
+                ]
+              },
+              "plan_sha256": "7904a9586367643b649ebfef9be4cb8dd95cfb5f00e4a5a14fb9a0904132f548"
+            }
+          }
+        }
+      ],
+      "review": "REJECTED",
+      "source_origin": "NOT_VERIFIED"
+    },
+    {
+      "run": "choice01",
+      "kind": "auth",
+      "http": 200,
+      "seconds": 106.341,
+      "draft_sha256": "6cb118db2b2ff3e2f9c0cb0fb3058abf3ae41f653bc053411c2321986589e624",
+      "input_sha256": "a612a1805fbf4ae46f49c107197b00e8a4676196d1fb900522991f324e160b0f",
+      "contract": "RECORD_PLAN_SELECTION_V2",
+      "questions": [
+        {
+          "question": "원 Manager 경보와 해당 Agent의 원천 로그가 같은 기록을 가리키나요?",
+          "reason": "관측된 메시지와 수신 시각의 차이를 확인하여 실제 인증 거부를 유지하고 오분류나 중복을 줄이는 데 필요한 근거를 제공합니다.",
+          "evidence_refs": [
+            "O1"
+          ],
+          "target": {
+            "id": "C1",
+            "label": "현재 관측의 원천 자료 · 분류 및 침해 미확인",
+            "role": "SOURCE_OBSERVATION_NOT_VERIFIED",
+            "field": null,
+            "address": null,
+            "source_sha256": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85",
+            "reference_sha256s": {
+              "O1": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V2",
+            "record_type": "원 Manager 경보와 해당 Agent의 원천 로그",
+            "correlate_by": "Agent 식별정보와 규칙 및 기록 시각과 소스 포트",
+            "purpose": "수신 metadata가 가리키는 원 기록을 확인하고 분류와 실제 결과를 구분합니다.",
+            "selection": {
+              "plan_id": "P1",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "source_metadata",
+                "template_sha256": null
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "NOT_PROVIDED",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "NOT_PROVIDED",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "NOT_PROVIDED",
+                  "protocol": "NOT_PROVIDED",
+                  "sid": "NOT_PROVIDED",
+                  "rev": "NOT_PROVIDED"
+                }
+              },
+              "question": "원 Manager 경보와 해당 Agent의 원천 로그가 같은 기록을 가리키나요?",
+              "plan_sha256": "84990afd4b99c494a1c241d53afc69d94bdeb82ed68ec8df23c823b8e0c5f544"
+            }
+          }
+        },
+        {
+          "question": "각 원천 시각의 제공 여부와 수신 시각의 차이를 원 로그에서 확인할 수 있나요?",
+          "reason": "원천 시각의 제공 여부와 수신 시각의 차이를 확인하여 복구 전까지 미확인으로 남기고 수신 시각으로 대체하지 않습니다.",
+          "evidence_refs": [
+            "O1"
+          ],
+          "target": {
+            "id": "E1",
+            "label": "선택 관측의 원천 연결과 시각 대조 · 원문 미제공",
+            "role": "SOURCE_OBSERVATION_NOT_VERIFIED",
+            "field": null,
+            "address": null,
+            "source_sha256": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85",
+            "reference_sha256s": {
+              "O1": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V2",
+            "record_type": "원천 로그와 Manager 및 ELK 수신 기록",
+            "correlate_by": "각 원천 시각의 제공 여부와 시간대 및 수신 시각을 따로 대조",
+            "purpose": "누락된 원천 시각은 복구 전까지 미확인으로 남기고 수신 시각으로 대체하지 않습니다.",
+            "selection": {
+              "plan_id": "P3",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "source_metadata",
+                "template_sha256": null
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "NOT_PROVIDED",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "NOT_PROVIDED",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "NOT_PROVIDED",
+                  "protocol": "NOT_PROVIDED",
+                  "sid": "NOT_PROVIDED",
+                  "rev": "NOT_PROVIDED"
+                }
+              },
+              "question": "각 원천 시각의 제공 여부와 수신 시각의 차이를 원 로그에서 확인할 수 있나요?",
+              "plan_sha256": "660390dc4994870647802bac4a4ac3a8d1feedf85cf1447bdbed3ca740804764"
+            }
+          }
+        }
+      ],
+      "review": "REJECTED",
+      "source_origin": "NOT_VERIFIED"
+    },
+    {
+      "run": "choice01",
+      "kind": "web",
+      "http": 200,
+      "seconds": 124.625,
+      "draft_sha256": "d5fa5092b26f682428b66dae93c1a85029ece128e538d434984ad143691e00ba",
+      "input_sha256": "be482554c30822bcbcc99e995140a8facd8e1e7ed5a8e4fdc3c3a94b6aaff44c",
+      "contract": "RECORD_PLAN_SELECTION_V2",
+      "questions": [
+        {
+          "question": "관측 시점의 주소 할당과 등록 자산 식별정보가 일치하나요?",
+          "reason": "관측 시점의 주소 할당과 등록 자산 식별 정보가 일치하지 않아, 등록 주소 후보와 관측 당시 자산 신원을 구분해야 합니다.",
+          "evidence_refs": [
+            "O1",
+            "A1"
+          ],
+          "target": {
+            "id": "C1",
+            "label": "목적지 주소와 등록 자산의 연결 후보 · 현재 신원 미확인",
+            "role": "REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY",
+            "field": "dst_ip",
+            "address": "10.77.30.20",
+            "source_sha256": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+            "reference_sha256s": {
+              "O1": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+              "A1": "aee58893b374c55918c846c347d6d565a6048b5732c11b5b547c6e3a4438fadf"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V2",
+            "record_type": "등록 자산 대장과 관측 시점 주소 할당 이력",
+            "correlate_by": "관측 주소와 할당 유효기간 및 자산 식별정보",
+            "purpose": "등록 주소 후보와 관측 당시 자산 신원을 구분합니다.",
+            "selection": {
+              "plan_id": "P1",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "sqli",
+                "template_sha256": "4c3e6a5db85bc68a26ca2b7b8fd0aa8c2b12da385b2aab158c69ab29b949a0d3"
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "PROVIDED_METADATA",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "PROVIDED_METADATA",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "PROVIDED_METADATA",
+                  "protocol": "PROVIDED_METADATA",
+                  "sid": "PROVIDED_METADATA",
+                  "rev": "PROVIDED_METADATA"
+                },
+                "A1": {
+                  "event_coordinates": "NOT_PROVIDED_IN_REFERENCE"
+                }
+              },
+              "question": "관측 시점의 주소 할당과 등록 자산 식별정보가 일치하나요?",
+              "plan_sha256": "fa14b7c70f41c27cd4495c342b0908828d7ade9f1dad7cde9f4ef835cb37608e"
+            }
+          }
+        },
+        {
+          "question": "각 원천 시각의 제공 여부와 수신 시각의 차이를 원 로그에서 확인할 수 있나요?",
+          "reason": "각 원천 시각의 제공 여부와 수신 시각의 차이를 원 로그에서 확인해야 하므로, 원 로그와 Manager 수신 기록을 대조해야 합니다.",
+          "evidence_refs": [
+            "O1",
+            "T1"
+          ],
+          "target": {
+            "id": "E1",
+            "label": "보존 별도 관측과 선택 관측의 대조 · 동일 사건 미확인",
+            "role": "SUPPORTING_REFERENCE_NOT_VERDICT",
+            "field": null,
+            "address": null,
+            "source_sha256": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+            "reference_sha256s": {
+              "O1": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+              "T1": "8dbcff1e690b7e7382171d11acc669c7b909724620fcb1d4afe6b90b5230f186"
+            }
+          },
+          "investigation": {
+            "contract": "RECORD_PLAN_SELECTION_V2",
+            "record_type": "각 관측의 원천 로그와 Manager 수신 기록",
+            "correlate_by": "각 원천 시각의 제공 여부와 시간대 및 수신 시각을 따로 대조",
+            "purpose": "누락된 원천 시각은 복구 전까지 미확인으로 남기고 수신 시각으로 대체하지 않습니다.",
+            "selection": {
+              "plan_id": "P3",
+              "guide": {
+                "version": "record-plan-guides-v1",
+                "scope": "APPLICATION_AUTHORED_GUIDANCE_NOT_EVENT_EVIDENCE",
+                "topic": "sqli",
+                "template_sha256": "4c3e6a5db85bc68a26ca2b7b8fd0aa8c2b12da385b2aab158c69ab29b949a0d3"
+              },
+              "record_availability": "NOT_VERIFIED",
+              "reference_gaps": {
+                "O1": {
+                  "timestamp": "PROVIDED_METADATA",
+                  "manager_timestamp": "PROVIDED_METADATA",
+                  "elk_ingested_at": "PROVIDED_METADATA",
+                  "manager_alert_id": "NOT_PROVIDED",
+                  "agent_id": "PROVIDED_METADATA",
+                  "src_ip": "PROVIDED_METADATA",
+                  "dst_ip": "PROVIDED_METADATA",
+                  "src_port": "PROVIDED_METADATA",
+                  "dst_port": "PROVIDED_METADATA",
+                  "protocol": "PROVIDED_METADATA",
+                  "sid": "PROVIDED_METADATA",
+                  "rev": "PROVIDED_METADATA"
+                },
+                "T1": [
+                  {
+                    "timestamp": "NOT_PROVIDED",
+                    "manager_timestamp": "PROVIDED_METADATA",
+                    "elk_ingested_at": "NOT_PROVIDED",
+                    "manager_alert_id": "NOT_PROVIDED",
+                    "agent_id": "PROVIDED_METADATA",
+                    "src_ip": "PROVIDED_METADATA",
+                    "dst_ip": "NOT_PROVIDED",
+                    "src_port": "PROVIDED_METADATA",
+                    "dst_port": "NOT_PROVIDED",
+                    "protocol": "NOT_PROVIDED",
+                    "sid": "NOT_PROVIDED",
+                    "rev": "NOT_PROVIDED"
+                  }
+                ]
+              },
+              "question": "각 원천 시각의 제공 여부와 수신 시각의 차이를 원 로그에서 확인할 수 있나요?",
+              "plan_sha256": "9ee772ac6fb8b701a4a7097958cd9b95ebb79a583ae1b26c4d9f3d95ce940322"
+            }
+          }
+        }
+      ],
+      "review": "REJECTED",
+      "source_origin": "NOT_VERIFIED"
+    }
+  ],
+  "final_assessment": {
+    "plan_selection_and_reference_gaps": "PASS",
+    "independent_model_reason_quality": "FAIL",
+    "auth_reason": "Presupposes actual authentication denial without source confirmation.",
+    "web_reason": "Asserts asset/address mismatch while matching status is unknown.",
+    "final_case_reviews": [
+      "REJECTED",
+      "REJECTED"
+    ],
+    "ai_adoptions": 0,
+    "ai_checklists_saved": 0,
+    "actions_created": 0,
+    "knowledge_promoted": false
+  },
+  "actual_review_report_proofs": [
+    {
+      "kind": "auth",
+      "review_http": 200,
+      "review": "REJECTED",
+      "review_authority": "LOCAL_SELF_REPORTED",
+      "model_original_unchanged": true,
+      "report_http": 200,
+      "model_reasons_in_report": true,
+      "review_reason_in_report": true,
+      "app_attribution_in_report": true,
+      "questions_http": 200,
+      "questions_writable": false,
+      "report_sha256": "94e18380db9e7f2b44526cd6d44e0bbfe23645e31942c370d4bf059c50822422",
+      "actions_created": 0
+    },
+    {
+      "kind": "web",
+      "review_http": 200,
+      "review": "REJECTED",
+      "review_authority": "LOCAL_SELF_REPORTED",
+      "model_original_unchanged": true,
+      "report_http": 200,
+      "model_reasons_in_report": true,
+      "review_reason_in_report": true,
+      "app_attribution_in_report": true,
+      "questions_http": 200,
+      "questions_writable": false,
+      "report_sha256": "2500cb15331a67fa04f95375062acd6a55baa375a2efae260f1abf32abb8bead",
+      "actions_created": 0
+    }
+  ],
+  "runtime_and_preservation": {
+    "at_utc": "2026-12-01T03:29:53.919161+00:00",
+    "original_files": 32,
+    "immutable_or_unrelated_files": 28,
+    "immutable_or_unrelated_unchanged": true,
+    "all_old_drafts_unchanged": true,
+    "review_prefixes": {
+      "auth": {
+        "before": 1,
+        "after": 3,
+        "prefix_unchanged": true
+      },
+      "web": {
+        "before": 2,
+        "after": 4,
+        "prefix_unchanged": true
+      }
+    },
+    "journal_byte_identical": true,
+    "official_gates_byte_identical": true,
+    "source_pins_match": true,
+    "lifetimes": [
+      {
+        "run": ".",
+        "requests": 1,
+        "automatic_retries": 0,
+        "cli_exit_code": 0,
+        "finished_at_utc": "2026-12-01T03:11:29.412290+00:00",
+        "remaining_owned_children": 0,
+        "listeners_after": [],
+        "cache_preserved": true
+      },
+      {
+        "run": "resume01",
+        "requests": 2,
+        "automatic_retries": 0,
+        "cli_exit_code": 0,
+        "finished_at_utc": "2026-12-01T03:18:20.678491+00:00",
+        "remaining_owned_children": 0,
+        "listeners_after": [],
+        "cache_preserved": true
+      },
+      {
+        "run": "choice01",
+        "requests": 2,
+        "automatic_retries": 0,
+        "cli_exit_code": 0,
+        "finished_at_utc": "2026-12-01T03:29:04.593143+00:00",
+        "remaining_owned_children": 0,
+        "listeners_after": [],
+        "cache_preserved": true
+      }
+    ],
+    "model_off_readbacks": [
+      {
+        "kind": "auth",
+        "status": "draft",
+        "review_status": "REJECTED",
+        "draft_sha256": "6cb118db2b2ff3e2f9c0cb0fb3058abf3ae41f653bc053411c2321986589e624",
+        "generation_available": false
+      },
+      {
+        "kind": "web",
+        "status": "draft",
+        "review_status": "REJECTED",
+        "draft_sha256": "d5fa5092b26f682428b66dae93c1a85029ece128e538d434984ad143691e00ba",
+        "generation_available": false
+      }
+    ],
+    "elk": [
+      {
+        "Names": "soc-elasticsearch-81920",
+        "Image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20",
+        "State": "running",
+        "Status": "Up 3 hours (healthy)",
+        "Ports": "127.0.0.1:9201->9200/tcp"
+      },
+      {
+        "Names": "soc-logstash-81920",
+        "Image": "docker.elastic.co/logstash/logstash:8.19.20",
+        "State": "running",
+        "Status": "Up 3 hours",
+        "Ports": "5044/tcp, 9600/tcp"
+      },
+      {
+        "Names": "soc-kibana-81920",
+        "Image": "docker.elastic.co/kibana/kibana:8.19.20",
+        "State": "running",
+        "Status": "Up 3 hours",
+        "Ports": "127.0.0.1:5602->5601/tcp"
+      }
+    ]
+  },
+  "ui": {
+    "native_screen_verification": "NOT_VERIFIED",
+    "performed_in_this_bundle": false,
+    "prior_timeout_failures_preserved": true
+  },
+  "architecture_models_fixed_versions_changed": false,
+  "official_gates_changed": false,
+  "private_artifacts_committed": false
+}

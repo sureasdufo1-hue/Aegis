@@ -28,13 +28,20 @@
         const inquiry = question.investigation;
         if (inquiry === undefined) return [node("p", "iw-question-reason", question.reason)];
         const fields = [["기록 종류", "record_type"], ["연결 기준", "correlate_by"], ["확인 목적", "purpose"]];
-        if (!inquiry || typeof inquiry !== "object" || Array.isArray(inquiry) || Object.keys(inquiry).length !== 4 ||
-            inquiry.contract !== "READ_ONLY_RECORD_INQUIRY_V1" ||
+        if (!inquiry || typeof inquiry !== "object" || Array.isArray(inquiry) || Object.keys(inquiry).length !== (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract) ? 5 : 4) ||
+            !["READ_ONLY_RECORD_INQUIRY_V1", "RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract) ||
             !["contract", ...fields.map(([, key]) => key)].every(key => Object.hasOwn(inquiry, key)) ||
             fields.some(([, key]) => typeof inquiry[key] !== "string" || inquiry[key].length < 6 || inquiry[key].length > 160 ||
                 inquiry[key] !== inquiry[key].trim() || !/[가-힣]/.test(inquiry[key]) || !/^[가-힣A-Za-z0-9 .,:?/_()+-]+$/.test(inquiry[key])) ||
-            question.reason !== inquiry.purpose) return [notice("모델 조사 기록의 형식을 확인하지 못했습니다. 원문을 자동 보완하지 않습니다.", "error")];
-        return fields.map(([label, key]) => node("p", "iw-question-investigation", `${label} · 모델 원문: ${inquiry[key]}`));
+            (!["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract) && question.reason !== inquiry.purpose)) return [notice("모델 조사 기록의 형식을 확인하지 못했습니다. 원문을 자동 보완하지 않습니다.", "error")];
+        if (["RECORD_PLAN_SELECTION_V1", "RECORD_PLAN_SELECTION_V2"].includes(inquiry.contract) && (!inquiry.selection ||
+            !/^P[1-4]$/.test(inquiry.selection.plan_id) || !/^[a-f0-9]{64}$/.test(inquiry.selection.plan_sha256) ||
+            inquiry.selection.record_availability !== "NOT_VERIFIED" || !inquiry.selection.reference_gaps))
+            return [notice("조사 계획의 선택 근거를 확인하지 못했습니다.", "error")];
+        const detail = fields.map(([label, key]) => node("p", "iw-question-investigation", `${label} · ${inquiry.selection ? "앱 작성 미실행 절차" : "모델 원문"}: ${inquiry[key]}`));
+        if (inquiry.selection) detail.push(node("p", "iw-question-reason", `모델 선택 이유: ${question.reason}`),
+            node("p", "iw-caption", `근거별 제공 여부 · 수집 확인 아님: ${JSON.stringify(inquiry.selection.reference_gaps)}`));
+        return detail;
     }
     function field(label, name, value, mode, options = null, required = false, maximum = 2000) {
         const wrap = node("div", "iw-field"), id = `iw-${mode}-${name}`;
