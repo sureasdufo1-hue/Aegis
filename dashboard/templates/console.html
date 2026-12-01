@@ -140,15 +140,15 @@
             </section>
 
             <section class="page-view" id="view-alerts" data-page="alerts" aria-label="경보와 사건" hidden>
-                <section class="surface"><div class="section-heading"><div><h2>경보</h2><p id="alerts-scope-description">현재 수집에 결속된 경보를 표시합니다.</p></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="alert-search" type="search" placeholder="규칙·주소·탐지 내용 검색" aria-label="경보 검색" autocomplete="off"></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">심각도</th><th scope="col">발생 시각</th><th scope="col">탐지 내용</th><th scope="col">통신 구간</th><th scope="col">규칙</th></tr></thead><tbody id="all-alerts-body"><tr><td colspan="5"><div class="table-empty">현재 관측 미확인</div></td></tr></tbody></table></div></section>
-                <section class="surface case-summary-panel"><div class="section-heading"><div><h2>조사 사례</h2><p>탐지 사실과 분석가의 판정을 구분합니다.</p></div></div><div id="case-summary-list" class="case-summary-list"></div></section>
+                <section class="surface"><div class="section-heading"><div><h2>경보 목록</h2><p id="alerts-scope-description">지금 수집된 보안 경보를 한눈에 보여줍니다.</p></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="alert-search" type="search" placeholder="규칙·IP 주소·탐지 내용 검색" aria-label="경보 검색" autocomplete="off"></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">심각도</th><th scope="col">발생 시각</th><th scope="col">탐지 내용</th><th scope="col">통신 구간</th><th scope="col">규칙</th></tr></thead><tbody id="all-alerts-body"><tr><td colspan="5"><div class="table-empty">아직 불러온 경보가 없습니다.</div></td></tr></tbody></table></div></section>
+                <section class="surface case-summary-panel"><div class="section-heading"><div><h2>조사 사례</h2><p>탐지된 사실과 보안 담당자의 최종 판단을 나누어 정리합니다.</p></div></div><div id="case-summary-list" class="case-summary-list"></div></section>
             </section>
 
             <section class="page-view" id="view-work" data-page="work" aria-label="조사 업무" hidden>
                 <section class="surface" aria-labelledby="handover-title">
-                    <div class="section-heading"><div><h2 id="handover-title">관제 교대 요약</h2><p>저장된 조사 업무 · 현재 수집/원천 일치는 별도 확인</p></div><button class="button button-secondary" id="handover-load" type="button">교대 요약 조회</button></div>
-                    <label><input id="handover-synthetic" type="checkbox"> 합성 업무 포함 (기본 제외)</label>
-                    <div id="handover-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회하면 미종결 업무·저장 질문·다음 작업을 묶습니다. 모델을 호출하지 않습니다.</p></div>
+                    <div class="section-heading"><div><h2 id="handover-title">관제 교대 요약</h2><p>진행 중인 조사와 다음 담당자가 이어받을 내용을 깔끔하게 정리합니다.</p></div><button class="button button-secondary" id="handover-load" type="button">교대 요약 조회</button></div>
+                    <label><input id="handover-synthetic" type="checkbox"> 테스트(합성) 업무 함께 보기</label>
+                    <div id="handover-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회 버튼을 누르면 아직 끝나지 않은 조사와 다음 할 일을 한 번에 묶어 보여줍니다.</p></div>
                     <button class="button button-secondary" id="handover-download" type="button" disabled>조회한 요약 내려받기</button>
                 </section>
                 <section class="surface" aria-labelledby="improvement-queue-title">
@@ -157,56 +157,56 @@
                     <button id="improvement-queue-download" class="button button-secondary" type="button" disabled>조회한 후보 현황 내려받기</button>
                 </section>
                 <section class="surface" aria-labelledby="canary-title">
-                    <h2 id="canary-title">AI Canary · 출력 경계 관측</h2>
-                    <p>합성 응답 시험과 실제 모델 관측을 구분합니다. 토큰 원문은 표시하지 않으며 침해·조치 승인이 아닙니다.</p>
+                    <h2 id="canary-title">AI 카나리 · 비밀 정보 유출 감시</h2>
+                    <p>AI 답변에서 숨겨둔 감시 토큰(카나리)이 유출되었는지 확인합니다. 토큰 원문은 안전하게 가려집니다.</p>
                     <button id="canary-load" class="button button-secondary" type="button">Canary 수신 조회</button>
-                    <div id="canary-root" aria-live="polite"><p>Manager 마지막 64KiB·20행·최근 15분의 제한 조회입니다.</p></div>
+                    <div id="canary-root" aria-live="polite"><p>최근 15분 동안 Wazuh Manager에 들어온 카나리 감시 기록을 확인합니다.</p></div>
                 </section>
                 <div id="investigation-work-root" aria-live="polite"><p class="panel-placeholder">조사 업무를 선택하면 기록과 확인할 근거를 조회합니다.</p></div>
             </section>
 
             <section class="page-view" id="view-collection" data-page="collection" aria-label="수집 로그" hidden>
                 <section class="surface" aria-labelledby="collection-log-title">
-                    <div class="section-heading"><div><h2 id="collection-log-title">Manager 수집 로그</h2><p>Manager 로컬 읽기 · 원천 실측 미확인</p></div><button class="button button-secondary" type="button" data-action="collection-logs-load">수집 로그 조회</button></div>
-                    <div id="collection-logs-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회 버튼을 누르면 운영 로그와 수신 경보 메타데이터를 읽습니다. 자동으로 조회하지 않습니다.</p></div>
+                    <div class="section-heading"><div><h2 id="collection-log-title">Wazuh 수집 로그</h2><p>Wazuh Manager가 최근에 받아들인 운영 로그와 보안 경보를 조회합니다.</p></div><button class="button button-secondary" type="button" data-action="collection-logs-load">수집 로그 조회</button></div>
+                    <div id="collection-logs-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회 버튼을 누르면 최근 운영 로그와 수신된 보안 경보를 바로 읽어옵니다.</p></div>
                 </section>
                 <section class="surface" aria-labelledby="elk-log-title">
-                    <div class="section-heading"><div><h2 id="elk-log-title">ELK 선택 수신 자료</h2><p>Elasticsearch metadata 사본 · 원천 미검토 · 원문·침해 판정 아님</p></div><button class="button button-secondary" type="button" data-action="elk-logs-load">ELK 자료 조회</button></div>
-                    <label class="search-field" for="elk-provenance">선언 출처</label>
-                    <select id="elk-provenance" aria-label="ELK 선언 출처"><option value="NOT_VERIFIED">미확인 · NOT_VERIFIED</option><option value="LIVE_MEASURED">실시간 실측 선언 · 승인과 별도</option><option value="HISTORICAL_MEASURED">보존 실측 선언 · 현재 상태 아님</option><option value="SYNTHETIC">합성 자료</option></select>
+                    <div class="section-heading"><div><h2 id="elk-log-title">ELK 보안 이벤트 검색</h2><p>Elasticsearch에 저장된 보안 이벤트 요약 기록을 기간과 규칙별로 찾아봅니다.</p></div><button class="button button-secondary" type="button" data-action="elk-logs-load">ELK 자료 조회</button></div>
+                    <label class="search-field" for="elk-provenance">자료 구분</label>
+                    <select id="elk-provenance" aria-label="ELK 선언 출처"><option value="NOT_VERIFIED">미확인 · NOT_VERIFIED</option><option value="LIVE_MEASURED">실시간 관측 기록</option><option value="HISTORICAL_MEASURED">보존된 과거 기록</option><option value="SYNTHETIC">테스트(합성) 기록</option></select>
                     <div class="iw-field"><label for="elk-start-utc">시작 시각 (UTC)</label><input id="elk-start-utc" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="2026-11-29T12:00:00Z" aria-describedby="elk-window-help"></div>
                     <div class="iw-field"><label for="elk-end-utc">종료 시각 (UTC)</label><input id="elk-end-utc" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="2026-11-29T12:15:00Z" aria-describedby="elk-window-help"></div>
-                    <div class="iw-field"><label for="elk-agent-id">Agent ID (선택)</label><input id="elk-agent-id" type="text" inputmode="numeric" maxlength="8" autocomplete="off" spellcheck="false" placeholder="001" aria-describedby="elk-filter-help"></div>
-                    <div class="iw-field"><label for="elk-rule-id">Wazuh 규칙 ID (선택)</label><input id="elk-rule-id" type="text" inputmode="numeric" maxlength="10" autocomplete="off" spellcheck="false" placeholder="100102" aria-describedby="elk-filter-help"></div>
-                    <p id="elk-filter-help">Agent ID는 숫자1~8자리, 규칙 ID는 숫자1~10자리의 정확한 문자열로 조회하며 앞자리0을 유지합니다. Agent ID는 현재 자산 신원 증명이 아닙니다. 필터나 조사 링크는 입력만 바꾸며 조회·접수는 버튼으로 명시 실행합니다.</p>
-                    <p id="elk-window-help">둘 다 비우면 최근15분을 조회합니다. 직접 지정할 때는 UTC(Z 또는 +00:00) 시각 두 개를 입력하세요. 초 단위·소수점 최대6자리, 시작보다 늦은 종료, 최대15분만 허용합니다. 기간을 바꾸면 다시 명시 조회해야 합니다.</p>
-                    <div id="elk-logs-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">명시 조회만 수행합니다. 최근15분의 ELK 수신 시각을 기준으로 최대50행을 읽습니다. 미구성·정지·실패는 미확인이며0건으로 바꾸지 않습니다.</p></div>
+                    <div class="iw-field"><label for="elk-agent-id">에이전트 번호 (선택)</label><input id="elk-agent-id" type="text" inputmode="numeric" maxlength="8" autocomplete="off" spellcheck="false" placeholder="001" aria-describedby="elk-filter-help"></div>
+                    <div class="iw-field"><label for="elk-rule-id">Wazuh 규칙 번호 (선택)</label><input id="elk-rule-id" type="text" inputmode="numeric" maxlength="10" autocomplete="off" spellcheck="false" placeholder="100102" aria-describedby="elk-filter-help"></div>
+                    <p id="elk-filter-help">특정 서버(에이전트 번호, 예: 001)나 규칙 번호(예: 100142)로 좁혀서 찾을 수 있습니다. 조건을 바꾼 뒤 조회 버튼을 눌러주세요.</p>
+                    <p id="elk-window-help">시작·종료 시각을 비워두면 최근 15분 기록을 조회합니다. 직접 지정할 때는 UTC 형식으로 최대 15분 구간까지 입력할 수 있습니다.</p>
+                    <div id="elk-logs-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회 버튼을 누르면 선택한 구간의 ELK 기록을 최대 50건까지 불러옵니다.</p></div>
                 </section>
                 <section class="surface" aria-labelledby="elk-runtime-title">
-                    <div class="section-heading"><div><h2 id="elk-runtime-title">ELK 수집기 프로세스·누계</h2><p>이벤트 조회와 독립 · 관측 가능 여부이며 수집 정상 PASS 아님</p></div><button id="elk-runtime-load" class="button button-secondary" type="button" data-action="elk-runtime-load">수집기 상태 조회</button></div>
-                    <div id="elk-runtime-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">고정 ELK3종과 Logstash 누계만 명시 조회합니다. 자동 기동·이벤트 조회·조사 접수를 하지 않습니다.</p></div>
+                    <div class="section-heading"><div><h2 id="elk-runtime-title">ELK 수집기 동작 상태</h2><p>Elasticsearch · Kibana · Logstash 실행 여부와 수집 누계를 확인합니다.</p></div><button id="elk-runtime-load" class="button button-secondary" type="button" data-action="elk-runtime-load">수집기 상태 조회</button></div>
+                    <div id="elk-runtime-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">상태 조회 버튼을 누르면 ELK 3종과 Logstash 처리 현황을 바로 확인합니다.</p></div>
                 </section>
             </section>
 
             <section class="page-view" id="view-investigation" data-page="investigation" aria-label="조사 작업대" hidden>
                 <div class="workbench">
-                    <aside class="surface case-picker"><div class="section-heading"><div><h2>조사 자료</h2><p>근거가 연결된 보존 사례</p></div></div><div id="case-picker-list" class="case-picker-list"></div></aside>
-                    <section class="surface case-workspace" id="case-workspace" aria-live="polite" aria-busy="false"><div class="empty-state workspace-empty"><span class="empty-mark" aria-hidden="true">⌕</span><strong>조사할 자료를 선택하세요.</strong><p>사건의 시각·규칙·패킷 근거를 같은 작업대에서 확인합니다.</p><button class="button button-primary" type="button" data-action="historical">실측 기록 선택</button></div></section>
+                    <aside class="surface case-picker"><div class="section-heading"><div><h2>조사할 사건 목록</h2><p>증적과 근거가 연결된 보안 사례</p></div></div><div id="case-picker-list" class="case-picker-list"></div></aside>
+                    <section class="surface case-workspace" id="case-workspace" aria-live="polite" aria-busy="false"><div class="empty-state workspace-empty"><span class="empty-mark" aria-hidden="true">⌕</span><strong>왼쪽에서 조사할 사건을 선택해 주세요.</strong><p>발생 시각, 탐지 규칙, 패킷 근거를 한 화면에서 편하게 살펴볼 수 있습니다.</p><button class="button button-primary" type="button" data-action="historical">실측 기록 선택</button></div></section>
                 </div>
             </section>
 
             <section class="page-view" id="view-assets" data-page="assets" aria-label="등록 자산과 통합 결과" hidden>
                 <div class="asset-workspace-layout">
                 <section class="surface asset-register asset-filmstrip" aria-labelledby="asset-register-title">
-                    <div class="section-heading asset-register-heading"><div><h2 id="asset-register-title">등록 자산</h2><p>조사할 자산을 선택합니다.</p></div><label class="asset-origin-select" for="asset-origin-filter">자료 출처<select id="asset-origin-filter"><option value="measured">실측만 · 기본</option><option value="synthetic">합성만</option><option value="unverified">미확인만</option><option value="all">전체 · 출처별 구분</option></select></label></div>
-                    <p class="asset-boundary-note">등록된 연결만 사용하며 같은 주소로 자산을 합치지 않습니다. 결과 수는 선택 출처에서 읽은 기록입니다.</p>
-                    <div id="integrated-asset-list" class="integrated-asset-list" aria-live="polite" aria-busy="false"><p class="panel-placeholder">자산·통합 결과를 선택하면 등록 자산을 조회합니다.</p></div>
+                    <div class="section-heading asset-register-heading"><div><h2 id="asset-register-title">관리 중인 서버 · 자산</h2><p>보안 상태를 확인할 서버를 선택해 주세요.</p></div><label class="asset-origin-select" for="asset-origin-filter">자료 출처<select id="asset-origin-filter"><option value="measured">실제 관측만 (기본)</option><option value="synthetic">테스트 자료만</option><option value="unverified">미확인 자료만</option><option value="all">전체 보기</option></select></label></div>
+                    <p class="asset-boundary-note">각 서버에 연결된 실제 관측 기록만 정확하게 나누어 보여줍니다.</p>
+                    <div id="integrated-asset-list" class="integrated-asset-list" aria-live="polite" aria-busy="false"><p class="panel-placeholder">자산 목록을 불러오는 중입니다.</p></div>
                 </section>
                 <div class="asset-investigation-grid">
-                <section class="surface integrated-asset-workspace asset-investigation-main" id="integrated-asset-detail" aria-label="선택 자산의 결과와 근거" aria-busy="false" tabindex="-1"><div class="empty-state"><strong>등록 자산을 선택하세요.</strong><p>연결 근거와 각 원천의 조회 가능 범위를 확인합니다.</p></div></section>
+                <section class="surface integrated-asset-workspace asset-investigation-main" id="integrated-asset-detail" aria-label="선택 자산의 결과와 근거" aria-busy="false" tabindex="-1"><div class="empty-state"><strong>위에서 확인할 자산을 선택해 주세요.</strong><p>해당 서버에서 탐지된 경보, 취약점, 조사 근거를 한눈에 볼 수 있습니다.</p></div></section>
                 <aside class="surface asset-evidence-inspector" id="asset-evidence-inspector" aria-label="선택한 조사 근거" aria-live="polite" tabindex="-1">
-                    <div class="asset-inspector-heading"><h2>선택한 조사 근거</h2><span class="quiet-badge">읽기 전용</span></div>
-                    <div class="asset-inspector-empty"><p>근거 표시를 선택하면 연결된 원천과 해시를 확인합니다.</p></div>
+                    <div class="asset-inspector-heading"><h2>연결된 원본 근거</h2><span class="quiet-badge">읽기 전용</span></div>
+                    <div class="asset-inspector-empty"><p>항목을 클릭하면 실제 로그 출처와 무결성 해시를 여기에서 보여줍니다.</p></div>
                 </aside>
                 </div>
                 </div>
@@ -214,24 +214,24 @@
 
             <section class="page-view" id="view-intelligence" data-page="intelligence" aria-label="보존 사건 인텔리전스" hidden>
                 <section class="surface intelligence-explorer" aria-labelledby="intelligence-explorer-title" aria-busy="false">
-                    <div class="section-heading"><div><h2 id="intelligence-explorer-title">자산·행동으로 사건 연결</h2><p>같은 자산과 기록된 탐지 행동을 따라 보존 사건을 살펴봅니다.</p></div><span class="quiet-badge">보존된 실측</span></div>
-                    <p class="intelligence-scope-note">명시적으로 보존한 선택 사건만 다룹니다. 관련성은 조사할 연결 근거이며 동일 공격이나 공격 주체의 확정이 아닙니다.</p>
+                    <div class="section-heading"><div><h2 id="intelligence-explorer-title">연관 사건 · 위협 흐름 탐색</h2><p>같은 서버나 비슷한 공격 패턴을 가진 사건들을 한눈에 연결해 봅니다.</p></div><span class="quiet-badge">실측 기반</span></div>
+                    <p class="intelligence-scope-note">보존된 실제 사건들을 자산과 행동 기준으로 묶어 보여줍니다. 연관 관계를 참고해 추가 조사를 이어가세요.</p>
                     <form id="intelligence-filter-form" class="intelligence-filters">
-                        <label for="intelligence-asset-filter">자산 주소<select id="intelligence-asset-filter" name="asset"><option value="">모든 자산</option></select></label>
-                        <label for="intelligence-behavior-filter">탐지 행동<select id="intelligence-behavior-filter" name="behavior"><option value="">모든 행동</option></select></label>
+                        <label for="intelligence-asset-filter">대상 서버 (IP)<select id="intelligence-asset-filter" name="asset"><option value="">모든 서버</option></select></label>
+                        <label for="intelligence-behavior-filter">공격 · 탐지 유형<select id="intelligence-behavior-filter" name="behavior"><option value="">모든 유형</option></select></label>
                         <div class="intelligence-filter-actions"><button class="button button-primary" type="submit">연결 보기</button><button class="button button-secondary" id="intelligence-reset" type="button">전체 사건</button></div>
                     </form>
                     <div id="intelligence-filter-context" class="intelligence-filter-context" role="status"></div>
-                    <div id="intelligence-results" class="intelligence-results" aria-live="polite"><p class="panel-placeholder">인텔리전스를 선택하면 보존 사건을 연결해 표시합니다.</p></div>
+                    <div id="intelligence-results" class="intelligence-results" aria-live="polite"><p class="panel-placeholder">조건을 선택하면 관련된 보안 사건들을 연결해 보여줍니다.</p></div>
                 </section>
             </section>
 
             <section class="page-view" id="view-evidence" data-page="evidence" aria-label="실증 기록" hidden>
-                <section class="surface evidence-register"><div class="section-heading"><div><h2>실측 기록</h2><p>수집 당시의 관측과 확인 범위를 보존한 기록입니다.</p></div><span class="quiet-badge">역사 자료</span></div><div id="evidence-case-list" class="evidence-case-list"></div></section>
-                <div class="method-note"><h3>기록을 읽는 기준</h3><p>과거의 탐지·수집 결과는 현재 가동 상태를 의미하지 않습니다. 기록의 시각과 근거를 확인하고, 경보의 존재와 침해 성공·차단 결과를 구분하세요.</p></div>
+                <section class="surface evidence-register"><div class="section-heading"><div><h2>보존된 실측 증적</h2><p>실제 보안 테스트와 관제 시점에 확보해 둔 원본 증적 기록입니다.</p></div><span class="quiet-badge">증적 보관함</span></div><div id="evidence-case-list" class="evidence-case-list"></div></section>
+                <div class="method-note"><h3>증적을 볼 때 참고할 점</h3><p>보관된 기록은 당시 테스트·관제 시점의 결과이며, 현재 실시간 상태와 구분해서 확인합니다.</p></div>
             </section>
 
-            <footer class="content-footer"><span>Security Operations Center</span><span>숫자에서 관측 근거까지 연결합니다.</span></footer>
+            <footer class="content-footer"><span>Aegis Security Operations Center</span><span>탐지에서 사전 차단·AI 검증까지 한눈에 연결합니다.</span></footer>
         </main>
     </div>
 </div>
