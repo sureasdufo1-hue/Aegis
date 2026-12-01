@@ -23,6 +23,28 @@
     function group(rows, key) { const counts = new Map(); rows.forEach(row => { const name = key(row);
         counts.set(name, (counts.get(name) || 0) + 1); });
         return [...counts].map(([label, count]) => ({label, count})).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)); }
+    function authLabel(row) {
+        return row.rule_id === "5710" ? "비존재 사용자" : ["5712", "5720", "5763"].includes(row.rule_id) ?
+            "반복 상관 분류" : row.auth_outcome === "SUCCESS" ? "성공 분류" : "실패 분류";
+    }
+    function retainedHistory(works) {
+        const seen = new Set(), auth = [], web = [];
+        for (const work of works) {
+            const row = work.context.native_facts?.observation;
+            if (!row || row.source_review !== "NOT_VERIFIED" || row.counts_as_accepted_alert !== false ||
+                !Number.isFinite(Date.parse(row.manager_timestamp)) || !row.manager_alert_id) continue;
+            const key = `${row.source_scope}:${row.manager_name}:${row.manager_alert_id}`;
+            if (seen.has(key)) continue;
+            if (row.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY" &&
+                row.outcome_authority === "WAZUH_SSHD_RULE_CLASSIFICATION_NOT_COMPROMISE_VERDICT" &&
+                ["SUCCESS", "FAILURE"].includes(row.auth_outcome)) auth.push({...row, label: authLabel(row), work_id: work.work_id});
+            else if (row.source_scope === "MANAGER_WEB_ACCESS_METADATA_ONLY" &&
+                Number.isInteger(row.http_status) && row.http_status >= 100 && row.http_status <= 599) web.push({...row, work_id: work.work_id});
+            else continue;
+            seen.add(key);
+        }
+        return {auth, web};
+    }
 
     function project(model = {}) {
         const view = model.collection || {}, data = view.data;
@@ -39,12 +61,12 @@
         const work = model.work || {}, worksKnown = Boolean(work.list && !work.loading && !work.listError);
         const works = worksKnown ? work.list.works.filter(row => row.context.origin !== "synthetic") : [];
         const counts = Object.fromEntries(Object.keys(STATES).map(key => [key, works.filter(w => w.status === key).length]));
-        const classification = auth.map(row => ({...row, label: row.rule_id === "5710" ? "비존재 사용자" :
-            ["5712", "5720", "5763"].includes(row.rule_id) ? "반복 상관 분류" : row.auth_outcome === "SUCCESS" ? "성공 분류" : "실패 분류"}));
+        const classification = auth.map(row => ({...row, label: authLabel(row)}));
         return {fresh, authKnown, webKnown, auth: classification, web, rows, works, worksKnown, counts,
             logKnown: Boolean(source("ALERT_METADATA")), sources: fresh ? data.sources : [],
             observed: fresh ? data.observed_at_utc : null, expires: fresh ? data.expires_at_utc : null,
             latest: rows.length ? rows.reduce((a, b) => Date.parse(a.timestamp_utc) > Date.parse(b.timestamp_utc) ? a : b).timestamp_utc : null,
+            history: retainedHistory(works), automatic: model.automatic === true,
             filter: Object.hasOwn(KINDS, model.filter) ? model.filter : "ALL", loading: view.loading,
             status: view.loading ? "조회 중" : view.error ? "조회 실패" : view.expired ? "자료 만료" : fresh ? data.status === "PARTIAL" ? "일부 원천 미확인" : "최근 읽기 완료" : "조회 대기"};
     }
@@ -59,7 +81,7 @@
         values.slice(0, 5).forEach(item => {
             const row = n("div", "op-bar-item"), head = n("div", "op-bar-label");
             head.append(n("span", "", item.label), n("strong", "", number(item.count))); row.append(head);
-            const chart = svg("svg", {viewBox: "0 0 100 5", class: `op-mini-bar is-${color}`, role: "img", "aria-label": `${item.label} ${item.count}개`});
+            const chart = svg("svg", {viewBox: "0 0 100 5", preserveAspectRatio: "none", class: `op-mini-bar is-${color}`, role: "img", "aria-label": `${item.label} ${item.count}개`});
             chart.append(svg("rect", {width: 100, height: 5, rx: 2.5, class: "op-track"}), svg("rect", {width: item.count / max * 100, height: 5, rx: 2.5}));
             row.append(chart); if (filter) row.append(button("기록 보기", {"data-op-filter": filter}, "op-text-button")); el.append(row);
         });
@@ -101,12 +123,37 @@
         if (!rows.length) el.append(n("p", "op-empty", "이 필터의 반환 기록 0건"));
         el.append(n("p", "op-footnote", `${rows.length}개 중 최대 8개 표시 · 같은 SSH 요청이 여러 로그를 남길 수 있습니다. 세션 시작·종료는 현재 미수집입니다.`)); return el;
     }
+    function historyPanels(view) {
+        const section = n("section", "op-history");section.setAttribute("aria-label", "보존된 인증·웹 관측 이력");
+        const heading = n("div", "op-panel-head"), copy = n("div");
+        copy.append(n("p", "op-eyebrow", "RETAINED OBSERVATIONS / 현재 집계와 별도"), n("h3", "", "보존된 인증·웹 관측 이력"));heading.append(copy);section.append(heading);
+        section.append(n("p", "op-footnote", "조사 업무에 보존한 원천 미검토 관측만 표시합니다. 현재 발생량·전체 접속 이력이 아니며, 같은 Manager 기록은 원천별로 중복 제거합니다."));
+        const layout = n("div", "op-detail-layout");
+        for (const [title, rows, type] of [["SSH 인증 관측", view.history.auth, "auth"], ["웹 접근 관측", view.history.web, "web"]]) {
+            const el = panel(title, view.worksKnown ? `보존 관측 ${rows.length}개 · 현재 수신과 별도` : "업무 자료 조회 중");
+            if (!view.worksKnown) empty(el, "보존 자료를 확인하고 있습니다", "원천 조회 실패와 보존 관측0개는 구분합니다.");
+            else if (!rows.length) empty(el, "등록된 해당 보존 관측이 없습니다", "현재 수집 상태를 이 값으로 판단하지 않습니다.");
+            else {
+                bars(el, group(rows, row => type === "auth" ? row.label : `HTTP ${row.http_status}`), type === "auth" ? "blue" : "teal");
+                const ordered = [...rows].sort((a,b) => Date.parse(b.manager_timestamp)-Date.parse(a.manager_timestamp));
+                const date = value => new Intl.DateTimeFormat("ko-KR", {timeZone:"Asia/Seoul", month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(value));
+                el.append(n("p", "op-footnote", `Manager 기록 범위 · ${date(ordered.at(-1).manager_timestamp)} — ${date(ordered[0].manager_timestamp)} KST`));
+                ordered.slice(0,3).forEach(row => {
+                    const line = n("div", "op-work-row"), label = n("span", "op-footnote", `${date(row.manager_timestamp)} · ${type === "auth" ? row.label : `HTTP ${row.http_status}`} · ${row.src_ip || "출발지 미제공"}`);
+                    line.append(label, button("조사 열기 →", {"data-work-action":"open","data-work-id":row.work_id}, "op-text-button"));el.append(line);
+                });
+            }
+            layout.append(el);
+        }
+        section.append(layout);return section;
+    }
     function render(target, model = {}) {
         if (!target) return null; const view = project(model); const shell = n("div", "op-console");
         const header = n("header", "op-header"), copy = n("div");
         copy.append(n("p", "op-eyebrow", "OPERATIONS / 현재 로그"), n("h2", "", "지금 확인할 관제 상황"), n("p", "op-description", "수집 상태에서 인증·웹 기록, 다음 조사까지."));
         const actions = n("div", "op-header-actions"), refresh = button(view.loading ? "읽는 중…" : "운영 로그 조회", {"data-action": "collection-logs-load"}); refresh.disabled = Boolean(view.loading);
-        actions.append(n("span", `op-status ${view.fresh ? "is-read" : ""}`, view.status), refresh); header.append(copy, actions); shell.append(header);
+        actions.append(button(view.automatic ? "자동 갱신 켜짐 · 30초" : "자동 갱신 꺼짐", {"data-action":"operations-auto-toggle","aria-pressed":String(view.automatic)}, "op-text-button"),
+            n("span", `op-status ${view.fresh ? "is-read" : ""}`, view.status), refresh); header.append(copy, actions); shell.append(header);
         const metrics = n("div", "op-metrics");
         const cards = [["database", "경보 로그", view.logKnown ? view.rows.length : null, "현재 제한 읽기 · 최근 15분"],
             ["terminal-2", "SSH 인증 로그", view.authKnown ? view.auth.length : null, "인증 시도·세션 수와 별도"],
@@ -124,7 +171,7 @@
         for (const [key, label] of Object.entries(KINDS)) filters.append(button(label, {"data-op-filter": key, "aria-pressed": String(view.filter === key)}, "op-filter"));
         shell.append(filters); const charts = n("div", "op-chart-layout");charts.append(trend(view));
         const queue = panel("조사 업무 분포", "합성 제외 · 로컬 등록 업무", button("업무 열기 ↗", {"data-view": "work"}, "op-text-button"));
-        if (view.worksKnown) bars(queue, Object.entries(STATES).map(([key, label]) => ({label, count: view.counts[key]})), "teal"); else empty(queue, "업무 목록 확인 중", "조회 실패는 미처리 0건으로 표시하지 않습니다."); charts.append(queue); shell.append(charts);
+        if (view.worksKnown) bars(queue, Object.entries(STATES).map(([key, label]) => ({label, count: view.counts[key]})), "teal"); else empty(queue, "업무 목록 확인 중", "조회 실패는 미처리 0건으로 표시하지 않습니다."); charts.append(queue); shell.append(charts, historyPanels(view));
         const details = n("div", "op-detail-layout");
         const auth = panel("SSH 인증 분류", "sshd 규칙·메시지 기반 · 최대 20행", button("인증 기록 보기", {"data-op-filter": "SSH"}, "op-text-button"));
         if (view.authKnown) bars(auth, group(view.auth, r => r.label), "blue"); else empty(auth, "인증 기록 미확인", "최근 인증 기록을 읽은 뒤 분류를 표시합니다.");
@@ -137,7 +184,7 @@
         pending.slice(0, 4).forEach(row => { const line = n("div", "op-work-row"), info = n("div");info.append(n("span", "op-work-status", STATES[row.status]), n("strong", "", row.context.title || row.context.subject_id));
             line.append(info, button("조사 열기 →", {"data-work-action": "open", "data-work-id": row.work_id}, "op-text-button"));workPanel.append(line); });
         if (!pending.length) empty(workPanel, view.worksKnown ? "이 범위에 미종료 업무가 없습니다" : "업무 자료 미확인", "업무 종료는 원천 승인·침해 부재와 별도입니다.");
-        shell.append(workPanel); const boundary = n("details", "op-boundary");boundary.append(n("summary", "", "집계 범위와 출처"), n("p", "", "현재 로그는 Manager 마지막 64KiB·최대 20행에서 최근 15분 기록을 선택합니다. 전체 접속량·공격 건수·탐지율·가용성 지표가 아닙니다. 원천 미검토와 침해 미확인을 유지합니다. 등록 업무에는 보존·미확인 자료가 포함되며 합성 업무는 제외합니다. 아래 사례·자산 화면의 관측 범위와 현재 로그는 별도입니다."));shell.append(boundary);
+        shell.append(workPanel); const boundary = n("details", "op-boundary");boundary.append(n("summary", "", "집계 범위와 출처"), n("p", "", "현재 로그는 Manager 마지막 64KiB·최대 20행에서 최근 15분 기록을 선택합니다. 전체 접속량·공격 건수·탐지율·가용성 지표가 아닙니다. 원천 미검토와 침해 미확인을 유지합니다. 등록 업무에는 보존·미확인 자료가 포함되며 합성 업무는 제외합니다. 보존 관측 그래프와 아래 사례·자산 화면은 현재 로그와 별도입니다."));shell.append(boundary);
         target.replaceChildren(shell);return view;
     }
     globalThis.AegisOperations = Object.freeze({project, render});

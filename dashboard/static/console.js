@@ -3422,11 +3422,28 @@
             queryEnd: historical ? state.snapshot?.historical?.window_end || null : current.query?.end || null,
             withheldCount: !historical && Number.isSafeInteger(current.query?.withheld_count) ? current.query.withheld_count : null};
     }
-    let operationsFilter = "ALL";
+    let operationsFilter = "ALL", operationsAuto = true, operationsRefreshTimer = null;
+    const operationsVisible = () => state.view === "overview" && operationsAuto && document.visibilityState !== "hidden";
+    function cancelOperationsRefresh() {
+        clearTimeout(operationsRefreshTimer); operationsRefreshTimer = null;
+    }
+    function scheduleOperationsRefresh() {
+        cancelOperationsRefresh();
+        if (operationsVisible()) operationsRefreshTimer = setTimeout(() => {
+            operationsRefreshTimer = null; void loadCollectionLogs();
+        }, 30000);
+    }
+    function enterOperationsDashboard() {
+        renderOperationsDashboard();
+        if (!operationsVisible() || state.collectionLogs.loading) return;
+        if (state.collectionLogs.data && !state.collectionLogs.expired &&
+            state.collectionLogs.expiryDeadline > performance.now() + 30000) scheduleOperationsRefresh();
+        else void loadCollectionLogs();
+    }
     function renderOperationsDashboard() {
         if (!globalThis.AegisOperations || state.view !== "overview") return;
         globalThis.AegisOperations.render(byId("operations-overview"), {
-            collection: state.collectionLogs, work: state.work, filter: operationsFilter
+            collection: state.collectionLogs, work: state.work, filter: operationsFilter, automatic: operationsAuto
         });
     }
     function renderPersonalWorkspace() {
@@ -4184,6 +4201,7 @@
     }
     async function loadCollectionLogs() {
         if (!["collection", "overview"].includes(state.view) || state.collectionLogs.loading) return;
+        cancelOperationsRefresh();
         const view = state.collectionLogs; cancelCollectionLogsRead(); clearTimeout(view.expiryTimer); view.expiryTimer = null;
         const expiryEpoch = ++view.expiryEpoch;
         const epoch = view.epoch, controller = new AbortController(), requestedAt = performance.now(); view.controller = controller;
@@ -4206,7 +4224,7 @@
         } catch (error) {
             if (!current() || controller.signal.aborted && controller.signal.reason !== "timeout") return;
             view.data = null; view.error = error instanceof ViewError ? error.message : "수집 로그를 확인하지 못했습니다. 예시 값이나 이전 자료로 대체하지 않습니다.";
-        } finally { clearTimeout(timeout); if (current()) { view.loading = false; renderCollectionLogs(); renderOperationsDashboard(); } }
+        } finally { clearTimeout(timeout); if (current()) { view.loading = false; if (state.view === "overview" && (view.error || view.data?.status === "UNAVAILABLE")) operationsAuto = false; renderCollectionLogs(); renderOperationsDashboard(); if (!view.error && view.data?.status !== "UNAVAILABLE") scheduleOperationsRefresh(); } }
     }
     const ELK_RUNTIME_SCOPE = "LOCAL_ELK_COLLECTOR_RUNTIME_ONLY";
     const ELK_RUNTIME_IMAGES = {
@@ -6566,6 +6584,7 @@
     }
     function changeView(view) {
         if (!Object.hasOwn(PAGES, view)) return;
+        if (state.view === "overview" && view !== "overview") { cancelOperationsRefresh(); if (view !== "collection") cancelCollectionLogsRead(); }
         if (state.view === "work" && view !== "work") { resetWorkHandoff(); cancelWorkQuestionsRead(); cancelWorkRecordChecksRead(); cancelWorkTimelineRead(); resetWorkObservation(); }
         if (state.view === "collection" && view !== "collection") { cancelCollectionLogsRead(); cancelElkLogsRead(); cancelElkRuntimeRead(); }
         byId("app-shell").setAttribute("data-current-view", view);
@@ -6586,7 +6605,7 @@
         renderScope();
         byId("global-error").hidden = view === "collection" || !state.error;
         closeNavigation();
-        if (view === "overview") { void loadPersonalWorkspace(); void loadInvestigationWorkQueue(); }
+        if (view === "overview") { void loadPersonalWorkspace(); void loadInvestigationWorkQueue(); enterOperationsDashboard(); }
         if (view === "work") { renderInvestigationWork(); void loadInvestigationWorkQueue(); }
         if (view === "collection") { renderCollectionLogs(); renderElkLogs(); renderElkRuntime(); }
     }
@@ -6776,6 +6795,11 @@
         if (operationsTarget && ["ALL", "SSH", "WEB", "OTHER"].includes(operationsTarget.dataset.opFilter)) {
             operationsFilter = operationsTarget.dataset.opFilter; renderOperationsDashboard(); return;
         }
+        if (target.dataset.action === "operations-auto-toggle") {
+            operationsAuto = !operationsAuto;
+            if (operationsAuto) enterOperationsDashboard(); else cancelOperationsRefresh();
+            renderOperationsDashboard(); return;
+        }
         if (target.dataset.action === "collection-logs-load") { void loadCollectionLogs(); return; }
         if (target.dataset.action === "elk-logs-load") { void loadElkLogs(); return; }
         if (target.dataset.action === "elk-work-status-load") { void loadElkWorkStatus(); return; }
@@ -6897,7 +6921,11 @@
         if (state.view === "collection") void loadCollectionLogs();
         else if (state.view === "assets") void loadIntegratedAssets();
         else if (state.view === "work") void loadInvestigationWorkQueue();
-        else { void loadOverview(); if (state.view === "overview") void loadPersonalWorkspace(); }
+        else { void loadOverview(); if (state.view === "overview") { void loadPersonalWorkspace(); void loadCollectionLogs(); } }
+    });
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") cancelOperationsRefresh();
+        else if (state.view === "overview") enterOperationsDashboard();
     });
     byId("retry-button").addEventListener("click", () => { void loadOverview(); });
     byId("alert-search").addEventListener("input", renderAlerts);

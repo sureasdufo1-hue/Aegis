@@ -145,3 +145,55 @@ def test_new_assets_are_published_but_vendor_metadata_and_private_files_stay_unp
         assert response.headers["x-content-type-options"] == "nosniff"
     for asset in ["vendor/tabler-icons/UPSTREAM.json", "vendor/tabler-icons/README.md", "credentials.private.json"]:
         assert client.get("/static/" + asset).status_code == 404
+
+
+def test_retained_history_stays_separate_deduplicates_and_excludes_unclassified_elk_records():
+    model = fixture()
+    auth = {"source_scope": "MANAGER_SSH_AUTH_METADATA_ONLY", "source_review": "NOT_VERIFIED",
+            "counts_as_accepted_alert": False, "manager_name": "fixture", "manager_alert_id": "100.1",
+            "manager_timestamp": "2026-11-30T00:00:00Z", "rule_id": "5710", "auth_outcome": "FAILURE",
+            "outcome_authority": "WAZUH_SSHD_RULE_CLASSIFICATION_NOT_COMPROMISE_VERDICT"}
+    web = {**auth, "source_scope": "MANAGER_WEB_ACCESS_METADATA_ONLY", "manager_alert_id": "100.2", "http_status": 200}
+    works = model["work"]["list"]["works"]
+    for index, observation in enumerate([auth, dict(auth), web, {**auth, "source_scope": "ELK_WAZUH_ALERT_METADATA_ONLY"}]):
+        works.append({"work_id": f"fixture-{index}", "status": "WAITING", "updated_at_utc": "2026-12-01T00:26:00Z",
+                      "context": {"origin": "unverified", "subject_id": f"obs-{index}", "native_facts": {"observation": observation}}})
+    result = run(model); view = result["work"]
+    assert len(view["history"]["auth"]) == len(view["history"]["web"]) == 1
+    assert view["history"]["auth"][0]["label"] == "비존재 사용자"
+    assert len(view["rows"]) == 5 and len(view["auth"]) == 3  # current counters unchanged
+    assert "보존된 인증·웹 관측 이력" in content(result)
+    assert "현재 발생량·전체 접속 이력이 아니며" in content(result)
+
+
+REFRESH_HARNESS = r"""
+const fs=require('fs'),vm=require('vm'),input=JSON.parse(fs.readFileSync(0,'utf8'));
+const source=fs.readFileSync(process.argv[1],'utf8');
+const block=source.slice(source.indexOf('    let operationsFilter ='),source.indexOf('    function renderOperationsDashboard()'));
+let loads=0,next=0;const timers=new Map();
+const context={state:{view:input.view||'overview',collectionLogs:{data:input.fresh?{}:null,loading:false,expired:false,expiryDeadline:61000}},
+ document:{visibilityState:input.hidden?'hidden':'visible'},performance:{now:()=>0},
+ renderOperationsDashboard:()=>{},loadCollectionLogs:()=>{loads++;context.state.collectionLogs.loading=true;},
+ clearTimeout:id=>timers.delete(id),setTimeout:(callback,delay)=>{const id=++next;timers.set(id,{callback,delay});return id;}};
+vm.createContext(context);vm.runInContext(block,context);
+if(input.disabled)vm.runInContext('operationsAuto=false',context);
+context.enterOperationsDashboard();context.enterOperationsDashboard();
+const delays=[...timers.values()].map(t=>t.delay);
+if(input.tick&&timers.size){const timer=[...timers.values()][0];timers.clear();timer.callback();}
+if(input.cancel)context.cancelOperationsRefresh();
+process.stdout.write(JSON.stringify({loads,delays,remaining:timers.size}));
+"""
+
+
+@pytest.mark.parametrize(("options", "loads", "delays"), [
+    ({}, 1, []), ({"hidden": True}, 0, []), ({"view": "work"}, 0, []),
+    ({"disabled": True}, 0, []), ({"fresh": True}, 0, [30000]),
+    ({"fresh": True, "tick": True}, 1, [30000]),
+])
+def test_auto_refresh_enters_once_avoids_overlap_and_suspends_hidden_or_other_pages(options, loads, delays):
+    script = SCRIPT.with_name("console.js")
+    result = subprocess.run([NODE, "-e", REFRESH_HARNESS, str(script)], input=json.dumps(options),
+                            capture_output=True, text=True, encoding="utf-8", timeout=10, check=False)
+    assert result.returncode == 0, result.stderr
+    value = json.loads(result.stdout)
+    assert value["loads"] == loads and value["delays"] == delays
