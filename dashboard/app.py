@@ -243,6 +243,7 @@ class ConsoleStaticFiles(StaticFiles):
         if path.replace("\\", "/") not in {"console.css", "console.js", "workspace.js", "investigation-work.js", "shift-handover.js",
                         "canary-work-summary.js", "canary-work-summary.css",
                         "operations-overview.js", "operations-overview.css",
+                        "security-audit-intel.js", "security-audit-intel.css",
                         "vendor/tabler-icons/activity.svg", "vendor/tabler-icons/terminal-2.svg",
                         "vendor/tabler-icons/world-www.svg", "vendor/tabler-icons/clipboard-list.svg",
                         "vendor/tabler-icons/database.svg"}:
@@ -1493,6 +1494,55 @@ def api_deception_briefings(request: Request):
         },
         headers=CONSOLE_HEADERS,
     )
+
+
+@app.get("/api/console/security-audit")
+def api_console_security_audit(request: Request, run_id: str | None = None):
+    """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger)."""
+    _local_collection_read_guard(request, ("run_id",))
+    from dashboard.security_audit_reader import SecurityAuditUnavailable, load_security_audit_snapshot
+    try:
+        return JSONResponse(load_security_audit_snapshot(run_id=run_id), headers=CONSOLE_HEADERS)
+    except SecurityAuditUnavailable:
+        raise HTTPException(404, "SECURITY_AUDIT_RUN_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+
+@app.get("/api/console/security-audit/report")
+def api_console_security_audit_report(
+    request: Request,
+    format: Literal["markdown", "html"] = "html",
+    run_id: str | None = None,
+):
+    """Export the latest (or selected) security-audit run as safe 3-State Markdown or HTML."""
+    _local_collection_read_guard(request, ("format", "run_id"))
+    from dashboard.security_audit_reader import (
+        SecurityAuditUnavailable,
+        load_security_audit_snapshot,
+        render_audit_html,
+        render_audit_markdown,
+    )
+    try:
+        snapshot = load_security_audit_snapshot(run_id=run_id)
+        if format == "markdown":
+            return PlainTextResponse(
+                content=render_audit_markdown(snapshot),
+                media_type="text/markdown",
+                headers={
+                    **CONSOLE_HEADERS,
+                    "Content-Disposition": 'inline; filename="security-audit-report.md"',
+                },
+            )
+        return HTMLResponse(
+            content=render_audit_html(snapshot),
+            headers={
+                **CONSOLE_HEADERS,
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "no-referrer",
+                "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+            },
+        )
+    except SecurityAuditUnavailable:
+        raise HTTPException(404, "SECURITY_AUDIT_REPORT_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
 
 
 @app.get("/api/console/collection-logs")

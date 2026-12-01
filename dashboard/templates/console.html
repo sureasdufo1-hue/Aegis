@@ -11,6 +11,8 @@
     <script src="/static/canary-work-summary.js" defer></script>
     <link rel="stylesheet" href="/static/operations-overview.css">
     <script src="/static/operations-overview.js" defer></script>
+    <link rel="stylesheet" href="/static/security-audit-intel.css">
+    <script src="/static/security-audit-intel.js" defer></script>
     <script src="/static/workspace.js" defer></script>
     <script src="/static/investigation-work.js" defer></script>
     <script src="/static/console.js" defer></script>
@@ -212,7 +214,23 @@
                 </div>
             </section>
 
-            <section class="page-view" id="view-intelligence" data-page="intelligence" aria-label="보존 사건 인텔리전스" hidden>
+            <section class="page-view" id="view-intelligence" data-page="intelligence" aria-label="보안 인텔리전스 및 자가 보안 감사" hidden>
+                <section class="surface security-audit-hub" id="security-audit-hub" aria-labelledby="security-audit-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="security-audit-title">자가 보안 감사 태세 (Security Audit · CTEM)</h2>
+                            <p>우리 SOC 시스템의 신뢰 경계를 3-State 증거 기준(CONFIRMED / NEEDS_VALIDATION / REJECTED)과 커버리지 원장으로 추적합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <select id="security-audit-run-select" class="sa-run-select" aria-label="감사 회차 선택"></select>
+                            <button id="security-audit-refresh" class="button button-secondary" type="button">새로고침</button>
+                            <a id="security-audit-report-html" class="button button-primary" href="/api/console/security-audit/report?format=html" target="_blank" rel="noopener noreferrer">HTML 보고서</a>
+                            <a id="security-audit-report-md" class="button button-secondary" href="/api/console/security-audit/report?format=markdown" target="_blank" rel="noopener noreferrer">Markdown 보고서</a>
+                        </div>
+                    </div>
+                    <div id="security-audit-body" aria-live="polite"><p class="panel-placeholder">자가 보안 감사 결과를 불러오는 중입니다...</p></div>
+                </section>
+
                 <section class="surface intelligence-explorer" aria-labelledby="intelligence-explorer-title" aria-busy="false">
                     <div class="section-heading"><div><h2 id="intelligence-explorer-title">연관 사건 · 위협 흐름 탐색</h2><p>같은 서버나 비슷한 공격 패턴을 가진 사건들을 한눈에 연결해 봅니다.</p></div><span class="quiet-badge">실측 기반</span></div>
                     <p class="intelligence-scope-note">보존된 실제 사건들을 자산과 행동 기준으로 묶어 보여줍니다. 연관 관계를 참고해 추가 조사를 이어가세요.</p>
