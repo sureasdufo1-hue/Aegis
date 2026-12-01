@@ -441,8 +441,15 @@ def append_briefing_markdown(markdown: str, envelope: dict) -> str:
         if "target" in row:
             from analyzer.ai.question_target import target_description
             lines.extend(["- 조사 대상: " + _md(target_description(row["target"]))])
-        lines.extend(["- " + _md(row["question"]), "  - 이유: " + _md(row["reason"]),
+        lines.extend(["- " + _md(row["question"]),
+                      *(["  - 이유: " + _md(row["reason"])] if "investigation" not in row else []),
                       "  - 근거: " + _md(", ".join(row["evidence_refs"]))])
+        if "investigation" in row:
+            inquiry = row["investigation"]
+            lines.extend(["  - 모델 제안 · 미실행 기록 확인 계획",
+                          "    - 확인할 기록: " + _md(inquiry["record_type"]),
+                          "    - 대조 기준: " + _md(inquiry["correlate_by"]),
+                          "    - 확인 목적: " + _md(inquiry["purpose"])])
     if info.get("question_input_scope") == "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT":
         lines.extend(["", "질문 작성에는 대상 역할을 전송했고 실제 주소·과거 사건 고유 ID 텍스트는 생략했습니다. 표시 주소와 요약은 원천에서 정리한 정보이며 모델이 직접 확인한 값이 아닙니다."])
     if info.get("input_masking") is not None:

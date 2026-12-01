@@ -15,6 +15,7 @@ import uuid
 from analyzer.ai.observation_briefing import (
     OBS_SOURCE_GROUNDING_V1,
     OBS_SOURCE_GROUNDING_V2,
+    READ_ONLY_RECORD_INQUIRY_V1,
     prepare_observation_briefing,
     v2_input_reference_scope,
     validate_observation_briefing,
@@ -250,6 +251,10 @@ class ObservationImprovementService:
                      info.get("summary_mode") != "SOURCE_FACT_ID_SELECTION" and
                      summary.get("questions_method") != "MODEL_GENERATED_READ_ONLY_QUESTIONS" and
                      "input_reference_scope" not in summary and "input_reference_scope" not in info)
+        if "question_contract" in summary or "question_contract" in info:
+            _require(context_policy == OBS_SOURCE_GROUNDING_V2 and
+                     summary.get("question_contract") == info.get("question_contract") == READ_ONLY_RECORD_INQUIRY_V1)
+            options["question_contract"] = summary["question_contract"]
         prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=[
             ref for ref in references if ref.get("kind") == "REVIEWED_KNOWLEDGE"], **options)
         _require(prepared["references"] == references and prepared["input_sha256"] == draft["input_sha256"])

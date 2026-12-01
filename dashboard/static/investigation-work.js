@@ -24,6 +24,18 @@
         return node("span", `iw-${kind} is-${value.toLowerCase().replaceAll("_", "-")}`, labels[value]);
     }
     function notice(text, kind = "warning") { return node("p", `iw-notice is-${kind}`, text); }
+    function modelQuestionDetails(question) {
+        const inquiry = question.investigation;
+        if (inquiry === undefined) return [node("p", "iw-question-reason", question.reason)];
+        const fields = [["기록 종류", "record_type"], ["연결 기준", "correlate_by"], ["확인 목적", "purpose"]];
+        if (!inquiry || typeof inquiry !== "object" || Array.isArray(inquiry) || Object.keys(inquiry).length !== 4 ||
+            inquiry.contract !== "READ_ONLY_RECORD_INQUIRY_V1" ||
+            !["contract", ...fields.map(([, key]) => key)].every(key => Object.hasOwn(inquiry, key)) ||
+            fields.some(([, key]) => typeof inquiry[key] !== "string" || inquiry[key].length < 6 || inquiry[key].length > 160 ||
+                inquiry[key] !== inquiry[key].trim() || !/[가-힣]/.test(inquiry[key]) || !/^[가-힣A-Za-z0-9 .,:?/_()+-]+$/.test(inquiry[key])) ||
+            question.reason !== inquiry.purpose) return [notice("모델 조사 기록의 형식을 확인하지 못했습니다. 원문을 자동 보완하지 않습니다.", "error")];
+        return fields.map(([label, key]) => node("p", "iw-question-investigation", `${label} · 모델 원문: ${inquiry[key]}`));
+    }
     function field(label, name, value, mode, options = null, required = false, maximum = 2000) {
         const wrap = node("div", "iw-field"), id = `iw-${mode}-${name}`;
         const control = node(options ? "select" : ["reason", "next_action", "closure_summary", "context_reason"].includes(name) ? "textarea" : "input");
@@ -347,7 +359,7 @@
             const row = node("article", "iw-question"), fields = node("fieldset", "iw-question-fields");
             fields.disabled = !writable;
             if (question.target) row.append(node("p", "iw-caption", `조사 대상: ${question.target.label}${question.target.field ? ` · ${question.target.field} = ${question.target.address}` : ""}`));
-            row.append(node("h4", "", `${index + 1}. ${question.question}`), node("p", "iw-question-reason", question.reason));
+            row.append(node("h4", "", `${index + 1}. ${question.question}`), ...modelQuestionDetails(question));
             row.append(node("p", "iw-caption", question.evidence_refs.length ?
                 `브리핑 근거: ${question.evidence_refs.join(", ")} · 원 사건 AI 근거에서 확인하세요.` : "이 질문에 연결된 브리핑 근거는 없습니다."));
             const statusId = `iw-question-${question.question_id}-status`, statusField = node("div", "iw-field");

@@ -1,10 +1,16 @@
-"""Bound analyst responses to accepted briefing questions; no model or action calls."""
+"""Bound analyst responses to accepted briefing questions; no model/action calls.
+
+With a record inquiry, reason is an exact alias of the model-authored purpose;
+the application neither authors that purpose nor treats the plan as executed.
+"""
 from __future__ import annotations
 
 import json
 import re
 import uuid
 
+from analyzer.ai.investigation_briefing import BriefingUnavailable
+from analyzer.ai.observation_briefing import validate_record_inquiry
 from analyzer.ai.question_target import target_description, valid_target
 from analyzer.investigation import _md
 from dashboard.case_ai_review import ReviewUnavailable, _digest, _encode, _text
@@ -13,6 +19,7 @@ STATUSES = frozenset({"NOT_STARTED", "IN_PROGRESS", "EVIDENCE_RECORDED", "UNKNOW
 _BINDING = {"case_id", "source_sha256", "draft_sha256", "input_sha256",
             "runtime_proof_sha256", "review_id", "review_entry_sha256"}
 _QUESTION = {"question", "reason", "evidence_refs"}
+_QUESTION_OPTIONAL = {"target", "investigation"}
 _ITEM = _QUESTION | {"question_id", "status", "answer", "answer_evidence_refs"}
 _STORED = {"schema_version", "source_context_sha256", "basis_sha256", "binding", "items"}
 
@@ -64,9 +71,15 @@ def admit_basis(value, source_context_sha256, case_id):
     _need(type(questions) is list and 1 <= len(questions) <= 8)
     clean = []
     for question in questions:
-        _need(type(question) is dict and set(question) in (_QUESTION, _QUESTION | {"target"}))
+        _need(type(question) is dict and _QUESTION <= set(question) <= _QUESTION | _QUESTION_OPTIONAL)
         if "target" in question:
             _need(valid_target(question["target"], question["evidence_refs"]))
+        if "investigation" in question:
+            try:
+                inquiry = validate_record_inquiry(question["investigation"])
+            except BriefingUnavailable:
+                raise ChecklistInvalid("WORK_QUESTIONS_INVALID") from None
+            _need(question["reason"] == inquiry["purpose"])
         _need(_safe(question["question"], 1000) == question["question"] and
               _safe(question["reason"], 1000) == question["reason"] and _refs(question["evidence_refs"]))
         clean.append(json.loads(_encode(question)))
@@ -122,9 +135,10 @@ def validate_stored(value, context):
           (context["subject_type"] == "case" and context["origin"] == "measured" and
            context["source_origin"] == "HISTORICAL_MEASURED" or _retained_observation(context)) and
           value["source_context_sha256"] == context["source_context_sha256"])
-    _need(type(value["items"]) is list and all(type(item) is dict and set(item) in (_ITEM, _ITEM | {"target"}) for item in value["items"]))
+    _need(type(value["items"]) is list and all(type(item) is dict and _ITEM <= set(item) <= _ITEM | _QUESTION_OPTIONAL
+                                              for item in value["items"]))
     basis = admit_basis({"binding": value["binding"], "questions": [
-        {key: item[key] for key in _QUESTION | ({"target"} if "target" in item else set())} for item in value["items"]]},
+        {key: item[key] for key in _QUESTION | (_QUESTION_OPTIONAL & set(item))} for item in value["items"]]},
         value["source_context_sha256"], context["subject_id"])
     _need(_sha(value["basis_sha256"]) == basis["basis_sha256"])
     responses = [{key: item[key] for key in ("question_id", "status", "answer", "answer_evidence_refs")}
@@ -200,11 +214,18 @@ def checklist_markdown(checklist):
         if "target" in item:
             lines.extend(["", "조사 대상: " + _md(target_description(item["target"]))])
         lines.extend(["", f"### 조사 질문 {index} · {_md(item['status'])}",
-                      f"- 질문: {_md(item['question'])}", f"- 사유: {_md(item['reason'])}",
+                      f"- 질문: {_md(item['question'])}",
+                      *([f"- 사유: {_md(item['reason'])}"] if "investigation" not in item else []),
                       f"- 질문 ID: {_md(item['question_id'])}",
                       f"- 브리핑 근거: {_md(', '.join(item['evidence_refs']))}",
                       f"- 분석가 답: {_md(item['answer'] or '미기록')}",
                       f"- 답에서 인용한 기존 브리핑 근거: {_md(', '.join(item['answer_evidence_refs']) or '미기록')}"])
+        if "investigation" in item:
+            inquiry = item["investigation"]
+            lines.extend(["- 모델 제안 · 미실행 기록 확인 계획",
+                          "  - 확인할 기록: " + _md(inquiry["record_type"]),
+                          "  - 대조 기준: " + _md(inquiry["correlate_by"]),
+                          "  - 확인 목적: " + _md(inquiry["purpose"])])
     if not checklist["items"]:
         lines.extend(["", "현재 채택된 조사 질문을 확인하지 못했습니다."])
     return "\n".join(lines)

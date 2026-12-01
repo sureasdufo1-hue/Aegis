@@ -4867,12 +4867,36 @@
             throw new ViewError("개선 후보 요청 결과를 확인하지 못했습니다. 입력을 유지하며 자동으로 재요청하지 않습니다.");
         } finally { clearTimeout(timeout); }
     }
+    const RECORD_INQUIRY_CONTRACT = "READ_ONLY_RECORD_INQUIRY_V1";
+    function observationQuestionInquiry(question) {
+        const inquiry = question.investigation;
+        if (inquiry === undefined) return null;
+        requireValue(isObject(inquiry) && Object.keys(inquiry).length === 4 &&
+            ["contract", "record_type", "correlate_by", "purpose"].every(key => Object.hasOwn(inquiry, key)) &&
+            inquiry.contract === RECORD_INQUIRY_CONTRACT);
+        for (const key of ["record_type", "correlate_by", "purpose"]) requireValue(
+            isText(inquiry[key], 160) && inquiry[key].length >= 6 && inquiry[key] === inquiry[key].trim() &&
+            /[가-힣]/.test(inquiry[key]) && /^[가-힣A-Za-z0-9 .,:?/_()+-]+$/.test(inquiry[key]));
+        requireValue(question.reason === inquiry.purpose);
+        return inquiry;
+    }
+    function modelQuestionDetailNodes(question, className = "", legacyPrefix = "") {
+        const inquiry = observationQuestionInquiry(question);
+        if (inquiry === null) return [node("p", {className, text: legacyPrefix + question.reason})];
+        return [["기록 종류", "record_type"], ["연결 기준", "correlate_by"], ["확인 목적", "purpose"]].map(
+            ([label, key]) => node("p", {className, text: `${label} · 모델 원문: ${inquiry[key]}`}));
+    }
+    function sameQuestionInquiry(first, second) {
+        if (first === undefined || second === undefined) return first === second;
+        return ["contract", "record_type", "correlate_by", "purpose"].every(key => first[key] === second[key]);
+    }
     function validateObservationFeedbackQuestions(questions) {
         requireValue(Array.isArray(questions) && questions.length <= 8 && new Set(questions.map(item => item?.question_id)).size === questions.length);
         questions.forEach(item => {
             requireValue(isObject(item) && HASH.test(item.question_id) && isText(item.question, 1000) && item.question.trim().length > 0 &&
                 isText(item.reason, 1000) && item.reason.trim().length > 0 && WORK_QUESTION_STATUSES.includes(item.status) &&
                 (item.answer === null || isText(item.answer, 2000)));
+            observationQuestionInquiry(item);
             workRefs(item.evidence_refs); workRefs(item.answer_evidence_refs);
             requireValue(item.evidence_refs.length > 0 && item.evidence_refs.length <= 16 && item.answer_evidence_refs.length <= 16 &&
                 new Set(item.evidence_refs).size === item.evidence_refs.length && new Set(item.answer_evidence_refs).size === item.answer_evidence_refs.length &&
@@ -4943,6 +4967,7 @@
                 record.questions.length === data.questions.length && record.questions.every((question, index) => {
                     const current = data.questions[index];
                     return ["question_id", "question", "reason", "status", "answer"].every(key => question[key] === current[key]) &&
+                        sameQuestionInquiry(question.investigation, current.investigation) &&
                         JSON.stringify(question.evidence_refs) === JSON.stringify(current.evidence_refs) && JSON.stringify(question.answer_evidence_refs) === JSON.stringify(current.answer_evidence_refs);
                 }));
         });
@@ -5006,7 +5031,7 @@
         const table = node("table", {className: "iw-table"}), header = node("tr", {}), body = node("tbody", {});
         ["후보 당시 질문·이유", "저장 상태", "동결된 답", "기존 질문 근거 / 답변 인용"].forEach(text => header.append(node("th", {scope: "col", text})));
         record.questions.forEach(question => body.append(node("tr", {},
-            node("td", {}, question.target ? node("p", {className: "iw-caption", text: `조사 대상: ${question.target.label}${question.target.field ? ` · ${question.target.field} = ${question.target.address}` : ""}`}) : null, node("p", {text: question.question}), node("p", {className: "iw-caption", text: `이유: ${question.reason}`}), node("p", {className: "artifact-hash", text: `질문 ID ${question.question_id}`})),
+            node("td", {}, question.target ? node("p", {className: "iw-caption", text: `조사 대상: ${question.target.label}${question.target.field ? ` · ${question.target.field} = ${question.target.address}` : ""}`}) : null, node("p", {text: question.question}), ...modelQuestionDetailNodes(question, "iw-caption", "이유: "), node("p", {className: "artifact-hash", text: `질문 ID ${question.question_id}`})),
             node("td", {text: question.status === "UNKNOWN" ? "UNKNOWN · 미확인 사유 보존" : "EVIDENCE_RECORDED · 검증 성공 아님"}),
             node("td", {text: question.answer || "미기록"}),
             node("td", {}, node("p", {text: question.evidence_refs.join(" · ")}), node("p", {className: "iw-caption", text: `답변 인용: ${question.answer_evidence_refs.join(" · ") || "없음"}`})))));
@@ -5038,6 +5063,7 @@
         const questions = node("section", {className: "observation-intelligence-section"}, node("h4", {text: "저장된 조사 답변"}));
         if (!data.questions.length) questions.append(node("p", {className: "iw-caption", text: "이 근거에 연결된 저장 질문을 확인하지 못했습니다. 조사가 끝났다는 뜻은 아닙니다."}));
         data.questions.forEach(question => questions.append(node("article", {className: "observation-context-card"}, node("h5", {text: question.question}),
+            ...(question.investigation === undefined ? [] : modelQuestionDetailNodes(question, "iw-caption")),
             node("p", {className: "iw-caption", text: {NOT_STARTED: "미조사", IN_PROGRESS: "조사 중", EVIDENCE_RECORDED: "근거 기록 · 검증 성공 아님", UNKNOWN: "미확인 · 사유 보존"}[question.status]}),
             node("p", {text: question.answer || "답변 미기록"}), node("p", {className: "iw-caption", text: `기존 질문 근거: ${question.evidence_refs.join(" · ")} / 답변 인용: ${question.answer_evidence_refs.join(" · ") || "없음"}`}))));
         target.append(questions);
@@ -5421,10 +5447,15 @@
             draft.context_summary.summary_method === "SOURCE_DERIVED_SELECTION" &&
             (compactGrounding || intelligence.observation.source_scope === "MANAGER_SSH_AUTH_METADATA_ONLY") &&
             briefing.summary_refs.length === 1 && briefing.summary_refs[0] === "O1");
+        const inquiryContract = draft.context_summary?.question_contract ?? draft.model_info.question_contract;
+        if (inquiryContract !== undefined) requireValue(v2Grounding && inquiryContract === RECORD_INQUIRY_CONTRACT &&
+            draft.context_summary?.question_contract === inquiryContract && draft.model_info.question_contract === inquiryContract);
         requireValue(Array.isArray(briefing.questions) && briefing.questions.length === 2 && Array.isArray(briefing.unknowns) &&
             briefing.unknowns.length >= 1 && briefing.unknowns.length <= 2 && briefing.unknowns.every(value => isText(value, 1000) && value.trim().length > 0));
         briefing.questions.forEach(item => {
             requireValue(isObject(item) && isText(item.question, 600) && item.question.trim().length > 0 && isText(item.reason, 600) && item.reason.trim().length > 0);
+            const inquiry = observationQuestionInquiry(item);
+            requireValue(inquiryContract === undefined ? inquiry === null : inquiry !== null);
             refs(item.evidence_refs);
             if (item.target !== undefined) {
                 const target = item.target;
@@ -5749,7 +5780,7 @@
         briefing.questions.forEach((item, index) => questions.append(node("li", {className: "briefing-question"},
             sourceSelectedContextQuestion ? node("p", {className: "iw-caption", text: index === 0 ? "원천 역할에서 선택한 연결 확인 질문" : "모델이 작성한 추가 조사 질문"}) : null,
             item.target ? node("p", {className: "iw-caption", text: `조사 대상: ${item.target.label}${item.target.field ? ` · ${item.target.field} = ${item.target.address}` : ""}`}) : null,
-            node("strong", {text: item.question}), node("p", {text: item.reason}), briefingReferenceChips(item.evidence_refs, references))));
+            node("strong", {text: item.question}), ...modelQuestionDetailNodes(item), briefingReferenceChips(item.evidence_refs, references))));
         target.append(questions, aiTextList("아직 확인하지 못한 내용", briefing.unknowns));
         const v2Scope = draft.context_summary?.grounding_policy === "OBS_SOURCE_GROUNDING_V2" ? draft.context_summary.input_reference_scope : null;
         const metadata = node("details", {className: "ai-draft-metadata"}, node("summary", {text: v2Scope ? "보존 근거·실제 전송 범위·모델 실행 확인" : "입력 근거·모델 실행·초안 해시 확인"}),
@@ -6148,6 +6179,7 @@
             requireValue(isObject(item) && HASH.test(item.question_id) && isText(item.question, 4000) && item.question.trim().length > 0 &&
                 isText(item.reason, 4000) && item.reason.trim().length > 0 && WORK_QUESTION_STATUSES.includes(item.status) &&
                 (item.answer === null || isText(item.answer, 2000)));
+            observationQuestionInquiry(item);
             workRefs(item.evidence_refs); workRefs(item.answer_evidence_refs);
             requireValue(item.evidence_refs.length <= 16 && item.answer_evidence_refs.length <= 16 && new Set(item.evidence_refs).size === item.evidence_refs.length && new Set(item.answer_evidence_refs).size === item.answer_evidence_refs.length &&
                 item.answer_evidence_refs.every(ref => item.evidence_refs.includes(ref)));

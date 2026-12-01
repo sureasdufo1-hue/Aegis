@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "evidence_id": "EV-INTEL-062",
+  "observed_at_utc": "2026-12-01T02:27:57.840036+00:00",
+  "scope": "OBSERVATION_RECORD_INQUIRY_IMPLEMENTATION_AND_LOCAL_REJECT_WORKFLOW_NOT_PROJECT_ACCEPTANCE",
+  "implementation_status": "IMPLEMENTATION_IN_PROGRESS",
+  "question_contract": "READ_ONLY_RECORD_INQUIRY_V1",
+  "source_scope": "RETAINED_LAB_ELK_METADATA_SOURCE_NOT_VERIFIED",
+  "source_summary_method": "SOURCE_DERIVED_SELECTION_NOT_MODEL_ANALYSIS",
+  "software_tests": {
+    "scope": "SYNTHETIC_FIXTURE_CONTRACTS_NOT_NATIVE_QUALITY",
+    "initial_bundle": {
+      "files": 22,
+      "passed": 341,
+      "warnings": 1,
+      "seconds": 76.63
+    },
+    "schema_alignment": {
+      "files": 4,
+      "passed": 93,
+      "warnings": 1,
+      "seconds": 65.81
+    },
+    "final_bounded_wire": {
+      "files": 1,
+      "passed": 46,
+      "warnings": 1,
+      "seconds": 10.35
+    },
+    "overlapping_runs_must_not_be_summed": true,
+    "ruff": "PASS",
+    "js_syntax_two_files": "PASS"
+  },
+  "native_attempts": [
+    {
+      "kind": "auth",
+      "http_status": 503,
+      "seconds": 119.006,
+      "result": "FAIL",
+      "reason_code": "OBSERVATION_RECORD_INQUIRY_INVALID",
+      "actual_rejected_text_or_field": "NOT_RETAINED_NOT_VERIFIED",
+      "web_dispatched": false
+    },
+    {
+      "kind": "auth",
+      "http_status": 503,
+      "seconds": 262.829,
+      "result": "FAIL",
+      "reason_code": "OBSERVATION_BRIEFING_NATIVE_INCOMPLETE",
+      "execution_outcome": "UNKNOWN",
+      "done_reason": "length",
+      "eval_count": 900,
+      "web_dispatched": false
+    },
+    {
+      "kind": "web",
+      "http_status": 200,
+      "seconds": 161.836,
+      "draft_sha256": "5a74dbd20767fd861b502f701972828918bbca4c7c1be19a7e9086ee0e334da1",
+      "input_sha256": "602ca4ff48cec99a90551abdeca1e41eef6b5c6bb506440391ccfdc41ebdcdd7",
+      "structural_generation_result": "PASS",
+      "semantic_question_quality": "FAIL",
+      "review": "REJECTED",
+      "review_authority": "LOCAL_SELF_REPORTED_NOT_EXTERNAL_ANALYST_ATTESTATION",
+      "quality_reason": "Abstract record/key labels and goal-like titles; missing source time in compared authentication observation not reflected in plan."
+    }
+  ],
+  "native_model_requests_total": 3,
+  "automatic_retries": 0,
+  "manual_code_changed_rechecks_disclosed": true,
+  "model_authored_web_questions": [
+    {
+      "question": "등록 후보 주소와 자산 식별의 연결 확인?",
+      "evidence_refs": [
+        "O1",
+        "A1"
+      ],
+      "investigation": {
+        "contract": "READ_ONLY_RECORD_INQUIRY_V1",
+        "record_type": "등록 자산 맥락",
+        "correlate_by": "등록 주소 식별자",
+        "purpose": "등록 주소와 자산 식별의 연결 확인"
+      },
+      "reason": "등록 주소와 자산 식별의 연결 확인",
+      "target": {
+        "id": "C1",
+        "label": "목적지 주소와 등록 자산의 연결 후보 · 현재 신원 미확인",
+        "role": "REGISTERED_ADDRESS_CANDIDATE_NOT_CURRENT_IDENTITY",
+        "field": "dst_ip",
+        "address": "10.77.30.20",
+        "source_sha256": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+        "reference_sha256s": {
+          "O1": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+          "A1": "aee58893b374c55918c846c347d6d565a6048b5732c11b5b547c6e3a4438fadf"
+        }
+      }
+    },
+    {
+      "question": "보존 별도 관측과 선택 관측의 대조?",
+      "evidence_refs": [
+        "O1",
+        "T1"
+      ],
+      "investigation": {
+        "contract": "READ_ONLY_RECORD_INQUIRY_V1",
+        "record_type": "명시 저장한 관련 관측",
+        "correlate_by": "원천 기재 시각",
+        "purpose": "보존 관측 간 연결 가능성과 차이 확인"
+      },
+      "reason": "보존 관측 간 연결 가능성과 차이 확인",
+      "target": {
+        "id": "E1",
+        "label": "보존 별도 관측과 선택 관측의 대조 · 동일 사건 미확인",
+        "role": "SUPPORTING_REFERENCE_NOT_VERDICT",
+        "field": null,
+        "address": null,
+        "source_sha256": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+        "reference_sha256s": {
+          "O1": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+          "T1": "8dbcff1e690b7e7382171d11acc669c7b909724620fcb1d4afe6b90b5230f186"
+        }
+      }
+    }
+  ],
+  "review_report_proof": {
+    "review_http": 200,
+    "review_status": "REJECTED",
+    "model_original_unchanged": true,
+    "principal_trust": "LOCAL_SELF_REPORTED",
+    "report_http": 200,
+    "all_model_parts_in_report": true,
+    "rejection_reason_in_report": false,
+    "report_sha256": "be06dac9dea89aeb50c7273961bc8efab035b8c25ab301448289cec1626ff4d9",
+    "questions_http": 200,
+    "questions_writable": false,
+    "source_verdict_unchanged": true,
+    "actions_created": 0,
+    "rejection_reason_markdown_escaped_in_report": true,
+    "rejection_reason_raw_substring_is_not_markdown_rendering_check": true
+  },
+  "preservation": {
+    "backup_files": 31,
+    "original_immutable_or_unrelated_files": 27,
+    "original_immutable_or_unrelated_files_unchanged": true,
+    "old_target_draft_files_unchanged": true,
+    "review_prefixes": {
+      "539998cf-4f88-4307-a6a7-3c9dc5957708": {
+        "previous_records": 1,
+        "current_records": 1,
+        "prefix_unchanged": true
+      },
+      "3b8504e5-71f8-490c-a32b-c2c1599c8953": {
+        "previous_records": 1,
+        "current_records": 2,
+        "prefix_unchanged": true
+      }
+    },
+    "target_heads_may_change_by_explicit_generation": true,
+    "journal_byte_identical": true,
+    "runtime_gates_byte_identical": true,
+    "source_pins_current_match": true
+  },
+  "owned_lifetimes": [
+    {
+      "run": ".",
+      "started_at_utc": "2026-12-01T01:56:37.715793+00:00",
+      "finished_at_utc": "2026-12-01T02:01:21.855728+00:00",
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "cache_preserved": true,
+      "cli_exit_code": 0,
+      "request_fields": {
+        "generate_requests": 1,
+        "automatic_retries": 0,
+        "max_generate_requests": 2
+      }
+    },
+    {
+      "run": "resume01",
+      "started_at_utc": "2026-12-01T02:06:02.807680+00:00",
+      "finished_at_utc": "2026-12-01T02:12:43.148957+00:00",
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "cache_preserved": true,
+      "cli_exit_code": 0,
+      "request_fields": {
+        "generate_requests": 1,
+        "automatic_retries": 0,
+        "max_generate_requests": 2
+      }
+    },
+    {
+      "run": "web01",
+      "started_at_utc": "2026-12-01T02:19:43.750351+00:00",
+      "finished_at_utc": "2026-12-01T02:25:46.685698+00:00",
+      "remaining_owned_children": 0,
+      "listeners_after": [],
+      "cache_preserved": true,
+      "cli_exit_code": 0,
+      "request_fields": {
+        "generate_requests": 1,
+        "automatic_retries": 0,
+        "max_generate_requests": 1
+      }
+    }
+  ],
+  "model_off_console_readbacks": [
+    {
+      "kind": "auth",
+      "http_status": 200,
+      "status": "unavailable",
+      "error": "OBSERVATION_PREVIOUS_GENERATION_FAILED",
+      "review_status": null,
+      "draft_sha256": null,
+      "generation_available": false
+    },
+    {
+      "kind": "web",
+      "http_status": 200,
+      "status": "draft",
+      "error": null,
+      "review_status": "REJECTED",
+      "draft_sha256": "5a74dbd20767fd861b502f701972828918bbca4c7c1be19a7e9086ee0e334da1",
+      "generation_available": false
+    }
+  ],
+  "elk": [
+    {
+      "Names": "soc-elasticsearch-81920",
+      "Image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.20",
+      "State": "running",
+      "Status": "Up 2 hours (healthy)",
+      "Ports": "127.0.0.1:9201->9200/tcp"
+    },
+    {
+      "Names": "soc-logstash-81920",
+      "Image": "docker.elastic.co/logstash/logstash:8.19.20",
+      "State": "running",
+      "Status": "Up 2 hours",
+      "Ports": "5044/tcp, 9600/tcp"
+    },
+    {
+      "Names": "soc-kibana-81920",
+      "Image": "docker.elastic.co/kibana/kibana:8.19.20",
+      "State": "running",
+      "Status": "Up 2 hours",
+      "Ports": "127.0.0.1:5602->5601/tcp"
+    }
+  ],
+  "all_three_elk_running": true,
+  "browser": {
+    "observed_at_utc": "2026-12-01T01:59:04.658051+00:00",
+    "result": "BLOCKED",
+    "scope": "NATIVE_BROWSER_UI_ONLY",
+    "calls": [
+      {
+        "api": "cua.getState",
+        "result": "KERNEL_RESET_AFTER_INACTIVITY_NOT_EXECUTED"
+      },
+      {
+        "api": "cua.getState",
+        "result": "EXECUTION_TIMEOUT_KERNEL_RESET",
+        "elapsed_seconds": 18.3307
+      }
+    ],
+    "screenshots_acquired": 0,
+    "manual_takeover_pending": false,
+    "api_results_do_not_replace_ui_evidence": true
+  },
+  "new_ai_adoptions": 0,
+  "new_ai_checklists_saved": 0,
+  "actions_created": 0,
+  "knowledge_promoted": false,
+  "official_gates_changed": false,
+  "remaining": [
+    "AUTH_FINAL_WIRE_QUALITY_NOT_RECHECKED_PREVIOUS_FAIL_KEPT",
+    "WEB_MODEL_QUESTION_USEFULNESS_FAIL",
+    "NATIVE_BROWSER_UI_BLOCKED",
+    "WHOLE_PROJECT_GATES_NOT_ACCEPTED"
+  ],
+  "private_artifacts_committed": false,
+  "first_failed_source_preservation": {
+    "pins": 8,
+    "full_matching_source_copies": 7,
+    "first_engine_full_snapshot_retained": false
+  },
+  "final_source_preservation": {
+    "pins": 8,
+    "full_matching_source_copies": 8,
+    "hash_scope": "OBSERVED_WORKTREE_FILE_BYTES_NOT_GIT_BLOB_BYTES"
+  }
+}

@@ -184,15 +184,24 @@ def append_candidate_review_snapshots(markdown, envelope):
             lines.append(f"[후보에 결속된 보충문서 내려받기](/api/console/playbooks/{_PLAYBOOK_ROUTE}?sha256={playbook['sha256']})")
         else:
             lines.append("현재 문서와 후보 핀의 일치를 확인하지 못해 동일 원문 다운로드 링크를 제공하지 않습니다.")
-        lines.extend(["", "| 후보 당시 질문·이유 | 저장 상태 | 동결된 답 | 기존 질문 근거 / 답변 인용 |",
+        question_heading = "후보 당시 질문" if any("investigation" in question for question in row["questions"]) else "후보 당시 질문·이유"
+        lines.extend(["", "| " + question_heading + " | 저장 상태 | 동결된 답 | 기존 질문 근거 / 답변 인용 |",
                       "|---|---|---|---|"])
         for question in row["questions"]:
-            lines.append("| " + _review_table_cell(question["question"] + " / 이유: " + question["reason"]) + " | " +
+            description = question["question"] + (" / 이유: " + question["reason"] if "investigation" not in question else "")
+            lines.append("| " + _review_table_cell(description) + " | " +
                          _review_table_cell(question["status"]) + " | " + _review_table_cell(question["answer"] or "미기록") + " | " +
                          _review_table_cell(", ".join(question["evidence_refs"]) + " / " +
                                             (", ".join(question["answer_evidence_refs"]) or "답변 인용 없음")) + " |")
         lines.append("")
-        lines.extend("질문 ID: " + _md(question["question_id"]) for question in row["questions"])
+        for question in row["questions"]:
+            lines.append("질문 ID: " + _md(question["question_id"]))
+            if "investigation" in question:
+                inquiry = question["investigation"]
+                lines.extend(["모델 제안 · 미실행 기록 확인 계획",
+                              "- 확인할 기록: " + _md(inquiry["record_type"]),
+                              "- 대조 기준: " + _md(inquiry["correlate_by"]),
+                              "- 확인 목적: " + _md(inquiry["purpose"])])
         lines.extend(["", "UNKNOWN은 당시 답에 적힌 미확인 사유이며 절차 문서화 자체의 금지가 아닙니다. EVIDENCE_RECORDED도 검증 성공이 아닙니다.",
                       "판정·승인 보류 범위: 이 자료만으로 현재 자산 신원·실제 침해·운영 효과를 확정하거나 조치를 승인하지 않습니다.",
                       "PROPOSAL_ONLY · applied=false · 원천 NOT_VERIFIED · 침해 UNRESOLVED · 조치/승인0을 유지합니다.", ""])

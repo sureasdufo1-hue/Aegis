@@ -82,6 +82,49 @@ def test_current_saved_unknown_answers_create_only_dedup_and_restart_without_adm
     assert path.read_bytes() == raw and system.work == before
 
 
+def test_new_model_record_inquiry_flows_through_accepted_questions_saved_answers_candidate_and_report(tmp_path, monkeypatch):
+    from test_observation_briefing import elk_controller
+
+    from analyzer.investigation import _md
+    from dashboard.investigation_followup import append_candidate_review_snapshots
+
+    journal, wid, make, current_work = elk_controller(tmp_path, monkeypatch)
+    controller = make()
+    draft = controller.generate(wid)["briefing_draft"]
+    assert controller.accepted_questions(wid) is None
+    controller.review(wid, SimpleNamespace(draft_sha256=draft["draft_sha256"], decision="ACCEPT",
+        reviewer="Synthetic local reviewer", reason="Synthetic review of the model-authored record plan only.",
+        corrected_summary=None, previous_review_id=None))
+    current = current_work(wid)
+    basis = admit_basis(controller.accepted_questions(wid), current["context"]["source_context_sha256"], current["context"]["subject_id"])
+    answered = apply_responses(basis, [{"question_id": row["question_id"], "status": "UNKNOWN",
+        "answer": "현재 보존 자료에 해당 기록이 없어 미확인입니다.", "answer_evidence_refs": []} for row in basis["items"]])
+    journal.save_checklist(wid, expected_revision=current["revision"], actor="Synthetic analyst",
+                          reason="Record unknown answers without changing source or verdict", checklist=answered)
+
+    def questions(_wid):
+        work = current_work(wid)
+        current = admit_basis(controller.accepted_questions(wid), work["context"]["source_context_sha256"], work["context"]["subject_id"])
+        return WorkConsole._questions_payload(work, checklist_view(work, current, retained_observation_current=True))
+
+    directory = tmp_path / "record-plan-proposals"
+    directory.mkdir()
+    store = ObservationFeedbackStore(directory, allowed_observation_ids={current["context"]["subject_id"]})
+    service = ObservationImprovementService(current_work, controller.intelligence_loader, controller.get, questions, store=store)
+    view = service.get(wid)
+    assert view["basis_status"] == "AVAILABLE" and view["candidate_writable"]
+    result = service.create(wid, expected_revision=current_work(wid)["revision"], basis_sha256=view["basis_sha256"], kind="PLAYBOOK_UPDATE")
+    candidate = result["candidates"][0]["record"]
+    assert candidate["questions"] == answered["items"] and candidate["applied"] is False
+    assert candidate["actions_created"] == 0 and candidate["case_verdict_changed"] is False
+    assert store.list() == [candidate]
+    report = append_candidate_review_snapshots("Existing report", result)
+    for question in candidate["questions"]:
+        assert question["investigation"]["record_type"] in report and question["investigation"]["correlate_by"] in report
+        assert report.count(_md(question["investigation"]["purpose"])) == 1
+    assert "모델 제안 · 미실행" in report and journal.get(wid)["latest"]["context"]["source_origin"] == "NOT_VERIFIED"
+
+
 @pytest.mark.parametrize("change", [
     lambda value: value.update(revision=value["revision"] + 1),
     lambda value: value["investigation_checklist"]["items"][0].update(answer="추가 대조 근거도 현재 없습니다."),

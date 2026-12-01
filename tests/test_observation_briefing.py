@@ -68,8 +68,111 @@ def synthetic_result(prepared):
             if "observation_grounding" in prepared["context"] else {})
     if mode.get("grounding_policy") == model.OBS_SOURCE_GROUNDING_V2:
         mode["input_reference_scope"] = model.v2_input_reference_scope(prepared["references"])
-    return {"briefing": output(prepared), "model_info": {"runtime_identity": proof,
+    briefing = output(prepared)
+    if "question_contract" in prepared["context"]:
+        mode["question_contract"] = prepared["context"]["question_contract"]
+        choices = model._security_question_targets(prepared)
+        for index, question in enumerate(briefing["questions"]):
+            question["investigation"] = {"contract": mode["question_contract"],
+                "record_type": "원천 관측과 등록 자료의 식별 기록" if index == 0 else "보존 참고와 선택 관측의 시각 기록",
+                "correlate_by": "원천 기록 시각과 자료 연결 식별자", "purpose": question["reason"]}
+            if choices:
+                slot = "context_question" if index == 0 else "evidence_question"
+                question["target"] = deepcopy(choices[slot][0])
+    return {"briefing": briefing, "model_info": {"runtime_identity": proof,
             "model_executed": True, "is_mock": False, "input_sha256": prepared["input_sha256"], **mode}}
+
+
+def elk_controller(tmp_path, monkeypatch):
+    """Synthetic stored ELK source, synthetic model proof, actual local cache code."""
+    from test_retained_observation_comparison import intelligence, setup
+
+    _, store, (_, selected) = setup(tmp_path, sql_native=True)
+    wid = selected["work_id"]
+    review_dir = tmp_path / "elk-reviews"
+    review_dir.mkdir()
+
+    def current(_wid):
+        return {**store.get(wid)["latest"], "source_binding_status": "UNAVAILABLE"}
+
+    def generated(_self, _provider, prepared):
+        result = synthetic_result(prepared)
+        choices = model._security_question_targets(prepared)
+        if choices and "question_contract" not in prepared["context"]:
+            for slot, question in zip(("context_question", "evidence_question"), result["briefing"]["questions"], strict=True):
+                question["target"] = deepcopy(choices[slot][0])
+        return result
+
+    monkeypatch.setattr(model, "_reviewed_knowledge", lambda _row: ([], "NO_APPLICABLE_REVIEWED_KNOWLEDGE"))
+    monkeypatch.setattr(ObservationBriefingService, "_generate_prepared", generated)
+
+    def make(provider_session=lambda: nullcontext(object())):
+        return ObservationBriefingController(work_loader=current, intelligence_loader=lambda _wid: intelligence(current(wid)),
+            review_directory=review_dir, provider_session=provider_session)
+
+    return store, wid, make, current
+
+
+def test_new_elk_contract_preserves_old_unmarked_reject_and_reloads_exact_new_question_records(tmp_path, monkeypatch):
+    from analyzer.investigation import _md
+    from dashboard.case_briefing import append_briefing_markdown
+
+    store, wid, make, _ = elk_controller(tmp_path, monkeypatch)
+    first = make()
+    service, _ = first._service(wid)
+    with monkeypatch.context() as legacy:
+        legacy.setattr(service, "_new_generation_options", lambda: {"grounding_policy": model.OBS_SOURCE_GROUNDING_V2})
+        old = first.generate(wid)["briefing_draft"]
+    reviewed = first.review(wid, SimpleNamespace(draft_sha256=old["draft_sha256"], decision="REJECT",
+        reviewer="Synthetic analyst", reason="Preserve the earlier rejected question plan.",
+        corrected_summary=None, previous_review_id=None))["briefing_draft"]
+    assert reviewed["review_status"] == "REJECTED" and first.accepted_questions(wid) is None
+    paths = {path: path.read_bytes() for path in service.cache.directory.iterdir() if path.is_file()}
+    restored = make(None)
+    unchanged = restored.get(wid)["briefing_draft"]
+    assert unchanged["draft_sha256"] == old["draft_sha256"] and unchanged["input_sha256"] == old["input_sha256"]
+    assert "question_contract" not in unchanged["context_summary"] and "question_contract" not in unchanged["model_info"]
+    assert all("investigation" not in row for row in unchanged["briefing"]["questions"])
+    assert {path: path.read_bytes() for path in paths} == paths
+    fresh = make()
+    new = fresh.generate(wid)["briefing_draft"]
+    assert new["draft_sha256"] != old["draft_sha256"] and new["input_sha256"] != old["input_sha256"]
+    assert new["context_summary"]["question_contract"] == new["model_info"]["question_contract"] == model.READ_ONLY_RECORD_INQUIRY_V1
+    assert all(row["reason"] == row["investigation"]["purpose"] for row in new["briefing"]["questions"])
+    # New head changes; immutable old draft and prior review bytes do not.
+    for path, raw in paths.items():
+        if not path.name.endswith("-state.json"):
+            assert path.read_bytes() == raw
+    read = make(None).get(wid)
+    assert read["briefing_draft"]["draft_sha256"] == new["draft_sha256"]
+    report = append_briefing_markdown("Existing report", read)
+    for question in new["briefing"]["questions"]:
+        assert question["investigation"]["record_type"] in report
+        assert question["investigation"]["correlate_by"] in report
+        assert report.count(_md(question["investigation"]["purpose"])) == 1
+    assert "모델 제안 · 미실행" in report and fresh.accepted_questions(wid) is None
+    assert "investigation_checklist" not in store.get(wid)["latest"]
+
+
+@pytest.mark.parametrize("marker", ["context_only", "model_only", "unknown"])
+def test_cached_question_contract_requires_matching_explicit_markers(tmp_path, monkeypatch, marker):
+    from dashboard.case_ai_review import canonical_draft_sha256
+
+    _, wid, make, _ = elk_controller(tmp_path, monkeypatch)
+    controller = make()
+    draft = controller.generate(wid)["briefing_draft"]
+    broken = deepcopy(draft)
+    if marker == "context_only":
+        del broken["model_info"]["question_contract"]
+    elif marker == "model_only":
+        del broken["context_summary"]["question_contract"]
+    else:
+        broken["context_summary"]["question_contract"] = broken["model_info"]["question_contract"] = "UNKNOWN_VERSION"
+    broken["draft_sha256"] = canonical_draft_sha256(broken, allowed_case_ids={broken["case_id"]})
+    service, _ = controller._service(wid)
+    monkeypatch.setattr(service.cache, "load", lambda: broken)
+    with pytest.raises(CaseBriefingError, match="OBSERVATION_CACHED_QUESTION_CONTRACT_INVALID"):
+        service._cached_preparation_options()
 
 
 @pytest.fixture

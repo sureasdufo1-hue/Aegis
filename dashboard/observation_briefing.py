@@ -20,6 +20,7 @@ from pathlib import Path
 from analyzer.ai.observation_briefing import (
     OBS_SOURCE_GROUNDING_V1,
     OBS_SOURCE_GROUNDING_V2,
+    READ_ONLY_RECORD_INQUIRY_V1,
     generate_observation_briefing,
     preflight_observation_briefing_input,
     prepare_observation_briefing,
@@ -190,10 +191,10 @@ class ObservationBriefingService(CaseBriefingService):
         _need(observation_id in self.case_ids, "OBSERVATION_WORK_REQUIRED")
         return {"subject_type": "observation", "subject_id": observation_id, "work_id": self.work_id}
 
-    def _cached_grounding_policy(self):
+    def _cached_preparation_options(self):
         draft = self.cache.load() if self.cache is not None else None
         if draft is None:
-            return None
+            return {}
         _need(draft.get("kind") == "AI_OBSERVATION_INVESTIGATION_BRIEFING" and draft.get("work_id") == self.work_id and
               draft.get("case_id") in self.case_ids and draft.get("source_origin") == "NOT_VERIFIED" and
               draft.get("draft_sha256") == canonical_draft_sha256(draft, allowed_case_ids=self.case_ids),
@@ -207,7 +208,9 @@ class ObservationBriefingService(CaseBriefingService):
                   summary.get("questions_method") != "MODEL_GENERATED_READ_ONLY_QUESTIONS" and
                   "input_reference_scope" not in summary and "input_reference_scope" not in info,
                   "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
-            return None
+            _need("question_contract" not in summary and "question_contract" not in info,
+                  "OBSERVATION_CACHED_QUESTION_CONTRACT_INVALID")
+            return {}
         _need(type(context_policy) is str and context_policy in {OBS_SOURCE_GROUNDING_V1, OBS_SOURCE_GROUNDING_V2} and model_policy == context_policy and
               summary.get("summary_method") == "SOURCE_DERIVED_SELECTION" and
               summary.get("questions_method") == "MODEL_GENERATED_READ_ONLY_QUESTIONS" and
@@ -223,23 +226,40 @@ class ObservationBriefingService(CaseBriefingService):
         else:
             _need("input_reference_scope" not in summary and "input_reference_scope" not in info,
                   "OBSERVATION_CACHED_GROUNDING_POLICY_INVALID")
-        return context_policy
+        options = {"grounding_policy": context_policy}
+        if "question_contract" in summary or "question_contract" in info:
+            _need(context_policy == OBS_SOURCE_GROUNDING_V2 and
+                  summary.get("question_contract") == info.get("question_contract") == READ_ONLY_RECORD_INQUIRY_V1,
+                  "OBSERVATION_CACHED_QUESTION_CONTRACT_INVALID")
+            options["question_contract"] = summary["question_contract"]
+        return options
+
+    def _cached_grounding_policy(self):
+        """Retain the historical policy-only hook; options keep new markers."""
+        return self._cached_preparation_options().get("grounding_policy")
 
     def _new_generation_policy(self):
         observation = self._intelligence_loader()["observation"]
         return None if observation.get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY" else OBS_SOURCE_GROUNDING_V2
+
+    def _new_generation_options(self):
+        policy = self._new_generation_policy()
+        options = {"grounding_policy": policy} if policy is not None else {}
+        if policy == OBS_SOURCE_GROUNDING_V2 and self._intelligence_loader()["observation"].get("source_scope") == "ELK_WAZUH_ALERT_METADATA_ONLY":
+            options["question_contract"] = READ_ONLY_RECORD_INQUIRY_V1
+        return options
 
     def _prepare(self, case_id):
         _need(case_id in self.case_ids)
         intelligence = self._intelligence_loader()
         knowledge = (self._knowledge_selector(self.work_id, deepcopy(intelligence["observation"]))
                      if self._knowledge_selector is not None else None)
-        policy = (self._preparation_policy.value if hasattr(self._preparation_policy, "value") else self._cached_grounding_policy())
+        options = (dict(self._preparation_policy.value) if hasattr(self._preparation_policy, "value")
+                   else self._cached_preparation_options())
         if intelligence["observation"].get("source_scope") == "RETAINED_GATEWAY_CANARY_METADATA_ONLY":
-            policy = OBS_SOURCE_GROUNDING_V2
+            options = {"grounding_policy": OBS_SOURCE_GROUNDING_V2}
         if intelligence["observation"].get("source_scope") == "MANAGER_SSH_AUTH_METADATA_ONLY":
-            policy = None
-        options = {"grounding_policy": policy} if policy is not None else {}
+            options = {}
         if type(knowledge) is dict and knowledge.get("status") == "AVAILABLE" and knowledge.get("references"):
             _need(type(knowledge["references"]) is list, "OBSERVATION_KNOWLEDGE_SELECTION_INVALID")
             prepared = prepare_observation_briefing(intelligence, reviewed_knowledge=knowledge["references"], **options)
@@ -266,6 +286,13 @@ class ObservationBriefingService(CaseBriefingService):
                            questions_method="MODEL_GENERATED_READ_ONLY_QUESTIONS")
         if policy == OBS_SOURCE_GROUNDING_V2:
             summary["input_reference_scope"] = v2_input_reference_scope(prepared["references"])
+        if "question_contract" in prepared["context"]:
+            contract = prepared["context"]["question_contract"]
+            _need(contract == result.get("model_info", {}).get("question_contract") == READ_ONLY_RECORD_INQUIRY_V1,
+                  "OBSERVATION_MODEL_QUESTION_CONTRACT_DIFFERS")
+            summary["question_contract"] = contract
+        else:
+            _need("question_contract" not in result.get("model_info", {}), "OBSERVATION_MODEL_QUESTION_CONTRACT_DIFFERS")
         if result.get("model_info", {}).get("question_input_scope") == "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT":
             summary["question_input_scope"] = "TARGET_ROLES_NO_ADDRESS_OR_CASE_ID_TEXT"
         return {"kind": "AI_OBSERVATION_INVESTIGATION_BRIEFING", "source_origin": "NOT_VERIFIED",
@@ -307,7 +334,7 @@ class ObservationBriefingService(CaseBriefingService):
         with self._lock:
             if self._inflight or self._cache_generation_owner is not None:
                 raise CaseBriefingBusy("CASE_BRIEFING_GENERATION_BUSY")
-            self._preparation_policy.value = self._new_generation_policy()
+            self._preparation_policy.value = self._new_generation_options()
         try:
             prepared = self._preflight_generation(case_id)
             with self._lock:
