@@ -191,7 +191,7 @@
 })();
 
 /* ============================================================================
-   Aegis VisionOS Sky Glass (Default) & Live Tactical Deception Strip
+   Aegis VisionOS Sky Glass & At-a-Glance Gingerbread + AI Canary Visual Hub
    ============================================================================ */
 (() => {
     if (typeof document === "undefined") return;
@@ -216,32 +216,6 @@
         return node;
     }
 
-    function buildTopologyPipeline(deceptionActive, level15Active) {
-        const wrap = el("div");
-        const grid = el("div", "topo-pipeline");
-        const nodes = [
-            { title: "ATTACKER", sub: "10.77.20.20", alert: deceptionActive },
-            { title: "GATEWAY", sub: "Default Deny", alert: false },
-            { title: "VICTIM", sub: "30.20 · Decoy", alert: deceptionActive },
-            { title: "SENSOR", sub: "NO L3 · Suri", alert: level15Active },
-            { title: "WAZUH SIEM", sub: "4.14.7 Live", alert: level15Active },
-        ];
-        nodes.forEach(nd => {
-            const box = el("div", nd.alert ? "topo-node is-alert" : "topo-node");
-            box.append(el("span", "topo-node-dot"), el("strong", "", nd.title), el("span", "", nd.sub));
-            grid.append(box);
-        });
-        const caption = el("div", "topo-caption");
-        caption.append(
-            el("span", "", level15Active ? "ACTIVE DECEPTION CHAIN · Rule 100142 (Lv.15)"
-                : deceptionActive ? "GINGERBREAD DECOY TRIPPED · Rule 100140/100141"
-                : "4VM PASSIVE IDS · MONITOR NIC NO L3 IP"),
-            el("span", "", "AUTO-BLOCK: OFF (HITL ONLY)")
-        );
-        wrap.append(grid, caption);
-        return wrap;
-    }
-
     function renderTacticalStrip(collectionData, canaryData) {
         const host = document.getElementById("aegis-tactical-strip");
         if (!host) return;
@@ -256,83 +230,129 @@
         const canaryTriggered = canaryRows.find(r => String(r.rule_id) === "100136");
         const canaryChecked = canaryRows.find(r => String(r.rule_id) === "100135");
 
-        const hero = el("div", "tactical-hero");
+        // 0. Executive At-a-Glance Banner
+        const banner = el("div", "hub-banner");
+        const bTitle = el("div", "hub-banner-title");
+        bTitle.append(
+            el("span", "tactical-eyebrow", "AEGIS PROACTIVE DECEPTION & AI SECURITY HUB"),
+            el("h2", "", "진저브레드 미끼 · AI 카나리 · HITL 방어 체계 한눈에 보기"),
+            el("p", "", "실시간 15분 관측과 검증된 방어 경계(Passive IDS · Fail-Closed · 2인 승인)를 구분해 시각화합니다.")
+        );
+        const kpis = el("div", "hub-kpis");
+        [
+            ["is-amber", "Gingerbread 미끼", "3종 ARMED"],
+            [decepActive ? "is-crimson" : "is-emerald", "최근 15분 기만", `${decepRows.length}건`],
+            [canaryTriggered ? "is-crimson" : "is-cyan", "AI Canary 유출", canaryTriggered ? "403 차단" : "0건 (SAFE)"],
+            ["is-emerald", "자동 차단", "OFF (HITL)"],
+        ].forEach(([cls, label, val]) => {
+            const k = el("div", `hub-kpi ${cls}`);
+            k.append(el("span", "", label), el("strong", "", val));
+            kpis.append(k);
+        });
+        banner.append(bTitle, kpis);
 
-        // Left Card: 4VM Topology Pipeline
-        const topoCard = el("article", `tactical-card${decepActive ? " is-alert" : ""}`);
-        const topoHead = el("div", "tactical-head");
-        const topoTitle = el("div");
-        topoTitle.append(el("span", "tactical-eyebrow", "LIVE 4VM PASSIVE RADAR"), el("h3", "", "실시간 4VM 관제 · 기만 탐지 토폴로지"));
-        const topoPill = el("span", `tactical-pill${has142 ? " is-crimson" : decepActive ? " is-amber" : ""}`,
-            has142 ? "HOOKED · Lv.15 CHAIN" : decepActive ? `TRIPPED · ${decepRows.length}건` : "PASSIVE ARMED");
-        topoHead.append(topoTitle, topoPill);
-        topoCard.append(topoHead, buildTopologyPipeline(deceptionActive, has142));
+        const grid = el("div", "hub-grid");
 
-        // Right Card: Gingerbread Trap & AI Canary Shield
-        const trapCard = el("article", `tactical-card${(has142 || canaryTriggered) ? " is-alert" : ""}`);
-        const trapHead = el("div", "tactical-head");
-        const trapTitle = el("div");
-        trapTitle.append(el("span", "tactical-eyebrow", "TRACK A + TRACK B DECEPTION"), el("h3", "", "Gingerbread 트랩 & AI Canary 방패"));
-        const trapPill = el("span", `tactical-pill${(has142 || canaryTriggered) ? " is-crimson" : has140 ? " is-amber" : ""}`,
-            canaryTriggered ? "CANARY SHIELD ACTIVE" : has142 ? "TOKEN REPLAY CONFIRMED" : has140 ? "DECOY ACCESSED" : "ALL TRAPS ARMED");
-        trapHead.append(trapTitle, trapPill);
+        // CARD 1: Track A — Gingerbread Decoy & Honey-Token Funnel
+        const cardA = el("article", `tactical-card ${has142 ? "is-alert" : "is-amber"}`);
+        const headA = el("div", "tactical-head");
+        const titleA = el("div");
+        titleA.append(el("span", "tactical-eyebrow", "TRACK A · CYBER DECEPTION"), el("h3", "", "진저브레드 미끼 & Honey-Token"));
+        headA.append(titleA, el("span", `tactical-pill ${has142 ? "is-crimson" : has140 ? "is-amber" : ""}`,
+            has142 ? "HOOKED · Lv.15" : has140 ? "BITTEN · Lv.12" : "ARMED · 0 FP"));
+
+        const funnel = el("div", "funnel-steps");
+        [
+            { code: "STEP 1", label: "미끼 대기", cls: "" },
+            { code: "RULE 100140", label: "접근 (Lv.12)", cls: has140 || has141 || has142 ? "is-active" : "" },
+            { code: "100141→142", label: "재사용 (Lv.15)", cls: has142 ? "is-critical" : has141 ? "is-active" : "" },
+        ].forEach(s => {
+            const st = el("div", `funnel-step ${s.cls}`);
+            st.append(el("span", "", s.code), el("strong", "", s.label));
+            funnel.append(st);
+        });
 
         const trapList = el("div", "trap-list");
-        const decoys = [
-            { uri: "/backup/.env.prod", needle: ".env.prod" },
-            { uri: "/api/v1/internal-keys", needle: "internal-keys" },
-            { uri: "/admin-console-old/login", needle: "admin-console-old" },
-        ];
-        decoys.forEach(d => {
+        [
+            { uri: "/backup/.env.prod", sid: "9031001", needle: ".env.prod" },
+            { uri: "/api/v1/internal-keys", sid: "9031002", needle: "internal-keys" },
+            { uri: "/admin-console-old/login", sid: "9031003", needle: "admin-console-old" },
+        ].forEach(d => {
             const hit = decepRows.some(r => String(r.message || "").includes(d.needle));
             const hooked = has142 || has141;
             const cls = hooked && (hit || d.needle === ".env.prod") ? "trap-row is-hooked" : hit ? "trap-row is-bitten" : "trap-row";
-            const state = hooked && (hit || d.needle === ".env.prod") ? "HOOKED · Lv.15" : hit ? "BITTEN · Lv.12" : "ARMED · 대기";
+            const state = hooked && (hit || d.needle === ".env.prod") ? "HOOKED · Lv.15" : hit ? "BITTEN · Lv.12" : `SID ${d.sid}`;
             const row = el("div", cls);
             row.append(el("span", "trap-uri", d.uri), el("span", "trap-state", state));
             trapList.append(row);
         });
+        cardA.append(headA, funnel, trapList, el("div", "proof-footer", "실측 증적 EV-DECEP-LIVE · 정상 15회 오탐 0 · 토큰 재사용 Lv.15 확정"));
 
-        const canaryBanner = el("div", `canary-banner${canaryTriggered ? " is-triggered" : ""}`);
-        const canaryLeft = el("div");
+        // CARD 2: Track B — AI Prompt Canary Shield
+        const cardB = el("article", `tactical-card ${canaryTriggered ? "is-alert" : "is-indigo"}`);
+        const headB = el("div", "tactical-head");
+        const titleB = el("div");
+        titleB.append(el("span", "tactical-eyebrow", "TRACK B · SECURITY FOR AI"), el("h3", "", "AI Prompt Canary 유출 방패"));
+        headB.append(titleB, el("span", `tactical-pill ${canaryTriggered ? "is-crimson" : "is-cyan"}`,
+            canaryTriggered ? "BLOCKED 403" : canaryChecked ? "CHECKED 200" : "SHIELD ARMED"));
+
+        const matrix = el("div", "matrix-chips");
+        ["RAW 평문", "BASE64", "URL 인코딩", "HEX/NFKC"].forEach(m => matrix.append(el("div", "matrix-chip", `${m} ✓`)));
+
+        const cBox = el("div", `canary-status-box${canaryTriggered ? " is-triggered" : ""}`);
         if (canaryTriggered) {
-            canaryLeft.append(
-                el("strong", "", "AI Prompt Canary · FAIL-CLOSED 차단 발동 (Rule 100136)"),
-                el("div", "canary-meta", `SHA-256 ${String(canaryTriggered.canary_sha256).slice(0, 16)}… · RAW LEAK 0건`)
+            cBox.append(
+                el("strong", "", "FAIL-CLOSED 차단 발동 (Wazuh Rule 100136 · Lv.10)"),
+                el("div", "canary-meta", `SHA-256: ${String(canaryTriggered.canary_sha256).slice(0, 24)}…`),
+                el("div", "canary-meta", "응답 차단 403 · 감사 로그 원문 저장 0건 (RAW LEAK 0)")
             );
         } else if (canaryChecked) {
-            canaryLeft.append(
-                el("strong", "", "AI Prompt Canary · 정상 검사 통과 (Rule 100135)"),
-                el("div", "canary-meta", `SHA-256 ${String(canaryChecked.canary_sha256).slice(0, 16)}… · 유출 0건`)
+            cBox.append(
+                el("strong", "", "정상 응답 카나리 검사 통과 (Wazuh Rule 100135 · Lv.3)"),
+                el("div", "canary-meta", `SHA-256: ${String(canaryChecked.canary_sha256).slice(0, 24)}…`),
+                el("div", "canary-meta", "동적 세션 카나리 미노출 확인 · RAW LEAK 0")
             );
         } else {
-            canaryLeft.append(
-                el("strong", "", "AI Prompt Canary · 대기 중 (Fail-Closed)"),
-                el("div", "canary-meta", "최근 15분 카나리 유출 0건 · Base64/URL/Hex 검사 활성")
+            cBox.append(
+                el("strong", "", "세션별 동적 카나리 감시 중 (최근 15분 경보 0건)"),
+                el("div", "canary-meta", "형식: AEGIS_AI_CANARY_<16HEX> · 유출 시 즉시 403 Fail-Closed"),
+                el("div", "canary-meta", "TLS 1.3 Gateway → SIEM Relay → /api/console/ai-canary 연동")
             );
         }
-        canaryBanner.append(canaryLeft, el("span", `tactical-pill${canaryTriggered ? " is-crimson" : ""}`, canaryTriggered ? "BLOCKED 403" : "RAW LEAK 0"));
-        trapCard.append(trapHead, trapList, canaryBanner);
+        cardB.append(headB, matrix, cBox, el("div", "proof-footer", "실측 증적 EV-AI-CANARY-LIVE · Base64 우회 403 차단 · 원문 누출 0"));
 
-        hero.append(topoCard, trapCard);
+        // CARD 3: 4VM Passive Radar & HITL Dual-Control Two-Key Lock
+        const cardC = el("article", "tactical-card");
+        const headC = el("div", "tactical-head");
+        const titleC = el("div");
+        titleC.append(el("span", "tactical-eyebrow", "INFRASTRUCTURE & GOVERNANCE"), el("h3", "", "4VM 패시브 망 & HITL 2인 승인"));
+        headC.append(titleC, el("span", "tactical-pill", "PASSIVE · HITL"));
 
-        // Bottom Strip: HITL Dual-Control Two-Key Posture
-        const twoKey = el("div", "twokey-strip");
-        const tkLeft = el("div");
-        tkLeft.append(
-            el("span", "tactical-eyebrow", "HITL DUAL-CONTROL TWO-KEY LOCK"),
-            el("div", "canary-meta", "자동 방화벽 차단 OFF · 2인 분리 승인(Requester ≠ Reviewer) + 1회성 Nonce + Replay 409 차단")
-        );
-        const tkKeys = el("div", "twokey-keys");
-        tkKeys.append(
-            el("span", "twokey-badge is-locked", "KEY A · Requester"),
-            el("span", "twokey-badge is-locked", "KEY B · Reviewer"),
-            el("span", "twokey-badge is-shield", "NONCE 1-TIME · HMAC"),
-            el("span", "twokey-badge is-shield", "MODE: DRY_RUN / HITL")
-        );
-        twoKey.append(tkLeft, tkKeys);
+        const nodes = el("div", "topo-mini-flow");
+        [
+            ["ATTACKER", "10.77.20.20", decepActive],
+            ["VICTIM (미끼)", "10.77.30.20", decepActive],
+            ["SENSOR (무IP)", "Suricata 8.0.6", has142],
+            ["WAZUH SIEM", "4.14.7 Active", has142],
+        ].forEach(([name, ip, isAlert]) => {
+            const nd = el("div", `topo-mini-node${isAlert ? " is-alert" : ""}`);
+            nd.append(el("strong", "", name), el("span", "", ip));
+            nodes.append(nd);
+        });
 
-        host.replaceChildren(hero, twoKey);
+        const tk = el("div", "twokey-grid");
+        [
+            ["is-locked", "KEY A ≠ KEY B"],
+            ["is-locked", "1-TIME NONCE"],
+            ["is-shield", "HMAC 서명"],
+            ["is-shield", "REPLAY 409 차단"],
+            ["is-shield", "AUTO-BLOCK OFF"],
+        ].forEach(([cls, text]) => tk.append(el("span", `twokey-badge ${cls}`, text)));
+
+        cardC.append(headC, nodes, tk, el("div", "proof-footer", "실측 증적 EV-E2E-002~006 · PII/RAG ACL/HITL/AI장애 무중단 검증"));
+
+        grid.append(cardA, cardB, cardC);
+        host.replaceChildren(banner, grid);
     }
 
     async function refreshTacticalStrip() {
