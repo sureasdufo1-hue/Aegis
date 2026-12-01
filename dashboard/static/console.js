@@ -23,14 +23,14 @@
     const REVIEWED_QUESTION_CANDIDATE = "98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd";
     const CURRENT_LINK_BASIS = "EXACT_CURRENT_SOURCE_TO_REVERIFIED_RETAINED_CASE";
     const PAGES = {
-        overview: ["통합 관제 대시보드", "관측 범위와 경보 분포를 살펴보고 사건·자산·AI 조사로 이어갑니다."],
-        alerts: ["경보·사건", "선택한 관측 범위의 경보와 조사 사례를 확인합니다."],
-        investigation: ["조사 작업대", "사건의 시각·규칙·패킷 근거를 한곳에서 살펴봅니다."],
-        assets: ["자산 조사", "선택한 대상의 기록과 근거를 한 파일에서 살펴봅니다."],
-        intelligence: ["인텔리전스", "자산과 탐지 행동을 따라 보존 사건의 관계를 살펴봅니다."],
-        evidence: ["실증 기록", "수집 당시의 사실과 확인 범위가 연결된 자료입니다."],
-        work: ["조사 업무", "명시적으로 등록한 조사 업무와 변경 이력, 우선순위 근거를 확인합니다."],
-        collection: ["수집 로그", "Manager의 운영 로그와 수신 경보 메타데이터를 출처·시각별로 살펴봅니다."],
+        overview: ["통합 관제 대시보드", "가짜 미끼 탐지, AI 정보 유출 차단, 실시간 보안 로그를 한눈에 확인합니다."],
+        alerts: ["경보 · 사건", "지금까지 탐지된 보안 경보와 조사 사례를 한곳에서 살펴봅니다."],
+        investigation: ["조사 작업대", "선택한 사건의 발생 시각, 탐지 규칙, 패킷 근거를 자세히 분석합니다."],
+        assets: ["자산 · 통합 결과", "관리 중인 서버별 보안 상태와 연결된 원본 근거를 확인합니다."],
+        intelligence: ["인텔리전스", "같은 서버나 비슷한 공격 패턴을 가진 사건들을 서로 연결해 살펴봅니다."],
+        evidence: ["실증 기록", "보안 테스트와 관제 시점에 확보해 둔 원본 증적 보관함입니다."],
+        work: ["조사 업무", "진행 중인 보안 조사, 교대 요약, AI 카나리 감시 기록을 관리합니다."],
+        collection: ["수집 로그", "Wazuh와 ELK에 들어온 실시간 보안 로그를 조건별로 바로 조회합니다."],
     };
     const state = {view: "overview", scope: "current", snapshot: null, detail: null,
         selectedCase: null, currentCaseHandoff: null, loading: false, caseLoading: false, error: null, caseError: null,

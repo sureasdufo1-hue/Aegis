@@ -61,9 +61,9 @@
             </button>
         </nav>
         <div class="sidebar-note">
-            <span class="small-label">표시 기준</span>
-            <p>출처와 관측 범위를 구분해 읽습니다.</p>
-            <span class="status-line" id="sidebar-current-status"><i class="status-dot is-neutral"></i>보존 자료 조회 준비</span>
+            <span class="small-label">관제 안내</span>
+            <p>실제 수집된 로그와 보관된 기록을 나누어 보여줍니다.</p>
+            <span class="status-line" id="sidebar-current-status"><i class="status-dot is-neutral"></i>실시간 로그 연결 준비</span>
         </div>
         <div class="sidebar-footer"><strong>Suricata &amp; Snort Lab</strong><span>VMware · 패시브 센서</span></div>
     </aside>
@@ -86,8 +86,8 @@
 
         <main id="main-content" class="main-content" tabindex="-1">
             <div class="page-heading">
-                <div><h1 id="page-title">통합 관제 대시보드</h1><p id="page-description">관측 범위와 경보 분포에서 사건·자산·조사 근거로 이어갑니다.</p></div>
-                <div class="page-meta"><span class="status-line" id="scope-status"><i class="status-dot is-neutral"></i><span>보존 실측 조회 중</span></span><span id="screen-fetched-at">아직 자료를 조회하지 않았습니다.</span></div>
+                <div><h1 id="page-title">통합 관제 대시보드</h1><p id="page-description">가짜 미끼 탐지, AI 정보 유출 차단, 실시간 보안 로그를 한눈에 확인합니다.</p></div>
+                <div class="page-meta"><span class="status-line" id="scope-status"><i class="status-dot is-neutral"></i><span>실시간 기록 확인 중</span></span><span id="screen-fetched-at">최신 보안 기록을 불러오고 있습니다.</span></div>
             </div>
             <div class="scope-notice is-historical" id="scope-notice" role="status"><span class="notice-symbol" aria-hidden="true">i</span><div><strong id="scope-notice-title">보존 실측 자료를 확인하고 있습니다.</strong><p id="scope-notice-description">현재 수집 상태와 구분해 보존된 관측 범위와 출처를 조회합니다.</p></div><button class="text-button" type="button" id="history-shortcut">실측 기록 보기 <span aria-hidden="true">→</span></button></div>
             <div class="error-banner" id="global-error" role="alert" hidden><strong>자료를 불러오지 못했습니다.</strong><p id="global-error-message"></p><button class="text-button" id="retry-button" type="button">다시 조회</button></div>
@@ -97,11 +97,11 @@
                 <section id="aegis-tactical-strip" class="aegis-tactical-strip" aria-label="사이버 기만 및 전술 관제 현황" aria-live="polite"></section>
                 <div id="operations-overview" aria-live="polite"></div>
                 <details class="operations-reference">
-                    <summary>사례·자산·AI 조사 자료 펼치기</summary>
+                    <summary>사례 · 자산 · AI 조사 자료 더 보기</summary>
                 <div id="canary-work-summary" aria-live="polite"></div>
                 <div id="personal-workbench" class="personal-workbench" aria-live="polite"></div>
                 <div id="investigation-work-summary" class="investigation-work-summary" aria-live="polite"></div>
-                <div class="collection-log-entry"><span>운영 로그·수신 경보 메타데이터 · 명시 조회 후 60초 표시</span><button class="text-button" type="button" data-view="collection">실제 수집 로그 보기 <span aria-hidden="true">→</span></button></div>
+                <div class="collection-log-entry"><span>Wazuh 운영 로그와 실시간 경보 원본을 바로 확인할 수 있습니다.</span><button class="text-button" type="button" data-view="collection">실제 수집 로그 바로 보기 <span aria-hidden="true">→</span></button></div>
                 </details>
                 <section id="current-correlation-root" class="current-correlation" aria-live="polite" aria-labelledby="current-correlation-title" hidden></section>
                 <details class="operations-disclosure">

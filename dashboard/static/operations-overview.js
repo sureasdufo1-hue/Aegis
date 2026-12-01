@@ -228,6 +228,76 @@
         return node;
     }
 
+    function navigateToLogs(viewName, { loadAction = null, focusId = null, searchRule = null } = {}) {
+        const navBtn = document.querySelector(`.nav-button[data-view="${viewName}"]`);
+        if (navBtn) navBtn.click();
+        setTimeout(() => {
+            if (searchRule) {
+                const input = document.getElementById("alert-search");
+                if (input) {
+                    input.value = String(searchRule);
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+            }
+            if (loadAction) {
+                const actionBtn = document.querySelector(`[data-action="${loadAction}"], #${loadAction}`);
+                if (actionBtn && !actionBtn.disabled) actionBtn.click();
+            }
+            if (focusId) {
+                const target = document.getElementById(focusId);
+                if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }, 120);
+    }
+
+    function linkButton(label, onClick) {
+        const btn = el("button", "card-link-btn", label);
+        btn.type = "button";
+        btn.addEventListener("click", onClick);
+        return btn;
+    }
+
+    function cardFooter(note, btnLabel, onClick) {
+        const row = el("div", "card-footer-row");
+        row.append(el("span", "canary-meta", note), linkButton(btnLabel, onClick));
+        return row;
+    }
+
+    function buildQuickLogCard(alertRows) {
+        const card = el("article", "tactical-card");
+        const head = el("div", "tactical-head");
+        const title = el("div");
+        title.append(el("span", "tactical-eyebrow", "실시간 로그 바로 보기"), el("h3", "", "방금 수집된 보안 기록 (클릭해 상세 로그로 이동)"));
+        head.append(title, linkButton("전체 수집 로그 보기 →", () => navigateToLogs("collection", { loadAction: "collection-logs-load" })));
+
+        const list = el("div", "quick-log-list");
+        const latest = [...alertRows].reverse().slice(0, 6);
+        if (!latest.length) {
+            list.append(el("div", "canary-meta", "수집된 보안 기록을 불러오는 중입니다. 잠시 후 자동으로 채워집니다."));
+        } else {
+            latest.forEach(r => {
+                const row = el("div", "quick-log-row");
+                const ms = Date.parse(r.timestamp_utc || r.timestamp_text || "");
+                const tStr = Number.isFinite(ms)
+                    ? `${String(new Date(ms + 9 * 3600 * 1000).getUTCHours()).padStart(2, "0")}:${String(new Date(ms + 9 * 3600 * 1000).getUTCMinutes()).padStart(2, "0")}:${String(new Date(ms + 9 * 3600 * 1000).getUTCSeconds()).padStart(2, "0")}`
+                    : "--:--:--";
+                const rid = String(r.rule_id || "-");
+                const lv = Number(r.rule_level ?? 0);
+                const ruleCls = lv >= 12 ? "quick-log-rule is-crit" : lv >= 8 ? "quick-log-rule is-high" : "quick-log-rule";
+                row.append(
+                    el("span", "quick-log-time", tStr),
+                    el("span", "quick-log-agent", r.agent_name || "soc-manager"),
+                    el("span", "quick-log-msg", friendlyRuleName(rid, r.message)),
+                    el("span", ruleCls, `규칙 ${rid}`),
+                    linkButton("상세 보기 →", () => navigateToLogs("collection", { loadAction: "collection-logs-load" }))
+                );
+                list.append(row);
+            });
+        }
+        card.append(head, list);
+        return card;
+    }
+
     function friendlyRuleName(ruleId, rawMsg) {
         const map = {
             "100140": "가짜 미끼 페이지 접근",
@@ -417,11 +487,14 @@
             list.append(el("div", "canary-meta", "수집된 보안 이벤트가 아직 없습니다."));
         } else {
             top.forEach(item => {
-                const wrap = el("div", "rank-item");
+                const wrap = el("button", "rank-item-btn");
+                wrap.type = "button";
+                wrap.title = "클릭하면 이 규칙의 상세 로그로 이동합니다";
+                wrap.addEventListener("click", () => navigateToLogs("collection", { loadAction: "collection-logs-load" }));
                 const rHead = el("div", "rank-head");
                 rHead.append(
                     el("span", "rank-label", friendlyRuleName(item.id, item.msg)),
-                    el("span", "rank-count", `${item.count}건`)
+                    el("span", "rank-count", `${item.count}건 →`)
                 );
                 const track = el("div", "rank-track");
                 const fillCls = item.level >= 12 ? "rank-fill is-crit" : item.level >= 8 ? "rank-fill is-high" : item.level <= 3 ? "rank-fill is-info" : "rank-fill";
@@ -515,7 +588,7 @@
             row.append(el("span", "trap-uri", d.uri), el("span", "trap-state", state));
             trapList.append(row);
         });
-        cardA.append(headA, funnel, trapList, el("div", "proof-footer", "정상 사용자는 절대 들어오지 않는 가짜 경로라 오탐 없이 침입자를 바로 가려냅니다."));
+        cardA.append(headA, funnel, trapList, cardFooter("오탐 없이 침입자를 먼저 가려냅니다.", "미끼 탐지 로그 보기 →", () => navigateToLogs("collection", { loadAction: "collection-logs-load" })));
 
         const cardB = el("article", `tactical-card ${canaryTriggered ? "is-alert" : "is-indigo"}`);
         const headB = el("div", "tactical-head");
@@ -542,7 +615,7 @@
                 el("div", "canary-meta", "Base64나 URL로 숨겨서 빼내려는 시도도 출력 직전에 자동으로 막아냅니다.")
             );
         }
-        cardB.append(headB, matrix, cBox, el("div", "proof-footer", "프롬프트 공격으로 AI가 내부 설정을 털어놓으려 할 때 밖으로 나가기 전에 차단합니다."));
+        cardB.append(headB, matrix, cBox, cardFooter("내부 설정 유출을 출력 직전에 막아냅니다.", "카나리 기록 보기 →", () => navigateToLogs("work", { loadAction: "canary-load", focusId: "canary-title" })));
 
         const cardC = el("article", "tactical-card");
         const headC = el("div", "tactical-head");
@@ -567,7 +640,7 @@
             ["is-shield", "내부 관리망 차단 제외"],
             ["is-shield", "중복 승인 자동 거절"],
         ].forEach(([cls, text]) => tk.append(el("span", `twokey-badge ${cls}`, text)));
-        cardC.append(headC, nodes, tk, el("div", "proof-footer", "확실한 미끼 침입만 일정 시간 자동 차단하고, 일반 경보는 담당자 확인 후 안전하게 조치합니다."));
+        cardC.append(headC, nodes, tk, cardFooter("미끼 침입은 자동 차단, 일반 경보는 2인 승인", "경보 · 사건 보기 →", () => navigateToLogs("alerts")));
 
         grid.append(cardA, cardB, cardC);
 
@@ -579,7 +652,8 @@
             buildTopRulesCard(alertRows, watchlistData)
         );
 
-        host.replaceChildren(banner, grid, vizGrid);
+        // Row 3: 실시간 최근 보안 로그 바로 보기
+        host.replaceChildren(banner, grid, vizGrid, buildQuickLogCard(alertRows));
     }
 
     let lastCollectionData = null;

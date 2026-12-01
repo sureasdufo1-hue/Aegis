@@ -480,3 +480,66 @@ html:not([data-theme="midnight"]) .operations-disclosure > summary { color: #1e2
 @media (max-width: 560px) {
     .donut-wrap { grid-template-columns: 1fr; }
 }
+
+
+/* Direct Log Linkage Buttons & Quick Live Log Feed */
+.card-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--sky-border);
+}
+.card-link-btn {
+    border: 0;
+    background: var(--accent-light);
+    color: var(--sky-cyan);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+.card-link-btn:hover { background: var(--sky-cyan); color: #ffffff; transform: translateX(2px); }
+
+.rank-item-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 4px 6px;
+    border-radius: 8px;
+    text-align: left;
+    display: grid;
+    gap: 4px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.rank-item-btn:hover { background: var(--accent-light); }
+
+.quick-log-list { display: grid; gap: 6px; }
+.quick-log-row {
+    display: grid;
+    grid-template-columns: 74px 116px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--sky-border);
+    background: var(--sky-subcard);
+    font-size: 12px;
+}
+.quick-log-time { font: 600 11px var(--mono); color: var(--sky-muted); }
+.quick-log-agent { font: 600 11px var(--mono); color: var(--sky-cyan); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-log-msg { color: var(--sky-text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.quick-log-rule { font: 700 10.5px var(--mono); padding: 2px 7px; border-radius: 999px; background: var(--sky-card); border: 1px solid var(--sky-border); color: var(--sky-muted); }
+.quick-log-rule.is-crit { color: var(--sky-crimson); border-color: rgba(225, 29, 72, 0.4); background: var(--red-light); }
+.quick-log-rule.is-high { color: var(--sky-amber); border-color: rgba(217, 119, 6, 0.4); background: var(--amber-light); }
+
+@media (max-width: 820px) {
+    .quick-log-row { grid-template-columns: 1fr auto; }
+    .quick-log-agent { display: none; }
+}
