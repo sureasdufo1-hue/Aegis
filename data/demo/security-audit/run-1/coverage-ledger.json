@@ -1,0 +1,532 @@
+[
+  {
+    "coverage_id": "analyzer%2Fai%2Fgateway%2Fapi.py%23Gateway-HTTP-TLS-API::analyzer%2Fai%2Fgateway%2Fauth.py%23verify_bearer_token::analyzer%2Fai%2Fgateway::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "analyzer/ai/gateway/api.py#Gateway-HTTP-TLS-API",
+      "boundary": "analyzer/ai/gateway/auth.py#verify_bearer_token",
+      "subsystem": "analyzer/ai/gateway",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "analyzer/ai/gateway/api.py#Gateway-HTTP-TLS-API",
+    "boundary": "analyzer/ai/gateway/auth.py#verify_bearer_token",
+    "subsystem": "analyzer/ai/gateway",
+    "attack_class": "ATTACK-CLASSES.md#Access control",
+    "starting_paths": [
+      "analyzer/ai/gateway/api.py",
+      "analyzer/ai/gateway/auth.py",
+      "analyzer/ai/gateway/rag.py",
+      "analyzer/ai/gateway/restoration.py",
+      "analyzer/ai/approvals/authenticated.py"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "Pure Python gateway."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "analyzer/ai/gateway/api.py",
+      "analyzer/ai/gateway/auth.py",
+      "analyzer/ai/gateway/rag.py",
+      "analyzer/ai/gateway/restoration.py"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "analyzer/ai/gateway/api.py",
+          "analyzer/ai/gateway/auth.py",
+          "analyzer/ai/gateway/rag.py",
+          "analyzer/ai/gateway/restoration.py"
+        ],
+        "invariant": "HS256 JWT verification, pre-read tenant/role RAG ACL, TrustedHostMiddleware, TLS requirement on HITL/restore, and one-time restoration binding",
+        "method": "source",
+        "result": "Verified fail-closed HS256 verification (hmac.compare_digest, strict 8-claim set, no clock skew), TrustedHostMiddleware + disabled OpenAPI, pre-read RAG ACL filtering before KnowledgeStore load, and HTTPS-only HITL/restoration routes.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": []
+  },
+  {
+    "coverage_id": "analyzer%2Fai%2Fgateway%2Fapi.py%23Prompt-DLP-Canary-Pipeline::analyzer%2Fai%2Fdeception_canary.py%23check_canary_leak::analyzer%2Fai%2Fllm-controls::ATTACK-CLASSES.md%23Business%20logic",
+    "canonical_refs": {
+      "surface": "analyzer/ai/gateway/api.py#Prompt-DLP-Canary-Pipeline",
+      "boundary": "analyzer/ai/deception_canary.py#check_canary_leak",
+      "subsystem": "analyzer/ai/llm-controls",
+      "attack_class": "ATTACK-CLASSES.md#Business logic"
+    },
+    "surface": "analyzer/ai/gateway/api.py#Prompt-DLP-Canary-Pipeline",
+    "boundary": "analyzer/ai/deception_canary.py#check_canary_leak",
+    "subsystem": "analyzer/ai/llm-controls",
+    "attack_class": "ATTACK-CLASSES.md#Business logic",
+    "starting_paths": [
+      "analyzer/ai/deception_canary.py",
+      "analyzer/ai/sensitive_inspection.py",
+      "analyzer/ai/gateway/api.py",
+      "analyzer/ai/gateway/backend.py",
+      "analyzer/ai/gateway/static/review.js"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+    "selected_companion_blocks": [
+      "AI-AND-LLM.md#Core discipline",
+      "AI-AND-LLM.md#Universal moves",
+      "AI-AND-LLM.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "Python LLM policy and canary inspection."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "analyzer/ai/deception_canary.py",
+      "analyzer/ai/dispatch_security.py",
+      "analyzer/ai/gateway/api.py",
+      "analyzer/ai/gateway/static/review.js",
+      "analyzer/ai/sensitive_inspection.py"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "analyzer/ai/deception_canary.py",
+          "analyzer/ai/dispatch_security.py",
+          "analyzer/ai/gateway/api.py",
+          "analyzer/ai/gateway/static/review.js",
+          "analyzer/ai/sensitive_inspection.py"
+        ],
+        "invariant": "Prompt injection/DLP fail-closed inspection, request-local canary leak detection across NFKC/JSON/URL/Base64/hex variants, and safe review UI DOM rendering",
+        "method": "source",
+        "result": "Verified bounded decoding envelope in _variants(), strict role restriction (user/assistant only) on ChatMessage, canary leak rejection returning 403 without raw output leakage, and zero innerHTML/eval sinks in review.js.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": []
+  },
+  {
+    "coverage_id": "analyzer%2Fdeception_containment.py%23Alert-to-NFT-Containment::analyzer%2Fdeception_containment.py%23DeceptionContainmentEngine::analyzer%2Fdeception::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "analyzer/deception_containment.py#Alert-to-NFT-Containment",
+      "boundary": "analyzer/deception_containment.py#DeceptionContainmentEngine",
+      "subsystem": "analyzer/deception",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "analyzer/deception_containment.py#Alert-to-NFT-Containment",
+    "boundary": "analyzer/deception_containment.py#DeceptionContainmentEngine",
+    "subsystem": "analyzer/deception",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "analyzer/deception_containment.py",
+      "analyzer/deception_pipeline.py",
+      "analyzer/ai/policy/protected_assets.py",
+      "analyzer/ai/actions/firewall_adapter.py",
+      "analyzer/ai/actions/executor.py"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [
+      "AI-AND-LLM.md#Core discipline",
+      "CLOUD-AND-DEPLOYMENT.md#Core discipline"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "CLIENT-SIDE.md#Core discipline",
+        "reason": "Backend containment and LLM worker only."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "analyzer/ai/actions/executor.py",
+      "analyzer/ai/actions/firewall_adapter.py",
+      "analyzer/ai/policy/protected_assets.py",
+      "analyzer/ai/policy/validator.py",
+      "analyzer/deception_containment.py",
+      "analyzer/deception_pipeline.py"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "analyzer/ai/actions/executor.py",
+          "analyzer/ai/actions/firewall_adapter.py",
+          "analyzer/ai/policy/protected_assets.py",
+          "analyzer/ai/policy/validator.py",
+          "analyzer/deception_containment.py",
+          "analyzer/deception_pipeline.py"
+        ],
+        "invariant": "Deception containment IP/TTL validation and P0 Protected Assets whitelist enforcement in PolicyValidator",
+        "method": "source",
+        "result": "deception_containment.py strictly rejects CIDR/IPv6 via ipaddress.IPv4Address, but PolicyValidator.validate_proposal -> is_protected_asset() fails to check PROTECTED_IPS for CIDR targets (/32, /24, /128) and non-canonical IPv6.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verifier_flash_1",
+        "reviewed_paths": [
+          "analyzer/ai/policy/protected_assets.py",
+          "analyzer/ai/policy/validator.py"
+        ],
+        "invariant": "Independent verification of policy/protected-assets-cidr-ipv6-bypass",
+        "method": "source",
+        "result": "Independently verified from source with no downstream preventing layer; retained as needs_validation pending OS-sandboxed local execution.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "policy/protected-assets-cidr-ipv6-bypass"
+    ],
+    "unresolved": [
+      "Windows host lacks OS-enforced sandbox controls for target-controlled pytest confirmation."
+    ]
+  },
+  {
+    "coverage_id": "dashboard%2Fapp.py%23HTTP-API-Surface::dashboard%2Fservice_boundary.py%23console_service_boundary::dashboard%2Fapi::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "dashboard/app.py#HTTP-API-Surface",
+      "boundary": "dashboard/service_boundary.py#console_service_boundary",
+      "subsystem": "dashboard/api",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "dashboard/app.py#HTTP-API-Surface",
+    "boundary": "dashboard/service_boundary.py#console_service_boundary",
+    "subsystem": "dashboard/api",
+    "attack_class": "ATTACK-CLASSES.md#Access control",
+    "starting_paths": [
+      "dashboard/app.py",
+      "dashboard/service_boundary.py",
+      "dashboard/quarantine_manager.py",
+      "dashboard/attack_simulator.py"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "Pure Python FastAPI surface; no native unsafe memory parsing."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "dashboard/app.py",
+      "dashboard/investigation_work_api.py",
+      "dashboard/service_boundary.py",
+      "dashboard/websocket_manager.py",
+      "scripts/run_soc_console.py"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "dashboard/app.py",
+          "dashboard/investigation_work_api.py",
+          "dashboard/service_boundary.py",
+          "dashboard/websocket_manager.py",
+          "scripts/run_soc_console.py"
+        ],
+        "invariant": "SafeWriteBoundary HTTP write blocking, Host/Origin DNS-rebinding defense, and WebSocket Origin/channel enforcement",
+        "method": "source",
+        "result": "SafeWriteBoundary cleanly blocks legacy POST/PUT/DELETE, but dashboard/app.py omits TrustedHostMiddleware, leaves /docs enabled, skips _local_collection_read_guard on core GET endpoints, and exposes unauthenticated WebSocket endpoints (/ws/stream, /ws/{channel}) without Origin validation or channel pruning.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verifier_flash_1",
+        "reviewed_paths": [
+          "dashboard/app.py",
+          "dashboard/investigation_work_api.py",
+          "dashboard/service_boundary.py",
+          "dashboard/websocket_manager.py"
+        ],
+        "invariant": "Independent verification of dashboard/websocket-cswsh-unbounded-channels and dashboard/missing-trusted-host-and-read-guard",
+        "method": "source",
+        "result": "Both candidates independently verified from source; retained as needs_validation pending OS-sandboxed execution and deployment-mode observation.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "dashboard/missing-trusted-host-and-read-guard",
+      "dashboard/websocket-cswsh-unbounded-channels"
+    ],
+    "unresolved": [
+      "Windows host lacks OS-enforced sandbox controls for target-controlled HTTP/WebSocket execution."
+    ]
+  },
+  {
+    "coverage_id": "dashboard%2Fapp.py%23PCAP-and-File-Routes::dashboard%2Fpcap_carver.py%23path_confinement::dashboard%2Ffiles::ATTACK-CLASSES.md%23Resource%20and%20file%20handling",
+    "canonical_refs": {
+      "surface": "dashboard/app.py#PCAP-and-File-Routes",
+      "boundary": "dashboard/pcap_carver.py#path_confinement",
+      "subsystem": "dashboard/files",
+      "attack_class": "ATTACK-CLASSES.md#Resource and file handling"
+    },
+    "surface": "dashboard/app.py#PCAP-and-File-Routes",
+    "boundary": "dashboard/pcap_carver.py#path_confinement",
+    "subsystem": "dashboard/files",
+    "attack_class": "ATTACK-CLASSES.md#Resource and file handling",
+    "starting_paths": [
+      "dashboard/app.py",
+      "dashboard/pcap_carver.py",
+      "dashboard/rules_manager.py",
+      "dashboard/bootstrap.py"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Resource and file handling",
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "Python path/file handling only."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "dashboard/app.py",
+      "dashboard/bootstrap.py",
+      "dashboard/pcap_carver.py",
+      "dashboard/rules_manager.py"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "dashboard/app.py",
+          "dashboard/bootstrap.py",
+          "dashboard/pcap_carver.py",
+          "dashboard/rules_manager.py"
+        ],
+        "invariant": "PCAP filename path traversal confinement, manifest SHA-256 verification, static file allowlist, and SHA-256-pinned local source_adapter loading",
+        "method": "source",
+        "result": "Verified strict basename/control-char/extension validation and is_relative_to() in PcapCarverEngine, strict allowlist in ConsoleStaticFiles, fixed rule-directory globbing in rules_manager.py, and operator-pinned SHA-256 check before exec() in bootstrap.py.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": []
+  },
+  {
+    "coverage_id": "dashboard%2Fapp.py%23Secrets-Config-and-Crypto::analyzer%2Fai%2Fgateway%2Fauth.py%23HS256-and-Secrets::repo%2Fsecrets-and-crypto::ATTACK-CLASSES.md%23Cryptography%20and%20secrets",
+    "canonical_refs": {
+      "surface": "dashboard/app.py#Secrets-Config-and-Crypto",
+      "boundary": "analyzer/ai/gateway/auth.py#HS256-and-Secrets",
+      "subsystem": "repo/secrets-and-crypto",
+      "attack_class": "ATTACK-CLASSES.md#Cryptography and secrets"
+    },
+    "surface": "dashboard/app.py#Secrets-Config-and-Crypto",
+    "boundary": "analyzer/ai/gateway/auth.py#HS256-and-Secrets",
+    "subsystem": "repo/secrets-and-crypto",
+    "attack_class": "ATTACK-CLASSES.md#Cryptography and secrets",
+    "starting_paths": [
+      "analyzer/ai/gateway/auth.py",
+      "analyzer/ai/approvals/authenticated.py",
+      "analyzer/ai/approvals/dual_control.py",
+      "dashboard/host_reader.py",
+      "scripts/generate_tls_certs.py",
+      "wazuh/docker/docker-compose.yml"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Cryptography and secrets",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "Python crypto and config inspection."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "analyzer/ai/approvals/dual_control.py",
+      "analyzer/ai/gateway/auth.py",
+      "dashboard/host_reader.py",
+      "scripts/generate_tls_certs.py",
+      "wazuh/docker/docker-compose.yml"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "analyzer/ai/approvals/dual_control.py",
+          "analyzer/ai/gateway/auth.py",
+          "dashboard/host_reader.py",
+          "scripts/generate_tls_certs.py",
+          "wazuh/docker/docker-compose.yml"
+        ],
+        "invariant": "No hardcoded production secrets, constant-time HMAC/JWT verification, pinned CA/leaf TLS hashes in host_reader.py",
+        "method": "source",
+        "result": "Verified externalized env vars in wazuh/docker/docker-compose.yml, SHA-256 pinned CA/leaf/credential files in host_reader.py, and constant-time HS256 verification in auth.py. Noted unencrypted dev key output in scripts/generate_tls_certs.py as hardening only.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": []
+  },
+  {
+    "coverage_id": "dashboard%2Ftemplates%23HTML-and-Report-Rendering::dashboard%2Fapp.py%23CONSOLE_CSP::dashboard%2Ffrontend::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "dashboard/templates#HTML-and-Report-Rendering",
+      "boundary": "dashboard/app.py#CONSOLE_CSP",
+      "subsystem": "dashboard/frontend",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "dashboard/templates#HTML-and-Report-Rendering",
+    "boundary": "dashboard/app.py#CONSOLE_CSP",
+    "subsystem": "dashboard/frontend",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "dashboard/app.py",
+      "dashboard/incident_report_generator.py",
+      "dashboard/static/threat_matrix.html",
+      "dashboard/static/console.js",
+      "dashboard/static/operations-overview.js"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [
+      "CLIENT-SIDE.md#Core discipline",
+      "CLIENT-SIDE.md#Universal moves",
+      "CLIENT-SIDE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "Standard browser HTML/JS, not native desktop/mobile webview."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "analyzer/investigation.py",
+      "dashboard/app.py",
+      "dashboard/hypothesis_engine.py",
+      "dashboard/incident_report_generator.py",
+      "dashboard/static/console.js",
+      "dashboard/static/operations-overview.js"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "analyzer/investigation.py",
+          "dashboard/app.py",
+          "dashboard/incident_report_generator.py",
+          "dashboard/static/console.js",
+          "dashboard/static/operations-overview.js"
+        ],
+        "invariant": "DOM XSS prevention, strict CSP on active console UI, and HTML escaping in printable reports",
+        "method": "source",
+        "result": "Active console JS has zero innerHTML/eval sinks, / sets strict CONSOLE_CSP, /threat-matrix returns 410 Gone, and observed HTML report uses html.escape(). Template HTML candidate sent to verifier.",
+        "artifact": null
+      },
+      {
+        "agent_id": "verifier_flash_1",
+        "reviewed_paths": [
+          "analyzer/investigation.py",
+          "dashboard/app.py",
+          "dashboard/hypothesis_engine.py",
+          "dashboard/incident_report_generator.py"
+        ],
+        "invariant": "Independent verification of dashboard/printable-html-report-unescaped-no-csp",
+        "method": "source",
+        "result": "Refuted: template HTML path unconditionally raises EvidenceUnavailable (HTTP 503) via hypothesis_engine.py:17-24; reachable observed path uses html.escape(). Unit closed as covered; missing CSP header on line 1117 kept as hardening note.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": []
+  },
+  {
+    "coverage_id": "scripts%2Frun_gateway_audit_relay.py%23Docker-and-Subprocess-Ops::dashboard%2Fcollection_logs.py%23docker_allowlist::ops%2Fsubprocess-and-deploy::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "scripts/run_gateway_audit_relay.py#Docker-and-Subprocess-Ops",
+      "boundary": "dashboard/collection_logs.py#docker_allowlist",
+      "subsystem": "ops/subprocess-and-deploy",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "scripts/run_gateway_audit_relay.py#Docker-and-Subprocess-Ops",
+    "boundary": "dashboard/collection_logs.py#docker_allowlist",
+    "subsystem": "ops/subprocess-and-deploy",
+    "attack_class": "ATTACK-CLASSES.md#Injection",
+    "starting_paths": [
+      "scripts/run_gateway_audit_relay.py",
+      "dashboard/collection_logs.py",
+      "dashboard/elk_runtime.py",
+      "wazuh/docker/docker-compose.yml"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [
+      "CLOUD-AND-DEPLOYMENT.md#Core discipline",
+      "CLOUD-AND-DEPLOYMENT.md#Universal moves"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "CLIENT-SIDE.md#Core discipline",
+        "reason": "CLI/daemon subprocess and Docker Compose configuration."
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "parent_hunter_1",
+    "reviewed_paths": [
+      "dashboard/collection_logs.py",
+      "dashboard/elk_runtime.py",
+      "scripts/run_gateway_audit_relay.py",
+      "wazuh/docker/docker-compose.yml"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "parent_hunter_1",
+        "reviewed_paths": [
+          "dashboard/collection_logs.py",
+          "dashboard/elk_runtime.py",
+          "scripts/run_gateway_audit_relay.py",
+          "wazuh/docker/docker-compose.yml"
+        ],
+        "invariant": "Subprocess shell=False, fixed Docker executable/container allowlists, and bounded stdout reads",
+        "method": "source",
+        "result": "Verified shell=False, strict 64-hex container ID + image/name inspect verification in run_gateway_audit_relay.py and elk_runtime.py, fixed container list in collection_logs.py, and bounded pipe reads.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": []
+  }
+]

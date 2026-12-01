@@ -1,0 +1,29 @@
+{
+  "run_id": "run-2",
+  "repo_name": "Suricata-Snort-SOC-Lab",
+  "source_ref": "255ef4ab0d5a7e0bc92c182034ebde88254f98eb",
+  "worktree_clean": true,
+  "profile": "standard",
+  "scope_paths": [
+    "."
+  ],
+  "prior_runs": [
+    "run-1"
+  ],
+  "execution_policy": "sandboxed-source-and-local-only",
+  "started_at": "2026-12-01T21:11:55+09:00",
+  "completed_at": "2026-12-01T21:12:15+09:00",
+  "run_status": "complete",
+  "summary": {
+    "seeded_units": 8,
+    "covered_units": 8,
+    "candidate_units": 0,
+    "confirmed_findings": 0,
+    "needs_validation_leads": 0,
+    "rejected_candidates": 4
+  },
+  "notes": [
+    "Re-validated all 3 prior run-1 needs_validation leads against commit 255ef4ab0d5a7e0bc92c182034ebde88254f98eb.",
+    "All 3 prior leads are now remediated in source and covered by regression tests in tests/test_security_audit_remediations.py (90 passed across 8 suites)."
+  ]
+}

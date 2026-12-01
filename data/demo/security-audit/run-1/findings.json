@@ -1,0 +1,216 @@
+[
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "dashboard/missing-trusted-host-and-read-guard",
+    "title": "SOC Console omits TrustedHostMiddleware, leaves OpenAPI enabled, and skips read-guard on core GET endpoints",
+    "description": "Unlike the AI Gateway (analyzer/ai/gateway/api.py:209-210), the SOC Console FastAPI application (dashboard/app.py:199-205) does not install TrustedHostMiddleware, leaves /docs, /redoc, and /openapi.json enabled, and permits all GET/HEAD/OPTIONS requests through SafeWriteBoundary without Host, Origin, or Sec-Fetch-Site validation on core read endpoints (/api/console/overview, /api/console/intelligence, /api/console/cases/{case_id}, /api/action-proposals, /api/v1/approval/dual/requests, /api/pcap/download/{filename}). A remote webpage using DNS rebinding against a local operator browser can read SOC alerts, retained cases, approval records, and PCAP captures.",
+    "claimed_root_cause": "Missing TrustedHostMiddleware in dashboard/app.py and inconsistent application of _local_collection_read_guard across GET endpoints allow arbitrary Host headers to read local SOC console endpoints.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "dashboard/app.py",
+        "line": 199,
+        "scope": "dashboard.app:app",
+        "description": "FastAPI app is instantiated without TrustedHostMiddleware and without disabling docs_url/redoc_url/openapi_url."
+      },
+      {
+        "kind": "propagation",
+        "file": "dashboard/service_boundary.py",
+        "line": 34,
+        "scope": "permits_request",
+        "description": "SafeWriteBoundary permits all GET, HEAD, and OPTIONS requests regardless of Host, Origin, or Sec-Fetch-Site headers."
+      },
+      {
+        "kind": "sink",
+        "file": "dashboard/app.py",
+        "line": 1732,
+        "scope": "console_overview",
+        "description": "GET /api/console/overview (along with /api/console/intelligence, /api/console/cases/{case_id}, /api/action-proposals, /api/v1/approval/dual/requests, and /api/pcap/download/{filename}) returns SOC data without invoking _local_collection_read_guard."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "dashboard/app.py",
+        "line": 205,
+        "description": "Only SafeWriteBoundary middleware is registered on app; TrustedHostMiddleware is absent (contrast with analyzer/ai/gateway/api.py:209-210)."
+      },
+      {
+        "file": "dashboard/investigation_work_api.py",
+        "line": 161,
+        "description": "_read_guard enforces loopback client IP, loopback Host, matching Origin, and Sec-Fetch-Site in {same-origin, none}, but is not called by core console or legacy GET handlers."
+      },
+      {
+        "file": "dashboard/app.py",
+        "line": 629,
+        "description": "GET /api/pcap/download/{filename} serves PCAP artifacts without _local_collection_read_guard."
+      },
+      {
+        "file": "dashboard/app.py",
+        "line": 1120,
+        "description": "GET /api/action-proposals and GET /api/v1/approval/dual/requests (line 1324) expose approval records without _local_collection_read_guard."
+      }
+    ],
+    "blockers": [
+      "Windows host lacks OS-enforced sandbox controls (isolated network namespace, read-only mounts, and POSIX O_NOFOLLOW/O_NONBLOCK artifact promotion) required for target-controlled HTTP execution.",
+      "Actual exposure depends on whether an external reverse proxy or browser DNS-rebinding protection is deployed in front of the loopback console."
+    ],
+    "validation_plan": {
+      "local": "Inside an isolated loopback test harness (pytest TestClient), send GET /api/console/overview and GET /openapi.json with Host: evil.example:8878 and verify whether HTTP 200 is returned instead of HTTP 400 Invalid Host header.",
+      "deployment": "Verify whether the operator host or browser runs any local reverse proxy or DNS-rebinding filter on 127.0.0.1:8878 and Docker port 8501."
+    }
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "dashboard/printable-html-report-unescaped-no-csp",
+    "title": "Unescaped HTML interpolation in IncidentInvestigationReport.to_html_printable via /api/incidents/{id}/report/html",
+    "description": "Initial hunt observed that IncidentInvestigationReport.to_html_printable() (dashboard/incident_report_generator.py:306-798) interpolates fields without html.escape() and dashboard/app.py:1117 returns HTMLResponse without CSP.",
+    "claimed_root_cause": "Missing HTML escaping in template report rendering and missing CSP header on /api/incidents/{incident_id}/report/html.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "dashboard/app.py",
+        "line": 1108,
+        "scope": "get_incident_report_printable_html",
+        "description": "GET /api/incidents/{incident_id}/report/print and /html invoke _select_incident_report."
+      },
+      {
+        "kind": "sink",
+        "file": "dashboard/incident_report_generator.py",
+        "line": 306,
+        "scope": "IncidentInvestigationReport.to_html_printable",
+        "description": "Template HTML renderer interpolates fields without html.escape()."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "dashboard/incident_report_generator.py",
+        "line": 817,
+        "description": "generate_report() unconditionally calls hypothesis_engine.evaluate_incident()."
+      },
+      {
+        "file": "dashboard/hypothesis_engine.py",
+        "line": 17,
+        "description": "HypothesisEngine.evaluate_incident() unconditionally raises EvidenceUnavailable, causing dashboard/app.py:1047-1048 to always return HTTP 503 for source=template."
+      },
+      {
+        "file": "analyzer/investigation.py",
+        "line": 219,
+        "description": "The only reachable HTML path (source=observed) safely escapes all content via html.escape(self.to_markdown())."
+      }
+    ],
+    "reason": "Refuted during independent Phase 3/5 verification: the unescaped source=template path is unreachable via HTTP because hypothesis_engine.evaluate_incident() unconditionally raises EvidenceUnavailable (HTTP 503), SafeWriteBoundary blocks legacy write endpoints that could populate quarantine/simulator state, and the reachable source=observed path uses html.escape(). Retained as a hardening note to add CSP/X-Content-Type-Options headers to line 1117 and escape or remove dead template HTML code."
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "dashboard/websocket-cswsh-unbounded-channels",
+    "title": "Unauthenticated WebSocket endpoints bypass SafeWriteBoundary, lack Origin validation (CSWSH), and retain arbitrary channel keys",
+    "description": "SafeWriteBoundary (dashboard/service_boundary.py:45) only inspects HTTP scopes and passes WebSocket scopes straight through. Both @app.websocket('/ws/stream') and @app.websocket('/ws/{channel}') (dashboard/app.py:2980-3005) unconditionally accept connections in ws_manager.connect() (dashboard/websocket_manager.py:21-26) without verifying Origin, Host, loopback client, or authentication. When FastAPI lifespan is enabled (e.g., containerized dashboard.app:app), background_telemetry_broadcaster (dashboard/app.py:170-185) pushes KPIs and system telemetry every 3 seconds to any cross-origin browser page connected to /ws/stream. Additionally, /ws/{channel} creates a persistent dictionary key in active_connections for any arbitrary channel name and disconnect() never prunes empty dynamic keys.",
+    "claimed_root_cause": "Missing Origin/Host validation on WebSocket handshakes, HTTP-only scope filtering in SafeWriteBoundary, and unpruned dynamic channel dictionary allocation in ConnectionManager.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "dashboard/service_boundary.py",
+        "line": 45,
+        "scope": "SafeWriteBoundary.__call__",
+        "description": "Middleware only checks scope['type'] == 'http' and forwards WebSocket connections without restriction."
+      },
+      {
+        "kind": "propagation",
+        "file": "dashboard/app.py",
+        "line": 2980,
+        "scope": "websocket_stream_endpoint",
+        "description": "WebSocket handlers for /ws/stream (line 2980) and /ws/{channel} (line 2994) delegate directly to ws_manager.connect() without Origin or channel allowlist checks."
+      },
+      {
+        "kind": "sink",
+        "file": "dashboard/websocket_manager.py",
+        "line": 22,
+        "scope": "ConnectionManager.connect",
+        "description": "Unconditionally calls await websocket.accept() and inserts arbitrary channel keys into self.active_connections that disconnect() (lines 28-31) never removes."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "dashboard/websocket_manager.py",
+        "line": 22,
+        "description": "await websocket.accept() executes with no Origin header validation and dynamically allocates self.active_connections[channel] = set() for arbitrary channel strings."
+      },
+      {
+        "file": "dashboard/app.py",
+        "line": 170,
+        "description": "background_telemetry_broadcaster periodically broadcasts dashboard KPIs and system_telemetry to all /ws/stream clients when FastAPI lifespan is enabled."
+      },
+      {
+        "file": "scripts/run_soc_console.py",
+        "line": 38,
+        "description": "Host launcher passes lifespan='off' (suppressing background_telemetry_broadcaster), whereas Dockerfile/docker-compose.yml runs dashboard.app:app with default lifespan enabled."
+      }
+    ],
+    "blockers": [
+      "Windows host lacks OS-enforced sandbox controls required to run target-controlled WebSocket handshake and memory-retention tests.",
+      "Telemetry broadcast impact depends on deployment mode (host launcher uses lifespan='off', whereas containerized dashboard.app:app runs with lifespan enabled)."
+    ],
+    "validation_plan": {
+      "local": "Inside an isolated pytest TestClient session against dashboard.app:app, open WebSocket connections to /ws/stream and /ws/arbitrary-channel with Origin: https://evil.example and verify whether websocket.accept() succeeds and whether empty dynamic keys remain in ws_manager.active_connections after disconnect.",
+      "deployment": "Confirm whether the containerized dashboard profile (port 8501) is active or exposed beyond loopback and whether any active UI component still requires /ws/stream or /ws/{channel}."
+    }
+  },
+  {
+    "verdict": "needs_validation",
+    "fingerprint": "policy/protected-assets-cidr-ipv6-bypass",
+    "title": "Protected asset whitelist bypassed via CIDR notation (/32, /24, /128) and non-canonical IPv6 in is_protected_asset()",
+    "description": "PolicyValidator.validate_proposal() (analyzer/ai/policy/validator.py:40-67) accepts IPv4/IPv6 CIDR targets and relies on is_protected_asset() (analyzer/ai/policy/protected_assets.py:31-58) to enforce the P0 safety invariant preventing blocking or isolation of critical infrastructure. However, is_protected_asset() only performs exact string lookup against PROTECTED_IPS (line 39) and, in the CIDR branch (lines 44-48), only checks overlap against PROTECTED_NETWORKS (10.77.10.0/24, 127.0.0.0/8, 172.24.0.0/16) without checking whether the CIDR contains any IP in PROTECTED_IPS (10.77.20.1, 10.77.30.1, 192.168.111.1, 192.168.111.140, 8.8.8.8, 1.1.1.1, ::1). Similarly, non-canonical IPv6 forms of loopback (e.g., 0::1) miss string lookup and IPv4-only network checks. Consequently, PolicyValidator returns PolicyVerdict.ALLOWED for proposals targeting protected gateways, DNS resolvers, IPv6 loopback, or the entire 10.77.30.0/24 victim subnet.",
+    "claimed_root_cause": "is_protected_asset() compares raw strings against PROTECTED_IPS and omits PROTECTED_IPS membership checks in the CIDR overlap branch and canonical IPv6 comparison in the single-IP branch.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "analyzer/ai/policy/validator.py",
+        "line": 23,
+        "scope": "PolicyValidator.validate_proposal",
+        "description": "Accepts a ProposedAction with BLOCK_IP, ISOLATE_HOST, or RATE_LIMIT and validates CIDR syntax via ipaddress.ip_network(target, strict=False) at lines 40-44."
+      },
+      {
+        "kind": "propagation",
+        "file": "analyzer/ai/policy/validator.py",
+        "line": 57,
+        "scope": "PolicyValidator.validate_proposal",
+        "description": "Delegates P0 protected-asset enforcement to is_protected_asset(target)."
+      },
+      {
+        "kind": "sink",
+        "file": "analyzer/ai/policy/protected_assets.py",
+        "line": 44,
+        "scope": "is_protected_asset",
+        "description": "CIDR targets such as 10.77.30.1/32, 10.77.30.0/24, 8.8.8.8/32, or ::1/128 miss exact string lookup (line 39), do not overlap PROTECTED_NETWORKS (lines 46-48), and return (False, None), causing PolicyValidator to return PolicyVerdict.ALLOWED (validator.py:81-87)."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "analyzer/ai/policy/protected_assets.py",
+        "line": 4,
+        "description": "PROTECTED_IPS lists critical gateways and resolvers (10.77.20.1, 10.77.30.1, 192.168.111.1, 192.168.111.140, 8.8.8.8, 1.1.1.1, ::1) that are outside PROTECTED_NETWORKS (lines 24-28)."
+      },
+      {
+        "file": "analyzer/ai/policy/protected_assets.py",
+        "line": 39,
+        "description": "Exact string match against PROTECTED_IPS fails for /32 or /128 CIDR suffixes and non-canonical IPv6 strings like 0::1."
+      },
+      {
+        "file": "analyzer/ai/policy/protected_assets.py",
+        "line": 44,
+        "description": "CIDR branch only checks target_net.overlaps(p_net) against IPv4 PROTECTED_NETWORKS and never checks whether any PROTECTED_IPS host resides inside target_net."
+      },
+      {
+        "file": "analyzer/ai/policy/validator.py",
+        "line": 56,
+        "description": "PolicyValidator returns PolicyVerdict.ALLOWED (is_valid=True) whenever is_protected_asset(target) returns (False, None); no downstream check in ActionExecutor or approval services blocks these targets."
+      }
+    ],
+    "blockers": [
+      "Windows host lacks OS-enforced sandbox controls (empty allowlisted env, read-only mounts, resource limits, POSIX no-follow artifact promotion) required by security-audit to execute target-controlled unit tests as confirmation evidence."
+    ],
+    "validation_plan": {
+      "local": "Run an offline pytest check calling PolicyValidator.validate_proposal() with BLOCK_IP targets '10.77.30.1/32', '10.77.30.0/24', '8.8.8.8/32', '::1/128', and '0::1' and observe whether verdict == PolicyVerdict.ALLOWED instead of DENIED_PROTECTED_ASSET."
+    }
+  }
+]

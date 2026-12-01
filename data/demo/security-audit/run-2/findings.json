@@ -1,0 +1,134 @@
+[
+  {
+    "verdict": "rejected",
+    "fingerprint": "dashboard/missing-trusted-host-and-read-guard",
+    "title": "SOC Console omits TrustedHostMiddleware, leaves OpenAPI enabled, and skips read-guard on core GET endpoints",
+    "description": "Prior run-1 lead: dashboard/app.py lacked TrustedHostMiddleware and exposed /docs and /openapi.json.",
+    "claimed_root_cause": "Missing TrustedHostMiddleware in dashboard/app.py allowed arbitrary Host headers (DNS rebinding) on unguarded GET routes.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "dashboard/app.py",
+        "line": 200,
+        "scope": "dashboard.app:app",
+        "description": "FastAPI app now disables docs_url, redoc_url, openapi_url and registers TrustedHostMiddleware(allowed_hosts=['127.0.0.1', 'localhost', '[::1]', 'testserver'])."
+      },
+      {
+        "kind": "sink",
+        "file": "dashboard/app.py",
+        "line": 212,
+        "scope": "TrustedHostMiddleware",
+        "description": "Untrusted Host headers (e.g. evil.example:8878) are rejected with HTTP 400 before reaching any route handler."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "dashboard/app.py",
+        "line": 200,
+        "description": "docs_url=None, redoc_url=None, openapi_url=None and TrustedHostMiddleware added in commit 255ef4a."
+      },
+      {
+        "file": "tests/test_security_audit_remediations.py",
+        "line": 53,
+        "description": "Regression test confirms Host: evil.example:8878 returns 400 and /openapi.json, /docs, /redoc return 404."
+      }
+    ],
+    "reason": "Remediated in commit 255ef4a: TrustedHostMiddleware blocks arbitrary Host headers across all routes and OpenAPI endpoints are disabled."
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "dashboard/printable-html-report-unescaped-no-csp",
+    "title": "Unescaped HTML interpolation in IncidentInvestigationReport.to_html_printable via /api/incidents/{id}/report/html",
+    "description": "Prior run-1 rejected candidate; source='template' remains unreachable (HTTP 503) and strict CSP/X-Frame-Options/nosniff headers were added to line 1125 in commit 255ef4a.",
+    "claimed_root_cause": "Missing HTML escaping in template report rendering and missing CSP header.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "dashboard/app.py",
+        "line": 1116,
+        "scope": "get_incident_report_printable_html",
+        "description": "Returns HTMLResponse with strict CSP, X-Content-Type-Options: nosniff, and X-Frame-Options: DENY."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "dashboard/app.py",
+        "line": 1125,
+        "description": "Strict CSP and framing headers added in commit 255ef4a; source='observed' continues to use html.escape()."
+      }
+    ],
+    "reason": "Previously refuted in run-1 and further hardened in commit 255ef4a with strict CSP and X-Frame-Options headers."
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "dashboard/websocket-cswsh-unbounded-channels",
+    "title": "Unauthenticated WebSocket endpoints bypass SafeWriteBoundary, lack Origin validation (CSWSH), and retain arbitrary channel keys",
+    "description": "Prior run-1 lead: /ws/stream and /ws/{channel} accepted cross-origin handshakes and allocated unpruned arbitrary channel keys.",
+    "claimed_root_cause": "Missing Origin/Host validation and dynamic channel allocation in ConnectionManager.connect().",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "dashboard/websocket_manager.py",
+        "line": 14,
+        "scope": "_is_allowed_ws_handshake",
+        "description": "Enforces ALLOWED_CHANNELS allowlist, loopback Host allowlist, and exact same-origin Origin validation before websocket.accept()."
+      },
+      {
+        "kind": "sink",
+        "file": "dashboard/websocket_manager.py",
+        "line": 39,
+        "scope": "ConnectionManager.connect",
+        "description": "Rejects unauthorized handshakes with code 1008 before accept() and never creates dynamic dictionary keys."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "dashboard/websocket_manager.py",
+        "line": 14,
+        "description": "_is_allowed_ws_handshake() added in commit 255ef4a."
+      },
+      {
+        "file": "tests/test_security_audit_remediations.py",
+        "line": 71,
+        "description": "Regression test verifies cross-origin Origin and arbitrary channel names are rejected before accept."
+      }
+    ],
+    "reason": "Remediated in commit 255ef4a: Origin, Host, and fixed channel allowlist are enforced prior to websocket.accept()."
+  },
+  {
+    "verdict": "rejected",
+    "fingerprint": "policy/protected-assets-cidr-ipv6-bypass",
+    "title": "Protected asset whitelist bypassed via CIDR notation (/32, /24, /128) and non-canonical IPv6 in is_protected_asset()",
+    "description": "Prior run-1 lead: CIDR targets and non-canonical IPv6 loopback bypassed PROTECTED_IPS checks.",
+    "claimed_root_cause": "Exact string comparison against PROTECTED_IPS missed CIDR containment and canonical IPv6 equality.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "analyzer/ai/policy/validator.py",
+        "line": 57,
+        "scope": "PolicyValidator.validate_proposal",
+        "description": "Delegates to updated is_protected_asset()."
+      },
+      {
+        "kind": "sink",
+        "file": "analyzer/ai/policy/protected_assets.py",
+        "line": 44,
+        "scope": "is_protected_asset",
+        "description": "Pre-parsed _PROTECTED_IP_OBJECTS and ::1/128 network now catch CIDR containment (/32, /24, /128) and non-canonical IPv6 forms (0::1)."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "analyzer/ai/policy/protected_assets.py",
+        "line": 28,
+        "description": "::1/128 and _PROTECTED_IP_OBJECTS canonical checks added in commit 255ef4a."
+      },
+      {
+        "file": "tests/test_security_audit_remediations.py",
+        "line": 15,
+        "description": "11 parameterized regression tests verify CIDR and non-canonical IPv6 targets return DENIED_PROTECTED_ASSET."
+      }
+    ],
+    "reason": "Remediated in commit 255ef4a: canonical ipaddress comparison and CIDR host-containment checks now block all protected IPs and networks."
+  }
+]

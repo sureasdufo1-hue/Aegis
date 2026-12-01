@@ -21,7 +21,13 @@ class SecurityAuditUnavailable(ValueError):
 
 
 def default_audit_root() -> Path:
-    return Path.home() / "security-audit-skill" / "Suricata-Snort-SOC-Lab"
+    external = Path.home() / "security-audit-skill" / "Suricata-Snort-SOC-Lab"
+    if external.exists() and not external.is_symlink() and external.is_dir():
+        return external
+    bundled_demo = Path(__file__).resolve().parents[1] / "data" / "demo" / "security-audit"
+    if bundled_demo.exists() and not bundled_demo.is_symlink() and bundled_demo.is_dir():
+        return bundled_demo
+    return external
 
 
 def _read_bounded_json(path: Path) -> Any:
