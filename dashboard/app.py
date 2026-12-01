@@ -1456,6 +1456,28 @@ def api_deception_watchlist(request: Request):
     )
 
 
+@app.get("/api/console/deception-briefings")
+def api_deception_briefings(request: Request):
+    _local_collection_read_guard(request)
+    path = Path(__file__).resolve().parents[1] / "runtime" / "deception_briefings.json"
+    briefings = []
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            briefings = data.get("briefings", []) if isinstance(data, dict) else []
+        except (ValueError, OSError):
+            briefings = []
+    return JSONResponse(
+        {
+            "schema_version": 1,
+            "scope": "AEGIS_SLOW_PATH_AI_BRIEFINGS",
+            "count": len(briefings),
+            "briefings": list(reversed(briefings[-10:])),
+        },
+        headers=CONSOLE_HEADERS,
+    )
+
+
 @app.get("/api/console/collection-logs")
 def console_collection_logs(request: Request):
     """Manual local collection view, separate from admitted security events."""

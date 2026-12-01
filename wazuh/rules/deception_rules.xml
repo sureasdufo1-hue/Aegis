@@ -25,4 +25,11 @@
     <description>SOC-DECEPTION: Repeated synthetic honey-token replay confirmed from $(src_ip)</description>
     <group>deception_chain_confirmed,</group>
   </rule>
+
+  <rule id="100143" level="13">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id" type="pcre2">^9031005$</field>
+    <description>SOC-DECEPTION: Non-web honey-port TCP 3000 intrusion probe detected from $(src_ip)</description>
+    <group>deception_honeyport,</group>
+  </rule>
 </group>

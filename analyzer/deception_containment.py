@@ -18,7 +18,7 @@ from typing import Callable
 
 from analyzer.ai.policy.protected_assets import is_protected_asset
 
-ALLOWED_AUTO_RULES = frozenset({"100141", "100142"})
+ALLOWED_AUTO_RULES = frozenset({"100141", "100142", "100143"})
 EXTRA_PROTECTED_HOSTS = frozenset({"10.77.30.20"})  # soc-victim must never be self-blocked
 MIN_TTL_SECONDS = 15
 MAX_TTL_SECONDS = 3600

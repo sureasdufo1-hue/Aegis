@@ -12,3 +12,5 @@ alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SNORT-DECEPTI
 alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SNORT-DECEPTION: Gingerbread Decoy Legacy Admin Console Accessed (/admin-console-old/)"; ip_proto:6; flow:established,to_server; http_uri; content:"/admin-console-old/",nocase; classtype:web-application-activity; sid:9131003; rev:1;)
 
 alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SNORT-DECEPTION: Synthetic Honey-Token Replay Detected in HTTP Request"; ip_proto:6; flow:established,to_server; content:"AEGIS_HONEY_TOK_",nocase; classtype:trojan-activity; sid:9131004; rev:1;)
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET 3000 (msg:"SNORT-DECEPTION: Non-Web Honey-Port TCP 3000 Probe Detected"; flags:S; classtype:attempted-recon; sid:9131005; rev:1;)

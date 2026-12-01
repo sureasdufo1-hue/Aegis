@@ -79,3 +79,34 @@ def test_ttl_bounds_enforced():
         build_nft_block_command("10.77.20.20", ttl_seconds=5)
     with pytest.raises(ValueError, match="TTL_OUT_OF_RANGE"):
         build_nft_block_command("10.77.20.20", ttl_seconds=99999)
+
+
+def test_dual_path_fast_containment_and_async_slow_briefing(tmp_path):
+    from analyzer.deception_pipeline import DualPathDeceptionPipeline
+
+    executed = []
+    pipeline = DualPathDeceptionPipeline(
+        tmp_path / "watchlist.json",
+        tmp_path / "briefings.json",
+        executor=lambda cmd: (executed.append(cmd) or 0, "ok"),
+        ai_summarizer=lambda prompt: None,  # exercises deterministic offline fallback
+    )
+    try:
+        entry, fast_ms = pipeline.handle_alert_fast_path(
+            src_ip="10.77.20.20",
+            rule_id="100143",
+            manager_alert_id="1796115000.1",
+            ttl_seconds=20,
+        )
+        assert entry is not None and entry.status == "BLOCKED"
+        assert fast_ms < 500  # deterministic ms fast-path, never waits on LLM
+        assert len(executed) == 1
+
+        pipeline.wait_slow_path(timeout=3.0)
+        briefings = pipeline.load_briefings()
+        assert len(briefings) == 1
+        assert briefings[0]["trigger_rule_id"] == "100143"
+        assert briefings[0]["mitre_technique"] == "T1046 / T1021.004"
+        assert briefings[0]["ai_mode"] == "DETERMINISTIC_FALLBACK"
+    finally:
+        pipeline.close()
