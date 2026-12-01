@@ -63,6 +63,9 @@ async def test_headers_and_environment_do_not_enable_retired_writes(monkeypatch)
     ("POST", "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/questions/extra"),
     ("POST", "/api/console/investigation-work/questions"),
     ("POST", "/api/console/investigation-work/timeline"),
+    ("POST", "/api/console/investigation-work/record-checks"),
+    ("POST", "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/record-checks/extra"),
+    ("PUT", "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/record-checks"),
     ("POST", "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/timeline/extra"),
     ("PUT", "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/timeline"),
     ("POST", "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/ai-briefing/review/extra"),
@@ -86,6 +89,7 @@ async def test_exact_readonly_post_routes_still_reach_their_handlers(path):
     "/api/console/investigation-work", "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005",
     "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/questions",
     "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/timeline",
+    "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/record-checks",
     "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/ai-briefing",
     "/api/console/investigation-work/cf22b265-d06c-4a0c-b1e1-6308073f2005/ai-briefing/review",
 ])

@@ -56,6 +56,8 @@
             assetImpactGuide: null, assetImpactGuideNotice: null,
             questions: null, questionResponses: null, questionsDirty: false, questionsLoading: false, questionsError: null,
             questionsController: null, questionsEpoch: 0,
+            recordChecks: null, recordCheckResponses: null, recordChecksTopic: "", recordChecksDirty: false,
+            recordChecksLoading: false, recordChecksError: null, recordChecksController: null, recordChecksEpoch: 0,
             timeline: null, timelineController: null, timelineEpoch: 0,
             observationIntel: null, observationController: null, observationEpoch: 0, observationMutations: new Set(),
             observationFeedback: null, feedbackController: null, feedbackEpoch: 0, feedbackMutations: new Set()},
@@ -3286,7 +3288,7 @@
     }
     function assetImpactGuideHasUnsavedInput() {
         const work = state.work;
-        if (work.timeline?.dirty || work.questionsDirty || work.saving || work.detailLoading || work.contextLoading || work.feedbackMutations.size || work.observationMutations.size) return true;
+        if (work.timeline?.dirty || work.questionsDirty || work.recordChecksDirty || work.saving || work.detailLoading || work.contextLoading || work.feedbackMutations.size || work.observationMutations.size) return true;
         const row = work.detail?.work, form = row ? work.editForm : (work.subject || work.context) ? work.createForm : null;
         if (!form) return false;
         const original = newWorkForm(row || null);
@@ -4968,7 +4970,7 @@
         const work = state.work, row = work.detail?.work, view = work.observationFeedback, epoch = work.feedbackEpoch;
         if (!row || !view?.data || !workObservationFeedbackCurrent(row.work_id, epoch) || view.loading || view.needsRefresh || work.needsRefresh || work.feedbackMutations.has(row.work_id) ||
                 work.observationMutations.has(row.work_id) || !view.data.candidate_writable || row.status === "CLOSED") return;
-        if (work.questionsDirty || unsavedWorkObservationContext(row)) {
+        if (work.questionsDirty || work.recordChecksDirty || unsavedWorkObservationContext(row)) {
             view.error = "미저장 업무 본문·질문 답변을 보존했습니다. 먼저 해당 입력을 저장하거나 명시적으로 버린 뒤 개선 후보를 작성하세요."; renderInvestigationWork(); return;
         }
         try { validateWorkObservationFeedback(view.data, row); }
@@ -5267,7 +5269,7 @@
         if (knowledge.loading) return;
         const write = mode !== "read";
         if (write && (!knowledge.data?.writable || row.status === "CLOSED" || work.needsRefresh)) return;
-        if (write && (work.questionsDirty || work.timeline?.dirty || unsavedWorkObservationContext(row) ||
+        if (write && (work.questionsDirty || work.recordChecksDirty || work.timeline?.dirty || unsavedWorkObservationContext(row) ||
                 ["decision", "reason", "corrected_summary"].some(key => ai.form[key]?.trim()))) {
             knowledge.error = "작성 중인 업무·질문·검토 의견을 유지했습니다. 저장하거나 해당 입력을 직접 정리한 뒤 참고 교훈을 선택하세요.";
             renderInvestigationWork(); return;
@@ -5486,7 +5488,7 @@
             payload = {draft_sha256: previous.data.draft.draft_sha256, decision: form.decision, reviewer: form.reviewer.trim(), reason: form.reason.trim(),
                 corrected_summary: form.corrected_summary.trim() || null, previous_review_id: previous.data.review?.review_id ?? null};
         }
-        if (mode !== "read" && work.questionsDirty) {
+        if (mode !== "read" && (work.questionsDirty || work.recordChecksDirty)) {
             previous.error = "미저장 질문 답변을 유지했습니다. 질문 기록을 저장하거나 명시적으로 버린 뒤 브리핑 생성·검토를 진행하세요.";
             renderInvestigationWork(); return;
         }
@@ -5891,7 +5893,7 @@
     function updateWorkTimeline(key, value, id = null, checked = false) {
         const work = state.work, view = work.timeline, row = work.detail?.work;
         if (state.view !== "work" || !view?.data || !view.form || !row || !work.writable || work.detailLoading || view.workId !== row.work_id || view.workRevision !== row.revision || view.needsRefresh || !view.data.timeline.writable ||
-            row.status === "CLOSED" || work.saving || work.needsRefresh || work.questionsDirty || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
+            row.status === "CLOSED" || work.saving || work.needsRefresh || work.questionsDirty || work.recordChecksDirty || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
         if (key === "selection") {
             const candidate = view.data.candidates.find(item => item.work_id === id);
             if (checked) {
@@ -5920,6 +5922,7 @@
         if (state.view !== "work" || !row || !view?.data || !view.form || !view.dirty || !form || work.saving || work.detailLoading || work.needsRefresh || view.needsRefresh || !work.writable ||
             row.status === "CLOSED" || !view.data.timeline.writable || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
         if (work.questionsDirty) { view.error = "미저장 질문 답변을 유지했습니다. 먼저 질문을 저장하거나 입력을 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
+        if (work.recordChecksDirty) { view.error = "미저장 기록 확인을 유지했습니다. 먼저 해당 기록을 저장하거나 입력을 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
         try { validateWorkTimeline(view.data, row); } catch { view.error = "업무 개정이나 비교 기준이 달라졌습니다. 입력을 유지한 채 원천·업무와 비교 목록을 다시 조회하세요."; view.needsRefresh = true; renderInvestigationWork(); return; }
         if (!isText(form.actor, 80) || !form.actor.trim() || !isText(form.reason, 2000) || !form.reason.trim() ||
             !isText(view.form.assessment_reason, 2000) || !view.form.assessment_reason.trim() || !TIMELINE_VERDICTS.includes(view.form.verdict)) {
@@ -5941,7 +5944,7 @@
             work.list = null;
             if (work.selected !== id || work.detailEpoch !== epoch || work.timelineEpoch !== timelineEpoch || work.timeline !== view) return;
             work.detail = data; work.revision = data.work.revision; work.writable = data.writable; work.needsRefresh = false;
-            work.timeline = null; resetWorkHandoff(); resetWorkObservation(); cancelWorkQuestionsRead();
+            work.timeline = null; resetWorkHandoff(); resetWorkObservation(); cancelWorkQuestionsRead(); cancelWorkRecordChecksRead();
             work.notice = "비교 자료와 로컬 분석가 결론을 별도 기록했습니다. 다른 업무 입력은 유지했습니다. 비교 타임라인을 명시적으로 다시 조회하세요. 기존 AI 초안은 이번 비교를 읽지 않았습니다.";
             void loadInvestigationWorkQueue();
         } catch (error) {
@@ -5949,6 +5952,165 @@
             view.error = error instanceof ViewError ? error.message : "비교 기록의 저장 결과를 확인하지 못했습니다. 입력을 유지하며 자동 재요청하지 않습니다.";
             view.needsRefresh = error.status === 409 || !error.status || error.status >= 500;
         } finally { work.mutations.delete(id); work.saving = false; renderInvestigationWork(); }
+    }
+    function resetWorkRecordChecks() {
+        const work = state.work; work.recordChecksController?.abort(); ++work.recordChecksEpoch;
+        work.recordChecks = null; work.recordCheckResponses = null; work.recordChecksTopic = ""; work.recordChecksDirty = false;
+        work.recordChecksLoading = false; work.recordChecksError = null;
+    }
+    function cancelWorkRecordChecksRead() {
+        const work = state.work; work.recordChecksController?.abort(); ++work.recordChecksEpoch; work.recordChecksLoading = false;
+    }
+    function validateWorkRecordChecks(data, row) {
+        workAuthority(data);
+        requireValue(data.work_id === row.work_id && data.work_revision === row.revision &&
+            data.source_context_sha256 === row.context.source_context_sha256 && data.source_binding_status === row.source_binding_status);
+        const checks = data.record_checks, topicId = value => typeof value === "string" && /^[a-z][a-z0-9_\-]{0,63}$/.test(value);
+        requireValue(isObject(checks) && ["AVAILABLE", "STALE", "NOT_SELECTED"].includes(checks.status) && typeof checks.writable === "boolean" &&
+            checks.source_review === "NOT_VERIFIED" && [null, "EXACT_SID_REFERENCE", "EXPLICIT_REFERENCE", "STORED_REFERENCE"].includes(checks.selection_basis) &&
+            Array.isArray(checks.available_topics) && checks.available_topics.length > 0 && checks.available_topics.length <= 32 &&
+            new Set(checks.available_topics.map(item => item.topic)).size === checks.available_topics.length &&
+            checks.available_topics.every(item => isObject(item) && topicId(item.topic) && isText(item.title, 400) && item.title.trim() && ["web", "network"].includes(item.family)));
+        const knownTopic = value => checks.available_topics.some(item => item.topic === value);
+        requireValue(checks.suggested_topic === null || knownTopic(checks.suggested_topic));
+        requireValue(Array.isArray(checks.items) && checks.items.length <= 8 && new Set(checks.items.map(item => item.question_id)).size === checks.items.length);
+        if (checks.status === "NOT_SELECTED") {
+            requireValue(checks.basis === null && checks.basis_sha256 === null && checks.items.length === 0 && !checks.writable && checks.selection_basis === null);
+            return data;
+        }
+        const basis = checks.basis;
+        requireValue(isObject(basis) && basis.scope === "APP_AUTHORED_RECORD_REFERENCE_NOT_AI_ADOPTION" &&
+            basis.source_context_sha256 === row.context.source_context_sha256 && topicId(basis.topic) && (checks.status === "STALE" || knownTopic(basis.topic)) &&
+            HASH.test(checks.basis_sha256) && HASH.test(basis.template_sha256) && isText(basis.template_version, 128) && basis.template_version.length > 0 &&
+            checks.selection_basis !== null && Array.isArray(basis.questions) && basis.questions.length > 0 && basis.questions.length === checks.items.length);
+        const guide = basis.record_review, strings = (value, maxLength, maxCount) => Array.isArray(value) && value.length > 0 && value.length <= maxCount && value.every(item => isText(item, maxLength) && item.trim());
+        requireValue(isObject(guide) && isText(guide.version, 128) && guide.version.length > 0 && guide.scope === "READ_ONLY_RECORD_TYPES_NOT_OBSERVED_CASE_FACTS" &&
+            guide.availability === "NOT_VERIFIED" && strings(guide.record_types, 4000, 16) && strings(guide.correlate_by, 4000, 16) && isText(guide.purpose, 4000) && guide.purpose.trim());
+        const allowedRefs = refs => { workRefs(refs); requireValue(refs.length <= 16 && new Set(refs).size === refs.length && refs.every(ref => row.context.evidence_refs.includes(ref))); };
+        for (const [index, item] of checks.items.entries()) {
+            const question = basis.questions[index];
+            requireValue(isObject(item) && isObject(question) && HASH.test(item.question_id) &&
+                ["question_id", "record_type", "question", "reason"].every(key => item[key] === question[key]) &&
+                isText(item.question, 4000) && item.question.trim() && isText(item.reason, 4000) && item.reason.trim() &&
+                isText(item.record_type, 4000) && item.record_type.trim() && WORK_QUESTION_STATUSES.includes(item.status) &&
+                (item.answer === null || isText(item.answer, 2000)));
+            allowedRefs(question.evidence_refs); allowedRefs(item.evidence_refs); allowedRefs(item.answer_evidence_refs);
+            requireValue(JSON.stringify(question.evidence_refs) === JSON.stringify(item.evidence_refs) && item.answer_evidence_refs.every(ref => item.evidence_refs.includes(ref)));
+            if (item.status === "NOT_STARTED") requireValue(item.answer === null && item.answer_evidence_refs.length === 0);
+            if (item.status === "UNKNOWN") requireValue(typeof item.answer === "string" && item.answer.trim().length > 0);
+            if (item.status === "EVIDENCE_RECORDED") requireValue(typeof item.answer === "string" && item.answer.trim().length > 0 && item.answer_evidence_refs.length > 0);
+            if (item.answer_evidence_refs.length) requireValue(typeof item.answer === "string" && item.answer.trim().length > 0);
+        }
+        if (checks.writable) requireValue(checks.status === "AVAILABLE" && row.status !== "CLOSED" && state.work.writable);
+        if (checks.status === "STALE") requireValue(checks.writable === false);
+        return data;
+    }
+    function newWorkRecordResponses(data) {
+        return Object.fromEntries(data.record_checks.items.map(item => [item.question_id,
+            {status: item.status, answer: item.answer || "", answer_evidence_refs: [...item.answer_evidence_refs]}]));
+    }
+    async function loadWorkRecordChecks() {
+        const work = state.work, row = work.detail?.work;
+        if (state.view !== "work" || !row || work.saving || work.detailLoading || work.needsRefresh || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
+        if (work.recordChecksDirty) { work.recordChecksError = "작성 중인 기록 확인을 유지했습니다. 먼저 기록을 저장하거나 해당 입력을 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
+        const selectedTopic = work.recordChecksTopic;
+        cancelWorkRecordChecksRead(); const controller = new AbortController(), epoch = work.recordChecksEpoch, detailEpoch = work.detailEpoch;
+        work.recordChecksController = controller; work.recordChecksLoading = true; work.recordChecksError = null; renderInvestigationWork();
+        const current = () => state.view === "work" && epoch === work.recordChecksEpoch && detailEpoch === work.detailEpoch &&
+            work.selected === row.work_id && work.detail?.work.revision === row.revision && !work.saving;
+        try {
+            const query = selectedTopic ? `?${new URLSearchParams({topic: selectedTopic})}` : "";
+            const data = validateWorkRecordChecks(await fetchWorkJSON(`/${row.work_id}/record-checks${query}`, "GET", controller), row);
+            if (current() && !controller.signal.aborted) {
+                work.recordChecks = data; work.recordCheckResponses = newWorkRecordResponses(data);
+                work.recordChecksTopic = data.record_checks.basis?.topic ?? selectedTopic ?? "";
+            }
+        } catch (error) {
+            if (!current() || controller.signal.aborted && controller.signal.reason !== "timeout") return;
+            work.recordChecksError = error instanceof ViewError ? error.message : "이 업무의 기록 확인 참고 질문을 조회하지 못했습니다. 기존 기록과 입력은 유지합니다.";
+        } finally { if (current()) { work.recordChecksLoading = false; renderInvestigationWork(); } }
+    }
+    function selectWorkRecordTopic(topic) {
+        const work = state.work, row = work.detail?.work, checks = work.recordChecks?.record_checks;
+        if (state.view !== "work" || !row || !checks || work.saving || work.detailLoading || work.needsRefresh || work.recordChecksDirty ||
+            work.questionsDirty || work.timeline?.dirty || row.status === "CLOSED" || row.record_investigation || checks.selection_basis === "STORED_REFERENCE") return;
+        try { validateWorkRecordChecks(work.recordChecks, row); } catch { return; }
+        if (topic !== "" && !checks.available_topics.some(item => item.topic === topic)) return;
+        const envelope = work.recordChecks;
+        cancelWorkRecordChecksRead(); work.recordChecksTopic = topic; work.recordCheckResponses = null;
+        work.recordChecksError = null;
+        // Preserve the visible catalog and require a separate explicit GET for the new reference topic.
+        work.recordChecks = {...envelope,
+            record_checks: {...checks, status: "NOT_SELECTED", writable: false, basis_sha256: null, basis: null, items: [], selection_basis: null}};
+        renderInvestigationWork();
+    }
+    function updateWorkRecordCheck(id, key, value, checked = false) {
+        const work = state.work, row = work.detail?.work, checks = work.recordChecks?.record_checks;
+        if (state.view !== "work" || !row || row.status === "CLOSED" || !checks?.writable || !work.writable || work.saving || work.needsRefresh || work.detailLoading ||
+            work.timeline?.dirty || work.questionsDirty || work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id)) return;
+        try { validateWorkRecordChecks(work.recordChecks, row); } catch { return; }
+        const original = checks.items.find(item => item.question_id === id), response = work.recordCheckResponses?.[id];
+        if (!original || !response) return;
+        if (key === "status" && WORK_QUESTION_STATUSES.includes(value)) response.status = value;
+        else if (key === "answer" && isText(value, 2000)) response.answer = value;
+        else if (key === "evidence" && original.evidence_refs.includes(value)) {
+            const refs = new Set(response.answer_evidence_refs); if (checked) refs.add(value); else refs.delete(value);
+            response.answer_evidence_refs = original.evidence_refs.filter(ref => refs.has(ref));
+        } else return;
+        work.recordChecksDirty = JSON.stringify(work.recordCheckResponses) !== JSON.stringify(newWorkRecordResponses(work.recordChecks));
+        work.recordChecksError = null;
+        if (key !== "answer") renderInvestigationWork();
+        else {
+            for (const controlId of ["iw-record-save", "iw-record-discard"]) { const control = byId(controlId); if (control) control.disabled = !work.recordChecksDirty; }
+            if (work.recordChecksDirty) document.querySelectorAll(".iw-question-fields").forEach(fields => { fields.disabled = true; });
+            if (!work.recordChecksDirty) renderInvestigationWork();
+        }
+    }
+    async function saveWorkRecordChecks() {
+        const work = state.work, row = work.detail?.work, form = work.editForm, envelope = work.recordChecks;
+        if (work.timeline?.dirty || work.questionsDirty) { work.recordChecksError = "미저장 비교·AI 질문 입력을 유지했습니다. 먼저 해당 기록을 저장하거나 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
+        if (state.view !== "work" || !row || !form || work.saving || work.detailLoading || work.needsRefresh || !work.writable || row.status === "CLOSED" ||
+            work.feedbackMutations.has(row.work_id) || work.observationMutations.has(row.work_id) || !envelope?.record_checks.writable || !work.recordCheckResponses || !work.recordChecksDirty) return;
+        try { validateWorkRecordChecks(envelope, row); } catch { work.recordChecksError = "업무 개정이나 기록 확인 기준이 바뀌었습니다. 입력을 유지하고 업무와 참고 질문을 다시 확인하세요."; renderInvestigationWork(); return; }
+        if (!isText(form.actor, 80) || !form.actor.trim() || !isText(form.reason, 2000) || !form.reason.trim()) {
+            work.recordChecksError = "아래 업무 폼의 작성자 표시명과 기록 사유를 작성한 뒤 ‘기록 확인 저장’을 누르세요."; renderInvestigationWork(); return;
+        }
+        const responses = envelope.record_checks.items.map(item => ({question_id: item.question_id, ...work.recordCheckResponses[item.question_id]}));
+        for (const response of responses) {
+            const question = envelope.record_checks.items.find(item => item.question_id === response.question_id);
+            if (!isText(response.answer, 2000) || !Array.isArray(response.answer_evidence_refs) || response.answer_evidence_refs.length > 16 ||
+                new Set(response.answer_evidence_refs).size !== response.answer_evidence_refs.length || response.answer_evidence_refs.some(ref => !question.evidence_refs.includes(ref))) {
+                work.recordChecksError = "답변 길이와 해당 질문의 기존 근거 선택을 확인하세요."; renderInvestigationWork(); return;
+            }
+            response.answer = response.answer.trim() || null;
+            if (!WORK_QUESTION_STATUSES.includes(response.status) || response.status === "NOT_STARTED" && (response.answer !== null || response.answer_evidence_refs.length > 0) ||
+                response.status === "UNKNOWN" && !response.answer || response.status === "EVIDENCE_RECORDED" && (!response.answer || response.answer_evidence_refs.length === 0)) {
+                work.recordChecksError = "미조사는 답변·근거 없이, 미확인은 사유와 함께, 근거 기록은 답변과 기존 참조를 입력하세요. 이 상태는 실측 PASS가 아닙니다."; renderInvestigationWork(); return;
+            }
+            if (response.answer_evidence_refs.length && !response.answer) { work.recordChecksError = "근거 참조를 선택한 경우 그 범위를 설명하는 답변을 함께 기록하세요."; renderInvestigationWork(); return; }
+        }
+        const id = row.work_id, epoch = work.detailEpoch, recordEpoch = work.recordChecksEpoch;
+        if (work.mutations.has(id)) return;
+        const payload = {expected_revision: row.revision, topic: envelope.record_checks.basis.topic, basis_sha256: envelope.record_checks.basis_sha256,
+            actor: form.actor.trim(), reason: form.reason.trim(), responses};
+        resetWorkObservationFeedback(); resetWorkHandoff(); cancelWorkQuestionsRead(); cancelWorkTimelineRead(); work.recordChecksController?.abort();
+        work.mutations.add(id); work.saving = true; work.recordChecksError = null; work.notice = null; renderInvestigationWork();
+        const current = () => state.view === "work" && epoch === work.detailEpoch && recordEpoch === work.recordChecksEpoch && work.selected === id;
+        let reload = false;
+        try {
+            const data = validateWorkDetail(await fetchWorkJSON(`/${id}/record-checks`, "POST", new AbortController(), payload), id, row.context);
+            requireValue(data.work.revision === row.revision + 1);
+            if (!current()) return;
+            work.detail = data; work.revision = data.work.revision; work.writable = data.writable; work.needsRefresh = false; work.list = null;
+            work.editForm = form; resetWorkRecordChecks();
+            work.notice = "기록 확인을 LOCAL_SELF_REPORTED 수동 조사 이력에 보존했습니다. 업무 본문 입력은 유지했습니다. AI 채택·원 판정·조치 승인은 변경되지 않았습니다.";
+            reload = true;
+        } catch (error) {
+            if (!current()) return;
+            work.recordChecksError = error instanceof ViewError ? error.message : "기록 확인 저장 결과를 확인하지 못했습니다. 입력을 유지하며 자동 재요청하지 않습니다.";
+            work.needsRefresh = error.status === 409 || !error.status || error.status >= 500;
+        } finally { work.mutations.delete(id); work.saving = false; renderInvestigationWork(); }
+        if (reload && state.view === "work" && work.selected === id && work.detailEpoch === epoch) await loadWorkRecordChecks();
     }
     function resetWorkQuestions() {
         const work = state.work; work.questionsController?.abort(); ++work.questionsEpoch;
@@ -6017,7 +6179,7 @@
     }
     function updateWorkQuestion(id, key, value, checked = false) {
         const work = state.work, row = work.detail?.work, checklist = work.questions?.checklist;
-        if (state.view !== "work" || !row || row.status === "CLOSED" || !checklist?.writable || !work.writable || work.saving || work.needsRefresh || work.detailLoading || work.feedbackMutations.has(row.work_id)) return;
+        if (state.view !== "work" || !row || row.status === "CLOSED" || !checklist?.writable || !work.writable || work.saving || work.needsRefresh || work.detailLoading || work.recordChecksDirty || work.feedbackMutations.has(row.work_id)) return;
         if (work.questions.work_id !== row.work_id || work.questions.work_revision !== row.revision ||
             work.questions.source_context_sha256 !== row.context.source_context_sha256 || work.questions.source_binding_status !== row.source_binding_status) return;
         const original = checklist.items.find(item => item.question_id === id), response = work.questionResponses?.[id];
@@ -6035,6 +6197,7 @@
     }
     async function saveWorkQuestions() {
         const work = state.work, row = work.detail?.work, form = work.editForm, envelope = work.questions;
+        if (work.recordChecksDirty) { work.questionsError = "미저장 기록 확인을 유지했습니다. 먼저 해당 기록을 저장하거나 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
         if (work.timeline?.dirty) { work.questionsError = "미저장 비교·분석가 결론을 유지했습니다. 먼저 비교 기록을 저장하거나 입력을 명시적으로 폐기하세요."; renderInvestigationWork(); return; }
         if (state.view !== "work" || !row || !form || work.saving || work.detailLoading || work.needsRefresh || !work.writable ||
             row.status === "CLOSED" || work.feedbackMutations.has(row.work_id) || !envelope?.checklist.writable || !work.questionResponses || !work.questionsDirty) return;
@@ -6066,7 +6229,7 @@
             requireValue(data.work.revision === row.revision + 1);
             if (!current()) return;
             work.detail = data; work.revision = data.work.revision; work.writable = data.writable; work.needsRefresh = false; work.list = null;
-            work.editForm = form; resetWorkQuestions();
+            work.editForm = form; resetWorkQuestions(); cancelWorkRecordChecksRead();
             work.notice = "질문 기록을 로컬 업무 이력에 보존했습니다. 업무 입력은 그대로 유지하며 별도 업무 저장 전에는 반영하지 않습니다. 원 판정·AI 검토·조치 승인은 바뀌지 않습니다. 최신 질문 기록은 다시 조회하세요.";
         } catch (error) {
             if (!current()) return;
@@ -6168,6 +6331,7 @@
     }
     async function loadInvestigationWorkDetail(id, preserve = true) {
         if (!WORK_ID.test(id)) return;
+        if (state.work.recordChecksDirty && state.work.selected !== id) { state.work.recordChecksError = "미저장 기록 확인을 유지했습니다. 기록을 저장하거나 명시적으로 폐기한 뒤 다른 업무를 여세요."; renderInvestigationWork(); return; }
         if (state.work.timeline?.dirty && state.work.selected !== id) { state.work.timeline.error = "미저장 비교·분석가 결론을 유지했습니다. 저장하거나 입력을 명시적으로 폐기한 뒤 다른 업무를 여세요."; renderInvestigationWork(); return; }
         if (state.work.selected === id) cancelWorkTimelineRead(); else resetWorkTimeline();
         if (state.work.assetImpactGuide && state.work.selected !== id && assetImpactGuideHasUnsavedInput()) {
@@ -6178,6 +6342,7 @@
         resetWorkHandoff();
         const work = state.work, same = work.selected === id; work.contextController?.abort(); ++work.contextEpoch; work.contextLoading = false;
         if (same && work.questionsDirty) cancelWorkQuestionsRead(); else resetWorkQuestions();
+        if (same && work.recordChecksDirty) cancelWorkRecordChecksRead(); else resetWorkRecordChecks();
         work.detailController?.abort(); const controller = new AbortController(), epoch = ++work.detailEpoch;
         work.detailController = controller; work.selected = id; work.subject = null; work.context = null; work.detailLoading = true; work.error = null; work.notice = null; work.writable = false;
         if (!same) { work.detail = null; work.editForm = null; } renderInvestigationWork();
@@ -6190,6 +6355,7 @@
         finally { if (epoch === work.detailEpoch && work.selected === id) { work.detailLoading = false; renderInvestigationWork(); } }
     }
     async function openWorkRegistration(subject, refresh = false) {
+        if (state.work.recordChecksDirty) { state.work.recordChecksError = "미저장 기록 확인을 유지했습니다. 저장하거나 명시적으로 폐기한 뒤 등록 원천을 바꾸세요."; if (state.view !== "work") changeView("work"); renderInvestigationWork(); return; }
         if (state.work.timeline?.dirty) { state.work.timeline.error = "미저장 비교·분석가 결론을 유지했습니다. 저장하거나 입력을 명시적으로 폐기한 뒤 등록 원천을 바꾸세요."; if (state.view !== "work") changeView("work"); renderInvestigationWork(); return; }
         if (!refresh && state.work.assetImpactGuide && assetImpactGuideHasUnsavedInput()) {
             state.work.assetImpactGuideNotice = "미저장 업무·질문 입력을 유지했습니다. 저장하거나 직접 정리한 뒤 다른 등록 원천을 선택하세요.";
@@ -6215,6 +6381,7 @@
         resetWorkObservation();
         resetWorkHandoff();
         resetWorkQuestions();
+        resetWorkRecordChecks();
         resetWorkTimeline();
         const work = state.work, same = JSON.stringify(work.subject) === JSON.stringify(subject);
         work.detailController?.abort(); ++work.detailEpoch; work.detailLoading = false; work.selected = null; work.detail = null; work.editForm = null;
@@ -6244,6 +6411,7 @@
     }
     async function saveInvestigationWork(mode) {
         const work = state.work, create = mode === "create", selected = work.selected, subject = create ? work.subject : work.detail?.work.context;
+        if (work.recordChecksDirty) { work.error = "미저장 기록 확인을 유지했습니다. ‘기록 확인 저장’을 먼저 진행하거나 해당 입력을 명시적으로 폐기한 뒤 업무를 저장하세요."; renderInvestigationWork(); return; }
         if (work.timeline?.dirty) { work.error = "미저장 비교·분석가 결론을 유지했습니다. 먼저 비교 기록을 저장하거나 해당 입력을 명시적으로 폐기한 뒤 업무를 저장하세요."; renderInvestigationWork(); return; }
         const form = create ? work.createForm : work.editForm, epoch = create ? work.contextEpoch : work.detailEpoch;
         if (!create && work.feedbackMutations.has(selected)) return;
@@ -6266,6 +6434,7 @@
         resetWorkObservation();
         resetWorkHandoff();
         resetWorkQuestions();
+        resetWorkRecordChecks();
         resetWorkTimeline();
         work.mutations.add(key); work.saving = true; work.error = null; work.notice = null; renderInvestigationWork();
         try {
@@ -6320,7 +6489,7 @@
     }
     function changeView(view) {
         if (!Object.hasOwn(PAGES, view)) return;
-        if (state.view === "work" && view !== "work") { resetWorkHandoff(); cancelWorkQuestionsRead(); cancelWorkTimelineRead(); resetWorkObservation(); }
+        if (state.view === "work" && view !== "work") { resetWorkHandoff(); cancelWorkQuestionsRead(); cancelWorkRecordChecksRead(); cancelWorkTimelineRead(); resetWorkObservation(); }
         if (state.view === "collection" && view !== "collection") { cancelCollectionLogsRead(); cancelElkLogsRead(); cancelElkRuntimeRead(); }
         byId("app-shell").setAttribute("data-current-view", view);
         if (state.view === "assets" && view !== "assets") cancelIntegratedAssetRequests();
@@ -6490,6 +6659,9 @@
             if (action === "questions-load") { void loadWorkQuestions(); return; }
             if (action === "questions-discard-reload") { resetWorkQuestions(); void loadWorkQuestions(); return; }
             if (action === "questions-save") { void saveWorkQuestions(); return; }
+            if (action === "record-checks-load") { void loadWorkRecordChecks(); return; }
+            if (action === "record-checks-discard") { resetWorkRecordChecks(); void loadWorkRecordChecks(); return; }
+            if (action === "record-checks-save") { void saveWorkRecordChecks(); return; }
             if (action === "timeline-load") { void loadWorkTimeline(); return; }
             if (action === "timeline-save") { void saveWorkTimeline(); return; }
             if (action === "timeline-discard-reload") { void loadWorkTimeline(true); return; }
@@ -6575,6 +6747,7 @@
         const observationField = event.target?.dataset?.observationBriefingField;
         if (state.work.observationIntel?.ai && ["reviewer", "reason", "corrected_summary", "decision"].includes(observationField)) state.work.observationIntel.ai.form[observationField] = event.target.value;
         if (event.target?.dataset?.workQuestionField === "answer") { updateWorkQuestion(event.target.dataset.workQuestionId, "answer", event.target.value); return; }
+        if (event.target?.dataset?.workRecordField === "answer") { updateWorkRecordCheck(event.target.dataset.workRecordId, "answer", event.target.value); return; }
         const workField = event.target?.dataset?.workField, workForm = event.target?.dataset?.workForm;
         if (["actor", "reason", "assignee", "next_action", "closure_summary", "context_reason"].includes(workField)) {
             const form = workForm === "create" ? state.work.createForm : workForm === "edit" ? state.work.editForm : null; if (form) form[workField] = event.target.value; return;
@@ -6607,6 +6780,9 @@
         }
         const questionField = event.target?.dataset?.workQuestionField;
         if (["status", "evidence"].includes(questionField)) { updateWorkQuestion(event.target.dataset.workQuestionId, questionField, event.target.value, event.target.checked); return; }
+        if (event.target?.dataset?.workRecordTopic === "true") { selectWorkRecordTopic(event.target.value); return; }
+        const recordField = event.target?.dataset?.workRecordField;
+        if (["status", "evidence"].includes(recordField)) { updateWorkRecordCheck(event.target.dataset.workRecordId, recordField, event.target.value, event.target.checked); return; }
         const workField = event.target?.dataset?.workField, workForm = event.target?.dataset?.workForm;
         if (["status", "manual_criticality", "exposure"].includes(workField)) { const form = workForm === "create" ? state.work.createForm : workForm === "edit" ? state.work.editForm : null;
             if (form) { form[workField] = event.target.value; renderInvestigationWork(); } return; }

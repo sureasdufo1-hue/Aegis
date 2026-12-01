@@ -41,6 +41,17 @@ from dashboard.investigation_work import (
 from dashboard.investigation_work import (
     _context as validate_work_context,
 )
+from dashboard.record_investigation import (
+    RecordInvestigationInvalid,
+    record_checks_markdown,
+    record_checks_view,
+)
+from dashboard.record_investigation import (
+    apply_responses as apply_record_responses,
+)
+from dashboard.record_investigation import (
+    fresh_checklist as fresh_record_checklist,
+)
 
 SCOPE = "LOCAL_INVESTIGATION_WORK_ONLY"
 HEADERS = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
@@ -98,6 +109,16 @@ class WorkQuestionsRequest(BaseModel):
     actor: StrictStr = Field(min_length=1, max_length=80)
     reason: StrictStr = Field(min_length=1, max_length=2000)
     responses: list[QuestionResponseRequest] = Field(min_length=1, max_length=8)
+
+
+class WorkRecordChecksRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+    expected_revision: StrictInt = Field(gt=0)
+    topic: StrictStr = Field(pattern=r"^[a-z][a-z0-9_]{0,47}$")
+    basis_sha256: StrictStr = Field(pattern=r"^[a-f0-9]{64}$")
+    actor: StrictStr = Field(min_length=1, max_length=80)
+    reason: StrictStr = Field(min_length=1, max_length=2000)
+    responses: list[QuestionResponseRequest] = Field(min_length=3, max_length=6)
 
 
 class TimelineSelectionRequest(BaseModel):
@@ -187,6 +208,8 @@ class WorkConsole:
         self.router.add_api_route("/{work_id}/handoff", self.get_handoff, methods=["GET"])
         self.router.add_api_route("/{work_id}/questions", self.get_questions, methods=["GET"])
         self.router.add_api_route("/{work_id}/questions", self.save_questions, methods=["POST"])
+        self.router.add_api_route("/{work_id}/record-checks", self.get_record_checks, methods=["GET"])
+        self.router.add_api_route("/{work_id}/record-checks", self.save_record_checks, methods=["POST"])
         self.router.add_api_route("/{work_id}/timeline", self.get_timeline, methods=["GET"])
         self.router.add_api_route("/{work_id}/timeline", self.save_timeline, methods=["POST"])
 
@@ -458,6 +481,45 @@ class WorkConsole:
         except (WorkUnavailable, OSError) as error:
             raise self._error(error) from None
 
+    def _record_checks(self, work, topic=None):
+        stored = work.get("record_investigation")
+        if stored is not None and topic is not None and topic != stored["basis"]["topic"]:
+            raise WorkConflict("WORK_RECORD_CHECKS_TOPIC_CHANGED")
+        return record_checks_view(work, topic)
+
+    def get_record_checks(self, work_id: str, request: Request, topic: str | None = None):
+        _read_guard(request, ("topic",))
+        try:
+            work = self._detail(work_id)["work"]
+            checks = self._record_checks(work, topic)
+            return JSONResponse({"scope": SCOPE, "work_id": work_id, "work_revision": work["revision"],
+                                 "source_context_sha256": work["context"]["source_context_sha256"],
+                                 "source_binding_status": work["source_binding_status"], "authority": AUTHORITY,
+                                 "record_checks": checks}, headers=HEADERS)
+        except RecordInvestigationInvalid:
+            raise HTTPException(422, "WORK_RECORD_CHECKS_INVALID", headers=HEADERS) from None
+        except (WorkUnavailable, OSError) as error:
+            raise self._error(error) from None
+
+    def save_record_checks(self, work_id: str, body: WorkRecordChecksRequest, request: Request):
+        _write_guard(request)
+        try:
+            work = self._detail(work_id)["work"]
+            if work["revision"] != body.expected_revision:
+                raise WorkConflict("WORK_STALE_REVISION")
+            checks = self._record_checks(work, body.topic)
+            if not checks["writable"] or body.basis_sha256 != checks["basis_sha256"]:
+                raise WorkConflict("WORK_RECORD_CHECKS_STALE_OR_CLOSED")
+            admitted = apply_record_responses(fresh_record_checklist(checks["basis"]),
+                                               [row.model_dump() for row in body.responses])
+            row = self._store().save_record_checks(work_id, expected_revision=body.expected_revision,
+                actor=body.actor, reason=body.reason, record_checks=admitted)
+            return JSONResponse(self._detail(row["work_id"]), headers=HEADERS)
+        except RecordInvestigationInvalid:
+            raise HTTPException(422, "WORK_RECORD_CHECKS_INVALID", headers=HEADERS) from None
+        except (WorkUnavailable, OSError) as error:
+            raise self._error(error) from None
+
     def _questions(self, work):
         """Optional callbacks run before journal mutation and never under its lock."""
         basis, unavailable = None, False
@@ -614,6 +676,8 @@ class WorkConsole:
                               f"- 사유: {_md(row['reason'])}", f"- 다음 작업: {_md(row['next_action'] or '미기록')}",
                               f"- 종료 요약: {_md(row['closure_summary'] or '미기록')}", ""])
             lines.extend([handoff_markdown(handoff), "", checklist_markdown(checklist), ""])
+            if "record_investigation" in work:
+                lines.extend([record_checks_markdown(record_checks_view(work)), ""])
             if base:
                 lines.extend(["## 별도로 보존된 원 조사·AI 보고서", "",
                               f"원 보고서 UTF-8 SHA-256: {base_sha}", "원문을 아래에 포함하며 업무 이력과 별개인 판정/검토 기록입니다.", "", base])

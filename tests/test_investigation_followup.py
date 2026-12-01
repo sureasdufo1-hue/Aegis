@@ -25,3 +25,12 @@ def test_missing_candidate_store_is_unknown_not_zero_and_never_hides_saved_quest
     assert summary["question_counts"]["unknown"] == 2
     failed = summarize_saved_followup(rows, candidates_status="PARTIAL")
     assert failed["candidate_count"] is None and failed["unresolved_work_ids"] == ["active"]
+
+
+def test_existing_question_counts_remain_ai_checklist_only_with_manual_record_answers():
+    manual = {"work_id": "manual-only", "status": "WAITING", "record_investigation": {
+        "items": [{"status": "UNKNOWN"}, {"status": "EVIDENCE_RECORDED"}]}}
+    summary = summarize_saved_followup([manual, work("ai-questions", "NEW", ["UNKNOWN"])])
+    assert summary["question_counts"] == {"saved": 1, "not_started": 0, "in_progress": 0,
+                                          "evidence_recorded": 0, "unknown": 1}
+    assert summary["unresolved_work_ids"] == ["ai-questions"]

@@ -179,6 +179,21 @@ def test_missing_opinion_never_inherits_source_verdict_or_ai_review(system):
     assert "미기록은 무해" in view["report_markdown"]
 
 
+def test_question_summary_labels_exclude_separate_manual_record_answers(system):
+    client, console, _, _ = system
+    create(client)
+    row = deepcopy(console.store.list()[0])
+    row["record_investigation"] = {"items": [{"status": "UNKNOWN", "answer": "Synthetic manual reason"}]}
+    view = build_handover([row])
+    assert view["counts"]["questions_not_recorded"] == 1
+    assert view["registered_question_counts"] == {}
+    assert view["works"][0]["questions_recorded"] is False
+    report = view["report_markdown"]
+    assert "AI 채택 질문 묶음 미등록 1" in report
+    assert "AI 채택 질문만 집계하며 수동 ‘기록 확인’은 별도" in report
+    assert "수동 ‘기록 확인’의 작성 여부나 전체 질문/답변/검토 상태를 추정하지 않습니다" in report
+
+
 def test_assessment_counts_cover_all_open_works_before_display_limit_and_synthetic_filter(system):
     client, console, _, _ = system
     create(client)

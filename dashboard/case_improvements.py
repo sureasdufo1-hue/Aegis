@@ -24,6 +24,7 @@ PLAYBOOK_ROUTES = {
     "03-web-server-db-followup": "playbooks/supplements/03_web_server_db_followup_2026-11-28.md",
     "04-observation-reviewed-followup": "playbooks/supplements/04_observation_reviewed_followup_2026-11-28.md",
     "04-observation-evidence-scope": "playbooks/supplements/04_observation_evidence_scope_2026-11-29.md",
+    "04-app-record-review": "playbooks/supplements/04_app_record_review_2026-12-01.md",
 }
 KINDS = {"web-sql-20261125": ["PLAYBOOK_UPDATE"],
          "diagnostic-20261124": ["PLAYBOOK_UPDATE", "DETECTION_TUNING"],

@@ -34,6 +34,8 @@ from dashboard.investigation_timeline import (
     build_timeline,
 )
 from dashboard.investigation_timeline import validate_stored as validate_timeline
+from dashboard.record_investigation import RecordInvestigationInvalid
+from dashboard.record_investigation import validate_stored as validate_record_checks
 
 MAX_RECORDS, MAX_ITEMS, MAX_BYTES = 512, 256, 2 * 1024 * 1024
 MAX_CONTEXT_BYTES = 24 * 1024
@@ -287,7 +289,7 @@ class WorkStore:
         latest, subjects, history, tail = {}, {}, {}, None
         for sequence, row in enumerate(rows, 1):
             _need(type(row) is dict and _RECORD_KEYS <= set(row) <=
-                  _RECORD_KEYS | {"investigation_checklist", "investigation_timeline"}, "WORK_RECORD_INVALID")
+                  _RECORD_KEYS | {"investigation_checklist", "investigation_timeline", "record_investigation"}, "WORK_RECORD_INVALID")
             work_id = _work_id(row["work_id"])
             context = _context(row["context"])
             subject = tuple(context[key] for key in ("subject_type", "subject_id", "origin", "source_context_sha256"))
@@ -312,6 +314,11 @@ class WorkStore:
                     validate_timeline(row["investigation_timeline"], context, work_id, history)
                 except TimelineInvalid:
                     raise WorkUnavailable("WORK_TIMELINE_INVALID") from None
+            if "record_investigation" in row:
+                try:
+                    validate_record_checks(row["record_investigation"], context)
+                except RecordInvestigationInvalid:
+                    raise WorkUnavailable("WORK_RECORD_CHECKS_INVALID") from None
             for name, maximum in (("actor", 80), ("reason", 2000)):
                 _need(_safe_text(row[name], maximum) == row[name], "WORK_TEXT_REJECTED")
             for name in ("created_at_utc", "recorded_at_utc"):
@@ -456,6 +463,8 @@ class WorkStore:
             row["investigation_checklist"] = json.loads(_encode(prior["investigation_checklist"]))
         if prior is not None and "investigation_timeline" in prior:
             row["investigation_timeline"] = json.loads(_encode(prior["investigation_timeline"]))
+        if prior is not None and "record_investigation" in prior:
+            row["record_investigation"] = json.loads(_encode(prior["record_investigation"]))
         return row
 
     def create(self, context, *, actor, reason, status="NEW", assignee=None, next_action=None,
@@ -530,6 +539,37 @@ class WorkStore:
             fields = {key: prior[key] for key in _EDITABLE}
             row = self._revision(context=prior["context"], fields=fields, actor=actor, reason=reason, prior=prior)
             row["investigation_checklist"] = admitted
+            return row, True
+
+        try:
+            return self._commit(build)
+        except OSError:
+            raise WorkUnavailable("WORK_STORAGE_UNAVAILABLE") from None
+
+    def save_record_checks(self, work_id, *, expected_revision, actor, reason, record_checks):
+        """Append explicit answers to a frozen app reference, never AI adoption."""
+        _work_id(work_id)
+        _need(type(expected_revision) is int and expected_revision >= 1, "WORK_EXPECTED_REVISION_REQUIRED")
+        actor, reason = _safe_text(actor, 80), _safe_text(reason, 2000)
+
+        def build(rows):
+            prior = next((row for row in reversed(rows) if row["work_id"] == work_id), None)
+            if prior is None:
+                raise WorkNotFound("WORK_NOT_FOUND")
+            if prior["revision"] != expected_revision:
+                raise WorkConflict("WORK_STALE_REVISION")
+            if prior["status"] == "CLOSED":
+                raise WorkConflict("WORK_RECORD_CHECKS_CLOSED")
+            try:
+                admitted = validate_record_checks(record_checks, prior["context"])
+            except RecordInvestigationInvalid:
+                raise WorkUnavailable("WORK_RECORD_CHECKS_INVALID") from None
+            previous = prior.get("record_investigation")
+            if previous is not None and previous["basis_sha256"] != admitted["basis_sha256"]:
+                raise WorkConflict("WORK_RECORD_CHECKS_STALE")
+            row = self._revision(context=prior["context"], fields={key: prior[key] for key in _EDITABLE},
+                                 actor=actor, reason=reason, prior=prior)
+            row["record_investigation"] = admitted
             return row, True
 
         try:

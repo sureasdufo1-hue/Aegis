@@ -208,8 +208,9 @@ def test_followup_summary_uses_saved_status_counts_and_existing_work_links():
     record, value = summary_fixture()
     result = run("summary", record=record, responses=[ok(value)])
     content = text(result["summary"])
-    assert "저장된 조사 질문 2" in content and "미확인 1" in content and "관측 개선 후보 1" in content
+    assert "저장된 AI 채택 질문 2" in content and "미확인 1" in content and "관측 개선 후보 1" in content
     assert "근거 기록’은 조사 완료·검증 성공 판정이 아닙니다" in content
+    assert "수동 ‘기록 확인’은 별도이며 이 수치에 포함하지 않습니다" in content
     links = [item for item in nodes(result["summary"]) if item.get("attributes", {}).get("data-work-action") == "open"]
     assert links and all(item["attributes"]["data-work-id"] == value["works"][0]["work_id"] for item in links)
     assert len(result["requests"]) == 1
@@ -219,12 +220,25 @@ def test_optional_or_invalid_followup_summary_never_hides_valid_work_counts():
     record, value = summary_fixture()
     del value["followup_summary"]
     old = run("summary", record=record, responses=[ok(value)])
-    assert "전체 1" in text(old["summary"]) and "저장된 조사 질문" not in text(old["summary"])
+    assert "전체 1" in text(old["summary"]) and "저장된 AI 채택 질문" not in text(old["summary"])
     _, value = summary_fixture()
     value["followup_summary"]["question_counts"]["saved"] = 999
     invalid = run("summary", record=record, responses=[ok(value)])
     assert "전체 1" in text(invalid["summary"]) and "집계는 미확인" in text(invalid["summary"])
     assert "999" not in text(invalid["summary"])
+
+
+def test_ai_question_zero_label_does_not_claim_manual_records_are_missing():
+    record, value = summary_fixture()
+    value["works"][0]["record_investigation"] = {"items": [{"status": "UNKNOWN"}]}
+    value["followup_summary"]["question_counts"] = dict.fromkeys(
+        ("saved", "not_started", "in_progress", "evidence_recorded", "unknown"), 0)
+    value["followup_summary"]["unresolved_work_ids"] = []
+    result = run("summary", record=record, responses=[ok(value)])
+    content = text(result["summary"])
+    assert "저장된 AI 채택 질문 0" in content
+    assert "수동 ‘기록 확인’은 별도이며 이 수치에 포함하지 않습니다" in content
+    assert len(result["requests"]) == 1
 
 
 def test_unconfigured_candidate_count_is_unknown_instead_of_zero():

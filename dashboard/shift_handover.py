@@ -115,9 +115,9 @@ def handover_markdown(view):
              f"저장 스냅샷 SHA-256: {view['snapshot_sha256']}",
              f"합성 포함: {'예' if view['include_synthetic'] else '아니오'}", "",
              f"저장 업무 {c['total']} / 미종결 {c['open']} / 업무 종결 {c['closed']}",
-             f"미배정 {c['unassigned']} / 다음 작업 미기록 {c['next_action_missing']} / 질문 묶음 미등록 {c['questions_not_recorded']}",
+             f"미배정 {c['unassigned']} / 다음 작업 미기록 {c['next_action_missing']} / AI 채택 질문 묶음 미등록 {c['questions_not_recorded']}",
              "종결은 업무 상태이며 침해 해결/조치 완료의 증명이 아닙니다. 우선순위는 기록 당시 권고입니다.",
-             "질문 근거 기록은 검증 PASS가 아니며, 질문 묶음 미등록을 미확인 질문 0건으로 해석하지 않습니다.", ""]
+             "AI 채택 질문만 집계하며 수동 ‘기록 확인’은 별도입니다. AI 채택 질문의 근거 기록은 검증 PASS가 아니며, AI 채택 질문 묶음 미등록을 미확인 질문 0건으로 해석하지 않습니다.", ""]
     lines += [f"기본 제외된 합성 선언 업무: {view['synthetic_excluded_count']}",
               "미종결 업무 채널: " + " / ".join(f"{label} {view['channel_counts'][key]}" for key, label in CHANNELS.items()),
               "채널은 보존 자료의 종류이며 고유 사건 수·현재 수집 상태·같은 공격의 증명이 아닙니다.", ""]
@@ -145,8 +145,8 @@ def handover_markdown(view):
         if row["evidence_refs_truncated"]:
             lines.append("- 근거 참조는 앞8개만 표시합니다. 전체는 해당 업무에서 확인하세요.")
         if not row["questions_recorded"]:
-            lines.append("- 질문 묶음 미등록: 질문/답변/검토 상태를 추정하지 않습니다.")
+            lines.append("- AI 채택 질문 묶음 미등록: 수동 ‘기록 확인’의 작성 여부나 전체 질문/답변/검토 상태를 추정하지 않습니다.")
         for question in row["questions"]:
-            lines.append(f"- 저장 질문 [{_md(question['status'])}]: {_md(question['question'])}")
+            lines.append(f"- 저장된 AI 채택 질문 [{_md(question['status'])}]: {_md(question['question'])}")
         lines += ["- 조사·개선 인계와 AI 검토·보고서는 해당 업무에서 별도로 확인합니다.", ""]
     return "\n".join(lines)
