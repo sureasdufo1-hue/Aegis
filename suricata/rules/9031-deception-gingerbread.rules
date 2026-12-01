@@ -1,0 +1,14 @@
+# ==============================================================================
+# Suricata 8.0.6 Custom Deception Rules — Gingerbread & Honey-Token (Track A)
+# ADR-CANDIDATE-026 / DECEPTION_HONEYTOKEN_AI_CANARY_LLD.md
+# SID Range: 9031001-9031010 (Lab subrange 9030000-9039999)
+# Mode: Passive IDS alert-only (no drop/reject, no inline blocking)
+# ==============================================================================
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-DECEPTION: Gingerbread Decoy Backup Env Accessed (/backup/.env.prod)"; flow:established,to_server; http.uri; content:"/backup/.env.prod"; nocase; classtype:attempted-recon; priority:1; sid:9031001; rev:1; metadata:attack_technique T1552.001, severity Critical, confidence High, stage Deception_Early_Warning, decoy_id DEC-WEB-01;)
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-DECEPTION: Gingerbread Decoy Internal Keys API Accessed (/api/v1/internal-keys)"; flow:established,to_server; http.uri; content:"/api/v1/internal-keys"; nocase; classtype:attempted-recon; priority:1; sid:9031002; rev:1; metadata:attack_technique T1087, severity Critical, confidence High, stage Deception_Early_Warning, decoy_id DEC-WEB-02;)
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-DECEPTION: Gingerbread Decoy Legacy Admin Console Accessed (/admin-console-old/)"; flow:established,to_server; http.uri; content:"/admin-console-old/"; nocase; classtype:web-application-activity; priority:1; sid:9031003; rev:1; metadata:attack_technique T1190, severity High, confidence High, stage Deception_Early_Warning, decoy_id DEC-WEB-03;)
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SOC-DECEPTION: Synthetic Honey-Token Replay Detected in HTTP Request"; flow:established,to_server; content:"AEGIS_HONEY_TOK_"; nocase; classtype:trojan-activity; priority:1; sid:9031004; rev:1; metadata:attack_technique T1078, severity Critical, confidence High, stage Deception_Token_Use, decoy_id DEC-TOK-01;)

@@ -1,0 +1,14 @@
+# ==============================================================================
+# Snort 3.12.2.0 Offline Comparison Rules — Gingerbread & Honey-Token (Track A)
+# ADR-CANDIDATE-026 / DECEPTION_HONEYTOKEN_AI_CANARY_LLD.md
+# SID Range: 9131001-9131010 (Snort custom allocation 9100000-9199999)
+# Mode: Passive offline PCAP parity alert-only (no drop/reject)
+# ==============================================================================
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SNORT-DECEPTION: Gingerbread Decoy Backup Env Accessed (/backup/.env.prod)"; ip_proto:6; flow:established,to_server; http_uri; content:"/backup/.env.prod",nocase; classtype:attempted-recon; sid:9131001; rev:1;)
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SNORT-DECEPTION: Gingerbread Decoy Internal Keys API Accessed (/api/v1/internal-keys)"; ip_proto:6; flow:established,to_server; http_uri; content:"/api/v1/internal-keys",nocase; classtype:attempted-recon; sid:9131002; rev:1;)
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SNORT-DECEPTION: Gingerbread Decoy Legacy Admin Console Accessed (/admin-console-old/)"; ip_proto:6; flow:established,to_server; http_uri; content:"/admin-console-old/",nocase; classtype:web-application-activity; sid:9131003; rev:1;)
+
+alert http $EXTERNAL_NET any -> $HOME_NET [80,443,3000,8080] (msg:"SNORT-DECEPTION: Synthetic Honey-Token Replay Detected in HTTP Request"; ip_proto:6; flow:established,to_server; content:"AEGIS_HONEY_TOK_",nocase; classtype:trojan-activity; sid:9131004; rev:1;)

@@ -1,0 +1,29 @@
+<!--
+  Wazuh 4.14.7 Local Correlation Rules — Track A Gingerbread & Honey-Token
+  ADR-CANDIDATE-026 / DECEPTION_HONEYTOKEN_AI_CANARY_LLD.md
+  Rule ID Range: 100140-100149 (no collision with existing 100100-100137)
+  Boundary: Alerting & HITL proposal triage only — NO autonomous blocking.
+-->
+<group name="aegis_deception,gingerbread_tripped,">
+  <rule id="100140" level="12">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id" type="pcre2">^903100[1-3]$</field>
+    <description>SOC-DECEPTION: Gingerbread decoy endpoint accessed [$(alert.signature)] from $(src_ip)</description>
+    <group>deception_early_warning,</group>
+  </rule>
+
+  <rule id="100141" level="14">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id" type="pcre2">^9031004$</field>
+    <description>SOC-DECEPTION: Synthetic honey-token replay detected [$(alert.signature)] from $(src_ip)</description>
+    <group>deception_token_use,</group>
+  </rule>
+
+  <rule id="100142" level="15" frequency="2" timeframe="300">
+    <if_matched_sid>100140</if_matched_sid>
+    <if_sid>100141</if_sid>
+    <same_source_ip />
+    <description>SOC-DECEPTION: Confirmed active intruder chain (decoy access + synthetic honey-token replay) from $(src_ip)</description>
+    <group>deception_chain_confirmed,</group>
+  </rule>
+</group>
