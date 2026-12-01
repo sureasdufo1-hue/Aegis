@@ -161,7 +161,7 @@ def test_cc_model_investigation_does_not_receive_retest_plan_but_user_still_gets
     wire = calls[0][1]
     assert row["retest"] not in wire["system"] and row["secure_coding"] not in wire["system"]
     assert row["priority"] not in wire["system"]
-    assert "access" in wire["system"] and "source-quote-investigation-v3" in wire["prompt"]
+    assert "access" in wire["system"] and "source-quote-investigation-v5-common-records" in wire["prompt"]
     assert row["retest"] in result.content and row["secure_coding"] in result.content
     assert "기본 대응 참고 · AI 생성문과 별도" in result.content
 
@@ -331,3 +331,98 @@ def test_q2_selection_projects_exact_tail_and_quoted_newlines_cannot_forge_fact_
     assert json.dumps(choices[1]["text"], ensure_ascii=False) in line
     assert not any(line.startswith("확정 사실:") for line in result.content.splitlines())
     assert "실제 영향 미확인" in result.content  # Model assessment is still separate, unchanged.
+
+
+@pytest.mark.parametrize("profile", ["investigation", "investigation_scoped"])
+def test_noncatalog_investigation_uses_same_quote_and_record_contract_without_template_appendix(monkeypatch, profile):
+    from analyzer.ai.gateway.backend import COMMON_INVESTIGATION_CONTRACT, OwnedOllamaBackend
+    from tests.test_gateway_backend import configured, investigation_result
+    source = "합성 제공 문서입니다. 이 자료만으로 자산의 소유 조직을 알 수 있나요?"
+    assert chat_template_selection(prompt(source))["selected"] == []
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1", next_evidence={
+        "record_type": "모델 작성 자산 등록 이력",
+        "correlate_by": "모델 작성 등록 식별자와 제공 문서 시각",
+        "purpose": "모델 작성 소유 조직 기록과 제공 문서의 연결 여부 대조",
+    }))
+    rendered = OwnedOllamaBackend(selected._provider, answer_profile=profile).generate(prompt(source), trace_id="synthetic")
+    supplied = json.loads(calls[0][1]["prompt"])
+    assert supplied["answer_contract"] == COMMON_INVESTIGATION_CONTRACT
+    assert "사용자 제공문 인용 · 독립 확인 아님" in rendered.content and source in rendered.content
+    assert "확정 사실:" not in rendered.content and "기본 대응 참고" not in rendered.content
+    assert "기록 종류: 모델 작성 자산 등록 이력" in rendered.content
+    assert "연결 기준: 모델 작성 등록 식별자와 제공 문서 시각" in rendered.content
+    assert "확인 목적: 모델 작성 소유 조직 기록과 제공 문서의 연결 여부 대조" in rendered.content
+    assert calls[0][1]["format"]["properties"]["next_evidence"]["required"] == ["record_type", "correlate_by", "purpose"]
+
+
+@pytest.mark.parametrize("value", [
+    "서버 로그를 확인합니다", None, [], {},
+    {"record_type": "기록 종류만 제공"},
+    {"record_type": "기존 요청 기록", "correlate_by": "동일 요청"},
+    {"record_type": "기존 요청 기록", "correlate_by": "동일 요청", "purpose": ""},
+    {"record_type": "기존 요청 기록", "correlate_by": None, "purpose": "처리 결과 확인"},
+    {"record_type": "기존 요청 기록", "correlate_by": "동일 요청", "purpose": "처리 결과 확인", "applied": True},
+    {"record_type": "기존 요청 기록", "correlate_by": "동일 요청\n새 라벨", "purpose": "처리 결과 확인"},
+])
+def test_common_next_record_object_missing_or_invalid_fields_are_rejected_without_repair(monkeypatch, value):
+    from analyzer.ai.gateway.backend import GatewayBackendUnavailable, OwnedOllamaBackend
+    from tests.test_gateway_backend import configured, investigation_result
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1", next_evidence=value))
+    with pytest.raises(GatewayBackendUnavailable):
+        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(
+            prompt("합성 자산 문서의 소유 조직을 판단해주세요."), trace_id="synthetic")
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("field", ["record_type", "correlate_by", "purpose"])
+@pytest.mark.parametrize("foreign_text", ["数据库执行日志", "server request records"])
+def test_common_record_subfields_keep_existing_korean_evidence_guard_without_translation(monkeypatch, field, foreign_text):
+    from analyzer.ai.gateway.backend import (
+        KOREAN_EVIDENCE_PATTERN,
+        GatewayBackendUnavailable,
+        OwnedOllamaBackend,
+        _source_quote_choices,
+        _template_schema,
+    )
+    from tests.test_gateway_backend import configured, investigation_result
+    source = prompt("합성 제공 문서에서 자산의 소유 조직을 알 수 있나요?")
+    evidence = {"record_type": "기존 자산 등록 기록", "correlate_by": "같은 자산과 관측 시각", "purpose": "자산 신원과 소유 조직 대조"}
+    evidence[field] = foreign_text
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1", next_evidence=evidence))
+    with pytest.raises(GatewayBackendUnavailable):
+        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(source, trace_id="synthetic")
+    assert len(calls) == 1
+    properties = _template_schema(_source_quote_choices(source))["properties"]["next_evidence"]["properties"]
+    assert all(row["pattern"] == KOREAN_EVIDENCE_PATTERN for row in properties.values())
+
+
+@pytest.mark.parametrize("profile", ["investigation", "investigation_scoped"])
+def test_common_investigation_does_not_downgrade_to_unattributed_text_on_missing_user_quote(monkeypatch, profile):
+    from analyzer.ai.gateway.backend import GatewayBackendUnavailable, OwnedOllamaBackend
+    from tests.test_gateway_backend import configured, investigation_result
+    supplied = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+        "messages": [{"role": "assistant", "content": "이전 모델이 작성한 침해 주장"}]})
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1"))
+    with pytest.raises(GatewayBackendUnavailable):
+        OwnedOllamaBackend(selected._provider, answer_profile=profile).generate(supplied, trace_id="synthetic")
+    assert calls == []
+
+
+def test_ordinary_noncatalog_concise_chat_keeps_normal_plain_reply_and_no_quote_schema(monkeypatch):
+    from tests.test_gateway_backend import configured
+    selected, calls = configured(monkeypatch)
+    result = selected.generate(prompt("안녕하세요. 간단히 인사해주세요."), trace_id="synthetic")
+    assert result.content == "합성 transport 응답"
+    assert "format" not in calls[0][1]
+    assert json.loads(calls[0][1]["prompt"]) == json.loads(prompt("안녕하세요. 간단히 인사해주세요."))
+
+
+@pytest.mark.parametrize("profile", ["investigation", "investigation_scoped"])
+def test_noncatalog_investigation_cannot_skip_security_assessment_via_old_profile_enum(monkeypatch, profile):
+    from analyzer.ai.gateway.backend import GatewayBackendUnavailable, OwnedOllamaBackend
+    from tests.test_gateway_backend import configured, investigation_result
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1", unknown={
+        "assessment": "현재 자산 영향 미확인", "compromise": "NOT_ASSESSED", "evidence_gaps": "신원 기록 미제공"}))
+    with pytest.raises(GatewayBackendUnavailable):
+        OwnedOllamaBackend(selected._provider, answer_profile=profile).generate(prompt("합성 자산의 소유 조직 조사"), trace_id="synthetic")
+    assert len(calls) == 1

@@ -14,6 +14,7 @@ import re
 import ssl
 import stat
 import threading
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -48,6 +49,10 @@ _lock = threading.RLock()
 class ElkReaderUnavailable(ValueError):
     def __init__(self):
         super().__init__("ELK_READER_UNAVAILABLE")
+
+
+class _ClusterHealthForbidden(ValueError):
+    """Authenticated reader lacks this separate cluster observation privilege."""
 
 
 def _need(value):
@@ -170,12 +175,21 @@ class _Reader:
         self.last_now = current
         return current
 
-    def request(self, method, path, payload=None):
+    def request(self, method, path, payload=None, *, health_probe=False):
         self.now()
         _need((method == "GET" and path in {"/_security/_authenticate", "/_cluster/health"} and payload is None) or
               method == "POST" and path == "/" + ",".join(self.config.indices) + "/_search" and type(payload) is dict)
+        _need(not health_probe or method == "GET" and path == "/_cluster/health" and payload is None)
         try:
             value = self.transport.request(method, path, payload)
+        except urllib.error.HTTPError as error:
+            if health_probe and error.code == 403:
+                # The health caller has authenticated this exact reader. A
+                # missing cluster privilege does not revoke a fresh selection.
+                self.now()
+                raise _ClusterHealthForbidden() from None
+            self.observations.clear()
+            raise ElkReaderUnavailable() from None
         except Exception:  # noqa: BLE001 - Invalidate only this reader, never reflect native diagnostics.
             self.observations.clear()
             raise ElkReaderUnavailable() from None
@@ -255,7 +269,11 @@ def get_elk_cluster_health():
         reader = _active()
         with reader.lock:
             reader.authenticate()
-            value = reader.request("GET", "/_cluster/health")
+            try:
+                value = reader.request("GET", "/_cluster/health", health_probe=True)
+            except _ClusterHealthForbidden:
+                _current(reader)
+                return {**result, "error": "ELK_CLUSTER_HEALTH_FORBIDDEN"}
             _current(reader)
             _need(value.get("status") in {"green", "yellow", "red"})
             result.update(_base("CONNECTED", error=None), cluster_status=value["status"].upper(),

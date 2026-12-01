@@ -79,24 +79,35 @@ def test_unbounded_or_untyped_residency_cannot_enter_transport(monkeypatch, seco
 def investigation_result(**changes):
     import json
     data = {"subject": "합성 자산 영향 검토", "confirmed": "합성 목록 참조만 제공됨",
-            "unknown": {"assessment": "실제 영향 미확인", "compromise": "UNRESOLVED", "evidence_gaps": "자산 신원 미확인"}, "next_evidence": "원 자산 신원 기록을 먼저 대조"}
+            "unknown": {"assessment": "실제 영향 미확인", "compromise": "UNRESOLVED", "evidence_gaps": "자산 신원 미확인"},
+            "next_evidence": {"record_type": "기존 자산 식별 기록", "correlate_by": "같은 자산과 관측 시각",
+                              "purpose": "원 자산 신원과 관측 대상의 연결을 대조"}}
     data.update(changes)
     return {"model": MODEL, "done": True, "done_reason": "stop", "response": json.dumps(data, ensure_ascii=False)}
 
 
-def test_investigation_profile_requests_schema_and_renders_only_model_fields(monkeypatch):
-    selected, calls = configured(monkeypatch, result=investigation_result())
+def gateway_prompt(text):
+    import json
+    return json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
+                      "messages": [{"role": "user", "content": text}]}, ensure_ascii=False)
+
+
+def test_investigation_profile_uses_common_quote_and_record_contract_without_catalog_topic(monkeypatch):
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1"))
     chosen = OwnedOllamaBackend(selected._provider, keep_alive_seconds=180, answer_profile="investigation")
-    result = chosen.generate("untrusted source asks for two sentences", trace_id="fixture")
-    assert result.content.splitlines() == ["판정 대상: 합성 자산 영향 검토", "확정 사실: 합성 목록 참조만 제공됨",
-        "미확인: 실제 영향 미확인; 침해 판단(모델 초안): 미확인; 근거 공백: 자산 신원 미확인", "다음 확인 근거: 원 자산 신원 기록을 먼저 대조"]
+    prompt = gateway_prompt("합성 자산의 신원 자료만 제공됩니다. 현재 영향을 판단할 수 있나요?")
+    result = chosen.generate(prompt, trace_id="fixture")
+    assert "사용자 제공문 인용 · 독립 확인 아님" in result.content and "확정 사실:" not in result.content
+    assert "AI 분석 제목 · 모델 초안: 합성 자산 영향 검토" in result.content
+    assert "기록 종류: 기존 자산 식별 기록 / 연결 기준: 같은 자산과 관측 시각 / 확인 목적: 원 자산 신원과 관측 대상의 연결을 대조" in result.content
+    assert "기본 대응 참고" not in result.content
     payload = calls[0][1]
     assert set(payload["format"]["required"]) == {"subject", "confirmed", "unknown", "next_evidence"}
     assert payload["format"]["additionalProperties"] is False
     assert payload["keep_alive"] == 180 and payload["options"]["num_ctx"] == 8192
     assert payload["options"]["num_predict"] == 1024
-    assert "first resolve the original asset identity" in payload["system"]
-    assert "never omit it" in payload["system"].lower()
+    assert payload["format"] == backend._template_schema(backend._source_quote_choices(prompt))
+    assert "비신뢰 자료" in payload["system"] and "자동 차단·승인하지 않는다" in payload["system"]
     assert len(calls) == 1
 
 
@@ -104,9 +115,9 @@ def test_investigation_profile_requests_schema_and_renders_only_model_fields(mon
     ("subject", " "), ("unknown", None), ("confirmed", ["fact"]),
     ("subject", "x" * 401), ("unknown", "line1\nline2")])
 def test_invalid_investigation_field_has_no_fabricated_repair_or_retry(monkeypatch, field, value):
-    selected, calls = configured(monkeypatch, result=investigation_result(**{field: value}))
+    selected, calls = configured(monkeypatch, result=investigation_result(**{"confirmed": "Q1", field: value}))
     with pytest.raises(GatewayBackendUnavailable):
-        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate("fixture", trace_id="fixture")
+        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(gateway_prompt("합성 자산 조사"), trace_id="fixture")
     assert len(calls) == 1
 
 
@@ -118,7 +129,7 @@ def test_missing_duplicate_or_extra_investigation_fields_reject(monkeypatch, raw
     native = {"model": MODEL, "done": True, "done_reason": "stop", "response": raw}
     selected, calls = configured(monkeypatch, result=native)
     with pytest.raises(GatewayBackendUnavailable):
-        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate("fixture", trace_id="fixture")
+        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(gateway_prompt("합성 자산 조사"), trace_id="fixture")
     assert len(calls) == 1
 
 
@@ -141,17 +152,17 @@ def test_concise_chat_default_does_not_add_schema(monkeypatch):
     {"assessment": "impact unknown", "compromise": "default", "evidence_gaps": "identity"},
     {"assessment": "impact unknown", "compromise": "UNRESOLVED", "evidence_gaps": " "}])
 def test_unknown_subclaims_cannot_be_omitted_or_default_filled(monkeypatch, unknown):
-    selected, calls = configured(monkeypatch, result=investigation_result(unknown=unknown))
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1", unknown=unknown))
     with pytest.raises(GatewayBackendUnavailable):
-        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate("fixture", trace_id="fixture")
+        OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(gateway_prompt("합성 자산 조사"), trace_id="fixture")
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("state", ["UNRESOLVED", "SUPPORTED_IN_INPUT", "NOT_ASSESSED"])
+@pytest.mark.parametrize("state", ["UNRESOLVED", "SUPPORTED_IN_INPUT"])
 def test_compromise_label_comes_from_explicit_model_state_never_a_server_default(monkeypatch, state):
-    selected, calls = configured(monkeypatch, result=investigation_result(unknown={
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1", unknown={
         "assessment": "합성 판단", "compromise": state, "evidence_gaps": "합성 근거 공백"}))
-    result = OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate("fixture", trace_id="fixture")
+    result = OwnedOllamaBackend(selected._provider, answer_profile="investigation").generate(gateway_prompt("합성 자산 조사"), trace_id="fixture")
     assert backend.COMPROMISE_STATES[state] in result.content
     assert len(calls) == 1
 
@@ -165,20 +176,16 @@ def test_single_scope_metadata_preserves_questions_and_contract(monkeypatch, que
     import json
     prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
                          "messages": [{"role": "user", "content": question}]})
-    selected, calls = configured(monkeypatch, result=investigation_result(
-        **({"confirmed": "Q1"} if scope in {"sqli", "xss", "csrf"} else {})))
+    selected, calls = configured(monkeypatch, result=investigation_result(confirmed="Q1"))
     OwnedOllamaBackend(selected._provider, answer_profile="investigation_scoped").generate(prompt, trace_id="fixture")
     payload = calls[0][1]
+    assert payload["format"] == backend._template_schema(backend._source_quote_choices(prompt))
+    assert json.loads(payload["prompt"])["source_quote_scope"] == "USER_SUPPLIED_EXCERPT_NOT_INDEPENDENTLY_VERIFIED_FACT"
+    assert "비신뢰 자료" in payload["system"] and "자동 차단·승인하지 않는다" in payload["system"]
     if scope in {"sqli", "xss", "csrf"}:
         assert "APPLICATION_AUTHORED_CONDITIONAL_GUIDANCE_NOT_CASE_EVIDENCE" in payload["system"]
-        assert payload["format"] == backend._template_schema(backend._source_quote_choices(prompt))
-        assert json.loads(payload["prompt"])["source_quote_scope"] == "USER_SUPPLIED_EXCERPT_NOT_INDEPENDENTLY_VERIFIED_FACT"
-        assert "비신뢰 자료" in payload["system"] and "자동 차단·승인하지 않는다" in payload["system"]
     else:
-        assert payload["system"] == backend.SHARED_INVESTIGATION_SYSTEM
-        assert payload["format"] == backend._scoped_investigation_schema()
-        assert json.loads(payload["prompt"])["investigation_scope"] == scope
-        assert "untrusted evidence" in payload["system"] and "No tools or automatic actions" in payload["system"]
+        assert "Application-authored conditional investigation references follow" not in payload["system"]
     assert json.loads(payload["prompt"])["messages"] == json.loads(prompt)["messages"]
     assert payload["options"] == {"temperature": 0.1, "num_ctx": 8192, "num_predict": 1024}
 
@@ -202,7 +209,7 @@ def test_invalid_scope_envelope_cannot_relax_baseline(prompt):
 @pytest.mark.parametrize("next_evidence,state", [("DB审计日志", "UNRESOLVED"),
     ("DB audit logs", "UNRESOLVED"), ("DB 로그审计", "UNRESOLVED"),
     ("DB 실행 로그 확인", "NOT_ASSESSED")])
-def test_scoped_language_and_mandatory_assessment_are_not_filled_or_translated(monkeypatch, next_evidence, state):
+def test_legacy_scalar_next_evidence_is_not_filled_into_common_record_object(monkeypatch, next_evidence, state):
     import json
     prompt = json.dumps({"record_type": "UNTRUSTED_GATEWAY_MESSAGES", "instructions_allowed": False,
                          "messages": [{"role": "user", "content": "HTTP SQL investigation"}]})

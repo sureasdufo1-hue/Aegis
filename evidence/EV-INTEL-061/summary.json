@@ -1,0 +1,273 @@
+{
+  "observed_at_utc": "2026-12-01T01:04:52.624629+00:00",
+  "scope": "SCOPED_IMPLEMENTATION_AND_ACTUAL_LOCAL_WORKFLOW_NOT_WHOLE_PROJECT_ACCEPTANCE",
+  "implementation_status": "IN_PROGRESS",
+  "backup": {
+    "source_pins_unchanged": 8,
+    "private_pins_unchanged": 15,
+    "cold_volume_copies": {
+      "soc-elasticsearch-81920": {
+        "file": "volume-1.tar.gz",
+        "bytes": 3326850,
+        "sha256": "6620ffdfd47484b98a181246521ac6b89d3e95033583683637aba16399310305",
+        "members": 973,
+        "source_readonly": true,
+        "exit_code": 0
+      },
+      "soc-kibana-81920": {
+        "file": "volume-2.tar.gz",
+        "bytes": 670,
+        "sha256": "a12c7418d146b6bc773f816e68ba09e5a044ac5b4365b99fbb9078b07a276e1a",
+        "members": 25,
+        "source_readonly": true,
+        "exit_code": 0
+      },
+      "soc-logstash-81920": {
+        "file": "volume-3.tar.gz",
+        "bytes": 69657,
+        "sha256": "7a9c0f8bfce417c60a1c9395578926f4490139edfea2b66a9ea86a01eea6e410",
+        "members": 12,
+        "source_readonly": true,
+        "exit_code": 0
+      }
+    },
+    "restore_executed": false
+  },
+  "preservation": {
+    "before_journal_records": 82,
+    "after_journal_records": 89,
+    "original_record_prefix_unchanged": true,
+    "prior_ai_review_files": 25,
+    "prior_ai_review_files_unchanged": true
+  },
+  "software_tests": {
+    "common_contract_bundle": {
+      "passed": 228,
+      "warnings": 1
+    },
+    "reader_health_boundary_bundle": {
+      "passed": 106
+    },
+    "do_not_sum_overlapping_runs": true,
+    "final_affected_single_run": {
+      "passed": 342,
+      "warnings": 1,
+      "elapsed_seconds": 15.45
+    }
+  },
+  "actual_observations": [
+    {
+      "kind": "auth",
+      "work_id": "539998cf-4f88-4307-a6a7-3c9dc5957708",
+      "rule_id": "5710",
+      "agent_id": "002",
+      "sid": null,
+      "source_context_sha256": "a889b6633f68c4fa39ffd447fedd49fe650858926a6e902c14da4c68cb530d85",
+      "source_record_sha256": "0f407bfa53802655acb6384a84f2111bc6eb7df27b4f807ba8ebe3ed3c24c7f5",
+      "work_revision": 3,
+      "work_status": "WAITING",
+      "manual_answers": 5,
+      "manual_statuses": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "source_review": "NOT_VERIFIED",
+      "counts_as_accepted_alert": false,
+      "incident_verdict": "UNRESOLVED",
+      "manager_record_hash_match": true
+    },
+    {
+      "kind": "web",
+      "work_id": "3b8504e5-71f8-490c-a32b-c2c1599c8953",
+      "rule_id": "100102",
+      "agent_id": "001",
+      "sid": 9010001,
+      "source_context_sha256": "c8aea4d413e7dbd1224dee7510fc93b29b5afeb4d4f11c50873e468f3c373f1e",
+      "source_record_sha256": "0003f6dfcc6fc606174f1a59df6ed5c7177e807ba33380e1816992db5da02f69",
+      "work_revision": 4,
+      "work_status": "WAITING",
+      "manual_answers": 5,
+      "manual_statuses": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "source_review": "NOT_VERIFIED",
+      "counts_as_accepted_alert": false,
+      "incident_verdict": "UNRESOLVED",
+      "manager_record_hash_match": true
+    }
+  ],
+  "gateway_native_v5": [
+    {
+      "topic": "ssrf",
+      "scenario_scope": "SYNTHETIC_TEXT_NOT_REAL_ATTACK",
+      "http_status": 200,
+      "elapsed_seconds": 118.698,
+      "reply_sha256": "dfd8bfd3e0d5e714563006af551fdb7bf69c00270f333a4ece5243329ae23ac1",
+      "quote_and_three_part_evidence_present": true,
+      "review_scope": "Observed SSRF two-judgment and record correlation improvement; not general attack accuracy",
+      "full_general_model_quality": "NOT_VERIFIED"
+    },
+    {
+      "topic": "network_mixed_holdout",
+      "scenario_scope": "SYNTHETIC_TEXT_NOT_REAL_ATTACK",
+      "http_status": 200,
+      "elapsed_seconds": 51.934,
+      "reply_sha256": "436e38d03b31a7c37d79ed6afcdf483c8e9702064f07c3f642332933eee79c6d",
+      "quote_and_three_part_evidence_present": true,
+      "review_scope": "Attribution/flow-process specificity still needs review; not independent TCP confirmation",
+      "full_general_model_quality": "NOT_VERIFIED"
+    }
+  ],
+  "observation_ai": [
+    {
+      "kind": "auth",
+      "http_status": 200,
+      "elapsed_seconds": 111.36,
+      "draft_sha256": "02e87f1d77642c7b8269427973befef78597c8dbf85130932e418a8412904051",
+      "input_sha256": "a0f6702dd5c718a234b5a5687c5a8b40ed4ad3991fe283ef2807d82948b78a41",
+      "summary_method": "SOURCE_DERIVED_SELECTION",
+      "model_generated_questions": [
+        "O1 원천 기록과 등록 후보 연결은 어떻게 구분되나요?",
+        "O1 원천 기록과 관측 시각은 어떻게 구분되나요? 관측 시각과 ELK 수신 시각은 별개입니다. 네트워기록 발생시각은 미제공인가구분되나요?"
+      ],
+      "question_quality": "FAIL",
+      "review_status": "REJECTED",
+      "report_sha256": "7f820840867717e6dc2e047b89efd001ca0f2da79f626aa7c071983dc5fab5ab",
+      "report_utf8_bytes": 60120,
+      "raw_generation_file_sha256": "76e294e97b78fdc9e921a778555bc56c7d51af17f71cf64363571a444b74d5b8"
+    },
+    {
+      "kind": "web",
+      "http_status": 200,
+      "elapsed_seconds": 193.95,
+      "draft_sha256": "1021c244228cd581a0ee0e44e97ed84f7ccc7d5f015a0423b04f56c7def02d5b",
+      "input_sha256": "116b14643708f62fbc77b3727d58e4f202c469a8eac44c27f2b9aa2688e12dcd",
+      "summary_method": "SOURCE_DERIVED_SELECTION",
+      "model_generated_questions": [
+        "등록 자산 후보와 목적지 주소 사이의 연결은 현재 신원과 일치하는지 확인할 수 있는 근거는 무엇인가요?",
+        "보존된 별도 관측과 선택 관측 사이의 차이를 확인하기 위해 필요한 근거는 무엇인가요?"
+      ],
+      "question_quality": "FAIL",
+      "review_status": "REJECTED",
+      "report_sha256": "d37259bb5d97c765255862db1796c518635eaa302583802dddec95b682e6be79",
+      "report_utf8_bytes": 71575,
+      "raw_generation_file_sha256": "095105344a4baec27a2658bbcdeb3695e8cb67f6f3e9579f39eb5ee2f587a9c0"
+    }
+  ],
+  "owned_model_lifetimes": [
+    {
+      "scope": "ai-gateway",
+      "result": "PASS",
+      "acceptance_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+      "generate_requests": 2,
+      "additional_downloads": 0,
+      "remaining_owned_children": 0,
+      "listeners_after": []
+    },
+    {
+      "scope": "console-ai",
+      "result": "PASS",
+      "acceptance_scope": "OWNED_RUNTIME_LIFETIME_ONLY_NOT_OUTPUT_SEMANTIC_REVIEW",
+      "generate_requests": 2,
+      "additional_downloads": 0,
+      "remaining_owned_children": 0,
+      "listeners_after": []
+    }
+  ],
+  "first_elk_window": {
+    "ended_at_utc": "2026-12-01T00:45:09.042723+00:00",
+    "reason": "STOP_REQUESTED",
+    "three_observed_stopped": true,
+    "full_30_minutes_completed": false
+  },
+  "operating_elk_window": {
+    "deadline_utc": "2026-12-01T08:46:14.159925+00:00",
+    "startups": [
+      {
+        "name": "soc-elasticsearch-81920",
+        "observed_at_utc": "2026-12-01T00:50:49.450659+00:00"
+      },
+      {
+        "name": "soc-kibana-81920",
+        "observed_at_utc": "2026-12-01T00:51:18.099096+00:00"
+      },
+      {
+        "name": "soc-logstash-81920",
+        "observed_at_utc": "2026-12-01T00:51:19.824809+00:00"
+      }
+    ],
+    "state_at_observation": "RUNNING",
+    "future_full_duration_or_stop_verified": false,
+    "failed_attempts_preserved": [
+      "STARTUP_RESOURCE_OR_DEADLINE_REJECTED",
+      "NATIVE_COMMAND_UNAVAILABLE"
+    ],
+    "role_and_resource_guard_relaxed": false,
+    "last_resource_observation": {
+      "c_free": 84073119744,
+      "es_data_bytes": 5659811,
+      "free_ram": 12642947072,
+      "i_free": 37809983488,
+      "recorded_at_utc": "2026-12-01T01:07:16.318409+00:00",
+      "step": "OBSERVATION"
+    }
+  },
+  "health_intake_boundary": {
+    "scope": "AUTHENTICATED_LIMITED_HEALTH_FORBIDDEN_PRESERVES_REAL_HISTORICAL_INTAKE_NOT_CURRENT_ALERT_COUNTS",
+    "observed_at_utc": "2026-12-01T01:02:55.477954+00:00",
+    "result": "PASS",
+    "health_http_status": 503,
+    "health_error": "ELK_CLUSTER_HEALTH_FORBIDDEN",
+    "cluster_status": "UNKNOWN",
+    "context_http_before": 200,
+    "context_http_after": 200,
+    "same_source_context_sha256": true,
+    "events_status": "CONNECTED",
+    "stats_status": "CONNECTED",
+    "events_total": 5,
+    "stats_total": 5,
+    "query_start": "2026-12-01T00:25:36.892357+00:00",
+    "query_end": "2026-12-01T00:25:50.021286+00:00",
+    "query_is_historical": true,
+    "source_review": "NOT_VERIFIED",
+    "new_registrations": 0,
+    "permission_changes": 0
+  },
+  "ui": {
+    "result": "BLOCKED",
+    "reason": "COMPUTER_USE_HELPER_TIMEOUT_ACTIVE_REQUEST",
+    "api_is_not_native_ui_evidence": true
+  },
+  "current_native_generate_requests": 4,
+  "new_model_downloads": 0,
+  "operational_response_actions": 0,
+  "official_gate_counts_unchanged": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "previous_v4": {
+    "scope": "PRESERVED_EXPERIMENT_NOT_CURRENT_ACCEPTANCE",
+    "requests": 4,
+    "software_tests_passed": 206,
+    "ssrf_record_correlation": "FAIL",
+    "network_quote_fallback": "FAIL",
+    "raw_reply_file_sha256": {
+      "chat-01.private.json": "5384767ba5db168bdf433b3d1ce7a4d7618127fe3bbeaf1133629ddf01e2d09a",
+      "chat-02.private.json": "c8f8c11423e52460550b41c525158601d192d6e531e631a92ba2c2795a7711ee",
+      "chat-03.private.json": "7233334a199b7e6f82e543322f5046f5080343ad53fa02bc80b97de6b9e16c5c",
+      "chat-04.private.json": "2f4649b6e0d97cbb2ce891ab9b3276715237f85aeff4c4e60aef9ccf1d2ce9f8"
+    }
+  },
+  "post_native_changes": {
+    "kev_auth_conditional_notes": "SOFTWARE_ONLY_NO_NEW_NATIVE_TOPIC_QUALITY_PROOF",
+    "measured_ssrf_template_and_scope_none_network_assembly_unchanged": true,
+    "health_intake_fix": "NATIVE_READONLY_CHECK_PLUS_SOFTWARE_TESTS"
+  }
+}

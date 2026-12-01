@@ -1,6 +1,7 @@
 """Synthetic transport/CA fixtures, not an Elasticsearch or TLS runtime proof."""
 import json
 import ssl
+import urllib.error
 from copy import deepcopy
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
@@ -234,6 +235,73 @@ def test_identity_failure_never_dispatches_search_and_backend_error_is_fixed(con
     assert elk.get_elk_events()["total"] is None and len(transport.calls) == 1
     transport.fail = True
     assert "SYNTHETIC_PRIVATE" not in json.dumps(elk.get_elk_events())
+
+
+def _admitted_selection(transport):
+    selected = row()
+    selected["_source"]["event"]["id"] = selected["_id"]
+    selected["_source"]["aegis"].update(source_binding_id="synthetic-source-binding",
+        profile_sha256="e" * 64, ingest_mode="ONLINE")
+    selected["_source"]["wazuh"]["manager"] = {"name": "synthetic-manager"}
+    transport.value = response([selected])
+    result = elk.get_elk_events()
+    identity = result["investigation_observations"]["rows"][0]["id"]
+    return identity, elk.get_elk_observation_context(identity)
+
+
+def test_health_privilege_403_preserves_exact_fresh_intake_without_renewal(configured, monkeypatch):
+    _, transport, clock = configured
+    identity, context = _admitted_selection(transport)
+    original = transport.request
+
+    def limited_reader(method, path, payload=None):
+        if path == "/_cluster/health":
+            transport.calls.append((method, path, deepcopy(payload)))
+            raise urllib.error.HTTPError("https://127.0.0.1:9201" + path, 403,
+                                         "SYNTHETIC_PRIVATE_NATIVE_DIAGNOSTIC", None, None)
+        return original(method, path, payload)
+
+    monkeypatch.setattr(transport, "request", limited_reader)
+    before = len(transport.calls)
+    health = elk.get_elk_cluster_health()
+    assert health["status"] == health["elasticsearch"]["status"] == "UNAVAILABLE"
+    assert health["error"] == "ELK_CLUSTER_HEALTH_FORBIDDEN" and health["cluster_status"] == "UNKNOWN"
+    assert health["nodes"] is health["active_primary_shards"] is health["active_shards_percent"] is None
+    assert "SYNTHETIC_PRIVATE" not in json.dumps(health)
+    assert [call[1] for call in transport.calls[before:]] == ["/_security/_authenticate", "/_cluster/health"]
+    assert elk.get_elk_observation_context(identity) == context
+    clock[0] = NOW + timedelta(seconds=60)
+    with pytest.raises(ValueError):
+        elk.get_elk_observation_context(identity)
+
+
+@pytest.mark.parametrize("operation,path,code,expire_during_request", [
+    ("health", "/_security/_authenticate", 403, False),
+    ("events", "/" + INDEX + "/_search", 403, False),
+    ("health", "/_cluster/health", 401, False),
+    ("health", "/_cluster/health", 403, True),
+])
+def test_auth_search_and_expired_health_failures_still_revoke_intake(
+        configured, monkeypatch, operation, path, code, expire_during_request):
+    config, transport, clock = configured
+    identity, _ = _admitted_selection(transport)
+    original = transport.request
+
+    def denied(method, requested_path, payload=None):
+        if requested_path == path:
+            transport.calls.append((method, requested_path, deepcopy(payload)))
+            if expire_during_request:
+                clock[0] = config.review_expires_at
+            raise urllib.error.HTTPError("https://127.0.0.1:9201" + path, code,
+                                         "SYNTHETIC_PRIVATE_NATIVE_DIAGNOSTIC", None, None)
+        return original(method, requested_path, payload)
+
+    monkeypatch.setattr(transport, "request", denied)
+    result = elk.get_elk_cluster_health() if operation == "health" else elk.get_elk_events()
+    assert result["status"] == "UNAVAILABLE" and result["error"] == "ELK_READER_UNAVAILABLE"
+    assert "SYNTHETIC_PRIVATE" not in json.dumps(result)
+    with pytest.raises(ValueError):
+        elk.get_elk_observation_context(identity)
 
 
 def test_expiry_clock_regression_and_reconfiguration_invalidate_results(configured):
