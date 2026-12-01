@@ -185,7 +185,11 @@
             line.append(info, button("조사 열기 →", {"data-work-action": "open", "data-work-id": row.work_id}, "op-text-button"));workPanel.append(line); });
         if (!pending.length) empty(workPanel, view.worksKnown ? "이 범위에 미종료 업무가 없습니다" : "업무 자료 미확인", "업무 종료는 원천 승인·침해 부재와 별도입니다.");
         shell.append(workPanel); const boundary = n("details", "op-boundary");boundary.append(n("summary", "", "집계 범위와 출처"), n("p", "", "현재 로그는 Manager 마지막 64KiB·최대 20행에서 최근 15분 기록을 선택합니다. 전체 접속량·공격 건수·탐지율·가용성 지표가 아닙니다. 원천 미검토와 침해 미확인을 유지합니다. 등록 업무에는 보존·미확인 자료가 포함되며 합성 업무는 제외합니다. 보존 관측 그래프와 아래 사례·자산 화면은 현재 로그와 별도입니다."));shell.append(boundary);
-        target.replaceChildren(shell);return view;
+        target.replaceChildren(shell);
+        if (typeof globalThis.__aegisSyncTacticalHub === "function") {
+            globalThis.__aegisSyncTacticalHub(model.logs || null);
+        }
+        return view;
     }
     globalThis.AegisOperations = Object.freeze({project, render});
 })();
@@ -562,19 +566,32 @@
         host.replaceChildren(banner, grid, vizGrid);
     }
 
-    async function refreshTacticalStrip() {
+    let lastCollectionData = null;
+    let lastCanaryData = null;
+    let lastWatchlistData = null;
+
+    async function refreshAuxiliaryFeeds() {
         if (!document.getElementById("aegis-tactical-strip") || typeof fetch !== "function") return;
         try {
-            const [colRes, canRes, wlRes] = await Promise.all([
-                fetch("/api/console/collection-logs").then(r => r.ok ? r.json() : null).catch(() => null),
+            const [canRes, wlRes] = await Promise.all([
                 fetch("/api/console/ai-canary").then(r => r.ok ? r.json() : null).catch(() => null),
                 fetch("/api/console/deception-watchlist").then(r => r.ok ? r.json() : null).catch(() => null),
             ]);
-            renderTacticalStrip(colRes, canRes, wlRes);
+            if (canRes) lastCanaryData = canRes;
+            if (wlRes) lastWatchlistData = wlRes;
+            renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
         } catch (_) {
-            renderTacticalStrip(null, null, null);
+            renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
         }
     }
+
+    globalThis.__aegisSyncTacticalHub = function syncTacticalHub(collectionPayload) {
+        if (collectionPayload && typeof collectionPayload === "object") {
+            lastCollectionData = collectionPayload;
+        }
+        renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
+        refreshAuxiliaryFeeds();
+    };
 
     function init() {
         let saved = "daylight";
@@ -587,11 +604,8 @@
                 applyTheme(current === "daylight" ? "midnight" : "daylight");
             });
         }
-        const refreshBtn = document.getElementById("refresh-button");
-        if (refreshBtn) refreshBtn.addEventListener("click", () => { setTimeout(refreshTacticalStrip, 400); });
-        renderTacticalStrip(null, null, null);
-        refreshTacticalStrip();
-        setInterval(() => { if (!document.hidden) refreshTacticalStrip(); }, 30000);
+        renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
+        setTimeout(refreshAuxiliaryFeeds, 1200);
     }
 
     if (document.readyState === "loading") {
