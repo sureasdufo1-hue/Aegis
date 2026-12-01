@@ -196,18 +196,18 @@
    ============================================================================ */
 (() => {
     if (typeof document === "undefined") return;
-    const STORAGE_KEY = "aegis-theme-mode";
+    const STORAGE_KEY = "aegis-theme-mode-v2";
     const SVG_NS = "http://www.w3.org/2000/svg";
 
     function applyTheme(mode) {
-        const chosen = mode === "daylight" ? "daylight" : "midnight";
+        const chosen = mode === "midnight" ? "midnight" : "daylight";
         document.documentElement.setAttribute("data-theme", chosen);
         const meta = document.querySelector('meta[name="color-scheme"]');
         if (meta) meta.setAttribute("content", chosen === "daylight" ? "light" : "dark");
         const btn = document.getElementById("theme-mode-toggle");
         const lbl = document.getElementById("theme-mode-label");
         if (btn) btn.setAttribute("aria-pressed", String(chosen === "daylight"));
-        if (lbl) lbl.textContent = chosen === "daylight" ? "Daylight Sky Glass" : "Midnight War Room";
+        if (lbl) lbl.textContent = chosen === "daylight" ? "VisionOS Sky Glass" : "Midnight War Room";
         try { localStorage.setItem(STORAGE_KEY, chosen); } catch (_) {}
     }
 
@@ -371,13 +371,13 @@
     }
 
     function init() {
-        let saved = "midnight";
-        try { saved = localStorage.getItem(STORAGE_KEY) || "midnight"; } catch (_) {}
+        let saved = "daylight";
+        try { saved = localStorage.getItem(STORAGE_KEY) || "daylight"; } catch (_) {}
         applyTheme(saved);
         const toggle = document.getElementById("theme-mode-toggle");
         if (toggle) {
             toggle.addEventListener("click", () => {
-                const current = document.documentElement.getAttribute("data-theme") || "midnight";
+                const current = document.documentElement.getAttribute("data-theme") || "daylight";
                 applyTheme(current === "daylight" ? "midnight" : "daylight");
             });
         }

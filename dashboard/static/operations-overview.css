@@ -418,3 +418,122 @@ html[data-theme="daylight"] .op-work-status { background: rgba(217, 119, 6, 0.14
 @media (max-width: 700px) {
     .trap-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ============================================================================
+   Concept B: VisionOS Sky Glass — Elevated Frosted Glassmorphism Polish
+   ============================================================================ */
+html[data-theme="daylight"] {
+    --tactical-bg:
+        radial-gradient(ellipse 80% 55% at 8% -5%, rgba(56, 189, 248, 0.24), transparent 55%),
+        radial-gradient(ellipse 65% 50% at 94% 4%, rgba(99, 102, 241, 0.16), transparent 52%),
+        radial-gradient(ellipse 55% 45% at 52% 100%, rgba(14, 165, 233, 0.12), transparent 55%),
+        linear-gradient(180deg, #e7f1fd 0%, #f3f8ff 48%, #f8fbff 100%);
+    --tactical-card: rgba(255, 255, 255, 0.74);
+    --tactical-subcard: rgba(240, 247, 255, 0.82);
+    --tactical-border: rgba(148, 184, 224, 0.45);
+    --tactical-glow:
+        0 14px 36px rgba(15, 41, 82, 0.07),
+        0 2px 6px rgba(15, 41, 82, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="daylight"] .sidebar {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border-right: 1px solid rgba(148, 184, 224, 0.42) !important;
+    box-shadow: 4px 0 24px rgba(15, 41, 82, 0.04);
+}
+html[data-theme="daylight"] .topbar {
+    background: rgba(255, 255, 255, 0.76) !important;
+    border-bottom: 1px solid rgba(148, 184, 224, 0.42) !important;
+    box-shadow: 0 4px 20px rgba(15, 41, 82, 0.04);
+}
+html[data-theme="daylight"] .brand strong,
+html[data-theme="daylight"] .breadcrumb strong,
+html[data-theme="daylight"] h1,
+html[data-theme="daylight"] h2,
+html[data-theme="daylight"] h3 {
+    color: #0f172a;
+}
+html[data-theme="daylight"] .nav-button {
+    color: #334155;
+    border-radius: 10px;
+}
+html[data-theme="daylight"] .nav-button:hover {
+    background: rgba(2, 132, 199, 0.09);
+    color: #0369a1;
+}
+html[data-theme="daylight"] .nav-button.is-active {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+}
+html[data-theme="daylight"] .nav-button.is-active svg { color: #ffffff; }
+
+html[data-theme="daylight"] .sidebar-note,
+html[data-theme="daylight"] .scope-notice,
+html[data-theme="daylight"] .surface,
+html[data-theme="daylight"] .metric,
+html[data-theme="daylight"] .tactical-card,
+html[data-theme="daylight"] .twokey-strip,
+html[data-theme="daylight"] .op-metric,
+html[data-theme="daylight"] .op-panel,
+html[data-theme="daylight"] .op-source-strip,
+html[data-theme="daylight"] .op-history,
+html[data-theme="daylight"] .operations-reference,
+html[data-theme="daylight"] .operations-disclosure {
+    background: rgba(255, 255, 255, 0.74) !important;
+    border: 1px solid rgba(148, 184, 224, 0.44) !important;
+    border-radius: 16px;
+    box-shadow: var(--tactical-glow);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+html[data-theme="daylight"] .scope-select,
+html[data-theme="daylight"] .button-secondary,
+html[data-theme="daylight"] .theme-toggle-button {
+    background: rgba(255, 255, 255, 0.86) !important;
+    border: 1px solid rgba(148, 184, 224, 0.55) !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 8px rgba(15, 41, 82, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+html[data-theme="daylight"] .op-button {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+}
+html[data-theme="daylight"] .op-button:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
+    transform: translateY(-1px);
+}
+html[data-theme="daylight"] .topo-node-box {
+    fill: rgba(255, 255, 255, 0.92);
+    stroke: rgba(148, 184, 224, 0.72);
+    filter: drop-shadow(0 4px 10px rgba(15, 41, 82, 0.07));
+}
+html[data-theme="daylight"] .topo-node-box.is-alert {
+    fill: rgba(255, 241, 242, 0.96);
+    stroke: #e11d48;
+}
+html[data-theme="daylight"] .trap-item,
+html[data-theme="daylight"] .canary-banner,
+html[data-theme="daylight"] .twokey-badge {
+    background: rgba(244, 249, 255, 0.88);
+    border-color: rgba(148, 184, 224, 0.52);
+}
+html[data-theme="daylight"] .trap-item.is-hooked,
+html[data-theme="daylight"] .canary-banner.is-triggered {
+    background: rgba(255, 241, 242, 0.92);
+    border-color: rgba(225, 29, 72, 0.45);
+}
+html[data-theme="daylight"] .tactical-pill {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(148, 184, 224, 0.55);
+}
+html[data-theme="daylight"] .operations-reference > summary,
+html[data-theme="daylight"] .operations-disclosure > summary {
+    color: #1e293b;
+    font-weight: 600;
+}
