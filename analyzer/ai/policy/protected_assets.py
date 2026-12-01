@@ -25,7 +25,12 @@ PROTECTED_NETWORKS = [
     ipaddress.ip_network("10.77.10.0/24"),    # ZONE-MGMT
     ipaddress.ip_network("127.0.0.0/8"),       # Loopback
     ipaddress.ip_network("172.24.0.0/16"),     # Docker SIEM Network
+    ipaddress.ip_network("::1/128"),           # IPv6 Loopback
 ]
+
+_PROTECTED_IP_OBJECTS = {
+    ipaddress.ip_address(ip): desc for ip, desc in PROTECTED_IPS.items()
+}
 
 
 def is_protected_asset(target_ip_or_cidr: str) -> tuple[bool, str | None]:
@@ -35,21 +40,26 @@ def is_protected_asset(target_ip_or_cidr: str) -> tuple[bool, str | None]:
     """
     clean_target = target_ip_or_cidr.strip()
 
-    # Exact IP check
+    # Exact string IP check
     if clean_target in PROTECTED_IPS:
         return True, f"Explicitly protected host: {PROTECTED_IPS[clean_target]}"
 
-    # Subnet membership check
+    # Canonical IP / CIDR membership & overlap checks (prevents /32, /24, /128, and non-canonical IPv6 bypass)
     try:
         if "/" in clean_target:
             target_net = ipaddress.ip_network(clean_target, strict=False)
+            for p_ip, desc in _PROTECTED_IP_OBJECTS.items():
+                if p_ip.version == target_net.version and p_ip in target_net:
+                    return True, f"Target CIDR {clean_target} contains protected host {p_ip}: {desc}"
             for p_net in PROTECTED_NETWORKS:
-                if target_net.overlaps(p_net):
+                if p_net.version == target_net.version and target_net.overlaps(p_net):
                     return True, f"Target CIDR {clean_target} overlaps with protected network {p_net}"
         else:
             ip_obj = ipaddress.ip_address(clean_target)
+            if ip_obj in _PROTECTED_IP_OBJECTS:
+                return True, f"Explicitly protected host: {_PROTECTED_IP_OBJECTS[ip_obj]}"
             for p_net in PROTECTED_NETWORKS:
-                if ip_obj in p_net:
+                if p_net.version == ip_obj.version and ip_obj in p_net:
                     return True, f"Target IP {clean_target} resides inside protected management network {p_net}"
     except ValueError:
         # Invalid IP format

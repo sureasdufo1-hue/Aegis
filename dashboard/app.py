@@ -20,6 +20,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from dashboard.pcap_carver import PcapIntegrityError, pcap_carver_engine
 from dashboard.xai_engine import EvidenceUnavailable, xai_engine
@@ -199,10 +200,17 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="SOC Lab - Suricata, Snort & AI Copilot Monitoring Center",
     lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
 )
 
-# Same-origin console only; retired writes never reach handlers or body parsing.
+# Same-origin console only; reject untrusted Host headers (DNS rebinding) and retired writes.
 app.add_middleware(SafeWriteBoundary)
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["127.0.0.1", "localhost", "[::1]", "testserver"],
+)
 
 
 @app.exception_handler(ApprovalRepositoryError)
@@ -1114,7 +1122,16 @@ def get_incident_report_printable_html(
     """Render a report from the same source selection as JSON and Markdown."""
     report = _select_incident_report(incident_id, source=source, scenario=scenario,
                                      include_synthetic=include_synthetic)
-    return HTMLResponse(content=report.to_html_printable(), headers={"Cache-Control": "no-store"})
+    return HTMLResponse(
+        content=report.to_html_printable(),
+        headers={
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+        },
+    )
 
 
 @app.get("/api/action-proposals")
