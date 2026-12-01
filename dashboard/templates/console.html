@@ -13,6 +13,7 @@
     <script src="/static/operations-overview.js" defer></script>
     <link rel="stylesheet" href="/static/security-audit-intel.css">
     <script src="/static/security-audit-intel.js" defer></script>
+    <script src="/static/soc-pillars.js" defer></script>
     <script src="/static/workspace.js" defer></script>
     <script src="/static/investigation-work.js" defer></script>
     <script src="/static/console.js" defer></script>
@@ -27,12 +28,25 @@
             <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27H3Z"/><path d="M11 21h10M13.5 16h5"/></svg>
             <span><strong>AEGIS</strong><small>Security operations</small></span>
         </a>
-        <div class="workspace-label">관제 워크스페이스</div>
+        <div class="workspace-label">핵심 4대 관제</div>
         <nav class="main-nav" aria-label="관제 화면">
             <button class="nav-button is-active" type="button" data-view="overview" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                <span>대시보드</span>
+                <span>관제 대시보드</span>
             </button>
+            <button class="nav-button" type="button" data-view="deception">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>진저브레드 (선제 방어)</span>
+            </button>
+            <button class="nav-button" type="button" data-view="intelligence">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m7.2 10.8 8.6-4.6m-8.6 7 8.6 4.6M18 7.5v9"/></svg>
+                <span>AI for Sec</span>
+            </button>
+            <button class="nav-button" type="button" data-view="sec-for-ai">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span>Sec for AI</span>
+            </button>
+            <div class="workspace-label">상세 조사 · 기록</div>
             <button class="nav-button" type="button" data-view="alerts">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19h18.4Z"/><path d="M12 9v4m0 3v.1"/></svg>
                 <span>경보·사건</span><span class="nav-count" id="navigation-alert-count" hidden></span>
@@ -52,10 +66,6 @@
             <button class="nav-button" type="button" data-view="assets">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/><path d="M7 6h.1M7 18h.1M12 9v6"/></svg>
                 <span>자산·통합 결과</span>
-            </button>
-            <button class="nav-button" type="button" data-view="intelligence">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m7.2 10.8 8.6-4.6m-8.6 7 8.6 4.6M18 7.5v9"/></svg>
-                <span>인텔리전스</span>
             </button>
             <button class="nav-button" type="button" data-view="evidence">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6ZM14 3v5h4M9 12h6m-6 4h4"/></svg>
@@ -214,7 +224,81 @@
                 </div>
             </section>
 
-            <section class="page-view" id="view-intelligence" data-page="intelligence" aria-label="보안 인텔리전스 및 자가 보안 감사" hidden>
+            <section class="page-view" id="view-deception" data-page="deception" aria-label="진저브레드 선제적 기만 방어" hidden>
+                <section class="surface security-audit-hub" aria-labelledby="deception-hub-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="deception-hub-title">진저브레드 · 선제적 기만 방어 관제</h2>
+                            <p>웹 미끼(Gingerbread)와 비웹 TCP 3000 Fake SSH Honey-Port로 오탐 없이 공격자를 먼저 포착하고, Fast-Path nftables 커널 TTL 자동 차단과 Slow-Path 비동기 AI 브리핑으로 이어집니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <button id="deception-refresh" class="button button-primary" type="button">선제 차단 현황 새로고침</button>
+                            <button class="button button-secondary" type="button" data-view="collection">수집 로그 확인</button>
+                        </div>
+                    </div>
+                    <div class="sa-kpi-grid">
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">운영 중인 기만 함정</span><strong class="sa-kpi-value">4곳</strong><span class="sa-kpi-sub">웹 미끼 3곳 · TCP 3000 포트 1곳</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">현재 활성 차단 IP</span><strong class="sa-kpi-value" id="deception-kpi-blocked">0</strong><span class="sa-kpi-sub">table inet aegis_deception (TTL)</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">누적 선제 차단 기록</span><strong class="sa-kpi-value" id="deception-kpi-total">0</strong><span class="sa-kpi-sub">Zero-FP 규칙 100141~100143</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">Slow-Path AI 브리핑</span><strong class="sa-kpi-value" id="deception-kpi-briefings">0</strong><span class="sa-kpi-sub">비동기 타임라인 · MITRE 매핑</span></div>
+                    </div>
+                    <div class="sa-delta-banner">
+                        <strong>선제적 방어 파이프라인 (Fast-Path 47.83ms → Slow-Path Async)</strong>
+                        <ul class="sa-delta-list">
+                            <li>웹 미끼(/backup/.env.prod, /api/v1/internal-keys) &amp; 비웹 TCP 3000 Fake SSH 접근 → Wazuh 100140~100143 확정</li>
+                            <li>보호 자산 화이트리스트(10.77.10.0/24, victim 10.77.30.20, CIDR/IPv6 정규화) 검증 후 격리 테이블에 커널 TTL 자동 차단</li>
+                            <li>일반 노이즈 IDS 경보는 자동 차단하지 않고 2인 승인(HITL) 경계 유지</li>
+                        </ul>
+                    </div>
+                    <div class="sa-split">
+                        <div>
+                            <h3 class="sa-subhead">실시간 선제 차단 목록 (Malicious IP Watchlist)</h3>
+                            <div id="deception-watchlist-root" aria-live="polite"><div class="sa-empty">선제 차단 목록을 불러오는 중입니다...</div></div>
+                        </div>
+                        <div>
+                            <h3 class="sa-subhead">Slow-Path 비동기 AI 사건 브리핑</h3>
+                            <div id="deception-briefings-root" aria-live="polite"><div class="sa-empty">비동기 AI 브리핑을 불러오는 중입니다...</div></div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="page-view" id="view-sec-for-ai" data-page="sec-for-ai" aria-label="Sec for AI 보안 게이트웨이" hidden>
+                <section class="surface security-audit-hub" aria-labelledby="sec-for-ai-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="sec-for-ai-title">Sec for AI · AI 보안 게이트웨이 &amp; Prompt Canary</h2>
+                            <p>AI 모델과 RAG 파이프라인을 프롬프트 유출, 비밀정보 노출, 권한 우회, 무단 조치 실행으로부터 보호하는 4중 보안 경계입니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <button id="sec-for-ai-refresh" class="button button-primary" type="button">카나리 감시 조회</button>
+                            <button class="button button-secondary" type="button" data-view="intelligence">AI for Sec (CTEM) 이동</button>
+                        </div>
+                    </div>
+                    <div class="sa-kpi-grid">
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">AI Prompt Canary 상태</span><strong class="sa-kpi-value" id="sec-for-ai-canary-count">안전 (0건)</strong><span class="sa-kpi-sub">원문·Base64·URL·Hex 다중 디코딩</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">TLS 1.3 DLP 지연</span><strong class="sa-kpi-value">&lt; 50 ms</strong><span class="sa-kpi-sub">실측 36.68~41.98ms · Secret 403 차단</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">JWT → RAG 사전 ACL</span><strong class="sa-kpi-value">유출 0건</strong><span class="sa-kpi-sub">tenant/role 비인가 문서 로드 전 차단</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">HITL 2-Key 승인 통제</span><strong class="sa-kpi-value">Fail-Closed</strong><span class="sa-kpi-sub">자가 승인 403 · Nonce 재사용 409</span></div>
+                    </div>
+                    <h3 class="sa-subhead">실시간 AI Prompt Canary 유출 감시 기록 (Wazuh 100136)</h3>
+                    <div id="sec-for-ai-canary-root" aria-live="polite"><div class="sa-empty">카나리 감시 기록을 불러오는 중입니다...</div></div>
+                    <div class="sa-split sa-mt">
+                        <article class="sa-finding-card">
+                            <div class="sa-finding-top"><span class="sa-badge sa-badge-covered">ACTIVE CONTROL</span><span class="sa-fp">analyzer/ai/gateway/api.py</span></div>
+                            <h4 class="sa-finding-title">입출력 DLP · PII 일회성 AES-GCM 복원</h4>
+                            <p class="sa-finding-desc">프롬프트 내 주민번호·전화·이메일·카드는 200 MASK로 치환하고, AWS/GitHub/Private Key 등 20종 Secret은 403으로 즉시 차단합니다.</p>
+                        </article>
+                        <article class="sa-finding-card">
+                            <div class="sa-finding-top"><span class="sa-badge sa-badge-covered">ACTIVE CONTROL</span><span class="sa-fp">analyzer/ai/approvals/authenticated.py</span></div>
+                            <h4 class="sa-finding-title">이중 통제(HITL) 서명 검증 및 재전송 방지</h4>
+                            <p class="sa-finding-desc">요청자와 승인자의 주체를 분리하고 proposal/policy SHA-256 + 일회성 Nonce + 15분 TTL을 검증해 AI 단독 조치 실행을 원천 차단합니다.</p>
+                        </article>
+                    </div>
+                </section>
+            </section>
+
+            <section class="page-view" id="view-intelligence" data-page="intelligence" aria-label="AI for Sec 보안 인텔리전스 및 자가 보안 감사" hidden>
                 <section class="surface security-audit-hub" id="security-audit-hub" aria-labelledby="security-audit-title">
                     <div class="section-heading">
                         <div>

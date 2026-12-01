@@ -23,11 +23,13 @@
     const REVIEWED_QUESTION_CANDIDATE = "98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd";
     const CURRENT_LINK_BASIS = "EXACT_CURRENT_SOURCE_TO_REVERIFIED_RETAINED_CASE";
     const PAGES = {
-        overview: ["통합 관제 대시보드", "가짜 미끼 탐지, AI 정보 유출 차단, 실시간 보안 로그를 한눈에 확인합니다."],
+        overview: ["관제 대시보드", "SSH · 중요 Syslog · 웹 · IDS 경보로 자산의 현재 보안 상태를 파악합니다."],
+        deception: ["진저브레드 (선제 방어)", "웹·비웹 가짜 미끼로 공격자를 먼저 포착하고 커널 TTL 자동 차단까지 선제 대응합니다."],
+        intelligence: ["AI for Sec", "자가 보안 감사(CTEM), AI 사건 브리핑, 연관 위협 탐색으로 보안 운영을 고도화합니다."],
+        "sec-for-ai": ["Sec for AI", "AI Prompt Canary 유출 감시, TLS DLP, 사전 RAG ACL, HITL 2인 승인으로 AI 시스템을 보호합니다."],
         alerts: ["경보 · 사건", "지금까지 탐지된 보안 경보와 조사 사례를 한곳에서 살펴봅니다."],
         investigation: ["조사 작업대", "선택한 사건의 발생 시각, 탐지 규칙, 패킷 근거를 자세히 분석합니다."],
         assets: ["자산 · 통합 결과", "관리 중인 서버별 보안 상태와 연결된 원본 근거를 확인합니다."],
-        intelligence: ["인텔리전스", "같은 서버나 비슷한 공격 패턴을 가진 사건들을 서로 연결해 살펴봅니다."],
         evidence: ["실증 기록", "보안 테스트와 관제 시점에 확보해 둔 원본 증적 보관함입니다."],
         work: ["조사 업무", "진행 중인 보안 조사, 교대 요약, AI 카나리 감시 기록을 관리합니다."],
         collection: ["수집 로그", "Wazuh와 ELK에 들어온 실시간 보안 로그를 조건별로 바로 조회합니다."],
@@ -6608,6 +6610,7 @@
         if (view === "overview") { void loadPersonalWorkspace(); void loadInvestigationWorkQueue(); enterOperationsDashboard(); }
         if (view === "work") { renderInvestigationWork(); void loadInvestigationWorkQueue(); }
         if (view === "collection") { renderCollectionLogs(); renderElkLogs(); renderElkRuntime(); }
+        window.dispatchEvent(new CustomEvent("aegis:view-changed", { detail: { view } }));
     }
     function changeScope(scope) {
         if (!["current", "historical"].includes(scope)) return;

@@ -244,6 +244,7 @@ class ConsoleStaticFiles(StaticFiles):
                         "canary-work-summary.js", "canary-work-summary.css",
                         "operations-overview.js", "operations-overview.css",
                         "security-audit-intel.js", "security-audit-intel.css",
+                        "soc-pillars.js",
                         "vendor/tabler-icons/activity.svg", "vendor/tabler-icons/terminal-2.svg",
                         "vendor/tabler-icons/world-www.svg", "vendor/tabler-icons/clipboard-list.svg",
                         "vendor/tabler-icons/database.svg"}:
