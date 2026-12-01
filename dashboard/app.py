@@ -1437,6 +1437,25 @@ def api_canary_metadata(request: Request):
         raise HTTPException(503, "CANARY_METADATA_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
 
 
+@app.get("/api/console/deception-watchlist")
+def api_deception_watchlist(request: Request):
+    _local_collection_read_guard(request)
+    from analyzer.deception_containment import MaliciousIpFeed
+    feed = MaliciousIpFeed(Path(__file__).resolve().parents[1] / "runtime" / "deception_watchlist.json")
+    entries = feed.load()
+    active_count = sum(1 for row in entries if row.get("status") == "BLOCKED")
+    return JSONResponse(
+        {
+            "schema_version": 1,
+            "scope": "AEGIS_DECEPTION_MALICIOUS_IP_FEED",
+            "active_blocked_count": active_count,
+            "total_recorded_count": len(entries),
+            "entries": list(reversed(entries[-10:])),
+        },
+        headers=CONSOLE_HEADERS,
+    )
+
+
 @app.get("/api/console/collection-logs")
 def console_collection_logs(request: Request):
     """Manual local collection view, separate from admitted security events."""
