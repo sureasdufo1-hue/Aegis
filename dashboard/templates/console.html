@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="/static/console.css">
     <link rel="stylesheet" href="/static/canary-work-summary.css">
     <script src="/static/canary-work-summary.js" defer></script>
+    <link rel="stylesheet" href="/static/operations-overview.css">
+    <script src="/static/operations-overview.js" defer></script>
     <script src="/static/workspace.js" defer></script>
     <script src="/static/investigation-work.js" defer></script>
     <script src="/static/console.js" defer></script>
@@ -73,7 +75,7 @@
                 <span class="breadcrumb">SOC Operations <span aria-hidden="true">/</span> <strong id="breadcrumb-current">통합 관제 대시보드</strong></span>
             </div>
             <div class="topbar-actions">
-                <label class="scope-select"><span class="sr-only">관측 범위</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 3v5m10-5v5M4 5h16v16H4Z"/></svg><select id="scope-select"><option value="current">현재 조회</option><option value="historical" selected>보존된 실측</option></select></label>
+                <label class="scope-select"><span class="sr-only">사례 자료의 관측 범위</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 3v5m10-5v5M4 5h16v16H4Z"/></svg><select id="scope-select"><option value="current" selected>현재 조회</option><option value="historical">보존된 실측</option></select></label>
                 <button class="button button-secondary refresh-button" id="refresh-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.7 7a7 7 0 0 1 11.6-2L20 8M4 16l2.7 3A7 7 0 0 0 18.3 17"/></svg><span>새로고침</span></button>
             </div>
         </header>
@@ -88,11 +90,15 @@
             <noscript><div class="error-banner">관제 자료를 조회하려면 JavaScript를 사용해야 합니다. 관측값을 대신하는 예시 자료는 제공하지 않습니다.</div></noscript>
 
             <section class="page-view" id="view-overview" data-page="overview" aria-label="통합 관제 대시보드">
+                <div id="operations-overview" aria-live="polite"></div>
+                <details class="operations-reference">
+                    <summary>사례·자산·AI 조사 자료 펼치기</summary>
                 <div id="canary-work-summary" aria-live="polite"></div>
-                <section id="current-correlation-root" class="current-correlation" aria-live="polite" aria-labelledby="current-correlation-title" hidden></section>
                 <div id="personal-workbench" class="personal-workbench" aria-live="polite"></div>
                 <div id="investigation-work-summary" class="investigation-work-summary" aria-live="polite"></div>
                 <div class="collection-log-entry"><span>운영 로그·수신 경보 메타데이터 · 명시 조회 후 60초 표시</span><button class="text-button" type="button" data-view="collection">실제 수집 로그 보기 <span aria-hidden="true">→</span></button></div>
+                </details>
+                <section id="current-correlation-root" class="current-correlation" aria-live="polite" aria-labelledby="current-correlation-title" hidden></section>
                 <details class="operations-disclosure">
                     <summary>운영 현황·조회 근거 <span class="quiet-badge" id="reader-operations-summary">읽기 운영 범위 미확인</span></summary>
                     <div class="operations-disclosure-content">

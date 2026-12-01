@@ -3422,6 +3422,13 @@
             queryEnd: historical ? state.snapshot?.historical?.window_end || null : current.query?.end || null,
             withheldCount: !historical && Number.isSafeInteger(current.query?.withheld_count) ? current.query.withheld_count : null};
     }
+    let operationsFilter = "ALL";
+    function renderOperationsDashboard() {
+        if (!globalThis.AegisOperations || state.view !== "overview") return;
+        globalThis.AegisOperations.render(byId("operations-overview"), {
+            collection: state.collectionLogs, work: state.work, filter: operationsFilter
+        });
+    }
     function renderPersonalWorkspace() {
         const target = byId("personal-workbench"); if (!target) return;
         if (!globalThis.AegisWorkspace) {
@@ -4172,17 +4179,18 @@
         invalidateReceivedRegistration("SERVICE");
         invalidateReceivedRegistration("AUTHENTICATION");
         if (state.view === "collection") renderCollectionLogs();
+        renderOperationsDashboard();
         if (state.view === "work") renderInvestigationWork();
     }
     async function loadCollectionLogs() {
-        if (state.view !== "collection" || state.collectionLogs.loading) return;
+        if (!["collection", "overview"].includes(state.view) || state.collectionLogs.loading) return;
         const view = state.collectionLogs; cancelCollectionLogsRead(); clearTimeout(view.expiryTimer); view.expiryTimer = null;
         const expiryEpoch = ++view.expiryEpoch;
         const epoch = view.epoch, controller = new AbortController(), requestedAt = performance.now(); view.controller = controller;
         view.data = null; view.expiryDeadline = null; view.loading = true; view.error = null; view.expired = false;
-        invalidateReceivedRegistration("SERVICE"); invalidateReceivedRegistration("AUTHENTICATION"); renderCollectionLogs();
+        invalidateReceivedRegistration("SERVICE"); invalidateReceivedRegistration("AUTHENTICATION"); renderCollectionLogs(); renderOperationsDashboard();
         const timeout = setTimeout(() => controller.abort("timeout"), 15000);
-        const current = () => state.view === "collection" && epoch === view.epoch;
+        const current = () => ["collection", "overview"].includes(state.view) && epoch === view.epoch;
         try {
             const response = await fetch("/api/console/collection-logs", {method: "GET", headers: {Accept: "application/json"},
                 cache: "no-store", credentials: "same-origin", redirect: "error", signal: controller.signal});
@@ -4198,7 +4206,7 @@
         } catch (error) {
             if (!current() || controller.signal.aborted && controller.signal.reason !== "timeout") return;
             view.data = null; view.error = error instanceof ViewError ? error.message : "수집 로그를 확인하지 못했습니다. 예시 값이나 이전 자료로 대체하지 않습니다.";
-        } finally { clearTimeout(timeout); if (current()) { view.loading = false; renderCollectionLogs(); } }
+        } finally { clearTimeout(timeout); if (current()) { view.loading = false; renderCollectionLogs(); renderOperationsDashboard(); } }
     }
     const ELK_RUNTIME_SCOPE = "LOCAL_ELK_COLLECTOR_RUNTIME_ONLY";
     const ELK_RUNTIME_IMAGES = {
@@ -6361,6 +6369,7 @@
         renderInvestigationWork(); byId("iw-edit-next_action")?.focus();
     }
     function renderInvestigationWork() {
+        renderOperationsDashboard();
         const helper = globalThis.AegisInvestigationWork;
         if (!helper) {
             for (const id of ["investigation-work-root", "investigation-work-summary"]) {
@@ -6536,7 +6545,7 @@
         renderReaderOperations();
         renderReceived();
         renderCurrentCorrelation();
-        if (state.view === "overview") renderPersonalWorkspace();
+        if (state.view === "overview") { renderPersonalWorkspace(); renderOperationsDashboard(); }
         if (state.view === "intelligence") renderRelations();
         if (state.view === "assets") renderIntegratedAssets();
         if (state.view === "collection") renderCollectionLogs();
@@ -6763,6 +6772,10 @@
             openIntelligence({...state.relationFilters, case_id: null}); return;
         }
         if (target.dataset.action === "retry-intelligence") { void loadRelations(); return; }
+        const operationsTarget = event.target.closest("[data-op-filter]");
+        if (operationsTarget && ["ALL", "SSH", "WEB", "OTHER"].includes(operationsTarget.dataset.opFilter)) {
+            operationsFilter = operationsTarget.dataset.opFilter; renderOperationsDashboard(); return;
+        }
         if (target.dataset.action === "collection-logs-load") { void loadCollectionLogs(); return; }
         if (target.dataset.action === "elk-logs-load") { void loadElkLogs(); return; }
         if (target.dataset.action === "elk-work-status-load") { void loadElkWorkStatus(); return; }
