@@ -80,6 +80,7 @@ flowchart LR
 | **② 자율 기만 방어 (Fast/Slow-Path)** | Gingerbread 미끼 파일 + Synthetic Honey-Token + **비웹 TCP 3000 Fake SSH Honey-Port** (`SID 9031001–9031005`, `Wazuh 100140–100143`) | **Fast-Path `47.83ms`** 격리 테이블(`inet aegis_deception`) `nftables` 커널 TTL 자동 차단 및 15초 후 자동 복구(`200 OK`) 실측 + Slow-Path 비동기 AI 브리핑 |
 | **③ AI 보안 게이트웨이 & Prompt Canary** | TLS 1.3 프롬프트 검사, PII 마스킹/Secret 차단, JWT→RAG 사전 ACL, Base64/Hex/URL 디코딩 **Prompt Canary 유출 탐지**, HITL 2-Key 서명 승인 | `/v1/prompt/inspect` `36.68~41.98ms (<50ms)`, Base64 카나리아 유출 **`403 AI_DECEPTION_CANARY_LEAK` (원문 유출 0건)**, 자가 승인 `403` / 재사용 `409` |
 | **④ CTEM 자가 보안 감사 & 3-State 보고서** | Cloudflare `security-audit` 6단계 정식 감사 수행(`run-1`), 취약점 패치 및 회귀 테스트(`run-2`), **보안 인텔리전스 메인 허브 & HTML/Markdown 보고서** 통합 | `run-1` 리드 **3건 전원 패치·해소**(보호 자산 CIDR/IPv6 우회, WebSocket CSWSH, TrustedHost 누락), 8/8 커버리지 원장 `100% covered`, 오탐 1건 독립 검증 기각(`rejected`) |
+| **⑤ 실전 클라우드 운영 (Highpass) · 허니팟 EDL 선제 차단 · CIS 하드닝** | Azure 분리 VM에 **Highpass 풀스택(`HTTPS/Caddy + API + PostgreSQL + Orthanc mTLS + OHIF`)** 및 **격리 허니팟(`Cowrie + Web/MCP/Ollama`, Outbound DENY)** 배포 → SQLite TI(GeoIP/ASN) → `table inet aegis_edl` 커널 무인 차단 + 암호화 SSH 역방향 터널 Wazuh SIEM 연동 + 원클릭 런처(`scripts/aegis_ops.ps1`) & Webhook 알림 | 실제 외부 공격자 **8개 IP 자동 선제 차단 & 커널 패킷 드롭 실측(`DROP_PKTS=2`)**, L7 탐침/인젝션 **Wazuh `100161`·`100162` 실시간 탐지**, 무중단 CIS 하드닝으로 **Wazuh SCA `50% → 75%` (+84 Pass)** 달성 ([리허설 증적](docs/06-operations/RED_BLUE_LIVE_REHEARSAL_2026-12-02.md)) |
 
 ---
 
@@ -127,6 +128,9 @@ python scripts/run_demo_console.py
 | 경로 | 역할 |
 |---|---|
 | `analyzer/deception_containment.py` · `deception_pipeline.py` | Zero-FP 기만 경보 기반 `nftables` TTL 자율 차단(Fast-Path) & 비동기 AI 브리핑(Slow-Path) |
+| `analyzer/honeypot_ti_store.py` · `edl_firewall_sync.py` · `highpass_telemetry.py` · `public_alerts.py` · `live_alerter.py` | SQLite TI(GeoIP/ASN), 원자적 `nftables` EDL 동기화, Highpass 운영 SRE/FP 튜닝, 교차 사건 상관분석, SSRF 차단 Webhook 알림 |
+| `scripts/aegis_ops.ps1` · `run_highpass_wazuh_tunnel.py` · `infrastructure/hardening/cis_ubuntu24_highpass.sh` | 4대 실시간 파이프라인 원클릭 런처, 암호화 Wazuh 역방향 터널, 무중단 CIS Ubuntu 24.04 하드닝 스크립트 |
+| `wazuh/rules/highpass_prod_rules.xml` · `docs/06-operations/RED_BLUE_LIVE_REHEARSAL_2026-12-02.md` | Highpass 운영 전용 Wazuh 커스텀 룰(`100160–100165`) 및 Red/Blue 라이브 방어 리허설 실측 증적 보고서 |
 | `analyzer/ai/gateway/` · `deception_canary.py` · `sensitive_inspection.py` | TLS 1.3 AI 보안 게이트웨이 (HS256 JWT, DLP/PII 마스킹, 사전 RAG ACL, Prompt Canary, HITL 2-Key) |
 | `analyzer/ai/policy/` · `approvals/` · `actions/` | P0 보호 자산 화이트리스트, 결정론적 정책 검증기, 이중 통제 승인 저장소 |
 | `dashboard/app.py` · `service_boundary.py` · `security_audit_reader.py` | FastAPI 루프백 SOC 콘솔, `SafeWriteBoundary`, `TrustedHostMiddleware`, CTEM 감사 로더·보고서 렌더러 |
