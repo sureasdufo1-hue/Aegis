@@ -1604,6 +1604,41 @@ def api_edl_sync_status(request: Request):
     return JSONResponse(data, headers=CONSOLE_HEADERS)
 
 
+@app.get("/api/console/highpass-prod")
+def api_highpass_prod_telemetry(request: Request):
+    """Read-only live telemetry from the Azure Highpass Production Web Server (Caddy JSON + nftables EDL)."""
+    _local_collection_read_guard(request)
+    path = Path(__file__).resolve().parents[1] / "runtime" / "highpass_prod_status.json"
+    if not path.exists() or path.is_symlink():
+        return JSONResponse(
+            {
+                "schema_version": 1,
+                "scope": "AEGIS_HIGHPASS_PROD_TELEMETRY",
+                "connected": False,
+                "provider": "Azure (japaneast · Production)",
+                "fqdn": "aegis-highpass-soc.japaneast.cloudapp.azure.com",
+                "host_ip": "20.222.125.133",
+                "lines_analyzed": 0,
+                "unique_ips": 0,
+                "suspicious_total": 0,
+                "risk_score": 0,
+                "risk_level": "NORMAL",
+                "status_buckets": {"2xx": 0, "3xx": 0, "4xx": 0, "5xx": 0},
+                "categories": {},
+                "top_ips": [],
+                "top_uris": [],
+                "edl_firewall": {"table_active": False, "blocked_ip_count": 0, "blocked_ips": [], "drop_packets": 0, "drop_bytes": 0},
+                "recent_suspicious": [],
+            },
+            headers=CONSOLE_HEADERS,
+        )
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        raise HTTPException(503, "HIGHPASS_PROD_TELEMETRY_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+    return JSONResponse(data, headers=CONSOLE_HEADERS)
+
+
 @app.get("/api/console/security-audit")
 def api_console_security_audit(request: Request, run_id: str | None = None):
     """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger)."""

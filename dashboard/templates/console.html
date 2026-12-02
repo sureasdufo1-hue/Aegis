@@ -136,6 +136,21 @@
                     <div id="overview-cloud-status-bar" class="sa-meta-strip" aria-live="polite"><span>클라우드 허니팟 실시간 상태를 확인하는 중입니다...</span></div>
                     <div id="overview-cloud-events-root" aria-live="polite"><div class="sa-empty">실시간 허니팟 로그를 불러오는 중입니다...</div></div>
                 </section>
+                <section class="surface sa-mt" id="overview-highpass-panel" aria-labelledby="overview-highpass-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="overview-highpass-title">실시간 Highpass 운영 웹 서버 관제 (Azure Production · 15초 자동 갱신)</h2>
+                            <p>실제 인터넷에 배포된 Highpass HTTPS 서비스 트래픽, 웹 스캔/공격 유형, 허니팟 EDL 커널 차단 현황을 실시간 시각화합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <button id="overview-highpass-refresh" class="button button-secondary" type="button">지금 갱신</button>
+                            <a class="button button-secondary" href="https://aegis-highpass-soc.japaneast.cloudapp.azure.com/" target="_blank" rel="noopener noreferrer">Highpass 웹 열기</a>
+                            <button class="button button-primary" type="button" data-view="deception">EDL 방화벽 보기</button>
+                        </div>
+                    </div>
+                    <div id="overview-highpass-status-bar" class="sa-meta-strip" aria-live="polite"><span>Highpass 운영 서버 관제 상태를 확인하는 중입니다...</span></div>
+                    <div id="overview-highpass-viz-root" aria-live="polite"><div class="sa-empty">Highpass 운영 서버 텔레메트리를 불러오는 중입니다...</div></div>
+                </section>
                 <div id="operations-overview" aria-live="polite"></div>
                 <details class="operations-reference">
                     <summary>사례 · 자산 · AI 조사 자료 더 보기</summary>

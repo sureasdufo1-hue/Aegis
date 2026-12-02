@@ -436,16 +436,141 @@
     root.appendChild(grid);
   }
 
+  function renderHighpassProdVisuals(hpData, bar, root) {
+    if (!bar || !root) return;
+    clear(bar);
+    clear(root);
+
+    if (!hpData || !hpData.connected) {
+      bar.appendChild(el("span", "sa-badge sa-badge-needs_validation", "OFFLINE"));
+      bar.appendChild(el("span", "", "Highpass 운영 서버 30초 수집 데몬(scripts/pull_highpass_prod.py) 대기 중입니다."));
+      root.appendChild(el("div", "sa-empty", "Highpass 운영 서버 텔레메트리가 아직 수집되지 않았습니다."));
+      return;
+    }
+
+    const edl = hpData.edl_firewall || {};
+    const sb = hpData.status_buckets || {};
+    const cats = hpData.categories || {};
+    const riskScore = Number(hpData.risk_score ?? 0);
+    const riskLevel = String(hpData.risk_level || "NORMAL");
+    const riskCls =
+      riskLevel === "CRITICAL" ? "sa-badge-confirmed"
+        : riskLevel === "HIGH" || riskLevel === "ELEVATED" ? "sa-badge-needs_validation"
+          : "sa-badge-covered";
+
+    bar.appendChild(el("span", "sa-badge sa-badge-covered", `LIVE · ${hpData.provider || "Azure Prod"}`));
+    bar.appendChild(el("span", "", `도메인: ${hpData.fqdn || ""} (${hpData.host_ip || ""})`));
+    bar.appendChild(el("span", "", `분석 요청 ${hpData.lines_analyzed ?? 0}건 · 고유 IP ${hpData.unique_ips ?? 0}개`));
+    bar.appendChild(
+      el(
+        "span",
+        `sa-badge ${edl.table_active ? "sa-badge-covered" : "sa-badge-needs_validation"}`,
+        `EDL 커널 차단: ${edl.blocked_ip_count ?? 0}개 IP (${edl.drop_packets ?? 0} pkts dropped)`
+      )
+    );
+    bar.appendChild(el("span", "sa-fp", `최근 수집: ${String(hpData.last_poll_utc || "").slice(0, 19)} UTC`));
+
+    const grid = el("div", "sa-viz-grid");
+
+    // 1. Service Health & Risk Score Card
+    const c1 = el("div", "sa-viz-card");
+    c1.appendChild(el("h3", "sa-viz-title", "운영 서비스 위험도 · HTTP 상태"));
+    const dWrap = el("div", "sa-donut-wrap");
+    const ringColor = riskScore >= 70 ? "#ef4444" : riskScore >= 40 ? "#f59e0b" : "#10b981";
+    const circ = 2 * Math.PI * 34;
+    const dash = Math.max(0.05, Math.min(1, riskScore / 100)) * circ;
+    const svg = svgEl("svg", { viewBox: "0 0 88 88", width: "88", height: "88", class: "sa-donut-svg", "aria-label": `Highpass Risk ${riskScore}` });
+    svg.appendChild(svgEl("circle", { cx: "44", cy: "44", r: "34", fill: "none", stroke: "var(--line)", "stroke-width": "9" }));
+    svg.appendChild(svgEl("circle", { cx: "44", cy: "44", r: "34", fill: "none", stroke: ringColor, "stroke-width": "9", "stroke-dasharray": `${dash.toFixed(1)} ${circ.toFixed(1)}`, "stroke-linecap": "round", transform: "rotate(-90 44 44)" }));
+    const txt = svgEl("text", { x: "44", y: "48", "text-anchor": "middle", fill: "var(--text)", "font-size": "18", "font-weight": "700" });
+    txt.textContent = String(riskScore);
+    svg.appendChild(txt);
+    dWrap.appendChild(svg);
+
+    const info = el("div");
+    info.appendChild(el("span", `sa-badge ${riskCls}`, riskLevel));
+    info.appendChild(el("p", "sa-finding-desc", `2xx ${sb["2xx"] ?? 0} · 3xx ${sb["3xx"] ?? 0} · 4xx ${sb["4xx"] ?? 0} · 5xx ${sb["5xx"] ?? 0}`));
+    info.appendChild(el("p", "sa-finding-desc", `의심 요청 ${hpData.suspicious_total ?? 0}건 · EDL 적용 ${edl.blocked_ip_count ?? 0}IP`));
+    dWrap.appendChild(info);
+    c1.appendChild(dWrap);
+    grid.appendChild(c1);
+
+    // 2. Traffic & Attack Breakdown Bars
+    const c2 = el("div", "sa-viz-card");
+    c2.appendChild(el("h3", "sa-viz-title", "웹 트래픽 · 공격 유형 분포"));
+    const bars = el("div", "sa-bar-list");
+    const maxCat = Math.max(1, cats.injection_attack || 0, cats.sensitive_probe || 0, cats.scanner_4xx || 0, cats.api_health || 0, cats.normal_web || 0);
+    [
+      ["SQLi · XSS · 경로 탐색 공격", cats.injection_attack || 0, "sa-bar-red"],
+      ["민감 파일 · 관리자 경로 탐침", cats.sensitive_probe || 0, "sa-bar-amber"],
+      ["4xx 스캐너 · 비정상 요청", cats.scanner_4xx || 0, "sa-bar-blue"],
+      ["정상 웹 · API 서비스 응답", (cats.normal_web || 0) + (cats.api_health || 0), "sa-bar-green"],
+    ].forEach(([label, count, colorCls]) => {
+      const row = el("div", "sa-bar-row");
+      const meta = el("div", "sa-bar-meta");
+      meta.appendChild(el("span", "", label));
+      meta.appendChild(el("strong", "", `${count}건`));
+      row.appendChild(meta);
+      const track = el("div", "sa-bar-track");
+      const fill = el("div", `sa-bar-fill ${colorCls}`);
+      fill.style.width = `${count > 0 ? Math.max(8, Math.round((count / maxCat) * 100)) : 0}%`;
+      track.appendChild(fill);
+      row.appendChild(track);
+      bars.appendChild(row);
+    });
+    c2.appendChild(bars);
+    grid.appendChild(c2);
+
+    // 3. Top External Client / Attacker IPs
+    const c3 = el("div", "sa-viz-card");
+    c3.appendChild(el("h3", "sa-viz-title", "상위 접속 · 외부 스캐너 IP TOP 4"));
+    const ipList = el("div", "sa-bar-list");
+    const topIps = Array.isArray(hpData.top_ips) ? hpData.top_ips.slice(0, 4) : [];
+    if (topIps.length === 0) {
+      ipList.appendChild(el("div", "sa-empty", "수집된 외부 접속 IP가 없습니다."));
+    } else {
+      const maxIp = Math.max(1, topIps[0].requests || 1);
+      topIps.forEach((item) => {
+        const row = el("div", "sa-bar-row");
+        const meta = el("div", "sa-bar-meta");
+        meta.appendChild(el("span", "sa-fp", item.ip || ""));
+        const susp = Number(item.suspicious || 0);
+        meta.appendChild(
+          el("span", `sa-badge ${susp > 0 ? "sa-badge-needs_validation" : "sa-badge-covered"}`, `${item.requests}건${susp > 0 ? ` (의심 ${susp})` : ""}`)
+        );
+        row.appendChild(meta);
+        const track = el("div", "sa-bar-track");
+        const fill = el("div", `sa-bar-fill ${susp > 0 ? "sa-bar-amber" : "sa-bar-green"}`);
+        fill.style.width = `${Math.max(12, Math.round(((item.requests || 0) / maxIp) * 100))}%`;
+        track.appendChild(fill);
+        row.appendChild(track);
+        ipList.appendChild(row);
+      });
+    }
+    c3.appendChild(ipList);
+    grid.appendChild(c3);
+
+    root.appendChild(grid);
+  }
+
   async function loadOverviewCloudOnly() {
     const bar = document.getElementById("overview-cloud-status-bar");
     const root = document.getElementById("overview-cloud-events-root");
-    if (!bar || !root) return;
+    const hpBar = document.getElementById("overview-highpass-status-bar");
+    const hpRoot = document.getElementById("overview-highpass-viz-root");
+    if (!bar && !hpBar) return;
     try {
-      const res = await fetch("/api/console/cloud-honeypot", { cache: "no-store" });
-      const data = res.ok ? await res.json() : { connected: false, recent_events: [] };
-      renderOverviewHoneypotVisuals(data, bar, root);
+      const [cRes, hpRes] = await Promise.all([
+        fetch("/api/console/cloud-honeypot", { cache: "no-store" }),
+        fetch("/api/console/highpass-prod", { cache: "no-store" }),
+      ]);
+      const cData = cRes.ok ? await cRes.json() : { connected: false, recent_events: [] };
+      const hpData = hpRes.ok ? await hpRes.json() : { connected: false };
+      if (bar && root) renderOverviewHoneypotVisuals(cData, bar, root);
+      if (hpBar && hpRoot) renderHighpassProdVisuals(hpData, hpBar, hpRoot);
     } catch (_err) {
-      renderOverviewHoneypotVisuals({ connected: false, recent_events: [] }, bar, root);
+      if (bar && root) renderOverviewHoneypotVisuals({ connected: false, recent_events: [] }, bar, root);
+      if (hpBar && hpRoot) renderHighpassProdVisuals({ connected: false }, hpBar, hpRoot);
     }
   }
 
@@ -489,6 +614,8 @@
     if (dBtn) dBtn.addEventListener("click", loadDeceptionPillar);
     const oBtn = document.getElementById("overview-cloud-refresh");
     if (oBtn) oBtn.addEventListener("click", loadOverviewCloudOnly);
+    const hpBtn = document.getElementById("overview-highpass-refresh");
+    if (hpBtn) hpBtn.addEventListener("click", loadOverviewCloudOnly);
     const sBtn = document.getElementById("sec-for-ai-refresh");
     if (sBtn) sBtn.addEventListener("click", loadSecForAiPillar);
 
