@@ -86,11 +86,10 @@
         document.getElementById("cloud-honeypot-events-root"),
         20
       );
-      renderCloudHoneypotBlock(
+      renderOverviewHoneypotVisuals(
         cData,
         document.getElementById("overview-cloud-status-bar"),
-        document.getElementById("overview-cloud-events-root"),
-        8
+        document.getElementById("overview-cloud-events-root")
       );
     } catch (_err) {
       clear(watchRoot);
@@ -143,6 +142,171 @@
     cloudRoot.appendChild(tbl);
   }
 
+  function renderOverviewHoneypotVisuals(cData, statusBar, root) {
+    if (!statusBar || !root) return;
+    clear(statusBar);
+    clear(root);
+    if (!cData || !cData.connected) {
+      statusBar.appendChild(el("span", "sa-badge sa-badge-needs_validation", "연결 대기"));
+      statusBar.appendChild(el("span", "", "클라우드 허니팟 수집 데몬 연결 대기 중입니다."));
+      root.appendChild(el("div", "sa-empty", "아직 연결된 클라우드 허니팟 데이터가 없습니다."));
+      return;
+    }
+
+    const cowrieCnt = Number(cData.cowrie_lines_read || 0);
+    const webCnt = Number(cData.web_decoy_lines_read || 0);
+    const totalHits = cowrieCnt + webCnt;
+    const qual = Number(cData.stats && cData.stats.qualified_attackers ? cData.stats.qualified_attackers : 0);
+    const evs = Array.isArray(cData.recent_events) ? cData.recent_events : [];
+
+    // Classify recent events into visual categories
+    const buckets = {
+      credential: 0,
+      ssh: 0,
+      mcpAdmin: 0,
+      recon: 0,
+    };
+    const ipCounts = new Map();
+    evs.forEach((ev) => {
+      const ip = String(ev.src_ip || "unknown");
+      ipCounts.set(ip, (ipCounts.get(ip) || 0) + 1);
+      const low = String(ev.event || "").toLowerCase();
+      if (ev.source === "cowrie-ssh") buckets.ssh += 1;
+      else if (low.includes(".env") || low.includes("%2eenv") || low.includes("wp-config") || low.includes("credentials") || low.includes("web.config") || low.includes("internal-keys")) buckets.credential += 1;
+      else if (low.includes("/mcp") || low.includes("wp-login") || low.includes("admin")) buckets.mcpAdmin += 1;
+      else buckets.recon += 1;
+    });
+
+    // Compute overall threat level
+    let riskLabel = "안전 · LOW";
+    let riskCls = "sa-badge-covered";
+    let ringColor = "var(--green)";
+    let riskPct = 18;
+    if (qual >= 2 || (buckets.credential >= 4 && qual >= 1)) {
+      riskLabel = "높음 · HIGH";
+      riskCls = "sa-badge-confirmed";
+      ringColor = "var(--red)";
+      riskPct = 82;
+    } else if (qual >= 1 || totalHits >= 20) {
+      riskLabel = "주의 · ELEVATED";
+      riskCls = "sa-badge-needs_validation";
+      ringColor = "var(--amber)";
+      riskPct = 58;
+    }
+
+    statusBar.appendChild(el("span", "sa-badge sa-badge-covered", `LIVE · ${cData.provider || "Azure"}`));
+    statusBar.appendChild(el("span", "sa-fp", `센서 ${cData.sensor_host || "N/A"}`));
+    statusBar.appendChild(el("span", `sa-badge ${riskCls}`, `위험도 ${riskLabel}`));
+    statusBar.appendChild(el("span", "sa-fp", `최근 갱신 ${String(cData.last_poll_utc || "").slice(11, 19)} UTC`));
+
+    const grid = el("div", "sa-viz-grid");
+
+    // 1. Threat Gauge Donut Card
+    const c1 = el("div", "sa-viz-card");
+    c1.appendChild(el("h3", "sa-viz-title", "실시간 위험도 · 누적 유입"));
+    const dWrap = el("div", "sa-donut-wrap");
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("class", "sa-donut-svg");
+    const r = 38;
+    const circ = 2 * Math.PI * r;
+    const bgCircle = document.createElementNS(svgNS, "circle");
+    bgCircle.setAttribute("cx", "50");
+    bgCircle.setAttribute("cy", "50");
+    bgCircle.setAttribute("r", String(r));
+    bgCircle.setAttribute("fill", "none");
+    bgCircle.setAttribute("stroke", "var(--soft-line)");
+    bgCircle.setAttribute("stroke-width", "10");
+    svg.appendChild(bgCircle);
+
+    const fgCircle = document.createElementNS(svgNS, "circle");
+    fgCircle.setAttribute("cx", "50");
+    fgCircle.setAttribute("cy", "50");
+    fgCircle.setAttribute("r", String(r));
+    fgCircle.setAttribute("fill", "none");
+    fgCircle.setAttribute("stroke", ringColor);
+    fgCircle.setAttribute("stroke-width", "10");
+    fgCircle.setAttribute("stroke-linecap", "round");
+    fgCircle.setAttribute("stroke-dasharray", `${(circ * riskPct) / 100} ${circ}`);
+    fgCircle.setAttribute("transform", "rotate(-90 50 50)");
+    svg.appendChild(fgCircle);
+
+    const valTxt = document.createElementNS(svgNS, "text");
+    valTxt.setAttribute("x", "50");
+    valTxt.setAttribute("y", "50");
+    valTxt.setAttribute("text-anchor", "middle");
+    valTxt.setAttribute("dominant-baseline", "central");
+    valTxt.setAttribute("fill", "var(--text)");
+    valTxt.setAttribute("font-size", "18");
+    valTxt.setAttribute("font-weight", "800");
+    valTxt.textContent = String(totalHits);
+    svg.appendChild(valTxt);
+    dWrap.appendChild(svg);
+
+    const info = el("div");
+    info.appendChild(el("span", `sa-badge ${riskCls}`, riskLabel));
+    info.appendChild(el("p", "sa-finding-desc", `웹 미끼 ${webCnt}건 · Cowrie SSH ${cowrieCnt}건`));
+    info.appendChild(el("p", "sa-finding-desc", `방화벽 EDL 자동 등록: ${qual}개 IP`));
+    dWrap.appendChild(info);
+    c1.appendChild(dWrap);
+    grid.appendChild(c1);
+
+    // 2. Attack Vector Breakdown Bars
+    const c2 = el("div", "sa-viz-card");
+    c2.appendChild(el("h3", "sa-viz-title", "공격 유형 분포 (최근 20건 기준)"));
+    const bars = el("div", "sa-bar-list");
+    const maxCat = Math.max(1, buckets.credential, buckets.ssh, buckets.mcpAdmin, buckets.recon);
+    [
+      ["민감 설정·자격 탈취 (.env/wp-config)", buckets.credential, "sa-bar-red"],
+      ["SSH/Telnet 허니팟 침투 (Cowrie)", buckets.ssh, "sa-bar-blue"],
+      ["AI/MCP · 관리자 경로 탐색", buckets.mcpAdmin, "sa-bar-amber"],
+      ["일반 웹 정찰 · 404 스캔", buckets.recon, "sa-bar-green"],
+    ].forEach(([label, count, colorCls]) => {
+      const row = el("div", "sa-bar-row");
+      const meta = el("div", "sa-bar-meta");
+      meta.appendChild(el("span", "", label));
+      meta.appendChild(el("strong", "", `${count}건`));
+      row.appendChild(meta);
+      const track = el("div", "sa-bar-track");
+      const fill = el("div", `sa-bar-fill ${colorCls}`);
+      fill.style.width = `${count > 0 ? Math.max(8, Math.round((count / maxCat) * 100)) : 0}%`;
+      track.appendChild(fill);
+      row.appendChild(track);
+      bars.appendChild(row);
+    });
+    c2.appendChild(bars);
+    grid.appendChild(c2);
+
+    // 3. Top Attacker IPs Card
+    const c3 = el("div", "sa-viz-card");
+    c3.appendChild(el("h3", "sa-viz-title", "상위 외부 공격자 IP · EDL 상태"));
+    const ipList = el("div", "sa-bar-list");
+    const topIps = Array.from(ipCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    if (topIps.length === 0) {
+      ipList.appendChild(el("div", "sa-empty", "집계된 외부 IP가 없습니다."));
+    } else {
+      const maxIp = Math.max(1, topIps[0][1]);
+      topIps.forEach(([ip, cnt], idx) => {
+        const row = el("div", "sa-bar-row");
+        const meta = el("div", "sa-bar-meta");
+        meta.appendChild(el("span", "sa-fp", ip));
+        meta.appendChild(el("span", `sa-badge ${idx === 0 && qual > 0 ? "sa-badge-confirmed" : "sa-badge-needs_validation"}`, `${cnt}회 · ${idx === 0 && qual > 0 ? "EDL 차단" : "감시 중"}`));
+        row.appendChild(meta);
+        const track = el("div", "sa-bar-track");
+        const fill = el("div", `sa-bar-fill ${idx === 0 && qual > 0 ? "sa-bar-red" : "sa-bar-amber"}`);
+        fill.style.width = `${Math.max(12, Math.round((cnt / maxIp) * 100))}%`;
+        track.appendChild(fill);
+        row.appendChild(track);
+        ipList.appendChild(row);
+      });
+    }
+    c3.appendChild(ipList);
+    grid.appendChild(c3);
+
+    root.appendChild(grid);
+  }
+
   async function loadOverviewCloudOnly() {
     const bar = document.getElementById("overview-cloud-status-bar");
     const root = document.getElementById("overview-cloud-events-root");
@@ -150,9 +314,9 @@
     try {
       const res = await fetch("/api/console/cloud-honeypot", { cache: "no-store" });
       const data = res.ok ? await res.json() : { connected: false, recent_events: [] };
-      renderCloudHoneypotBlock(data, bar, root, 8);
+      renderOverviewHoneypotVisuals(data, bar, root);
     } catch (_err) {
-      renderCloudHoneypotBlock({ connected: false, recent_events: [] }, bar, root, 8);
+      renderOverviewHoneypotVisuals({ connected: false, recent_events: [] }, bar, root);
     }
   }
 
