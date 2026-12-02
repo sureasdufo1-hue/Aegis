@@ -27,6 +27,7 @@ from analyzer.highpass_telemetry import (
     probe_https_health,
     summarize_caddy_access_logs,
 )
+from analyzer.live_alerter import LiveAlertDispatcher, evaluate_highpass_alerts
 
 MAX_REMOTE_BYTES = 512 * 1024
 _SSH_TARGET_RE = re.compile(r"^[A-Za-z0-9_.-]+@[A-Za-z0-9_.-]+\Z")
@@ -108,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
 
     host_ip = args.ssh_target.split("@", 1)[-1]
     operator_ips = tuple(args.operator_ip) if args.operator_ip else ("112.76.111.121",)
+    alerter = LiveAlertDispatcher(
+        config_path=ROOT / "runtime" / "alert_webhooks.json",
+        state_path=ROOT / "runtime" / "alert_state.json",
+        history_path=ROOT / "runtime" / "live_alert_history.jsonl",
+    )
 
     bundle_cmd = (
         "echo '===AEGIS_SEC:HOST==='; "
@@ -152,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
             poll_seconds=args.poll_seconds,
         )
         _atomic_write_json(args.status_file, summary)
+        alerter.dispatch(evaluate_highpass_alerts(summary))
         print(
             json.dumps(
                 {

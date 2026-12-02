@@ -32,6 +32,7 @@ from analyzer.deception_containment import DEFAULT_TTL_SECONDS, MaliciousIpFeed,
 from analyzer.deception_pipeline import DualPathDeceptionPipeline, SlowPathBriefing
 from analyzer.edl_firewall_sync import sync_edl_to_gateway
 from analyzer.honeypot_ti_store import HoneypotTiStore
+from analyzer.live_alerter import LiveAlertDispatcher, evaluate_edl_block_alerts
 from scripts.run_deception_daemon import DeceptionCursorStore, read_jsonl_lines
 
 MAX_REMOTE_BYTES = 512 * 1024
@@ -245,6 +246,11 @@ def main(argv: list[str] | None = None) -> int:
 
     sensor_host = args.ssh_vps.split("@", 1)[-1] if args.ssh_vps else str(args.source_file.name)
     ti_store = HoneypotTiStore(args.ti_db)
+    alerter = LiveAlertDispatcher(
+        config_path=ROOT / "runtime" / "alert_webhooks.json",
+        state_path=ROOT / "runtime" / "alert_state.json",
+        history_path=ROOT / "runtime" / "live_alert_history.jsonl",
+    )
 
     while True:
         cowrie_lines = (
@@ -277,6 +283,8 @@ def main(argv: list[str] | None = None) -> int:
             ssh_key=args.gateway_ssh_key,
             apply=args.gateway_apply,
         )
+        if edl_sync.added_ips:
+            alerter.dispatch(evaluate_edl_block_alerts(edl_sync.added_ips, gateway_target=edl_sync.gateway_target))
         status_payload = {
             "schema_version": 1,
             "scope": "AEGIS_CLOUD_HONEYPOT_LIVE_TELEMETRY",
