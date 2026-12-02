@@ -222,7 +222,21 @@
             </section>
 
             <section class="page-view" id="view-work" data-page="work" aria-label="조사 업무" hidden>
-                <section class="surface" aria-labelledby="handover-title">
+                <section class="surface security-audit-hub" id="live-work-hub" aria-labelledby="live-work-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="live-work-title">실시간 공개 운영 자산 AI 조사 업무 · 교대 요약 (Highpass Prod · Azure Honeypot)</h2>
+                            <p>Highpass 운영 서버(prod-highpass-01)와 Azure 허니팟의 실시간 사건을 우선순위별 조사 큐와 AI 브리핑·개선 권고로 정리합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <button id="live-work-refresh" class="button button-primary" type="button">조사 업무 새로고침</button>
+                            <button id="live-work-export" class="button button-secondary" type="button">교대 요약 JSON 내려받기</button>
+                        </div>
+                    </div>
+                    <div id="live-work-status-bar" class="sa-meta-strip" aria-live="polite"><span>실시간 조사 업무 현황을 불러오는 중입니다...</span></div>
+                    <div id="live-work-board-root" class="sa-mt" aria-live="polite"><div class="sa-empty">조사 업무 큐를 불러오는 중입니다...</div></div>
+                </section>
+                <section class="surface sa-mt" aria-labelledby="handover-title">
                     <div class="section-heading"><div><h2 id="handover-title">관제 교대 요약</h2><p>진행 중인 조사와 다음 담당자가 이어받을 내용을 깔끔하게 정리합니다.</p></div><button class="button button-secondary" id="handover-load" type="button">교대 요약 조회</button></div>
                     <label><input id="handover-synthetic" type="checkbox"> 테스트(합성) 업무 함께 보기</label>
                     <div id="handover-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회 버튼을 누르면 아직 끝나지 않은 조사와 다음 할 일을 한 번에 묶어 보여줍니다.</p></div>

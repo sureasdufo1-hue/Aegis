@@ -1043,6 +1043,126 @@
     }
   }
 
+  let lastLiveWorkSnapshot = null;
+
+  async function loadLiveWorkHub() {
+    const bar = document.getElementById("live-work-status-bar");
+    const root = document.getElementById("live-work-board-root");
+    if (!bar || !root) return;
+
+    try {
+      const [paRes, hpRes, brRes] = await Promise.all([
+        fetch("/api/console/public-alerts", { cache: "no-store" }),
+        fetch("/api/console/highpass-prod", { cache: "no-store" }),
+        fetch("/api/console/deception-briefings", { cache: "no-store" }),
+      ]);
+      const pa = paRes.ok ? await paRes.json() : {};
+      const hp = hpRes.ok ? await hpRes.json() : {};
+      const br = brRes.ok ? await brRes.json() : {};
+
+      const cases = Array.isArray(pa.cases) ? pa.cases : [];
+      const briefings = Array.isArray(br.briefings) ? br.briefings : [];
+      const openCases = cases.filter((c) => !c.edl_blocked_on_highpass);
+      const containedCases = cases.filter((c) => c.edl_blocked_on_highpass);
+      const sre = hp.sre_health || {};
+      const httpsInfo = sre.https || {};
+      const dockerInfo = sre.docker || {};
+
+      lastLiveWorkSnapshot = {
+        generated_at_utc: new Date().toISOString(),
+        scope: "AEGIS_LIVE_PUBLIC_INVESTIGATION_HANDOVER",
+        highpass_service: {
+          fqdn: hp.fqdn || "aegis-highpass-soc.japaneast.cloudapp.azure.com",
+          host_ip: hp.host_ip || "20.222.125.133",
+          service_up: Boolean(httpsInfo.service_up),
+          latency_ms: httpsInfo.latency_ms ?? null,
+          tls_days_remaining: httpsInfo.tls_days_remaining ?? null,
+          containers: `${dockerInfo.healthy_count ?? 0}/${dockerInfo.total_count ?? 0}`,
+        },
+        open_cases: openCases,
+        contained_cases: containedCases,
+        ai_briefings: briefings,
+      };
+
+      clear(bar);
+      clear(root);
+
+      bar.appendChild(el("span", `sa-badge ${httpsInfo.service_up ? "sa-badge-covered" : "sa-badge-confirmed"}`, `Highpass 운영: ${httpsInfo.service_up ? `UP (${httpsInfo.latency_ms ?? "-"}ms · ${dockerInfo.healthy_count ?? 0}/${dockerInfo.total_count ?? 0})` : "CHECK"}`));
+      bar.appendChild(el("span", `sa-badge ${openCases.length > 0 ? "sa-badge-needs_validation" : "sa-badge-covered"}`, `분석가 검토 대기: ${openCases.length}건`));
+      bar.appendChild(el("span", "sa-badge sa-badge-covered", `EDL 선제 차단 완료: ${containedCases.length}건`));
+      bar.appendChild(el("span", "sa-badge sa-badge-candidate", `Slow-Path AI 브리핑: ${briefings.length}건`));
+
+      const split = el("div", "sa-split");
+
+      // Left: Priority Investigation Queue
+      const left = el("div", "sa-viz-card");
+      left.appendChild(el("h3", "sa-viz-title", "우선 조사 대상 사건 큐 (Highpass Prod · Azure Honeypot)"));
+      if (cases.length === 0) {
+        left.appendChild(el("div", "sa-empty", "현재 조사 대기 중인 공개 자산 사건이 없습니다."));
+      } else {
+        cases.slice(0, 6).forEach((c) => {
+          const card = el("article", "sa-finding-card");
+          const top = el("div", "sa-finding-top");
+          const cls = c.edl_blocked_on_highpass ? "sa-badge-covered" : c.severity === "CRITICAL" ? "sa-badge-confirmed" : "sa-badge-needs_validation";
+          top.appendChild(el("span", `sa-badge ${cls}`, `${c.severity} · ${c.edl_blocked_on_highpass ? "차단 완료(검토)" : "분석 필요"}`));
+          top.appendChild(el("span", "sa-fp", `${c.case_id} · ${c.attacker_ip}`));
+          card.appendChild(top);
+          card.appendChild(el("h4", "sa-finding-title", `${c.attacker_ip} → ${(c.assets || []).join(" + ")}`));
+          card.appendChild(el("p", "sa-finding-desc", c.summary || ""));
+          card.appendChild(el("p", "sa-finding-desc", `후속 조치: ${c.recommendation || ""}`));
+          left.appendChild(card);
+        });
+      }
+      split.appendChild(left);
+
+      // Right: AI Briefings & Hardening Backlog
+      const right = el("div", "sa-viz-card");
+      right.appendChild(el("h3", "sa-viz-title", "AI 사건 브리핑 · 운영 보안 개선 과제 (Hardening)"));
+
+      const hCard = el("article", "sa-finding-card");
+      const hTop = el("div", "sa-finding-top");
+      hTop.appendChild(el("span", "sa-badge sa-badge-needs_validation", "Wazuh SCA · 운영 개선"));
+      hTop.appendChild(el("span", "sa-fp", "prod-highpass-01 (ID 003)"));
+      hCard.appendChild(hTop);
+      hCard.appendChild(el("h4", "sa-finding-title", "CIS Ubuntu 24.04 LTS 보안 형상 점검 (현재 50% → 목표 80%+)"));
+      hCard.appendChild(el("p", "sa-finding-desc", "Wazuh SCA(Rule 19003)에서 탐지된 호스트 기준선 미충족 항목(SSH 패스워드 인증 비활성, 커널 sysctl 강화 등)을 순차 개선하세요."));
+      right.appendChild(hCard);
+
+      if (briefings.length === 0) {
+        right.appendChild(el("div", "sa-empty sa-mt", "생성된 Slow-Path AI 브리핑이 아직 없습니다."));
+      } else {
+        briefings.slice(0, 4).forEach((b) => {
+          const card = el("article", "sa-finding-card");
+          const top = el("div", "sa-finding-top");
+          top.appendChild(el("span", "sa-badge sa-badge-candidate", `${b.mitre_technique || "ATT&CK"} · ${b.ai_mode || "AI"}`));
+          top.appendChild(el("span", "sa-fp", `IP ${b.ip || ""}`));
+          card.appendChild(top);
+          card.appendChild(el("h4", "sa-finding-title", b.timeline_summary || ""));
+          card.appendChild(el("p", "sa-finding-desc", b.recommendation || ""));
+          right.appendChild(card);
+        });
+      }
+      split.appendChild(right);
+      root.appendChild(split);
+    } catch (_err) {
+      clear(root);
+      root.appendChild(el("div", "sa-empty", "실시간 조사 업무 현황을 불러오지 못했습니다."));
+    }
+  }
+
+  function exportLiveWorkHandover() {
+    if (!lastLiveWorkSnapshot) return;
+    const blob = new Blob([JSON.stringify(lastLiveWorkSnapshot, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `aegis-highpass-handover-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const dBtn = document.getElementById("deception-refresh");
     if (dBtn) dBtn.addEventListener("click", loadDeceptionPillar);
@@ -1062,6 +1182,10 @@
     if (plSearch) plSearch.addEventListener("input", renderPublicCollectionLogs);
     const laBtn = document.getElementById("live-assets-refresh");
     if (laBtn) laBtn.addEventListener("click", loadLiveAssetsHub);
+    const lwBtn = document.getElementById("live-work-refresh");
+    if (lwBtn) lwBtn.addEventListener("click", loadLiveWorkHub);
+    const lwExp = document.getElementById("live-work-export");
+    if (lwExp) lwExp.addEventListener("click", exportLiveWorkHandover);
     const sBtn = document.getElementById("sec-for-ai-refresh");
     if (sBtn) sBtn.addEventListener("click", loadSecForAiPillar);
 
@@ -1071,6 +1195,7 @@
       if (view === "alerts") loadPublicAlertsView();
       if (view === "collection") loadPublicCollectionLogs();
       if (view === "assets") loadLiveAssetsHub();
+      if (view === "work") loadLiveWorkHub();
       if (view === "deception") loadDeceptionPillar();
       if (view === "sec-for-ai") loadSecForAiPillar();
     });
@@ -1079,6 +1204,7 @@
     loadPublicAlertsView();
     loadPublicCollectionLogs();
     loadLiveAssetsHub();
+    loadLiveWorkHub();
     if (location.hash === "#deception") loadDeceptionPillar();
     if (location.hash === "#sec-for-ai") loadSecForAiPillar();
 
@@ -1089,6 +1215,7 @@
       else if (hash === "#alerts") loadPublicAlertsView();
       else if (hash === "#collection") loadPublicCollectionLogs();
       else if (hash === "#assets") loadLiveAssetsHub();
+      else if (hash === "#work") loadLiveWorkHub();
       else if (hash === "#deception") loadDeceptionPillar();
     }, 15000);
   });
