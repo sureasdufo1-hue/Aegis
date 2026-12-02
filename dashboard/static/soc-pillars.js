@@ -1178,11 +1178,11 @@
 
       const hCard = el("article", "sa-finding-card");
       const hTop = el("div", "sa-finding-top");
-      hTop.appendChild(el("span", "sa-badge sa-badge-needs_validation", "Wazuh SCA · 운영 개선"));
+      hTop.appendChild(el("span", "sa-badge sa-badge-covered", "Wazuh SCA · 하드닝 완료"));
       hTop.appendChild(el("span", "sa-fp", "prod-highpass-01 (ID 003)"));
       hCard.appendChild(hTop);
-      hCard.appendChild(el("h4", "sa-finding-title", "CIS Ubuntu 24.04 LTS 보안 형상 점검 (현재 50% → 목표 80%+)"));
-      hCard.appendChild(el("p", "sa-finding-desc", "Wazuh SCA(Rule 19003)에서 탐지된 호스트 기준선 미충족 항목(SSH 패스워드 인증 비활성, 커널 sysctl 강화 등)을 순차 개선하세요."));
+      hCard.appendChild(el("h4", "sa-finding-title", "CIS Ubuntu 24.04 LTS 하드닝 실증: 50% → 75% (+25%p · 204/271 Pass)"));
+      hCard.appendChild(el("p", "sa-finding-desc", "SSH·sysctl·auditd(50-cis.rules)·pwquality·AIDE·권한 강화를 무중단 적용해 +84개 항목 추가 통과(단일 디스크 파티션·Docker ip_forward·SSH 터널 예외 문서화)."));
       right.appendChild(hCard);
 
       if (briefings.length === 0) {
@@ -1421,7 +1421,7 @@
           category: "암호화 역방향 터널 · Wazuh SIEM 실시간 통합",
           status: "VERIFIED",
           ok: true,
-          evidence: "prod-highpass-01 (Agent ID 003 Active) ↔ soc-wazuh-manager (10.77.10.10:1514-1515) · 커스텀 룰 100160~100165 실탐지 · CIS Ubuntu 24.04 SCA 연동",
+          evidence: "prod-highpass-01 (Agent ID 003 Active) ↔ soc-wazuh-manager (10.77.10.10:1514-1515) · 커스텀 룰 100160~100165 실탐지 · CIS Ubuntu 24.04 SCA 50% → 75% (204/271 Pass) 실증",
           fingerprint: "rules:highpass_prod_rules.xml",
           ts: String(hp.last_poll_utc || "").slice(0, 19),
         },
