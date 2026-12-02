@@ -482,7 +482,21 @@
             </section>
 
             <section class="page-view" id="view-evidence" data-page="evidence" aria-label="실증 기록" hidden>
-                <section class="surface evidence-register"><div class="section-heading"><div><h2>보존된 실측 증적</h2><p>실제 보안 테스트와 관제 시점에 확보해 둔 원본 증적 기록입니다.</p></div><span class="quiet-badge">증적 보관함</span></div><div id="evidence-case-list" class="evidence-case-list"></div></section>
+                <section class="surface security-audit-hub" id="live-evidence-hub" aria-labelledby="live-evidence-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="live-evidence-title">실시간 운영 · 선제 방어 실증 원장 (Live Production Verification Ledger)</h2>
+                            <p>실제 인터넷에 배포된 Highpass 운영 서버, Azure 허니팟, 커널 EDL 차단(`SHA-256`), SQLite TI, Wazuh SIEM 연동의 현재 시점 실증 근거를 기록합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <button id="live-evidence-refresh" class="button button-primary" type="button">실증 원장 새로고침</button>
+                            <button id="live-evidence-export" class="button button-secondary" type="button">실증 원장 JSON 내려받기</button>
+                        </div>
+                    </div>
+                    <div id="live-evidence-status-bar" class="sa-meta-strip" aria-live="polite"><span>실시간 실증 원장을 집계하는 중입니다...</span></div>
+                    <div id="live-evidence-table-root" class="sa-mt" aria-live="polite"><div class="sa-empty">실증 기록을 불러오는 중입니다...</div></div>
+                </section>
+                <section class="surface evidence-register sa-mt"><div class="section-heading"><div><h2>보존된 실측 증적 (Historical)</h2><p>실제 보안 테스트와 관제 시점에 확보해 둔 원본 증적 기록입니다.</p></div><span class="quiet-badge">증적 보관함</span></div><div id="evidence-case-list" class="evidence-case-list"></div></section>
                 <div class="method-note"><h3>증적을 볼 때 참고할 점</h3><p>보관된 기록은 당시 테스트·관제 시점의 결과이며, 현재 실시간 상태와 구분해서 확인합니다.</p></div>
             </section>
 
