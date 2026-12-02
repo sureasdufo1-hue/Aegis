@@ -185,10 +185,12 @@ def evidence_slide(
 def build_html() -> str:
     hero_uri = img_data_uri(ARTIFACT_DIR / "hero_dark_soc_1795998549655.jpg")
     divider_uri = img_data_uri(ARTIFACT_DIR / "divider_light_soc_1795998551394.jpg")
-    live1 = img_data_uri(ROOT / "docs" / "images" / "portfolio_live" / "live_01_overview.png")
-    live2 = img_data_uri(ROOT / "docs" / "images" / "portfolio_live" / "live_02_deception.png")
-    live3 = img_data_uri(ROOT / "docs" / "images" / "portfolio_live" / "live_03_alerts.png")
-    live4 = img_data_uri(ROOT / "docs" / "images" / "portfolio_live" / "live_04_evidence.png")
+    live1 = img_data_uri(ROOT / "docs" / "images" / "console_screens" / "01_soc_dashboard_overview.png")
+    live2 = img_data_uri(ROOT / "docs" / "images" / "console_screens" / "05_deception_soc.png")
+    live3 = img_data_uri(ROOT / "docs" / "images" / "console_screens" / "02_alerts_incidents.png")
+    live4 = img_data_uri(ROOT / "docs" / "images" / "console_screens" / "09_ai_for_sec_evidence.png")
+    live5 = img_data_uri(ROOT / "docs" / "images" / "console_screens" / "11_firewall_terminal_drawer.png")
+    live6 = img_data_uri(ROOT / "docs" / "images" / "console_screens" / "08_ai_for_sec_investigation.png")
     ctem1 = img_data_uri(ROOT / "docs" / "images" / "02_ctem_security_intelligence.png")
     ctem2 = img_data_uri(ROOT / "docs" / "images" / "03_security_audit_3state_report.png")
 
@@ -230,8 +232,8 @@ def build_html() -> str:
             <div class="toc-row"><span class="toc-n">03</span><span class="toc-t">요구사항 분석</span><span class="toc-p">08</span></div>
             <div class="toc-row"><span class="toc-n">04</span><span class="toc-t">구축 설계</span><span class="toc-p">10</span></div>
             <div class="toc-row is-bold"><span class="toc-n blue">05</span><span class="toc-t">구축 과정</span><span class="toc-p">13</span></div>
-            <div class="toc-row"><span class="toc-n">06</span><span class="toc-t">통합 검증과 보완</span><span class="toc-p">22</span></div>
-            <div class="toc-row"><span class="toc-n">07</span><span class="toc-t">구축 범위와 회고</span><span class="toc-p">25</span></div>
+            <div class="toc-row"><span class="toc-n">06</span><span class="toc-t">통합 검증과 보완</span><span class="toc-p">23</span></div>
+            <div class="toc-row"><span class="toc-n">07</span><span class="toc-t">구축 범위와 회고</span><span class="toc-p">26</span></div>
           </div>
           <div class="toc-col toc-right-col">
             <div class="toc-head blue">05 구축 과정 · 실운영 · 기만 · AI 보안 상세</div>
@@ -240,7 +242,7 @@ def build_html() -> str:
             <div class="toc-row"><span class="toc-n blue">5.3</span><span class="toc-t">허니팟 → Highpass 커널 EDL (table inet aegis_edl) 자동 차단</span><span class="toc-p">16</span></div>
             <div class="toc-row"><span class="toc-n blue">5.4</span><span class="toc-t">암호화 SSH 역방향 터널 · Wazuh SIEM (100160~100165) 통합</span><span class="toc-p">17</span></div>
             <div class="toc-row"><span class="toc-n blue">5.5</span><span class="toc-t">무중단 CIS Ubuntu 24.04 보안 하드닝 (SCA 50% → 75%)</span><span class="toc-p">18</span></div>
-            <div class="toc-row"><span class="toc-n blue">5.6</span><span class="toc-t">4대 축 통합 관제 콘솔 · CTEM 자가 보안 감사 · AI 보안</span><span class="toc-p">19</span></div>
+            <div class="toc-row"><span class="toc-n blue">5.6</span><span class="toc-t">4대 축 통합 관제 콘솔 · 방화벽 CLI 터미널 · CTEM · AI 보안</span><span class="toc-p">19</span></div>
           </div>
         </div>
       </main>
@@ -358,8 +360,8 @@ def build_html() -> str:
             ["기만 · TI · EDL<br/>(DEC / EDL)", "DEC-01~04: 격리 허니팟(Outbound DENY) · SQLite TI(GeoIP/ASN) · nftables EDL 자동 차단", "225+ 이벤트 · 8개 외부 공격자 무인 차단 · 커널 DROP_PKTS=2 실측", "15–16쪽"],
             ["SIEM · 역방향 터널<br/>(SIEM)", "SIEM-01~03: 암호화 SSH 역방향 터널(1514/1515) · Wazuh Agent 등록 · 커스텀 룰 100160~100165", "agent_control Active(ID 003) · 100161/100162 실시간 탐지", "17쪽"],
             ["호스트 보안 강화<br/>(HARD)", "HARD-01~03: 무중단 CIS Ubuntu 24.04 하드닝(SSH·sysctl·auditd·pwquality·AIDE)", "Wazuh SCA 50% → 75% (+84 Pass) · 서비스 무중단 확인", "18쪽"],
-            ["통합 콘솔 · AI 보안<br/>(UI / AI / CTEM)", "UI-01~04 · AI-01~03: 4대 축 전 화면 실시간 연동 · Prompt Canary/DLP/HITL · CTEM 6단계 감사", "전 탭 15초 자동 갱신 · 카나리 403 차단 · CTEM 3/3 취약점 패치", "19–21쪽"],
-            ["무인 운영 · 비용<br/>(OPS)", "OPS-01~03: 4대 파이프라인 원클릭 런처 · SSRF 차단 Webhook 알림 · Azure 자동 중지", "aegis_ops.ps1 status UP · 쿨다운 알림 테스트 · 02:00 KST 스케줄", "23쪽"],
+            ["통합 콘솔 · AI 보안<br/>(UI / AI / CTEM)", "UI-01~05 · AI-01~03: 4대 축 실시간 연동 · 방화벽 CLI 터미널·인라인 차단 · Prompt Canary/DLP/HITL · CTEM 감사", "전 탭 15초 갱신 · 커널 CLI/원클릭 실차단 · 카나리 403 · CTEM 3/3 패치", "19–22쪽"],
+            ["무인 운영 · 비용<br/>(OPS)", "OPS-01~03: 4대 파이프라인 원클릭 런처 · SSRF 차단 Webhook 알림 · Azure 자동 중지", "aegis_ops.ps1 status UP · 쿨다운 알림 테스트 · 02:00 KST 스케줄", "24쪽"],
         ],
         "모든 요구사항 ID는 구축 과정(5장)과 통합 검증(6장)의 실측 명령·화면 근거와 1:1로 연결됩니다.",
         9, ["16%", "38%", "36%", "10%"],
@@ -603,9 +605,9 @@ Wazuh agent_control. List of available agents:
 
     # 19. 5.6 Live Console 1 (Overview + Deception)
     slides.append(evidence_slide(
-        "05", "구축 과정 / 5.6 4대 축 통합 관제 콘솔 (1/3)",
+        "05", "구축 과정 / 5.6 4대 축 통합 관제 콘솔 (1/4)",
         "UI-01·02 구현: SOC Dashboard & Deception SOC",
-        "Highpass 메인 운영 관제(SRE·위험도·외부 공격)와 Deception SOC(SQLite TI·커널 EDL)를 실시간 시각화합니다.",
+        "Highpass 메인 운영 관제(SRE·위험도·외부 공격)와 Deception SOC(SQLite TI·커널 EDL·인라인 차단)를 실시간 시각화합니다.",
         "관련 요구사항 UI-01 · UI-02 · PROD-03 · EDL-02",
         ["01", "02"], "라이브 화면 캡처 (SOC Dashboard · Deception SOC)",
         f"""<div class="ev-box img-box"><img src="{live1}" alt="Live SOC Dashboard" /></div>
@@ -614,17 +616,17 @@ Wazuh agent_control. List of available agents:
         [
             ("01 SOC Dashboard", "Highpass 메인 운영 센터(HTTPS UP·응답속도·7/7 컨테이너·RAM/Disk·TLS D-89) + 오탐 튜닝 외부 공격 시각화"),
             ("01 전술 대시보드", "위험도 요약 도넛 · KST 분 단위 시간대별 흐름 그래프 · Highpass 최근 60건 실시간 보안 로그"),
-            ("02 Deception SOC", "Malicious IP Watchlist · Slow-Path AI 브리핑 · SQLite TI(국가/ASN/상위 표적) · 커널 EDL(LIVE APPLIED)"),
+            ("02 Deception SOC", "Malicious IP Watchlist(24h/영구차단/CLI) · Slow-Path AI 브리핑 · SQLite TI · 커널 EDL(LIVE APPLIED)"),
             ("갱신 · 보안", "15초 자동 갱신 · zero innerHTML(DOM textContent)<br/>Strict CSP · Daylight/Midnight 테마 동시 지원"),
             ("구현 목적", "운영자 노이즈를 제거한 실제 외부 공격과 선제 차단<br/>현황을 단일 콘솔에서 직관적으로 판단합니다."),
         ],
-        "2026-12-02 14:43 KST 127.0.0.1:8878 실제 라이브 콘솔 캡처 (합성 데이터 없음)",
+        "2026-12-02 15:53 KST 127.0.0.1:8878 실제 라이브 콘솔 캡처 (합성 데이터 없음)",
         19,
     ))
 
     # 20. 5.6 Live Console 2 (Alerts + Evidence)
     slides.append(evidence_slide(
-        "05", "구축 과정 / 5.6 4대 축 통합 관제 콘솔 (2/3)",
+        "05", "구축 과정 / 5.6 4대 축 통합 관제 콘솔 (2/4)",
         "UI-03·04 구현: 경보·사건 · 수집 로그 · 실증 기록",
         "공개 자산 교차 상관분석 사건(#alerts), 88건 통합 로그(#collection), 실시간 실증 원장(#evidence)을 연결합니다.",
         "관련 요구사항 UI-03 · UI-04 · SIEM-03",
@@ -633,19 +635,40 @@ Wazuh agent_control. List of available agents:
         <div class="ev-box img-box"><img src="{live4}" alt="Live Verification Ledger" /></div>""",
         "화면 구성과 조사 흐름", "화면 영역", "표시 데이터 · 기능",
         [
-            ("01 경보 · 사건", "Highpass Prod + Azure Honeypot 실시간 경보 30건 · 자동 상관분석 사건 10건 (EDL 차단 완료 5+건)"),
+            ("01 경보 · 사건", "Highpass Prod + Azure Honeypot 실시간 경보 · 자동 상관분석 사건 카드(인라인 24h·영구차단·CLI 채우기)"),
             ("수집 로그 · 자산", "Highpass 웹(60)·호스트 감사(8)·허니팟(20) 통합 스트림 출처 필터/검색 · 3대 핵심 자산 통제 매트릭스"),
-            ("조사 업무·작업대", "우선 조사 큐 · 교대 요약 JSON 내려받기 · 사건 클릭 시 GeoIP/ASN·원본 타임라인·nftables 명령 제공"),
+            ("조사 업무·작업대", "우선 조사 큐 · 교대 요약 JSON 내려받기 · 사건 클릭 시 GeoIP/ASN·원본 타임라인·원클릭 차단 제공"),
             ("02 실증 기록", "EV-LIVE-01~05 실시간 실증 원장(HTTPS·EDL SHA-256·SQLite TI·Wazuh Active·CIS 75%) JSON 증적 내보내기"),
             ("구현 목적", "탐지 → 교차 사건 분석 → 조사 작업대 → 감사 증적<br/>까지 끊김 없는 SOC 분석가 워크플로를 완성합니다."),
         ],
-        "2026-12-02 14:43 KST 127.0.0.1:8878 실제 라이브 콘솔 캡처",
+        "2026-12-02 15:55 KST 127.0.0.1:8878 실제 라이브 콘솔 캡처",
         20,
     ))
 
-    # 21. 5.6 CTEM + Sec for AI
+    # 21. 5.6 Firewall CLI Terminal Drawer & Inline One-Click Ban (NEW!)
     slides.append(evidence_slide(
-        "05", "구축 과정 / 5.6 AI for Sec (CTEM) · Sec for AI",
+        "05", "구축 과정 / 5.6 4대 축 통합 관제 콘솔 (3/4)",
+        "UI-05 구현: 전 탭 공용 방화벽 CLI 터미널 & 원클릭 차단",
+        "OS 셸 없이 리눅스 iptables/nftables 문법으로 영구·임시 차단을 수행하는 전 탭 공용 하단 터미널과 인라인 버튼을 구현합니다.",
+        "관련 요구사항 UI-05 · EDL-01 · EDL-02",
+        ["01", "02"], "라이브 화면 캡처 (하단 방화벽 터미널 · 조사 작업대 인라인 차단)",
+        f"""<div class="ev-box img-box crop-bottom"><img src="{live5}" alt="Firewall Terminal Drawer Open" /></div>
+        <div class="ev-box img-box crop-bottom"><img src="{live6}" alt="Investigation Workbench Inline Ban" /></div>""",
+        "보안 설계와 실측 검증", "구현 항목", "적용 구조 · 실측 결과",
+        [
+            ("01 화이트리스트 파서", "OS 셸 미사용(CWE-78 원천 차단 · `; && | $()` 즉시 거절)<br/>iptables -A/-D/-L · nft list · ban/unban 지원"),
+            ("영구·임시 원장 병합", "manual_firewall_policy.json → table inet aegis_edl<br/>manual_perm_v4 분리 병합 (30초 EDL 동기화에도 유지)"),
+            ("Self-DoS 가드레일", "운영자 IP(112.76.111.121)·내부망·127.0.0.1·Highpass/허니팟·<br/>/23 이상 광역 CIDR 차단 강제 거절 + 감사 로그 적재"),
+            ("02 인라인 원클릭", "경보·사건, 조사 작업대, Watchlist에 [24h]·[영구차단]·[>_ CLI]<br/>글래스 필 배치 (실제 공격자 80.94.92.179 영구 차단 검증)"),
+            ("구현 목적", "분석가가 모든 탭에서 Ctrl+` 또는 버튼 한 번으로<br/>안전하게 실제 운영 커널 방화벽을 제어합니다."),
+        ],
+        "단위·E2E 테스트: test_firewall_cli.py + test_edl_firewall_sync.py 19 passed · 실서버 applied 검증",
+        21,
+    ))
+
+    # 22. 5.6 CTEM + Sec for AI
+    slides.append(evidence_slide(
+        "05", "구축 과정 / 5.6 AI for Sec (CTEM) · Sec for AI (4/4)",
         "AI-01·02·03 구현: 자가 보안 감사 & AI 보안 게이트웨이",
         "SOC 시스템 자체의 6단계 보안 감사(run-1→run-2)와 LLM 입출력 DLP·Prompt Canary·HITL 2-Key를 통합합니다.",
         "관련 요구사항 AI-01 · AI-02 · AI-03",
@@ -661,18 +684,18 @@ Wazuh agent_control. List of available agents:
             ("Sec for AI 연동", "Highpass 엣지 토큰 스트리핑 · Azure /mcp·Ollama<br/>미끼 탐침 · EDL 보호 자산 가드레일 실시간 통합"),
         ],
         "회귀 테스트: test_security_audit_remediations.py · test_security_audit_console.py 전원 통과",
-        21,
+        22,
     ))
 
-    # 22. Ch06 Divider
+    # 23. Ch06 Divider
     slides.append(divider_slide(
         "06", "통합 검증과 보완",
         "구축한 방어 체계는 실제 공격에서<br/>어떻게 동작했고 무엇을 보완했을까?",
         ["Red/Blue 라이브 방어 리허설 실측 결과", "운영·감사 중 발견한 핵심 트러블슈팅 4건", "무인 운영 런처·Webhook 알림·Azure 비용 보호"],
-        22, divider_uri,
+        23, divider_uri,
     ))
 
-    # 23. Ch06 Integrated Verification Results Table
+    # 24. Ch06 Integrated Verification Results Table
     slides.append(table_slide(
         "06", "통합 검증과 보완", "Red/Blue 라이브 방어 리허설 및 운영 자동화 검증",
         "실제 인터넷 운영 서버(Highpass)와 로컬 SIEM·콘솔을 대상으로 수행한 전 구간 실측 검증 결과입니다.",
@@ -680,16 +703,16 @@ Wazuh agent_control. List of available agents:
         ["검증 항목", "수행한 시험 · 검증 경로", "실측 결과 (Evidence)", "판정"],
         [
             ["L7 웹 탐침·인젝션<br/>(Wazuh 100161·100162)", "https://aegis-highpass-soc.../.env, /wp-login.php,<br/>/%2e%2e/etc/passwd → 역방향 터널 → soc-wazuh-manager", "2초 내 Rule 100161(Lv8, T1595.003) 2건,<br/>Rule 100162(Lv12, T1190) 1건 실시간 적재", "<strong>PASS</strong>"],
-            ["커널 EDL 실차단<br/>(table inet aegis_edl)", "허니팟 탐지 IP 자동 동기화 + 127.0.0.99 임시 삽입 후<br/>curl --interface 127.0.0.99 차단 확인 및 즉시 정리", "외부 공격자 8개 IP 무인 차단 적용<br/>curl 타임아웃 · counter packets 2 bytes 120 drop", "<strong>PASS</strong>"],
+            ["커널 EDL · CLI 실차단<br/>(table inet aegis_edl)", "허니팟 자동 동기화 + 하단 방화벽 터미널(iptables -A/-D)<br/>+ 127.0.0.99 임시 삽입 커널 드롭 검증", "외부 공격자 자동·수동 영구 차단(MANUAL_PERM)<br/>curl 타임아웃 · counter packets 2 bytes 120 drop", "<strong>PASS</strong>"],
             ["무중단 CIS 하드닝<br/>(Wazuh SCA 003.db)", "cis_ubuntu24_highpass.sh 실행 후 wazuh-agent 재시작<br/>→ 279개 CIS 항목 재평가 & HTTPS 무중단 확인", "CIS 점수 50% → 75% (+25%p, Pass 120→204)<br/>Highpass HTTP 200 (UP/DB UP) 무중단 유지", "<strong>PASS</strong>"],
             ["CTEM 자가 보안 감사<br/>(run-1 → run-2)", "보호 자산 CIDR/IPv6 우회, WebSocket CSWSH,<br/>TrustedHost 누락 패치 후 회귀 테스트 90건 수행", "리드 3/3 전원 해소 · 오탐 1건 독립 기각<br/>커버리지 원장 8/8 (100% covered)", "<strong>PASS</strong>"],
             ["무인 운영 · 알림 · 비용<br/>(OPS-01~03)", "aegis_ops.ps1 status/test-alert · live_alerter 테스트<br/>Azure VM auto-shutdown 17:00 UTC 적용", "10 passed · 8878/Highpass UP · 알림 감사 기록<br/>2대 VM 매일 02:00 KST 자동 중지 Enabled", "<strong>PASS</strong>"],
         ],
         "상세 리허설 증적 문서: docs/06-operations/RED_BLUE_LIVE_REHEARSAL_2026-12-02.md",
-        23, ["20%", "35%", "37%", "8%"],
+        24, ["20%", "35%", "37%", "8%"],
     ))
 
-    # 24. Ch06 Troubleshooting & Remediation Table
+    # 25. Ch06 Troubleshooting & Remediation Table
     slides.append(table_slide(
         "06", "통합 검증과 보완", "구축·운영 중 발견한 문제와 구조적 보완",
         "실제 환경에서 마주친 4가지 핵심 기술 이슈의 원인을 진단하고 코드·인프라 수준에서 근본 해결했습니다.",
@@ -699,21 +722,21 @@ Wazuh agent_control. List of available agents:
             ["보호 자산 화이트리스트<br/>CIDR·IPv6 우회 결함", "CTEM 자가 감사(run-1)에서 문자열 일치 검사만 수행해<br/>/32·/24 CIDR 및 비정규 IPv6(0::1)가 우회됨을 발견", "ipaddress canonical 객체·네트워크 포함(overlaps)<br/>검사로 전면 교체(commit 255ef4a) · 90 passed"],
             ["Wazuh 4.14.7 커스텀 룰<br/>정적 필드(status) 충돌", "highpass_prod_rules.xml 배포 시 wazuh-analysisd가<br/>'Field status is static' 오류로 기동 실패", "100163·100164를 &lt;match&gt;\"status\":4/5&lt;/match&gt;로 교정<br/>→ analysisd 무오류 기동 및 100161/100162 실탐지"],
             ["Ubuntu 24.04 ssh.socket<br/>포트 이전 및 Docker DNS", "systemd socket 활성화로 포트 22222 이전 시 연결 거부,<br/>컨테이너 빌드 시 Alpine DNS(EAI_AGAIN) 오류 발생", "sshd.service 직접 바인딩(22222) 전환 및 --network=host<br/>빌드로 해결 → 7/7 컨테이너 Healthy 무오류 배포"],
-            ["운영자 IP 노이즈로 인한<br/>외부 위험도 과대 집계", "Highpass 초기 점검 시 본인 운영자 IP(112.76.111.121)의<br/>4xx 111건이 suspicious로 합산되어 경보 품질 저하", "operator_ips 분리 필터 + 정적 파일 404 예외 적용<br/>→ 노이즈 111건 제거, 실제 외부 의심 12건만 선명화"],
+            ["운영자 IP 노이즈 및<br/>Self-DoS 방어 보강", "Highpass 초기 점검 시 운영자 IP 4xx 111건 노이즈 혼입 및<br/>수동 차단 CLI에서 운영자 IP 자가 차단 위험 식별", "operator_ips 분리 필터 + load_runtime_protected_ips()<br/>Self-DoS 가드 적용 → 노이즈 제거 및 자가 차단 원천 방지"],
         ],
         "모든 보완 사항은 단위·회귀 테스트와 라이브 환경 재검증을 거쳐 GitHub main 브랜치에 반영했습니다.",
-        24, ["22%", "38%", "40%"],
+        25, ["22%", "38%", "40%"],
     ))
 
-    # 25. Ch07 Divider
+    # 26. Ch07 Divider
     slides.append(divider_slide(
         "07", "구축 범위와 회고",
         "무엇을 구축했고,<br/>어떤 실전 역량을 얻었을까?",
         ["전면 구축 범위 요약 (로컬 랩 → 클라우드 실운영)", "설계·운영·감사 과정에서 체득한 4가지 핵심 역량", "향후 확장 방향 (Zero Trust 외부 접속 · 다중 센서)"],
-        25, divider_uri,
+        26, divider_uri,
     ))
 
-    # 26. Ch07 Retrospective Table (matching Page 157 of reference PDF!)
+    # 27. Ch07 Retrospective Table
     slides.append(table_slide(
         "07", "구축 범위와 회고", "전면 구축을 통해 익힌 설계와 실운영 검증",
         "격리 4VM 관제 랩에서 출발해 실제 인터넷 운영 서버 방어·하드닝·자가 보안 감사까지 전면 구축하며 얻은 경험입니다.",
@@ -721,12 +744,12 @@ Wazuh agent_control. List of available agents:
         ["주요 경험", "수행한 내용", "구축을 통해 배운 점"],
         [
             ["서비스망·관제망의<br/>철저한 경계 분리", "공개 웹(Highpass), 격리 허니팟(Outbound DENY),<br/>사설 SOC(역방향 터널·루프백)를 3단으로 분리 설계했습니다.", "관제 도구가 인터넷에 노출되면 오히려 공격 표면이 되므로,<br/>역방향 터널과 단방향 Pull이 실무형 보안 경계임을 체감했습니다."],
-            ["결정론적 자동 방어와<br/>AI 분석의 역할 분리", "Fast-Path(47.83ms·커널 EDL)와 Slow-Path AI 브리핑을<br/>분리하고 보호 자산 화이트리스트를 강제했습니다.", "AI는 지연과 환각이 있으므로 실시간 차단은 결정론적 엔진이 맡고,<br/>AI는 조사 요약·브리핑에 집중시키는 구조가 안전합니다."],
+            ["결정론적 자동 방어와<br/>AI 분석의 역할 분리", "Fast-Path(47.83ms·커널 EDL·제한적 CLI)와 Slow-Path AI 브리핑을<br/>분리하고 보호 자산 화이트리스트를 강제했습니다.", "AI는 지연과 환각이 있으므로 실시간 차단은 결정론적 엔진이 맡고,<br/>AI는 조사 요약·브리핑에 집중시키는 구조가 안전합니다."],
             ["탐지에서 하드닝·<br/>자가 감사까지 완주", "Wazuh SCA(50%→75%) 무중단 하드닝과 CTEM 6단계<br/>자가 감사(리드 3/3 패치·오탐 1건 기각)를 완주했습니다.", "경보를 띄우는 것보다 실제 취약점을 수치로 개선하고,<br/>오탐을 부풀리지 않는 증거 기반 검증이 Blue Team의 핵심입니다."],
             ["지속 가능한 운영<br/>자동화와 비용 통제", "4대 파이프라인 원클릭 런처(aegis_ops.ps1), SSRF 차단<br/>Webhook 알림, Azure 02:00 KST 자동 중지를 구축했습니다.", "보안 시스템은 한 번 띄우고 끝나는 것이 아니라 재부팅 복구,<br/>오탐 튜닝, 비용 보호까지 갖춰야 실제 운영이 가능합니다."],
         ],
         "저장소: https://github.com/sureasdufo1-hue/Aegis · 운영 대상: https://aegis-highpass-soc.japaneast.cloudapp.azure.com",
-        26, ["20%", "40%", "40%"],
+        27, ["20%", "40%", "40%"],
     ))
 
     css = """
@@ -871,6 +894,7 @@ Wazuh agent_control. List of available agents:
     .ev-box { border: 1.5px solid #3b82f6; background: #ffffff; padding: 8px; }
     .ev-box.img-box { padding: 4px; background: #f8fafc; }
     .ev-box.img-box img { width: 100%; height: 222px; object-fit: cover; object-position: top; display: block; }
+    .ev-box.img-box.crop-bottom img { object-position: bottom; }
     .term {
       margin: 0; padding: 12px 14px; background: #1f0a1d; color: #f8fafc;
       font-family: Consolas, "Courier New", monospace; font-size: 12.2px; line-height: 1.52;
