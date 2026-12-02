@@ -1,0 +1,62 @@
+<!-- ========================================================================== -->
+<!-- Aegis SOC Custom Wazuh Rules: Highpass Production Web Server & EDL Drops   -->
+<!-- Target Agent: prod-highpass-01 (Azure vm-highpass-prod · 20.222.125.133)   -->
+<!-- Rule ID Range: 100160 - 100165                                             -->
+<!-- ========================================================================== -->
+
+<group name="highpass_prod,web,aegis_soc,">
+
+  <rule id="100160" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="logger">^http\.log\.access</field>
+    <description>Highpass Production Caddy JSON HTTP access event.</description>
+  </rule>
+
+  <rule id="100161" level="8">
+    <if_sid>100160</if_sid>
+    <field name="request.uri" type="pcre2">(?i)(/\.env|/\.git|/wp-login|/wp-config|/wp-admin|/phpmyadmin|/actuator|/credentials|/backup|/admin|/\.aws|/\.ssh)</field>
+    <description>Highpass Production: Sensitive path probe detected from $(request.client_ip) -> $(request.uri)</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+    <group>web_scan,recon,highpass_prod,</group>
+  </rule>
+
+  <rule id="100162" level="12">
+    <if_sid>100160</if_sid>
+    <field name="request.uri" type="pcre2">(?i)(\.\./|%2e%2e|&lt;script|union\s+select|or\s+1=1|jndi:|/etc/passwd|cmd=|;cat\s)</field>
+    <description>Highpass Production: Web injection or path traversal attempt from $(request.client_ip) -> $(request.uri)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>attack,web_attack,highpass_prod,</group>
+  </rule>
+
+  <rule id="100163" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100160</if_matched_sid>
+    <field name="status">^4\d\d$</field>
+    <same_field>request.client_ip</same_field>
+    <description>Highpass Production: 4xx web scanner burst (10+ errors in 60s) from $(request.client_ip)</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>web_scan,brute_force,highpass_prod,</group>
+  </rule>
+
+  <rule id="100164" level="9">
+    <if_sid>100160</if_sid>
+    <field name="status">^5\d\d$</field>
+    <description>Highpass Production SRE Alert: HTTP 5xx server error ($(status)) on $(request.uri)</description>
+    <group>service_availability,sre,highpass_prod,</group>
+  </rule>
+
+  <rule id="100165" level="7">
+    <match>AEGIS-EDL-</match>
+    <description>Highpass Kernel Firewall (table inet aegis_edl): Pre-emptively dropped packet from Honeypot EDL attacker.</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>firewall_drop,deception_edl,highpass_prod,</group>
+  </rule>
+
+</group>
