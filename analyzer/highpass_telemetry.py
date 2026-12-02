@@ -1,8 +1,13 @@
-"""Parser and threat-telemetry aggregator for Highpass production Caddy JSON logs & nftables EDL."""
+"""Parser, FP-tuned threat classifier, and SRE health aggregator for Highpass Production SOC."""
 from __future__ import annotations
 
 import json
 import re
+import socket
+import ssl
+import time
+import urllib.error
+import urllib.request
 from collections import Counter
 from datetime import UTC, datetime
 from typing import Any
@@ -13,6 +18,10 @@ _INJECTION_RE = re.compile(
 )
 _SENSITIVE_PROBE_RE = re.compile(
     r"(?:/\.env|/\.git|/wp-login|/wp-config|/wp-admin|/phpmyadmin|/actuator|/credentials|/backup|/config\.|/admin|/cgi-bin|/\.aws|/\.ssh)",
+    re.IGNORECASE,
+)
+_BENIGN_STATIC_404_RE = re.compile(
+    r"^(?:/favicon\.ico|/robots\.txt|/apple-touch-icon[^/]*|/manifest\.json|/site\.webmanifest)(?:\?.*)?$",
     re.IGNORECASE,
 )
 _COUNTER_RE = re.compile(r"counter\s+packets\s+(\d+)\s+bytes\s+(\d+)")
@@ -27,6 +36,8 @@ def classify_highpass_request(method: str, uri: str, status: int, user_agent: st
         return "injection_attack"
     if _SENSITIVE_PROBE_RE.search(uri_s):
         return "sensitive_probe"
+    if status == 404 and _BENIGN_STATIC_404_RE.match(uri_s):
+        return "normal_web"
     if status >= 400 or any(tok in ua_s for tok in ("sqlmap", "nikto", "nmap", "masscan", "zgrab", "nuclei", "gobuster")):
         return "scanner_4xx"
     if uri_s.startswith("/api/"):
@@ -59,6 +70,117 @@ def parse_nftables_edl_stats(nft_output: str) -> dict[str, Any]:
     }
 
 
+def parse_host_metrics(raw: str) -> dict[str, Any]:
+    """Parse compact host resource snapshot (LOAD, MEM, DISK, UPTIME)."""
+    metrics: dict[str, Any] = {
+        "load_1m": None,
+        "mem_used_mb": None,
+        "mem_total_mb": None,
+        "mem_pct": None,
+        "disk_pct": None,
+        "disk_avail_gb": None,
+        "uptime": "",
+    }
+    for line in (raw or "").splitlines():
+        line = line.strip()
+        if line.startswith("LOAD="):
+            parts = line[5:].split()
+            if parts:
+                try:
+                    metrics["load_1m"] = round(float(parts[0]), 2)
+                except ValueError:
+                    pass
+        elif line.startswith("MEM="):
+            parts = line[4:].split()
+            if len(parts) >= 2:
+                try:
+                    total = int(parts[0])
+                    used = int(parts[1])
+                    metrics["mem_total_mb"] = total
+                    metrics["mem_used_mb"] = used
+                    metrics["mem_pct"] = round((used / total) * 100, 1) if total > 0 else 0.0
+                except ValueError:
+                    pass
+        elif line.startswith("DISK="):
+            parts = line[5:].split()
+            if len(parts) >= 2:
+                try:
+                    metrics["disk_pct"] = int(parts[0].rstrip("%"))
+                except ValueError:
+                    pass
+                metrics["disk_avail_gb"] = parts[1]
+        elif line.startswith("UPTIME="):
+            metrics["uptime"] = line[7:].strip()[:60]
+    return metrics
+
+
+def parse_docker_ps(raw: str) -> dict[str, Any]:
+    """Parse `docker ps --format '{{.Names}}\t{{.Status}}'` into container health summary."""
+    containers: list[dict[str, Any]] = []
+    healthy = 0
+    for line in (raw or "").splitlines():
+        line = line.strip()
+        if not line or "\t" not in line:
+            continue
+        name, status = line.split("\t", 1)
+        st_lower = status.lower()
+        is_up = st_lower.startswith("up") and "unhealthy" not in st_lower
+        if is_up:
+            healthy += 1
+        containers.append({"name": name.strip(), "status": status.strip(), "healthy": is_up})
+    return {
+        "healthy_count": healthy,
+        "total_count": len(containers),
+        "containers": containers,
+    }
+
+
+def parse_auth_events(raw: str, *, limit: int = 8) -> list[str]:
+    """Extract compact recent SSH/sudo host audit lines."""
+    events = [line.strip()[:180] for line in (raw or "").splitlines() if line.strip()]
+    return events[-limit:][::-1]
+
+
+def probe_https_health(fqdn: str, *, timeout: float = 4.0) -> dict[str, Any]:
+    """Live HTTPS `/api/health` latency + TLS certificate expiration probe."""
+    result: dict[str, Any] = {
+        "http_status": 0,
+        "service_up": False,
+        "database_up": False,
+        "latency_ms": None,
+        "tls_days_remaining": None,
+        "tls_not_after": None,
+    }
+    url = f"https://{fqdn}/api/health"
+    t0 = time.perf_counter()
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Aegis-SOC-HealthProbe/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            latency_ms = round((time.perf_counter() - t0) * 1000, 1)
+            body = json.loads(resp.read(4096).decode("utf-8", errors="ignore"))
+            result["http_status"] = int(resp.status)
+            result["latency_ms"] = latency_ms
+            result["service_up"] = resp.status == 200 and str(body.get("status", "")).upper() == "UP"
+            result["database_up"] = str(body.get("database", "")).upper() == "UP"
+    except (urllib.error.URLError, OSError, ValueError, json.JSONDecodeError):
+        pass
+
+    try:
+        ctx = ssl.create_default_context()
+        with socket.create_connection((fqdn, 443), timeout=timeout) as sock:
+            with ctx.wrap_socket(sock, server_hostname=fqdn) as ssock:
+                cert = ssock.getpeercert()
+                not_after = cert.get("notAfter") if isinstance(cert, dict) else None
+                if not_after:
+                    exp = datetime.strptime(not_after, "%b %d %H:%M:%S %Y %Z").replace(tzinfo=UTC)
+                    result["tls_not_after"] = exp.isoformat()
+                    result["tls_days_remaining"] = max(0, (exp - datetime.now(UTC)).days)
+    except (OSError, ssl.SSLError, ValueError):
+        pass
+
+    return result
+
+
 def _extract_iso_ts(raw_ts: Any) -> str:
     try:
         return datetime.fromtimestamp(float(raw_ts), tz=UTC).isoformat()
@@ -70,12 +192,18 @@ def summarize_caddy_access_logs(
     lines: list[str],
     *,
     edl_stats: dict[str, Any] | None = None,
+    host_metrics: dict[str, Any] | None = None,
+    docker_status: dict[str, Any] | None = None,
+    https_probe: dict[str, Any] | None = None,
+    host_audit: list[str] | None = None,
+    operator_ips: set[str] | tuple[str, ...] = (),
     fqdn: str = "aegis-highpass-soc.japaneast.cloudapp.azure.com",
     host_ip: str = "20.222.125.133",
     poll_seconds: float = 30.0,
     now_iso: str | None = None,
 ) -> dict[str, Any]:
-    """Aggregate Caddy JSON access logs into a bounded SOC dashboard telemetry snapshot."""
+    """Aggregate Caddy JSON access logs + SRE health into a bounded SOC dashboard snapshot."""
+    op_set = {str(ip).strip() for ip in operator_ips if str(ip).strip()}
     status_buckets = {"2xx": 0, "3xx": 0, "4xx": 0, "5xx": 0}
     categories = {
         "injection_attack": 0,
@@ -89,6 +217,7 @@ def summarize_caddy_access_logs(
     uri_counts: Counter[str] = Counter()
     recent_suspicious: list[dict[str, Any]] = []
     parsed_count = 0
+    operator_filtered_count = 0
 
     for raw in lines:
         raw = raw.strip()
@@ -103,7 +232,8 @@ def summarize_caddy_access_logs(
             continue
 
         parsed_count += 1
-        ip = str(req.get("client_ip") or req.get("remote_ip") or "unknown").split(":", 1)[0] if "." in str(req.get("client_ip") or req.get("remote_ip") or "") else str(req.get("client_ip") or req.get("remote_ip") or "unknown")
+        raw_ip = str(req.get("client_ip") or req.get("remote_ip") or "unknown")
+        ip = raw_ip.split(":", 1)[0] if "." in raw_ip else raw_ip
         method = str(req.get("method") or "GET")[:12]
         uri = str(req.get("uri") or "/")[:160]
         status = int(obj.get("status") or 0)
@@ -120,12 +250,18 @@ def summarize_caddy_access_logs(
         elif status >= 500:
             status_buckets["5xx"] += 1
 
+        is_operator = ip in op_set
         cat = classify_highpass_request(method, uri, status, ua)
+        if is_operator and cat in ("scanner_4xx", "sensitive_probe", "injection_attack"):
+            operator_filtered_count += 1
+            cat = "normal_web"
+
         categories[cat] += 1
-        ip_counts[ip] += 1
+        if not is_operator:
+            ip_counts[ip] += 1
         uri_counts[f"{method} {uri}"] += 1
 
-        if cat in ("injection_attack", "sensitive_probe", "scanner_4xx"):
+        if not is_operator and cat in ("injection_attack", "sensitive_probe", "scanner_4xx"):
             ip_suspicious[ip] += 1
             recent_suspicious.append({
                 "timestamp": _extract_iso_ts(obj.get("ts")),
@@ -173,13 +309,14 @@ def summarize_caddy_access_logs(
         "schema_version": 1,
         "scope": "AEGIS_HIGHPASS_PROD_TELEMETRY",
         "connected": True,
-        "provider": "Azure (japaneast · Production)",
+        "provider": "Azure (japaneast · Primary Production)",
         "fqdn": fqdn,
         "host_ip": host_ip,
         "last_poll_utc": now_iso or datetime.now(UTC).isoformat(),
         "poll_interval_seconds": poll_seconds,
         "lines_analyzed": parsed_count,
         "unique_ips": len(ip_counts),
+        "operator_filtered_count": operator_filtered_count,
         "suspicious_total": suspicious_total,
         "risk_score": risk_score,
         "risk_level": risk_level,
@@ -187,6 +324,12 @@ def summarize_caddy_access_logs(
         "categories": categories,
         "top_ips": top_ips,
         "top_uris": top_uris,
+        "sre_health": {
+            "https": https_probe or {"http_status": 0, "service_up": False, "database_up": False, "latency_ms": None, "tls_days_remaining": None},
+            "host": host_metrics or {},
+            "docker": docker_status or {"healthy_count": 0, "total_count": 0, "containers": []},
+        },
+        "host_audit": list(host_audit or []),
         "edl_firewall": edl_stats or {
             "table_active": False,
             "blocked_ip_count": 0,

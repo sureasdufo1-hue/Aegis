@@ -6,6 +6,9 @@ from fastapi.testclient import TestClient
 
 from analyzer.highpass_telemetry import (
     classify_highpass_request,
+    parse_auth_events,
+    parse_docker_ps,
+    parse_host_metrics,
     parse_nftables_edl_stats,
     summarize_caddy_access_logs,
 )
@@ -70,3 +73,31 @@ def test_api_highpass_prod_endpoint():
     body = resp.json()
     assert body["scope"] == "AEGIS_HIGHPASS_PROD_TELEMETRY"
     assert "edl_firewall" in body
+
+
+def test_parse_host_metrics_and_docker_and_fp_tuning():
+    host = parse_host_metrics("LOAD=0.18 0.12 0.09\nMEM=3890 1240\nDISK=28% 21G\nUPTIME=up 22 minutes\n")
+    assert host["load_1m"] == 0.18
+    assert host["mem_pct"] == 31.9
+    assert host["disk_pct"] == 28
+    assert host["disk_avail_gb"] == "21G"
+
+    dk = parse_docker_ps("highpass-caddy-edge\tUp 10 minutes\nhipass-control-api\tUp 10 minutes (healthy)\n")
+    assert dk["healthy_count"] == 2
+    assert dk["total_count"] == 2
+
+    audits = parse_auth_events("2026-12-02T02:28:00+0000 vm sshd[1]: Accepted publickey for hpadmin\n")
+    assert len(audits) == 1
+
+    # Operator IP 404s and benign /favicon.ico 404s must not inflate external risk
+    lines = [
+        json.dumps({"ts": 1796179010.0, "status": 404, "request": {"client_ip": "112.76.111.121", "method": "GET", "uri": "/missing-op-test", "headers": {}}}),
+        json.dumps({"ts": 1796179011.0, "status": 404, "request": {"client_ip": "213.188.70.52", "method": "GET", "uri": "/favicon.ico", "headers": {}}}),
+        json.dumps({"ts": 1796179012.0, "status": 404, "request": {"client_ip": "213.188.70.52", "method": "GET", "uri": "/.env", "headers": {}}}),
+    ]
+    summary = summarize_caddy_access_logs(lines, operator_ips=("112.76.111.121",))
+    assert summary["operator_filtered_count"] == 1
+    assert summary["suspicious_total"] == 1
+    assert summary["unique_ips"] == 1
+    assert summary["recent_suspicious"][0]["ip"] == "213.188.70.52"
+    assert summary["recent_suspicious"][0]["uri"] == "/.env"

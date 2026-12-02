@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""One-way read-only pull collector for Highpass Production Web Server telemetry.
+"""One-way read-only pull collector for Highpass Production SOC Command Center.
 
-Pulls bounded tail of Caddy structured JSON access logs and `nftables` EDL drop
-counters from `vm-highpass-prod` over read-only SSH, and atomically writes
-`runtime/highpass_prod_status.json` for live SOC Dashboard visualization.
+Pulls bounded Caddy structured JSON access logs, `nftables` EDL drop counters,
+host CPU/RAM/Disk metrics, Docker container health, SSH audit events, and live
+HTTPS `/api/health` + TLS certificate expiry into `runtime/highpass_prod_status.json`.
 """
 from __future__ import annotations
 
@@ -19,7 +19,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from analyzer.highpass_telemetry import parse_nftables_edl_stats, summarize_caddy_access_logs
+from analyzer.highpass_telemetry import (
+    parse_auth_events,
+    parse_docker_ps,
+    parse_host_metrics,
+    parse_nftables_edl_stats,
+    probe_https_health,
+    summarize_caddy_access_logs,
+)
 
 MAX_REMOTE_BYTES = 512 * 1024
 _SSH_TARGET_RE = re.compile(r"^[A-Za-z0-9_.-]+@[A-Za-z0-9_.-]+\Z")
@@ -51,13 +58,26 @@ def _run_ssh_readonly(
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
-        timeout=12,
+        timeout=15,
         shell=False,
         check=False,
     )
     if res.returncode != 0 or len(res.stdout) > MAX_REMOTE_BYTES:
         return ""
     return res.stdout.decode("utf-8", errors="ignore")
+
+
+def _split_sections(raw: str) -> dict[str, str]:
+    sections: dict[str, list[str]] = {}
+    current = "ROOT"
+    sections[current] = []
+    for line in raw.splitlines():
+        if line.startswith("===AEGIS_SEC:") and line.endswith("==="):
+            current = line[13:-3]
+            sections.setdefault(current, [])
+        else:
+            sections.setdefault(current, []).append(line)
+    return {k: "\n".join(v) for k, v in sections.items()}
 
 
 def _atomic_write_json(path: Path, payload: dict) -> None:
@@ -75,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fqdn", default="aegis-highpass-soc.japaneast.cloudapp.azure.com")
     parser.add_argument("--remote-log", default="/opt/highpass/logs/edge_access.json")
     parser.add_argument("--tail-lines", type=int, default=300)
+    parser.add_argument("--operator-ip", action="append", default=[], help="Operator IP to separate from external attack scoring")
     parser.add_argument("--status-file", type=Path, default=ROOT / "runtime" / "highpass_prod_status.json")
     parser.add_argument("--poll-seconds", type=float, default=30.0)
     parser.add_argument("--once", action="store_true")
@@ -86,24 +107,46 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("INVALID_TAIL_LINES")
 
     host_ip = args.ssh_target.split("@", 1)[-1]
+    operator_ips = tuple(args.operator_ip) if args.operator_ip else ("112.76.111.121",)
+
+    bundle_cmd = (
+        "echo '===AEGIS_SEC:HOST==='; "
+        "echo LOAD=$(cat /proc/loadavg); "
+        "free -m | awk '/^Mem:/ {print \"MEM=\"$2\" \"$3}'; "
+        "df -BG / | awk 'NR==2 {print \"DISK=\"$5\" \"$4}'; "
+        "echo UPTIME=$(uptime -p); "
+        "echo '===AEGIS_SEC:DOCKER==='; "
+        "docker ps --format '{{.Names}}\\t{{.Status}}' 2>/dev/null || true; "
+        "echo '===AEGIS_SEC:NFT==='; "
+        "sudo -n /usr/sbin/nft list table inet aegis_edl 2>/dev/null || true; "
+        "echo '===AEGIS_SEC:AUDIT==='; "
+        "journalctl -u ssh -n 8 --no-pager -o short-iso 2>/dev/null | grep -v '^--' || true; "
+        "echo '===AEGIS_SEC:LOGS==='; "
+        f"tail -n {int(args.tail_lines)} {args.remote_log} 2>/dev/null || true"
+    )
 
     while True:
-        log_text = _run_ssh_readonly(
+        raw_bundle = _run_ssh_readonly(
             args.ssh_target,
-            f"tail -n {int(args.tail_lines)} {args.remote_log}",
+            bundle_cmd,
             ssh_port=args.ssh_port,
             ssh_key=args.ssh_key,
         )
-        nft_text = _run_ssh_readonly(
-            args.ssh_target,
-            "sudo -n /usr/sbin/nft list table inet aegis_edl",
-            ssh_port=args.ssh_port,
-            ssh_key=args.ssh_key,
-        )
-        edl_stats = parse_nftables_edl_stats(nft_text)
+        sec = _split_sections(raw_bundle)
+        https_probe = probe_https_health(args.fqdn)
+        host_metrics = parse_host_metrics(sec.get("HOST", ""))
+        docker_status = parse_docker_ps(sec.get("DOCKER", ""))
+        edl_stats = parse_nftables_edl_stats(sec.get("NFT", ""))
+        host_audit = parse_auth_events(sec.get("AUDIT", ""))
+
         summary = summarize_caddy_access_logs(
-            log_text.splitlines(),
+            sec.get("LOGS", "").splitlines(),
             edl_stats=edl_stats,
+            host_metrics=host_metrics,
+            docker_status=docker_status,
+            https_probe=https_probe,
+            host_audit=host_audit,
+            operator_ips=operator_ips,
             fqdn=args.fqdn,
             host_ip=host_ip,
             poll_seconds=args.poll_seconds,
@@ -112,12 +155,14 @@ def main(argv: list[str] | None = None) -> int:
         print(
             json.dumps(
                 {
-                    "lines_analyzed": summary["lines_analyzed"],
-                    "unique_ips": summary["unique_ips"],
-                    "suspicious_total": summary["suspicious_total"],
+                    "service_up": https_probe["service_up"],
+                    "latency_ms": https_probe["latency_ms"],
+                    "tls_days": https_probe["tls_days_remaining"],
+                    "containers": f"{docker_status['healthy_count']}/{docker_status['total_count']}",
+                    "external_ips": summary["unique_ips"],
+                    "suspicious_ext": summary["suspicious_total"],
+                    "op_filtered": summary["operator_filtered_count"],
                     "risk_level": summary["risk_level"],
-                    "edl_blocked": edl_stats["blocked_ip_count"],
-                    "edl_drop_packets": edl_stats["drop_packets"],
                 },
                 ensure_ascii=False,
             ),

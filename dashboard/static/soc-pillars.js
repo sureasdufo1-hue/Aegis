@@ -451,6 +451,10 @@
     const edl = hpData.edl_firewall || {};
     const sb = hpData.status_buckets || {};
     const cats = hpData.categories || {};
+    const sre = hpData.sre_health || {};
+    const httpsInfo = sre.https || {};
+    const hostInfo = sre.host || {};
+    const dockerInfo = sre.docker || {};
     const riskScore = Number(hpData.risk_score ?? 0);
     const riskLevel = String(hpData.risk_level || "NORMAL");
     const riskCls =
@@ -458,17 +462,40 @@
         : riskLevel === "HIGH" || riskLevel === "ELEVATED" ? "sa-badge-needs_validation"
           : "sa-badge-covered";
 
-    bar.appendChild(el("span", "sa-badge sa-badge-covered", `LIVE · ${hpData.provider || "Azure Prod"}`));
+    bar.appendChild(el("span", `sa-badge ${httpsInfo.service_up ? "sa-badge-covered" : "sa-badge-confirmed"}`, httpsInfo.service_up ? "LIVE · HTTPS UP" : "HEALTH CHECK PENDING"));
     bar.appendChild(el("span", "", `도메인: ${hpData.fqdn || ""} (${hpData.host_ip || ""})`));
-    bar.appendChild(el("span", "", `분석 요청 ${hpData.lines_analyzed ?? 0}건 · 고유 IP ${hpData.unique_ips ?? 0}개`));
-    bar.appendChild(
-      el(
-        "span",
-        `sa-badge ${edl.table_active ? "sa-badge-covered" : "sa-badge-needs_validation"}`,
-        `EDL 커널 차단: ${edl.blocked_ip_count ?? 0}개 IP (${edl.drop_packets ?? 0} pkts dropped)`
-      )
-    );
+    bar.appendChild(el("span", "", `분석 요청 ${hpData.lines_analyzed ?? 0}건 · 외부 IP ${hpData.unique_ips ?? 0}개 · 오탐 필터링(운영자) ${hpData.operator_filtered_count ?? 0}건`));
     bar.appendChild(el("span", "sa-fp", `최근 수집: ${String(hpData.last_poll_utc || "").slice(0, 19)} UTC`));
+
+    const kpiGrid = el("div", "sa-kpi-grid");
+    const addKpi = (label, val, sub) => {
+      const card = el("div", "sa-kpi-card");
+      card.appendChild(el("span", "sa-kpi-label", label));
+      card.appendChild(el("strong", "sa-kpi-value", val));
+      card.appendChild(el("span", "sa-kpi-sub", sub));
+      kpiGrid.appendChild(card);
+    };
+    addKpi(
+      "서비스 가용성 · 응답속도",
+      httpsInfo.service_up ? `UP · ${httpsInfo.latency_ms ?? "-"}ms` : "확인 필요",
+      `DB ${httpsInfo.database_up ? "UP" : "CHECK"} · HTTP ${httpsInfo.http_status || "-"}`
+    );
+    addKpi(
+      "운영 컨테이너 헬스",
+      `${dockerInfo.healthy_count ?? 0} / ${dockerInfo.total_count ?? 0}`,
+      hostInfo.uptime || "Docker Compose 풀스택"
+    );
+    addKpi(
+      "호스트 리소스 (VM)",
+      hostInfo.mem_pct != null ? `RAM ${hostInfo.mem_pct}%` : "측정 중",
+      `Disk ${hostInfo.disk_pct ?? "-"}% (${hostInfo.disk_avail_gb ?? "-"} 여유) · Load ${hostInfo.load_1m ?? "-"}`
+    );
+    addKpi(
+      "TLS 만료 · EDL 커널 차단",
+      httpsInfo.tls_days_remaining != null ? `TLS D-${httpsInfo.tls_days_remaining}` : "TLS 활성",
+      `EDL 차단 ${edl.blocked_ip_count ?? 0}IP · 드롭 ${edl.drop_packets ?? 0} pkts`
+    );
+    root.appendChild(kpiGrid);
 
     const grid = el("div", "sa-viz-grid");
 
@@ -551,6 +578,60 @@
     grid.appendChild(c3);
 
     root.appendChild(grid);
+
+    const split = el("div", "sa-split sa-mt");
+    const leftCol = el("div", "sa-viz-card");
+    leftCol.appendChild(el("h3", "sa-viz-title", "실시간 외부 의심 요청 상세 (오탐 튜닝 적용 · 최근 6건)"));
+    const suspList = Array.isArray(hpData.recent_suspicious) ? hpData.recent_suspicious.slice(0, 6) : [];
+    if (suspList.length === 0) {
+      leftCol.appendChild(el("div", "sa-empty", "오탐 필터링 후 감지된 외부 의심 요청이 없습니다."));
+    } else {
+      const tbl = el("table", "sa-ledger-table");
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      ["시각(UTC)", "외부 IP", "요청 URI", "상태", "분류"].forEach((h) => hr.appendChild(el("th", "", h)));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      suspList.forEach((ev) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "sa-fp", String(ev.timestamp || "").slice(11, 19)));
+        tr.appendChild(el("td", "sa-fp", ev.ip || ""));
+        tr.appendChild(el("td", "", `${ev.method || "GET"} ${String(ev.uri || "").slice(0, 38)}`));
+        tr.appendChild(el("td", "", String(ev.status || "")));
+        const bTd = document.createElement("td");
+        const bCls = ev.category === "injection_attack" ? "sa-badge-confirmed" : ev.category === "sensitive_probe" ? "sa-badge-needs_validation" : "sa-badge-candidate";
+        bTd.appendChild(el("span", `sa-badge ${bCls}`, ev.category || "probe"));
+        tr.appendChild(bTd);
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      leftCol.appendChild(tbl);
+    }
+    split.appendChild(leftCol);
+
+    const rightCol = el("div", "sa-viz-card");
+    rightCol.appendChild(el("h3", "sa-viz-title", "운영 컨테이너(7종) · 호스트 SSH 감사"));
+    const ctrs = Array.isArray(dockerInfo.containers) ? dockerInfo.containers : [];
+    if (ctrs.length === 0) {
+      rightCol.appendChild(el("div", "sa-empty", "컨테이너 상태 정보를 수집 중입니다."));
+    } else {
+      const cList = el("div", "sa-bar-list");
+      ctrs.forEach((c) => {
+        const row = el("div", "sa-bar-meta");
+        row.appendChild(el("span", "sa-fp", c.name || ""));
+        row.appendChild(el("span", `sa-badge ${c.healthy ? "sa-badge-covered" : "sa-badge-confirmed"}`, c.healthy ? "HEALTHY" : c.status || "DOWN"));
+        cList.appendChild(row);
+      });
+      rightCol.appendChild(cList);
+    }
+    const audits = Array.isArray(hpData.host_audit) ? hpData.host_audit.slice(0, 3) : [];
+    if (audits.length > 0) {
+      const pre = el("pre", "sa-nft-preview", audits.join("\n"));
+      rightCol.appendChild(pre);
+    }
+    split.appendChild(rightCol);
+    root.appendChild(split);
   }
 
   async function loadOverviewCloudOnly() {
