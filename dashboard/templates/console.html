@@ -243,8 +243,28 @@
             </section>
 
             <section class="page-view" id="view-collection" data-page="collection" aria-label="수집 로그" hidden>
-                <section class="surface" aria-labelledby="collection-log-title">
-                    <div class="section-heading"><div><h2 id="collection-log-title">Wazuh 수집 로그</h2><p>Wazuh Manager가 최근에 받아들인 운영 로그와 보안 경보를 조회합니다.</p></div><button class="button button-secondary" type="button" data-action="collection-logs-load">수집 로그 조회</button></div>
+                <section class="surface security-audit-hub" id="public-collection-logs-hub" aria-labelledby="public-collection-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="public-collection-title">실시간 공개 웹 자산 통합 수집 로그 (Highpass Production · Azure Honeypot · 15초 자동 갱신)</h2>
+                            <p>Highpass 운영 웹(Caddy JSON · SSH 감사)과 Azure 허니팟(Cowrie SSH · Nginx 웹 미끼)에서 실시간으로 수집되는 원본 로그 스트림을 통합 조회합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <select id="public-log-source-filter" aria-label="수집 로그 출처 필터">
+                                <option value="all">전체 출처</option>
+                                <option value="highpass-web">Highpass 운영 웹</option>
+                                <option value="highpass-audit">Highpass 호스트 감사</option>
+                                <option value="azure-honeypot">Azure 허니팟</option>
+                            </select>
+                            <label class="search-field"><input id="public-log-search" type="search" placeholder="IP·URI·규칙·메시지 검색" aria-label="통합 수집 로그 검색" autocomplete="off"></label>
+                            <button id="public-logs-refresh" class="button button-primary" type="button">수집 로그 새로고침</button>
+                        </div>
+                    </div>
+                    <div id="public-logs-status-bar" class="sa-meta-strip" aria-live="polite"><span>실시간 수집 로그 연결 상태를 확인하는 중입니다...</span></div>
+                    <div id="public-logs-table-root" class="sa-mt" aria-live="polite"><div class="sa-empty">실시간 수집 로그를 불러오는 중입니다...</div></div>
+                </section>
+                <section class="surface sa-mt" aria-labelledby="collection-log-title">
+                    <div class="section-heading"><div><h2 id="collection-log-title">Wazuh Manager 수집 로그 (로컬 SIEM)</h2><p>Wazuh Manager가 최근에 받아들인 운영 로그와 보안 경보를 조회합니다.</p></div><button class="button button-secondary" type="button" data-action="collection-logs-load">수집 로그 조회</button></div>
                     <div id="collection-logs-root" aria-live="polite" aria-busy="false"><p class="panel-placeholder">조회 버튼을 누르면 최근 운영 로그와 수신된 보안 경보를 바로 읽어옵니다.</p></div>
                 </section>
                 <section class="surface" aria-labelledby="elk-log-title">

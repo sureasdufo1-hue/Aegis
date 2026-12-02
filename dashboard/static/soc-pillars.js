@@ -791,6 +791,131 @@
     }
   }
 
+  let lastPublicLogsRows = [];
+  let lastPublicLogsMeta = { hpCount: 0, auditCount: 0, cloudCount: 0, hpConnected: false, cloudConnected: false };
+
+  function renderPublicCollectionLogs() {
+    const bar = document.getElementById("public-logs-status-bar");
+    const root = document.getElementById("public-logs-table-root");
+    const srcSel = document.getElementById("public-log-source-filter");
+    const qEl = document.getElementById("public-log-search");
+    if (!bar || !root) return;
+    clear(bar);
+    clear(root);
+
+    const m = lastPublicLogsMeta;
+    bar.appendChild(el("span", `sa-badge ${m.hpConnected ? "sa-badge-covered" : "sa-badge-needs_validation"}`, `${m.hpConnected ? "LIVE" : "OFFLINE"} · Highpass 웹 ${m.hpCount}건 · 호스트 감사 ${m.auditCount}건`));
+    bar.appendChild(el("span", `sa-badge ${m.cloudConnected ? "sa-badge-covered" : "sa-badge-needs_validation"}`, `${m.cloudConnected ? "LIVE" : "OFFLINE"} · Azure 허니팟 ${m.cloudCount}건`));
+
+    const srcFilter = srcSel ? srcSel.value : "all";
+    const q = String(qEl ? qEl.value : "").trim().toLowerCase();
+    const filtered = lastPublicLogsRows.filter((row) => {
+      if (srcFilter !== "all" && row.sourceKey !== srcFilter) return false;
+      if (!q) return true;
+      return `${row.timestamp} ${row.sourceLabel} ${row.ip} ${row.rule} ${row.message}`.toLowerCase().includes(q);
+    });
+
+    bar.appendChild(el("span", "", `표시 중: ${filtered.length}건 / 전체 ${lastPublicLogsRows.length}건`));
+
+    if (filtered.length === 0) {
+      root.appendChild(el("div", "sa-empty", q ? "검색 조건과 일치하는 수집 로그가 없습니다." : "수집된 공개 자산 로그가 아직 없습니다."));
+      return;
+    }
+
+    const tbl = el("table", "sa-ledger-table");
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    ["시각(UTC)", "수집 출처", "레벨/규칙", "클라이언트 IP", "원본 로그 상세"].forEach((h) => hr.appendChild(el("th", "", h)));
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    filtered.slice(0, 60).forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.appendChild(el("td", "sa-fp", String(row.timestamp || "").slice(0, 19)));
+      const sTd = document.createElement("td");
+      const sCls = row.sourceKey === "highpass-web" ? "sa-badge-covered" : row.sourceKey === "highpass-audit" ? "sa-badge-candidate" : "sa-badge-needs_validation";
+      sTd.appendChild(el("span", `sa-badge ${sCls}`, row.sourceLabel));
+      tr.appendChild(sTd);
+      const rTd = document.createElement("td");
+      const rCls = row.level >= 10 ? "sa-badge-confirmed" : row.level >= 6 ? "sa-badge-needs_validation" : "sa-badge-candidate";
+      rTd.appendChild(el("span", `sa-badge ${rCls}`, row.rule));
+      tr.appendChild(rTd);
+      tr.appendChild(el("td", "sa-fp", row.ip || "-"));
+      tr.appendChild(el("td", "", row.message || ""));
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    root.appendChild(tbl);
+  }
+
+  async function loadPublicCollectionLogs() {
+    if (!document.getElementById("public-logs-table-root")) return;
+    try {
+      const [hpRes, cRes] = await Promise.all([
+        fetch("/api/console/highpass-prod", { cache: "no-store" }),
+        fetch("/api/console/cloud-honeypot", { cache: "no-store" }),
+      ]);
+      const hpData = hpRes.ok ? await hpRes.json() : {};
+      const cData = cRes.ok ? await cRes.json() : {};
+
+      const rows = [];
+      const hpEvents = Array.isArray(hpData.recent_events) ? hpData.recent_events : [];
+      hpEvents.forEach((ev) => {
+        rows.push({
+          timestamp: ev.timestamp || "",
+          sourceKey: "highpass-web",
+          sourceLabel: "Highpass 웹",
+          level: Number(ev.rule_level ?? 3),
+          rule: `Wazuh ${ev.rule_id || "100160"} (Lv${ev.rule_level ?? 3})`,
+          ip: ev.ip || "-",
+          message: ev.message || `${ev.method || "GET"} ${ev.uri || "/"} (${ev.status || 200})`,
+        });
+      });
+
+      const audits = Array.isArray(hpData.host_audit) ? hpData.host_audit : [];
+      audits.forEach((line) => {
+        const tsToken = String(line).split(" ", 1)[0] || "";
+        rows.push({
+          timestamp: tsToken,
+          sourceKey: "highpass-audit",
+          sourceLabel: "Highpass 감사",
+          level: 5,
+          rule: "SSH/Host Audit",
+          ip: hpData.host_ip || "20.222.125.133",
+          message: String(line),
+        });
+      });
+
+      const cloudEvents = Array.isArray(cData.recent_events) ? cData.recent_events : [];
+      cloudEvents.forEach((ev) => {
+        rows.push({
+          timestamp: ev.timestamp || "",
+          sourceKey: "azure-honeypot",
+          sourceLabel: `허니팟 (${ev.sensor || "cowrie"})`,
+          level: ev.sensor === "cowrie" ? 10 : 8,
+          rule: ev.sensor === "cowrie" ? "Deception 100143" : "Deception 100142",
+          ip: ev.src_ip || "-",
+          message: `${ev.event || ""} · ${ev.detail || ""}`.trim(),
+        });
+      });
+
+      rows.sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
+      lastPublicLogsRows = rows;
+      lastPublicLogsMeta = {
+        hpCount: hpEvents.length,
+        auditCount: audits.length,
+        cloudCount: cloudEvents.length,
+        hpConnected: Boolean(hpData.connected),
+        cloudConnected: Boolean(cData.connected),
+      };
+      renderPublicCollectionLogs();
+    } catch (_err) {
+      lastPublicLogsRows = [];
+      renderPublicCollectionLogs();
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const dBtn = document.getElementById("deception-refresh");
     if (dBtn) dBtn.addEventListener("click", loadDeceptionPillar);
@@ -802,6 +927,12 @@
     if (paBtn) paBtn.addEventListener("click", loadPublicAlertsView);
     const paSearch = document.getElementById("public-alert-search");
     if (paSearch) paSearch.addEventListener("input", () => renderPublicAlertsView(lastPublicAlertsData, paSearch.value));
+    const plBtn = document.getElementById("public-logs-refresh");
+    if (plBtn) plBtn.addEventListener("click", loadPublicCollectionLogs);
+    const plSrc = document.getElementById("public-log-source-filter");
+    if (plSrc) plSrc.addEventListener("change", renderPublicCollectionLogs);
+    const plSearch = document.getElementById("public-log-search");
+    if (plSearch) plSearch.addEventListener("input", renderPublicCollectionLogs);
     const sBtn = document.getElementById("sec-for-ai-refresh");
     if (sBtn) sBtn.addEventListener("click", loadSecForAiPillar);
 
@@ -809,12 +940,14 @@
       const view = ev.detail && ev.detail.view;
       if (view === "overview") loadOverviewCloudOnly();
       if (view === "alerts") loadPublicAlertsView();
+      if (view === "collection") loadPublicCollectionLogs();
       if (view === "deception") loadDeceptionPillar();
       if (view === "sec-for-ai") loadSecForAiPillar();
     });
 
     loadOverviewCloudOnly();
     loadPublicAlertsView();
+    loadPublicCollectionLogs();
     if (location.hash === "#deception") loadDeceptionPillar();
     if (location.hash === "#sec-for-ai") loadSecForAiPillar();
 
@@ -823,6 +956,7 @@
       const hash = location.hash || "#overview";
       if (hash === "#overview" || hash === "") loadOverviewCloudOnly();
       else if (hash === "#alerts") loadPublicAlertsView();
+      else if (hash === "#collection") loadPublicCollectionLogs();
       else if (hash === "#deception") loadDeceptionPillar();
     }, 15000);
   });
