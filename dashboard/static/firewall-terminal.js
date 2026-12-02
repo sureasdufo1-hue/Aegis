@@ -308,6 +308,12 @@
     });
 
     refreshState(true);
+
+    if (String(window.location.search || "").indexOf("terminal=open") >= 0 ||
+        String(window.location.hash || "").indexOf("terminal=open") >= 0) {
+      openDrawer(false);
+      setTimeout(function () { runCommand("iptables -L -n -v"); }, 400);
+    }
   }
 
   // Expose helper for other console tabs/buttons
