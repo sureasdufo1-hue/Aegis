@@ -293,7 +293,22 @@
             </section>
 
             <section class="page-view" id="view-assets" data-page="assets" aria-label="등록 자산과 통합 결과" hidden>
-                <div class="asset-workspace-layout">
+                <section class="surface security-audit-hub" id="live-assets-hub" aria-labelledby="live-assets-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="live-assets-title">실시간 공개 운영 자산 · 통합 보안 결과 (Azure Production · Deception · SIEM)</h2>
+                            <p>실제 인터넷에 운영 중인 Highpass 서버(prod-highpass-01), Azure 허니팟(vm-aegis-honeypot), 로컬 Wazuh SIEM의 자산 상태·컨테이너·TLS·EDL 방어 결과를 통합 표시합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <button id="live-assets-refresh" class="button button-primary" type="button">자산 현황 새로고침</button>
+                            <button class="button button-secondary" type="button" data-view="alerts">연계 경보·사건 보기</button>
+                        </div>
+                    </div>
+                    <div id="live-assets-status-bar" class="sa-meta-strip" aria-live="polite"><span>실시간 운영 자산 통합 현황을 불러오는 중입니다...</span></div>
+                    <div id="live-assets-cards-root" class="sa-mt" aria-live="polite"><div class="sa-empty">운영 자산 정보를 불러오는 중입니다...</div></div>
+                    <div id="live-assets-matrix-root" class="sa-mt" aria-live="polite"></div>
+                </section>
+                <div class="asset-workspace-layout sa-mt">
                 <section class="surface asset-register asset-filmstrip" aria-labelledby="asset-register-title">
                     <div class="section-heading asset-register-heading"><div><h2 id="asset-register-title">관리 중인 서버 · 자산</h2><p>보안 상태를 확인할 서버를 선택해 주세요.</p></div><label class="asset-origin-select" for="asset-origin-filter">자료 출처<select id="asset-origin-filter"><option value="measured">실제 관측만 (기본)</option><option value="synthetic">테스트 자료만</option><option value="unverified">미확인 자료만</option><option value="all">전체 보기</option></select></label></div>
                     <p class="asset-boundary-note">각 서버에 연결된 실제 관측 기록만 정확하게 나누어 보여줍니다.</p>

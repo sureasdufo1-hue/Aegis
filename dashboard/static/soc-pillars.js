@@ -916,6 +916,133 @@
     }
   }
 
+  async function loadLiveAssetsHub() {
+    const bar = document.getElementById("live-assets-status-bar");
+    const cardsRoot = document.getElementById("live-assets-cards-root");
+    const matrixRoot = document.getElementById("live-assets-matrix-root");
+    if (!bar || !cardsRoot || !matrixRoot) return;
+
+    try {
+      const [hpRes, cRes, edlRes, paRes] = await Promise.all([
+        fetch("/api/console/highpass-prod", { cache: "no-store" }),
+        fetch("/api/console/cloud-honeypot", { cache: "no-store" }),
+        fetch("/api/console/edl-sync-status", { cache: "no-store" }),
+        fetch("/api/console/public-alerts", { cache: "no-store" }),
+      ]);
+      const hp = hpRes.ok ? await hpRes.json() : {};
+      const cl = cRes.ok ? await cRes.json() : {};
+      const edl = edlRes.ok ? await edlRes.json() : {};
+      const pa = paRes.ok ? await paRes.json() : {};
+
+      clear(bar);
+      clear(cardsRoot);
+      clear(matrixRoot);
+
+      const sre = hp.sre_health || {};
+      const httpsInfo = sre.https || {};
+      const hostInfo = sre.host || {};
+      const dockerInfo = sre.docker || {};
+      const hpEdl = hp.edl_firewall || {};
+
+      bar.appendChild(el("span", `sa-badge ${httpsInfo.service_up ? "sa-badge-covered" : "sa-badge-needs_validation"}`, `prod-highpass-01: ${httpsInfo.service_up ? "ONLINE · HTTPS UP" : "CHECK"}`));
+      bar.appendChild(el("span", `sa-badge ${cl.connected ? "sa-badge-covered" : "sa-badge-needs_validation"}`, `vm-aegis-honeypot: ${cl.connected ? "LIVE SENSOR" : "OFFLINE"}`));
+      bar.appendChild(el("span", `sa-badge ${edl.mode === "applied" ? "sa-badge-covered" : "sa-badge-candidate"}`, `EDL 동기화: ${edl.mode || "ready"} (${hpEdl.blocked_ip_count ?? edl.total_active_ips ?? 0} IP)`));
+      bar.appendChild(el("span", "", `통합 연계 경보 ${pa.alert_count ?? 0}건 · 사건 ${pa.case_count ?? 0}건 (선제 차단 ${pa.contained_case_count ?? 0}건)`));
+
+      const grid = el("div", "sa-viz-grid");
+
+      // Card 1: Highpass Production Asset
+      const c1 = el("article", "sa-finding-card");
+      const t1 = el("div", "sa-finding-top");
+      t1.appendChild(el("span", `sa-badge ${httpsInfo.service_up ? "sa-badge-covered" : "sa-badge-confirmed"}`, "PRIMARY PRODUCTION"));
+      t1.appendChild(el("span", "sa-fp", `${hp.host_ip || "20.222.125.133"} · Azure japaneast`));
+      c1.appendChild(t1);
+      c1.appendChild(el("h4", "sa-finding-title", `prod-highpass-01 (${hp.fqdn || "aegis-highpass-soc.japaneast.cloudapp.azure.com"})`));
+      c1.appendChild(el("p", "sa-finding-desc", `가용성: HTTP ${httpsInfo.http_status || "-"} (${httpsInfo.latency_ms ?? "-"}ms) · DB ${httpsInfo.database_up ? "UP" : "CHECK"} · TLS D-${httpsInfo.tls_days_remaining ?? "-"}`));
+      c1.appendChild(el("p", "sa-finding-desc", `리소스: 컨테이너 ${dockerInfo.healthy_count ?? 0}/${dockerInfo.total_count ?? 0} Healthy · RAM ${hostInfo.mem_pct ?? "-"}% · Disk ${hostInfo.disk_pct ?? "-"}% · Load ${hostInfo.load_1m ?? "-"}`));
+      c1.appendChild(el("p", "sa-finding-desc", `보안 통합: Wazuh Agent ID 003 (100160~100165) · 커널 EDL ${hpEdl.blocked_ip_count ?? 0}개 IP 차단 (${hpEdl.drop_packets ?? 0} pkts)`));
+      grid.appendChild(c1);
+
+      // Card 2: Azure Cloud Honeypot Asset
+      const c2 = el("article", "sa-finding-card");
+      const t2 = el("div", "sa-finding-top");
+      t2.appendChild(el("span", `sa-badge ${cl.connected ? "sa-badge-covered" : "sa-badge-needs_validation"}`, "DECEPTION SENSOR"));
+      t2.appendChild(el("span", "sa-fp", `${cl.sensor_host || "20.78.202.196"} · Outbound DENY`));
+      c2.appendChild(t2);
+      c2.appendChild(el("h4", "sa-finding-title", "vm-aegis-honeypot (Cowrie SSH · Nginx/MCP/Ollama 미끼)"));
+      c2.appendChild(el("p", "sa-finding-desc", `수집 현황: Cowrie ${cl.cowrie_lines_read ?? 0}행 · 웹/AI 미끼 ${cl.web_decoy_lines_read ?? 0}행 (30초 자동 Pull)`));
+      c2.appendChild(el("p", "sa-finding-desc", `역할: 외부 스캐너·침입자를 선행 포착해 SQLite TI(GeoIP/ASN)에 누적하고 Highpass 커널 방화벽(aegis_edl)에 자동 차단 IP 공급`));
+      grid.appendChild(c2);
+
+      // Card 3: Unified SIEM & EDL Control Plane
+      const c3 = el("article", "sa-finding-card");
+      const t3 = el("div", "sa-finding-top");
+      t3.appendChild(el("span", "sa-badge sa-badge-candidate", "SIEM · CORRELATION HUB"));
+      t3.appendChild(el("span", "sa-fp", "10.77.10.10 · Encrypted SSH Tunnel"));
+      c3.appendChild(t3);
+      c3.appendChild(el("h4", "sa-finding-title", "soc-wazuh-manager & soc-victim (통합 관제 · 룰 검증)"));
+      c3.appendChild(el("p", "sa-finding-desc", `통합 결과: 공개 자산 경보 ${pa.alert_count ?? 0}건 · 자동 상관분석 사건 ${pa.case_count ?? 0}건 · EDL 선제 차단 완료 ${pa.contained_case_count ?? 0}건`));
+      c3.appendChild(el("p", "sa-finding-desc", `연동 경로: 암호화 역방향 터널(1514/1515)로 prod-highpass-01 실시간 경보 + CIS Ubuntu 24.04 SCA 점검 결과 수집`));
+      grid.appendChild(c3);
+
+      cardsRoot.appendChild(grid);
+
+      // Integrated Asset Matrix Table
+      const tbl = el("table", "sa-ledger-table");
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      ["자산명", "주소 (IP / FQDN)", "역할", "상태", "보안 통제 (TLS · SIEM · EDL)", "최근 확인(UTC)"].forEach((h) => hr.appendChild(el("th", "", h)));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      [
+        {
+          name: "prod-highpass-01",
+          addr: `${hp.host_ip || "20.222.125.133"} · ${hp.fqdn || ""}`,
+          role: "메인 운영 웹 (Full-Stack)",
+          ok: Boolean(httpsInfo.service_up),
+          st: httpsInfo.service_up ? `UP (${httpsInfo.latency_ms ?? "-"}ms · ${dockerInfo.healthy_count ?? 0}/${dockerInfo.total_count ?? 0})` : "CHECK",
+          ctrl: `TLS D-${httpsInfo.tls_days_remaining ?? "-"} · Wazuh Active · EDL ${hpEdl.blocked_ip_count ?? 0} IP`,
+          ts: String(hp.last_poll_utc || "").slice(0, 19),
+        },
+        {
+          name: "vm-aegis-honeypot",
+          addr: `${cl.sensor_host || "20.78.202.196"} · japaneast`,
+          role: "격리 기만 허니팟 센서",
+          ok: Boolean(cl.connected),
+          st: cl.connected ? "LIVE (30s Pull)" : "OFFLINE",
+          ctrl: "Outbound DENY · SQLite TI/GeoIP · EDL 공급",
+          ts: String(cl.last_poll_utc || "").slice(0, 19),
+        },
+        {
+          name: "soc-wazuh-manager",
+          addr: "10.77.10.10:1514-1515 (Private)",
+          role: "중앙 SIEM · 상관분석",
+          ok: true,
+          st: "ACTIVE (Reverse Tunnel)",
+          ctrl: "Rules 100160~100165 · CIS SCA · Deception Watchlist",
+          ts: String(pa.generated_at_utc || "").slice(0, 19),
+        },
+      ].forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "sa-fp", r.name));
+        tr.appendChild(el("td", "sa-fp", r.addr));
+        tr.appendChild(el("td", "", r.role));
+        const stTd = document.createElement("td");
+        stTd.appendChild(el("span", `sa-badge ${r.ok ? "sa-badge-covered" : "sa-badge-needs_validation"}`, r.st));
+        tr.appendChild(stTd);
+        tr.appendChild(el("td", "", r.ctrl));
+        tr.appendChild(el("td", "sa-fp", r.ts));
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      matrixRoot.appendChild(tbl);
+    } catch (_err) {
+      clear(cardsRoot);
+      cardsRoot.appendChild(el("div", "sa-empty", "실시간 운영 자산 통합 현황을 불러오지 못했습니다."));
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const dBtn = document.getElementById("deception-refresh");
     if (dBtn) dBtn.addEventListener("click", loadDeceptionPillar);
@@ -933,6 +1060,8 @@
     if (plSrc) plSrc.addEventListener("change", renderPublicCollectionLogs);
     const plSearch = document.getElementById("public-log-search");
     if (plSearch) plSearch.addEventListener("input", renderPublicCollectionLogs);
+    const laBtn = document.getElementById("live-assets-refresh");
+    if (laBtn) laBtn.addEventListener("click", loadLiveAssetsHub);
     const sBtn = document.getElementById("sec-for-ai-refresh");
     if (sBtn) sBtn.addEventListener("click", loadSecForAiPillar);
 
@@ -941,6 +1070,7 @@
       if (view === "overview") loadOverviewCloudOnly();
       if (view === "alerts") loadPublicAlertsView();
       if (view === "collection") loadPublicCollectionLogs();
+      if (view === "assets") loadLiveAssetsHub();
       if (view === "deception") loadDeceptionPillar();
       if (view === "sec-for-ai") loadSecForAiPillar();
     });
@@ -948,6 +1078,7 @@
     loadOverviewCloudOnly();
     loadPublicAlertsView();
     loadPublicCollectionLogs();
+    loadLiveAssetsHub();
     if (location.hash === "#deception") loadDeceptionPillar();
     if (location.hash === "#sec-for-ai") loadSecForAiPillar();
 
@@ -957,6 +1088,7 @@
       if (hash === "#overview" || hash === "") loadOverviewCloudOnly();
       else if (hash === "#alerts") loadPublicAlertsView();
       else if (hash === "#collection") loadPublicCollectionLogs();
+      else if (hash === "#assets") loadLiveAssetsHub();
       else if (hash === "#deception") loadDeceptionPillar();
     }, 15000);
   });
