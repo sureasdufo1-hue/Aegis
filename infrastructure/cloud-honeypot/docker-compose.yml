@@ -1,0 +1,46 @@
+# Isolated Cloud Honeypot Sensor Pack (Cowrie SSH + Gingerbread Web Decoy)
+# Deploy ONLY on an isolated cloud VPS (never on home LAN or production host).
+services:
+  aegis-cowrie:
+    image: cowrie/cowrie:latest
+    container_name: aegis-cowrie
+    restart: unless-stopped
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "2222:2222/tcp"
+      - "2223:2223/tcp"
+    volumes:
+      - ./logs/cowrie:/cowrie/cowrie-git/var/log/cowrie
+      - ./downloads/cowrie:/cowrie/cowrie-git/var/lib/cowrie/downloads
+    mem_limit: 512m
+    cpus: "0.5"
+    pids_limit: 128
+
+  aegis-web-decoy:
+    image: nginx:1.27-alpine
+    container_name: aegis-web-decoy
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    ports:
+      - "80:8080/tcp"
+    volumes:
+      - ./nginx-decoy.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./logs/nginx:/var/log/nginx
+    tmpfs:
+      - /var/cache/nginx:size=16m
+      - /var/run:size=4m
+    mem_limit: 128m
+    cpus: "0.25"
+    pids_limit: 64
