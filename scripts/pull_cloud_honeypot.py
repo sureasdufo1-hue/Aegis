@@ -37,6 +37,7 @@ def pull_remote_cowrie_lines(
     remote_path: str,
     *,
     ssh_port: int = 22222,
+    ssh_key: Path | None = None,
     tail_lines: int = 200,
 ) -> list[str]:
     if _SSH_TARGET_RE.fullmatch(ssh_target) is None:
@@ -46,18 +47,22 @@ def pull_remote_cowrie_lines(
     if not 1 <= int(ssh_port) <= 65535 or not 1 <= int(tail_lines) <= 2000:
         raise ValueError("INVALID_SSH_OR_TAIL_BOUNDS")
 
+    cmd = ["ssh", "-p", str(int(ssh_port))]
+    if ssh_key is not None:
+        key_path = Path(ssh_key)
+        if key_path.is_symlink() or not key_path.is_file():
+            raise ValueError("INVALID_SSH_KEY")
+        cmd.extend(["-i", str(key_path)])
+    cmd.extend([
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        ssh_target,
+        f"tail -n {int(tail_lines)} {remote_path}",
+    ])
     res = subprocess.run(
-        [
-            "ssh",
-            "-p",
-            str(int(ssh_port)),
-            "-o",
-            "BatchMode=yes",
-            "-o",
-            "ConnectTimeout=5",
-            ssh_target,
-            f"tail -n {int(tail_lines)} {remote_path}",
-        ],
+        cmd,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
@@ -154,6 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--source-file", type=Path, help="Local cowrie.json path")
     src.add_argument("--ssh-vps", type=str, help="Read-only SSH target (readonly@vps_ip)")
     parser.add_argument("--ssh-port", type=int, default=22222)
+    parser.add_argument("--ssh-key", type=Path, default=None, help="Optional SSH private key path")
     parser.add_argument("--remote-path", type=str, default="/opt/aegis-honeypot/logs/cowrie/cowrie.json")
     parser.add_argument("--watchlist", type=Path, default=ROOT / "runtime" / "deception_watchlist.json")
     parser.add_argument("--briefings", type=Path, default=ROOT / "runtime" / "deception_briefings.json")
@@ -169,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
         lines = (
             read_jsonl_lines(args.source_file, max_bytes=MAX_REMOTE_BYTES)
             if args.source_file is not None
-            else pull_remote_cowrie_lines(args.ssh_vps, args.remote_path, ssh_port=args.ssh_port)
+            else pull_remote_cowrie_lines(args.ssh_vps, args.remote_path, ssh_port=args.ssh_port, ssh_key=args.ssh_key)
         )
         result = ingest_cowrie_batch(
             lines,
