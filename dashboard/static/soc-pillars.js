@@ -12,6 +12,57 @@
     while (node && node.firstChild) node.removeChild(node.firstChild);
   }
 
+  function makeInlineBanControls(rawIp, reason, compact) {
+    const ip = String(rawIp || "").trim();
+    const wrap = el("div", "fw-inline-actions");
+    if (!ip || ip === "-" || ip === "unknown") return wrap;
+    const cleanReason = String(reason || "console manual ban").replace(/["`$;|&><]/g, "").slice(0, 60);
+
+    const ttlBtn = el("button", "fw-inline-btn is-ttl", compact ? "24h" : "24h 임시차단");
+    ttlBtn.type = "button";
+    ttlBtn.title = `iptables -A INPUT -s ${ip} -j DROP --ttl 24h`;
+    ttlBtn.addEventListener("click", () => {
+      if (window.AegisFirewallTerminal) {
+        window.AegisFirewallTerminal.run(`iptables -A INPUT -s ${ip} -j DROP --ttl 24h -m comment --comment "${cleanReason}"`);
+      }
+    });
+
+    const permBtn = el("button", "fw-inline-btn is-perm", compact ? "영구차단" : "영구 차단 적용");
+    permBtn.type = "button";
+    permBtn.title = `iptables -A INPUT -s ${ip} -j DROP (영구 차단)`;
+    permBtn.addEventListener("click", () => {
+      if (window.AegisFirewallTerminal) {
+        window.AegisFirewallTerminal.run(`iptables -A INPUT -s ${ip} -j DROP -m comment --comment "${cleanReason}"`);
+      }
+    });
+
+    const cliBtn = el("button", "fw-inline-btn is-cli", compact ? ">_ CLI" : ">_ 터미널에 채우기");
+    cliBtn.type = "button";
+    cliBtn.title = "하단 방화벽 터미널에 iptables 명령어 자동 입력";
+    cliBtn.addEventListener("click", () => {
+      if (window.AegisFirewallTerminal) {
+        window.AegisFirewallTerminal.prefillBan(ip, "perm", cleanReason);
+      }
+    });
+
+    wrap.appendChild(ttlBtn);
+    wrap.appendChild(permBtn);
+    wrap.appendChild(cliBtn);
+
+    if (!compact) {
+      const unbanBtn = el("button", "fw-inline-btn", "수동 해제");
+      unbanBtn.type = "button";
+      unbanBtn.title = `iptables -D INPUT -s ${ip} -j DROP`;
+      unbanBtn.addEventListener("click", () => {
+        if (window.AegisFirewallTerminal) {
+          window.AegisFirewallTerminal.run(`iptables -D INPUT -s ${ip} -j DROP`);
+        }
+      });
+      wrap.appendChild(unbanBtn);
+    }
+    return wrap;
+  }
+
   async function loadDeceptionPillar() {
     const watchRoot = document.getElementById("deception-watchlist-root");
     const briefRoot = document.getElementById("deception-briefings-root");
@@ -46,7 +97,7 @@
         const table = el("table", "sa-ledger-table");
         const thead = document.createElement("thead");
         const hr = document.createElement("tr");
-        ["공격자 IP", "트리거 규칙", "상태", "TTL(초)", "최초 관측 (UTC)"].forEach((h) => hr.appendChild(el("th", "", h)));
+        ["공격자 IP", "트리거 규칙", "상태", "TTL(초)", "최초 관측 (UTC)", "수동 정책"].forEach((h) => hr.appendChild(el("th", "", h)));
         thead.appendChild(hr);
         table.appendChild(thead);
         const tbody = document.createElement("tbody");
@@ -61,6 +112,9 @@
           tr.appendChild(stTd);
           tr.appendChild(el("td", "", `${row.ttl_seconds ?? 0}s`));
           tr.appendChild(el("td", "sa-fp", String(row.first_seen_utc || "").slice(0, 19)));
+          const actTd = document.createElement("td");
+          actTd.appendChild(makeInlineBanControls(row.ip || "", `watchlist rule ${row.trigger_rule_id || ""}`, true));
+          tr.appendChild(actTd);
           tbody.appendChild(tr);
         });
         table.appendChild(tbody);
@@ -798,6 +852,7 @@
           card.appendChild(el("p", "sa-fp", `주요 표적: ${c.sample_targets.join(" · ")}`));
         }
         card.appendChild(el("p", "sa-finding-desc", `권고: ${c.recommendation || ""}`));
+        card.appendChild(makeInlineBanControls(c.attacker_ip, `incident ${c.case_id || ""}`, false));
         cGrid.appendChild(card);
       });
       casesRoot.appendChild(cGrid);
@@ -829,6 +884,7 @@
         tr.appendChild(el("td", "sa-fp", a.src_ip || ""));
         const rTd = document.createElement("td");
         rTd.appendChild(el("span", `sa-badge ${a.containment === "EDL_BLOCKED" ? "sa-badge-covered" : "sa-badge-candidate"}`, `${a.rule_id || ""} · ${a.containment || ""}`));
+        rTd.appendChild(makeInlineBanControls(a.src_ip, `alert ${a.rule_id || ""}`, true));
         tr.appendChild(rTd);
         tbody.appendChild(tr);
       });
@@ -1252,6 +1308,7 @@
     card.appendChild(meta);
 
     card.appendChild(el("p", "sa-finding-desc sa-mt", `대응 권고: ${caseObj.recommendation || ""}`));
+    card.appendChild(makeInlineBanControls(ip, `investigation ${caseObj.case_id || ""}`, false));
 
     const cmdSnippet = caseObj.edl_blocked_on_highpass
       ? `# Highpass 커널 방화벽(table inet aegis_edl) 차단 검증 명령\nsudo nft list set inet aegis_edl blocked_v4 | grep "${ip}"`
