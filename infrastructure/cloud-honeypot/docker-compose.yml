@@ -11,6 +11,7 @@ services:
     cap_drop:
       - ALL
     ports:
+      - "22:2222/tcp"
       - "2222:2222/tcp"
       - "2223:2223/tcp"
     volumes:
@@ -35,6 +36,7 @@ services:
       - SETUID
     ports:
       - "80:8080/tcp"
+      - "11434:11434/tcp"
     volumes:
       - ./nginx-decoy.conf:/etc/nginx/conf.d/default.conf:ro
       - ./logs/nginx:/var/log/nginx
