@@ -119,8 +119,23 @@
             <div class="error-banner" id="global-error" role="alert" hidden><strong>자료를 불러오지 못했습니다.</strong><p id="global-error-message"></p><button class="text-button" id="retry-button" type="button">다시 조회</button></div>
             <noscript><div class="error-banner">관제 자료를 조회하려면 JavaScript를 사용해야 합니다. 관측값을 대신하는 예시 자료는 제공하지 않습니다.</div></noscript>
 
-            <section class="page-view" id="view-overview" data-page="overview" aria-label="통합 관제 대시보드">
+            <section class="page-view" id="view-overview" data-page="overview" aria-label="SOC Dashboard">
                 <section id="aegis-tactical-strip" class="aegis-tactical-strip" aria-label="사이버 기만 및 전술 관제 현황" aria-live="polite"></section>
+                <section class="surface security-audit-hub" id="overview-cloud-honeypot" aria-labelledby="overview-cloud-honeypot-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="overview-cloud-honeypot-title">실시간 클라우드 허니팟 수집 현황 (Azure · 15초 자동 갱신)</h2>
+                            <p>격리된 Azure 허니팟(Cowrie SSH · Nginx 웹 미끼)에 유입되는 실제 외부 스캐너·공격자 로그를 실시간으로 표시합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <button id="overview-cloud-refresh" class="button button-secondary" type="button">지금 갱신</button>
+                            <a class="button button-secondary" href="/api/console/deception-feed.txt" target="_blank" rel="noopener noreferrer">방화벽 EDL</a>
+                            <button class="button button-primary" type="button" data-view="deception">Deception SOC 열기</button>
+                        </div>
+                    </div>
+                    <div id="overview-cloud-status-bar" class="sa-meta-strip" aria-live="polite"><span>클라우드 허니팟 실시간 상태를 확인하는 중입니다...</span></div>
+                    <div id="overview-cloud-events-root" aria-live="polite"><div class="sa-empty">실시간 허니팟 로그를 불러오는 중입니다...</div></div>
+                </section>
                 <div id="operations-overview" aria-live="polite"></div>
                 <details class="operations-reference">
                     <summary>사례 · 자산 · AI 조사 자료 더 보기</summary>

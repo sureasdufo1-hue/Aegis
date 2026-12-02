@@ -23,7 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from analyzer.cowrie_ingestor import DEFAULT_BLOCK_SCORE_THRESHOLD, aggregate_cowrie_events
+from analyzer.cowrie_ingestor import (
+    DEFAULT_BLOCK_SCORE_THRESHOLD,
+    aggregate_cowrie_events,
+    aggregate_web_decoy_events,
+)
 from analyzer.deception_containment import DEFAULT_TTL_SECONDS, MaliciousIpFeed, WatchlistEntry
 from analyzer.deception_pipeline import DualPathDeceptionPipeline, SlowPathBriefing
 from scripts.run_deception_daemon import DeceptionCursorStore, read_jsonl_lines
@@ -79,6 +83,7 @@ def pull_remote_cowrie_lines(
 def ingest_cowrie_batch(
     lines: list[str],
     *,
+    web_lines: list[str] | None = None,
     watchlist_path: Path,
     briefings_path: Path,
     cursor_path: Path,
@@ -96,6 +101,19 @@ def ingest_cowrie_batch(
         scanner_exclude_cidrs=scanner_exclude_cidrs,
         min_score=min_score,
     )
+    if web_lines:
+        web_qualified, web_stats = aggregate_web_decoy_events(
+            web_lines,
+            require_public_ip=require_public_ip,
+            scanner_exclude_cidrs=scanner_exclude_cidrs,
+            min_score=min_score,
+        )
+        stats.update(web_stats)
+        existing_ips = {p.ip for p in qualified}
+        for wp in web_qualified:
+            if wp.ip not in existing_ips:
+                qualified.append(wp)
+                existing_ips.add(wp.ip)
     cursor = DeceptionCursorStore(cursor_path)
     feed = MaliciousIpFeed(watchlist_path, clock=now_fn)
     pipeline = DualPathDeceptionPipeline(watchlist_path, briefings_path, clock=now_fn)
@@ -231,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         result = ingest_cowrie_batch(
             cowrie_lines,
+            web_lines=web_lines,
             watchlist_path=args.watchlist,
             briefings_path=args.briefings,
             cursor_path=args.cursor,

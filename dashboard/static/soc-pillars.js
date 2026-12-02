@@ -80,52 +80,79 @@
         });
       }
 
-      const cloudBar = document.getElementById("cloud-honeypot-status-bar");
-      const cloudRoot = document.getElementById("cloud-honeypot-events-root");
-      if (cloudBar && cloudRoot) {
-        clear(cloudBar);
-        clear(cloudRoot);
-        if (!cData.connected) {
-          cloudBar.appendChild(el("span", "sa-badge sa-badge-needs_validation", "연결 대기"));
-          cloudBar.appendChild(el("span", "", "pull_cloud_honeypot.py 수집 데몬이 실행되면 Azure 허니팟 실시간 로그가 표시됩니다."));
-          cloudRoot.appendChild(el("div", "sa-empty", "아직 연결된 클라우드 허니팟 수집 상태가 없습니다."));
-        } else {
-          cloudBar.appendChild(el("span", "sa-badge sa-badge-covered", `LIVE · ${cData.provider || "Cloud"}`));
-          cloudBar.appendChild(el("span", "sa-fp", `센서 IP: ${cData.sensor_host || "N/A"}`));
-          cloudBar.appendChild(el("span", "", `Cowrie ${cData.cowrie_lines_read ?? 0}행 · 웹 미끼 ${cData.web_decoy_lines_read ?? 0}행`));
-          cloudBar.appendChild(el("span", "sa-fp", `최근 수집: ${String(cData.last_poll_utc || "").slice(0, 19)} UTC`));
-
-          const evs = Array.isArray(cData.recent_events) ? cData.recent_events : [];
-          if (evs.length === 0) {
-            cloudRoot.appendChild(el("div", "sa-empty", "센서 연결은 정상이며, 외부 공격자 유입을 실시간 감시 중입니다."));
-          } else {
-            const tbl = el("table", "sa-ledger-table");
-            const thead = document.createElement("thead");
-            const hr = document.createElement("tr");
-            ["시각 (UTC)", "센서", "공격자 IP", "이벤트", "상세 내용"].forEach((h) => hr.appendChild(el("th", "", h)));
-            thead.appendChild(hr);
-            tbl.appendChild(thead);
-            const tbody = document.createElement("tbody");
-            evs.forEach((ev) => {
-              const tr = document.createElement("tr");
-              tr.appendChild(el("td", "sa-fp", String(ev.timestamp || "").slice(0, 19)));
-              const srcTd = document.createElement("td");
-              const badgeCls = ev.source === "cowrie-ssh" ? "sa-badge-candidate" : "sa-badge-needs_validation";
-              srcTd.appendChild(el("span", `sa-badge ${badgeCls}`, ev.source || ""));
-              tr.appendChild(srcTd);
-              tr.appendChild(el("td", "sa-fp", ev.src_ip || ""));
-              tr.appendChild(el("td", "", ev.event || ""));
-              tr.appendChild(el("td", "sa-fp", ev.detail || ""));
-              tbody.appendChild(tr);
-            });
-            tbl.appendChild(tbody);
-            cloudRoot.appendChild(tbl);
-          }
-        }
-      }
+      renderCloudHoneypotBlock(
+        cData,
+        document.getElementById("cloud-honeypot-status-bar"),
+        document.getElementById("cloud-honeypot-events-root"),
+        20
+      );
+      renderCloudHoneypotBlock(
+        cData,
+        document.getElementById("overview-cloud-status-bar"),
+        document.getElementById("overview-cloud-events-root"),
+        8
+      );
     } catch (_err) {
       clear(watchRoot);
       watchRoot.appendChild(el("div", "sa-empty", "진저브레드 선제 차단 목록을 불러오지 못했습니다."));
+    }
+  }
+
+  function renderCloudHoneypotBlock(cData, cloudBar, cloudRoot, maxRows) {
+    if (!cloudBar || !cloudRoot) return;
+    clear(cloudBar);
+    clear(cloudRoot);
+    if (!cData || !cData.connected) {
+      cloudBar.appendChild(el("span", "sa-badge sa-badge-needs_validation", "연결 대기"));
+      cloudBar.appendChild(el("span", "", "pull_cloud_honeypot.py 수집 데몬이 실행되면 Azure 허니팟 실시간 로그가 표시됩니다."));
+      cloudRoot.appendChild(el("div", "sa-empty", "아직 연결된 클라우드 허니팟 수집 상태가 없습니다."));
+      return;
+    }
+    cloudBar.appendChild(el("span", "sa-badge sa-badge-covered", `LIVE · ${cData.provider || "Cloud"}`));
+    cloudBar.appendChild(el("span", "sa-fp", `센서 IP: ${cData.sensor_host || "N/A"}`));
+    cloudBar.appendChild(el("span", "", `Cowrie ${cData.cowrie_lines_read ?? 0}행 · 웹 미끼 ${cData.web_decoy_lines_read ?? 0}행`));
+    const qual = cData.stats && typeof cData.stats.qualified_attackers === "number" ? cData.stats.qualified_attackers : 0;
+    cloudBar.appendChild(el("span", "sa-badge sa-badge-confirmed", `선제 차단 후보 ${qual}개 IP`));
+    cloudBar.appendChild(el("span", "sa-fp", `최근 수집: ${String(cData.last_poll_utc || "").slice(0, 19)} UTC`));
+
+    const evs = Array.isArray(cData.recent_events) ? cData.recent_events.slice(0, maxRows) : [];
+    if (evs.length === 0) {
+      cloudRoot.appendChild(el("div", "sa-empty", "센서 연결은 정상이며, 외부 공격자 유입을 실시간 감시 중입니다."));
+      return;
+    }
+    const tbl = el("table", "sa-ledger-table");
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    ["시각 (UTC)", "센서", "공격자 IP", "이벤트", "상세 내용"].forEach((h) => hr.appendChild(el("th", "", h)));
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    evs.forEach((ev) => {
+      const tr = document.createElement("tr");
+      tr.appendChild(el("td", "sa-fp", String(ev.timestamp || "").slice(0, 19)));
+      const srcTd = document.createElement("td");
+      const badgeCls = ev.source === "cowrie-ssh" ? "sa-badge-candidate" : "sa-badge-needs_validation";
+      srcTd.appendChild(el("span", `sa-badge ${badgeCls}`, ev.source || ""));
+      tr.appendChild(srcTd);
+      tr.appendChild(el("td", "sa-fp", ev.src_ip || ""));
+      tr.appendChild(el("td", "", ev.event || ""));
+      tr.appendChild(el("td", "sa-fp", ev.detail || ""));
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    cloudRoot.appendChild(tbl);
+  }
+
+  async function loadOverviewCloudOnly() {
+    const bar = document.getElementById("overview-cloud-status-bar");
+    const root = document.getElementById("overview-cloud-events-root");
+    if (!bar || !root) return;
+    try {
+      const res = await fetch("/api/console/cloud-honeypot", { cache: "no-store" });
+      const data = res.ok ? await res.json() : { connected: false, recent_events: [] };
+      renderCloudHoneypotBlock(data, bar, root, 8);
+    } catch (_err) {
+      renderCloudHoneypotBlock({ connected: false, recent_events: [] }, bar, root, 8);
     }
   }
 
@@ -167,16 +194,27 @@
   document.addEventListener("DOMContentLoaded", () => {
     const dBtn = document.getElementById("deception-refresh");
     if (dBtn) dBtn.addEventListener("click", loadDeceptionPillar);
+    const oBtn = document.getElementById("overview-cloud-refresh");
+    if (oBtn) oBtn.addEventListener("click", loadOverviewCloudOnly);
     const sBtn = document.getElementById("sec-for-ai-refresh");
     if (sBtn) sBtn.addEventListener("click", loadSecForAiPillar);
 
     window.addEventListener("aegis:view-changed", (ev) => {
       const view = ev.detail && ev.detail.view;
+      if (view === "overview") loadOverviewCloudOnly();
       if (view === "deception") loadDeceptionPillar();
       if (view === "sec-for-ai") loadSecForAiPillar();
     });
 
+    loadOverviewCloudOnly();
     if (location.hash === "#deception") loadDeceptionPillar();
     if (location.hash === "#sec-for-ai") loadSecForAiPillar();
+
+    setInterval(() => {
+      if (document.hidden) return;
+      const hash = location.hash || "#overview";
+      if (hash === "#overview" || hash === "") loadOverviewCloudOnly();
+      else if (hash === "#deception") loadDeceptionPillar();
+    }, 15000);
   });
 })();

@@ -158,3 +158,86 @@ def aggregate_cowrie_events(
     qualified = [p for p in profiles.values() if p.score >= min_score]
     qualified.sort(key=lambda p: (-p.score, p.ip))
     return qualified, stats
+
+
+_SENSITIVE_WEB_MARKERS = (
+    ".env", "%2eenv", "wp-config", "wp-login", "credentials", "web.config",
+    "admin-config", "internal-keys", "/mcp", "phpinfo", ".git", "id_rsa",
+)
+
+
+def aggregate_web_decoy_events(
+    lines: Iterable[str],
+    *,
+    require_public_ip: bool = True,
+    scanner_exclude_cidrs: Iterable[str] = (),
+    min_score: int = DEFAULT_BLOCK_SCORE_THRESHOLD,
+) -> tuple[list[CowrieAttackerProfile], dict[str, int]]:
+    """Score and filter Nginx Gingerbread Web Decoy JSON access logs."""
+    profiles: dict[str, CowrieAttackerProfile] = {}
+    stats = {
+        "web_lines_parsed": 0,
+        "web_events_matched": 0,
+        "web_skipped_protected_or_private": 0,
+        "web_skipped_research_scanner": 0,
+    }
+    excluded_cidrs = tuple(scanner_exclude_cidrs)
+
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(rec, dict):
+            continue
+        stats["web_lines_parsed"] += 1
+
+        raw_ip = str(rec.get("src_ip") or "").strip()
+        uri = str(rec.get("uri") or "").strip()
+        if not raw_ip or not uri:
+            continue
+
+        allowed, _ = validate_containment_target(raw_ip)
+        if not allowed:
+            stats["web_skipped_protected_or_private"] += 1
+            continue
+        ip_obj = ipaddress.IPv4Address(raw_ip)
+        if require_public_ip and (
+            any(ip_obj in net for net in _NON_PUBLIC_V4)
+            or ip_obj.is_multicast
+            or ip_obj.is_unspecified
+        ):
+            stats["web_skipped_protected_or_private"] += 1
+            continue
+        if excluded_cidrs and _is_scanner_excluded(ip_obj, excluded_cidrs):
+            stats["web_skipped_research_scanner"] += 1
+            continue
+
+        low_uri = uri.lower()
+        is_sensitive = any(marker in low_uri for marker in _SENSITIVE_WEB_MARKERS)
+        weight = 25 if is_sensitive else 5
+        technique = "T1552.001" if is_sensitive else "T1595.003"
+
+        clean_ip = str(ip_obj)
+        prof = profiles.setdefault(clean_ip, CowrieAttackerProfile(ip=clean_ip))
+        prof.score += weight
+        prof.event_count += 1
+        stats["web_events_matched"] += 1
+        if technique not in prof.mitre_techniques:
+            prof.mitre_techniques.append(technique)
+        ts = str(rec.get("timestamp") or "").strip()
+        if ts:
+            if not prof.first_seen or ts < prof.first_seen:
+                prof.first_seen = ts
+            if not prof.last_seen or ts > prof.last_seen:
+                prof.last_seen = ts
+        sample = f"{rec.get('method', 'GET')} {uri}"[:120]
+        if sample not in prof.sample_commands and len(prof.sample_commands) < 5:
+            prof.sample_commands.append(sample)
+
+    qualified = [p for p in profiles.values() if p.score >= min_score]
+    qualified.sort(key=lambda p: (-p.score, p.ip))
+    return qualified, stats
