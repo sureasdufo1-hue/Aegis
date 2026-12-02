@@ -23,8 +23,8 @@
     const REVIEWED_QUESTION_CANDIDATE = "98cc02215eaeaaf774d0ea4bbac52319ffae3057a01250796d0ba96fc74cc8bd";
     const CURRENT_LINK_BASIS = "EXACT_CURRENT_SOURCE_TO_REVERIFIED_RETAINED_CASE";
     const PAGES = {
-        overview: ["관제 대시보드", "SSH · 중요 Syslog · 웹 · IDS 경보로 자산의 현재 보안 상태를 파악합니다."],
-        deception: ["진저브레드 (선제 방어)", "웹·비웹 가짜 미끼로 공격자를 먼저 포착하고 커널 TTL 자동 차단까지 선제 대응합니다."],
+        overview: ["SOC Dashboard", "SSH · 중요 Syslog · 웹 · IDS 경보로 자산의 현재 보안 상태를 파악합니다."],
+        deception: ["Deception SOC", "웹·비웹 가짜 미끼와 Azure Cowrie 허니팟으로 공격자를 유인하고 커널 TTL 자동 차단·EDL 피드로 선제 대응합니다."],
         intelligence: ["AI for Sec", "자가 보안 감사(CTEM), AI 사건 브리핑, 연관 위협 탐색으로 보안 운영을 고도화합니다."],
         "sec-for-ai": ["Sec for AI", "AI Prompt Canary 유출 감시, TLS DLP, 사전 RAG ACL, HITL 2인 승인으로 AI 시스템을 보호합니다."],
         alerts: ["경보 · 사건", "지금까지 탐지된 보안 경보와 조사 사례를 한곳에서 살펴봅니다."],

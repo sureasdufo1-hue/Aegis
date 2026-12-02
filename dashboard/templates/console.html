@@ -33,7 +33,7 @@
             <div class="nav-pillar-group">
                 <button class="nav-button is-active" type="button" data-view="overview" aria-current="page">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span>관제 대시보드</span>
+                    <span>SOC Dashboard</span>
                 </button>
                 <div class="nav-sub-list" aria-label="관제 대시보드 세부 메뉴">
                     <button class="nav-button nav-sub-button" type="button" data-view="alerts">
@@ -54,7 +54,7 @@
             <div class="nav-pillar-group">
                 <button class="nav-button" type="button" data-view="deception">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg>
-                    <span>진저브레드 (선제 방어)</span>
+                    <span>Deception SOC</span>
                 </button>
             </div>
 
@@ -98,7 +98,7 @@
         <header class="topbar">
             <div class="topbar-leading">
                 <button class="icon-button mobile-menu" id="navigation-toggle" type="button" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-                <span class="breadcrumb">SOC Operations <span aria-hidden="true">/</span> <strong id="breadcrumb-current">통합 관제 대시보드</strong></span>
+                <span class="breadcrumb">SOC Operations <span aria-hidden="true">/</span> <strong id="breadcrumb-current">SOC Dashboard</strong></span>
             </div>
             <div class="topbar-actions">
                 <button class="button button-secondary theme-toggle-button" id="theme-mode-toggle" type="button" aria-pressed="true" title="VisionOS Sky Glass ↔ Midnight War Room 테마 전환">
@@ -242,8 +242,8 @@
                 <section class="surface security-audit-hub" aria-labelledby="deception-hub-title">
                     <div class="section-heading">
                         <div>
-                            <h2 id="deception-hub-title">진저브레드 · 선제적 기만 방어 관제</h2>
-                            <p>웹 미끼(Gingerbread)와 비웹 TCP 3000 Fake SSH Honey-Port로 오탐 없이 공격자를 먼저 포착하고, Fast-Path nftables 커널 TTL 자동 차단과 Slow-Path 비동기 AI 브리핑으로 이어집니다.</p>
+                            <h2 id="deception-hub-title">Deception SOC · 선제적 기만 방어 &amp; 허니팟</h2>
+                            <p>웹 미끼(Gingerbread), TCP 3000 Fake SSH, Azure Cowrie 허니팟으로 공격자를 유인해 Fast-Path nftables 자동 차단과 EDL 피드로 선제 대응합니다.</p>
                         </div>
                         <div class="sa-header-actions">
                             <button id="deception-refresh" class="button button-primary" type="button">선제 차단 현황 새로고침</button>
