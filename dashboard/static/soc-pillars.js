@@ -21,12 +21,14 @@
     if (!watchRoot || !briefRoot) return;
 
     try {
-      const [wRes, bRes] = await Promise.all([
+      const [wRes, bRes, cRes] = await Promise.all([
         fetch("/api/console/deception-watchlist", { cache: "no-store" }),
         fetch("/api/console/deception-briefings", { cache: "no-store" }),
+        fetch("/api/console/cloud-honeypot", { cache: "no-store" }),
       ]);
       const wData = wRes.ok ? await wRes.json() : { active_blocked_count: 0, total_recorded_count: 0, entries: [] };
       const bData = bRes.ok ? await bRes.json() : { count: 0, briefings: [] };
+      const cData = cRes.ok ? await cRes.json() : { connected: false, recent_events: [] };
 
       if (blockedCount) blockedCount.textContent = String(wData.active_blocked_count ?? 0);
       if (totalCount) totalCount.textContent = String(wData.total_recorded_count ?? 0);
@@ -76,6 +78,50 @@
           card.appendChild(el("p", "sa-finding-desc", b.recommendation || ""));
           briefRoot.appendChild(card);
         });
+      }
+
+      const cloudBar = document.getElementById("cloud-honeypot-status-bar");
+      const cloudRoot = document.getElementById("cloud-honeypot-events-root");
+      if (cloudBar && cloudRoot) {
+        clear(cloudBar);
+        clear(cloudRoot);
+        if (!cData.connected) {
+          cloudBar.appendChild(el("span", "sa-badge sa-badge-needs_validation", "연결 대기"));
+          cloudBar.appendChild(el("span", "", "pull_cloud_honeypot.py 수집 데몬이 실행되면 Azure 허니팟 실시간 로그가 표시됩니다."));
+          cloudRoot.appendChild(el("div", "sa-empty", "아직 연결된 클라우드 허니팟 수집 상태가 없습니다."));
+        } else {
+          cloudBar.appendChild(el("span", "sa-badge sa-badge-covered", `LIVE · ${cData.provider || "Cloud"}`));
+          cloudBar.appendChild(el("span", "sa-fp", `센서 IP: ${cData.sensor_host || "N/A"}`));
+          cloudBar.appendChild(el("span", "", `Cowrie ${cData.cowrie_lines_read ?? 0}행 · 웹 미끼 ${cData.web_decoy_lines_read ?? 0}행`));
+          cloudBar.appendChild(el("span", "sa-fp", `최근 수집: ${String(cData.last_poll_utc || "").slice(0, 19)} UTC`));
+
+          const evs = Array.isArray(cData.recent_events) ? cData.recent_events : [];
+          if (evs.length === 0) {
+            cloudRoot.appendChild(el("div", "sa-empty", "센서 연결은 정상이며, 외부 공격자 유입을 실시간 감시 중입니다."));
+          } else {
+            const tbl = el("table", "sa-ledger-table");
+            const thead = document.createElement("thead");
+            const hr = document.createElement("tr");
+            ["시각 (UTC)", "센서", "공격자 IP", "이벤트", "상세 내용"].forEach((h) => hr.appendChild(el("th", "", h)));
+            thead.appendChild(hr);
+            tbl.appendChild(thead);
+            const tbody = document.createElement("tbody");
+            evs.forEach((ev) => {
+              const tr = document.createElement("tr");
+              tr.appendChild(el("td", "sa-fp", String(ev.timestamp || "").slice(0, 19)));
+              const srcTd = document.createElement("td");
+              const badgeCls = ev.source === "cowrie-ssh" ? "sa-badge-candidate" : "sa-badge-needs_validation";
+              srcTd.appendChild(el("span", `sa-badge ${badgeCls}`, ev.source || ""));
+              tr.appendChild(srcTd);
+              tr.appendChild(el("td", "sa-fp", ev.src_ip || ""));
+              tr.appendChild(el("td", "", ev.event || ""));
+              tr.appendChild(el("td", "sa-fp", ev.detail || ""));
+              tbody.appendChild(tr);
+            });
+            tbl.appendChild(tbody);
+            cloudRoot.appendChild(tbl);
+          }
+        }
       }
     } catch (_err) {
       clear(watchRoot);

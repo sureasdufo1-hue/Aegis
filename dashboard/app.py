@@ -1513,6 +1513,33 @@ def api_deception_briefings(request: Request):
     )
 
 
+@app.get("/api/console/cloud-honeypot")
+def api_cloud_honeypot_status(request: Request):
+    """Read-only live telemetry from the isolated Azure Cloud Honeypot pull collector."""
+    _local_collection_read_guard(request)
+    path = Path(__file__).resolve().parents[1] / "runtime" / "cloud_honeypot_status.json"
+    if not path.exists() or path.is_symlink():
+        return JSONResponse(
+            {
+                "schema_version": 1,
+                "scope": "AEGIS_CLOUD_HONEYPOT_LIVE_TELEMETRY",
+                "connected": False,
+                "provider": "NOT_CONFIGURED",
+                "sensor_host": None,
+                "last_poll_utc": None,
+                "cowrie_lines_read": 0,
+                "web_decoy_lines_read": 0,
+                "recent_events": [],
+            },
+            headers=CONSOLE_HEADERS,
+        )
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        raise HTTPException(503, "CLOUD_HONEYPOT_STATUS_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+    return JSONResponse(data, headers=CONSOLE_HEADERS)
+
+
 @app.get("/api/console/security-audit")
 def api_console_security_audit(request: Request, run_id: str | None = None):
     """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger)."""

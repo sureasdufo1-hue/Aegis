@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -153,6 +154,48 @@ def ingest_cowrie_batch(
     }
 
 
+def _extract_recent_events(cowrie_lines: list[str], web_lines: list[str], limit: int = 20) -> list[dict]:
+    events: list[dict] = []
+    for raw in cowrie_lines[-60:]:
+        try:
+            rec = json.loads(raw)
+        except ValueError:
+            continue
+        if not isinstance(rec, dict) or not rec.get("eventid"):
+            continue
+        detail = rec.get("input") or rec.get("username") or rec.get("url") or rec.get("message") or ""
+        events.append({
+            "timestamp": str(rec.get("timestamp") or "")[:26],
+            "source": "cowrie-ssh",
+            "src_ip": str(rec.get("src_ip") or ""),
+            "event": str(rec.get("eventid") or ""),
+            "detail": str(detail)[:120],
+        })
+    for raw in web_lines[-60:]:
+        try:
+            rec = json.loads(raw)
+        except ValueError:
+            continue
+        if not isinstance(rec, dict) or not rec.get("src_ip"):
+            continue
+        events.append({
+            "timestamp": str(rec.get("timestamp") or "")[:26],
+            "source": "web-decoy",
+            "src_ip": str(rec.get("src_ip") or ""),
+            "event": f"{rec.get('method', 'GET')} {rec.get('uri', '/')}"[:80],
+            "detail": f"HTTP {rec.get('status', '')} · {str(rec.get('user_agent') or '')[:80]}",
+        })
+    events.sort(key=lambda x: x["timestamp"], reverse=True)
+    return events[:limit]
+
+
+def _write_status_atomic(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     src = parser.add_mutually_exclusive_group(required=True)
@@ -161,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ssh-port", type=int, default=22222)
     parser.add_argument("--ssh-key", type=Path, default=None, help="Optional SSH private key path")
     parser.add_argument("--remote-path", type=str, default="/opt/aegis-honeypot/logs/cowrie/cowrie.json")
+    parser.add_argument("--remote-web-path", type=str, default="/opt/aegis-honeypot/logs/nginx/decoy_access.json")
+    parser.add_argument("--status-file", type=Path, default=ROOT / "runtime" / "cloud_honeypot_status.json")
     parser.add_argument("--watchlist", type=Path, default=ROOT / "runtime" / "deception_watchlist.json")
     parser.add_argument("--briefings", type=Path, default=ROOT / "runtime" / "deception_briefings.json")
     parser.add_argument("--cursor", type=Path, default=ROOT / "runtime" / "cloud_cowrie_cursor.json")
@@ -171,14 +216,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args(argv)
 
+    sensor_host = args.ssh_vps.split("@", 1)[-1] if args.ssh_vps else str(args.source_file.name)
+
     while True:
-        lines = (
+        cowrie_lines = (
             read_jsonl_lines(args.source_file, max_bytes=MAX_REMOTE_BYTES)
             if args.source_file is not None
             else pull_remote_cowrie_lines(args.ssh_vps, args.remote_path, ssh_port=args.ssh_port, ssh_key=args.ssh_key)
         )
+        web_lines = (
+            pull_remote_cowrie_lines(args.ssh_vps, args.remote_web_path, ssh_port=args.ssh_port, ssh_key=args.ssh_key)
+            if args.ssh_vps is not None
+            else []
+        )
         result = ingest_cowrie_batch(
-            lines,
+            cowrie_lines,
             watchlist_path=args.watchlist,
             briefings_path=args.briefings,
             cursor_path=args.cursor,
@@ -186,7 +238,21 @@ def main(argv: list[str] | None = None) -> int:
             ttl_seconds=args.ttl_seconds,
             scanner_exclude_cidrs=tuple(args.exclude_scanner_cidr),
         )
-        print(json.dumps(result, ensure_ascii=False), flush=True)
+        status_payload = {
+            "schema_version": 1,
+            "scope": "AEGIS_CLOUD_HONEYPOT_LIVE_TELEMETRY",
+            "connected": True,
+            "provider": "Azure (japaneast)" if args.ssh_vps else "Local Fixture",
+            "sensor_host": sensor_host,
+            "last_poll_utc": datetime.now(UTC).isoformat(),
+            "poll_interval_seconds": args.poll_seconds,
+            "cowrie_lines_read": len(cowrie_lines),
+            "web_decoy_lines_read": len(web_lines),
+            "stats": result,
+            "recent_events": _extract_recent_events(cowrie_lines, web_lines, limit=20),
+        }
+        _write_status_atomic(args.status_file, status_payload)
+        print(json.dumps({**result, "web_decoy_lines": len(web_lines)}, ensure_ascii=False), flush=True)
         if args.once:
             break
         time.sleep(max(5.0, args.poll_seconds))
