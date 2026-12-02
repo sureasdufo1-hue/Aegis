@@ -1163,6 +1163,149 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  let lastLiveInvData = { cases: [], alerts: [], tiAttackers: new Map(), selectedCaseId: null };
+
+  function renderLiveInvDetail(caseObj) {
+    const detail = document.getElementById("live-inv-detail");
+    if (!detail) return;
+    clear(detail);
+    if (!caseObj) {
+      detail.appendChild(el("div", "sa-empty", "왼쪽에서 조사할 실시간 사건을 선택해 주세요."));
+      return;
+    }
+
+    const ip = caseObj.attacker_ip || "";
+    const ti = lastLiveInvData.tiAttackers.get(ip) || null;
+    const matchedAlerts = lastLiveInvData.alerts.filter((a) => a.src_ip === ip);
+
+    const card = el("div", "sa-viz-card");
+    const top = el("div", "sa-finding-top");
+    const sevCls = caseObj.severity === "CRITICAL" ? "sa-badge-confirmed" : caseObj.severity === "HIGH" ? "sa-badge-needs_validation" : "sa-badge-candidate";
+    top.appendChild(el("span", `sa-badge ${sevCls}`, `${caseObj.severity} · ${caseObj.status}`));
+    top.appendChild(el("span", "sa-fp", `${caseObj.case_id} · 최근 관측 ${String(caseObj.last_seen_utc || "").slice(0, 19)} UTC`));
+    card.appendChild(top);
+
+    card.appendChild(el("h4", "sa-finding-title", `공격자 IP: ${ip} → ${(caseObj.assets || []).join(" + ")}`));
+    card.appendChild(el("p", "sa-finding-desc", caseObj.summary || ""));
+
+    const meta = el("div", "sa-meta-strip sa-mt");
+    meta.appendChild(el("span", "", `GeoIP/ASN: ${ti ? `${ti.country_name || ti.country_code || "Unknown"} · ${ti.asn || ""} ${ti.org || ""}`.trim() : "외부 공인 IP (조회 대기)"}`));
+    meta.appendChild(el("span", "", `누적 관측: ${ti ? `${ti.hits}회 (SQLite TI)` : `${caseObj.event_count}건`}`));
+    meta.appendChild(el("span", `sa-badge ${caseObj.edl_blocked_on_highpass ? "sa-badge-covered" : "sa-badge-needs_validation"}`, caseObj.edl_blocked_on_highpass ? "Highpass 커널 EDL 차단 적용됨" : "감시 중 (미차단)"));
+    card.appendChild(meta);
+
+    card.appendChild(el("p", "sa-finding-desc sa-mt", `대응 권고: ${caseObj.recommendation || ""}`));
+
+    const cmdSnippet = caseObj.edl_blocked_on_highpass
+      ? `# Highpass 커널 방화벽(table inet aegis_edl) 차단 검증 명령\nsudo nft list set inet aegis_edl blocked_v4 | grep "${ip}"`
+      : `# 필요 시 Highpass 커널 방화벽 수동 차단 추가 명령\nsudo nft add element inet aegis_edl blocked_v4 { ${ip} }`;
+    card.appendChild(el("pre", "sa-nft-preview", cmdSnippet));
+
+    card.appendChild(el("h4", "sa-viz-title sa-mt", `연관 실시간 원본 증적 (${matchedAlerts.length}건)`));
+    if (matchedAlerts.length === 0) {
+      card.appendChild(el("div", "sa-empty", "최근 40건 경보 창에 이 IP의 개별 행이 없으나, Watchlist/EDL에 활성 차단 기록이 유지 중입니다."));
+    } else {
+      const tbl = el("table", "sa-ledger-table");
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      ["시각(UTC)", "대상 자산", "규칙", "상세 내용"].forEach((h) => hr.appendChild(el("th", "", h)));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      matchedAlerts.slice(0, 10).forEach((a) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "sa-fp", String(a.timestamp_utc || "").slice(0, 19)));
+        tr.appendChild(el("td", "", a.asset_name || ""));
+        tr.appendChild(el("td", "sa-fp", a.rule_id || ""));
+        tr.appendChild(el("td", "", a.title || ""));
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      card.appendChild(tbl);
+    }
+
+    detail.appendChild(card);
+  }
+
+  function renderLiveInvPicker() {
+    const picker = document.getElementById("live-inv-picker");
+    if (!picker) return;
+    clear(picker);
+    const cases = lastLiveInvData.cases;
+    if (cases.length === 0) {
+      picker.appendChild(el("div", "sa-empty", "현재 조사할 공개 자산 사건이 없습니다."));
+      renderLiveInvDetail(null);
+      return;
+    }
+    if (!lastLiveInvData.selectedCaseId || !cases.some((c) => c.case_id === lastLiveInvData.selectedCaseId)) {
+      lastLiveInvData.selectedCaseId = cases[0].case_id;
+    }
+    cases.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `sa-finding-card${c.case_id === lastLiveInvData.selectedCaseId ? " is-selected" : ""}`;
+      btn.style.textAlign = "left";
+      btn.style.cursor = "pointer";
+      btn.style.width = "100%";
+      const top = el("div", "sa-finding-top");
+      const sevCls = c.edl_blocked_on_highpass ? "sa-badge-covered" : c.severity === "CRITICAL" ? "sa-badge-confirmed" : "sa-badge-needs_validation";
+      top.appendChild(el("span", `sa-badge ${sevCls}`, `${c.severity} · ${c.edl_blocked_on_highpass ? "EDL 차단" : "감시 중"}`));
+      top.appendChild(el("span", "sa-fp", c.case_id));
+      btn.appendChild(top);
+      btn.appendChild(el("h4", "sa-finding-title", `${c.attacker_ip} (${(c.assets || []).join(", ")})`));
+      btn.addEventListener("click", () => {
+        lastLiveInvData.selectedCaseId = c.case_id;
+        renderLiveInvPicker();
+      });
+      picker.appendChild(btn);
+    });
+    const active = cases.find((c) => c.case_id === lastLiveInvData.selectedCaseId) || cases[0];
+    renderLiveInvDetail(active);
+  }
+
+  async function loadLiveInvestigationHub() {
+    if (!document.getElementById("live-inv-picker")) return;
+    try {
+      const [paRes, tiRes] = await Promise.all([
+        fetch("/api/console/public-alerts", { cache: "no-store" }),
+        fetch("/api/console/honeypot-ti", { cache: "no-store" }),
+      ]);
+      const pa = paRes.ok ? await paRes.json() : {};
+      const ti = tiRes.ok ? await tiRes.json() : {};
+      const tiMap = new Map();
+      (Array.isArray(ti.top_attackers) ? ti.top_attackers : []).forEach((a) => {
+        if (a && a.ip) tiMap.set(a.ip, a);
+      });
+      lastLiveInvData.cases = Array.isArray(pa.cases) ? pa.cases : [];
+      lastLiveInvData.alerts = Array.isArray(pa.alerts) ? pa.alerts : [];
+      lastLiveInvData.tiAttackers = tiMap;
+      renderLiveInvPicker();
+    } catch (_err) {
+      lastLiveInvData.cases = [];
+      renderLiveInvPicker();
+    }
+  }
+
+  function exportSelectedLiveCase() {
+    const active = lastLiveInvData.cases.find((c) => c.case_id === lastLiveInvData.selectedCaseId);
+    if (!active) return;
+    const payload = {
+      exported_at_utc: new Date().toISOString(),
+      case: active,
+      geoip_asn: lastLiveInvData.tiAttackers.get(active.attacker_ip) || null,
+      matched_alerts: lastLiveInvData.alerts.filter((a) => a.src_ip === active.attacker_ip),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${active.case_id}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const dBtn = document.getElementById("deception-refresh");
     if (dBtn) dBtn.addEventListener("click", loadDeceptionPillar);
@@ -1186,6 +1329,10 @@
     if (lwBtn) lwBtn.addEventListener("click", loadLiveWorkHub);
     const lwExp = document.getElementById("live-work-export");
     if (lwExp) lwExp.addEventListener("click", exportLiveWorkHandover);
+    const liBtn = document.getElementById("live-inv-refresh");
+    if (liBtn) liBtn.addEventListener("click", loadLiveInvestigationHub);
+    const liExp = document.getElementById("live-inv-export");
+    if (liExp) liExp.addEventListener("click", exportSelectedLiveCase);
     const sBtn = document.getElementById("sec-for-ai-refresh");
     if (sBtn) sBtn.addEventListener("click", loadSecForAiPillar);
 
@@ -1196,6 +1343,7 @@
       if (view === "collection") loadPublicCollectionLogs();
       if (view === "assets") loadLiveAssetsHub();
       if (view === "work") loadLiveWorkHub();
+      if (view === "investigation") loadLiveInvestigationHub();
       if (view === "deception") loadDeceptionPillar();
       if (view === "sec-for-ai") loadSecForAiPillar();
     });
@@ -1205,6 +1353,7 @@
     loadPublicCollectionLogs();
     loadLiveAssetsHub();
     loadLiveWorkHub();
+    loadLiveInvestigationHub();
     if (location.hash === "#deception") loadDeceptionPillar();
     if (location.hash === "#sec-for-ai") loadSecForAiPillar();
 
@@ -1216,6 +1365,7 @@
       else if (hash === "#collection") loadPublicCollectionLogs();
       else if (hash === "#assets") loadLiveAssetsHub();
       else if (hash === "#work") loadLiveWorkHub();
+      else if (hash === "#investigation") loadLiveInvestigationHub();
       else if (hash === "#deception") loadDeceptionPillar();
     }, 15000);
   });
