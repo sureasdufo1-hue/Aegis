@@ -196,8 +196,29 @@
             </section>
 
             <section class="page-view" id="view-alerts" data-page="alerts" aria-label="경보와 사건" hidden>
-                <section class="surface"><div class="section-heading"><div><h2>경보 목록</h2><p id="alerts-scope-description">지금 수집된 보안 경보를 한눈에 보여줍니다.</p></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="alert-search" type="search" placeholder="규칙·IP 주소·탐지 내용 검색" aria-label="경보 검색" autocomplete="off"></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">심각도</th><th scope="col">발생 시각</th><th scope="col">탐지 내용</th><th scope="col">통신 구간</th><th scope="col">규칙</th></tr></thead><tbody id="all-alerts-body"><tr><td colspan="5"><div class="table-empty">아직 불러온 경보가 없습니다.</div></td></tr></tbody></table></div></section>
-                <section class="surface case-summary-panel"><div class="section-heading"><div><h2>조사 사례</h2><p>탐지된 사실과 보안 담당자의 최종 판단을 나누어 정리합니다.</p></div></div><div id="case-summary-list" class="case-summary-list"></div></section>
+                <section class="surface security-audit-hub" id="public-alerts-hub" aria-labelledby="public-alerts-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="public-alerts-title">실시간 공개 웹 자산 경보 · 자동 상관분석 사건 (Highpass Prod · Azure Honeypot)</h2>
+                            <p>외부 인터넷에 공개된 Highpass 운영 서버(20.222.125.133)와 Azure 허니팟(20.78.202.196)의 실시간 경보 및 교차 차단 사건을 연결해 표시합니다.</p>
+                        </div>
+                        <div class="sa-header-actions">
+                            <label class="search-field"><input id="public-alert-search" type="search" placeholder="IP·자산·규칙·경로 검색" aria-label="공개 자산 경보 검색" autocomplete="off"></label>
+                            <button id="public-alerts-refresh" class="button button-primary" type="button">실시간 경보 새로고침</button>
+                        </div>
+                    </div>
+                    <div id="public-alerts-status-bar" class="sa-meta-strip" aria-live="polite"><span>공개 웹 자산 경보 연동 상태를 확인하는 중입니다...</span></div>
+                    <div class="sa-mt">
+                        <h3 class="sa-subhead">공개 웹 자산 자동 상관분석 사건 (Linked Incidents)</h3>
+                        <div id="public-cases-root" aria-live="polite"><div class="sa-empty">사건 목록을 불러오는 중입니다...</div></div>
+                    </div>
+                    <div class="sa-mt">
+                        <h3 class="sa-subhead">실시간 공개 자산 경보 목록 (Highpass Prod · Azure Honeypot)</h3>
+                        <div id="public-alerts-table-root" aria-live="polite"><div class="sa-empty">실시간 경보를 불러오는 중입니다...</div></div>
+                    </div>
+                </section>
+                <section class="surface sa-mt"><div class="section-heading"><div><h2>로컬 랩 경보 목록 (Wazuh Indexer)</h2><p id="alerts-scope-description">로컬 랩 환경에서 수집된 보안 경보를 보여줍니다.</p></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="alert-search" type="search" placeholder="규칙·IP 주소·탐지 내용 검색" aria-label="경보 검색" autocomplete="off"></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">심각도</th><th scope="col">발생 시각</th><th scope="col">탐지 내용</th><th scope="col">통신 구간</th><th scope="col">규칙</th></tr></thead><tbody id="all-alerts-body"><tr><td colspan="5"><div class="table-empty">아직 불러온 경보가 없습니다.</div></td></tr></tbody></table></div></section>
+                <section class="surface case-summary-panel"><div class="section-heading"><div><h2>보존 조사 사례 (Historical)</h2><p>탐지된 사실과 보안 담당자의 최종 판단을 나누어 정리합니다.</p></div></div><div id="case-summary-list" class="case-summary-list"></div></section>
             </section>
 
             <section class="page-view" id="view-work" data-page="work" aria-label="조사 업무" hidden>

@@ -1639,6 +1639,18 @@ def api_highpass_prod_telemetry(request: Request):
     return JSONResponse(data, headers=CONSOLE_HEADERS)
 
 
+@app.get("/api/console/public-alerts")
+def api_public_assets_alerts(request: Request):
+    """Unified live alerts and auto-correlated incidents for public Azure resources (Highpass Prod + Honeypot)."""
+    _local_collection_read_guard(request)
+    from analyzer.public_alerts import build_public_assets_alerts_and_cases
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    try:
+        return JSONResponse(build_public_assets_alerts_and_cases(runtime_dir), headers=CONSOLE_HEADERS)
+    except Exception:
+        raise HTTPException(503, "PUBLIC_ALERTS_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+
 @app.get("/api/console/security-audit")
 def api_console_security_audit(request: Request, run_id: str | None = None):
     """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger)."""

@@ -690,6 +690,107 @@
     }
   }
 
+  let lastPublicAlertsData = null;
+
+  function renderPublicAlertsView(data, query) {
+    const bar = document.getElementById("public-alerts-status-bar");
+    const casesRoot = document.getElementById("public-cases-root");
+    const tblRoot = document.getElementById("public-alerts-table-root");
+    if (!bar || !casesRoot || !tblRoot) return;
+    clear(bar);
+    clear(casesRoot);
+    clear(tblRoot);
+
+    if (!data) {
+      bar.appendChild(el("span", "sa-badge sa-badge-needs_validation", "UNAVAILABLE"));
+      casesRoot.appendChild(el("div", "sa-empty", "공개 웹 자산 경보를 불러오지 못했습니다."));
+      return;
+    }
+
+    const q = String(query || "").trim().toLowerCase();
+    const assets = Array.isArray(data.assets) ? data.assets : [];
+    assets.forEach((a) => {
+      bar.appendChild(
+        el(
+          "span",
+          `sa-badge ${a.connected ? "sa-badge-covered" : "sa-badge-needs_validation"}`,
+          `${a.connected ? "LIVE" : "OFFLINE"} · ${a.name} (${a.ip})`
+        )
+      );
+    });
+    bar.appendChild(el("span", "", `실시간 경보 ${data.alert_count ?? 0}건 · 연계 사건 ${data.case_count ?? 0}건 (EDL 선제 차단 ${data.contained_case_count ?? 0}건)`));
+
+    const cases = (Array.isArray(data.cases) ? data.cases : []).filter((c) => {
+      if (!q) return true;
+      return `${c.case_id} ${c.attacker_ip} ${c.summary} ${(c.assets || []).join(" ")}`.toLowerCase().includes(q);
+    });
+    if (cases.length === 0) {
+      casesRoot.appendChild(el("div", "sa-empty", q ? "검색 조건과 일치하는 사건이 없습니다." : "현재 집계된 공개 웹 자산 사건이 없습니다."));
+    } else {
+      const cGrid = el("div", "sa-viz-grid");
+      cases.slice(0, 6).forEach((c) => {
+        const card = el("article", "sa-finding-card");
+        const top = el("div", "sa-finding-top");
+        const sevCls = c.severity === "CRITICAL" ? "sa-badge-confirmed" : c.severity === "HIGH" ? "sa-badge-needs_validation" : "sa-badge-candidate";
+        top.appendChild(el("span", `sa-badge ${sevCls}`, `${c.severity} · ${c.status}`));
+        top.appendChild(el("span", "sa-fp", `${c.case_id} · ${c.event_count}건`));
+        card.appendChild(top);
+        card.appendChild(el("h4", "sa-finding-title", `${c.attacker_ip} → ${(c.assets || []).join(" + ")}`));
+        card.appendChild(el("p", "sa-finding-desc", c.summary || ""));
+        if (Array.isArray(c.sample_targets) && c.sample_targets.length > 0) {
+          card.appendChild(el("p", "sa-fp", `주요 표적: ${c.sample_targets.join(" · ")}`));
+        }
+        card.appendChild(el("p", "sa-finding-desc", `권고: ${c.recommendation || ""}`));
+        cGrid.appendChild(card);
+      });
+      casesRoot.appendChild(cGrid);
+    }
+
+    const alerts = (Array.isArray(data.alerts) ? data.alerts : []).filter((a) => {
+      if (!q) return true;
+      return `${a.severity} ${a.asset_name} ${a.asset_target} ${a.src_ip} ${a.title} ${a.rule_id}`.toLowerCase().includes(q);
+    });
+    if (alerts.length === 0) {
+      tblRoot.appendChild(el("div", "sa-empty", q ? "검색 조건과 일치하는 경보가 없습니다." : "수집된 공개 웹 자산 경보가 없습니다."));
+    } else {
+      const tbl = el("table", "sa-ledger-table");
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      ["심각도", "발생 시각(UTC)", "공개 대상 자산", "탐지 내용", "공격자 IP", "규칙 · 대응"].forEach((h) => hr.appendChild(el("th", "", h)));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      alerts.slice(0, 25).forEach((a) => {
+        const tr = document.createElement("tr");
+        const sevTd = document.createElement("td");
+        const sevCls = a.severity === "CRITICAL" ? "sa-badge-confirmed" : a.severity === "HIGH" ? "sa-badge-needs_validation" : "sa-badge-candidate";
+        sevTd.appendChild(el("span", `sa-badge ${sevCls}`, a.severity || "LOW"));
+        tr.appendChild(sevTd);
+        tr.appendChild(el("td", "sa-fp", String(a.timestamp_utc || "").slice(0, 19)));
+        tr.appendChild(el("td", "", `${a.asset_name || ""} (${String(a.asset_target || "").split("(").pop()?.replace(")", "") || ""})`));
+        tr.appendChild(el("td", "", a.title || ""));
+        tr.appendChild(el("td", "sa-fp", a.src_ip || ""));
+        const rTd = document.createElement("td");
+        rTd.appendChild(el("span", `sa-badge ${a.containment === "EDL_BLOCKED" ? "sa-badge-covered" : "sa-badge-candidate"}`, `${a.rule_id || ""} · ${a.containment || ""}`));
+        tr.appendChild(rTd);
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      tblRoot.appendChild(tbl);
+    }
+  }
+
+  async function loadPublicAlertsView() {
+    const searchEl = document.getElementById("public-alert-search");
+    try {
+      const res = await fetch("/api/console/public-alerts", { cache: "no-store" });
+      lastPublicAlertsData = res.ok ? await res.json() : null;
+      renderPublicAlertsView(lastPublicAlertsData, searchEl ? searchEl.value : "");
+    } catch (_err) {
+      renderPublicAlertsView(null, "");
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const dBtn = document.getElementById("deception-refresh");
     if (dBtn) dBtn.addEventListener("click", loadDeceptionPillar);
@@ -697,17 +798,23 @@
     if (oBtn) oBtn.addEventListener("click", loadOverviewCloudOnly);
     const hpBtn = document.getElementById("overview-highpass-refresh");
     if (hpBtn) hpBtn.addEventListener("click", loadOverviewCloudOnly);
+    const paBtn = document.getElementById("public-alerts-refresh");
+    if (paBtn) paBtn.addEventListener("click", loadPublicAlertsView);
+    const paSearch = document.getElementById("public-alert-search");
+    if (paSearch) paSearch.addEventListener("input", () => renderPublicAlertsView(lastPublicAlertsData, paSearch.value));
     const sBtn = document.getElementById("sec-for-ai-refresh");
     if (sBtn) sBtn.addEventListener("click", loadSecForAiPillar);
 
     window.addEventListener("aegis:view-changed", (ev) => {
       const view = ev.detail && ev.detail.view;
       if (view === "overview") loadOverviewCloudOnly();
+      if (view === "alerts") loadPublicAlertsView();
       if (view === "deception") loadDeceptionPillar();
       if (view === "sec-for-ai") loadSecForAiPillar();
     });
 
     loadOverviewCloudOnly();
+    loadPublicAlertsView();
     if (location.hash === "#deception") loadDeceptionPillar();
     if (location.hash === "#sec-for-ai") loadSecForAiPillar();
 
@@ -715,6 +822,7 @@
       if (document.hidden) return;
       const hash = location.hash || "#overview";
       if (hash === "#overview" || hash === "") loadOverviewCloudOnly();
+      else if (hash === "#alerts") loadPublicAlertsView();
       else if (hash === "#deception") loadDeceptionPillar();
     }, 15000);
   });
