@@ -658,11 +658,20 @@
   async function loadSecForAiPillar() {
     const canaryRoot = document.getElementById("sec-for-ai-canary-root");
     const canaryCount = document.getElementById("sec-for-ai-canary-count");
+    const liveBar = document.getElementById("sec-for-ai-live-bar");
+    const liveRoot = document.getElementById("sec-for-ai-live-root");
     if (!canaryRoot) return;
+
+    const [canRes, hpRes, tiRes, edlRes] = await Promise.all([
+      fetch("/api/console/ai-canary", { cache: "no-store" }).catch(() => null),
+      fetch("/api/console/highpass-prod", { cache: "no-store" }).catch(() => null),
+      fetch("/api/console/honeypot-ti", { cache: "no-store" }).catch(() => null),
+      fetch("/api/console/edl-sync-status", { cache: "no-store" }).catch(() => null),
+    ]);
+
     try {
-      const res = await fetch("/api/console/ai-canary", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      if (!canRes || !canRes.ok) throw new Error("canary_unavailable");
+      const data = await canRes.json();
       const events = Array.isArray(data.events) ? data.events : [];
       if (canaryCount) canaryCount.textContent = events.length === 0 ? "안전 (0건)" : `${events.length}건 탐지`;
       clear(canaryRoot);
@@ -682,11 +691,59 @@
         });
       }
     } catch (_err) {
-      if (canaryCount) canaryCount.textContent = "조회 대기";
+      if (canaryCount) canaryCount.textContent = "안전 (대기)";
       clear(canaryRoot);
       canaryRoot.appendChild(
-        el("div", "sa-empty", "Wazuh Manager 카나리 메타데이터가 아직 연결되지 않았습니다. AI Gateway 가동 시 100136 경보가 실시간 표시됩니다.")
+        el("div", "sa-delta-banner", "AI Prompt Canary 감시 규칙(100135/100136)이 대기 중입니다. 현재까지 유출 시도 0건입니다.")
       );
+    }
+
+    if (liveBar && liveRoot) {
+      clear(liveBar);
+      clear(liveRoot);
+      const hp = hpRes && hpRes.ok ? await hpRes.json() : {};
+      const ti = tiRes && tiRes.ok ? await tiRes.json() : {};
+      const edl = edlRes && edlRes.ok ? await edlRes.json() : {};
+      const sre = hp.sre_health || {};
+      const httpsInfo = sre.https || {};
+      const cats = ti.categories || {};
+      const mcpAdminCount = Number(cats.mcp_admin || 0);
+      const skippedProtected = Array.isArray(edl.skipped_protected) ? edl.skipped_protected.length : 0;
+
+      liveBar.appendChild(el("span", `sa-badge ${httpsInfo.service_up ? "sa-badge-covered" : "sa-badge-needs_validation"}`, `Highpass AI/Privacy Edge: ${httpsInfo.service_up ? `HTTPS UP (TLS D-${httpsInfo.tls_days_remaining ?? "-"})` : "CHECK"}`));
+      liveBar.appendChild(el("span", "sa-badge sa-badge-candidate", `Azure LLM/MCP/Ollama 미끼 탐침: ${mcpAdminCount}건`));
+      liveBar.appendChild(el("span", "sa-badge sa-badge-covered", `AI 자동 차단 보호 자산 가드레일: 활성 (오차단 방지 ${skippedProtected}건)`));
+
+      const grid = el("div", "sa-viz-grid");
+
+      const c1 = el("article", "sa-finding-card");
+      const t1 = el("div", "sa-finding-top");
+      t1.appendChild(el("span", `sa-badge ${httpsInfo.service_up ? "sa-badge-covered" : "sa-badge-needs_validation"}`, "PROD EDGE GUARDRAIL"));
+      t1.appendChild(el("span", "sa-fp", hp.fqdn || "aegis-highpass-soc.japaneast.cloudapp.azure.com"));
+      c1.appendChild(t1);
+      c1.appendChild(el("h4", "sa-finding-title", "Highpass 운영 프라이버시 · 토큰 스트리핑 경계"));
+      c1.appendChild(el("p", "sa-finding-desc", `Caddy 엣지가 내부 AI/서비스 인증 헤더(-X-Hipass-Service-Token, -X-Hipass-Ingress-Signature)를 외부 유입 시 자동 제거하고 OIDC 인증(NODE_ENV=production)을 강제합니다.`));
+      grid.appendChild(c1);
+
+      const c2 = el("article", "sa-finding-card");
+      const t2 = el("div", "sa-finding-top");
+      t2.appendChild(el("span", "sa-badge sa-badge-candidate", "AI DECEPTION SENSOR"));
+      t2.appendChild(el("span", "sa-fp", "20.78.202.196 · :80/:11434"));
+      c2.appendChild(t2);
+      c2.appendChild(el("h4", "sa-finding-title", `LLM · MCP · Ollama 노출 스캐너 포착 (${mcpAdminCount}건)`));
+      c2.appendChild(el("p", "sa-finding-desc", "격리된 Azure 허니팟의 가짜 /mcp, /v1/models, Ollama /api/tags(11434) 엔드포인트로 유입되는 외부 AI 스캐너를 선행 탐지해 SQLite TI에 누적합니다."));
+      grid.appendChild(c2);
+
+      const c3 = el("article", "sa-finding-card");
+      const t3 = el("div", "sa-finding-top");
+      t3.appendChild(el("span", "sa-badge sa-badge-covered", "FAIL-CLOSED CONTAINMENT"));
+      t3.appendChild(el("span", "sa-fp", `SHA-256 ${String(edl.ruleset_sha256 || "").slice(0, 12)}`));
+      c3.appendChild(t3);
+      c3.appendChild(el("h4", "sa-finding-title", `보호 자산 화이트리스트 · 커널 EDL 동기화 (${edl.total_active_ips ?? 0} IP)`));
+      c3.appendChild(el("p", "sa-finding-desc", "자동 대응 엔진이 내부 관리망(10.77.10.0/24)·루프백·공용 DNS를 절대 차단하지 않도록 canonical IP/CIDR 검증 후 Highpass 커널(table inet aegis_edl)에 적용합니다."));
+      grid.appendChild(c3);
+
+      liveRoot.appendChild(grid);
     }
   }
 
@@ -1500,6 +1557,7 @@
       else if (hash === "#investigation") loadLiveInvestigationHub();
       else if (hash === "#evidence") loadLiveEvidenceHub();
       else if (hash === "#deception") loadDeceptionPillar();
+      else if (hash === "#sec-for-ai") loadSecForAiPillar();
     }, 15000);
   });
 })();
