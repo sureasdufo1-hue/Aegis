@@ -26,6 +26,7 @@ _CONSOLE_POSTS = tuple(re.compile(pattern + r"\Z") for pattern in (
     rf"/api/console/investigation-work(?:/{_WORK_ID}(?:/(?:questions|timeline|record-checks))?)?",
     rf"/api/console/investigation-work/{_WORK_ID}/ai-briefing(?:/(?:review|knowledge))?",
     rf"/api/console/investigation-work/{_WORK_ID}/improvements",
+    r"/api/console/firewall-cli",
 ))
 
 

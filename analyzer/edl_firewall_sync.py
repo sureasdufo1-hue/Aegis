@@ -109,14 +109,18 @@ def render_nftables_edl_ruleset(
     v4_ips: list[str],
     v6_ips: list[str] | None = None,
     *,
+    manual_perm_v4: list[str] | None = None,
+    manual_perm_v6: list[str] | None = None,
     table_name: str = DEFAULT_TABLE_NAME,
     generated_at: str | None = None,
 ) -> str:
-    """Render an isolated, atomic, idempotent nftables ruleset for EDL blocking."""
+    """Render an isolated, atomic, idempotent nftables ruleset for EDL + manual permanent blocking."""
     if _TABLE_NAME_RE.fullmatch(table_name) is None:
         raise ValueError(f"INVALID_TABLE_NAME: {table_name}")
 
     v6_list = list(v6_ips or [])
+    perm_v4 = list(manual_perm_v4 or [])
+    perm_v6 = list(manual_perm_v6 or [])
     ts = generated_at or datetime.now(UTC).isoformat()
 
     lines: list[str] = [
@@ -140,6 +144,17 @@ def render_nftables_edl_ruleset(
         lines.append(f"        elements = {{ {elements_v4} }}")
     lines.append("    }")
 
+    if perm_v4:
+        lines.extend([
+            "",
+            "    set manual_perm_v4 {",
+            "        type ipv4_addr",
+            "        flags interval",
+            "        auto-merge",
+            f"        elements = {{ {', '.join(perm_v4)} }}",
+            "    }",
+        ])
+
     if v6_list:
         lines.extend([
             "",
@@ -151,14 +166,29 @@ def render_nftables_edl_ruleset(
             "    }",
         ])
 
+    if perm_v6:
+        lines.extend([
+            "",
+            "    set manual_perm_v6 {",
+            "        type ipv6_addr",
+            "        flags interval",
+            "        auto-merge",
+            f"        elements = {{ {', '.join(perm_v6)} }}",
+            "    }",
+        ])
+
     lines.extend([
         "",
         "    chain input {",
         "        type filter hook input priority -10; policy accept;",
         '        ip saddr @blocked_v4 log prefix "AEGIS-EDL-IN-DROP: " counter drop',
     ])
+    if perm_v4:
+        lines.append('        ip saddr @manual_perm_v4 log prefix "AEGIS-MANUAL-PERM-IN-DROP: " counter drop')
     if v6_list:
         lines.append('        ip6 saddr @blocked_v6 log prefix "AEGIS-EDL-IN6-DROP: " counter drop')
+    if perm_v6:
+        lines.append('        ip6 saddr @manual_perm_v6 log prefix "AEGIS-MANUAL-PERM-IN6-DROP: " counter drop')
     lines.extend([
         "    }",
         "",
@@ -167,9 +197,15 @@ def render_nftables_edl_ruleset(
         '        ip saddr @blocked_v4 log prefix "AEGIS-EDL-FWD-IN-DROP: " counter drop',
         '        ip daddr @blocked_v4 log prefix "AEGIS-EDL-FWD-OUT-DROP: " counter drop',
     ])
+    if perm_v4:
+        lines.append('        ip saddr @manual_perm_v4 log prefix "AEGIS-MANUAL-PERM-FWD-IN-DROP: " counter drop')
+        lines.append('        ip daddr @manual_perm_v4 log prefix "AEGIS-MANUAL-PERM-FWD-OUT-DROP: " counter drop')
     if v6_list:
         lines.append('        ip6 saddr @blocked_v6 log prefix "AEGIS-EDL-FWD6-IN-DROP: " counter drop')
         lines.append('        ip6 daddr @blocked_v6 log prefix "AEGIS-EDL-FWD6-OUT-DROP: " counter drop')
+    if perm_v6:
+        lines.append('        ip6 saddr @manual_perm_v6 log prefix "AEGIS-MANUAL-PERM-FWD6-IN-DROP: " counter drop')
+        lines.append('        ip6 daddr @manual_perm_v6 log prefix "AEGIS-MANUAL-PERM-FWD6-OUT-DROP: " counter drop')
     lines.extend([
         "    }",
         "}",
@@ -288,6 +324,7 @@ def sync_edl_to_gateway(
     *,
     watchlist_path: Path | None = None,
     edl_url: str | None = None,
+    manual_policy_path: Path | None = None,
     nft_output_path: Path,
     status_path: Path,
     ssh_target: str | None = None,
@@ -297,7 +334,7 @@ def sync_edl_to_gateway(
     table_name: str = DEFAULT_TABLE_NAME,
     clock=None,
 ) -> EdlSyncStatus:
-    """Sync active EDL IPs into an atomic nftables artifact and optionally apply to soc-gateway."""
+    """Sync active EDL IPs + operator manual policies into an atomic nftables artifact and optionally apply."""
     now_iso = (clock() if clock else datetime.now(UTC)).isoformat()
 
     if edl_url:
@@ -311,9 +348,33 @@ def sync_edl_to_gateway(
         raise ValueError("Either watchlist_path or edl_url must be provided")
 
     filtered = parse_edl_text(edl_text)
+
+    # Merge operator manual policies (permanent + TTL) so 30s EDL sync never overwrites human bans
+    resolved_manual_path = (
+        manual_policy_path
+        if manual_policy_path is not None
+        else (status_path.parent / "manual_firewall_policy.json")
+    )
+    manual_perm_v4: list[str] = []
+    manual_perm_v6: list[str] = []
+    manual_ttl_v4: list[str] = []
+    manual_ttl_v6: list[str] = []
+    if resolved_manual_path.exists() and not resolved_manual_path.is_symlink():
+        from analyzer.firewall_cli import ManualFirewallPolicyStore
+        split = ManualFirewallPolicyStore(resolved_manual_path, clock=clock).split_active_targets()
+        manual_perm_v4 = [ip for ip in split["perm_v4"] if not is_protected_asset(ip)[0]]
+        manual_perm_v6 = [ip for ip in split["perm_v6"] if not is_protected_asset(ip)[0]]
+        manual_ttl_v4 = [ip for ip in split["ttl_v4"] if not is_protected_asset(ip)[0]]
+        manual_ttl_v6 = [ip for ip in split["ttl_v6"] if not is_protected_asset(ip)[0]]
+
+    merged_v4 = sorted(set(filtered.v4_ips) | set(manual_ttl_v4))
+    merged_v6 = sorted(set(filtered.v6_ips) | set(manual_ttl_v6))
+
     ruleset = render_nftables_edl_ruleset(
-        filtered.v4_ips,
-        filtered.v6_ips,
+        merged_v4,
+        merged_v6,
+        manual_perm_v4=manual_perm_v4,
+        manual_perm_v6=manual_perm_v6,
         table_name=table_name,
         generated_at=now_iso,
     )
@@ -321,7 +382,9 @@ def sync_edl_to_gateway(
     _atomic_write_text(nft_output_path, ruleset)
 
     prev_ips = _load_previous_ips(status_path)
-    curr_ips = set(filtered.v4_ips) | set(filtered.v6_ips)
+    curr_v4 = set(merged_v4) | set(manual_perm_v4)
+    curr_v6 = set(merged_v6) | set(manual_perm_v6)
+    curr_ips = curr_v4 | curr_v6
     added = sorted(curr_ips - prev_ips)
     removed = sorted(prev_ips - curr_ips)
 
@@ -363,8 +426,8 @@ def sync_edl_to_gateway(
         source=source_label,
         gateway_target=gateway_label,
         table_name=table_name,
-        active_v4_count=len(filtered.v4_ips),
-        active_v6_count=len(filtered.v6_ips),
+        active_v4_count=len(curr_v4),
+        active_v6_count=len(curr_v6),
         total_active_ips=len(curr_ips),
         active_ips=sorted(curr_ips),
         added_ips=added,

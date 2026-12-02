@@ -1604,6 +1604,48 @@ def api_edl_sync_status(request: Request):
     return JSONResponse(data, headers=CONSOLE_HEADERS)
 
 
+class FirewallCliRequest(BaseModel):
+    command: str = Field(..., min_length=1, max_length=400)
+
+
+@app.get("/api/console/firewall-cli/state")
+def api_firewall_cli_state(request: Request):
+    """Read-only snapshot of manual firewall rules (permanent + TTL) and recent operator audit log."""
+    _local_collection_read_guard(request)
+    from analyzer.firewall_cli import ManualFirewallPolicyStore, load_runtime_protected_ips
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    store = ManualFirewallPolicyStore(runtime_dir / "manual_firewall_policy.json")
+    rules = [r.to_dict() for r in store.load_rules(prune_expired=True)]
+    perm_count = sum(1 for r in rules if r.get("policy_type") == "permanent")
+    ttl_count = sum(1 for r in rules if r.get("policy_type") != "permanent")
+    return JSONResponse(
+        {
+            "target_host": "prod-highpass-01",
+            "table_name": "table inet aegis_edl",
+            "manual_rules": rules,
+            "permanent_count": perm_count,
+            "ttl_count": ttl_count,
+            "protected_runtime_hosts": sorted(load_runtime_protected_ips(runtime_dir).keys()),
+            "recent_audit": store.recent_audit(15),
+        },
+        headers=CONSOLE_HEADERS,
+    )
+
+
+@app.post("/api/console/firewall-cli")
+def api_firewall_cli_execute(body: FirewallCliRequest, request: Request):
+    """Execute a restricted iptables/nftables-style command via strict allowlist parser (no OS shell)."""
+    _require_local_case_review(request)
+    from analyzer.firewall_cli import execute_firewall_cli
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    result = execute_firewall_cli(
+        body.command,
+        runtime_dir=runtime_dir,
+        apply_live=True,
+    )
+    return JSONResponse(result, headers=CONSOLE_HEADERS)
+
+
 @app.get("/api/console/highpass-prod")
 def api_highpass_prod_telemetry(request: Request):
     """Read-only live telemetry from the Azure Highpass Production Web Server (Caddy JSON + nftables EDL)."""
