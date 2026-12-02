@@ -1567,6 +1567,43 @@ def api_honeypot_ti_analytics(request: Request):
         raise HTTPException(503, "HONEYPOT_TI_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
 
 
+@app.get("/api/console/edl-sync-status")
+def api_edl_sync_status(request: Request):
+    """Read-only status & atomic nftables preview for EDL -> soc-gateway firewall sync."""
+    _local_collection_read_guard(request)
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    status_path = runtime_dir / "edl_sync_status.json"
+    nft_path = runtime_dir / "edl_gateway_sync.nft"
+    watchlist_path = runtime_dir / "deception_watchlist.json"
+
+    if not status_path.exists() or status_path.is_symlink():
+        from analyzer.edl_firewall_sync import sync_edl_to_gateway
+        try:
+            st = sync_edl_to_gateway(
+                watchlist_path=watchlist_path,
+                nft_output_path=nft_path,
+                status_path=status_path,
+                apply=False,
+            )
+            data = st.to_dict()
+        except Exception:
+            raise HTTPException(503, "EDL_SYNC_STATUS_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+    else:
+        try:
+            data = json.loads(status_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            raise HTTPException(503, "EDL_SYNC_STATUS_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+    nft_preview = ""
+    if nft_path.exists() and not nft_path.is_symlink():
+        try:
+            nft_preview = nft_path.read_text(encoding="utf-8")[:16384]
+        except OSError:
+            nft_preview = ""
+    data["nftables_preview"] = nft_preview
+    return JSONResponse(data, headers=CONSOLE_HEADERS)
+
+
 @app.get("/api/console/security-audit")
 def api_console_security_audit(request: Request, run_id: str | None = None):
     """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger)."""

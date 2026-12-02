@@ -21,16 +21,18 @@
     if (!watchRoot || !briefRoot) return;
 
     try {
-      const [wRes, bRes, cRes, tiRes] = await Promise.all([
+      const [wRes, bRes, cRes, tiRes, edlRes] = await Promise.all([
         fetch("/api/console/deception-watchlist", { cache: "no-store" }),
         fetch("/api/console/deception-briefings", { cache: "no-store" }),
         fetch("/api/console/cloud-honeypot", { cache: "no-store" }),
         fetch("/api/console/honeypot-ti", { cache: "no-store" }),
+        fetch("/api/console/edl-sync-status", { cache: "no-store" }),
       ]);
       const wData = wRes.ok ? await wRes.json() : { active_blocked_count: 0, total_recorded_count: 0, entries: [] };
       const bData = bRes.ok ? await bRes.json() : { count: 0, briefings: [] };
       const cData = cRes.ok ? await cRes.json() : { connected: false, recent_events: [] };
       const tiData = tiRes.ok ? await tiRes.json() : { available: false };
+      const edlData = edlRes.ok ? await edlRes.json() : null;
 
       if (blockedCount) blockedCount.textContent = String(wData.active_blocked_count ?? 0);
       if (totalCount) totalCount.textContent = String(wData.total_recorded_count ?? 0);
@@ -89,6 +91,7 @@
         20
       );
       renderHoneypotTiAnalytics(tiData, document.getElementById("honeypot-ti-root"));
+      renderEdlSyncPanel(edlData, document.getElementById("edl-sync-root"));
       renderOverviewHoneypotVisuals(
         cData,
         document.getElementById("overview-cloud-status-bar"),
@@ -98,6 +101,48 @@
       clear(watchRoot);
       watchRoot.appendChild(el("div", "sa-empty", "진저브레드 선제 차단 목록을 불러오지 못했습니다."));
     }
+  }
+
+  function renderEdlSyncPanel(edlData, root) {
+    if (!root) return;
+    clear(root);
+    if (!edlData) {
+      root.appendChild(el("div", "sa-empty", "방화벽 EDL 동기화 상태를 불러오지 못했습니다."));
+      return;
+    }
+
+    const mode = String(edlData.mode || "dry_run_ready");
+    const badgeCls =
+      mode === "applied"
+        ? "sa-badge-covered"
+        : mode === "dry_run_ready"
+          ? "sa-badge-candidate"
+          : "sa-badge-needs_validation";
+    const badgeLabel =
+      mode === "applied"
+        ? "LIVE APPLIED · soc-gateway"
+        : mode === "dry_run_ready"
+          ? "NFTABLES READY · DRY-RUN"
+          : mode === "gateway_offline"
+            ? "GATEWAY OFFLINE · QUEUED"
+            : "SYNC ERROR";
+
+    const bar = el("div", "sa-meta-strip");
+    bar.appendChild(el("span", `sa-badge ${badgeCls}`, badgeLabel));
+    bar.appendChild(el("span", "", `대상: ${edlData.gateway_target || "10.77.10.1"} (table inet ${edlData.table_name || "aegis_edl"})`));
+    bar.appendChild(el("span", "", `동기화 IP: ${edlData.total_active_ips ?? 0}개 (v4 ${edlData.active_v4_count ?? 0} · v6 ${edlData.active_v6_count ?? 0})`));
+    const skippedCount = Array.isArray(edlData.skipped_protected) ? edlData.skipped_protected.length : 0;
+    bar.appendChild(el("span", "", `보호 자산 차단 방지: ${skippedCount}건`));
+    bar.appendChild(el("span", "sa-fp", `SHA-256: ${String(edlData.ruleset_sha256 || "").slice(0, 12)}`));
+    root.appendChild(bar);
+
+    const card = el("div", "sa-viz-card sa-mt");
+    card.appendChild(el("h4", "sa-viz-title", edlData.message || "Atomic nftables EDL Ruleset"));
+    if (edlData.nftables_preview) {
+      const pre = el("pre", "sa-nft-preview", String(edlData.nftables_preview));
+      card.appendChild(pre);
+    }
+    root.appendChild(card);
   }
 
   function renderCloudHoneypotBlock(cData, cloudBar, cloudRoot, maxRows) {

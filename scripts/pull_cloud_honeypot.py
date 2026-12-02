@@ -30,6 +30,7 @@ from analyzer.cowrie_ingestor import (
 )
 from analyzer.deception_containment import DEFAULT_TTL_SECONDS, MaliciousIpFeed, WatchlistEntry
 from analyzer.deception_pipeline import DualPathDeceptionPipeline, SlowPathBriefing
+from analyzer.edl_firewall_sync import sync_edl_to_gateway
 from analyzer.honeypot_ti_store import HoneypotTiStore
 from scripts.run_deception_daemon import DeceptionCursorStore, read_jsonl_lines
 
@@ -229,6 +230,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--watchlist", type=Path, default=ROOT / "runtime" / "deception_watchlist.json")
     parser.add_argument("--briefings", type=Path, default=ROOT / "runtime" / "deception_briefings.json")
     parser.add_argument("--cursor", type=Path, default=ROOT / "runtime" / "cloud_cowrie_cursor.json")
+    parser.add_argument("--edl-nft-out", type=Path, default=ROOT / "runtime" / "edl_gateway_sync.nft")
+    parser.add_argument("--edl-sync-status", type=Path, default=ROOT / "runtime" / "edl_sync_status.json")
+    parser.add_argument("--gateway-ssh", type=str, default=None, help="Optional soc-gateway SSH target (e.g. socadmin@10.77.10.1)")
+    parser.add_argument("--gateway-ssh-port", type=int, default=22)
+    parser.add_argument("--gateway-ssh-key", type=Path, default=None)
+    parser.add_argument("--gateway-apply", action="store_true", help="Push & atomically apply nftables EDL to soc-gateway")
     parser.add_argument("--min-score", type=int, default=DEFAULT_BLOCK_SCORE_THRESHOLD)
     parser.add_argument("--ttl-seconds", type=int, default=3600)
     parser.add_argument("--exclude-scanner-cidr", action="append", default=[])
@@ -261,6 +268,15 @@ def main(argv: list[str] | None = None) -> int:
             ttl_seconds=args.ttl_seconds,
             scanner_exclude_cidrs=tuple(args.exclude_scanner_cidr),
         )
+        edl_sync = sync_edl_to_gateway(
+            watchlist_path=args.watchlist,
+            nft_output_path=args.edl_nft_out,
+            status_path=args.edl_sync_status,
+            ssh_target=args.gateway_ssh,
+            ssh_port=args.gateway_ssh_port,
+            ssh_key=args.gateway_ssh_key,
+            apply=args.gateway_apply,
+        )
         status_payload = {
             "schema_version": 1,
             "scope": "AEGIS_CLOUD_HONEYPOT_LIVE_TELEMETRY",
@@ -271,7 +287,7 @@ def main(argv: list[str] | None = None) -> int:
             "poll_interval_seconds": args.poll_seconds,
             "cowrie_lines_read": len(cowrie_lines),
             "web_decoy_lines_read": len(web_lines),
-            "stats": {**result, **ti_stats},
+            "stats": {**result, **ti_stats, "edl_synced_ips": edl_sync.total_active_ips},
             "recent_events": _extract_recent_events(cowrie_lines, web_lines, limit=20),
         }
         _write_status_atomic(args.status_file, status_payload)
