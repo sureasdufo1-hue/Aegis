@@ -34,7 +34,7 @@
 
   <rule id="100163" level="10" frequency="10" timeframe="60">
     <if_matched_sid>100160</if_matched_sid>
-    <field name="status">^4\d\d$</field>
+    <match>"status":4</match>
     <same_field>request.client_ip</same_field>
     <description>Highpass Production: 4xx web scanner burst (10+ errors in 60s) from $(request.client_ip)</description>
     <mitre>
@@ -45,8 +45,8 @@
 
   <rule id="100164" level="9">
     <if_sid>100160</if_sid>
-    <field name="status">^5\d\d$</field>
-    <description>Highpass Production SRE Alert: HTTP 5xx server error ($(status)) on $(request.uri)</description>
+    <match>"status":5</match>
+    <description>Highpass Production SRE Alert: HTTP 5xx server error on $(request.uri)</description>
     <group>service_availability,sre,highpass_prod,</group>
   </rule>
 
