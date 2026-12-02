@@ -312,6 +312,12 @@
             "5501": "시스템 로그인 세션 시작",
             "5502": "시스템 로그인 세션 종료",
             "5402": "관리자(sudo) 권한 실행",
+            "100160": "Highpass 운영 웹 접속",
+            "100161": "Highpass 민감 경로 탐침",
+            "100162": "Highpass 웹 인젝션·경로탐색",
+            "100163": "Highpass 4xx 스캐너 탐지",
+            "100164": "Highpass 5xx 서버 오류",
+            "100165": "Highpass EDL 커널 차단",
         };
         if (map[ruleId]) return map[ruleId];
         return String(rawMsg || `규칙 ${ruleId}`).slice(0, 26);
@@ -522,11 +528,28 @@
         return card;
     }
 
-    function renderTacticalStrip(collectionData, canaryData, watchlistData) {
+    function renderTacticalStrip(collectionData, canaryData, watchlistData, highpassData) {
         const host = document.getElementById("aegis-tactical-strip");
         if (!host) return;
         const allRows = Array.isArray(collectionData?.rows) ? collectionData.rows : [];
-        const alertRows = allRows.filter(r => r.channel === "ALERT_METADATA");
+        const baseAlerts = allRows.filter(r => r.channel === "ALERT_METADATA");
+        const nowMs = Date.now();
+        const hpRows = (Array.isArray(highpassData?.recent_events) ? highpassData.recent_events : []).map(ev => {
+            const evMs = Date.parse(ev.timestamp || "");
+            const isRecent = Number.isFinite(evMs) && (nowMs - evMs) <= 15 * 60 * 1000;
+            return {
+                channel: "ALERT_METADATA",
+                timestamp_utc: ev.timestamp || "",
+                timestamp_text: ev.timestamp || "",
+                time_scope: isRecent ? "RECENT" : "TODAY",
+                rule_id: String(ev.rule_id || "100160"),
+                rule_level: Number(ev.rule_level ?? 3),
+                source_ip: ev.ip || "",
+                agent_name: ev.agent || "prod-highpass-01",
+                message: ev.message || `[Highpass] ${ev.method || "GET"} ${ev.uri || "/"} (${ev.status || 200})`,
+            };
+        });
+        const alertRows = [...hpRows, ...baseAlerts];
         const decepRows = alertRows.filter(r => ["100140", "100141", "100142", "100143"].includes(String(r.rule_id)));
         const has140 = decepRows.some(r => String(r.rule_id) === "100140");
         const has141 = decepRows.some(r => String(r.rule_id) === "100141");
@@ -659,19 +682,22 @@
     let lastCollectionData = null;
     let lastCanaryData = null;
     let lastWatchlistData = null;
+    let lastHighpassData = null;
 
     async function refreshAuxiliaryFeeds() {
         if (!document.getElementById("aegis-tactical-strip") || typeof fetch !== "function") return;
         try {
-            const [canRes, wlRes] = await Promise.all([
-                fetch("/api/console/ai-canary").then(r => r.ok ? r.json() : null).catch(() => null),
-                fetch("/api/console/deception-watchlist").then(r => r.ok ? r.json() : null).catch(() => null),
+            const [canRes, wlRes, hpRes] = await Promise.all([
+                fetch("/api/console/ai-canary", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+                fetch("/api/console/deception-watchlist", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+                fetch("/api/console/highpass-prod", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
             ]);
             if (canRes) lastCanaryData = canRes;
             if (wlRes) lastWatchlistData = wlRes;
-            renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
+            if (hpRes) lastHighpassData = hpRes;
+            renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData, lastHighpassData);
         } catch (_) {
-            renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
+            renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData, lastHighpassData);
         }
     }
 
@@ -679,7 +705,7 @@
         if (collectionPayload && typeof collectionPayload === "object") {
             lastCollectionData = collectionPayload;
         }
-        renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
+        renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData, lastHighpassData);
         refreshAuxiliaryFeeds();
     };
 
@@ -694,8 +720,11 @@
                 applyTheme(current === "daylight" ? "midnight" : "daylight");
             });
         }
-        renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData);
-        setTimeout(refreshAuxiliaryFeeds, 1200);
+        renderTacticalStrip(lastCollectionData, lastCanaryData, lastWatchlistData, lastHighpassData);
+        setTimeout(refreshAuxiliaryFeeds, 800);
+        setInterval(() => {
+            if (!document.hidden) refreshAuxiliaryFeeds();
+        }, 15000);
     }
 
     if (document.readyState === "loading") {

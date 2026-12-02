@@ -216,6 +216,7 @@ def summarize_caddy_access_logs(
     ip_suspicious: Counter[str] = Counter()
     uri_counts: Counter[str] = Counter()
     recent_suspicious: list[dict[str, Any]] = []
+    recent_events: list[dict[str, Any]] = []
     parsed_count = 0
     operator_filtered_count = 0
 
@@ -261,10 +262,35 @@ def summarize_caddy_access_logs(
             ip_counts[ip] += 1
         uri_counts[f"{method} {uri}"] += 1
 
+        ev_ts = _extract_iso_ts(obj.get("ts"))
+        if status >= 500:
+            r_id, r_lvl = "100164", 9
+        elif cat == "injection_attack":
+            r_id, r_lvl = "100162", 12
+        elif cat == "sensitive_probe":
+            r_id, r_lvl = "100161", 8
+        elif cat == "scanner_4xx":
+            r_id, r_lvl = "100163", 6
+        else:
+            r_id, r_lvl = "100160", 3
+
+        recent_events.append({
+            "timestamp": ev_ts,
+            "ip": ip,
+            "method": method,
+            "uri": uri,
+            "status": status,
+            "category": cat,
+            "rule_id": r_id,
+            "rule_level": r_lvl,
+            "agent": "prod-highpass-01",
+            "message": f"[Highpass] {method} {uri} ({status}) · {ip}",
+        })
+
         if not is_operator and cat in ("injection_attack", "sensitive_probe", "scanner_4xx"):
             ip_suspicious[ip] += 1
             recent_suspicious.append({
-                "timestamp": _extract_iso_ts(obj.get("ts")),
+                "timestamp": ev_ts,
                 "ip": ip,
                 "method": method,
                 "uri": uri,
@@ -338,4 +364,5 @@ def summarize_caddy_access_logs(
             "drop_bytes": 0,
         },
         "recent_suspicious": recent_suspicious[-10:][::-1],
+        "recent_events": recent_events[-60:][::-1],
     }
