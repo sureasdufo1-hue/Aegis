@@ -11,6 +11,7 @@ Architecture:
 from __future__ import annotations
 
 import json
+import os
 import queue
 import threading
 import time
@@ -78,6 +79,7 @@ class DualPathDeceptionPipeline:
         self._executor = executor
         self._ai_summarizer = ai_summarizer if ai_summarizer is not None else _try_ollama_summary
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._briefings_lock = threading.RLock()
         self._queue: queue.Queue[tuple[WatchlistEntry, float] | None] = queue.Queue()
         self._worker = threading.Thread(target=self._run_slow_path, name="aegis-slow-path-ai", daemon=True)
         self._worker.start()
@@ -92,16 +94,19 @@ class DualPathDeceptionPipeline:
             return []
 
     def _save_briefing(self, briefing: SlowPathBriefing) -> None:
-        items = self.load_briefings()
-        items.append(asdict(briefing))
-        self.briefings_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "schema_version": 1,
-            "scope": "AEGIS_SLOW_PATH_AI_BRIEFINGS",
-            "updated_at_utc": self._clock().isoformat(),
-            "briefings": items[-50:],
-        }
-        self.briefings_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        with self._briefings_lock:
+            items = self.load_briefings()
+            items.append(asdict(briefing))
+            self.briefings_path.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "schema_version": 1,
+                "scope": "AEGIS_SLOW_PATH_AI_BRIEFINGS",
+                "updated_at_utc": self._clock().isoformat(),
+                "briefings": items[-50:],
+            }
+            tmp_path = self.briefings_path.with_suffix(self.briefings_path.suffix + ".tmp")
+            tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            os.replace(tmp_path, self.briefings_path)
 
     def handle_alert_fast_path(
         self,

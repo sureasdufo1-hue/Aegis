@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
+import threading
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -85,38 +87,64 @@ class MaliciousIpFeed:
     def __init__(self, path: Path, *, clock: Callable[[], datetime] | None = None):
         self.path = Path(path)
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._lock = threading.RLock()
 
     def load(self) -> list[dict]:
-        if not self.path.exists():
-            return []
-        try:
-            data = json.loads(self.path.read_text(encoding="utf-8"))
-        except (ValueError, OSError):
-            return []
-        entries = data.get("entries", []) if isinstance(data, dict) else []
-        now = self._clock()
-        updated = []
-        for row in entries:
-            item = dict(row)
-            if item.get("status") == "BLOCKED" and item.get("expires_at_utc"):
-                try:
-                    exp = datetime.fromisoformat(item["expires_at_utc"])
-                    if now >= exp:
-                        item["status"] = "EXPIRED"
-                except ValueError:
-                    pass
-            updated.append(item)
-        return updated
+        with self._lock:
+            if not self.path.exists():
+                return []
+            try:
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                return []
+            entries = data.get("entries", []) if isinstance(data, dict) else []
+            now = self._clock()
+            updated = []
+            for row in entries:
+                item = dict(row)
+                if item.get("status") == "BLOCKED" and item.get("expires_at_utc"):
+                    try:
+                        exp = datetime.fromisoformat(item["expires_at_utc"])
+                        if now >= exp:
+                            item["status"] = "EXPIRED"
+                    except ValueError:
+                        pass
+                updated.append(item)
+            return updated
 
     def save(self, entries: list[dict]) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "schema_version": 1,
-            "scope": "AEGIS_DECEPTION_MALICIOUS_IP_FEED",
-            "updated_at_utc": self._clock().isoformat(),
-            "entries": entries[-100:],  # bounded history
-        }
-        self.path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        with self._lock:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "schema_version": 1,
+                "scope": "AEGIS_DECEPTION_MALICIOUS_IP_FEED",
+                "updated_at_utc": self._clock().isoformat(),
+                "entries": entries[-100:],  # bounded history
+            }
+            tmp_path = self.path.with_suffix(self.path.suffix + ".tmp")
+            tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            os.replace(tmp_path, self.path)
+
+    def export_edl_text(self, *, include_dry_run: bool = False) -> str:
+        """Export active, non-expired, protected-asset-filtered IPv4 External Dynamic List (EDL)."""
+        entries = self.load()
+        allowed_statuses = {"BLOCKED", "DRY_RUN"} if include_dry_run else {"BLOCKED"}
+        ips: set[str] = set()
+        for row in entries:
+            if row.get("status") not in allowed_statuses:
+                continue
+            raw_ip = str(row.get("ip") or "").strip()
+            ok, _ = validate_containment_target(raw_ip)
+            if ok:
+                ips.add(str(ipaddress.IPv4Address(raw_ip)))
+        lines = [
+            "# Aegis SOC Deception Pre-Emptive Firewall Feed (EDL)",
+            f"# Generated-UTC: {self._clock().isoformat()}",
+            f"# Active-IPv4-Count: {len(ips)}",
+            *sorted(ips),
+            "",
+        ]
+        return "\n".join(lines)
 
     def evaluate_and_record(
         self,

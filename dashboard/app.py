@@ -1475,6 +1475,22 @@ def api_deception_watchlist(request: Request):
     )
 
 
+@app.get("/api/console/deception-feed.txt")
+def api_deception_edl_feed(request: Request, include_dry_run: bool = False):
+    """Firewall External Dynamic List (EDL) of active, non-expired deception-blocked IPv4s."""
+    _local_collection_read_guard(request, ("include_dry_run",))
+    from analyzer.deception_containment import MaliciousIpFeed
+    feed = MaliciousIpFeed(Path(__file__).resolve().parents[1] / "runtime" / "deception_watchlist.json")
+    return PlainTextResponse(
+        content=feed.export_edl_text(include_dry_run=include_dry_run),
+        media_type="text/plain; charset=utf-8",
+        headers={
+            **CONSOLE_HEADERS,
+            "Content-Disposition": 'inline; filename="aegis-deception-edl.txt"',
+        },
+    )
+
+
 @app.get("/api/console/deception-briefings")
 def api_deception_briefings(request: Request):
     _local_collection_read_guard(request)
