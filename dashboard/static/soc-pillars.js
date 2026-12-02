@@ -21,14 +21,16 @@
     if (!watchRoot || !briefRoot) return;
 
     try {
-      const [wRes, bRes, cRes] = await Promise.all([
+      const [wRes, bRes, cRes, tiRes] = await Promise.all([
         fetch("/api/console/deception-watchlist", { cache: "no-store" }),
         fetch("/api/console/deception-briefings", { cache: "no-store" }),
         fetch("/api/console/cloud-honeypot", { cache: "no-store" }),
+        fetch("/api/console/honeypot-ti", { cache: "no-store" }),
       ]);
       const wData = wRes.ok ? await wRes.json() : { active_blocked_count: 0, total_recorded_count: 0, entries: [] };
       const bData = bRes.ok ? await bRes.json() : { count: 0, briefings: [] };
       const cData = cRes.ok ? await cRes.json() : { connected: false, recent_events: [] };
+      const tiData = tiRes.ok ? await tiRes.json() : { available: false };
 
       if (blockedCount) blockedCount.textContent = String(wData.active_blocked_count ?? 0);
       if (totalCount) totalCount.textContent = String(wData.total_recorded_count ?? 0);
@@ -86,6 +88,7 @@
         document.getElementById("cloud-honeypot-events-root"),
         20
       );
+      renderHoneypotTiAnalytics(tiData, document.getElementById("honeypot-ti-root"));
       renderOverviewHoneypotVisuals(
         cData,
         document.getElementById("overview-cloud-status-bar"),
@@ -140,6 +143,87 @@
     });
     tbl.appendChild(tbody);
     cloudRoot.appendChild(tbl);
+  }
+
+  function renderHoneypotTiAnalytics(tiData, root) {
+    if (!root) return;
+    clear(root);
+    if (!tiData || !tiData.available) {
+      root.appendChild(el("div", "sa-empty", "SQLite 누적 위협 인텔리전스 DB가 아직 수집 대기 중입니다."));
+      return;
+    }
+    const totals = tiData.totals || {};
+    const grid = el("div", "sa-viz-grid");
+
+    // Card 1: Top Countries (GeoIP)
+    const c1 = el("div", "sa-viz-card");
+    c1.appendChild(el("h3", "sa-viz-title", `국가별 공격 분포 (누적 ${totals.total_events ?? 0}건 · ${totals.unique_ips ?? 0}개 IP)`));
+    const cBars = el("div", "sa-bar-list");
+    const countries = Array.isArray(tiData.top_countries) ? tiData.top_countries : [];
+    const maxC = Math.max(1, ...countries.map((x) => Number(x.count || 0)));
+    countries.forEach((row, idx) => {
+      const r = el("div", "sa-bar-row");
+      const m = el("div", "sa-bar-meta");
+      m.appendChild(el("span", "", `${row.country_code || "ZZ"} · ${row.country_name || "Unknown"}`));
+      m.appendChild(el("strong", "", `${row.count ?? 0}건`));
+      r.appendChild(m);
+      const tr = el("div", "sa-bar-track");
+      const fl = el("div", `sa-bar-fill ${idx === 0 ? "sa-bar-red" : "sa-bar-blue"}`);
+      fl.style.width = `${Math.max(10, Math.round(((row.count || 0) / maxC) * 100))}%`;
+      tr.appendChild(fl);
+      r.appendChild(tr);
+      cBars.appendChild(r);
+    });
+    c1.appendChild(cBars);
+    grid.appendChild(c1);
+
+    // Card 2: Top Attackers with ASN/Org
+    const c2 = el("div", "sa-viz-card");
+    c2.appendChild(el("h3", "sa-viz-title", "누적 상위 공격자 IP · ASN/조직"));
+    const aBars = el("div", "sa-bar-list");
+    const attackers = Array.isArray(tiData.top_attackers) ? tiData.top_attackers.slice(0, 5) : [];
+    const maxA = Math.max(1, ...attackers.map((x) => Number(x.hits || 0)));
+    attackers.forEach((row) => {
+      const r = el("div", "sa-bar-row");
+      const m = el("div", "sa-bar-meta");
+      m.appendChild(el("span", "sa-fp", `${row.ip} (${row.country_code || "ZZ"})`));
+      m.appendChild(el("strong", "", `${row.hits ?? 0}건`));
+      r.appendChild(m);
+      const org = el("span", "sa-kpi-sub", row.org || "Unknown");
+      r.appendChild(org);
+      const tr = el("div", "sa-bar-track");
+      const fl = el("div", "sa-bar-fill sa-bar-amber");
+      fl.style.width = `${Math.max(10, Math.round(((row.hits || 0) / maxA) * 100))}%`;
+      tr.appendChild(fl);
+      r.appendChild(tr);
+      aBars.appendChild(r);
+    });
+    c2.appendChild(aBars);
+    grid.appendChild(c2);
+
+    // Card 3: Top Targeted URIs / SSH Commands
+    const c3 = el("div", "sa-viz-card");
+    c3.appendChild(el("h3", "sa-viz-title", "상위 표적 경로 · 시도 명령어 TOP 6"));
+    const pBars = el("div", "sa-bar-list");
+    const payloads = Array.isArray(tiData.top_payloads) ? tiData.top_payloads.slice(0, 6) : [];
+    const maxP = Math.max(1, ...payloads.map((x) => Number(x.hits || 0)));
+    payloads.forEach((row) => {
+      const r = el("div", "sa-bar-row");
+      const m = el("div", "sa-bar-meta");
+      m.appendChild(el("span", "sa-fp", String(row.payload || "").slice(0, 38)));
+      m.appendChild(el("strong", "", `${row.hits ?? 0}회`));
+      r.appendChild(m);
+      const tr = el("div", "sa-bar-track");
+      const fl = el("div", `sa-bar-fill ${row.source === "cowrie-ssh" ? "sa-bar-blue" : "sa-bar-green"}`);
+      fl.style.width = `${Math.max(10, Math.round(((row.hits || 0) / maxP) * 100))}%`;
+      tr.appendChild(fl);
+      r.appendChild(tr);
+      pBars.appendChild(r);
+    });
+    c3.appendChild(pBars);
+    grid.appendChild(c3);
+
+    root.appendChild(grid);
   }
 
   function renderOverviewHoneypotVisuals(cData, statusBar, root) {

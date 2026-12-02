@@ -30,6 +30,7 @@ from analyzer.cowrie_ingestor import (
 )
 from analyzer.deception_containment import DEFAULT_TTL_SECONDS, MaliciousIpFeed, WatchlistEntry
 from analyzer.deception_pipeline import DualPathDeceptionPipeline, SlowPathBriefing
+from analyzer.honeypot_ti_store import HoneypotTiStore
 from scripts.run_deception_daemon import DeceptionCursorStore, read_jsonl_lines
 
 MAX_REMOTE_BYTES = 512 * 1024
@@ -224,6 +225,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--remote-path", type=str, default="/opt/aegis-honeypot/logs/cowrie/cowrie.json")
     parser.add_argument("--remote-web-path", type=str, default="/opt/aegis-honeypot/logs/nginx/decoy_access.json")
     parser.add_argument("--status-file", type=Path, default=ROOT / "runtime" / "cloud_honeypot_status.json")
+    parser.add_argument("--ti-db", type=Path, default=ROOT / "runtime" / "honeypot_ti.sqlite3")
     parser.add_argument("--watchlist", type=Path, default=ROOT / "runtime" / "deception_watchlist.json")
     parser.add_argument("--briefings", type=Path, default=ROOT / "runtime" / "deception_briefings.json")
     parser.add_argument("--cursor", type=Path, default=ROOT / "runtime" / "cloud_cowrie_cursor.json")
@@ -235,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     sensor_host = args.ssh_vps.split("@", 1)[-1] if args.ssh_vps else str(args.source_file.name)
+    ti_store = HoneypotTiStore(args.ti_db)
 
     while True:
         cowrie_lines = (
@@ -247,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.ssh_vps is not None
             else []
         )
+        ti_stats = ti_store.ingest_lines(cowrie_lines, web_lines)
         result = ingest_cowrie_batch(
             cowrie_lines,
             web_lines=web_lines,
@@ -267,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
             "poll_interval_seconds": args.poll_seconds,
             "cowrie_lines_read": len(cowrie_lines),
             "web_decoy_lines_read": len(web_lines),
-            "stats": result,
+            "stats": {**result, **ti_stats},
             "recent_events": _extract_recent_events(cowrie_lines, web_lines, limit=20),
         }
         _write_status_atomic(args.status_file, status_payload)

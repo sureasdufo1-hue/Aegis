@@ -1540,6 +1540,33 @@ def api_cloud_honeypot_status(request: Request):
     return JSONResponse(data, headers=CONSOLE_HEADERS)
 
 
+@app.get("/api/console/honeypot-ti")
+def api_honeypot_ti_analytics(request: Request):
+    """Persistent SQLite Threat Intelligence analytics (hourly trend, GeoIP/ASN, top payloads)."""
+    _local_collection_read_guard(request)
+    db_path = Path(__file__).resolve().parents[1] / "runtime" / "honeypot_ti.sqlite3"
+    if not db_path.exists() or db_path.is_symlink():
+        return JSONResponse(
+            {
+                "schema_version": 1,
+                "scope": "AEGIS_HONEYPOT_SQLITE_TI_ANALYTICS",
+                "available": False,
+                "totals": {"total_events": 0, "unique_ips": 0, "cowrie_events": 0, "web_decoy_events": 0},
+                "categories": {},
+                "hourly_trend": [],
+                "top_countries": [],
+                "top_attackers": [],
+                "top_payloads": [],
+            },
+            headers=CONSOLE_HEADERS,
+        )
+    from analyzer.honeypot_ti_store import HoneypotTiStore
+    try:
+        return JSONResponse(HoneypotTiStore(db_path).summary(), headers=CONSOLE_HEADERS)
+    except Exception:
+        raise HTTPException(503, "HONEYPOT_TI_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+
 @app.get("/api/console/security-audit")
 def api_console_security_audit(request: Request, run_id: str | None = None):
     """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger)."""
