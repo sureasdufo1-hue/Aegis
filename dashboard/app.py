@@ -1647,6 +1647,27 @@ def api_firewall_cli_execute(body: FirewallCliRequest, request: Request):
     return JSONResponse(result, headers=CONSOLE_HEADERS)
 
 
+class DeceptionBriefingAnalyzeRequest(BaseModel):
+    ip: str = Field(..., min_length=3, max_length=64)
+
+
+@app.post("/api/console/deception-briefings/analyze")
+def api_deception_briefing_analyze(body: DeceptionBriefingAnalyzeRequest, request: Request):
+    """Run on-demand Slow-Path AI (Ollama Qwen2.5 / structured fallback) briefing for a specific attacker IP."""
+    _require_local_case_review(request)
+    try:
+        canonical_ip = str(ip_address(body.ip.strip()))
+    except ValueError:
+        raise HTTPException(422, "INVALID_ATTACKER_IP", headers=CONSOLE_HEADERS) from None
+    from analyzer.deception_pipeline import analyze_attacker_on_demand
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    try:
+        briefing = analyze_attacker_on_demand(canonical_ip, runtime_dir=runtime_dir)
+    except Exception:
+        raise HTTPException(503, "DECEPTION_BRIEFING_ANALYZE_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+    return JSONResponse({"ok": True, "briefing": briefing}, headers=CONSOLE_HEADERS)
+
+
 @app.get("/api/console/highpass-prod")
 def api_highpass_prod_telemetry(request: Request):
     """Read-only live telemetry from the Azure Highpass Production Web Server (Caddy JSON + nftables EDL)."""

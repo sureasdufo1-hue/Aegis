@@ -129,11 +129,71 @@
         briefings.forEach((b) => {
           const card = el("article", "sa-finding-card");
           const top = el("div", "sa-finding-top");
-          top.appendChild(el("span", "sa-badge sa-badge-candidate", `${b.mitre_technique || "ATT&CK"} · ${b.ai_mode || ""}`));
-          top.appendChild(el("span", "sa-fp", `IP ${b.ip || ""} · Fast ${b.fast_path_ms ?? 0}ms / Slow ${b.slow_path_ms ?? 0}ms`));
+          const risk = String(b.risk_level || "HIGH").toUpperCase();
+          const riskCls = risk === "CRITICAL" ? "sa-badge-confirmed" : risk === "HIGH" ? "sa-badge-needs_validation" : "sa-badge-candidate";
+          top.appendChild(el("span", `sa-badge ${riskCls}`, `${risk} · ${b.mitre_technique || "ATT&CK"} · ${b.ai_mode || ""}`));
+          const metaBits = [`IP ${b.ip || ""}`];
+          if (b.geo_label) metaBits.push(b.geo_label);
+          if ((b.update_count || 1) > 1) metaBits.push(`누적 ${b.update_count}회 병합`);
+          if (b.injection_guard_status && b.injection_guard_status !== "CLEAN") metaBits.push(`가드: ${b.injection_guard_status}`);
+          top.appendChild(el("span", "sa-fp", metaBits.join(" · ")));
           card.appendChild(top);
-          card.appendChild(el("h4", "sa-finding-title", b.timeline_summary || ""));
-          card.appendChild(el("p", "sa-finding-desc", b.recommendation || ""));
+
+          card.appendChild(el("h4", "sa-finding-title", b.attack_intent || b.timeline_summary || ""));
+          if (b.attack_intent && b.timeline_summary) {
+            card.appendChild(el("p", "sa-finding-desc", b.timeline_summary));
+          }
+          if (b.payload_analysis) {
+            card.appendChild(el("p", "sa-fp", `페이로드 분석: ${b.payload_analysis}`));
+          }
+          card.appendChild(el("p", "sa-finding-desc", `권고: ${b.recommendation || ""}`));
+
+          const actBar = el("div", "fw-inline-actions");
+          const aiBtn = el("button", "fw-inline-btn", "AI 심층 분석");
+          aiBtn.type = "button";
+          aiBtn.title = "로컬 Ollama(Qwen2.5 7B) 또는 구조화 분석 엔진으로 즉시 재분석";
+          aiBtn.addEventListener("click", async () => {
+            aiBtn.disabled = true;
+            aiBtn.textContent = "분석 중...";
+            try {
+              const r = await fetch("/api/console/deception-briefings/analyze", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json", "X-Aegis-Review": "local" },
+                body: JSON.stringify({ ip: b.ip || "" }),
+              });
+              if (r.ok) await loadDeceptionPillar();
+            } finally {
+              aiBtn.disabled = false;
+              aiBtn.textContent = "AI 심층 분석";
+            }
+          });
+          actBar.appendChild(aiBtn);
+
+          if (b.ip) {
+            const permBtn = el(
+              "button",
+              "fw-inline-btn is-perm",
+              b.recommended_action === "PROMOTE_PERMANENT_BAN" ? "AI 권고: 영구 차단 승격" : "영구 차단"
+            );
+            permBtn.type = "button";
+            permBtn.addEventListener("click", () => {
+              if (window.AegisFirewallTerminal) {
+                window.AegisFirewallTerminal.run(`iptables -A INPUT -s ${b.ip} -j DROP -m comment --comment "ai-briefing-${risk.toLowerCase()}"`);
+              }
+            });
+            actBar.appendChild(permBtn);
+
+            const cliBtn = el("button", "fw-inline-btn is-cli", ">_ CLI");
+            cliBtn.type = "button";
+            cliBtn.addEventListener("click", () => {
+              if (window.AegisFirewallTerminal) {
+                window.AegisFirewallTerminal.prefillBan(b.ip, "perm", `ai-briefing ${b.mitre_technique || ""}`);
+              }
+            });
+            actBar.appendChild(cliBtn);
+          }
+          card.appendChild(actBar);
           briefRoot.appendChild(card);
         });
       }

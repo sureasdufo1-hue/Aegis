@@ -144,20 +144,15 @@ def ingest_cowrie_batch(
                 rationale=prof.to_summary(),
             )
             entries.append(asdict(entry))
-            briefing = SlowPathBriefing(
-                job_id=f"sp-{dedup_key}",
+            briefing = pipeline.build_enriched_briefing(
                 ip=prof.ip,
-                trigger_rule_id="100143",
+                rule_id="100143",
                 manager_alert_id=dedup_key,
-                containment_status=status,
+                status=status,
                 ttl_seconds=ttl_seconds,
-                mitre_technique=" / ".join(prof.mitre_techniques[:3]) or "T1046",
-                timeline_summary=prof.to_summary(),
-                recommendation="CLOUD_HONEYPOT_EDL_FEED: 클라우드 격리 허니팟에서 실측된 야생 공격자 IP — 방화벽 EDL 선제 차단 피드 반영",
-                ai_mode="CLOUD_COWRIE_TI",
-                fast_path_ms=0.0,
-                slow_path_ms=0.0,
-                created_at_utc=now.isoformat(),
+                fast_ms=0.0,
+                mitre_override=" / ".join(prof.mitre_techniques[:3]) or "T1046",
+                try_live_ollama=False,
             )
             pipeline._save_briefing(briefing)
             cursor.add(dedup_key)
