@@ -30,6 +30,7 @@ _CONSOLE_POSTS = tuple(re.compile(pattern + r"\Z") for pattern in (
     r"/api/console/deception-briefings/analyze",
     r"/api/console/security-audit/live-check",
     r"/api/console/live-triage",
+    r"/api/console/sec-for-ai/inspect",
 ))
 
 

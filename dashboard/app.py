@@ -1705,6 +1705,33 @@ def api_live_case_triage_upsert(body: LiveCaseTriageRequest, request: Request):
     return JSONResponse({"ok": True, "record": rec}, headers=CONSOLE_HEADERS)
 
 
+class SecForAiInspectRequest(BaseModel):
+    text: str = Field(default="", max_length=2000)
+    mode: str = Field(default="auto", max_length=32)
+
+
+@app.get("/api/console/sec-for-ai/state")
+def api_sec_for_ai_state(request: Request):
+    """Read-only dynamic KPIs and audit log for Sec for AI live boundary controls."""
+    _local_collection_read_guard(request)
+    from analyzer.sec_for_ai_live import load_sec_for_ai_state
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    return JSONResponse(load_sec_for_ai_state(runtime_dir), headers=CONSOLE_HEADERS)
+
+
+@app.post("/api/console/sec-for-ai/inspect")
+def api_sec_for_ai_inspect(body: SecForAiInspectRequest, request: Request):
+    """Execute live in-process DLP, Prompt Canary, and Indirect Prompt Injection inspection."""
+    _require_local_case_review(request)
+    from analyzer.sec_for_ai_live import inspect_ai_boundary
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    try:
+        res = inspect_ai_boundary(body.text, mode=body.mode, runtime_dir=runtime_dir)
+    except ValueError as err:
+        raise HTTPException(422, str(err), headers=CONSOLE_HEADERS) from None
+    return JSONResponse(res, headers=CONSOLE_HEADERS)
+
+
 @app.get("/api/console/highpass-prod")
 def api_highpass_prod_telemetry(request: Request):
     """Read-only live telemetry from the Azure Highpass Production Web Server (Caddy JSON + nftables EDL)."""

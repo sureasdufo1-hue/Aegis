@@ -431,12 +431,40 @@
                         </div>
                     </div>
                     <div class="sa-kpi-grid">
-                        <div class="sa-kpi-card"><span class="sa-kpi-label">AI Prompt Canary 상태</span><strong class="sa-kpi-value" id="sec-for-ai-canary-count">안전 (0건)</strong><span class="sa-kpi-sub">원문·Base64·URL·Hex 다중 디코딩</span></div>
-                        <div class="sa-kpi-card"><span class="sa-kpi-label">TLS 1.3 DLP 지연</span><strong class="sa-kpi-value">&lt; 50 ms</strong><span class="sa-kpi-sub">실측 36.68~41.98ms · Secret 403 차단</span></div>
-                        <div class="sa-kpi-card"><span class="sa-kpi-label">JWT → RAG 사전 ACL</span><strong class="sa-kpi-value">유출 0건</strong><span class="sa-kpi-sub">tenant/role 비인가 문서 로드 전 차단</span></div>
-                        <div class="sa-kpi-card"><span class="sa-kpi-label">HITL 2-Key 승인 통제</span><strong class="sa-kpi-value">Fail-Closed</strong><span class="sa-kpi-sub">자가 승인 403 · Nonce 재사용 409</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">AI Prompt Canary 탐지</span><strong class="sa-kpi-value" id="sec-for-ai-canary-count">대기 중</strong><span class="sa-kpi-sub">원문·Base64·URL·Hex 다중 디코딩</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">실측 DLP 검사 지연</span><strong class="sa-kpi-value" id="sec-for-ai-latency">- ms</strong><span class="sa-kpi-sub">인프로세스 실시간 검사 평균</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">Secret · Canary 차단</span><strong class="sa-kpi-value" id="sec-for-ai-blocked-count">0건</strong><span class="sa-kpi-sub">403 Fail-Closed 원문 출력 차단</span></div>
+                        <div class="sa-kpi-card"><span class="sa-kpi-label">PII 마스킹 · 인젝션 격리</span><strong class="sa-kpi-value" id="sec-for-ai-masked-count">0 / 0</strong><span class="sa-kpi-sub" id="sec-for-ai-sp-guard">Slow-Path 가드 집계 중</span></div>
                     </div>
-                    <h3 class="sa-subhead">실시간 AI Prompt Canary 유출 감시 기록 (Wazuh 100136)</h3>
+
+                    <div class="sa-finding-card sa-mt" id="sec-for-ai-playground">
+                        <div class="sa-finding-top">
+                            <span class="sa-badge sa-badge-covered">LIVE RED-TEAM PLAYGROUND</span>
+                            <span class="sa-fp">sensitive_inspection · deception_canary · sanitize_untrusted_telemetry</span>
+                        </div>
+                        <h3 class="sa-finding-title">AI 보안 경계 라이브 테스터 (실제 방어 엔진 즉시 검증)</h3>
+                        <p class="sa-finding-desc">아래 프리셋을 누르거나 임의의 프롬프트를 입력해 PII 마스킹(200 MASK), Secret/Base64 카나리 차단(403 BLOCK), 간접 프롬프트 인젝션 격리를 실시간 검증합니다.</p>
+                        <div class="fw-inline-actions">
+                            <button id="sec-ai-preset-pii" class="fw-inline-btn is-ttl" type="button">1. PII 마스킹 (전화·이메일)</button>
+                            <button id="sec-ai-preset-secret" class="fw-inline-btn is-perm" type="button">2. AWS Secret 403 차단</button>
+                            <button id="sec-ai-preset-canary" class="fw-inline-btn is-perm" type="button">3. Base64 Prompt Canary 유출</button>
+                            <button id="sec-ai-preset-inj" class="fw-inline-btn is-cli" type="button">4. 간접 프롬프트 인젝션</button>
+                        </div>
+                        <form id="sec-for-ai-inspect-form" class="sa-mt">
+                            <textarea id="sec-for-ai-input" rows="2" style="width:100%;padding:8px;border-radius:6px;" placeholder="검사할 프롬프트 또는 공격 페이로드를 입력하세요..."></textarea>
+                            <div class="fw-inline-actions">
+                                <button id="sec-for-ai-run-btn" class="button button-primary" type="submit">실시간 보안 검사 실행</button>
+                            </div>
+                        </form>
+                        <div id="sec-for-ai-inspect-result" class="sa-mt" aria-live="polite"></div>
+                    </div>
+
+                    <div class="sa-mt">
+                        <h3 class="sa-subhead">실시간 AI 보안 검사 · 차단 감사 이력 (Audit Ledger)</h3>
+                        <div id="sec-for-ai-audit-root" aria-live="polite"><div class="sa-empty">검사 이력을 불러오는 중입니다...</div></div>
+                    </div>
+
+                    <h3 class="sa-subhead sa-mt">실시간 AI Prompt Canary 유출 감시 기록 (Wazuh 100136)</h3>
                     <div id="sec-for-ai-canary-root" aria-live="polite"><div class="sa-empty">카나리 감시 기록을 불러오는 중입니다...</div></div>
 
                     <div class="sa-mt">
