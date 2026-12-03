@@ -1668,6 +1668,43 @@ def api_deception_briefing_analyze(body: DeceptionBriefingAnalyzeRequest, reques
     return JSONResponse({"ok": True, "briefing": briefing}, headers=CONSOLE_HEADERS)
 
 
+class LiveCaseTriageRequest(BaseModel):
+    case_id: str = Field(..., min_length=2, max_length=80)
+    status: str = Field(..., min_length=3, max_length=32)
+    analyst_note: str = Field(default="", max_length=1000)
+    handover_action: str = Field(default="", max_length=240)
+    attacker_ip: str = Field(default="", max_length=64)
+
+
+@app.get("/api/console/live-triage")
+def api_live_case_triage_list(request: Request):
+    """Read-only snapshot of persisted analyst triage statuses and notes for live cases."""
+    _local_collection_read_guard(request)
+    from analyzer.live_case_triage import LiveCaseTriageStore
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    cases = LiveCaseTriageStore(runtime_dir / "live_case_triage.json").load_all()
+    return JSONResponse({"cases": cases, "count": len(cases)}, headers=CONSOLE_HEADERS)
+
+
+@app.post("/api/console/live-triage")
+def api_live_case_triage_upsert(body: LiveCaseTriageRequest, request: Request):
+    """Persist analyst triage status and investigation notes for a live public-asset case."""
+    _require_local_case_review(request)
+    from analyzer.live_case_triage import LiveCaseTriageStore
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    try:
+        rec = LiveCaseTriageStore(runtime_dir / "live_case_triage.json").upsert(
+            case_id=body.case_id,
+            status=body.status,
+            analyst_note=body.analyst_note,
+            handover_action=body.handover_action,
+            attacker_ip=body.attacker_ip,
+        )
+    except ValueError as err:
+        raise HTTPException(422, str(err), headers=CONSOLE_HEADERS) from None
+    return JSONResponse({"ok": True, "record": rec}, headers=CONSOLE_HEADERS)
+
+
 @app.get("/api/console/highpass-prod")
 def api_highpass_prod_telemetry(request: Request):
     """Read-only live telemetry from the Azure Highpass Production Web Server (Caddy JSON + nftables EDL)."""

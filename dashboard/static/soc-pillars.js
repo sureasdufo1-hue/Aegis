@@ -1224,14 +1224,17 @@
     if (!bar || !root) return;
 
     try {
-      const [paRes, hpRes, brRes] = await Promise.all([
+      const [paRes, hpRes, brRes, trRes] = await Promise.all([
         fetch("/api/console/public-alerts", { cache: "no-store" }),
         fetch("/api/console/highpass-prod", { cache: "no-store" }),
         fetch("/api/console/deception-briefings", { cache: "no-store" }),
+        fetch("/api/console/live-triage", { cache: "no-store" }),
       ]);
       const pa = paRes.ok ? await paRes.json() : {};
       const hp = hpRes.ok ? await hpRes.json() : {};
       const br = brRes.ok ? await brRes.json() : {};
+      const tr = trRes.ok ? await trRes.json() : {};
+      const triageMap = (tr && typeof tr.cases === "object" && tr.cases) ? tr.cases : {};
 
       const cases = Array.isArray(pa.cases) ? pa.cases : [];
       const briefings = Array.isArray(br.briefings) ? br.briefings : [];
@@ -1254,6 +1257,7 @@
         },
         open_cases: openCases,
         contained_cases: containedCases,
+        analyst_triage: triageMap,
         ai_briefings: briefings,
       };
 
@@ -1263,7 +1267,7 @@
       bar.appendChild(el("span", `sa-badge ${httpsInfo.service_up ? "sa-badge-covered" : "sa-badge-confirmed"}`, `Highpass 운영: ${httpsInfo.service_up ? `UP (${httpsInfo.latency_ms ?? "-"}ms · ${dockerInfo.healthy_count ?? 0}/${dockerInfo.total_count ?? 0})` : "CHECK"}`));
       bar.appendChild(el("span", `sa-badge ${openCases.length > 0 ? "sa-badge-needs_validation" : "sa-badge-covered"}`, `분석가 검토 대기: ${openCases.length}건`));
       bar.appendChild(el("span", "sa-badge sa-badge-covered", `EDL 선제 차단 완료: ${containedCases.length}건`));
-      bar.appendChild(el("span", "sa-badge sa-badge-candidate", `Slow-Path AI 브리핑: ${briefings.length}건`));
+      bar.appendChild(el("span", "sa-badge sa-badge-candidate", `트리아지 기록: ${Object.keys(triageMap).length}건 · AI 브리핑: ${briefings.length}건`));
 
       const split = el("div", "sa-split");
 
@@ -1274,15 +1278,33 @@
         left.appendChild(el("div", "sa-empty", "현재 조사 대기 중인 공개 자산 사건이 없습니다."));
       } else {
         cases.slice(0, 6).forEach((c) => {
+          const tRec = triageMap[c.case_id] || null;
           const card = el("article", "sa-finding-card");
           const top = el("div", "sa-finding-top");
           const cls = c.edl_blocked_on_highpass ? "sa-badge-covered" : c.severity === "CRITICAL" ? "sa-badge-confirmed" : "sa-badge-needs_validation";
-          top.appendChild(el("span", `sa-badge ${cls}`, `${c.severity} · ${c.edl_blocked_on_highpass ? "차단 완료(검토)" : "분석 필요"}`));
+          const tLabel = tRec ? `트리아지: ${tRec.status}` : (c.edl_blocked_on_highpass ? "차단 완료(검토)" : "분석 필요");
+          top.appendChild(el("span", `sa-badge ${cls}`, `${c.severity} · ${tLabel}`));
           top.appendChild(el("span", "sa-fp", `${c.case_id} · ${c.attacker_ip}`));
           card.appendChild(top);
           card.appendChild(el("h4", "sa-finding-title", `${c.attacker_ip} → ${(c.assets || []).join(" + ")}`));
           card.appendChild(el("p", "sa-finding-desc", c.summary || ""));
+          if (tRec && tRec.analyst_note) {
+            card.appendChild(el("p", "sa-fp", `분석가 메모: ${tRec.analyst_note}`));
+          }
           card.appendChild(el("p", "sa-finding-desc", `후속 조치: ${c.recommendation || ""}`));
+
+          const navBar = el("div", "fw-inline-actions");
+          const openBtn = el("button", "fw-inline-btn", "조사 작업대에서 열기 →");
+          openBtn.type = "button";
+          openBtn.addEventListener("click", () => {
+            lastLiveInvData.selectedCaseId = c.case_id;
+            const navBtn = document.querySelector('.nav-button[data-view="investigation"]');
+            if (navBtn) navBtn.click();
+            else window.location.hash = "#investigation";
+            loadLiveInvestigationHub();
+          });
+          navBar.appendChild(openBtn);
+          card.appendChild(navBar);
           left.appendChild(card);
         });
       }
@@ -1336,7 +1358,14 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  let lastLiveInvData = { cases: [], alerts: [], tiAttackers: new Map(), selectedCaseId: null };
+  let lastLiveInvData = {
+    cases: [],
+    alerts: [],
+    tiAttackers: new Map(),
+    briefingsByIp: new Map(),
+    triageByCase: {},
+    selectedCaseId: null,
+  };
 
   function renderLiveInvDetail(caseObj) {
     const detail = document.getElementById("live-inv-detail");
@@ -1349,12 +1378,14 @@
 
     const ip = caseObj.attacker_ip || "";
     const ti = lastLiveInvData.tiAttackers.get(ip) || null;
+    const briefing = lastLiveInvData.briefingsByIp.get(ip) || null;
+    const triage = lastLiveInvData.triageByCase[caseObj.case_id] || null;
     const matchedAlerts = lastLiveInvData.alerts.filter((a) => a.src_ip === ip);
 
     const card = el("div", "sa-viz-card");
     const top = el("div", "sa-finding-top");
     const sevCls = caseObj.severity === "CRITICAL" ? "sa-badge-confirmed" : caseObj.severity === "HIGH" ? "sa-badge-needs_validation" : "sa-badge-candidate";
-    top.appendChild(el("span", `sa-badge ${sevCls}`, `${caseObj.severity} · ${caseObj.status}`));
+    top.appendChild(el("span", `sa-badge ${sevCls}`, `${caseObj.severity} · ${triage ? `트리아지 ${triage.status}` : caseObj.status}`));
     top.appendChild(el("span", "sa-fp", `${caseObj.case_id} · 최근 관측 ${String(caseObj.last_seen_utc || "").slice(0, 19)} UTC`));
     card.appendChild(top);
 
@@ -1362,13 +1393,114 @@
     card.appendChild(el("p", "sa-finding-desc", caseObj.summary || ""));
 
     const meta = el("div", "sa-meta-strip sa-mt");
-    meta.appendChild(el("span", "", `GeoIP/ASN: ${ti ? `${ti.country_name || ti.country_code || "Unknown"} · ${ti.asn || ""} ${ti.org || ""}`.trim() : "외부 공인 IP (조회 대기)"}`));
+    meta.appendChild(el("span", "", `GeoIP/ASN: ${ti ? `${ti.country_name || ti.country_code || "Unknown"} · ${ti.asn || ""} ${ti.org || ""}`.trim() : (briefing && briefing.geo_label ? briefing.geo_label : "외부 공인 IP (조회 대기)")}`));
     meta.appendChild(el("span", "", `누적 관측: ${ti ? `${ti.hits}회 (SQLite TI)` : `${caseObj.event_count}건`}`));
     meta.appendChild(el("span", `sa-badge ${caseObj.edl_blocked_on_highpass ? "sa-badge-covered" : "sa-badge-needs_validation"}`, caseObj.edl_blocked_on_highpass ? "Highpass 커널 EDL 차단 적용됨" : "감시 중 (미차단)"));
     card.appendChild(meta);
 
+    // Slow-Path AI Briefing Integration Box
+    const aiBox = el("div", "sa-finding-card sa-mt");
+    const aiTop = el("div", "sa-finding-top");
+    aiTop.appendChild(el("span", "sa-badge sa-badge-candidate", briefing ? `AI 브리핑 · ${briefing.ai_mode || "STRUCTURED"} · ${briefing.mitre_technique || "ATT&CK"}` : "AI 브리핑 미생성"));
+    const aiBtn = el("button", "fw-inline-btn", "AI 심층 분석");
+    aiBtn.type = "button";
+    aiBtn.addEventListener("click", async () => {
+      aiBtn.disabled = true;
+      aiBtn.textContent = "분석 중...";
+      try {
+        const r = await fetch("/api/console/deception-briefings/analyze", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-Aegis-Review": "local" },
+          body: JSON.stringify({ ip }),
+        });
+        if (r.ok) await loadLiveInvestigationHub();
+      } finally {
+        aiBtn.disabled = false;
+        aiBtn.textContent = "AI 심층 분석";
+      }
+    });
+    aiTop.appendChild(aiBtn);
+    aiBox.appendChild(aiTop);
+    if (briefing) {
+      aiBox.appendChild(el("h4", "sa-finding-title", briefing.attack_intent || briefing.timeline_summary || ""));
+      if (briefing.payload_analysis) aiBox.appendChild(el("p", "sa-fp", `페이로드 분석: ${briefing.payload_analysis}`));
+      aiBox.appendChild(el("p", "sa-finding-desc", `AI 권고: ${briefing.recommendation || ""}`));
+    } else {
+      aiBox.appendChild(el("p", "sa-finding-desc", "우측 'AI 심층 분석' 버튼을 누르면 SQLite TI·실행 명령어·Highpass 교차 유입을 종합 분석합니다."));
+    }
+    card.appendChild(aiBox);
+
     card.appendChild(el("p", "sa-finding-desc sa-mt", `대응 권고: ${caseObj.recommendation || ""}`));
     card.appendChild(makeInlineBanControls(ip, `investigation ${caseObj.case_id || ""}`, false));
+
+    // Analyst Triage & Persistent Handover Note Form
+    const triageBox = el("form", "sa-finding-card sa-mt");
+    triageBox.appendChild(el("h4", "sa-viz-title", "분석가 판단 · 교대 인수인계 메모 (영구 저장)"));
+    const tRow = el("div", "fw-inline-actions");
+    const stSelect = document.createElement("select");
+    stSelect.className = "sa-run-select";
+    stSelect.setAttribute("aria-label", "사건 트리아지 상태");
+    [
+      ["OPEN", "OPEN (미검토)"],
+      ["IN_PROGRESS", "IN_PROGRESS (조사 중)"],
+      ["CONTAINED", "CONTAINED (차단 완료)"],
+      ["FALSE_POSITIVE", "FALSE_POSITIVE (오탐)"],
+      ["CLOSED", "CLOSED (종결)"],
+    ].forEach(([val, label]) => {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = label;
+      if ((triage ? triage.status : (caseObj.edl_blocked_on_highpass ? "CONTAINED" : "OPEN")) === val) opt.selected = true;
+      stSelect.appendChild(opt);
+    });
+    tRow.appendChild(stSelect);
+
+    const saveBtn = el("button", "button button-primary", "판단 저장");
+    saveBtn.type = "submit";
+    tRow.appendChild(saveBtn);
+    const statusMsg = el("span", "sa-fp", triage ? `최근 저장: ${String(triage.updated_at_utc || "").slice(0, 19)} UTC (rev.${triage.revision || 1})` : "");
+    tRow.appendChild(statusMsg);
+    triageBox.appendChild(tRow);
+
+    const noteArea = document.createElement("textarea");
+    noteArea.rows = 2;
+    noteArea.style.width = "100%";
+    noteArea.style.marginTop = "8px";
+    noteArea.style.padding = "8px";
+    noteArea.style.borderRadius = "6px";
+    noteArea.placeholder = "분석가 판단 근거 또는 다음 교대자 전달 사항을 입력하세요...";
+    noteArea.value = triage ? (triage.analyst_note || "") : "";
+    triageBox.appendChild(noteArea);
+
+    triageBox.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      saveBtn.disabled = true;
+      statusMsg.textContent = "저장 중...";
+      try {
+        const r = await fetch("/api/console/live-triage", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-Aegis-Review": "local" },
+          body: JSON.stringify({
+            case_id: caseObj.case_id,
+            attacker_ip: ip,
+            status: stSelect.value,
+            analyst_note: noteArea.value,
+          }),
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const saved = await r.json();
+        lastLiveInvData.triageByCase[caseObj.case_id] = saved.record;
+        statusMsg.textContent = `저장 완료 (rev.${saved.record.revision})`;
+        loadLiveWorkHub();
+      } catch (_e) {
+        statusMsg.textContent = "저장 실패";
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+    card.appendChild(triageBox);
 
     const cmdSnippet = caseObj.edl_blocked_on_highpass
       ? `# Highpass 커널 방화벽(table inet aegis_edl) 차단 검증 명령\nsudo nft list set inet aegis_edl blocked_v4 | grep "${ip}"`
@@ -1440,19 +1572,29 @@
   async function loadLiveInvestigationHub() {
     if (!document.getElementById("live-inv-picker")) return;
     try {
-      const [paRes, tiRes] = await Promise.all([
+      const [paRes, tiRes, brRes, trRes] = await Promise.all([
         fetch("/api/console/public-alerts", { cache: "no-store" }),
         fetch("/api/console/honeypot-ti", { cache: "no-store" }),
+        fetch("/api/console/deception-briefings", { cache: "no-store" }),
+        fetch("/api/console/live-triage", { cache: "no-store" }),
       ]);
       const pa = paRes.ok ? await paRes.json() : {};
       const ti = tiRes.ok ? await tiRes.json() : {};
+      const br = brRes.ok ? await brRes.json() : {};
+      const tr = trRes.ok ? await trRes.json() : {};
       const tiMap = new Map();
       (Array.isArray(ti.top_attackers) ? ti.top_attackers : []).forEach((a) => {
         if (a && a.ip) tiMap.set(a.ip, a);
       });
+      const brMap = new Map();
+      (Array.isArray(br.briefings) ? br.briefings : []).forEach((b) => {
+        if (b && b.ip) brMap.set(b.ip, b);
+      });
       lastLiveInvData.cases = Array.isArray(pa.cases) ? pa.cases : [];
       lastLiveInvData.alerts = Array.isArray(pa.alerts) ? pa.alerts : [];
       lastLiveInvData.tiAttackers = tiMap;
+      lastLiveInvData.briefingsByIp = brMap;
+      lastLiveInvData.triageByCase = (tr && typeof tr.cases === "object" && tr.cases) ? tr.cases : {};
       renderLiveInvPicker();
     } catch (_err) {
       lastLiveInvData.cases = [];
@@ -1463,17 +1605,47 @@
   function exportSelectedLiveCase() {
     const active = lastLiveInvData.cases.find((c) => c.case_id === lastLiveInvData.selectedCaseId);
     if (!active) return;
-    const payload = {
-      exported_at_utc: new Date().toISOString(),
-      case: active,
-      geoip_asn: lastLiveInvData.tiAttackers.get(active.attacker_ip) || null,
-      matched_alerts: lastLiveInvData.alerts.filter((a) => a.src_ip === active.attacker_ip),
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const ip = active.attacker_ip || "";
+    const ti = lastLiveInvData.tiAttackers.get(ip) || null;
+    const br = lastLiveInvData.briefingsByIp.get(ip) || null;
+    const tr = lastLiveInvData.triageByCase[active.case_id] || null;
+    const alerts = lastLiveInvData.alerts.filter((a) => a.src_ip === ip);
+
+    const mdLines = [
+      `# AEGIS SOC 사건 조사 보고서 (${active.case_id})`,
+      "",
+      `- **생성 시각 (UTC):** ${new Date().toISOString()}`,
+      `- **공격자 IP:** \`${ip}\``,
+      `- **대상 자산:** ${(active.assets || []).join(", ")}`,
+      `- **심각도 / 상태:** \`${active.severity}\` / \`${tr ? tr.status : active.status}\``,
+      `- **GeoIP / ASN:** ${ti ? `${ti.country_name || ti.country_code || "Unknown"} · ${ti.asn || ""} ${ti.org || ""}`.trim() : (br && br.geo_label ? br.geo_label : "Unknown")}`,
+      `- **Highpass 커널 EDL 차단:** ${active.edl_blocked_on_highpass ? "적용됨 (table inet aegis_edl)" : "미적용 (감시 중)"}`,
+      "",
+      "## 1. 사건 요약",
+      active.summary || "",
+      "",
+      "## 2. Slow-Path AI 분석 브리핑",
+      br ? `- **분석 모드:** \`${br.ai_mode}\` · **MITRE ATT&CK:** \`${br.mitre_technique}\`` : "- 아직 생성된 AI 브리핑이 없습니다.",
+      br && br.attack_intent ? `- **공격 의도:** ${br.attack_intent}` : "",
+      br && br.payload_analysis ? `- **페이로드 분석:** ${br.payload_analysis}` : "",
+      br && br.recommendation ? `- **AI 권고:** ${br.recommendation}` : "",
+      "",
+      "## 3. 분석가 트리아지 및 교대 메모",
+      tr ? `- **분석가 판정:** \`${tr.status}\` (rev.${tr.revision} · ${tr.updated_at_utc})` : "- 아직 저장된 분석가 판정이 없습니다.",
+      tr && tr.analyst_note ? `- **분석가 메모:** ${tr.analyst_note}` : "",
+      "",
+      `## 4. 연관 실시간 원본 증적 (${alerts.length}건)`,
+      "| 시각(UTC) | 대상 자산 | 규칙 | 상세 내용 |",
+      "|---|---|---|---|",
+      ...alerts.slice(0, 15).map((a) => `| ${String(a.timestamp_utc || "").slice(0, 19)} | ${a.asset_name || ""} | ${a.rule_id || ""} | ${String(a.title || "").replace(/\|/g, "/")} |`),
+      "",
+    ].filter((ln) => ln !== null);
+
+    const blob = new Blob([mdLines.join("\n")], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${active.case_id}.json`;
+    a.download = `${active.case_id}.md`;
     document.body.appendChild(a);
     a.click();
     a.remove();
