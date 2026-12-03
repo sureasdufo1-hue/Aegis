@@ -1717,13 +1717,22 @@ def api_public_assets_alerts(request: Request):
 
 @app.get("/api/console/security-audit")
 def api_console_security_audit(request: Request, run_id: str | None = None):
-    """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger)."""
+    """Read-only projection of external security-audit runs (3-State verdicts + coverage ledger + live drift)."""
     _local_collection_read_guard(request, ("run_id",))
     from dashboard.security_audit_reader import SecurityAuditUnavailable, load_security_audit_snapshot
     try:
         return JSONResponse(load_security_audit_snapshot(run_id=run_id), headers=CONSOLE_HEADERS)
     except SecurityAuditUnavailable:
         raise HTTPException(404, "SECURITY_AUDIT_RUN_UNAVAILABLE", headers=CONSOLE_HEADERS) from None
+
+
+@app.post("/api/console/security-audit/live-check")
+def api_console_security_audit_live_check(request: Request):
+    """Run fast, deterministic in-process security invariant checks against the live codebase."""
+    _require_local_case_review(request)
+    from dashboard.security_audit_reader import run_live_security_invariants
+    runtime_dir = Path(__file__).resolve().parents[1] / "runtime"
+    return JSONResponse(run_live_security_invariants(runtime_dir), headers=CONSOLE_HEADERS)
 
 
 @app.get("/api/console/security-audit/report")

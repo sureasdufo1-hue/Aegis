@@ -108,6 +108,25 @@
       body.appendChild(banner);
     }
 
+    // P1: Honest Git Audit Drift Banner
+    const drift = data.audit_drift;
+    if (drift && drift.stale) {
+      const driftBanner = el("div", "sa-delta-banner");
+      driftBanner.appendChild(
+        el(
+          "strong",
+          "",
+          `[AUDIT DRIFT · STALE] 기준 커밋(${drift.audit_ref_short}) 이후 현재 HEAD(${drift.current_head_short})까지 +${drift.commits_since_audit}개 커밋 · ${drift.changed_code_files_count}개 코드 파일 변경 (run-3 재감사 필요)`
+        )
+      );
+      body.appendChild(driftBanner);
+    }
+
+    // P2: Live Security Invariants Container (populated on-demand)
+    const liveRoot = el("div", "");
+    liveRoot.id = "security-audit-live-root";
+    body.appendChild(liveRoot);
+
     const split = el("div", "sa-split");
 
     // Left: 3-State findings
@@ -171,9 +190,82 @@
     });
     table.appendChild(tbody);
     right.appendChild(table);
+
+    // P3: Unaudited New/Changed Security Boundaries (NEEDS_REAUDIT)
+    const unaudited = (data.audit_drift && Array.isArray(data.audit_drift.unaudited_subsystems))
+      ? data.audit_drift.unaudited_subsystems
+      : [];
+    if (unaudited.length > 0) {
+      right.appendChild(el("h3", "sa-subhead sa-mt", `신규 변경 보안 경계 (run-3 재감사 대상 · ${unaudited.length}개)`));
+      const dTable = el("table", "sa-ledger-table");
+      const dHead = document.createElement("thead");
+      const dHr = document.createElement("tr");
+      ["신규/변경 서브시스템", "보안 경계", "상태", "변경 파일"].forEach((h) => dHr.appendChild(el("th", "", h)));
+      dHead.appendChild(dHr);
+      dTable.appendChild(dHead);
+      const dBody = document.createElement("tbody");
+      unaudited.forEach((u) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "", u.subsystem || ""));
+        tr.appendChild(el("td", "", u.attack_class || ""));
+        const stTd = document.createElement("td");
+        stTd.appendChild(el("span", "sa-badge sa-badge-needs_validation", "NEEDS_REAUDIT"));
+        tr.appendChild(stTd);
+        tr.appendChild(el("td", "", String(u.changed_files_count ?? 0)));
+        dBody.appendChild(tr);
+      });
+      dTable.appendChild(dBody);
+      right.appendChild(dTable);
+    }
+
     split.appendChild(right);
 
     body.appendChild(split);
+  }
+
+  async function runLiveInvariantCheck() {
+    const root = document.getElementById("security-audit-live-root");
+    const btn = document.getElementById("security-audit-live-check");
+    if (!root) return;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "점검 중...";
+    }
+    try {
+      const resp = await fetch("/api/console/security-audit/live-check", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-Aegis-Review": "local" },
+        body: "{}",
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const res = await resp.json();
+      clear(root);
+      const box = el("div", "sa-delta-banner");
+      box.appendChild(
+        el(
+          "strong",
+          "",
+          `실시간 보안 통제 자가 점검 결과 (${res.passed_count}/${res.total_count} PASS · ${String(res.checked_at_utc || "").slice(0, 19)} UTC)`
+        )
+      );
+      const ul = el("ul", "sa-delta-list");
+      (res.checks || []).forEach((c) => {
+        ul.appendChild(
+          el("li", "", `[${c.passed ? "PASS" : "FAIL"}] ${c.id} · ${c.name} (${c.category}) — ${c.detail}`)
+        );
+      });
+      box.appendChild(ul);
+      root.appendChild(box);
+    } catch (_err) {
+      clear(root);
+      root.appendChild(el("div", "sa-empty", "실시간 보안 통제 자가 점검을 실행하지 못했습니다."));
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "실시간 보안 자가 점검";
+      }
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -184,6 +276,10 @@
     const refreshBtn = document.getElementById("security-audit-refresh");
     if (refreshBtn) {
       refreshBtn.addEventListener("click", () => loadAudit(select ? select.value : ""));
+    }
+    const liveBtn = document.getElementById("security-audit-live-check");
+    if (liveBtn) {
+      liveBtn.addEventListener("click", runLiveInvariantCheck);
     }
     loadAudit("");
   });
